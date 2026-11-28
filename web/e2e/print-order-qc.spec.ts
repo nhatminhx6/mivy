@@ -42,8 +42,8 @@ test('đặt in thiệp khi đã đăng nhập → admin báo giá → khách th
 
   // admin (phiên riêng) báo giá + cọc
   const admin = await browser.newPage();
-  const reg = await admin.request.post('/v1/auth/register', { data: { email: 'boss@mivy.vn', password: 'matkhau1' }, headers: { 'X-Mivy-Client': 'fotodocs-ios' } });
-  if (reg.status() !== 200) await admin.request.post('/v1/auth/login', { data: { email: 'boss@mivy.vn', password: 'matkhau1' } });
+  const reg = await admin.request.post('/v1/auth/register', { data: { email: 'boss@mivy.vn', phone: '0912345678', password: 'matkhau1' }, headers: { 'X-Mivy-Client': 'fotodocs-ios' } });
+  if (reg.status() !== 200) await admin.request.post('/v1/auth/login', { data: { identifier: '0912345678', password: 'matkhau1' } });
   await admin.goto('/studio/admin');
   const row = admin.getByTestId('admin-order').filter({ hasText: code });
   await expect(row).toBeVisible({ timeout: 30_000 });

@@ -93,8 +93,10 @@ async def register(body: RegisterIn, request: Request, response: Response) -> di
     svc = accounts(request)
     try:
         if body.password_confirmation is None and body.email and request.headers.get("x-mivy-client") == "fotodocs-ios":
+            if request.app.state.settings.app_env == "production" and body.email.strip().lower() in svc.admins:
+                raise AccountError("email_unavailable", "Email này không dùng được để đăng ký.", 409)
             await svc.register(body.email, body.password, body.name, body.phone)
-            user, token = await svc.login(body.email, body.password)
+            user, token = await svc.login(body.phone, body.password)
         else:
             user, token = await svc.register_contact(
                 body.name, body.phone, body.email or "", body.password, body.password_confirmation or ""

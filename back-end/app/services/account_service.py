@@ -1,4 +1,4 @@
-"""Tài khoản (email + mật khẩu) và ví đồng Mivy. Mọi thay đổi số dư đều ghi WalletTx."""
+"""Tài khoản (số điện thoại + mật khẩu) và ví đồng Mivy. Mọi thay đổi số dư đều ghi WalletTx."""
 
 import hashlib
 import hmac
@@ -66,20 +66,28 @@ class AccountService:
             raise AccountError("bad_email", "Email không hợp lệ.")
         if len(password) < 6:
             raise AccountError("weak_password", "Mật khẩu cần ít nhất 6 ký tự.")
-        if phone.strip() and not normalize_phone(phone):
+        phone = normalize_phone(phone)
+        if not phone:
             raise AccountError("bad_phone", "Số điện thoại không hợp lệ.")
-        async with self.sessions() as s, s.begin():
-            if await s.scalar(select(User).where(User.email == email)):
-                raise AccountError("email_taken", "Email này đã có tài khoản, đăng nhập nhé.", 409)
-            user = User(
-                email=email, name=name.strip()[:120], password_hash=hash_password(password), phone=normalize_phone(phone),
-                balance=self.signup_bonus, is_admin=email in self.admins,
-            )
-            s.add(user)
-            await s.flush()
-            if self.signup_bonus:
-                s.add(WalletTx(user_id=user.id, amount=self.signup_bonus, kind=WalletKind.SIGNUP,
-                               note="Quà đăng ký", balance_after=user.balance))
+        try:
+            async with self.sessions() as s, s.begin():
+                user = User(
+                    email=email, name=name.strip()[:120], password_hash=hash_password(password),
+                    phone=phone, login_phone=phone,
+                    balance=self.signup_bonus, is_admin=email in self.admins,
+                )
+                s.add(user)
+                await s.flush()
+                if self.signup_bonus:
+                    s.add(WalletTx(user_id=user.id, amount=self.signup_bonus, kind=WalletKind.SIGNUP,
+                                   note="Quà đăng ký", balance_after=user.balance))
+        except IntegrityError:
+            async with self.sessions() as s:
+                if await s.scalar(select(User.id).where(User.email == email)) is not None:
+                    raise AccountError("email_taken", "Email này đã có tài khoản, đăng nhập nhé.", 409)
+                if await s.scalar(select(User.id).where(User.login_phone == phone)) is not None:
+                    raise AccountError("phone_taken", "Số điện thoại này đã có tài khoản. Bạn đăng nhập nhé.", 409)
+            raise
         return user
 
     async def register_contact(self, name: str, phone: str, email: str, password: str,
@@ -122,15 +130,13 @@ class AccountService:
         return token
 
     async def login(self, identifier: str, password: str) -> tuple[User, str]:
-        identifier = identifier.strip().lower()
         phone = normalize_phone(identifier) if "@" not in identifier else ""
-        match = User.login_phone == phone if phone else User.email == identifier
+        if not phone:
+            raise AccountError("bad_login", "Sai số điện thoại hoặc mật khẩu.", 401)
         async with self.sessions() as s, s.begin():
-            user = await s.scalar(select(User).where(match))
+            user = await s.scalar(select(User).where(User.login_phone == phone))
             if not user or not verify_password(password, user.password_hash):
-                raise AccountError("bad_login", "Sai số điện thoại, email hoặc mật khẩu.", 401)
-            if user.login_phone is None and user.email in self.admins and not user.is_admin:
-                user.is_admin = True
+                raise AccountError("bad_login", "Sai số điện thoại hoặc mật khẩu.", 401)
             token = self._start_session(s, user)
         return user, token
 

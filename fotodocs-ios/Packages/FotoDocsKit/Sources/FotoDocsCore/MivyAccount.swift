@@ -81,12 +81,12 @@ public final class MivyAccount {
         } catch {}
     }
 
-    public func register(email: String, password: String, name: String) async throws {
-        try await authenticate("/v1/auth/register", ["email": email, "password": password, "name": name])
+    public func register(email: String, phone: String, password: String, name: String) async throws {
+        try await authenticate("/v1/auth/register", ["email": email, "phone": phone, "password": password, "name": name])
     }
 
-    public func login(email: String, password: String) async throws {
-        try await authenticate("/v1/auth/login", ["email": email, "password": password])
+    public func login(phone: String, password: String) async throws {
+        try await authenticate("/v1/auth/login", ["identifier": phone, "password": password])
     }
 
     public func logout() async {

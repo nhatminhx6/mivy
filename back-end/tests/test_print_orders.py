@@ -24,7 +24,9 @@ def client(tmp_path: Path):
 
 
 def register(c: TestClient, email: str, phone: str = "") -> dict:
-    r = c.post("/v1/auth/register", json={"email": email, "password": "matkhau1", "phone": phone},
+    phones = {"other@gmail.com": "0900000001", "boss@mivy.vn": "0900000002",
+              "a@gmail.com": "0900000003", "b@gmail.com": "0900000004"}
+    r = c.post("/v1/auth/register", json={"email": email, "password": "matkhau1", "phone": phone or phones[email]},
                headers={"X-Mivy-Client": "fotodocs-ios"})
     assert r.status_code == 200, r.text
     return r.json()

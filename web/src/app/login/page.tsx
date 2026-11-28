@@ -61,7 +61,7 @@ function LoginForm() {
             </>
           ) : (
             <>
-              <label className="block"><span className="mv-label">Số điện thoại hoặc email</span><input className="mv-input w-full mt-1" type="text" required value={identifier} onChange={(e) => setIdentifier(e.target.value)} autoComplete="username" autoCapitalize="none" data-testid="auth-identifier" /></label>
+              <label className="block"><span className="mv-label">Số điện thoại</span><input className="mv-input w-full mt-1" type="tel" required value={identifier} onChange={(e) => setIdentifier(e.target.value)} autoComplete="username" autoCapitalize="none" data-testid="auth-identifier" /></label>
               <label className="block"><span className="mv-label">Mật khẩu</span><input className="mv-input w-full mt-1" type="password" required minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" data-testid="auth-password" /></label>
             </>
           )}

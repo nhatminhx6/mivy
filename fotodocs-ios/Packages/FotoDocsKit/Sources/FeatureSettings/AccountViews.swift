@@ -53,14 +53,17 @@ struct AuthSheet: View {
     @State private var mode: Mode = .login
     @State private var name = ""
     @State private var email = ""
+    @State private var phone = ""
     @State private var password = ""
     @State private var error: String?
     @FocusState private var focus: Field?
 
-    enum Field { case name, email, password }
+    enum Field { case name, email, phone, password }
 
     private var canSubmit: Bool {
-        email.contains("@") && password.count >= 6 && !account.busy
+        phone.filter { $0.isNumber }.count >= 10
+            && (mode == .login || email.contains("@"))
+            && password.count >= 6 && !account.busy
     }
 
     var body: some View {
@@ -87,13 +90,19 @@ struct AuthSheet: View {
                                 .focused($focus, equals: .name)
                                 .submitLabel(.next)
                                 .onSubmit { focus = .email }
+                            field("Email", text: $email, icon: "envelope")
+                                .textContentType(.emailAddress)
+                                .keyboardType(.emailAddress)
+                                .textInputAutocapitalization(.never)
+                                .autocorrectionDisabled()
+                                .focused($focus, equals: .email)
+                                .submitLabel(.next)
+                                .onSubmit { focus = .phone }
                         }
-                        field("Email", text: $email, icon: "envelope")
-                            .textContentType(.username)
-                            .keyboardType(.emailAddress)
-                            .textInputAutocapitalization(.never)
-                            .autocorrectionDisabled()
-                            .focused($focus, equals: .email)
+                        field("Số điện thoại", text: $phone, icon: "phone")
+                            .textContentType(mode == .login ? .username : .telephoneNumber)
+                            .keyboardType(.phonePad)
+                            .focused($focus, equals: .phone)
                             .submitLabel(.next)
                             .onSubmit { focus = .password }
                         SecureFieldRow(text: $password, newPassword: mode == .register)
@@ -160,9 +169,9 @@ struct AuthSheet: View {
             do {
                 let e = email.trimmingCharacters(in: .whitespaces)
                 if mode == .login {
-                    try await account.login(email: e, password: password)
+                    try await account.login(phone: phone, password: password)
                 } else {
-                    try await account.register(email: e, password: password, name: name.trimmingCharacters(in: .whitespaces))
+                    try await account.register(email: e, phone: phone, password: password, name: name.trimmingCharacters(in: .whitespaces))
                 }
                 dismiss()
             } catch {
