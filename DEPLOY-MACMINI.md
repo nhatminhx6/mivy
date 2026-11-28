@@ -97,3 +97,19 @@ Mở URL Cloudflare bằng **4G điện thoại** (không dùng Wi-Fi nhà) → 
 - `web/src/lib/api.ts`: production gọi **same-origin** `/v1/*` (không gọi thẳng `:8000` — cổng đó không hở qua tunnel).
 - `next.config` rewrite production đọc `API_URL` → đã trỏ `:8019` (khớp backend, không còn fallback `:8000`).
 - `ecosystem.config.js`: backend chỉ `127.0.0.1`, set `APP_ENV=production` + `COOKIE_SECURE=true`.
+
+## Tự deploy từ main
+
+Mac mini dùng LaunchAgent `local.mivy.deploy` để chạy `scripts/deploy-main.py`
+khi đăng nhập và mỗi 5 phút. Git lấy `origin/main` qua SSH BatchMode, nên tài
+khoản chạy agent cần truy cập repo mà không phải nhập mật khẩu tương tác.
+
+Mỗi commit mới được giải nén sang thư mục release riêng. Script cài dependency,
+build web và chạy smoke test backend trước khi chuyển hai tiến trình PM2. Nếu
+kiểm tra HTTP sau khi chuyển thất bại, script khởi động lại bản trước. SQLite,
+file khách, cấu hình và cron backup vẫn dùng đường dẫn ở checkout gốc. Đổi API và
+web có thể gián đoạn vài giây. Rollback code không hoàn tác thay đổi schema SQLite.
+
+Log và hai release gần nhất nằm dưới `~/.local/state/mivy-deploy/`.
+Để kiểm tra sớm mà không chờ đến lượt, chạy
+`launchctl kickstart "gui/$(id -u)/local.mivy.deploy"` trên Mac mini.
