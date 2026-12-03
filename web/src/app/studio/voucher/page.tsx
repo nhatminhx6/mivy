@@ -6,7 +6,7 @@ import { useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { Download, FileDown, Loader2, Sparkles } from 'lucide-react';
 import {
-  GOALS, VC_BLEED_MM, VC_FIELDS, VC_FONTS, VC_FONT_CSS, VC_KINDS, VC_PALETTES, VC_SHEET, VC_TEMPLATES,
+  GOALS, VC_BLEED_MM, VC_FIELDS, VC_FONTS, VC_FONT_CSS, VC_KINDS, VC_PALETTES, VC_SHEET, VC_TEMPLATES, VC_STYLES,
   VoucherDieSvg, VoucherSheetSvg, VoucherSvg, sampleData, serialOf, serialSide, sizesOf, useVCFonts, vcCount, vcFont,
   vcPalette, vcSheetFit, vcSheetPages, vcSize, type VCData, type VCKind, type VCSpec, type VCTemplate,
 } from '@/lib/voucher-engine';
@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const specOf = (t: VCTemplate, prev?: VCSpec): VCSpec => {
   const sizes = sizesOf(t.spec.kind);
   const size = prev && sizes.some((s) => s.id === prev.size) ? prev.size : sizes[0].id;
@@ -35,6 +36,7 @@ export default function VoucherPage() {
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [vcStyle, setVcStyle] = useState('all');
   const [sheet, setSheet] = useState<{ side: 'front' | 'back'; page: number }>({ side: 'front', page: 0 });
   const frontRef = useRef<HTMLDivElement | null>(null);
   const backRef = useRef<HTMLDivElement | null>(null);
@@ -68,6 +70,7 @@ export default function VoucherPage() {
       return out;
     });
   };
+  useMauDeepLink(VC_TEMPLATES, pickTpl);
   const setKind = (k: VCKind) => { if (k !== spec.kind) pickTpl(VC_TEMPLATES.find((t) => t.spec.kind === k)!); };
 
   const svgOf = (r: RefObject<HTMLDivElement | null>, sel = 'svg') => r.current?.querySelector(sel) as SVGSVGElement | null;
@@ -159,7 +162,7 @@ export default function VoucherPage() {
     };
   }
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
-  const tpls = VC_TEMPLATES.filter((t) => t.spec.kind === spec.kind);
+  const tpls = VC_TEMPLATES.filter((t) => t.spec.kind === spec.kind && (vcStyle === 'all' || VC_STYLES.find((x) => x.id === vcStyle)!.layouts.includes(t.spec.layout)));
   const fields = VC_FIELDS.filter((f) => f.kinds.includes(spec.kind));
   const radius = sz.radiusMm ? `${(sz.radiusMm / sz.wMm) * 100}% / ${(sz.radiusMm / sz.hMm) * 100}%` : '4px';
   const orderTitle = `${kindName} ${sz.name} · ${count} tấm${spec.foil ? ' · ép kim' : ''}`;
@@ -186,6 +189,11 @@ export default function VoucherPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${tpls.length})`}>
+              {spec.kind === 'voucher' && (
+                <div className="flex flex-wrap gap-1.5 mb-3" data-testid="vc-styles">
+                  {[{ id: 'all', name: 'Tất cả' }, ...VC_STYLES].map((x) => <button key={x.id} type="button" onClick={() => setVcStyle(x.id)} className={chip(vcStyle === x.id)}>{x.name}</button>)}
+                </div>
+              )}
               <div className={`grid gap-2.5 ${spec.kind === 'voucher' ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-4'}`}>
                 {tpls.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.theme === t.spec.theme && spec.font === t.spec.font;

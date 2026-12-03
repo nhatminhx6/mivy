@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: CupSpec = { ...CUP_TEMPLATES[0].spec, size: 'p12', colors: 2, lid: 'dome' };
 const PRINT_PPM = 300 / 25.4;
 const toBlob = (c: HTMLCanvasElement, type = 'image/jpeg', q = 0.88) => new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Không tạo được ảnh'))), type, q));
@@ -44,6 +45,7 @@ export default function CupPage() {
   const set = (p: Partial<CupSpec>) => setSpec((s) => ({ ...s, ...p }));
   const setField = (key: string, v: string) => { setDirty(true); setData((d) => ({ ...d, [key]: v })); };
   const pickTemplate = (t: CupTemplate) => { set(t.spec); if (!dirty) setData(defaultCupData(t.spec.industry)); };
+  useMauDeepLink(CUP_TEMPLATES, pickTemplate);
   const setKind = (k: CupKind) => { if (k !== kind) set({ size: k === 'paper' ? 'p12' : 't500' }); };
   const slug = slugify(`ly-${data.brand || ''}`, 'ly-in-logo');
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;

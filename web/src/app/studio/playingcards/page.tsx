@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST = PC_TEMPLATES[0];
 const SAMPLE: CardId[] = [{ suit: 'S', rank: 'A' }, { suit: 'H', rank: 'K' }, { suit: 'C', rank: 'Q' }, { suit: 'D', rank: 'J' }, { suit: 'H', rank: '7' }, { joker: 'color' }];
 // 13 lá xoè trong 3D (trái → phải)
@@ -42,6 +43,7 @@ async function readLogo(file: File): Promise<string> {
 }
 
 export default function PlayingCardsPage() {
+  useMauClickDeepLink();
   const ready = usePCFonts();
   const [spec, setSpec] = useState<PCSpec>(FIRST.spec);
   const [data, setData] = useState<PCData>(defaultPCData());
@@ -169,7 +171,7 @@ export default function PlayingCardsPage() {
                 {PC_TEMPLATES.map((t) => {
                   const on = spec.back === t.spec.back && spec.palette === t.spec.palette && spec.face === t.spec.face;
                   return (
-                    <button key={t.id} type="button" onClick={() => setSpec(t.spec)} data-testid="pc-tpl"
+                    <button key={t.id} type="button" onClick={() => setSpec(t.spec)} data-testid="pc-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden" style={{ aspectRatio: `${PC_W} / ${PC_H}` }}>
                         <CardBackSvg spec={t.spec} data={data} uid={`tpl-${t.id}`} style={{ width: '100%', height: '100%', display: 'block' }} />

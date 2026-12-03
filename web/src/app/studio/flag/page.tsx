@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const firstOf = (k: FGKind) => FG_TEMPLATES.find((t) => t.spec.kind === k)!;
 
 // logo khách: thu nhỏ ≤ 800px, giữ nền trong (PNG) — chỉ nằm trên máy khách
@@ -64,6 +65,7 @@ export default function FlagPage() {
       return nd;
     });
   };
+  useMauDeepLink(FG_TEMPLATES, pickTpl);
   const pickKind = (k: FGKind) => { if (k !== spec.kind) pickTpl(firstOf(k)); };
 
   const { w: W, h: H, sleeve: SLV } = pieceSize(spec);

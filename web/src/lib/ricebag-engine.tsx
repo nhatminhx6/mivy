@@ -129,6 +129,20 @@ export const RB_TEMPLATES: RBTemplate[] = [
   { id: 'kr-minimal', name: 'Bột mì · giấy kraft', spec: { kind: 'kraft', size: 'k10', layout: 'minimal', palette: 'trang', font: 'montserrat', product: 'flour', inks: 2 } },
   { id: 'kr-farmer-navy', name: 'Gạo · giấy kraft nón lá', spec: { kind: 'kraft', size: 'k5', layout: 'farmer', palette: 'navy', font: 'playfair', product: 'rice', inks: 2 } },
   { id: 'pp-field-rung', name: 'Đậu xanh · bao PP', spec: { kind: 'pp', size: 'p5', layout: 'field', palette: 'rung', font: 'baloo', product: 'bean', inks: 3 } },
+  { id: 'pp-minimal-trang', name: 'Bao PP · tối giản trắng', spec: { kind: 'pp', size: 'p10', layout: 'minimal', palette: 'trang', font: 'montserrat', product: 'rice', inks: 2 } },
+  { id: 'pp-badge-navy', name: 'Bao PP · huy hiệu navy', spec: { kind: 'pp', size: 'p25', layout: 'badge', palette: 'navy', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'pp-farmer-lua', name: 'Bao PP · nón lá xanh lúa', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'lua', font: 'lobster', product: 'rice', inks: 3 } },
+  { id: 'pp-classic-do', name: 'Gạo Tết · khung đỏ', spec: { kind: 'pp', size: 'p5', layout: 'classic', palette: 'do', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'pp-badge-nau', name: 'Cà phê nhân · huy hiệu nâu', spec: { kind: 'pp', size: 'p25', layout: 'badge', palette: 'nau', font: 'oswald', product: 'coffee', inks: 2 } },
+  { id: 'vc-classic-navy', name: 'Hút chân không · khung navy', spec: { kind: 'vacuum', size: 'v5', layout: 'classic', palette: 'navy', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'vc-farmer-rom', name: 'Hút chân không · nón lá', spec: { kind: 'vacuum', size: 'v2', layout: 'farmer', palette: 'rom', font: 'baloo', product: 'rice', inks: 3, window: true } },
+  { id: 'vc-field-rung', name: 'Đậu xanh · hút chân không', spec: { kind: 'vacuum', size: 'v1', layout: 'field', palette: 'rung', font: 'baloo', product: 'bean', inks: 3, window: true } },
+  { id: 'vc-minimal-nau', name: 'Cà phê · hút chân không', spec: { kind: 'vacuum', size: 'v1', layout: 'minimal', palette: 'nau', font: 'montserrat', product: 'coffee', inks: 2 } },
+  { id: 'vc-classic-cam', name: 'Hạt điều · khung cam', spec: { kind: 'vacuum', size: 'v2', layout: 'classic', palette: 'cam', font: 'playfair', product: 'cashew', inks: 3 } },
+  { id: 'kr-badge-navy', name: 'Gạo · kraft huy hiệu navy', spec: { kind: 'kraft', size: 'k10', layout: 'badge', palette: 'navy', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'kr-field-lua', name: 'Gạo · kraft cánh đồng', spec: { kind: 'kraft', size: 'k5', layout: 'field', palette: 'lua', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'kr-classic-nau', name: 'Cà phê · kraft khung nâu', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'nau', font: 'playfair', product: 'coffee', inks: 2 } },
+  { id: 'kr-farmer-rung', name: 'Đậu · kraft nón lá', spec: { kind: 'kraft', size: 'k10', layout: 'farmer', palette: 'rung', font: 'baloo', product: 'bean', inks: 2 } },
 ];
 
 // ---------- nội dung ----------

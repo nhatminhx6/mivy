@@ -106,6 +106,11 @@ export const SEAL_TEMPLATES: SealTemplate[] = [
   T('badge', 'navy', 'void'), T('void', 'red', 'void', 'oswald'), T('grid', 'purple', 'paper', 'bvp'),
   T('guilloche', 'red', 'void'), T('guilloche', 'navy', 'holo'), T('band', 'black', 'paper', 'oswald'),
   T('stripe', 'orange', 'void'), T('rosette', 'purple', 'holo'), T('rosette', 'teal', 'void', 'bvp'),
+  // thêm phối: mỗi bố cục thêm 1–2 màu / chất liệu khác
+  T('ring', 'teal', 'paper', 'bvp'), T('ring', 'purple', 'void', 'oswald'), T('punch', 'red', 'void'), T('punch', 'teal', 'paper', 'bvp'),
+  T('badge', 'red', 'holo'), T('badge', 'black', 'void', 'oswald'), T('void', 'navy', 'holo'), T('void', 'black', 'void'),
+  T('grid', 'navy', 'void'), T('grid', 'orange', 'paper', 'oswald'), T('guilloche', 'teal', 'void', 'bvp'), T('band', 'red', 'void'),
+  T('band', 'navy', 'holo', 'bvp'), T('stripe', 'black', 'void', 'oswald'), T('rosette', 'red', 'holo'),
 ];
 
 export type SealData = Record<string, string>;

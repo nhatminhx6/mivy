@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: WWSpec = { ...WW_TEMPLATES[2].spec, size: 'c70', scent: 'lemon' };
 const FIRST_USE = WW_TEMPLATES[2].use;
 
@@ -65,6 +66,7 @@ export default function WetwipePage() {
       return d.label === def ? { ...d, label: sampleWWData('lau', nk).label } : d;
     });
   };
+  useMauDeepLink(WW_TEMPLATES, pickTemplate);
   const slug = slugify(`khan-lanh-${data.brand || ''}`, 'khan-lanh');
 
   const run = async (key: string, fn: () => Promise<void>) => {

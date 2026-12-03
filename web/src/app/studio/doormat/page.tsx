@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 function switchData(d: DmData, from: DmPurpose, to: DmPurpose): DmData {
   const oldS = DM_SAMPLES[from], next: DmData = { ...DM_SAMPLES[to] };
   for (const [k, v] of Object.entries(d)) if ((v || '').trim() && v !== oldS[k]) next[k] = v;
@@ -71,6 +72,7 @@ export default function DoormatPage() {
     setSpec((s) => applyTpl(s, t));
   };
 
+  useMauDeepLink(DM_TEMPLATES, pickTpl);
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;
   const run = async (key: string, fn: () => Promise<void>) => {
     if (busy) return;
@@ -147,7 +149,7 @@ export default function DoormatPage() {
                   const td = t.spec.purpose === spec.purpose ? data : switchData(data, spec.purpose, t.spec.purpose);
                   const d2 = dmDims(ts);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="dm-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="dm-tpl" data-mat={t.spec.material}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg grid place-items-center p-3 aspect-[4/3] bg-[#E4E1DA]">
                         <div style={{ width: '100%', aspectRatio: `${d2.W} / ${d2.H}` }}>

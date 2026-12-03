@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: BKSpec = { ...BK_TEMPLATES[0].spec, size: 'a4' };
 
 // đổi ngành khi khách đã sửa chữ: giữ ô khách tự viết, ô còn chữ mẫu ngành cũ → chữ mẫu ngành mới
@@ -90,6 +91,7 @@ export default function BookletStudio() {
     if (t.spec.industry !== spec.industry) setData((d) => (dirty ? switchData(d, spec.industry, t.spec.industry) : defaultBKData(t.spec.industry)));
     set(t.spec);
   };
+  useMauDeepLink(BK_TEMPLATES, pickTemplate);
   const setCount = (c: number) => { setPages((p) => resizePages(p, c)); };
   const setType = (i: number, t: PageType) => setPages((p) => p.map((x, j) => (j === i ? t : x)));
   const move = (i: number, dir: -1 | 1) => setPages((p) => {

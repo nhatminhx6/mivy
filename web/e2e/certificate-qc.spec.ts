@@ -5,7 +5,7 @@ import path from 'path';
 // QC Giấy khen · chứng nhận: mọi mẫu (+ chữ dài, A3, dọc/ngang, song ngữ) — chữ nằm trong khổ, không đè nhau, không quá nhỏ;
 // danh sách 30 người = 30 tấm, số hiệu chạy; tải PNG/PDF (đủ trang + khuôn ép kim) / ảnh 3D; không lỗi trang.
 const OUT = process.env.QC_OUT || path.join(__dirname, '..', 'test-results', 'certificate');
-const NAMES = ['Học sinh giỏi · cổ điển đỏ', 'Học sinh tiên tiến · xanh', 'Nhân viên xuất sắc · nguyệt quế', 'Nhân viên xuất sắc · dọc', 'Bằng khen · đỏ trang trọng', 'Bằng khen · xanh lá', 'Khoá học · hiện đại navy', 'Khoá học · nguyệt quế ngọc', 'Khoá học · tối giản', 'Sự kiện · ruy băng đỏ rượu', 'Sự kiện · tím dọc', 'Sự kiện · nâu kem'];
+const NAMES = ['Học sinh giỏi · cổ điển đỏ', 'Học sinh tiên tiến · xanh', 'Nhân viên xuất sắc · nguyệt quế', 'Nhân viên xuất sắc · dọc', 'Bằng khen · đỏ trang trọng', 'Bằng khen · xanh lá', 'Khoá học · hiện đại navy', 'Khoá học · nguyệt quế ngọc', 'Khoá học · tối giản', 'Sự kiện · ruy băng đỏ rượu', 'Sự kiện · tím dọc', 'Sự kiện · nâu kem', 'Học sinh giỏi · thiếu nhi', 'Bé ngoan · bạc hà dọc', 'Nhân viên xuất sắc · gạch bông', 'Sự kiện · gạch bông đỏ', 'Sự kiện · retro cầu vồng', 'Khoá học · retro dọc', 'Khoá học · thư pháp', 'Nhân viên xuất sắc · thư pháp dọc'];
 
 async function pick(page: Page, name: string) {
   const tpls = page.getByTestId('ct-tpl');
@@ -54,7 +54,7 @@ test('Giấy khen · chứng nhận: mọi mẫu, danh sách, xuất file, 3D', 
   await page.setViewportSize({ width: 1500, height: 1100 });
   await page.goto('/studio/certificate');
   await expect(page.getByTestId('ct-tpl').first()).toBeVisible({ timeout: 90_000 });
-  await expect(page.getByTestId('ct-tpl')).toHaveCount(12);
+  await expect(page.getByTestId('ct-tpl')).toHaveCount(33);
   await page.getByTestId('tab-flat').click();
 
   // mọi mẫu A4 + A3

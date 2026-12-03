@@ -151,6 +151,20 @@ export const NL_TEMPLATES: NLTemplate[] = [
   { id: 'trip-jade', name: 'Du lịch công ty', spec: { layout: 'trip', palette: 'jade', font: 'bvp' } },
   { id: 'bamboo-brown', name: 'Lũy tre · thương hiệu', spec: { layout: 'bamboo', palette: 'brown', font: 'cormorant' } },
   { id: 'gift-ink', name: 'Logo tối giản', spec: { layout: 'gift', palette: 'ink', font: 'bvp' } },
+  { id: 'hello-jade', name: 'Xin chào · xanh ngọc', spec: { layout: 'hello', palette: 'jade', font: 'dancing' } },
+  { id: 'hello-navy', name: 'Xin chào · navy', spec: { layout: 'hello', palette: 'navy', font: 'playfair' } },
+  { id: 'gift-red', name: 'Quà tặng · đỏ', spec: { layout: 'gift', palette: 'red', font: 'cormorant' } },
+  { id: 'hoian-brown', name: 'Hội An · nâu trầm', spec: { layout: 'hoian', palette: 'brown', font: 'cormorant' } },
+  { id: 'hue-ink', name: 'Huế · mực tàu', spec: { layout: 'hue', palette: 'ink', font: 'dancing' } },
+  { id: 'festival-red', name: 'Lễ hội · đỏ', spec: { layout: 'festival', palette: 'red', font: 'lobster' } },
+  { id: 'lotus-jade', name: 'Hoa sen · xanh ngọc', spec: { layout: 'lotus', palette: 'jade', font: 'cormorant' } },
+  { id: 'lotus-hue', name: 'Hoa sen · tím Huế', spec: { layout: 'lotus', palette: 'hue', font: 'vibes' } },
+  { id: 'poem-hue', name: 'Bài thơ · tím Huế', spec: { layout: 'poem', palette: 'hue', font: 'cormorant' } },
+  { id: 'teacher-red', name: 'Tri ân · đỏ', spec: { layout: 'teacher', palette: 'red', font: 'playfair' } },
+  { id: 'tet-brown', name: 'Xuân · nâu trầm', spec: { layout: 'tet', palette: 'brown', font: 'lobster' } },
+  { id: 'trip-navy', name: 'Du lịch · navy', spec: { layout: 'trip', palette: 'navy', font: 'playfair' } },
+  { id: 'bamboo-jade', name: 'Lũy tre · xanh ngọc', spec: { layout: 'bamboo', palette: 'jade', font: 'bvp' } },
+  { id: 'festival-hue', name: 'Áo dài · tím Huế', spec: { layout: 'festival', palette: 'hue', font: 'dancing' } },
 ];
 
 // ---------- đo chữ ----------

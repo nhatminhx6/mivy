@@ -37,12 +37,14 @@ export const CAL_FONTS: CalFont[] = [
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Retro', family: 'Bungee', weight: 400 },
 ];
 export const calFont = (id: string) => CAL_FONTS.find((f) => f.id === id) || CAL_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Dancing Script';
 
-export const CAL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800&family=Playfair+Display:wght@700;800&family=Dancing+Script:wght@700&display=swap');`;
+export const CAL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;800&family=Playfair+Display:wght@700;800&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useCalFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -74,6 +76,13 @@ export const CAL_PALETTES: CalPalette[] = [
   { id: 'peach', name: 'Hồng đào', paper: '#FFF6F3', ink: '#4A2B30', sub: '#8E6A70', accent: '#D9677F', accent2: '#F2B33D', onAccent: '#FFFFFF', sun: '#D6334F', flower: 'dao' },
   { id: 'white', name: 'Trắng tối giản', paper: '#FFFFFF', ink: '#1F1F1F', sub: '#7C7C7C', accent: '#C8102E', accent2: '#C9A24A', onAccent: '#FFFFFF', sun: '#C8102E', flower: 'dao' },
   { id: 'kraft', name: 'Giấy kraft', paper: '#F3E9D6', ink: '#3B2A1A', sub: '#7A6450', accent: '#9B3D22', accent2: '#C99335', onAccent: '#FFF4E2', sun: '#B3261E', flower: 'mai' },
+  { id: 'jade', name: 'Xanh ngọc', paper: '#F7FAF7', ink: '#12302A', sub: '#56706A', accent: '#0F5A46', accent2: '#E2BE67', onAccent: '#FFF4D8', sun: '#C8102E', flower: 'mai' },
+  { id: 'noir', name: 'Đen hoàng kim', paper: '#FBF8F1', ink: '#1A1A1A', sub: '#6E6A62', accent: '#1C1B19', accent2: '#D4AF37', onAccent: '#F3E2B3', sun: '#C8102E', flower: 'mai' },
+  { id: 'inkpaper', name: 'Giấy dó mực tàu', paper: '#F4ECDD', ink: '#1E1A16', sub: '#6B5E50', accent: '#A8262B', accent2: '#B89A6A', onAccent: '#F4ECDD', sun: '#A8262B', flower: 'mai' },
+  { id: 'retro', name: 'Retro kem cam', paper: '#F6E9CF', ink: '#2B2350', sub: '#6E6585', accent: '#E2552B', accent2: '#2E8C83', onAccent: '#FFFFFF', sun: '#C93A2B', flower: 'mai' },
+  { id: 'tileblue', name: 'Gạch bông xanh', paper: '#FAF6EC', ink: '#1B2A3A', sub: '#5D6B7A', accent: '#1F4E79', accent2: '#C9A13B', onAccent: '#FFFFFF', sun: '#B3261E', flower: 'mai' },
+  { id: 'mono', name: 'Đen trắng', paper: '#FFFFFF', ink: '#141414', sub: '#8A8A8A', accent: '#141414', accent2: '#D0D0D0', onAccent: '#FFFFFF', sun: '#D2452F', flower: 'dao' },
+  { id: 'lotus', name: 'Hồng sen', paper: '#FFF7F8', ink: '#3D2230', sub: '#86636F', accent: '#B83A66', accent2: '#E7B24B', onAccent: '#FFFFFF', sun: '#C8102E', flower: 'dao' },
 ];
 export const calPalette = (id: string) => CAL_PALETTES.find((p) => p.id === id) || CAL_PALETTES[0];
 
@@ -82,6 +91,18 @@ export const CAL_LAYOUTS: CalLayout[] = [
   { id: 'split', name: 'Cột tranh trái' },
   { id: 'top', name: 'Dải tranh trên' },
   { id: 'classic', name: 'Cổ điển' },
+  { id: 'brush', name: 'Thư pháp ensō' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro cầu vồng' },
+  { id: 'minimal', name: 'Tối giản số lớn' },
+];
+const STYLED = ['brush', 'tile', 'retro', 'minimal'];
+export const CAL_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'tet', name: 'Tết cổ truyền', layouts: ['split', 'top', 'classic'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'minimal', name: 'Tối giản', layouts: ['minimal'] },
 ];
 
 export interface CalSpec { layout: string; palette: string; font: string; size: string; flower: Flower; kind?: CalKind; sheets?: number }
@@ -94,6 +115,10 @@ const T = (layout: string, palette: string, font: string): CalTemplate => ({
 export const CAL_TEMPLATES: CalTemplate[] = [
   T('split', 'tet', 'playfair'), T('top', 'peach', 'bvp'), T('classic', 'white', 'playfair'), T('split', 'navy', 'playfair'),
   T('top', 'tet', 'montserrat'), T('classic', 'kraft', 'bvp'), T('split', 'plum', 'montserrat'), T('top', 'navy', 'bvp'),
+  T('split', 'jade', 'playfair'), T('split', 'noir', 'playfair'), T('top', 'lotus', 'bvp'), T('top', 'jade', 'montserrat'),
+  T('classic', 'noir', 'playfair'), T('classic', 'lotus', 'bvp'), T('classic', 'tet', 'montserrat'), T('split', 'peach', 'bvp'),
+  T('brush', 'inkpaper', 'brush'), T('brush', 'tet', 'brush'), T('tile', 'tileblue', 'playfair'), T('tile', 'tet', 'playfair'),
+  T('retro', 'retro', 'bungee'), T('retro', 'peach', 'bungee'), T('minimal', 'mono', 'montserrat'), T('minimal', 'inkpaper', 'playfair'),
 ];
 
 export const WALL_LAYOUTS: CalLayout[] = [
@@ -110,6 +135,8 @@ const TW = (layout: string, palette: string, font: string): CalTemplate => ({
 export const WALL_TEMPLATES: CalTemplate[] = [
   TW('w-hero', 'tet', 'playfair'), TW('w-frame', 'navy', 'playfair'), TW('w-arch', 'peach', 'bvp'), TW('w-mini', 'white', 'montserrat'),
   TW('w-hero', 'plum', 'montserrat'), TW('w-frame', 'kraft', 'playfair'), TW('w-arch', 'tet', 'playfair'), TW('w-mini', 'navy', 'bvp'),
+  TW('w-hero', 'jade', 'playfair'), TW('w-hero', 'noir', 'playfair'), TW('w-frame', 'tet', 'playfair'), TW('w-frame', 'jade', 'playfair'),
+  TW('w-arch', 'lotus', 'bvp'), TW('w-arch', 'navy', 'playfair'), TW('w-mini', 'lotus', 'montserrat'), TW('w-mini', 'noir', 'bvp'),
 ];
 export const calKind = (spec: Pick<CalSpec, 'kind'>): CalKind => (spec.kind === 'wall' ? 'wall' : spec.kind === 'bloc' ? 'bloc' : 'desk');
 export const wallSheets = (spec: Pick<CalSpec, 'sheets'>) => (spec.sheets === 7 ? 7 : 13);
@@ -362,7 +389,163 @@ export function CalendarSvg({ spec, data, page, photo, logo, bleed = false, styl
 
   let body: ReactNode;
 
-  if (page === 0) {
+  const TileRow = ({ x0, y0, w, h, key0 }: { x0: number; y0: number; w: number; h: number; key0: string }) => {
+    const n = Math.max(4, Math.round(w / h)), cw = w / n, r = Math.min(cw, h) * 0.3, d = Math.min(cw, h) * 0.24;
+    return (
+      <g>
+        {Array.from({ length: n }, (_, i) => { const x = x0 + i * cw; return (
+          <g key={`${key0}${i}`}>
+            <rect x={x} y={y0} width={cw} height={h} fill={p.accent} />
+            {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, c2], j) => <circle key={j} cx={x + a * cw} cy={y0 + c2 * h} r={r} fill={p.paper} />)}
+            <path d={`M${x + cw / 2} ${y0 + h / 2 - d} L${x + cw / 2 + d} ${y0 + h / 2} L${x + cw / 2} ${y0 + h / 2 + d} L${x + cw / 2 - d} ${y0 + h / 2} Z`} fill={p.accent2} />
+          </g>
+        ); })}
+      </g>
+    );
+  };
+  const enso = (cx: number, cy: number, r: number, sw: number, color: string) => {
+    const C = 2 * Math.PI * r;
+    return <circle cx={cx} cy={cy} r={r} fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeDasharray={`${(C * 0.84).toFixed(1)} ${C.toFixed(1)}`} transform={`rotate(-58 ${cx} ${cy})`} />;
+  };
+  const rainbow = (cx: number, cy: number, R: number) => {
+    const bw = R * 0.16;
+    const arc = (rr: number) => `M${cx - rr} ${cy} A${rr} ${rr} 0 0 1 ${cx + rr} ${cy} Z`;
+    return <g>{[p.accent, '#F2B33D', '#2E8C83', p.sun].map((c, i) => <path key={i} d={arc(R - bw * i)} fill={c} />)}</g>;
+  };
+  const yearName = `XUÂN ${canChiYear(CAL_YEAR).toUpperCase()}`;
+
+  if (STYLED.includes(spec.layout)) {
+    const L = spec.layout;
+    const bg = <rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill={p.paper} />;
+    const stripY = H * 0.9;
+    if (page === 0) {
+      if (L === 'brush') {
+        const r = H * 0.3, cx = W * 0.28, cy = H * 0.46, colX = W * 0.56, colW = W * 0.38;
+        body = (
+          <>
+            {bg}
+            {enso(cx, cy, r, 16 * k, p.ink)}
+            <text x={cx} y={cy + r * 0.24} textAnchor="middle" fontFamily='"Mansalva"' fontWeight={400} fontSize={r * 0.72} fill={p.accent}>Xuân</text>
+            <rect x={cx + r * 0.66} y={cy + r * 0.62} width={46 * k} height={46 * k} rx={4 * k} fill={p.sun} />
+            <rect x={cx + r * 0.66 + 5 * k} y={cy + r * 0.62 + 5 * k} width={36 * k} height={36 * k} fill="none" stroke={p.paper} strokeWidth={2 * k} />
+            <text x={colX} y={H * 0.2} fontFamily={`"${BODY}"`} fontWeight={700} fontSize={13 * k} fill={p.sub} letterSpacing={5 * k}>CHÚC MỪNG NĂM MỚI</text>
+            <text x={colX} y={H * 0.33} fontFamily={disp} fontWeight={f.weight} fontSize={fit(yearName, colW, 40 * k, 0.6)} fill={p.ink}>{yearName}</text>
+            <text x={colX} y={H * 0.58} fontFamily={disp} fontWeight={f.weight} fontSize={fit('2027', colW, 130 * k, 0.62)} fill={p.accent}>{CAL_YEAR}</text>
+            {data.greeting && <text x={colX} y={H * 0.72} fontFamily='"Mansalva"' fontWeight={400} fontSize={fit(data.greeting, colW, 30 * k, 0.5)} fill={p.ink}>{data.greeting}</text>}
+            <text x={colX} y={H * 0.86} fontFamily={`"${BODY}"`} fontWeight={800} fontSize={fit(data.brand || '', colW, 20 * k, 0.66)} fill={p.ink} letterSpacing={3 * k}>{data.brand}</text>
+            {data.slogan && <text x={colX} y={H * 0.92} fontFamily={`"${BODY}"`} fontWeight={500} fontSize={fit(data.slogan, colW, 11 * k, 0.55)} fill={p.sub}>{data.slogan}</text>}
+          </>
+        );
+      } else if (L === 'tile') {
+        const th = H * 0.12, colW = W * 0.8;
+        body = (
+          <>
+            {bg}
+            <TileRow x0={-b} y0={-b} w={W + b * 2} h={th + b} key0="t" />
+            <TileRow x0={-b} y0={H - th} w={W + b * 2} h={th + b} key0="b" />
+            <rect x={W * 0.12} y={th + 26 * k} width={W * 0.76} height={H - th * 2 - 52 * k} fill="none" stroke={p.accent2} strokeWidth={2 * k} />
+            <g textAnchor="middle">
+              <text x={W / 2} y={H * 0.3} fontFamily={`"${BODY}"`} fontWeight={700} fontSize={13 * k} fill={p.accent2} letterSpacing={6 * k}>CHÚC MỪNG NĂM MỚI</text>
+              <text x={W / 2} y={H * 0.42} fontFamily={disp} fontWeight={f.weight} fontSize={fit(yearName, colW * 0.8, 40 * k, 0.62)} fill={p.accent}>{yearName}</text>
+              <text x={W / 2} y={H * 0.62} fontFamily={disp} fontWeight={f.weight} fontSize={110 * k} fill={p.ink}>{CAL_YEAR}</text>
+              {data.greeting && <text x={W / 2} y={H * 0.7} fontFamily={`"${SCRIPT}"`} fontWeight={700} fontSize={fit(data.greeting, colW * 0.7, 26 * k, 0.5)} fill={p.accent}>{data.greeting}</text>}
+              <text x={W / 2} y={H * 0.79} fontFamily={`"${BODY}"`} fontWeight={800} fontSize={fit(data.brand || '', colW * 0.7, 18 * k, 0.66)} fill={p.ink} letterSpacing={3 * k}>{data.brand}</text>
+            </g>
+          </>
+        );
+      } else if (L === 'retro') {
+        const R = Math.min(W * 0.3, H * 0.5);
+        body = (
+          <>
+            {bg}
+            {rainbow(W / 2, H * 0.97, R)}
+            <rect x={-b} y={H * 0.97} width={W + b * 2} height={H * 0.03 + b} fill={p.ink} />
+            {[0, 1, 2].map((i) => <rect key={i} x={-b} y={-b + i * 10 * k} width={W + b * 2} height={6 * k} fill={[p.accent, '#F2B33D', p.accent2][i]} />)}
+            <g textAnchor="middle">
+              <text x={W / 2} y={H * 0.15} fontFamily={`"${BODY}"`} fontWeight={800} fontSize={13 * k} fill={p.accent2} letterSpacing={6 * k}>CHÚC MỪNG NĂM MỚI</text>
+              <text x={W / 2} y={H * 0.29} fontFamily={disp} fontWeight={f.weight} fontSize={fit(yearName, W * 0.8, 44 * k, 0.72)} fill={p.ink}>{yearName}</text>
+              <text x={W / 2} y={H * 0.97 - R * 0.2} fontFamily={disp} fontWeight={f.weight} fontSize={fit('2027', R * 0.9, 70 * k, 0.72)} fill="#FFFFFF">{CAL_YEAR}</text>
+              {data.greeting && <text x={W / 2} y={H * 0.39} fontFamily={`"${BODY}"`} fontWeight={700} fontSize={fit(data.greeting, W * 0.7, 18 * k, 0.55)} fill={p.accent}>{data.greeting}</text>}
+            </g>
+            <text x={pad} y={H * 0.92} fontFamily={`"${BODY}"`} fontWeight={800} fontSize={fit(data.brand || '', W * 0.26, 16 * k, 0.66)} fill={p.ink} letterSpacing={2 * k}>{data.brand}</text>
+          </>
+        );
+      } else {
+        body = (
+          <>
+            {bg}
+            <circle cx={W * 0.82} cy={H * 0.26} r={H * 0.13} fill={p.sun} />
+            <text x={pad * 2} y={pad * 2 + 10 * k} fontFamily={`"${BODY}"`} fontWeight={700} fontSize={12 * k} fill={p.sub} letterSpacing={6 * k}>{`${yearName} · LỊCH ĐỂ BÀN`}</text>
+            <text x={pad * 2 - 8 * k} y={H * 0.78} fontFamily={disp} fontWeight={f.weight} fontSize={fit('2027', W * 0.7, 250 * k, 0.62)} fill={p.ink}>{CAL_YEAR}</text>
+            <line x1={pad * 2} y1={H * 0.85} x2={W - pad * 2} y2={H * 0.85} stroke={p.ink} strokeWidth={1.5 * k} />
+            <text x={pad * 2} y={H * 0.92} fontFamily={`"${BODY}"`} fontWeight={800} fontSize={fit(data.brand || '', W * 0.4, 16 * k, 0.66)} fill={p.ink} letterSpacing={3 * k}>{data.brand}</text>
+            {data.greeting && <text x={W - pad * 2} y={H * 0.92} textAnchor="end" fontFamily={`"${BODY}"`} fontWeight={500} fontSize={fit(data.greeting, W * 0.45, 13 * k, 0.55)} fill={p.sub}>{data.greeting}</text>}
+          </>
+        );
+      }
+    } else {
+      const m = page;
+      const days = monthDays(m, CAL_YEAR);
+      const ev = eventsText(days, m);
+      const lr = lunarRange(m, CAL_YEAR);
+      const mm = String(m).padStart(2, '0');
+      const BH = H * 0.27;
+      let head: ReactNode;
+      if (L === 'brush') {
+        const r = BH * 0.36, cx = pad + r + 8 * k, cy = BH * 0.52;
+        head = (
+          <>
+            {enso(cx, cy, r, 9 * k, p.ink)}
+            <text x={cx} y={cy + r * 0.34} textAnchor="middle" fontFamily='"Mansalva"' fontWeight={400} fontSize={r * 1.0} fill={p.accent}>{mm}</text>
+            <text x={cx + r + 26 * k} y={cy - 6 * k} fontFamily='"Mansalva"' fontWeight={400} fontSize={40 * k} fill={p.ink}>{`Tháng ${m}`}</text>
+            <text x={cx + r + 26 * k} y={cy + 22 * k} fontFamily={`"${BODY}"`} fontWeight={500} fontSize={fit(lr, W * 0.5, 12 * k, 0.5)} fill={p.sub}>{lr}</text>
+            <text x={W - pad} y={cy} textAnchor="end" fontFamily={`"${BODY}"`} fontWeight={700} fontSize={12 * k} fill={p.sub} letterSpacing={4 * k}>{`${yearName} · ${CAL_YEAR}`}</text>
+            <rect x={W - pad - 30 * k} y={cy + 14 * k} width={30 * k} height={30 * k} rx={3 * k} fill={p.sun} />
+          </>
+        );
+      } else if (L === 'tile') {
+        const th = BH * 0.34;
+        head = (
+          <>
+            <TileRow x0={-b} y0={-b} w={W + b * 2} h={th + b} key0="t" />
+            <text x={pad} y={th + BH * 0.42} fontFamily={disp} fontWeight={f.weight} fontSize={46 * k} fill={p.accent}>{`Tháng ${m}`}</text>
+            <text x={W - pad} y={th + BH * 0.3} textAnchor="end" fontFamily={`"${BODY}"`} fontWeight={700} fontSize={12 * k} fill={p.accent2} letterSpacing={4 * k}>{`${yearName} · ${CAL_YEAR}`}</text>
+            <text x={W - pad} y={th + BH * 0.46} textAnchor="end" fontFamily={`"${BODY}"`} fontWeight={500} fontSize={fit(lr, W * 0.45, 12 * k, 0.5)} fill={p.sub}>{lr}</text>
+          </>
+        );
+      } else if (L === 'retro') {
+        const R = BH * 0.62;
+        head = (
+          <>
+            {[0, 1, 2].map((i) => <rect key={i} x={-b} y={-b + i * 10 * k} width={W + b * 2} height={6 * k} fill={[p.accent, '#F2B33D', p.accent2][i]} />)}
+            {rainbow(W - pad - R, BH * 0.92, R)}
+            <text x={W - pad - R} y={BH * 0.88} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={R * 0.42} fill="#FFFFFF">{mm}</text>
+            <text x={pad} y={BH * 0.55} fontFamily={disp} fontWeight={f.weight} fontSize={fit(`THÁNG ${m}`, W * 0.5, 46 * k, 0.72)} fill={p.ink}>{`THÁNG ${m}`}</text>
+            <text x={pad} y={BH * 0.78} fontFamily={`"${BODY}"`} fontWeight={600} fontSize={fit(lr, W * 0.5, 12 * k, 0.5)} fill={p.accent}>{lr}</text>
+          </>
+        );
+      } else {
+        head = (
+          <>
+            <text x={pad - 4 * k} y={BH * 0.86} fontFamily={disp} fontWeight={f.weight} fontSize={BH * 0.82} fill={p.ink}>{mm}</text>
+            <text x={pad + BH * 1.15} y={BH * 0.5} fontFamily={`"${BODY}"`} fontWeight={700} fontSize={12 * k} fill={p.sub} letterSpacing={5 * k}>{`THÁNG ${m} · ${CAL_YEAR}`}</text>
+            <text x={pad + BH * 1.15} y={BH * 0.5 + 20 * k} fontFamily={`"${BODY}"`} fontWeight={500} fontSize={fit(lr, W * 0.5, 12 * k, 0.5)} fill={p.sub}>{lr}</text>
+            <circle cx={W - pad - 12 * k} cy={BH * 0.42} r={12 * k} fill={p.sun} />
+            <line x1={pad} y1={BH * 0.96} x2={W - pad} y2={BH * 0.96} stroke={p.ink} strokeWidth={1.5 * k} />
+          </>
+        );
+      }
+      body = (
+        <>
+          {bg}
+          {head}
+          <Grid x={pad} y={BH + pad * 0.5} w={W - pad * 2} h={stripY - BH - pad * 0.5 - 24 * k} month={m} p={p} disp={disp} k={k} />
+          <text x={W / 2} y={stripY - 8 * k} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={500} fontSize={fit(ev, W - pad * 2, 10.5 * k, 0.5)} fill={p.sub}>{ev}</text>
+          <Strip y={stripY} filled={false} />
+        </>
+      );
+    }
+  } else if (page === 0) {
     // ---------- BÌA ----------
     const bg = whiteBase ? p.paper : p.accent;
     const ink = whiteBase ? p.accent : p.onAccent;
@@ -851,6 +1034,8 @@ const TB = (layout: string, palette: string, font: string): CalTemplate => ({
 export const BLOC_TEMPLATES: CalTemplate[] = [
   TB('b-classic', 'tet', 'playfair'), TB('b-frame', 'tet', 'playfair'), TB('b-scene', 'peach', 'playfair'), TB('b-corp', 'navy', 'montserrat'),
   TB('b-classic', 'plum', 'bvp'), TB('b-frame', 'navy', 'playfair'), TB('b-scene', 'kraft', 'bvp'), TB('b-corp', 'white', 'bvp'),
+  TB('b-classic', 'jade', 'playfair'), TB('b-frame', 'noir', 'playfair'), TB('b-scene', 'lotus', 'playfair'), TB('b-corp', 'jade', 'montserrat'),
+  TB('b-frame', 'plum', 'playfair'), TB('b-corp', 'noir', 'bvp'),
 ];
 export const BLOC_FIELDS: CalField[] = [
   ...CAL_FIELDS,

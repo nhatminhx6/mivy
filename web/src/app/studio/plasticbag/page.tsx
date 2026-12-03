@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: PBSpec = { ...PB_TEMPLATES[0].spec, size: 'd30', faces: 2, back: 'same', bio: false };
 const SCENE_BG = 'linear-gradient(135deg,#E9ECEF 0%,#DADFE4 100%)';
 
@@ -59,6 +60,7 @@ export default function PlasticBagPage() {
     setSpec((s) => ({ ...s, ...t.spec, size: s.kind === t.spec.kind ? s.size : sizesOf(t.spec.kind)[1].id }));
     if (!edited) setData({ ...defaultPBData(), ...(t.data || {}) }); // khách chưa sửa chữ → nạp chữ mẫu đúng ngành
   };
+  useMauDeepLink(PB_TEMPLATES, pickTemplate);
   const setInkCount = (n: number) => setSpec((s) => {
     const inks = s.inks.slice(0, n);
     for (const i of PB_INKS) { if (inks.length >= n) break; if (!inks.includes(i.id) && !pbLowContrast(i.id, s.film)) inks.push(i.id); }

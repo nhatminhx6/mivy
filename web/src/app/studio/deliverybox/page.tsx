@@ -20,6 +20,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST = DB_TEMPLATES[0].spec;
 const FACE_FILE: Record<DBFace, string> = { back: 'mat-sau', left: 'hong-trai', right: 'hong-phai', top: 'nap' };
 
@@ -61,6 +62,7 @@ export default function DeliveryBoxPage() {
     setSpec((s) => ({ ...t.spec, size: s.size, box: s.box, scooter: s.scooter }));
     if (!dirty) setData(sampleData(t.spec.industry));
   };
+  useMauDeepLink(DB_TEMPLATES, pickTemplate);
   const setIndustry = (ind: DBIndustry) => { set({ industry: ind }); if (!dirty) setData(sampleData(ind)); };
 
   const run = async (key: string, fn: () => Promise<void>) => {

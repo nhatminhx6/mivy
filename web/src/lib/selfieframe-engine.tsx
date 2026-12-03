@@ -156,6 +156,20 @@ export const SF_TEMPLATES: SfTemplate[] = [
   T('grad-navy', 'Tốt nghiệp · nguyệt quế', 'grad', 'polaroid', 'rect', 'rect', 'laurel', 'navy', 'playfair'),
   T('grad-green', 'Tốt nghiệp · ô tròn', 'grad', 'center', 'circle', 'scallop', 'laurel', 'green', 'playfair'),
   T('baby-cloud', 'Thôi nôi · mây xanh', 'baby', 'center', 'heart', 'cloud', 'stars', 'baby', 'baloo', 'dancing'),
+  T('wed-arch', 'Cưới · vòm hoa ngà', 'wedding', 'polaroid', 'arch', 'scallop', 'flowers', 'ivory', 'playfair'),
+  T('wed-banner', 'Cưới · banner hồng', 'wedding', 'banner', 'rounded', 'rect', 'laurel', 'blush', 'playfair'),
+  T('wed-circle', 'Cưới · ô tròn đen trắng', 'wedding', 'center', 'circle', 'rect', 'laurel', 'mono', 'playfair'),
+  T('open-navy', 'Khai trương · navy', 'opening', 'banner', 'rect', 'rect', 'fireworks', 'navy', 'oswald', 'dancing'),
+  T('open-social', 'Khai trương · bài đăng', 'opening', 'social', 'rounded', 'rect', 'confetti', 'red', 'montserrat', 'dancing'),
+  T('bd-social', 'Sinh nhật · bài đăng hồng', 'birthday', 'social', 'rounded', 'rect', 'balloons', 'pastel', 'baloo', 'dancing'),
+  T('bd-heart', 'Sinh nhật · tim hồng', 'birthday', 'center', 'heart', 'scallop', 'confetti', 'blush', 'lobster', 'dancing'),
+  T('bd-neon', 'Sinh nhật · neon', 'birthday', 'banner', 'rounded', 'rect', 'stars', 'neon', 'montserrat'),
+  T('yep-red', 'YEP · đỏ pháo hoa', 'yep', 'polaroid', 'rect', 'rect', 'fireworks', 'red', 'oswald'),
+  T('yep-center', 'YEP · ô tròn navy', 'yep', 'center', 'circle', 'rect', 'stars', 'navy', 'playfair'),
+  T('grad-social', 'Tốt nghiệp · bài đăng', 'grad', 'social', 'rect', 'rect', 'laurel', 'green', 'montserrat'),
+  T('grad-banner', 'Tốt nghiệp · banner navy', 'grad', 'banner', 'rect', 'rect', 'stars', 'navy', 'oswald'),
+  T('baby-pink', 'Thôi nôi · hồng phấn', 'baby', 'polaroid', 'arch', 'cloud', 'balloons', 'pastel', 'baloo', 'dancing'),
+  T('baby-sunny', 'Thôi nôi · vàng nắng', 'baby', 'center', 'circle', 'scallop', 'stars', 'sunny', 'baloo', 'dancing'),
 ];
 export const defaultSfSpec = (): SfSpec => ({ ...SF_TEMPLATES[0].spec, size: '60x45' });
 

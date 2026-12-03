@@ -20,6 +20,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const T0 = SC_TEMPLATES[0];
 const FIRST: SCSpec = { ...T0.spec, size: 'a2', foil: false, sortBy: 'given' };
 const MM_PER_IN = 25.4;
@@ -67,6 +68,7 @@ export default function SeatingPage() {
     setSpec((s) => ({ ...s, ...t.spec }));
     if (!dirty) setData(defaultSCData(t.spec.kind));
   };
+  useMauDeepLink(SC_TEMPLATES, pickTemplate);
   const pickKind = (k: SCKind) => {
     const t = SC_TEMPLATES.find((x) => x.spec.kind === k)!;
     setSpec((s) => ({ ...s, ...t.spec }));

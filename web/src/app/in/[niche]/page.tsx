@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import { ogImageUrl } from '@/lib/studioSeo';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -51,11 +52,13 @@ export function generateMetadata({ params }: { params: { niche: string } }): Met
       siteName: 'Mivy',
       title: niche.metaTitle,
       description: niche.metaDescription,
+      images: [{ url: ogImageUrl(niche.product, niche.tagline), width: 1200, height: 630, alt: niche.h1 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: niche.metaTitle,
       description: niche.metaDescription,
+      images: [ogImageUrl(niche.product, niche.tagline)],
     },
   };
 }

@@ -71,11 +71,14 @@ test('Huy hiệu cài áo: mọi mẫu × khổ, hàng loạt tên, file in–c�
   await sizes.nth(1).click();
   for (let i = 0; i < nT; i++) {
     await tpls.nth(i).click();
+    // loại bố cục lấy theo mã mẫu (không đoán theo vị trí — thêm mẫu sẽ lệch)
+    const lay = ((await tpls.nth(i).getAttribute('data-mau')) || '').split('-')[0];
+    const isPhoto = lay === 'photo', isNameLay = lay === 'name' || lay === 'photo';
     for (const k of ['top', 'title', 'sub', 'bottom']) {
       const f = page.getByTestId(`pin-field-${k}`);
       // ô "title" là nhãn ngắn (vai trò / năm / viết tắt) — riêng bảng tên & ảnh thì title là tên người
-      const isName = (k === 'sub' && i !== 7) || (k === 'title' && i >= nT - 2);
-      const v = k === 'sub' && i === 7 ? 'Kỷ niệm 5 năm yêu nhau · 14.02.2027' : isName ? 'Nguyễn Hoàng Gia Khánh Phương' : k === 'title' ? (i === 7 ? 'Quốc Bảo & Thu Hà' : 'BAN TỔ CHỨC') : 'CÂU LẠC BỘ NHIẾP ẢNH TRẺ THÀNH PHỐ HỒ CHÍ MINH 2027';
+      const isName = (k === 'sub' && !isPhoto) || (k === 'title' && isNameLay && !isPhoto);
+      const v = k === 'sub' && isPhoto ? 'Kỷ niệm 5 năm yêu nhau · 14.02.2027' : isName ? 'Nguyễn Hoàng Gia Khánh Phương' : k === 'title' ? (isPhoto ? 'Quốc Bảo & Thu Hà' : 'BAN TỔ CHỨC') : 'CÂU LẠC BỘ NHIẾP ẢNH TRẺ THÀNH PHỐ HỒ CHÍ MINH 2027';
       if (await f.count()) await f.fill(v);
     }
     await page.waitForTimeout(60);
@@ -87,7 +90,7 @@ test('Huy hiệu cài áo: mọi mẫu × khổ, hàng loạt tên, file in–c�
   await page.reload();
   await expect(tpls.first()).toBeVisible({ timeout: 90_000 });
   await page.getByTestId('tab-flat').click();
-  await tpls.nth(7).click();
+  await page.locator('[data-testid="pin-tpl"][data-mau="photo-pink"]').click();
   const png1 = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAGElEQVR4nGP4z8DwH4QZiBgEG1gAAAZ/A/1H3m9jAAAAAElFTkSuQmCC', 'base64');
   await page.getByTestId('pin-photo').setInputFiles({ name: 'anh.png', mimeType: 'image/png', buffer: png1 });
   await expect(page.locator('[data-testid="pin-preview"] svg image')).toHaveCount(1, { timeout: 10_000 });

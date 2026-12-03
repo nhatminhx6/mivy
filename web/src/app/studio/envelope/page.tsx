@@ -7,7 +7,7 @@ import { Download, FileDown, Loader2 } from 'lucide-react';
 import {
   ENV_FIELDS, ENV_FONTS, ENV_FONT_CSS, ENV_KINDS, ENV_BLEED_MM, FLAP_SHAPES,
   EnvelopeDieline, EnvelopeFace, defaultEnvData, defaultEnvSpec, envGeom, envNetMm, envPalettes, envSize, envSizesFor,
-  envTemplates, swatch2Of, swatchOf, useEnvFonts, type EnvData, type EnvKind, type EnvSpec,
+  envTemplates, LX_STYLES, swatch2Of, swatchOf, useEnvFonts, type EnvData, type EnvKind, type EnvSpec,
 } from '@/lib/envelope-engine';
 import { svgFileBlob, svgToPrintPdf } from '@/lib/svg-export';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
@@ -37,7 +37,9 @@ export default function EnvelopePage() {
   const sz = envSize(spec.size);
   const g = envGeom(spec);
   const net = envNetMm(g);
-  const templates = envTemplates(kind);
+  const [style, setStyle] = useState('all');
+  const styleLayouts = LX_STYLES.find((x) => x.id === style)?.layouts;
+  const templates = envTemplates(kind).filter((t) => kind !== 'lixi' || !styleLayouts || styleLayouts.includes(t.spec.layout));
   const base = lixi ? 'li-xi' : 'phong-bi';
   const slug = slugify(`${base}-${data.brand || ''}`, base);
 
@@ -96,6 +98,14 @@ export default function EnvelopePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${templates.length})`}>
+              {lixi && (
+                <div className="flex flex-wrap gap-1.5 mb-3" data-testid="env-styles">
+                  {[{ id: 'all', name: 'Tất cả' }, ...LX_STYLES].map((x) => (
+                    <button key={x.id} type="button" onClick={() => setStyle(x.id)}
+                      className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${style === x.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{x.name}</button>
+                  ))}
+                </div>
+              )}
               <div className={`grid gap-2.5 ${lixi ? 'grid-cols-3 sm:grid-cols-4 xl:grid-cols-6' : 'grid-cols-2 sm:grid-cols-3'}`}>
                 {templates.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette;

@@ -63,7 +63,7 @@ export function useMBDFonts(): boolean {
 }
 
 // ---------- phong cách + bảng màu ----------
-export type MBDKind = 'chalk' | 'modern' | 'wood' | 'neon' | 'kraft';
+export type MBDKind = 'chalk' | 'modern' | 'wood' | 'neon' | 'kraft' | 'retro' | 'tile';
 export interface MBDPalette {
   id: string; name: string; kind: MBDKind;
   bg: string; bg2: string; paper?: string; ink: string; sub: string; acc: string; acc2: string; onAcc: string;
@@ -78,10 +78,18 @@ export const MBD_PALETTES: MBDPalette[] = [
   { id: 'wood-walnut', name: 'Gỗ óc chó & kem', kind: 'wood', bg: '#6E4C34', bg2: '#5A3D29', paper: '#FBF6EC', ink: '#2A2018', sub: '#77685B', acc: '#B5651D', acc2: '#2F5D50', onAcc: '#FFFFFF' },
   { id: 'neon-violet', name: 'Neon tím hồng', kind: 'neon', bg: '#16121F', bg2: '#1F1A2D', ink: '#FDF6FF', sub: '#B9AFCF', acc: '#FF4FD8', acc2: '#4FF0FF', onAcc: '#16121F' },
   { id: 'neon-cyan', name: 'Neon xanh cam', kind: 'neon', bg: '#0E1518', bg2: '#152328', ink: '#F1FFFE', sub: '#A8C4C6', acc: '#3DF5E0', acc2: '#FFB547', onAcc: '#0E1518' },
+  { id: 'chalk-brown', name: 'Bảng phấn nâu', kind: 'chalk', bg: '#3A2E27', bg2: '#2F251F', ink: '#F6EFE3', sub: '#D3C3AE', acc: '#F4B860', acc2: '#B8D8A8', onAcc: '#3A2E27' },
+  { id: 'modern-navy', name: 'Hiện đại navy', kind: 'modern', bg: '#F5F7FB', bg2: '#DDE5F2', ink: '#14213D', sub: '#56627A', acc: '#1F3A6E', acc2: '#E3A21A', onAcc: '#FFFFFF' },
+  { id: 'modern-pink', name: 'Hiện đại hồng', kind: 'modern', bg: '#FFF6F8', bg2: '#FCE1E8', ink: '#3A1622', sub: '#86606C', acc: '#D6336C', acc2: '#7A4FD1', onAcc: '#FFFFFF' },
+  { id: 'neon-red', name: 'Neon đỏ vàng', kind: 'neon', bg: '#170F10', bg2: '#241617', ink: '#FFF5F2', sub: '#CDB3AE', acc: '#FF4D5E', acc2: '#FFD23F', onAcc: '#170F10' },
+  { id: 'retro-diner', name: 'Retro diner đỏ', kind: 'retro', bg: '#FFF6E5', bg2: '#F3E3C3', ink: '#1E1B18', sub: '#6B5B4B', acc: '#D7263D', acc2: '#1B998B', onAcc: '#FFFFFF' },
+  { id: 'retro-mint', name: 'Retro diner bạc hà', kind: 'retro', bg: '#F2FBF7', bg2: '#CDEFE3', ink: '#1F2A2E', sub: '#54656B', acc: '#1B998B', acc2: '#F46036', onAcc: '#FFFFFF' },
+  { id: 'tile-blue', name: 'Gạch bông xanh', kind: 'tile', bg: '#FBF7EE', bg2: '#E4ECF2', ink: '#1F3550', sub: '#56677A', acc: '#2F5D8A', acc2: '#C98B5A', onAcc: '#FFFFFF' },
+  { id: 'tile-red', name: 'Gạch bông đỏ gạch', kind: 'tile', bg: '#FBF5EA', bg2: '#F1E0CC', ink: '#3A1A12', sub: '#7A5A4C', acc: '#A4302A', acc2: '#2E6B5A', onAcc: '#FFF6E9' },
   { id: 'kraft', name: 'Giấy kraft', kind: 'kraft', bg: '#C9A273', bg2: '#B88E5E', ink: '#3A2414', sub: '#674630', acc: '#8E2F1F', acc2: '#2F4F3A', onAcc: '#F4E6D0' },
 ];
 export const mbdPalette = (id: string) => MBD_PALETTES.find((p) => p.id === id) || MBD_PALETTES[0];
-const DARK: Record<MBDKind, boolean> = { chalk: true, modern: false, wood: false, neon: true, kraft: false };
+const DARK: Record<MBDKind, boolean> = { chalk: true, modern: false, wood: false, neon: true, kraft: false, retro: false, tile: false };
 
 export type MBDIndustry = 'cafe' | 'trasua' | 'banhmi' | 'com';
 export const MBD_INDUSTRIES: { id: MBDIndustry; name: string }[] = [
@@ -103,6 +111,26 @@ export const MBD_TEMPLATES: MBDTemplate[] = [
   { id: 't8', name: 'Neon xanh · Cà phê', spec: { palette: 'neon-cyan', font: 'oswald', industry: 'cafe', leader: false } },
   { id: 't9', name: 'Gỗ óc chó · Bánh mì', spec: { palette: 'wood-walnut', font: 'oswald', industry: 'banhmi', leader: true } },
   { id: 't10', name: 'Hiện đại xanh · Cà phê', spec: { palette: 'modern-teal', font: 'montserrat', industry: 'cafe', leader: false } },
+  { id: 't11', name: 'Phấn nâu · Bánh mì', spec: { palette: 'chalk-brown', font: 'dancing', industry: 'banhmi', leader: true } },
+  { id: 't12', name: 'Phấn đen · Cơm tấm', spec: { palette: 'chalk-slate', font: 'oswald', industry: 'com', leader: true } },
+  { id: 't13', name: 'Phấn xanh · Cà phê', spec: { palette: 'chalk-green', font: 'playfair', industry: 'cafe', leader: true } },
+  { id: 't14', name: 'Hiện đại navy · Cà phê', spec: { palette: 'modern-navy', font: 'montserrat', industry: 'cafe', leader: false } },
+  { id: 't15', name: 'Hiện đại hồng · Trà sữa', spec: { palette: 'modern-pink', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 't16', name: 'Hiện đại cam · Bánh mì', spec: { palette: 'modern-orange', font: 'oswald', industry: 'banhmi', leader: true } },
+  { id: 't17', name: 'Hiện đại xanh · Cơm', spec: { palette: 'modern-teal', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 't18', name: 'Gỗ sồi · Trà sữa', spec: { palette: 'wood-oak', font: 'lobster', industry: 'trasua', leader: true } },
+  { id: 't19', name: 'Gỗ óc chó · Cơm tấm', spec: { palette: 'wood-walnut', font: 'playfair', industry: 'com', leader: true } },
+  { id: 't20', name: 'Neon đỏ · Bánh mì', spec: { palette: 'neon-red', font: 'oswald', industry: 'banhmi', leader: false } },
+  { id: 't21', name: 'Neon tím · Cà phê', spec: { palette: 'neon-violet', font: 'montserrat', industry: 'cafe', leader: false } },
+  { id: 't22', name: 'Neon xanh · Trà sữa', spec: { palette: 'neon-cyan', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 't23', name: 'Kraft · Cà phê', spec: { palette: 'kraft', font: 'playfair', industry: 'cafe', leader: true } },
+  { id: 't24', name: 'Kraft · Cơm', spec: { palette: 'kraft', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 't25', name: 'Retro diner · Bánh mì', spec: { palette: 'retro-diner', font: 'lobster', industry: 'banhmi', leader: true } },
+  { id: 't26', name: 'Retro bạc hà · Trà sữa', spec: { palette: 'retro-mint', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 't27', name: 'Retro diner · Cà phê', spec: { palette: 'retro-diner', font: 'oswald', industry: 'cafe', leader: true } },
+  { id: 't28', name: 'Gạch bông · Cơm tấm', spec: { palette: 'tile-red', font: 'playfair', industry: 'com', leader: true } },
+  { id: 't29', name: 'Gạch bông · Cà phê', spec: { palette: 'tile-blue', font: 'playfair', industry: 'cafe', leader: true } },
+  { id: 't30', name: 'Gạch bông · Bánh mì', spec: { palette: 'tile-blue', font: 'oswald', industry: 'banhmi', leader: true } },
 ];
 export const MBD_FIRST: MBDSpec = { ...MBD_TEMPLATES[0].spec, size: '60x80', panels: 3, material: 'alu', price: 'k' };
 
@@ -617,6 +645,52 @@ function Background({ k, model, pal, idp, b }: { k: number; model: BoardModel; p
     return <g>{base}{bricks}<rect x={box.x} y={box.y} width={box.w} height={box.h} fill={`url(#${idp}vig)`} />
       <rect x={inset} y={inset} width={W - inset * 2} height={H - inset * 2} rx={18} fill="none" stroke={k % 2 ? pal.acc2 : pal.acc} strokeWidth={4} filter={`url(#${idp}glow)`} /></g>;
   }
+  if (pal.kind === 'retro') {
+    const cs = pad * 0.24, rows = 2;
+    const checks: ReactNode[] = [];
+    for (let r = 0; r < rows; r++) for (let i = 0; i * cs < box.w + cs; i++) if ((i + r) % 2 === 0) checks.push(<rect key={`${r}-${i}`} x={box.x + i * cs} y={bandH + r * cs} width={cs} height={cs} fill={pal.ink} />);
+    // viền caro dọc 2 bên (trong vùng lề, không chạm chữ)
+    for (let r = 0; bandH + rows * cs + r * cs < H - footH; r++) for (let i = 0; i < 2; i++) for (const side of [0, 1]) {
+      if ((i + r) % 2) continue;
+      const x = side ? W - pad * 0.5 + i * cs : box.x + (pad * 0.5 + b) - (2 - i) * cs;
+      checks.push(<rect key={`v${side}-${r}-${i}`} x={x} y={bandH + rows * cs + r * cs} width={cs} height={Math.min(cs, H - footH - (bandH + rows * cs + r * cs))} fill={pal.acc} fillOpacity={0.85} />);
+    }
+    const star = (x: number, y: number, r: number, col: string, key: string) => <path key={key} d={Array.from({ length: 16 }, (_, i) => { const a = (i / 16) * Math.PI * 2 - Math.PI / 2, rr = i % 2 ? r * 0.38 : r; return `${i ? 'L' : 'M'}${(x + Math.cos(a) * rr).toFixed(1)} ${(y + Math.sin(a) * rr).toFixed(1)}`; }).join(' ') + 'Z'} fill={col} />;
+    return <g>{base}
+      <rect x={box.x} y={box.y} width={box.w} height={bandH + b} fill={pal.acc} />
+      {checks}
+      <rect x={box.x} y={H - footH} width={box.w} height={footH + b} fill={pal.ink} />
+      <rect x={box.x} y={H - footH - pad * 0.15} width={box.w} height={pad * 0.15} fill={pal.acc2} />
+      {star(pad * 0.5, bandH * 0.5, pad * 0.32, pal.acc2, 's1')}
+      {star(W - pad * 0.5, bandH * 0.5, pad * 0.32, pal.acc2, 's2')}
+    </g>;
+  }
+  if (pal.kind === 'tile') {
+    const ts = pad * 0.6;
+    const tile = (x: number, y: number, key: string) => (
+      <g key={key}>
+        <rect x={x} y={y} width={ts} height={ts} fill={pal.bg2} />
+        {[[x, y], [x + ts, y], [x, y + ts], [x + ts, y + ts]].map(([qx, qy], i) => <circle key={i} cx={qx} cy={qy} r={ts * 0.3} fill={pal.acc} />)}
+        {[[x, y], [x + ts, y], [x, y + ts], [x + ts, y + ts]].map(([qx, qy], i) => <circle key={`i${i}`} cx={qx} cy={qy} r={ts * 0.17} fill={pal.bg} />)}
+        {[45, 135, 225, 315].map((r) => <ellipse key={r} cx={x + ts / 2} cy={y + ts / 2 - ts * 0.19} rx={ts * 0.08} ry={ts * 0.19} fill={pal.acc2} transform={`rotate(${r} ${x + ts / 2} ${y + ts / 2})`} />)}
+        <circle cx={x + ts / 2} cy={y + ts / 2} r={ts * 0.07} fill={pal.acc} />
+      </g>
+    );
+    const strip: ReactNode[] = [];
+    for (let i = 0; box.x + i * ts < W + b; i++) strip.push(tile(box.x + i * ts, bandH, `t${i}`));
+    const sw = pad * 0.5;
+    const inset = pad * 0.45;
+    return <g>{base}
+      <rect x={box.x} y={box.y} width={box.w} height={bandH + b} fill={pal.acc} />
+      <clipPath id={`${idp}tl`}><rect x={box.x} y={bandH} width={box.w} height={ts * 0.5} /></clipPath>
+      <g clipPath={`url(#${idp}tl)`}>{strip}</g>
+      <clipPath id={`${idp}ts`}><rect x={box.x} y={bandH} width={sw + b} height={H - footH - bandH} /><rect x={W - sw} y={bandH} width={sw + b} height={H - footH - bandH} /></clipPath>
+      <g clipPath={`url(#${idp}ts)`}>{Array.from({ length: Math.ceil((H - footH - bandH) / ts) + 1 }, (_, j) => [tile(box.x + sw + b - ts, bandH + j * ts, `L${j}`), tile(W - sw, bandH + j * ts, `R${j}`)])}</g>
+      <rect x={box.x} y={bandH + ts * 0.5} width={box.w} height={pad * 0.06} fill={pal.acc} />
+      <rect x={box.x} y={H - footH} width={box.w} height={footH + b} fill={pal.acc} />
+      <rect x={sw + pad * 0.1} y={bandH + ts * 0.5 + pad * 0.12} width={W - (sw + pad * 0.1) * 2} height={H - footH - bandH - ts * 0.5 - pad * 0.3} rx={2} fill="none" stroke={pal.acc} strokeOpacity={0.45} strokeWidth={pad * 0.03} />
+    </g>;
+  }
   // kraft
   const dots = Array.from({ length: 900 }, (_, i) => <circle key={i} cx={rnd() * W} cy={rnd() * H} r={0.4 + rnd() * 1.3} fill={rnd() > 0.5 ? '#5A3A1C' : '#F3DDB8'} fillOpacity={0.08 + rnd() * 0.12} />);
   const fibres = Array.from({ length: 60 }, (_, i) => { const x0 = rnd() * W, y0 = rnd() * H; return <path key={i} d={`M${x0} ${y0} q${8 + rnd() * 12} ${(rnd() - 0.5) * 8} ${18 + rnd() * 20} ${(rnd() - 0.5) * 6}`} fill="none" stroke="#7A5530" strokeOpacity={0.12} strokeWidth={0.8} />; });
@@ -640,12 +714,15 @@ function bandColors(pal: MBDPalette) {
     case 'wood': return { ink: '#FFF8EC', sub: '#F1E0C8' };
     case 'kraft': return { ink: pal.onAcc, sub: shade(pal.bg, 0.25) };
     case 'neon': return { ink: pal.acc, sub: pal.sub };
+    case 'retro': case 'tile': return { ink: pal.onAcc, sub: shade(pal.acc, 0.7) };
     default: return { ink: pal.ink, sub: pal.sub };
   }
 }
 function footColors(pal: MBDPalette) {
   if (pal.kind === 'modern') return { ink: '#FFFFFF', sub: shade(pal.ink, 0.7) };
   if (pal.kind === 'wood') return { ink: '#FFF8EC', sub: '#F1E0C8' };
+  if (pal.kind === 'retro') return { ink: '#FFFFFF', sub: shade(pal.ink, 0.7) };
+  if (pal.kind === 'tile') return { ink: pal.onAcc, sub: shade(pal.acc, 0.7) };
   return { ink: pal.ink, sub: pal.sub };
 }
 

@@ -5,7 +5,8 @@ import path from 'path';
 // QC Tem kệ · wobbler · shelf strip · tem giá · bảng treo: mọi mẫu chữ nằm trong hình bế, không đè nhau, đủ lớn;
 // tem giá tự tính % giảm + số tờ đúng; file in–cắt có CutContour, chữ đã outline; 3D dựng được; không lỗi trang.
 const OUT = process.env.QC_OUT || path.join(__dirname, '..', 'test-results', 'shelftalker');
-const TPLS = ['wob-sale', 'wob-arrow', 'wob-pharma', 'wob-baby', 'wob-beauty', 'strip-sale', 'strip-elec', 'strip-pharma', 'tag-shock', 'tag-pharma', 'dan-sale', 'dan-baby', 'dan-elec'];
+const TPLS = ['wob-sale', 'wob-arrow', 'wob-pharma', 'wob-baby', 'wob-beauty', 'strip-sale', 'strip-elec', 'strip-pharma', 'tag-shock', 'tag-pharma', 'dan-sale', 'dan-baby', 'dan-elec',
+  'wob-chalk', 'strip-chalk', 'dan-chalk', 'wob-kraft', 'tag-kraft', 'dan-kraft', 'wob-retro', 'strip-retro', 'dan-retro', 'wob-tile', 'tag-tile', 'dan-tile'];
 
 async function audit(page: Page, label: string) {
   const r = await page.evaluate(() => {

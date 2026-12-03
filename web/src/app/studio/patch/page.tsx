@@ -85,7 +85,7 @@ export default function PatchPage() {
   };
   const pickTpl = (t: PtTemplate) => {
     setData(dataFor(t)); setTplId(t.id);
-    setSpec((s) => ({ ...s, ...t.spec }));
+    setSpec((s) => ({ ...s, border: 'merrow', ...t.spec }));
   };
   const setLayout = (l: PtLayout) => {
     const oldS = PT_SAMPLES[spec.layout], next = { ...PT_SAMPLES[l] };

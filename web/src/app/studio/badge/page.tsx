@@ -5,7 +5,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2, Users } from 'lucide-react';
 import {
-  BD_BLEED_MM, BD_FIELDS, BD_FONTS, BD_FONT_CSS, BD_PALETTES, BD_SIZES, BD_TEMPLATES, BadgeSvg, LANYARD_LEN_MM, LanyardSvg,
+  BD_BLEED_MM, BD_FIELDS, BD_FONTS, BD_FONT_CSS, BD_PALETTES, BD_SIZES, BD_TEMPLATES, BD_STYLES, BadgeSvg, LANYARD_LEN_MM, LanyardSvg,
   bdSize, defaultBDData, lanyardPeriodMm, parsePeople, roleOf, slotOf, useBDFonts, type BDData, type BDKind, type BDSpec, type Person,
 } from '@/lib/badge-engine';
 import { selfContainedSvg, svgToCanvas, svgToJpeg, svgToSizedPdf, svgsToPrintPdf } from '@/lib/svg-export';
@@ -46,6 +46,7 @@ export default function BadgePage() {
   const [sel, setSel] = useState(0);
   const [busy, setBusy] = useState('');
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [bdStyle, setBdStyle] = useState('all');
   const frontRef = useRef<HTMLDivElement | null>(null);
   const texFrontRef = useRef<HTMLDivElement | null>(null);
   const texBackRef = useRef<HTMLDivElement | null>(null);
@@ -136,7 +137,7 @@ export default function BadgePage() {
   const pickPhoto = (i: number) => { photoFor.current = i; photoInput.current?.click(); };
 
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
-  const tpls = BD_TEMPLATES.filter((t) => t.kind === spec.kind);
+  const tpls = BD_TEMPLATES.filter((t) => t.kind === spec.kind && (bdStyle === 'all' || BD_STYLES.find((x) => x.id === bdStyle)!.layouts.includes(t.spec.layout)));
   const fields = BD_FIELDS.filter((f) => f.kinds.includes(spec.kind));
   const ratio = `${sz.wMm} / ${sz.hMm}`;
   const kindName = spec.kind === 'event' ? 'Thẻ sự kiện' : 'Thẻ nhân viên';
@@ -159,6 +160,11 @@ export default function BadgePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${tpls.length})`}>
+              {spec.kind === 'staff' && (
+                <div className="flex flex-wrap gap-1.5 mb-3" data-testid="bd-styles">
+                  {[{ id: 'all', name: 'Tất cả' }, ...BD_STYLES].map((x) => <button key={x.id} type="button" onClick={() => setBdStyle(x.id)} className={chip(bdStyle === x.id)}>{x.name}</button>)}
+                </div>
+              )}
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-2.5">
                 {tpls.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette;

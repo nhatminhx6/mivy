@@ -55,6 +55,9 @@ export const PB_PALETTES: PBPalette[] = [
   { id: 'navy', name: 'Navy vàng', page: '#F7F6F2', ink: '#17233B', sub: '#5D6B82', accent: '#B8913A', cover: '#1C2B4A', coverInk: '#E9CF8E' },
   { id: 'mint', name: 'Bạc hà', page: '#F4FBF7', ink: '#1F3D33', sub: '#5E7E72', accent: '#3FA37A', cover: '#CFEBDD', coverInk: '#1F3D33' },
   { id: 'terracotta', name: 'Đất nung', page: '#FBF5EF', ink: '#3D2418', sub: '#8C6650', accent: '#C0653E', cover: '#B4553A', coverInk: '#FFF1E6' },
+  { id: 'sage', name: 'Xanh xô thơm', page: '#F7F9F4', ink: '#2F3A2C', sub: '#6F7D69', accent: '#7C9A6E', cover: '#DCE5D3', coverInk: '#34452F' },
+  { id: 'wine', name: 'Đỏ rượu vang', page: '#FCF7F5', ink: '#3A1F24', sub: '#8A6A6F', accent: '#8E2F3F', cover: '#6E1F2E', coverInk: '#F6E6D8' },
+  { id: 'sand', name: 'Cát biển', page: '#FCF9F3', ink: '#3B3326', sub: '#8B7D66', accent: '#D08C3E', cover: '#E9DCC3', coverInk: '#4B3B22' },
 ];
 export const pbPalette = (id: string) => PB_PALETTES.find((p) => p.id === id) || PB_PALETTES[0];
 
@@ -81,6 +84,20 @@ export const PB_TEMPLATES: PBTemplate[] = [
   { id: 'ky-yeu-pastel', name: 'Kỷ yếu · bạc hà', spec: { theme: 'yearbook', palette: 'mint', font: 'bvp', cover: 'class', sample: 'yearbook' } },
   { id: 'cong-ty', name: 'Kỷ niệm công ty', spec: { theme: 'company', palette: 'navy', font: 'bvp', cover: 'full', sample: 'company' } },
   { id: 'toi-gian', name: 'Tối giản đen trắng', spec: { theme: 'family', palette: 'mono', font: 'cormorant', cover: 'linen', sample: 'family' } },
+  { id: 'cuoi-vang', name: 'Cưới · đỏ rượu vang', spec: { theme: 'wedding', palette: 'wine', font: 'playfair', cover: 'full', sample: 'wedding' } },
+  { id: 'cuoi-xo-thom', name: 'Cưới · xanh xô thơm', spec: { theme: 'wedding', palette: 'sage', font: 'greatvibes', cover: 'linen', sample: 'wedding' } },
+  { id: 'cuoi-hong', name: 'Cưới · hồng phấn', spec: { theme: 'wedding', palette: 'blush', font: 'cormorant', cover: 'window', sample: 'wedding' } },
+  { id: 'em-be-hong', name: 'Em bé · hồng phấn', spec: { theme: 'family', palette: 'blush', font: 'dancing', cover: 'full', sample: 'baby' } },
+  { id: 'em-be-xo', name: 'Em bé · xô thơm', spec: { theme: 'family', palette: 'sage', font: 'cormorant', cover: 'linen', sample: 'baby' } },
+  { id: 'gia-dinh-nga', name: 'Gia đình · ngà', spec: { theme: 'family', palette: 'ivory', font: 'playfair', cover: 'window', sample: 'family' } },
+  { id: 'du-lich-bien', name: 'Du lịch · biển cát', spec: { theme: 'travel', palette: 'sand', font: 'montserrat', cover: 'window', sample: 'travel' } },
+  { id: 'du-lich-den', name: 'Du lịch · đen trắng', spec: { theme: 'travel', palette: 'mono', font: 'bvp', cover: 'full', sample: 'travel' } },
+  { id: 'du-lich-xanh', name: 'Du lịch · xanh trời', spec: { theme: 'travel', palette: 'sky', font: 'dancing', cover: 'full', sample: 'travel' } },
+  { id: 'ky-yeu-vang', name: 'Kỷ yếu · đỏ rượu vang', spec: { theme: 'yearbook', palette: 'wine', font: 'playfair', cover: 'class', sample: 'yearbook' } },
+  { id: 'ky-yeu-den', name: 'Kỷ yếu · đen trắng', spec: { theme: 'yearbook', palette: 'mono', font: 'montserrat', cover: 'class', sample: 'yearbook' } },
+  { id: 'cong-ty-den', name: 'Công ty · đen trắng', spec: { theme: 'company', palette: 'mono', font: 'montserrat', cover: 'full', sample: 'company' } },
+  { id: 'cong-ty-dat', name: 'Công ty · đất nung', spec: { theme: 'company', palette: 'terracotta', font: 'playfair', cover: 'linen', sample: 'company' } },
+  { id: 'cong-ty-xanh', name: 'Công ty · xanh ngọc', spec: { theme: 'company', palette: 'teal', font: 'bvp', cover: 'window', sample: 'company' } },
 ];
 
 // ---------- nội dung ----------

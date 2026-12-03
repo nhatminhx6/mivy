@@ -1,0 +1,187 @@
+  ▲ Next.js 14.2.35
+  - Environments: .env.local
+  - Experiments (use with caution):
+    · proxyTimeout
+
+   Creating an optimized production build ...
+ ⚠ Compiled with warnings
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+   Linting and checking validity of types ...
+
+   We detected TypeScript in your project and reconfigured your tsconfig.json file for you. Strict-mode is set to false by default.
+   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+   	- include was updated to add '.next-seo/types/**/*.ts'
+
+   Collecting page data ...
+   Generating static pages (0/148) ...
+   Generating static pages (37/148) 
+   Generating static pages (74/148) 
+   Generating static pages (111/148) 
+ ✓ Generating static pages (148/148)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                Size     First Load JS
+┌ ○ /                                      1.32 kB         106 kB
+├ ○ /_not-found                            881 B          90.5 kB
+├ ○ /huong-dan                             469 B          98.8 kB
+├ ● /huong-dan/[slug]                      469 B          98.8 kB
+├   ├ /huong-dan/file-in-chuan-la-gi
+├   ├ /huong-dan/bleed-tran-le-la-gi
+├   ├ /huong-dan/cmyk-va-rgb-khi-in
+├   └ [+3 more paths]
+├ ○ /in                                    12.9 kB         111 kB
+├ ● /in/[niche]                            469 B          98.8 kB
+├   ├ /in/tem-nuoc-hoa
+├   ├ /in/tem-nhan-fnb
+├   ├ /in/thiep-tat-nien
+├   └ [+10 more paths]
+├ ○ /lab                                   3.59 kB         102 kB
+├ ○ /login                                 5.07 kB         103 kB
+├ ○ /pricing                               4 kB            102 kB
+├ ○ /review                                4.83 kB         148 kB
+├ ○ /robots.txt                            0 B                0 B
+├ ○ /sitemap.xml                           0 B                0 B
+├ ○ /studio                                143 B          89.7 kB
+├ ○ /studio/acrylicstand                   13.5 kB         185 kB
+├ ○ /studio/admin                          6.04 kB         101 kB
+├ ○ /studio/aframe                         16.6 kB         164 kB
+├ ○ /studio/apron                          16.1 kB         175 kB
+├ ○ /studio/awning                         16.1 kB         158 kB
+├ ○ /studio/badge                          14.8 kB         173 kB
+├ ○ /studio/banner                         19.4 kB         161 kB
+├ ○ /studio/booklet                        24.9 kB         183 kB
+├ ○ /studio/bookmark                       17.7 kB         165 kB
+├ ○ /studio/brand                          3.91 kB         380 kB
+├ ○ /studio/brand-assets                   6.67 kB         143 kB
+├ ○ /studio/brandpack                      9.41 kB         355 kB
+├ ○ /studio/brochure                       19.1 kB         178 kB
+├ ○ /studio/cakebox                        23.4 kB         165 kB
+├ ○ /studio/calendar                       27.9 kB         170 kB
+├ ○ /studio/canvas                         6.55 kB         160 kB
+├ ○ /studio/cap                            19.2 kB         161 kB
+├ ○ /studio/cardecal                       12.7 kB         166 kB
+├ ○ /studio/cards                          4.42 kB         162 kB
+├ ○ /studio/cardvisit                      10.6 kB         152 kB
+├ ○ /studio/carton                         17.6 kB         165 kB
+├ ○ /studio/certificate                    22.5 kB         164 kB
+├ ○ /studio/clock                          12.6 kB         166 kB
+├ ○ /studio/coaster                        15.6 kB         171 kB
+├ ○ /studio/cup                            14.6 kB         173 kB
+├ ○ /studio/cupcarrier                     11.4 kB         172 kB
+├ ○ /studio/cv                             14.4 kB         132 kB
+├ ○ /studio/deliverybox                    12.8 kB         168 kB
+├ ○ /studio/doormat                        16.6 kB         166 kB
+├ ○ /studio/drafts                         2.37 kB         101 kB
+├ ○ /studio/drawstring                     14.9 kB         174 kB
+├ ○ /studio/envelope                       17.3 kB         159 kB
+├ ○ /studio/fan                            17.1 kB         173 kB
+├ ○ /studio/favorbox                       21.5 kB         163 kB
+├ ○ /studio/flag                           18.7 kB         160 kB
+├ ○ /studio/flyer                          4.77 kB         163 kB
+├ ○ /studio/foodbag                        19.9 kB         169 kB
+├ ○ /studio/foodbox                        19.4 kB         161 kB
+├ ○ /studio/giftwrap                       15.6 kB         165 kB
+├ ○ /studio/greeting                       24.2 kB         166 kB
+├ ○ /studio/hangtag                        15.8 kB         188 kB
+├ ○ /studio/hashtag                        6.39 kB         172 kB
+├ ○ /studio/helmet                         17.3 kB         166 kB
+├ ○ /studio/infographic                    16.5 kB         132 kB
+├ ○ /studio/invitation                     20.4 kB         168 kB
+├ ○ /studio/keychain                       281 B           172 kB
+├ ○ /studio/label                          5.82 kB         183 kB
+├ ○ /studio/lightbox                       17.4 kB         167 kB
+├ ○ /studio/logo                           193 B           377 kB
+├ ○ /studio/luggagetag                     16.5 kB         175 kB
+├ ○ /studio/magnet                         14.5 kB         162 kB
+├ ○ /studio/marketing                      39.1 kB         339 kB
+├ ○ /studio/marketing/review               6.42 kB         124 kB
+├ ○ /studio/marketing/review/persistence   10.9 kB         141 kB
+├ ○ /studio/marketing/review/story-source  7.96 kB         126 kB
+├ ○ /studio/menuboard                      19.3 kB         193 kB
+├ ○ /studio/menubook                       7.33 kB         180 kB
+├ ○ /studio/mooncakebox                    9.49 kB         157 kB
+├ ○ /studio/mousepad                       20.5 kB         315 kB
+├ ○ /studio/mug                            18.2 kB         160 kB
+├ ○ /studio/namelabel                      16.5 kB         166 kB
+├ ○ /studio/nametag                        17.7 kB         175 kB
+├ ○ /studio/nonla                          14.8 kB         170 kB
+├ ○ /studio/notebook                       19.1 kB         168 kB
+├ ○ /studio/notepad                        18.6 kB         160 kB
+├ ○ /studio/orders                         2.26 kB         106 kB
+├ ○ /studio/packaging                      16.4 kB         158 kB
+├ ○ /studio/patch                          19.9 kB         162 kB
+├ ○ /studio/pen                            17.5 kB         175 kB
+├ ○ /studio/phonecase                      14 kB           167 kB
+├ ○ /studio/photobook                      21.3 kB         175 kB
+├ ○ /studio/pillow                         20.9 kB         162 kB
+├ ○ /studio/pin                            16.3 kB         166 kB
+├ ○ /studio/plaque                         16 kB           158 kB
+├ ○ /studio/plasticbag                     17 kB           174 kB
+├ ○ /studio/playingcards                   17.9 kB         168 kB
+├ ○ /studio/postcard                       18.5 kB         166 kB
+├ ○ /studio/pouch                          9.22 kB         165 kB
+├ ○ /studio/pricelist                      11.5 kB         395 kB
+├ ○ /studio/print-custom                   6.72 kB         105 kB
+├ ○ /studio/puzzle                         14.9 kB         168 kB
+├ ○ /studio/qc                             5.94 kB         149 kB
+├ ○ /studio/qrstand                        5 kB            171 kB
+├ ○ /studio/receiptbook                    18.2 kB         160 kB
+├ ○ /studio/ribbon                         15.3 kB         164 kB
+├ ○ /studio/ricebag                        16.6 kB         184 kB
+├ ○ /studio/rigidbox                       19 kB           169 kB
+├ ○ /studio/sash                           10.3 kB         169 kB
+├ ○ /studio/scratchcard                    15.3 kB         194 kB
+├ ○ /studio/seal                           8.94 kB         159 kB
+├ ○ /studio/seating                        20 kB           170 kB
+├ ○ /studio/selfieframe                    18.2 kB         160 kB
+├ ○ /studio/shelftalker                    15.6 kB         182 kB
+├ ○ /studio/signage                        21.4 kB         393 kB
+├ ○ /studio/signboard                      13.4 kB         169 kB
+├ ○ /studio/standee                        10.3 kB         152 kB
+├ ○ /studio/stationery                     19.9 kB         162 kB
+├ ○ /studio/sticker                        280 B           172 kB
+├ ○ /studio/tabletent                      15.2 kB         181 kB
+├ ○ /studio/tableware                      17.2 kB         165 kB
+├ ○ /studio/tape                           9.15 kB         158 kB
+├ ○ /studio/templates                      33.6 kB         123 kB
+├ ○ /studio/ticket                         19.8 kB         187 kB
+├ ○ /studio/tissuebox                      17.4 kB         159 kB
+├ ○ /studio/tote                           15.4 kB         174 kB
+├ ○ /studio/tshirt                         20.7 kB         179 kB
+├ ○ /studio/tube                           17.2 kB         194 kB
+├ ○ /studio/tumbler                        18.3 kB         175 kB
+├ ○ /studio/umbrella                       15.7 kB         165 kB
+├ ○ /studio/voucher                        6.12 kB         185 kB
+├ ○ /studio/wallet                         5.81 kB         104 kB
+├ ○ /studio/wallmural                      22.8 kB         176 kB
+├ ○ /studio/welcomesign                    16.3 kB         170 kB
+├ ○ /studio/wetwipe                        16.8 kB         166 kB
+├ ○ /studio/windowdecal                    17.5 kB         165 kB
+└ ○ /studio/wovenlabel                     19.7 kB         169 kB
++ First Load JS shared by all              89.6 kB
+  ├ chunks/14d0de82-de2b150e65cd7959.js    53.6 kB
+  ├ chunks/3658-c12b45944bdb34fc.js        31.9 kB
+  └ other shared chunks (total)            4.05 kB
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses getStaticProps)
+

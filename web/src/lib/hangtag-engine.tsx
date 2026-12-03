@@ -72,12 +72,14 @@ export const HT_FONTS: HTFont[] = [
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'dancing', name: 'Dancing Script', family: 'Dancing Script', weight: 700, script: true },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const htFont = (id: string) => HT_FONTS.find((f) => f.id === id) || HT_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
 
-export const HT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');`;
+export const HT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useHTFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -113,6 +115,11 @@ export const HT_PALETTES: HTPalette[] = [
   { id: 'kraft', name: 'Kraft', bg: '#C9A67E', ink: '#3A2A18', sub: '#5C4530', accent: '#3A2A18', on: '#C9A67E' },
   { id: 'luxblack', name: 'Đen ánh kim', bg: '#151515', ink: '#D6B25E', sub: '#9C9C9C', accent: '#D6B25E', on: '#151515' },
   { id: 'luxnavy', name: 'Navy ánh kim', bg: '#17243D', ink: '#D6B25E', sub: '#A9B4C8', accent: '#D6B25E', on: '#17243D' },
+  { id: 'paper', name: 'Giấy dó', bg: '#F4ECDD', ink: '#1E1A16', sub: '#6B5E50', accent: '#A8262B', on: '#FFFFFF' },
+  { id: 'tileblue', name: 'Gạch bông xanh', bg: '#F7F3EA', ink: '#1A2B45', sub: '#5A6680', accent: '#1F4E8C', on: '#FFFFFF', acc2: '#C9A13B' },
+  { id: 'tilered', name: 'Gạch bông đỏ', bg: '#F7F3EA', ink: '#2B1512', sub: '#7A5A50', accent: '#A8262B', on: '#FFFFFF', acc2: '#C9A13B' },
+  { id: 'retro', name: 'Retro kem', bg: '#FFF1D6', ink: '#2B1D12', sub: '#6E5B45', accent: '#E0412B', on: '#FFFFFF', acc2: '#E8A33D', acc3: '#0F766E' },
+  { id: 'retroteal', name: 'Retro xanh', bg: '#FFF1D6', ink: '#163C3A', sub: '#4F6B66', accent: '#0F766E', on: '#FFFFFF', acc2: '#E8A33D', acc3: '#E0412B' },
   { id: 'sage', name: 'Xanh xô thơm', bg: '#E4EBDF', ink: '#2F3E2C', sub: '#64735F', accent: '#7C8F6E', on: '#FFFFFF' },
 ];
 export const htPalette = (id: string) => HT_PALETTES.find((p) => p.id === id) || HT_PALETTES[0];
@@ -133,6 +140,9 @@ export const HT_LAYOUTS: { id: string; kind: HTKind; name: string }[] = [
   { id: 'vertical', kind: 'tag', name: 'Chữ dọc' },
   { id: 'kids', kind: 'tag', name: 'Vui nhộn' },
   { id: 'stamp', kind: 'tag', name: 'Con dấu handmade' },
+  { id: 'brush', kind: 'tag', name: 'Thư pháp' },
+  { id: 'tile', kind: 'tag', name: 'Gạch bông' },
+  { id: 'retro', kind: 'tag', name: 'Retro' },
   { id: 'script', kind: 'thanks', name: 'Chữ ký mềm' },
   { id: 'stampcard', kind: 'thanks', name: 'Con dấu' },
   { id: 'minimal', kind: 'thanks', name: 'Tối giản' },
@@ -157,6 +167,29 @@ export const HT_TEMPLATES: HTTemplate[] = [
   T('camon-kraft', 'Thẻ cảm ơn · kraft', 'Thẻ cảm ơn', 'thanks', 'card', 'stampcard', 'kraft', 'dancing', 'kraft'),
   T('camon-sage', 'Thẻ cảm ơn · xô thơm', 'Thẻ cảm ơn', 'thanks', 'a7', 'minimal', 'sage', 'cormorant', 'paper'),
   T('camon-den', 'Thẻ cảm ơn · đen ánh kim', 'Thẻ cảm ơn', 'thanks', 'card', 'minimal', 'luxblack', 'cormorant', 'foil'),
+  T('nu-sage', 'Nữ tính · xô thơm', 'Thời trang nữ', 'tag', 'arch', 'script', 'sage', 'playfair', 'paper'),
+  T('nu-trang', 'Tối giản · trắng', 'Thời trang nữ', 'tag', 'rect', 'minimal', 'white', 'montserrat', 'paper'),
+  T('nu-den', 'Thanh lịch · đen ánh kim', 'Thời trang nữ', 'tag', 'round', 'script', 'luxblack', 'cormorant', 'foil'),
+  T('street-trang', 'Streetwear · trắng', 'Streetwear', 'tag', 'rect', 'band', 'white', 'oswald', 'paper'),
+  T('street-sky', 'Streetwear · xanh trời', 'Streetwear', 'tag', 'chamfer', 'vertical', 'sky', 'montserrat', 'paper'),
+  T('kids-vang', 'Trẻ em · vàng', 'Đồ trẻ em', 'tag', 'circle', 'kids', 'yellow', 'baloo', 'paper'),
+  T('kids-hong', 'Trẻ em · hồng', 'Đồ trẻ em', 'tag', 'round', 'kids', 'blush', 'baloo', 'paper'),
+  T('handmade-stamp-sage', 'Handmade · con dấu xô thơm', 'Handmade', 'tag', 'round', 'stamp', 'sage', 'dancing', 'paper'),
+  T('handmade-frame', 'Handmade · khung kraft', 'Handmade', 'tag', 'arch', 'frame', 'kraft', 'cormorant', 'kraft'),
+  T('lux-trang', 'Sang trọng · trắng ánh kim', 'Sang trọng', 'tag', 'rect', 'frame', 'white', 'playfair', 'foil'),
+  T('lux-navy-min', 'Sang trọng · navy tối giản', 'Sang trọng', 'tag', 'chamfer', 'minimal', 'luxnavy', 'montserrat', 'foil'),
+  T('camon-kem', 'Thẻ cảm ơn · kem', 'Thẻ cảm ơn', 'thanks', 'card', 'script', 'cream', 'playfair', 'paper'),
+  T('camon-sky', 'Thẻ cảm ơn · xanh trời', 'Thẻ cảm ơn', 'thanks', 'a7', 'minimal', 'sky', 'bvp', 'paper'),
+  T('tp-tra', 'Thư pháp · trà', 'Thư pháp', 'tag', 'rect', 'brush', 'paper', 'brush', 'paper'),
+  T('tp-kraft', 'Thư pháp · kraft', 'Thư pháp', 'tag', 'chamfer', 'brush', 'kraft', 'brush', 'kraft'),
+  T('tp-gom', 'Thư pháp · gốm', 'Thư pháp', 'tag', 'round', 'brush', 'paper', 'cormorant', 'paper'),
+  T('gb-xanh', 'Gạch bông · xanh', 'Đông Dương', 'tag', 'rect', 'tile', 'tileblue', 'playfair', 'paper'),
+  T('gb-do', 'Gạch bông · đỏ', 'Đông Dương', 'tag', 'arch', 'tile', 'tilered', 'cormorant', 'paper'),
+  T('gb-tron', 'Gạch bông · tròn', 'Đông Dương', 'tag', 'circle', 'tile', 'tileblue', 'cormorant', 'paper'),
+  T('rt-cam', 'Retro · cam', 'Retro', 'tag', 'round', 'retro', 'retro', 'bungee', 'paper'),
+  T('rt-xanh', 'Retro · xanh', 'Retro', 'tag', 'rect', 'retro', 'retroteal', 'bungee', 'paper'),
+  T('rt-vom', 'Retro · vòm', 'Retro', 'tag', 'arch', 'retro', 'retro', 'oswald', 'paper'),
+  T('camon-navy', 'Thẻ cảm ơn · navy ánh kim', 'Thẻ cảm ơn', 'thanks', 'card', 'script', 'luxnavy', 'cormorant', 'foil'),
 ];
 
 // ---------- nội dung ----------
@@ -594,6 +627,55 @@ function faceArt(p: HTFaceProps, uid: string): ReactNode {
     const [bn, bh1] = block(brand, { x: cx, y: my + r + bh * 0.06, maxW: bw, size: Math.min(bw * 0.22, bh * 0.15), ts: disp, fill: P.accent, maxLines: 2, lh: 0.98 });
     out.push(<g key="b">{bn}</g>);
     const [sn] = block(data.slogan || '', { x: cx, y: my + r + bh * 0.09 + bh1, maxW: bw * 0.9, size: Math.min(bw * 0.09, 28), ts: bodyB, fill: P.ink, maxLines: 2 });
+    out.push(<g key="s">{sn}</g>);
+  } else if (L === 'brush') {
+    const r = Math.min(bw * 0.3, bh * 0.18), my = by + bh * 0.04 + r * 1.1, c0 = 2 * Math.PI * r * 1.08;
+    out.push(<circle key="en" cx={f1(cx)} cy={f1(my)} r={f1(r * 1.08)} fill="none" stroke={P.ink} strokeWidth={f1(r * 0.16)} strokeLinecap="round" strokeDasharray={`${f1(c0 * 0.84)} ${f1(c0)}`} transform={`rotate(-70 ${f1(cx)} ${f1(my)})`} />);
+    out.push(<Mark key="m" cx={cx} cy={my} r={r * 0.72} P={{ ...P, accent: P.accent }} ts={disp} brand={brand} logo={logo} style="plain" />);
+    const [bn, bh1] = block(brand, { x: cx, y: my + r * 1.3 + bh * 0.06, maxW: bw, size: Math.min(bw * 0.24, bh * 0.14), ts: disp, fill: P.ink, maxLines: 2, lh: 1.05 });
+    out.push(<g key="b">{bn}</g>);
+    const yy = my + r * 1.3 + bh * 0.09 + bh1;
+    out.push(<path key="st" d={`M${f1(cx - bw * 0.25)} ${f1(yy)} q ${f1(bw * 0.25)} ${f1(-bh * 0.02)} ${f1(bw * 0.5)} 0`} stroke={P.ink} strokeWidth={4} fill="none" strokeLinecap="round" />);
+    const [sn] = block(data.slogan || '', { x: cx, y: yy + bh * 0.04, maxW: bw * 0.9, size: Math.min(bw * 0.085, 28), ts: body, fill: P.sub, maxLines: 2 });
+    out.push(<g key="s">{sn}</g>);
+    const ss = Math.min(bw * 0.16, bh * 0.09), sx = bx + bw - ss, sy = by + bh - ss;
+    out.push(<g key="seal" transform={`rotate(-5 ${f1(sx + ss / 2)} ${f1(sy + ss / 2)})`}><rect x={f1(sx)} y={f1(sy)} width={f1(ss)} height={f1(ss)} rx={4} fill={P.accent === P.ink ? '#A8262B' : P.accent} /><rect x={f1(sx + ss * 0.1)} y={f1(sy + ss * 0.1)} width={f1(ss * 0.8)} height={f1(ss * 0.8)} rx={2} fill="none" stroke={P.bg} strokeWidth={2} /></g>);
+    const [wn] = block(data.website || '', { x: bx, y: by + bh - Math.min(bw * 0.065, 22) * 1.15, maxW: bw - ss - 10, size: Math.min(bw * 0.065, 22), ts: { ...bodyB, ls: 2 }, fill: P.sub, maxLines: 1, anchor: 'start', upper: true });
+    out.push(<g key="w">{wn}</g>);
+  } else if (L === 'tile') {
+    const t = Math.max(W, H) / 7, acc = P.accent, gold = P.acc2 || P.sub;
+    const cell = (x: number, y: number, k: string) => (
+      <g key={k}>
+        <rect x={f1(x)} y={f1(y)} width={f1(t)} height={f1(t)} fill={acc} />
+        {[[0, 0], [t, 0], [0, t], [t, t]].map(([dx, dy], j) => <circle key={j} cx={f1(x + dx)} cy={f1(y + dy)} r={f1(t * 0.36)} fill={P.bg} />)}
+        <path d={`M${f1(x + t / 2)} ${f1(y + t * 0.2)}L${f1(x + t * 0.8)} ${f1(y + t / 2)}L${f1(x + t / 2)} ${f1(y + t * 0.8)}L${f1(x + t * 0.2)} ${f1(y + t / 2)}Z`} fill={gold} />
+      </g>
+    );
+    const yb = by + bh * 0.8;
+    out.push(<g key="tiles" clipPath={artClip}>{Array.from({ length: Math.ceil(W / t) + 2 }, (_, i) => cell(-t / 2 + i * t, yb, `t${i}`))}{Array.from({ length: Math.ceil(W / t) + 2 }, (_, i) => cell(-t / 2 + i * t, yb + t, `u${i}`))}</g>);
+    out.push(<rect key="ln" x={-b} y={f1(yb - 6)} width={W + 2 * b} height={6} fill={acc} clipPath={artClip} />);
+    const r = Math.min(bw * 0.24, bh * 0.14), my = by + bh * 0.03 + r;
+    out.push(<Mark key="m" cx={cx} cy={my} r={r} P={P} ts={disp} brand={brand} logo={logo} style="double" />);
+    const [bn, bh1] = block(brand, { x: cx, y: my + r + bh * 0.07, maxW: bw * 0.94, size: Math.min(bw * 0.18, bh * 0.11), ts: disp, fill: P.ink, maxLines: 2, lh: 1.02, upper: true });
+    out.push(<g key="b">{bn}</g>);
+    const yy = my + r + bh * 0.1 + bh1;
+    out.push(<path key="orn" d={`M${f1(cx - bw * 0.2)} ${f1(yy)}H${f1(cx - 8)}M${f1(cx + 8)} ${f1(yy)}H${f1(cx + bw * 0.2)}M${f1(cx)} ${f1(yy - 6)}L${f1(cx + 6)} ${f1(yy)}L${f1(cx)} ${f1(yy + 6)}L${f1(cx - 6)} ${f1(yy)}Z`} stroke={acc} strokeWidth={1.6} fill={gold} />);
+    const [sn] = block(data.slogan || '', { x: cx, y: yy + bh * 0.04, maxW: bw * 0.88, size: Math.min(bw * 0.08, 28), ts: body, fill: P.sub, maxLines: 2 });
+    out.push(<g key="s">{sn}</g>);
+  } else if (L === 'retro') {
+    const cols = [P.accent, P.acc2 || P.sub, P.acc3 || P.ink];
+    const R = Math.hypot(W, H), sy = by + bh * 0.22;
+    let rd = '';
+    for (let i = 0; i < 28; i += 2) { const a0 = (i / 28) * Math.PI * 2, a1 = ((i + 1) / 28) * Math.PI * 2; rd += `M${f1(cx)} ${f1(sy)}L${f1(cx + Math.cos(a0) * R)} ${f1(sy + Math.sin(a0) * R)}L${f1(cx + Math.cos(a1) * R)} ${f1(sy + Math.sin(a1) * R)}Z`; }
+    out.push(<path key="rays" d={rd} fill={cols[1]} opacity={0.25} clipPath={artClip} />);
+    const yb = by + bh * 0.86, sw = Math.max(8, bh * 0.035);
+    out.push(<g key="stripes" clipPath={artClip}>{cols.map((c, i) => <rect key={i} x={-b} y={f1(yb + i * sw)} width={W + 2 * b} height={f1(sw + (i === 2 ? H : 0))} fill={c} />)}</g>);
+    const r = Math.min(bw * 0.26, bh * 0.15), my = sy;
+    out.push(<circle key="ring" cx={f1(cx)} cy={f1(my)} r={f1(r + 10)} fill={P.bg} stroke={P.ink} strokeWidth={4} />);
+    out.push(<Mark key="m" cx={cx} cy={my} r={r} P={P} ts={disp} brand={brand} logo={logo} style="solid" />);
+    const [bn, bh1] = block(brand, { x: cx, y: my + r + bh * 0.08, maxW: bw * 0.96, size: Math.min(bw * 0.2, bh * 0.12), ts: disp, fill: P.ink, maxLines: 2, lh: 1, upper: true });
+    out.push(<g key="b">{bn}</g>);
+    const [sn] = block(data.slogan || '', { x: cx, y: my + r + bh * 0.11 + bh1, maxW: bw * 0.9, size: Math.min(bw * 0.08, 26), ts: bodyB, fill: P.accent, maxLines: 2, upper: true });
     out.push(<g key="s">{sn}</g>);
   } else {
     // stamp — handmade: dấu tròn chữ chạy vòng + đường may viền

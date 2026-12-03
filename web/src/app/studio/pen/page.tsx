@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: PenSpec = PEN_TEMPLATES[0].spec;
 const MM_PER_IN = 25.4;
 
@@ -69,6 +70,7 @@ export default function PenPage() {
     // chưa sửa chữ → nạp chữ mẫu đúng mẫu (mẫu hội nghị có tên sự kiện riêng); đã sửa → giữ nguyên chữ của khách
     if (!edited) setData({ ...defaultPenData(), ...(t.sample || {}) });
   };
+  useMauDeepLink(PEN_TEMPLATES, pickTemplate);
   const setModel = (m: PenModel) => setSpec((s) => {
     const def = penModel(m);
     const method: PenMethod = def.methods.includes(s.method) ? s.method : def.methods[0];

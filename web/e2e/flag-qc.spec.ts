@@ -75,7 +75,7 @@ test('Cờ phướn · cờ dây · cờ cầm tay: mọi mẫu, file in, 3D', a
     }
     await page.getByTestId('fg-flat').screenshot({ path: path.join(OUT, `phuon-${i + 1}.png`) });
   }
-  expect(n).toBe(36);
+  expect(n).toBe((await tpls.count()) * 6);
   // chữ rất dài vẫn gọn
   await tpls.first().click();
   await page.getByTestId('fg-title').fill('ĐẠI KHAI TRƯƠNG CHI NHÁNH MỚI QUẬN BÌNH THẠNH');

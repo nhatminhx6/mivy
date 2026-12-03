@@ -4,11 +4,11 @@
 // vạch gấp, khuôn ép kim, thẻ RSVP) + PDF cá nhân hoá, hoặc gửi yêu cầu in.
 
 import Link from 'next/link';
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { Download, FileDown, ImagePlus, Loader2, Mail, Users, X } from 'lucide-react';
 import {
-  GENERIC_RECIPIENT, IV_BLEED_MM, IV_FIELDS, IV_FONTS, IV_FONT_CSS, IV_LAYOUTS, IV_OCCASIONS, IV_OCC_KEYS, IV_PALETTES, IV_SIZES, IV_TEMPLATES,
+  GENERIC_RECIPIENT, IV_BLEED_MM, IV_FIELDS, IV_FONTS, IV_FONT_CSS, IV_LAYOUTS, IV_OCCASIONS, IV_OCC_KEYS, IV_PALETTES, IV_SIZES, IV_TEMPLATES, IV_STYLES,
   InvitationFace, InvitationSheet, RSVP_SIZE, defaultIVData, defaultIVSpec, ivHasFoil, ivOccText, ivPalette, ivSize, parseRecipients, useIVFonts,
   type IVData, type IVOcc, type IVSheet, type IVSpec, type Recipient,
 } from '@/lib/invitation-engine';
@@ -68,6 +68,7 @@ export default function InvitationPage() {
   const [pv, setPv] = useState(-1);
   const [pdfRcp, setPdfRcp] = useState<Recipient>(GENERIC_RECIPIENT);
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [ivStyle, setIvStyle] = useState('all');
   const [busy, setBusy] = useState('');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const hidden = useRef<HTMLDivElement | null>(null);
@@ -90,6 +91,12 @@ export default function InvitationPage() {
     }
     set(t.spec);
   };
+  // deep-link từ trang /mau/<slug>: ?mau=<template id> → chọn sẵn mẫu đó
+  useEffect(() => {
+    const t = IV_TEMPLATES.find((x) => x.id === new URLSearchParams(window.location.search).get('mau'));
+    if (t) pickTemplate(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const onLogo = async (f?: File | null) => { if (!f) return; try { setLogo(await logoDataUrl(f)); } catch { alert('Không đọc được ảnh logo.'); } };
 
   const q = (k: string) => hidden.current?.querySelector(`[data-k="${k}"] svg`) as SVGSVGElement | null;
@@ -160,7 +167,7 @@ export default function InvitationPage() {
   const orderTitle = `Thiệp mời ${spec.fold ? 'gấp đôi' : 'phẳng'} ${sz.name}${foil ? ' · ép kim' : ''}${spec.rsvpCard ? ' · kèm thẻ RSVP' : ''}${recipients.length ? ` · ${recipients.length} khách` : ''}`;
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
   const fill = { width: '100%', height: '100%', display: 'block' } as const;
-  const templates = IV_TEMPLATES.filter((t) => occFilter === 'all' || t.spec.occ === occFilter);
+  const templates = IV_TEMPLATES.filter((t) => (occFilter === 'all' || t.spec.occ === occFilter) && (ivStyle === 'all' || IV_STYLES.find((x) => x.id === ivStyle)!.layouts.includes(t.spec.layout)));
   const fields = (g: 'host' | 'event' | 'program') => IV_FIELDS.filter((f) => f.group === g);
   const field = (f: (typeof IV_FIELDS)[number]) => (
     <label key={f.key} className={`block ${f.half ? 'col-span-2 sm:col-span-1' : 'col-span-2'}`}>
@@ -196,6 +203,9 @@ export default function InvitationPage() {
               <div className="flex flex-wrap gap-1.5 mb-3" data-testid="iv-occ">
                 <button type="button" className={chip(occFilter === 'all')} onClick={() => setOccFilter('all')}>Tất cả</button>
                 {IV_OCCASIONS.map((o) => <button key={o.id} type="button" className={chip(occFilter === o.id)} onClick={() => setOccFilter(o.id)}>{o.name}</button>)}
+              </div>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="iv-styles">
+                {[{ id: 'all', name: 'Mọi phong cách' }, ...IV_STYLES].map((x) => <button key={x.id} type="button" className={chip(ivStyle === x.id)} onClick={() => setIvStyle(x.id)}>{x.name}</button>)}
               </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2.5">
                 {templates.map((t) => {

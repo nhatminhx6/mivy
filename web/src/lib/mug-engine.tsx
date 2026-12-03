@@ -119,6 +119,20 @@ export const MUG_TEMPLATES: MugTemplate[] = [
   { id: 'corp-navy', name: 'Quà doanh nghiệp', spec: { layout: 'corporate', palette: 'navy', font: 'montserrat', mode: 'two' } },
   { id: 'tet-red', name: 'Quà Tết 2027', spec: { layout: 'tet', palette: 'red', font: 'playfair', mode: 'full' } },
   { id: 'name-sky', name: 'Tên hoạ tiết', spec: { layout: 'name', palette: 'sky', font: 'baloo', mode: 'full' } },
+  { id: 'bd-lilac', name: 'Sinh nhật tím', spec: { layout: 'birthday', palette: 'lilac', font: 'lobster', mode: 'two' } },
+  { id: 'bd-gold', name: 'Sinh nhật vàng kim', spec: { layout: 'birthday', palette: 'gold', font: 'playfair', mode: 'full' } },
+  { id: 'photo-navy', name: 'Ảnh kỷ niệm navy', spec: { layout: 'photo', palette: 'navy', font: 'playfair', mode: 'two' } },
+  { id: 'collage-rose', name: 'Ghép 3 ảnh hồng', spec: { layout: 'collage', palette: 'rose', font: 'baloo', mode: 'full' } },
+  { id: 'mother-lilac', name: 'Mẹ tuyệt nhất · tím', spec: { layout: 'mother', palette: 'lilac', font: 'lobster', mode: 'two' } },
+  { id: 'teacher-navy', name: 'Tri ân thầy cô · navy', spec: { layout: 'teacher', palette: 'navy', font: 'playfair', mode: 'two' } },
+  { id: 'love-rose', name: 'Cặp đôi hồng', spec: { layout: 'love', palette: 'rose', font: 'lobster', mode: 'full' } },
+  { id: 'love-black', name: 'Cặp đôi đen tối giản', spec: { layout: 'love', palette: 'black', font: 'playfair', mode: 'two' } },
+  { id: 'quote-mint', name: 'Câu chữ bạc hà', spec: { layout: 'quote', palette: 'mint', font: 'baloo', mode: 'two' } },
+  { id: 'best-sky', name: 'Nhất quả đất · trời xanh', spec: { layout: 'best', palette: 'sky', font: 'montserrat', mode: 'two' } },
+  { id: 'best-red', name: 'Nhất quả đất · đỏ', spec: { layout: 'best', palette: 'red', font: 'oswald', mode: 'two' } },
+  { id: 'corp-black', name: 'Quà doanh nghiệp đen', spec: { layout: 'corporate', palette: 'black', font: 'montserrat', mode: 'rh' } },
+  { id: 'tet-gold', name: 'Quà Tết vàng kim', spec: { layout: 'tet', palette: 'gold', font: 'playfair', mode: 'two' } },
+  { id: 'name-rose', name: 'Tên hoạ tiết hồng', spec: { layout: 'name', palette: 'rose', font: 'lobster', mode: 'full' } },
 ];
 
 export type MugData = Record<string, string>;

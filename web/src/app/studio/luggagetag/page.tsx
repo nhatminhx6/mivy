@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: LTSpec = { kind: 'pvc', ...LT_TEMPLATES[0].spec, strap: 'cable', leather: 'tan', foil: 'gold', rubber: 'navy' };
 const MAX_PDF = 200;
 
@@ -54,6 +55,7 @@ async function mixedPdf(pages: PdfPage[]): Promise<Blob> {
 }
 
 export default function LuggageTagPage() {
+  useMauClickDeepLink();
   const ready = useLTFonts();
   const [spec, setSpec] = useState<LTSpec>(FIRST);
   const [data, setData] = useState<LTData>(defaultLTData());
@@ -163,7 +165,7 @@ export default function LuggageTagPage() {
                 {LT_TEMPLATES.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="lt-tpl"
+                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="lt-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-ink/[0.04] p-2 grid place-items-center" style={{ aspectRatio: '3 / 4' }}>
                         <div style={{ aspectRatio: `${k.wMm} / ${k.hMm}`, height: '100%', filter: 'drop-shadow(0 4px 8px rgba(15,23,42,0.18))' }}>

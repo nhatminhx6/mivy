@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: PBSpec = { theme: 'wedding', palette: 'ivory', font: 'greatvibes', cover: 'window', size: '25x25', pages: 24, sample: 'wedding' };
 const MAX_PX = 3200;
 
@@ -81,6 +82,7 @@ export default function PhotobookPage() {
     if (usingSamples || !pool.length) { setPool(pbSamples(t.spec.sample)); setCoverIdx(0); }
     setOv({}); setSel(0);
   };
+  useMauDeepLink(PB_TEMPLATES, pickTemplate);
   const setOverride = (i: number, p: PBOverride) => setOv((o) => ({ ...o, [i]: { ...o[i], ...p } }));
 
   const onPhotos = async (e: ChangeEvent<HTMLInputElement>) => {

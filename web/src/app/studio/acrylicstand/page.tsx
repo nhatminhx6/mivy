@@ -15,6 +15,7 @@ import {
   type AsSpec, type AsData, type StandResult,
 } from '@/lib/acrylicstand-engine';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const templateSpec = (template: (typeof TEMPLATES)[number]): AsSpec => ({ ...template.spec, tpl: template.id });
 const FIELDS: {key: keyof AsData; label: string}[] = [
   { key: 'name', label: 'Tên trên đế' },
@@ -39,6 +40,7 @@ function choice<T extends string | number>(label: string, value: T, options: rea
 }
 
 export default function StudioPage() {
+  useMauClickDeepLink();
   const [spec, setSpec] = useState(() => templateSpec(TEMPLATES[0]));
   const [data, setData] = useState<AsData>(() => ({...TEMPLATES[0].data}));
   const [selected, setSelected] = useState(TEMPLATES[0].id);
@@ -158,7 +160,7 @@ export default function StudioPage() {
         <div className="min-w-0 space-y-4">
           <CollapsibleSection title="Mẫu thiết kế">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="as-tpl" aria-pressed={selected === t.id}
+              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="as-tpl" data-mau={t.id} aria-pressed={selected === t.id}
                 className={`rounded-lg border p-2 text-sm ${selected === t.id ? 'border-indigo-400 bg-indigo-500/15' : 'border-mv-hair'}`}
                 onClick={() => {
                   setData((current) => {

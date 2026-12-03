@@ -13,7 +13,7 @@ test('Thiệp: 3D cưới + sinh nhật, tải ảnh 3D', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1400, height: 1000 });
   await page.goto('/studio/cards');
-  await expect(page.getByTestId('card-tpl')).toHaveCount(28, { timeout: 60_000 });
+  await expect(page.getByTestId('card-tpl')).toHaveCount(60, { timeout: 60_000 });
   await expect(page.getByTestId('tab-3d')).toBeVisible();
   const snap = async (name: string) => {
     await expect.poll(() => page.evaluate(() => typeof (window as any).__cdSnap === 'function'), { timeout: 30_000 }).toBe(true);

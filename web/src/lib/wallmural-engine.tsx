@@ -164,6 +164,20 @@ export const WM_TEMPLATES: WMTemplate[] = [
   { id: 'kids-pastel', name: 'Phòng bé · chữ cái & thú', spec: { layout: 'kids', palette: 'pastel', font: 'bvp' } },
   { id: 'brand-terracotta', name: 'Logo lặp · đất nung', spec: { layout: 'brand', palette: 'terracotta', font: 'oswald' } },
   { id: 'photo-mono', name: 'Ảnh của anh chị', spec: { layout: 'photo', palette: 'mono', font: 'playfair' } },
+  { id: 'tropical-sage', name: 'Lá nhiệt đới · xanh xô thơm', spec: { layout: 'tropical', palette: 'sage', font: 'playfair' } },
+  { id: 'streetsg-charcoal', name: 'Phố Sài Gòn · nền tối', spec: { layout: 'streetsg', palette: 'charcoal', font: 'oswald' } },
+  { id: 'streethn-cream', name: 'Phố cổ Hà Nội · kem', spec: { layout: 'streethn', palette: 'cream', font: 'playfair' } },
+  { id: 'coffee-terracotta', name: 'Cà phê · đất nung', spec: { layout: 'coffee', palette: 'terracotta', font: 'oswald' } },
+  { id: 'values-terracotta', name: 'Giá trị cốt lõi · đất nung', spec: { layout: 'values', palette: 'terracotta', font: 'bvp' } },
+  { id: 'values-sage', name: 'Giá trị cốt lõi · xanh rêu', spec: { layout: 'values', palette: 'sage', font: 'montserrat' } },
+  { id: 'worldmap-cream', name: 'Bản đồ chấm · kem', spec: { layout: 'worldmap', palette: 'cream', font: 'playfair' } },
+  { id: 'worldmap-charcoal', name: 'Bản đồ chấm · tối', spec: { layout: 'worldmap', palette: 'charcoal', font: 'montserrat' } },
+  { id: 'mountain-sage', name: 'Núi rừng · xanh rêu', spec: { layout: 'mountain', palette: 'sage', font: 'montserrat' } },
+  { id: 'mountain-navy', name: 'Núi đêm · navy', spec: { layout: 'mountain', palette: 'navy', font: 'playfair' } },
+  { id: 'kids-sage', name: 'Phòng bé · xanh lá', spec: { layout: 'kids', palette: 'sage', font: 'bvp' } },
+  { id: 'kids-sunset', name: 'Phòng bé · hoàng hôn', spec: { layout: 'kids', palette: 'sunset', font: 'bvp' } },
+  { id: 'brand-navy', name: 'Logo lặp · navy', spec: { layout: 'brand', palette: 'navy', font: 'montserrat' } },
+  { id: 'photo-sunset', name: 'Ảnh · khung hoàng hôn', spec: { layout: 'photo', palette: 'sunset', font: 'oswald' } },
 ];
 
 export type WMData = Record<string, string>;
@@ -862,7 +876,8 @@ function ObstacleMark({ spec, mode, uid }: { spec: WMSpec; mode: 'view' | 'tex' 
 /** cả bức tường (xem trước / texture 3D / thumbnail). seams = vạch nối tấm mờ */
 export function MuralSvg({ spec, data, photo, logo, mode = 'view', seams = false, style }: { spec: WMSpec; data: WMData; photo?: WMPhoto | null; logo?: string; mode?: WMMode; seams?: boolean; style?: CSSProperties }) {
   const { W, H } = spec;
-  const uid = `wm-${mode}`;
+  // nhiều thumbnail chung 1 trang → id phải khác theo mẫu, không thì url(#…) lấy nhầm gradient/clip của mẫu khác
+  const uid = `wm-${mode}-${spec.layout}-${spec.palette}`;
   const ps = seams ? wmPanels(W, H, spec.roll, spec.overlap) : [];
   const s = Math.min(W, H);
   return (

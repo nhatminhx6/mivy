@@ -203,6 +203,20 @@ export const LB_TEMPLATES: LBTemplate[] = [
   T('liquor-vintage', 'Rượu · cổ điển ánh kim', 'liquor', 'vintage', 'navy', 'playfair', 'wine750', 'paper', 'frontback', { neck: true }),
   T('juice-pattern', 'Nước ép · hoạ tiết', 'juice', 'pattern', 'citrus', 'baloo', 'pet500', 'milky'),
   { ...T('juice-can', 'Nước ép · lon', 'juice', 'band', 'leaf', 'baloo', 'can330'), data: { net: '330ml', name: 'Nước ép táo xanh', tagline: 'Ép lạnh · 100% trái cây', ingredients: '100% nước ép táo xanh.' } },
+  T('honey-band', 'Mật ong · dải vàng', 'honey', 'band', 'honey', 'montserrat', 'jar500', 'paper', 'wrap', { cap: true }),
+  T('honey-minimal', 'Mật ong · tối giản', 'honey', 'minimal', 'amber', 'cormorant', 'jarpl', 'paper', 'wrap'),
+  T('fish-medal', 'Nước mắm · huy hiệu', 'fishsauce', 'medallion', 'crimson', 'playfair', 'glass500', 'paper', 'frontback', { neck: true }),
+  T('fish-navy', 'Nước mắm · navy', 'fishsauce', 'vintage', 'navy', 'prata', 'glass500', 'kraft', 'frontback'),
+  T('brew-vintage', 'Cold brew · cổ điển', 'coldbrew', 'vintage', 'amber', 'prata', 'glass250', 'kraft', 'wrap'),
+  T('brew-pattern', 'Cold brew · hoạ tiết', 'coldbrew', 'pattern', 'noir', 'oswald', 'pet500', 'milky', 'wrap'),
+  T('nut-band', 'Sữa hạt · dải xanh', 'nutmilk', 'band', 'leaf', 'baloo', 'pet500', 'paper', 'wrap'),
+  T('spice-medal', 'Gia vị · huy hiệu', 'spice', 'medallion', 'chili', 'playfair', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('spice-minimal', 'Gia vị · tối giản', 'spice', 'minimal', 'noir', 'montserrat', 'jar500', 'kraft', 'wrap'),
+  T('serum-medal', 'Serum · huy hiệu hồng', 'cosmetic', 'medallion', 'blush', 'playfair', 'dropper30', 'paper', 'wrap'),
+  T('serum-clear', 'Tinh dầu · decal trong', 'cosmetic', 'minimal', 'sage', 'cormorant', 'dropper30', 'clear', 'wrap', { white: true }),
+  T('liquor-medal', 'Rượu · huy hiệu đỏ', 'liquor', 'medallion', 'crimson', 'cormorant', 'wine750', 'paper', 'frontback', { neck: true }),
+  T('liquor-minimal', 'Rượu · tối giản đen', 'liquor', 'minimal', 'noir', 'montserrat', 'wine750', 'paper', 'frontback'),
+  T('juice-minimal', 'Nước ép · tối giản cam', 'juice', 'minimal', 'citrus', 'montserrat', 'pet500', 'paper', 'wrap'),
 ];
 
 // ---------- nội dung ----------

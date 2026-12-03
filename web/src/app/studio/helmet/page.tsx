@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: HmSpec = { ...HM_TEMPLATES[0].spec };
 
 async function loadLogo(file: File): Promise<string> {
@@ -90,6 +91,7 @@ export default function HelmetPage() {
     if (!dirty) setData(defaultHmData(t.spec.layout));
     else if (changed) setData((d) => switchLayoutData(d, spec.layout, t.spec.layout));
   };
+  useMauDeepLink(HM_TEMPLATES, pickTemplate);
   const slug = slugify(`mu-bao-hiem-${data.brand || ''}`, 'mu-bao-hiem');
   const q$ = (sel: string) => hidRef.current?.querySelector(sel) as SVGSVGElement | null;
 

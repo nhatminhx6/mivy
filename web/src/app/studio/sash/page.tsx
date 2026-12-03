@@ -5,7 +5,7 @@
 import { useMemo, useRef, useState, type RefObject } from 'react';
 import { AlertTriangle, Download, FileDown, Image as ImageIcon, Loader2, Users } from 'lucide-react';
 import {
-  SH_BLEED_MM, SH_FIELDS, SH_FINISHES, SH_FONTS, SH_FONT_CSS, SH_INKS, SH_LAYOUTS, SH_SATINS, SH_SIZES, SH_TEMPLATES, SashSvg,
+  SH_BLEED_MM, SH_FIELDS, SH_FINISHES, SH_FONTS, SH_FONT_CSS, SH_INKS, SH_LAYOUTS, SH_SATINS, SH_SIZES, SH_TEMPLATES, SH_STYLES, SashSvg,
   defaultSHData, defaultSHSpec, lowContrast, parseNames, shInk, shSize, useSHFonts, type SHData, type SHSpec,
 } from '@/lib/sash-engine';
 import { selfContainedSvg, svgFileBlob, svgToCanvas, svgToJpeg, svgsToPrintPdf } from '@/lib/svg-export';
@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 export default function SashPage() {
   const ready = useSHFonts();
   const [spec, setSpec] = useState<SHSpec>(defaultSHSpec());
@@ -25,6 +26,8 @@ export default function SashPage() {
   const [sel, setSel] = useState(0);
   const [busy, setBusy] = useState('');
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [style, setStyle] = useState('all');
+  const shown = style === 'all' ? SH_TEMPLATES : SH_TEMPLATES.filter((t) => SH_STYLES.find((s) => s.id === style)!.layouts.includes(t.spec.layout));
   const frontRef = useRef<HTMLDivElement | null>(null);
   const texRef = useRef<HTMLDivElement | null>(null);
   const maskRef = useRef<HTMLDivElement | null>(null);
@@ -44,6 +47,7 @@ export default function SashPage() {
     setSpec((s) => ({ ...t.spec, size: s.size }));
     if (!dirty) setData((d) => ({ ...t.data, names: d.names || '' }));
   };
+  useMauDeepLink(SH_TEMPLATES, pickTemplate);
   const slug = slugify(`bang-deo-${data.title || ''}`, 'bang-deo');
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;
 
@@ -102,8 +106,11 @@ export default function SashPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${SH_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="sh-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...SH_STYLES].map((s) => <button key={s.id} type="button" onClick={() => setStyle(s.id)} className={chip(style === s.id)}>{s.name}</button>)}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {SH_TEMPLATES.map((t) => {
+                {shown.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.satin === t.spec.satin && spec.font === t.spec.font && spec.ink === t.spec.ink;
                   const d = dirty ? data : { ...t.data };
                   return (

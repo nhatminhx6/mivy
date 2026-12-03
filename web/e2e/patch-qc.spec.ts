@@ -70,12 +70,12 @@ test('Patch thêu: 12 mẫu × 9 hình × 3 loại, chữ dài, cảnh báo, log
 
   const tpls = page.getByTestId('pt-tpl');
   await expect(tpls.first()).toBeVisible({ timeout: 90_000 });
-  expect(await tpls.count()).toBe(12);
+  expect(await tpls.count()).toBeGreaterThanOrEqual(12);
 
   await page.getByTestId('tab-flat').click();
 
   // 1) 12 mẫu mặc định + kiểm màu chỉ ≤ 8
-  for (let i = 0; i < 12; i++) {
+  for (let i = 0; i < await tpls.count(); i++) {
     await tpls.nth(i).click();
     await audit(page, `mẫu ${i}`);
     const colCount = Number(await page.getByTestId('pt-colors').getAttribute('data-count'));

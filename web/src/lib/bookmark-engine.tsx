@@ -161,6 +161,19 @@ export const BM_TEMPLATES: BMTemplate[] = [
   T('la-xanh', 'Lá cây · xô thơm', 'botanical', 'sage', 'cormorant', 'tail', 'matte', 'cream'),
   T('kieu-kem', 'Truyện Kiều · kem ép kim', 'literary', 'cream', 'prata', 'arch', 'foil', 'red'),
   T('van-hoc-rung', 'Thơ văn · xanh rừng', 'literary', 'forest', 'cormorant', 'round', 'foil', 'gold', { quote: 'Ngày xuân con én đưa thoi,\nThiều quang chín chục đã ngoài sáu mươi.', author: 'Nguyễn Du', work: 'Truyện Kiều' }),
+  T('cafe-sach-xo', 'Cà phê sách · xô thơm', 'quote', 'sage', 'dancing', 'tail', 'matte', 'cream', { brand: 'GÁC NHỎ BOOK CAFÉ', quote: 'Đọc sách là cách ngắn nhất\nđể đi thật xa.', author: 'Gác Nhỏ' }),
+  T('sach-hong', 'Nhà sách · hồng phấn', 'quote', 'blush', 'playfair', 'arch', 'matte', 'pink', { brand: 'NHÀ SÁCH THU HÀ', quote: 'Một cuốn sách hay\nlà một người bạn tốt.', author: 'Nhà sách Thu Hà' }),
+  T('ra-mat-den', 'Ra mắt sách · đen ép kim', 'book', 'black', 'cormorant', 'arch', 'foil', 'gold', { title: 'Đêm Trắng Sài Gòn', subtitle: 'Tiểu thuyết', author: 'Quốc Bảo' }),
+  T('ra-mat-rung', 'Ra mắt sách · xanh rừng', 'book', 'forest', 'prata', 'round', 'matte', 'cream', { title: 'Rừng Gọi', subtitle: 'Tản văn', author: 'Bảo Ngọc' }),
+  T('thu-vien-navy', 'Thư viện · navy', 'school', 'navy', 'playfair', 'tail', 'foil', 'gold', { brand: 'THƯ VIỆN TRƯỜNG THPT AN KHANG', quote: 'Muốn biết phải hỏi,\nmuốn giỏi phải học.' }),
+  T('hoc-sinh-kem', 'Học sinh · kem', 'school', 'cream', 'dancing', 'round', 'matte', 'red', { brand: 'LỚP 5A · TRƯỜNG TIỂU HỌC HOÀ BÌNH', quote: 'Tiên học lễ, hậu học văn.' }),
+  T('cuoi-xo', 'Quà cưới · xô thơm', 'wedding', 'sage', 'dancing', 'round', 'matte', 'cream'),
+  T('cuoi-navy', 'Quà cưới · navy ép kim', 'wedding', 'navy', 'cormorant', 'tail', 'foil', 'gold'),
+  T('tet-kem', 'Tết · kem đỏ', 'tet', 'cream', 'prata', 'arch', 'matte', 'red'),
+  T('tet-den', 'Tết · đen ép kim', 'tet', 'black', 'playfair', 'tail', 'foil', 'red'),
+  T('la-hong', 'Lá cây · hồng phấn', 'botanical', 'blush', 'prata', 'arch', 'matte', 'pink'),
+  T('la-trang', 'Lá cây · trắng tối giản', 'botanical', 'white', 'montserrat', 'round', 'matte', 'green'),
+  T('van-hoc-navy', 'Thơ văn · navy', 'literary', 'navy', 'playfair', 'tail', 'foil', 'gold', { quote: 'Trăm năm trong cõi người ta,\nChữ tài chữ mệnh khéo là ghét nhau.', author: 'Nguyễn Du', work: 'Truyện Kiều' }),
 ];
 
 // ---------- nội dung ----------

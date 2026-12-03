@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const specOf = (t: TKTemplate, prev?: TKSpec): TKSpec => ({ ...t.spec, size: prev?.size || 't200', stubSide: prev?.stubSide || 'right', foil: t.spec.foil });
 const FIRST = specOf(TK_TEMPLATES[0]);
 
@@ -61,6 +62,7 @@ export default function TicketPage() {
     });
   };
 
+  useMauDeepLink(TK_TEMPLATES, pickTpl);
   const svgOf = (r: RefObject<HTMLDivElement | null>, sel = 'svg') => r.current?.querySelector(sel) as SVGSVGElement | null;
   const run = async (key: string, fn: () => Promise<void>) => {
     if (busy) return;

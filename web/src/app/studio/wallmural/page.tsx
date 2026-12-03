@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: WMSpec = {
   layout: 'tropical', palette: 'cream', font: 'playfair', W: 4000, H: 2700, roll: 1200, overlap: 30,
   obs: { on: false, x: 2700, y: 600, w: 900, h: 2100, label: 'Cửa' },
@@ -85,6 +86,7 @@ export default function WallMuralPage() {
     set(t.spec);
     if (!dirty) setData(defaultWMData(t.spec.layout));
   };
+  useMauDeepLink(WM_TEMPLATES, pickTemplate);
   const setWall = (wMm: number, hMm: number) => {
     const W = Math.round(Math.min(12000, Math.max(800, wMm))), H = Math.round(Math.min(5000, Math.max(800, hMm)));
     setWIn(String(W / 10)); setHIn(String(H / 10));

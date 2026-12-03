@@ -39,7 +39,8 @@ export interface SBStyle {
   id: string; name: string; group: string;
   bg: string; fg: string; sub: string; pic: string; accent: string;
   tile?: string; tileFg?: string; tileShape?: 'round' | 'circle';
-  border: 'none' | 'line' | 'double' | 'dashed'; borderColor: string;
+  border: 'none' | 'line' | 'double' | 'dashed' | 'tile' | 'retro' | 'cute' | 'brush' | 'bold'; borderColor: string;
+  acc2?: string; acc3?: string; pad?: number; // pad: lề an toàn cộng thêm cho viền hoạ tiết dày
   title: { family: string; weight: number; upper: boolean; track: number };
   body: { family: string; weight: number };
   radius: number;
@@ -62,10 +63,30 @@ export const SB_STYLES: SBStyle[] = [
     title: { family: 'Montserrat', weight: 800, upper: false, track: 0 }, body: { family: BVP, weight: 600 }, radius: 6 },
   { id: 'clinic-blue', name: 'Phòng khám xanh dương', group: 'Y tế', bg: '#F5F9FF', fg: '#0E2E5C', sub: '#4A5F80', pic: '#FFFFFF', accent: '#1E64C8', tile: '#1E64C8', tileFg: '#FFFFFF', tileShape: 'round', border: 'none', borderColor: '#D6E2F3',
     title: { family: 'Montserrat', weight: 800, upper: false, track: 0 }, body: { family: BVP, weight: 600 }, radius: 6 },
+  { id: 'tile-blue', name: 'Gạch bông xanh', group: 'Đông Dương', bg: '#F7F3EA', fg: '#1B2433', sub: '#5B6475', pic: '#1F4E8C', accent: '#1F4E8C', tile: '#1F4E8C', tileFg: '#FFFFFF', tileShape: 'round', border: 'tile', borderColor: '#1F4E8C', pad: 6,
+    title: { family: 'Playfair Display', weight: 800, upper: false, track: 0 }, body: { family: BVP, weight: 600 }, radius: 2 },
+  { id: 'tile-red', name: 'Gạch bông đỏ', group: 'Đông Dương', bg: '#FBF5EC', fg: '#2A1814', sub: '#6E5650', pic: '#B03A2E', accent: '#B03A2E', tile: '#B03A2E', tileFg: '#FFFFFF', tileShape: 'round', border: 'tile', borderColor: '#B03A2E', pad: 6,
+    title: { family: 'Playfair Display', weight: 800, upper: false, track: 0 }, body: { family: BVP, weight: 600 }, radius: 2 },
+  { id: 'retro', name: 'Retro 70s cam', group: 'Retro', bg: '#F4E9D3', fg: '#3A2418', sub: '#7A5A44', pic: '#3A2418', accent: '#E0662B', acc2: '#E8A928', acc3: '#7A3B1E', tile: '#E0662B', tileFg: '#FFF6EA', tileShape: 'circle', border: 'retro', borderColor: '#3A2418', pad: 3,
+    title: { family: 'Bungee', weight: 400, upper: true, track: 0 }, body: { family: BVP, weight: 600 }, radius: 10 },
+  { id: 'retro-teal', name: 'Retro 70s ngọc', group: 'Retro', bg: '#F3EBD8', fg: '#1F2E2E', sub: '#5B6B66', pic: '#1F2E2E', accent: '#E36A3A', acc2: '#F2B33D', acc3: '#2F7A78', tile: '#2F7A78', tileFg: '#FFF6EA', tileShape: 'circle', border: 'retro', borderColor: '#1F2E2E', pad: 3,
+    title: { family: 'Bungee', weight: 400, upper: true, track: 0 }, body: { family: BVP, weight: 600 }, radius: 10 },
+  { id: 'cute-pink', name: 'Dễ thương hồng', group: 'Dễ thương', bg: '#FFF1F4', fg: '#4A2B3A', sub: '#8A6676', pic: '#4A2B3A', accent: '#F27BA0', acc2: '#FFC94A', acc3: '#7CC6E8', tile: '#F27BA0', tileFg: '#FFFFFF', tileShape: 'circle', border: 'cute', borderColor: '#F27BA0',
+    title: { family: 'Baloo 2', weight: 800, upper: false, track: 0 }, body: { family: BVP, weight: 600 }, radius: 14 },
+  { id: 'cute-mint', name: 'Dễ thương bạc hà', group: 'Dễ thương', bg: '#EEFAF5', fg: '#1F3B35', sub: '#5E7E76', pic: '#1F3B35', accent: '#36B391', acc2: '#FFB86B', acc3: '#9C8CF0', tile: '#36B391', tileFg: '#FFFFFF', tileShape: 'circle', border: 'cute', borderColor: '#36B391',
+    title: { family: 'Baloo 2', weight: 800, upper: false, track: 0 }, body: { family: BVP, weight: 600 }, radius: 14 },
+  { id: 'zen', name: 'Thiền · giấy dó', group: 'Thiền · Spa', bg: '#F4ECDD', fg: '#1E1A16', sub: '#6B5E50', pic: '#1E1A16', accent: '#A8262B', border: 'brush', borderColor: '#1E1A16', pad: 3,
+    title: { family: 'Mansalva', weight: 400, upper: false, track: 0 }, body: { family: BVP, weight: 600 }, radius: 3 },
+  { id: 'zen-dark', name: 'Spa tối · mực', group: 'Thiền · Spa', bg: '#1F1D1A', fg: '#EFE6D2', sub: '#B8AD98', pic: '#EFE6D2', accent: '#C0392B', border: 'brush', borderColor: '#EFE6D2', pad: 3,
+    title: { family: 'Mansalva', weight: 400, upper: false, track: 0 }, body: { family: BVP, weight: 600 }, radius: 3 },
+  { id: 'industrial', name: 'Công nghiệp vàng', group: 'Công nghiệp', bg: '#FFD21F', fg: '#111111', sub: '#222222', pic: '#111111', accent: '#111111', border: 'bold', borderColor: '#111111', pad: 5,
+    title: { family: 'Montserrat', weight: 800, upper: true, track: 0.02 }, body: { family: BVP, weight: 600 }, radius: 1 },
+  { id: 'industrial-dark', name: 'Xưởng tối', group: 'Công nghiệp', bg: '#1A1A1A', fg: '#FFD21F', sub: '#E8E2C8', pic: '#FFD21F', accent: '#FFD21F', border: 'bold', borderColor: '#FFD21F', pad: 5,
+    title: { family: 'Montserrat', weight: 800, upper: true, track: 0.02 }, body: { family: BVP, weight: 600 }, radius: 1 },
 ];
 export const sbStyle = (id: string) => SB_STYLES.find((s) => s.id === id) || SB_STYLES[0];
 // chỉ font có TTF ở /public/fonts → file in outline được
-export const SB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Cormorant+Garamond:wght@700&family=Baloo+2:wght@800&display=swap');`;
+export const SB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Cormorant+Garamond:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Bungee&family=Mansalva&display=swap');`;
 
 export function useSBFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -81,7 +102,7 @@ export function useSBFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = [`800 60px "${BVP}"`, `600 40px "${BVP}"`, '800 60px "Montserrat"', '700 60px "Cormorant Garamond"', '800 60px "Baloo 2"'];
+    const probe = [`800 60px "${BVP}"`, `600 40px "${BVP}"`, '800 60px "Montserrat"', '700 60px "Cormorant Garamond"', '800 60px "Baloo 2"', '800 60px "Playfair Display"', '400 60px "Bungee"', '400 60px "Mansalva"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ỐẾỀẦ ăâêôơưđ Aa 0123')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -132,6 +153,30 @@ export const SB_TEMPLATES: SBTemplate[] = [
   T('nosmoke', 'Cấm hút thuốc', 'office', 'nosmoke', '20x20', 'mica'),
   T('flag-wc', 'Treo cờ 2 mặt · WC', 'office', 'wc', '15x15', 'flag'),
   T('homestay-shoes', 'Homestay · Cởi giày', 'cafe', 'shoes', '30x15', 'mica'),
+  T('office-dark-wc', 'Văn phòng tối · WC', 'office-dark', 'wc', '20x20', 'mica'),
+  T('office-staff', 'Văn phòng · Phòng nhân viên', 'office', 'staff', '30x15', 'mica'),
+  T('office-camera', 'Văn phòng · Camera giám sát', 'office-dark', 'camera', '20x20', 'alu'),
+  T('office-fire', 'Bình chữa cháy', 'office', 'fire', '20x20', 'glow'),
+  T('hotel-room', 'Khách sạn · Số phòng', 'hotel', 'room', '30x15', 'mica'),
+  T('hotel-navy-wifi', 'Khách sạn navy · Wifi', 'hotel-navy', 'wifi', '20x20', 'mica'),
+  T('hotel-quiet', 'Khách sạn · Giữ im lặng', 'hotel', 'quiet', '30x15', 'alu'),
+  T('cafe-wc', 'Cà phê kraft · WC', 'cafe', 'wc', '15x15', 'flag'),
+  T('cafe-green-shoes', 'Cà phê xanh · Cởi giày', 'cafe-green', 'shoes', '30x15', 'mica'),
+  T('cafe-dir', 'Cà phê · Chỉ hướng', 'cafe', 'direction', '30x20', 'mica'),
+  T('clinic-blue-wc', 'Phòng khám · WC', 'clinic-blue', 'wc', '20x20', 'mica'),
+  T('clinic-staff', 'Bệnh viện · Khu nhân viên', 'clinic', 'staff', '30x15', 'alu'),
+  T('clinic-hours', 'Phòng khám · Giờ làm việc', 'clinic-blue', 'hours', '30x20', 'mica'),
+  T('hotel-navy-exit', 'Khách sạn · Thoát hiểm', 'hotel-navy', 'exit', '30x15', 'glow'),
+  T('dd-wc', 'Đông Dương · WC', 'tile-blue', 'wc', '20x20', 'mica'),
+  T('dd-hours', 'Đông Dương đỏ · Giờ mở cửa', 'tile-red', 'hours', '30x20', 'alu'),
+  T('retro-wifi', 'Retro · Wifi', 'retro', 'wifi', '20x20', 'mica'),
+  T('retro-dir', 'Retro ngọc · Chỉ hướng', 'retro-teal', 'direction', '30x20', 'mica'),
+  T('cute-wc', 'Dễ thương · WC', 'cute-pink', 'wc', '15x15', 'mica'),
+  T('cute-shoes', 'Dễ thương · Cởi giày', 'cute-mint', 'shoes', '30x15', 'alu'),
+  T('zen-quiet', 'Thiền · Giữ im lặng', 'zen', 'quiet', '30x15', 'mica'),
+  T('zen-room', 'Spa tối · Số phòng', 'zen-dark', 'room', '30x15', 'mica'),
+  T('ind-staff', 'Công nghiệp · Khu nhân viên', 'industrial', 'staff', '30x15', 'alu'),
+  T('ind-nosmoke', 'Xưởng tối · Cấm hút thuốc', 'industrial-dark', 'nosmoke', '20x20', 'alu'),
 ];
 export const defaultSBSpec = (): SBSpec => ({ ...SB_TEMPLATES[0].spec, bilingual: true, set: ['wc', 'exit', 'nosmoke', 'wifi'] });
 
@@ -152,6 +197,8 @@ export function sbGeom(size: string, material: SBMaterial, style: string): SBGeo
     holes = [{ x: W * 0.22, y: 7, d: 4 }, { x: W * 0.78, y: 7, d: 4 }];
     safe = { l: 9, t: 15, r: 9, b: 9 };
   }
+  const pad = sbStyle(style).pad || 0;
+  if (pad) safe = { l: safe.l + pad, t: safe.t + pad, r: safe.r + pad, b: safe.b + pad };
   return { W, H, r, holes, capD, safe };
 }
 
@@ -534,6 +581,63 @@ export function SignboardSvg({ spec, data, signId, mode = 'preview', style: css,
   if (border === 'double') {
     deco.push(<rect key="b1" x={bi} y={bi} width={W - bi * 2} height={H - bi * 2} fill="none" stroke={paint(st.borderColor)} strokeWidth={0.9} />);
     deco.push(<rect key="b2" x={bi + 2} y={bi + 2} width={W - bi * 2 - 4} height={H - bi * 2 - 4} fill="none" stroke={paint(st.borderColor)} strokeWidth={0.4} />);
+  }
+  if (border === 'tile') {
+    // dải gạch bông quanh mép: ô chia hết 50mm → khớp mọi khổ, tràn ra lề xén
+    const s = 50 / Math.max(4, Math.round(50 / (Math.min(W, H) * 0.058))), c = paint(st.borderColor), bw = s;
+    const cells: ReactNode[] = [];
+    for (let y = -s; y < H + s; y += s) for (let x = -s; x < W + s; x += s) {
+      if (x >= bw - 0.01 && x <= W - bw - s + 0.01 && y >= bw - 0.01 && y <= H - bw - s + 0.01) continue;
+      const cx = x + s / 2, cy = y + s / 2, r = s * 0.24, d = s * 0.3;
+      cells.push(
+        <g key={`tc${x.toFixed(1)}-${y.toFixed(1)}`}>
+          {[0, 90, 180, 270].map((a) => <path key={a} transform={`rotate(${a} ${cx} ${cy})`} d={`M${x} ${y} H${x + r} A${r} ${r} 0 0 1 ${x} ${y + r} Z`} fill={c} />)}
+          <path d={`M${cx} ${cy - d} L${cx + d} ${cy} L${cx} ${cy + d} L${cx - d} ${cy} Z`} fill={c} />
+          <circle cx={cx} cy={cy} r={s * 0.12} fill={bg} />
+          <circle cx={cx} cy={cy} r={s * 0.05} fill={c} />
+        </g>,
+      );
+    }
+    deco.push(<g key="tile">{cells}</g>);
+    deco.push(<rect key="tb1" x={bw} y={bw} width={W - bw * 2} height={H - bw * 2} fill="none" stroke={c} strokeWidth={0.9} />);
+    deco.push(<rect key="tb2" x={bw + 1.6} y={bw + 1.6} width={W - bw * 2 - 3.2} height={H - bw * 2 - 3.2} fill="none" stroke={c} strokeWidth={0.35} />);
+  }
+  if (border === 'retro') {
+    const sw = Math.min(W, H) * 0.022, cols = [st.accent, st.acc2 || st.accent, st.acc3 || st.fg].map(paint);
+    cols.forEach((c, i) => {
+      deco.push(<rect key={`rt${i}`} x={-b} y={-b + i * sw} width={W + b * 2} height={sw} fill={c} />);
+      deco.push(<rect key={`rb${i}`} x={-b} y={H + b - (i + 1) * sw} width={W + b * 2} height={sw} fill={c} />);
+    });
+    const fi = sw * 3 + b * 0 + 1.6;
+    deco.push(<rect key="rf" x={bi} y={fi} width={W - bi * 2} height={H - fi * 2} rx={st.radius * 0.6} fill="none" stroke={paint(st.borderColor)} strokeWidth={0.9} />);
+  }
+  if (border === 'cute') {
+    const c2 = paint(st.acc2 || st.accent), c3 = paint(st.acc3 || st.accent), m = bi * 0.5;
+    deco.push(<rect key="cb" x={bi} y={bi} width={W - bi * 2} height={H - bi * 2} rx={Math.max(2, st.radius - bi / 2)} fill="none" stroke={paint(st.borderColor)} strokeWidth={0.9} strokeDasharray="2.6 2" />);
+    ([[0.32, m, 1.3, c2], [0.5, m, 0.9, c3], [0.68, m, 1.3, paint(st.accent)], [0.36, H - m, 1.1, c3], [0.64, H - m, 1.4, c2]] as [number, number, number, string][])
+      .forEach(([fx, y, r, c], i) => deco.push(<circle key={`cd${i}`} cx={W * fx} cy={y} r={r} fill={c} />));
+    const sp = (x: number, y: number, r: number) => `M${x} ${y - r} Q${x} ${y} ${x + r} ${y} Q${x} ${y} ${x} ${y + r} Q${x} ${y} ${x - r} ${y} Q${x} ${y} ${x} ${y - r} Z`;
+    deco.push(<path key="cs1" d={sp(m, H * 0.5, 1.8)} fill={c2} />);
+    deco.push(<path key="cs2" d={sp(W - m, H * 0.5, 1.8)} fill={c3} />);
+  }
+  if (border === 'brush') {
+    // nét bút lông chạy ngang đỉnh (đậm → khô) + ấn son vuông ở giữa đáy
+    const c = paint(st.borderColor), m = Math.min(W, H), y = m * 0.05, ss = m * 0.065;
+    deco.push(<path key="bs1" d={`M${W * 0.2} ${y + m * 0.006} C${W * 0.35} ${y - m * 0.012} ${W * 0.6} ${y - m * 0.006} ${W * 0.8} ${y + m * 0.004}`} stroke={c} strokeWidth={m * 0.022} strokeLinecap="round" fill="none" opacity={0.88} />);
+    deco.push(<path key="bs2" d={`M${W * 0.5} ${y + m * 0.004} C${W * 0.62} ${y - m * 0.004} ${W * 0.74} ${y + m * 0.002} ${W * 0.84} ${y + m * 0.01}`} stroke={c} strokeWidth={m * 0.008} strokeLinecap="round" fill="none" opacity={0.5} />);
+    deco.push(<circle key="bs3" cx={W * 0.2} cy={y + m * 0.006} r={m * 0.014} fill={c} opacity={0.88} />);
+    const sx = W / 2 - ss / 2, sy = H - m * 0.035 - ss, ac = paint(st.accent);
+    deco.push(<rect key="seal" x={sx} y={sy} width={ss} height={ss} rx={ss * 0.1} fill={ac} />);
+    deco.push(<rect key="seal2" x={sx + ss * 0.1} y={sy + ss * 0.1} width={ss * 0.8} height={ss * 0.8} rx={ss * 0.06} fill="none" stroke={bg} strokeWidth={ss * 0.05} />);
+    deco.push(<path key="sealg" d={`M${sx + ss * 0.28} ${sy + ss * 0.34} H${sx + ss * 0.72} M${sx + ss * 0.28} ${sy + ss * 0.62} H${sx + ss * 0.72} M${sx + ss * 0.5} ${sy + ss * 0.24} V${sy + ss * 0.78}`} stroke={bg} strokeWidth={ss * 0.08} strokeLinecap="round" />);
+  }
+  if (border === 'bold') {
+    const c = paint(st.borderColor), hb = Math.min(W, H) * 0.05, y0 = H - hb;
+    deco.push(<rect key="bb" x={bi} y={bi} width={W - bi * 2} height={H - bi - hb - 1.5} fill="none" stroke={c} strokeWidth={Math.min(W, H) * 0.012} />);
+    const step = hb * 2.2, dh = hb + b, w = step / 2, stripes: ReactNode[] = [];
+    for (let x = -b - dh - step, k = 0; x < W + b + step; x += step, k++)
+      stripes.push(<path key={`hz${k}`} d={`M${x} ${H + b} L${x + dh} ${y0} L${x + dh + w} ${y0} L${x + w} ${H + b} Z`} fill={c} />);
+    deco.push(<g key="hz">{stripes}</g>);
   }
   if (border === 'dashed') deco.push(<rect key="b1" x={bi} y={bi} width={W - bi * 2} height={H - bi * 2} rx={Math.max(0, st.radius - bi / 2)} fill="none" stroke={paint(st.borderColor)} strokeWidth={0.8} strokeDasharray="3 2.2" opacity={0.75} />);
 

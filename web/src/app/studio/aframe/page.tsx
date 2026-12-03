@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: AFTemplate = AF_TEMPLATES[0];
 const FRAME_OF: Record<AFStyle, AFFrame> = { chalk: 'oak', modern: 'black', wood: 'black' };
 const FRAMES: { id: AFFrame; name: string }[] = [{ id: 'oak', name: 'Khung gỗ sồi' }, { id: 'walnut', name: 'Khung gỗ óc chó' }, { id: 'black', name: 'Khung sắt đen' }];
@@ -60,6 +61,7 @@ export default function AFramePage() {
     setFrame(FRAME_OF[afPalette(t.spec.palette).style]);
     if (!dirty) setData(defaultAFData(t.shop));
   };
+  useMauDeepLink(AF_TEMPLATES, pickTemplate);
   const slug = slugify(`bang-chu-a-${data.brand || ''}`, 'bang-chu-a');
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;
 

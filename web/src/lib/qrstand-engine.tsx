@@ -37,6 +37,7 @@ export const QS_FONTS: QSFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
 ];
 export const qsFont = (id: string) => QS_FONTS.find((f) => f.id === id) || QS_FONTS[0];
 const BODY = 'Be Vietnam Pro';
@@ -157,12 +158,33 @@ export const QS_LAYOUTS = [
   { id: 'cafe', name: 'Quán cà phê' },
   { id: 'split', name: 'Số bàn lớn' },
   { id: 'pay', name: 'Thanh toán' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro diner' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const QS_STYLES = [
+  { id: 'modern', name: 'Hiện đại', layouts: ['band', 'bold', 'minimal', 'cafe', 'split', 'pay'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export interface QSTemplate { id: string; name: string; spec: Pick<QSSpec, 'layout' | 'palette' | 'font'> }
 const PICKS: [string, string, string][] = [
   ['pay', 'navy', 'montserrat'], ['band', 'red', 'montserrat'], ['bold', 'teal', 'bvp'], ['minimal', 'dark', 'playfair'],
   ['cafe', 'clay', 'playfair'], ['split', 'indigo', 'oswald'], ['pay', 'forest', 'bvp'], ['band', 'navy', 'bvp'],
   ['bold', 'orange', 'baloo'], ['minimal', 'rose', 'playfair'], ['cafe', 'forest', 'baloo'], ['split', 'purple', 'montserrat'],
+  ['pay', 'red', 'montserrat'], ['pay', 'dark', 'playfair'], ['band', 'teal', 'bvp'], ['band', 'clay', 'oswald'],
+  ['bold', 'navy', 'montserrat'], ['bold', 'purple', 'baloo'], ['minimal', 'navy', 'bvp'], ['minimal', 'clay', 'playfair'],
+  ['cafe', 'dark', 'playfair'], ['cafe', 'rose', 'baloo'], ['split', 'red', 'oswald'], ['split', 'teal', 'bvp'],
+  ['pay', 'teal', 'bvp'], ['pay', 'purple', 'montserrat'], ['band', 'orange', 'baloo'], ['band', 'forest', 'montserrat'],
+  ['bold', 'red', 'oswald'], ['bold', 'forest', 'bvp'], ['minimal', 'teal', 'montserrat'], ['minimal', 'purple', 'playfair'],
+  ['cafe', 'orange', 'baloo'], ['cafe', 'navy', 'playfair'], ['split', 'clay', 'playfair'], ['split', 'navy', 'montserrat'],
+  ['tile', 'navy', 'playfair'], ['tile', 'red', 'bvp'], ['tile', 'teal', 'playfair'],
+  ['retro', 'red', 'oswald'], ['retro', 'orange', 'baloo'], ['retro', 'teal', 'oswald'],
+  ['brush', 'red', 'brush'], ['brush', 'dark', 'brush'], ['brush', 'clay', 'brush'],
+  ['cute', 'rose', 'baloo'], ['cute', 'teal', 'baloo'], ['cute', 'purple', 'baloo'],
 ];
 export const QS_TEMPLATES: QSTemplate[] = PICKS.map(([layout, palette, font]) => ({
   id: `${layout}-${palette}`, name: `${QS_LAYOUTS.find((l) => l.id === layout)!.name} · ${flPalette(palette).name}`, spec: { layout, palette, font },
@@ -438,6 +460,113 @@ export function QrCardSvg({ spec, data, table = null, bleed = false, bankImg, st
         {inv.node}
         {qrArea(M, top, W - M * 2, H - top - 110, p.ink, p.sub, p.accent)}
         {footer(H - 56, p.sub)}
+      </>
+    );
+  } else if (L === 'tile') { // gạch bông Đông Dương
+    const s = W / 8, bg = '#F7F3EA';
+    const cell = (x: number, y: number, k: string) => (
+      <g key={k}>
+        <rect x={x} y={y} width={s} height={s} fill={p.accent} />
+        {[[0, 0], [s, 0], [0, s], [s, s]].map(([dx, dy], j) => <circle key={j} cx={x + dx} cy={y + dy} r={s * 0.36} fill={bg} />)}
+        <path d={`M${x + s / 2} ${y + s * 0.2} L${x + s * 0.8} ${y + s / 2} L${x + s / 2} ${y + s * 0.8} L${x + s * 0.2} ${y + s / 2} Z`} fill={p.accent2} />
+        <circle cx={x + s / 2} cy={y + s / 2} r={s * 0.08} fill={p.accent} />
+        {[[0.5, 0.06], [0.5, 0.94], [0.06, 0.5], [0.94, 0.5]].map(([dx, dy], j) => <circle key={'d' + j} cx={x + s * dx} cy={y + s * dy} r={s * 0.05} fill={p.accent} />)}
+      </g>
+    );
+    const row = (y: number, k: string) => Array.from({ length: 10 }, (_, i) => cell(-s + i * s, y, k + i));
+    const brand = block(data.brand, cx, s + 40, W - M * 2 - (tno ? 440 : 0), 40, { ...bodyB, ls: 5 }, p.accent, { maxLines: 1, upper: true });
+    const inv = block(data.invite, cx, s + 60 + brand.h, W - M * 2, 70, disp, p.ink, { maxLines: 2 });
+    const top = s + 110 + brand.h + inv.h;
+    content = (
+      <>
+        {full(bg)}
+        <clipPath id="qs-tile-clip"><rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} /></clipPath>
+        <g clipPath="url(#qs-tile-clip)">{row(-s * 0.5, 't')}{row(H - s * 0.5, 'b')}</g>
+        <rect x={-b} y={s * 0.5} width={W + b * 2} height={10} fill={p.deep} />
+        <rect x={-b} y={H - s * 0.5 - 10} width={W + b * 2} height={10} fill={p.deep} />
+        <rect x={M - 20} y={s * 0.5 + 34} width={W - (M - 20) * 2} height={H - s - 68} rx={6} fill="none" stroke={p.accent} strokeWidth={3} />
+        {tablePill(W - M - 8, s * 0.5 + 56, p.accent, p.onAccent)}
+        {brand.node}{inv.node}
+        {qrArea(M + 10, top, W - (M + 10) * 2, H - top - s * 0.5 - 130, p.ink, p.sub, p.accent)}
+        {footer(H - s * 0.5 - 76, p.sub)}
+      </>
+    );
+  } else if (L === 'retro') { // diner thập niên 70
+    const cs = W / 16, bg = '#FFF3DC', sw = 22;
+    const checker = (y: number, k: string) => Array.from({ length: 2 * 18 }, (_, i) => {
+      const r = Math.floor(i / 18), c = i % 18;
+      return (r + c) % 2 ? null : <rect key={k + i} x={-cs + c * cs} y={y + r * cs} width={cs} height={cs} fill={p.ink} />;
+    });
+    const stripes = (y: number, dir: 1 | -1) => [p.accent, p.accent2, p.deep].map((c, i) => <rect key={c + i + y} x={-b} y={y + dir * i * sw} width={W + b * 2} height={sw - 4} fill={c} />);
+    const hTop = cs * 2 + sw * 3 + 10;
+    const brand = block(data.brand, cx, hTop + 46, W - M * 2 - (tno ? 440 : 0), 38, { ...bodyB, ls: 6 }, p.deep, { maxLines: 1, upper: true });
+    const inv = block(data.invite, cx, hTop + 66 + brand.h, W - M * 2 - 20, 76, disp, p.accent, { maxLines: 2, upper: true, lh: 1.02 });
+    const top = hTop + 110 + brand.h + inv.h;
+    content = (
+      <>
+        {full(bg)}
+        {checker(-cs * 0.6, 't')}
+        {stripes(cs * 1.4 + 6, 1)}
+        {checker(H - cs * 1.4, 'b')}
+        {stripes(H - cs * 1.4 - 6 - sw, -1)}
+        <rect x={M - 24} y={hTop + 10} width={W - (M - 24) * 2} height={H - hTop * 2 - 20} rx={46} fill="#FFFFFF" stroke={p.ink} strokeWidth={6} />
+        {tablePill(W - M - 20, hTop + 10 - 37, p.accent, p.onAccent)}
+        {brand.node}{inv.node}
+        {qrArea(M + 10, top, W - (M + 10) * 2, H - top - hTop - 90, p.ink, p.sub, p.ink)}
+        {footer(H - hTop - 56, p.sub)}
+      </>
+    );
+  } else if (L === 'brush') { // thư pháp bút lông
+    const bg = '#F4ECDD', ink = '#1E1A16';
+    const brand = block(data.brand, cx, 46, W - M * 2 - (tno ? 440 : 0), 40, { ...bodyB, ls: 6 }, '#FFFFFF', { maxLines: 1, upper: true });
+    const inv = block(data.invite, cx, 200, W - M * 2, 92, disp, ink, { maxLines: 2, lh: 1.08 });
+    const top = 250 + inv.h;
+    const sealX = W - M - 92, sealY = H - 210;
+    content = (
+      <>
+        {full(bg)}
+        <path d={`M${-b} 30 C 200 6, 520 40, ${W + b} 18 L ${W + b} 118 C 760 132, 400 106, 120 132 C 60 136, 20 128, ${-b} 124 Z`} fill={p.accent === '#FFFFFF' ? ink : p.deep} />
+        <path d={`M 40 128 q 160 18 380 6`} stroke={p.deep} strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.5} />
+        {brand.node}
+        {tablePill(W - M, 30, bg, ink)}
+        {inv.node}
+        <path d={`M${cx - 160} ${top - 36} q 160 -18 320 0`} stroke={ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+        {qrArea(M, top, W - M * 2, H - top - 260, ink, '#6B5E50', ink)}
+        <circle cx={M + 70} cy={H - 140} r={70} fill="none" stroke={ink} strokeWidth={16} strokeDasharray="330 120" strokeLinecap="round" opacity={0.85} transform={`rotate(-30 ${M + 70} ${H - 140})`} />
+        <g transform={`rotate(-4 ${sealX + 46} ${sealY + 46})`}>
+          <rect x={sealX} y={sealY} width={92} height={92} rx={8} fill="#A8262B" />
+          <rect x={sealX + 8} y={sealY + 8} width={76} height={76} rx={4} fill="none" stroke={bg} strokeWidth={3} />
+          <text x={sealX + 46} y={sealY + 62} textAnchor="middle" fontFamily={`"${f.family}"`} fontWeight={f.weight} fontSize={48} fill={bg}>{(noAccent(data.brand || 'M').trim()[0] || 'M').toUpperCase()}</text>
+        </g>
+        {block(data.footer || '', cx, H - 40, W - M * 2 - 360, 30, body, '#6B5E50', { maxLines: 1 }).node}
+      </>
+    );
+  } else if (L === 'cute') { // dễ thương: mèo + chấm bi
+    const bg = '#FFF4F6', r = 66, ccy = 150;
+    const cat = (
+      <g>
+        <path d={`M${cx - r * 0.95} ${ccy - r * 0.2} L${cx - r * 0.78} ${ccy - r * 1.25} L${cx - r * 0.2} ${ccy - r * 0.85} Z`} fill="#FFFFFF" stroke={p.ink} strokeWidth={7} strokeLinejoin="round" />
+        <path d={`M${cx + r * 0.95} ${ccy - r * 0.2} L${cx + r * 0.78} ${ccy - r * 1.25} L${cx + r * 0.2} ${ccy - r * 0.85} Z`} fill="#FFFFFF" stroke={p.ink} strokeWidth={7} strokeLinejoin="round" />
+        <ellipse cx={cx} cy={ccy} rx={r * 1.12} ry={r * 0.95} fill="#FFFFFF" stroke={p.ink} strokeWidth={7} />
+        <circle cx={cx - r * 0.42} cy={ccy - 4} r={9} fill={p.ink} /><circle cx={cx + r * 0.42} cy={ccy - 4} r={9} fill={p.ink} />
+        <ellipse cx={cx - r * 0.7} cy={ccy + r * 0.32} rx={14} ry={8} fill={p.accent} opacity={0.55} /><ellipse cx={cx + r * 0.7} cy={ccy + r * 0.32} rx={14} ry={8} fill={p.accent} opacity={0.55} />
+        <path d={`M${cx - 10} ${ccy + 18} q 10 12 20 0`} stroke={p.ink} strokeWidth={5} fill="none" strokeLinecap="round" />
+      </g>
+    );
+    const dots = [[90, 90], [200, 230], [830, 110], [900, 250], [120, H - 150], [880, H - 130], [60, H * 0.5], [950, H * 0.56]];
+    const inv = block(data.invite, cx, ccy + r + 46, W - M * 2 - 40, 72, disp, p.accent, { maxLines: 2 });
+    const top = ccy + r + 90 + inv.h;
+    content = (
+      <>
+        {full(bg)}
+        {dots.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={i % 2 ? 14 : 9} fill={i % 3 ? p.accent2 : p.accent} opacity={0.7} />)}
+        <rect x={34} y={34} width={W - 68} height={H - 68} rx={60} fill="none" stroke={p.accent} strokeWidth={6} strokeDasharray="22 16" strokeLinecap="round" />
+        {cat}
+        {tablePill(W - M, 64, p.accent, p.onAccent)}
+        {data.brand ? <>{block(data.brand, M + 6, 88, cx - r * 1.4 - M - 10, 30, bodyB, p.ink, { maxLines: 1, anchor: 'start' }).node}</> : null}
+        {inv.node}
+        {qrArea(M + 10, top, W - (M + 10) * 2, H - top - 130, p.ink, p.sub, p.accent, '#FFFFFF')}
+        {footer(H - 84, p.sub)}
       </>
     );
   } else { // pay

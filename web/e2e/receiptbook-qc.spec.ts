@@ -59,7 +59,7 @@ test('Hoá đơn · phiếu liên: mọi loại × khổ × mẫu, số nhảy, 
       }
     }
   }
-  expect(n).toBe(5 * 4 * 10);
+  expect(n).toBe(5 * 4 * 24);
 
   // nội dung dài + logo + số nhảy
   await page.getByTestId('rb-type-invoice').click();

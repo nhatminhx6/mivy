@@ -1,0 +1,1758 @@
+  ▲ Next.js 14.2.35
+  - Local:        http://localhost:3029
+  - Environments: .env.development.local, .env.local
+  - Experiments (use with caution):
+    · proxyTimeout
+
+ ✓ Starting...
+
+   We detected TypeScript in your project and reconfigured your tsconfig.json file for you. Strict-mode is set to false by default.
+   The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+   	- include was updated to add '.next-qc/types/**/*.ts'
+
+ ✓ Ready in 2.9s
+ ○ Compiling / ...
+ ✓ Compiled / in 3.5s (558 modules)
+ GET / 200 in 3795ms
+ ✓ Compiled in 255ms (272 modules)
+ GET / 200 in 23ms
+ ○ Compiling /studio/sticker ...
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/components/CutoutStudio.tsx
+./src/app/studio/sticker/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/components/CutoutStudio.tsx
+./src/app/studio/sticker/page.tsx
+ GET /studio/sticker 200 in 2578ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/components/CutoutStudio.tsx
+./src/app/studio/sticker/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/components/CutoutStudio.tsx
+./src/app/studio/sticker/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/components/CutoutStudio.tsx
+./src/app/studio/sticker/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/components/CutoutStudio.tsx
+./src/app/studio/sticker/page.tsx
+ GET /studio/invitation 200 in 270ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/components/CutoutStudio.tsx
+./src/app/studio/sticker/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/components/CutoutStudio.tsx
+./src/app/studio/sticker/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+ GET /studio/mug 200 in 323ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+ GET /studio/cards 200 in 210ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+ GET /studio/marketing 200 in 516ms
+ GET / 200 in 24ms
+ GET / 200 in 17ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/lib/image-utils.ts
+./src/app/studio/invitation/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/invitation 200 in 827ms
+ GET /studio/mug 200 in 702ms
+ GET /studio/cards 200 in 706ms
+ GET /studio/sticker 200 in 819ms
+ GET /studio/qc 200 in 731ms
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /in 200 in 2358ms
+ GET /in 200 in 2359ms
+ GET /in 200 in 2385ms
+ GET /in 200 in 2387ms
+ GET /studio/cards 200 in 114ms
+ GET /studio/cards 200 in 115ms
+ GET /studio/cards 200 in 115ms
+ GET /studio/cards 200 in 114ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/cardvisit 200 in 415ms
+ GET /studio/cardvisit 200 in 408ms
+ GET /studio/cardvisit 200 in 415ms
+ GET /studio/cardvisit 200 in 416ms
+ GET /studio/sticker 200 in 82ms
+ GET /studio/sticker 200 in 82ms
+ GET /studio/sticker 200 in 82ms
+ GET /studio/sticker 200 in 83ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/keychain 200 in 314ms
+ GET /studio/keychain 200 in 316ms
+ GET /studio/keychain 200 in 315ms
+ GET /studio/keychain 200 in 314ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/packaging 200 in 433ms
+ GET /studio/packaging 200 in 434ms
+ GET /studio/packaging 200 in 433ms
+ GET /studio/packaging 200 in 433ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/hashtag 200 in 376ms
+ GET /studio/hashtag 200 in 376ms
+ GET /studio/hashtag 200 in 375ms
+ GET /studio/hashtag 200 in 379ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/calendar 200 in 713ms
+ GET /studio/calendar 200 in 710ms
+ GET /studio/calendar 200 in 714ms
+ GET /studio/calendar 200 in 715ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/envelope 200 in 442ms
+ GET /studio/envelope 200 in 442ms
+ GET /studio/envelope 200 in 443ms
+ GET /studio/envelope 200 in 443ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/flyer 200 in 505ms
+ GET /studio/flyer 200 in 505ms
+ GET /studio/flyer 200 in 486ms
+ GET /studio/flyer 200 in 504ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/brochure 200 in 482ms
+ GET /studio/brochure 200 in 482ms
+ GET /studio/brochure 200 in 481ms
+ GET /studio/brochure 200 in 482ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/seal 200 in 561ms
+ GET /studio/seal 200 in 558ms
+ GET /studio/seal 200 in 525ms
+ GET /studio/seal 200 in 563ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/pouch 200 in 559ms
+ GET /studio/pouch 200 in 560ms
+ GET /studio/pouch 200 in 560ms
+ GET /studio/pouch 200 in 562ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/stationery 200 in 501ms
+ GET /studio/stationery 200 in 500ms
+ GET /studio/stationery 200 in 501ms
+ GET /studio/stationery 200 in 502ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/cup 200 in 501ms
+ GET /studio/cup 200 in 502ms
+ GET /studio/cup 200 in 500ms
+ GET /studio/cup 200 in 503ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/tape 200 in 691ms
+ GET /studio/tape 200 in 690ms
+ GET /studio/tape 200 in 662ms
+ GET /studio/tape 200 in 691ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/tote 200 in 685ms
+ GET /studio/tote 200 in 684ms
+ GET /studio/tote 200 in 683ms
+ GET /studio/tote 200 in 686ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/hangtag 200 in 637ms
+ GET /studio/hangtag 200 in 637ms
+ GET /studio/hangtag 200 in 633ms
+ GET /studio/hangtag 200 in 631ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/voucher 200 in 707ms
+ GET /studio/voucher 200 in 676ms
+ GET /studio/voucher 200 in 707ms
+ GET /studio/voucher 200 in 707ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/badge 200 in 769ms
+ GET /studio/keychain 200 in 201ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+ GET /studio/notebook 200 in 656ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/foodbox 200 in 518ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/tableware 200 in 622ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/qrstand 200 in 551ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/magnet 200 in 563ms
+ GET /studio/mug 200 in 44ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/tshirt 200 in 626ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/pin 200 in 558ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /in 200 in 493ms
+ GET /studio/fan 200 in 906ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/cards 200 in 114ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/canvas 200 in 936ms
+ GET /studio/cardvisit 200 in 879ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/pillow 200 in 1089ms
+ GET /studio/sticker 200 in 1071ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/keychain 200 in 925ms
+ GET /studio/umbrella 200 in 960ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/packaging 200 in 116ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/receiptbook 200 in 1350ms
+ GET /studio/sticker 200 in 492ms
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/giftwrap 200 in 716ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/aframe 200 in 729ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET /studio/plasticbag 200 in 1090ms
+ GET /studio/keychain 200 in 766ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Failed to proxy http://127.0.0.1:8019/v1/me Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+Error: connect ECONNREFUSED 127.0.0.1:8019
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+    at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+  errno: -61,
+  code: 'ECONNREFUSED',
+  syscall: 'connect',
+  address: '127.0.0.1',
+  port: 8019
+}
+ GET /studio/plaque 200 in 735ms
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ ⚠ ../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+Critical dependency: require function is used in a way in which dependencies cannot be statically extracted
+
+Import trace for requested module:
+../../../../web/node_modules/onnxruntime-web/dist/ort.webgpu.bundle.min.mjs
+../../../../web/node_modules/@imgly/background-removal/dist/index.mjs
+./src/app/studio/marketing/page.tsx
+ GET / 200 in 40ms
+[?25h

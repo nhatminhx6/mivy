@@ -25,6 +25,9 @@ export const GT_FONTS: GTFont[] = [
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700 },
   { id: 'prata', name: 'Prata', family: 'Prata', weight: 400 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Retro', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Tròn', family: 'Baloo 2', weight: 800 },
 ];
 export const gtFont = (id: string) => GT_FONTS.find((f) => f.id === id) || GT_FONTS[0];
 const BODY = 'Be Vietnam Pro';
@@ -32,7 +35,7 @@ const SERIF = 'Cormorant Garamond';
 const VN_SCRIPT = 'Dancing Script';
 const EN_SCRIPT = 'Great Vibes';
 
-export const GT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Prata&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');`;
+export const GT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Prata&family=Dancing+Script:wght@700&family=Great+Vibes&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useGTFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -75,6 +78,14 @@ export const GT_PALETTES: GTPalette[] = [
   { id: 'peach', name: 'Hồng đào', bg: '#F7DCD6', bg2: '#EFC3BA', gold: '#C2185B', ink: '#5A2430', paper: '#FFF8F6', pInk: '#4A2B30', pSub: '#8E6A70', accent: '#C2185B', foil: false, light: true, flower: 'dao' },
   { id: 'jade', name: 'Ngọc bích', bg: '#0E4D4F', bg2: '#0A3A3C', gold: '#E0BE6E', ink: '#F3F0E4', paper: '#F9FBF8', pInk: '#14302F', pSub: '#5B706E', accent: '#0E4D4F', foil: true, flower: 'mai' },
   { id: 'pine', name: 'Xanh thông', bg: '#173F2C', bg2: '#0F2C1F', gold: '#E1BF6B', ink: '#F7F1E1', paper: '#FCFAF4', pInk: '#1D2B22', pSub: '#5E6B60', accent: '#A8121A', foil: true, flower: 'mai' },
+  { id: 'paper', name: 'Giấy dó mực tàu', bg: '#F4ECDD', bg2: '#E9DCC4', gold: '#A8262B', ink: '#1E1A16', paper: '#FBF6EC', pInk: '#1E1A16', pSub: '#6B5E50', accent: '#A8262B', foil: false, light: true, flower: 'mai' },
+  { id: 'inkdark', name: 'Mực đen ánh kim', bg: '#1E1A16', bg2: '#141110', gold: '#D2AE5E', ink: '#F4ECDD', paper: '#FBF6EC', pInk: '#1E1A16', pSub: '#6B5E50', accent: '#A8262B', foil: true, flower: 'mai' },
+  { id: 'retro', name: 'Retro kem cam', bg: '#F6E9CF', bg2: '#EBD7AE', gold: '#E2552B', ink: '#2B2350', paper: '#FFF9EE', pInk: '#2B2350', pSub: '#6E6585', accent: '#E2552B', foil: false, light: true, flower: 'mai' },
+  { id: 'retroteal', name: 'Retro xanh két', bg: '#1F4E4A', bg2: '#173C39', gold: '#F2B33D', ink: '#F6E9CF', paper: '#FFF9EE', pInk: '#1F3B38', pSub: '#5E706C', accent: '#1F4E4A', foil: false, flower: 'mai' },
+  { id: 'mono', name: 'Trắng tối giản', bg: '#F7F5F0', bg2: '#ECE8DF', gold: '#C8553D', ink: '#1C1C1C', paper: '#FFFFFF', pInk: '#1C1C1C', pSub: '#77736B', accent: '#C8553D', foil: false, light: true, flower: 'mai' },
+  { id: 'mononavy', name: 'Navy tối giản', bg: '#1B2438', bg2: '#131A2A', gold: '#D9B865', ink: '#F4F1EA', paper: '#FFFFFF', pInk: '#1B2438', pSub: '#66708A', accent: '#1B2438', foil: true, flower: 'mai' },
+  { id: 'pastel', name: 'Hồng pastel', bg: '#FDE7EC', bg2: '#F9D3DC', gold: '#E2607E', ink: '#5A3A4A', paper: '#FFF9FA', pInk: '#5A3A4A', pSub: '#9A7A86', accent: '#E2607E', foil: false, light: true, flower: 'dao' },
+  { id: 'mint', name: 'Xanh bạc hà', bg: '#DDF2EA', bg2: '#C6E8DB', gold: '#2E9C7E', ink: '#2F4A44', paper: '#FBFFFD', pInk: '#2F4A44', pSub: '#6E8A83', accent: '#2E9C7E', foil: false, light: true, flower: 'mai' },
   { id: 'snow', name: 'Trắng xanh', bg: '#FFFFFF', bg2: '#EEF2F8', gold: '#1F3A68', ink: '#1F3A68', paper: '#FFFFFF', pInk: '#1D2433', pSub: '#66708A', accent: '#1F3A68', foil: false, light: true, flower: 'mai' },
 ];
 export const gtPalette = (id: string) => GT_PALETTES.find((p) => p.id === id) || GT_PALETTES[0];
@@ -97,6 +108,17 @@ export const GT_LAYOUTS: GTLayout[] = [
   { id: 'xmas', name: 'Cây thông', occ: 'xmas' },
   { id: 'thanks', name: 'Vòng nguyệt quế', occ: 'thanks' },
   { id: 'anniv', name: 'Cột mốc năm', occ: 'anniv' },
+  { id: 'brush', name: 'Thư pháp ensō', occ: 'tet' },
+  { id: 'retro', name: 'Cầu vồng retro', occ: 'tet' },
+  { id: 'cute', name: 'Dê con dễ thương', occ: 'tet' },
+  { id: 'minimal', name: 'Tối giản', occ: 'thanks' },
+];
+export const GT_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'classic', name: 'Cổ điển ánh kim', layouts: ['mai', 'dao', 'lantern', 'frame', 'fireworks', 'xmas', 'thanks', 'anniv'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'minimal', name: 'Tối giản', layouts: ['minimal'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export const gtLayout = (id: string) => GT_LAYOUTS.find((l) => l.id === id) || GT_LAYOUTS[0];
 export const occOf = (layout: string): Occasion => gtLayout(layout).occ;
@@ -111,6 +133,14 @@ export const GT_TEMPLATES: GTTemplate[] = [
   T('fireworks', 'black', 'playfair'), T('mai', 'cream', 'prata'), T('frame', 'red', 'playfair'), T('dao', 'wine', 'cormorant'),
   T('lantern', 'jade', 'playfair'), T('fireworks', 'navy', 'bvp'), T('xmas', 'pine', 'playfair'), T('thanks', 'snow', 'cormorant'),
   T('thanks', 'navy', 'prata'), T('anniv', 'black', 'playfair'),
+  T('mai', 'navy', 'playfair'), T('mai', 'jade', 'cormorant'), T('dao', 'cream', 'prata'), T('dao', 'red', 'playfair'),
+  T('lantern', 'wine', 'playfair'), T('lantern', 'black', 'cormorant'), T('frame', 'jade', 'cormorant'), T('frame', 'black', 'playfair'),
+  T('fireworks', 'wine', 'playfair'), T('fireworks', 'jade', 'bvp'), T('xmas', 'red', 'playfair'), T('xmas', 'snow', 'cormorant'),
+  T('xmas', 'navy', 'playfair'), T('thanks', 'cream', 'playfair'), T('thanks', 'jade', 'cormorant'), T('anniv', 'navy', 'bvp'),
+  T('anniv', 'red', 'playfair'), T('anniv', 'jade', 'prata'),
+  T('brush', 'paper', 'brush'), T('brush', 'inkdark', 'brush'), T('retro', 'retro', 'bungee'), T('retro', 'retroteal', 'bungee'),
+  T('cute', 'pastel', 'baloo'), T('cute', 'mint', 'baloo'), T('minimal', 'mono', 'cormorant'), T('minimal', 'mononavy', 'playfair'),
+  T('minimal', 'paper', 'prata'), T('cute', 'retro', 'baloo'),
 ];
 export const defaultGTSpec = (): GTSpec => ({ ...GT_TEMPLATES[0].spec, size: 'a6', fold: true, foil: true });
 /** ép kim có hiệu lực khi bảng màu có phần vàng ánh kim + khách bật */
@@ -696,6 +726,101 @@ function Cover(c: Ctx): ReactNode {
           <Lines lines={['NĂM']} x={w / 2} y={ribbonY + 3.75 * k} size={3.1 * k} lh={1} o={{ fam: BODY, wt: 800, ls: 0.3, fill: P(c, p.bg) }} />
           <CoverText c={{ ...c, data: { ...c.data, bigWord: '' } }} y0={ribbonY + 8 * k} y1={h * 0.88} script={false} />
           <BrandFoot c={c} y={h - 7 * k} />
+        </>
+      );
+    }
+    case 'brush': {
+      const r = Math.min(w * 0.3, h * 0.21), cy = h * 0.33, cx = w / 2;
+      const C = 2 * Math.PI * r;
+      const sc = (c.data.bigWord || '').trim() || 'Phúc';
+      const sF: TF = { fam: 'Mansalva', wt: 400 };
+      const ss = fitW(sc, r * 1.45, r * 0.9, sF, r * 0.35);
+      const red = P(c, '#A8262B');
+      const sw = r * 0.15;
+      const sx = cx + r * 0.72, sy = cy + r * 0.62, sS = r * 0.34;
+      return (
+        <>
+          <circle cx={cx} cy={cy} r={r} fill="none" stroke={P(c, p.ink)} strokeWidth={f1(sw)} strokeLinecap="round" strokeDasharray={`${f1(C * 0.84)} ${f1(C)}`} transform={`rotate(-58 ${f1(cx)} ${f1(cy)})`} />
+          <circle cx={cx} cy={cy} r={r + sw * 0.32} fill="none" stroke={P(c, p.ink)} strokeWidth={f1(sw * 0.3)} strokeLinecap="round" strokeDasharray={`${f1(C * 0.5)} ${f1(C * 2)}`} transform={`rotate(-40 ${f1(cx)} ${f1(cy)})`} opacity={faint(c) ? 0.7 : 1} />
+          <Lines lines={[sc]} x={cx} y={cy + ss * 0.32} size={ss} lh={1} o={{ fam: 'Mansalva', wt: 400, fill: P(c, p.gold, true) }} />
+          <rect x={f1(sx - sS / 2)} y={f1(sy - sS / 2)} width={f1(sS)} height={f1(sS)} rx={f1(sS * 0.08)} fill={red} />
+          <rect x={f1(sx - sS * 0.4)} y={f1(sy - sS * 0.4)} width={f1(sS * 0.8)} height={f1(sS * 0.8)} fill="none" stroke={BGc(c, p.bg)} strokeWidth={f1(sS * 0.04)} />
+          <Lines lines={['2027']} x={sx} y={sy + sS * 0.12} size={sS * 0.3} lh={1} o={{ fam: BODY, wt: 800, fill: BGc(c, p.bg) }} />
+          <CoverText c={{ ...c, data: { ...c.data, bigWord: '' } }} y0={cy + r + 6 * k} y1={h * 0.88} script={false} headCaps={false} />
+          <BrandFoot c={c} y={h - 6.5 * k} />
+        </>
+      );
+    }
+    case 'retro': {
+      const cx = w / 2, cy = h * 0.43, R = Math.min(w * 0.42, h * 0.3);
+      const bw = R * 0.15;
+      const cols = ['#E2552B', '#F2B33D', p.light ? '#2E8C83' : p.ink];
+      const arc = (rr: number) => `M${f1(cx - rr)} ${f1(cy)} A${f1(rr)} ${f1(rr)} 0 0 1 ${f1(cx + rr)} ${f1(cy)} Z`;
+      const sunR = R - bw * 3;
+      const ys = fitW('2027', sunR * 1.5, sunR * 0.62, { fam: 'Bungee', wt: 400 }, 4 * k);
+      const cell = 3.2 * k, n = Math.ceil(w / cell) + 1, cy2 = h - 15 * k;
+      return (
+        <>
+          {cols.map((col, i) => <path key={i} d={arc(R - bw * i)} fill={P(c, col)} />)}
+          <path d={arc(sunR)} fill={P(c, '#C93A2B')} />
+          <Lines lines={['2027']} x={cx} y={cy - sunR * 0.2} size={ys} lh={1} o={{ fam: 'Bungee', wt: 400, fill: BGc(c, p.bg) }} />
+          <rect x={0} y={f1(cy)} width={f1(w)} height={f1(0.8 * k)} fill={P(c, p.ink)} />
+          <CoverText c={{ ...c, data: { ...c.data, bigWord: '' } }} y0={cy + 3 * k} y1={cy2 - 2 * k} script={false} />
+          {Array.from({ length: n }, (_, i) => [0, 1].map((j) => (i + j) % 2 ? null : <rect key={`${i}-${j}`} x={f1(i * cell - 1)} y={f1(cy2 + j * cell)} width={f1(cell)} height={f1(cell)} fill={P(c, p.ink)} />))}
+          <BrandFoot c={c} y={h - 4 * k} />
+        </>
+      );
+    }
+    case 'cute': {
+      const cx = w / 2, cy = h * 0.3, s = Math.min(w, h) * 0.2;
+      const ink = P(c, p.ink), sw = f1(0.6 * k);
+      const horn = '#E8C07A';
+      const spark = (x: number, y: number, r: number, col: string, key: number) => (
+        <path key={key} d={`M${f1(x)} ${f1(y - r)} Q${f1(x)} ${f1(y)} ${f1(x + r)} ${f1(y)} Q${f1(x)} ${f1(y)} ${f1(x)} ${f1(y + r)} Q${f1(x)} ${f1(y)} ${f1(x - r)} ${f1(y)} Q${f1(x)} ${f1(y)} ${f1(x)} ${f1(y - r)} Z`} fill={P(c, col)} />
+      );
+      return (
+        <>
+          {[[0.14, 0.1, 3.2, p.gold], [0.86, 0.16, 2.6, '#F2B33D'], [0.12, 0.44, 2.2, '#F2B33D'], [0.88, 0.46, 3, p.gold], [0.3, 0.06, 1.6, p.ink], [0.72, 0.05, 1.8, p.gold]].map(([x, y, r, col], i) => spark(w * (x as number), h * (y as number), (r as number) * k, col as string, i))}
+          {[-1, 1].map((d) => (
+            <g key={`h${d}`}>
+              <circle cx={f1(cx + d * s * 0.62)} cy={f1(cy - s * 0.72)} r={f1(s * 0.3)} fill={P(c, horn)} stroke={ink} strokeWidth={sw} />
+              <circle cx={f1(cx + d * s * 0.66)} cy={f1(cy - s * 0.7)} r={f1(s * 0.13)} fill="none" stroke={ink} strokeWidth={sw} />
+              <ellipse cx={f1(cx + d * s * 0.98)} cy={f1(cy - s * 0.1)} rx={f1(s * 0.34)} ry={f1(s * 0.16)} fill={P(c, '#FFFFFF')} stroke={ink} strokeWidth={sw} transform={`rotate(${d * 22} ${f1(cx + d * s * 0.98)} ${f1(cy - s * 0.1)})`} />
+              <ellipse cx={f1(cx + d * s * 0.98)} cy={f1(cy - s * 0.1)} rx={f1(s * 0.2)} ry={f1(s * 0.07)} fill={P(c, '#F7A8B8')} transform={`rotate(${d * 22} ${f1(cx + d * s * 0.98)} ${f1(cy - s * 0.1)})`} />
+            </g>
+          ))}
+          <ellipse cx={f1(cx)} cy={f1(cy)} rx={f1(s * 0.78)} ry={f1(s * 0.72)} fill={P(c, '#FFFFFF')} stroke={ink} strokeWidth={sw} />
+          {[-0.22, 0, 0.22].map((d, i) => <circle key={i} cx={f1(cx + d * s)} cy={f1(cy - s * 0.62)} r={f1(s * 0.15)} fill={P(c, '#FFFFFF')} stroke={ink} strokeWidth={sw} />)}
+          <ellipse cx={f1(cx)} cy={f1(cy - s * 0.5)} rx={f1(s * 0.4)} ry={f1(s * 0.1)} fill={P(c, '#FFFFFF')} />
+          {[-1, 1].map((d) => <circle key={`e${d}`} cx={f1(cx + d * s * 0.3)} cy={f1(cy - s * 0.02)} r={f1(s * 0.075)} fill={ink} />)}
+          {[-1, 1].map((d) => <ellipse key={`b${d}`} cx={f1(cx + d * s * 0.48)} cy={f1(cy + s * 0.2)} rx={f1(s * 0.13)} ry={f1(s * 0.08)} fill={P(c, '#F7A8B8')} />)}
+          <path d={`M${f1(cx - s * 0.14)} ${f1(cy + s * 0.22)} Q${f1(cx - s * 0.07)} ${f1(cy + s * 0.32)} ${f1(cx)} ${f1(cy + s * 0.22)} Q${f1(cx + s * 0.07)} ${f1(cy + s * 0.32)} ${f1(cx + s * 0.14)} ${f1(cy + s * 0.22)}`} fill="none" stroke={ink} strokeWidth={sw} strokeLinecap="round" />
+          <CoverText c={c} y0={cy + s * 0.9} y1={h * 0.88} headCaps={false} />
+          <BrandFoot c={c} y={h - 6.5 * k} />
+        </>
+      );
+    }
+    case 'minimal': {
+      const m = 9 * k;
+      const head = (c.data.headline || '').trim();
+      const hd = fitTitle(head, w - m * 2, 11 * k, { fam: c.disp.family, wt: c.disp.weight }, 3, 4 * k);
+      const sub = (c.data.sub || '').trim();
+      const subF: TF = { fam: BODY, wt: 600, ls: 0.06 };
+      const ss = sub ? fitW(sub, w - m * 2, 3.2 * k, subF, 2 * k) : 0;
+      const sc = (c.data.bigWord || '').trim();
+      const scF: TF = { fam: SERIF, wt: 500, it: true };
+      const scs = sc ? fitW(sc, w - m * 2, 6 * k, scF, 3 * k) : 0;
+      const yH = h * 0.62;
+      const brand = (c.data.brand || '').toUpperCase();
+      return (
+        <>
+          <circle cx={f1(w * 0.8)} cy={f1(h * 0.2)} r={f1(w * 0.42)} fill="none" stroke={P(c, p.gold, true)} strokeWidth={f1(0.5 * k)} />
+          <circle cx={f1(w * 0.2)} cy={f1(h * 0.33)} r={f1(3.6 * k)} fill={P(c, p.gold, true)} />
+          {sc && <Lines lines={[sc]} x={m} y={yH - hd.size * 1.1 - 2 * k} size={scs} lh={1} o={{ fam: SERIF, wt: 500, it: true, anchor: 'start', fill: P(c, p.gold, true) }} />}
+          <Lines lines={hd.lines} x={m} y={yH} size={hd.size} lh={1.1} o={{ fam: c.disp.family, wt: c.disp.weight, anchor: 'start', fill: P(c, p.ink) }} />
+          <rect x={m} y={f1(yH + (hd.lines.length - 1) * hd.size * 1.1 + 5 * k)} width={f1(14 * k)} height={f1(0.5 * k)} fill={P(c, p.ink)} />
+          {sub && <Lines lines={[sub]} x={m} y={yH + (hd.lines.length - 1) * hd.size * 1.1 + 11 * k} size={ss} lh={1} o={{ fam: BODY, wt: 600, ls: 0.06, anchor: 'start', fill: P(c, p.ink) }} />}
+          {brand && <Lines lines={[brand]} x={m} y={h - m} size={fitW(brand, w - m * 2, 2.6 * k, { fam: BODY, wt: 800, ls: 0.22 }, 1.6 * k)} lh={1} o={{ fam: BODY, wt: 800, ls: 0.22, anchor: 'start', fill: P(c, p.gold, true) }} />}
         </>
       );
     }

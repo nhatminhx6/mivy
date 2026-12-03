@@ -8,7 +8,7 @@ import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 import { Download, FileDown, ImagePlus, Loader2, Mail, Users, X } from 'lucide-react';
 import {
-  GENERIC_RECIPIENT, GREETING_PRESETS, GT_BLEED_MM, GT_FIELDS, GT_FONTS, GT_FONT_CSS, GT_PALETTES, GT_SIZES, GT_TEMPLATES, OCCASIONS, OCC_KEYS,
+  GENERIC_RECIPIENT, GREETING_PRESETS, GT_BLEED_MM, GT_FIELDS, GT_FONTS, GT_FONT_CSS, GT_PALETTES, GT_SIZES, GT_TEMPLATES, GT_STYLES, OCCASIONS, OCC_KEYS,
   GreetingFace, GreetingSheet, defaultGTData, defaultGTSpec, gtHasFoil, gtPalette, gtSize, occOf, occText, parseRecipients, useGTFonts,
   type GTData, type GTSheet, type GTSpec, type Occasion, type Recipient,
 } from '@/lib/greeting-engine';
@@ -69,6 +69,7 @@ export default function GreetingPage() {
   const [edited, setEdited] = useState<Set<string>>(new Set());
   const [logo, setLogo] = useState('');
   const [occFilter, setOccFilter] = useState<Occasion | 'all'>('all');
+  const [styleFilter, setStyleFilter] = useState('all');
   const [pv, setPv] = useState(-1); // người nhận đang xem trước (-1 = "Quý khách hàng")
   const [pdfRcp, setPdfRcp] = useState<Recipient>(GENERIC_RECIPIENT);
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
@@ -174,7 +175,8 @@ export default function GreetingPage() {
   const orderTitle = `Thiệp ${spec.fold ? 'gấp đôi' : 'phẳng'} ${sz.name}${foil ? ' · ép kim' : ''}${recipients.length ? ` · ${recipients.length} người nhận` : ''}`;
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
   const fill = { width: '100%', height: '100%', display: 'block' } as const;
-  const templates = GT_TEMPLATES.filter((t) => occFilter === 'all' || occOf(t.spec.layout) === occFilter);
+  const styleLayouts = GT_STYLES.find((x) => x.id === styleFilter)?.layouts;
+  const templates = GT_TEMPLATES.filter((t) => (occFilter === 'all' || occOf(t.spec.layout) === occFilter) && (!styleLayouts || styleLayouts.includes(t.spec.layout)));
   const fields = (g: 'brand' | 'cover' | 'inside') => GT_FIELDS.filter((f) => f.group === g && (f.key !== 'years' || occ === 'anniv'));
   const field = (f: (typeof GT_FIELDS)[number]) => (
     <label key={f.key} className={`block ${f.half ? 'col-span-2 sm:col-span-1' : 'col-span-2'}`}>
@@ -209,6 +211,10 @@ export default function GreetingPage() {
               <div className="flex flex-wrap gap-1.5 mb-3" data-testid="gt-occ">
                 <button type="button" className={chip(occFilter === 'all')} onClick={() => setOccFilter('all')}>Tất cả</button>
                 {OCCASIONS.map((o) => <button key={o.id} type="button" className={chip(occFilter === o.id)} onClick={() => setOccFilter(o.id)}>{o.name}</button>)}
+              </div>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="gt-styles">
+                <button type="button" className={chip(styleFilter === 'all')} onClick={() => setStyleFilter('all')}>Mọi phong cách</button>
+                {GT_STYLES.map((x) => <button key={x.id} type="button" className={chip(styleFilter === x.id)} onClick={() => setStyleFilter(x.id)}>{x.name}</button>)}
               </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-2.5">
                 {templates.map((t) => {

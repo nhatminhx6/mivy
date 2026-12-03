@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const DEF_SIZE: Record<FBGKind, string> = { sos: 's18', banhmi: 'b12', window: 'w15', handle: 'h22' };
 const FIRST: FBGSpec = { ...FBG_TEMPLATES[0].spec, size: DEF_SIZE[FBG_TEMPLATES[0].spec.kind] };
 const SCENE_BG = 'linear-gradient(135deg,#EEEAE3 0%,#DED7CC 100%)';
@@ -60,6 +61,7 @@ export default function FoodBagPage() {
     setSpec((s) => ({ ...s, ...t.spec, size: s.kind === t.spec.kind ? s.size : DEF_SIZE[t.spec.kind] }));
     if (!edited) setData(sampleFBGData(t.spec.layout, t.data)); // khách chưa sửa chữ → nạp chữ mẫu đúng món
   };
+  useMauDeepLink(FBG_TEMPLATES, pickTemplate);
   const setInkCount = (n: number) => setSpec((s) => {
     const inks = s.inks.slice(0, n);
     for (const i of FBG_INKS) { if (inks.length >= n) break; if (!inks.includes(i.id) && !fbgLowContrast(i.id, s.paper)) inks.push(i.id); }

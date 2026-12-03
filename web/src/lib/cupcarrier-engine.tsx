@@ -113,6 +113,20 @@ export const CC_TEMPLATES: CCTemplate[] = [
   { id: 'kraft-qr', name: 'Sinh tố · kraft QR', spec: { kind: 'kraft', media: 'kraft', inks: ['brown'], font: 'montserrat', layout: 'qr', drink: 'smoothie' }, data: { brand: 'THU HÀ SMOOTHIE', tag: 'SINH TỐ · NƯỚC ÉP', slogan: 'Quét mã — đặt món nhanh' } },
   { id: 'fabric-che', name: 'Chè · vải kem', spec: { kind: 'fabric', media: 'cream', inks: ['red'], font: 'playfair', layout: 'classic', drink: 'che' }, data: { brand: 'CHÈ AN KHANG', tag: 'CHÈ · TÀU HŨ · SỮA CHUA', slogan: 'Ngọt thanh như vị nhà' } },
   { id: 'fabric-coffee', name: 'Cà phê · vải navy', spec: { kind: 'fabric', media: 'fnavy', inks: ['white'], font: 'baloo', layout: 'cute', drink: 'coffee' }, data: { brand: 'GIA KHÁNH COFFEE', tag: 'CÀ PHÊ · TRÀ', slogan: 'Mang theo — dùng lại nhiều lần' } },
+  { id: 'tea-black', name: 'Trà sữa · PE đen', spec: { kind: 'pe', media: 'black', inks: ['pink', 'white'], font: 'baloo', layout: 'band', drink: 'tea' }, data: { brand: 'GÁC NHỎ TEA', tag: 'TRÀ SỮA · TRÀ TRÁI CÂY' } },
+  { id: 'tea-qr', name: 'Trà sữa · PE QR', spec: { kind: 'pe', media: 'pink', inks: ['brown'], font: 'bvp', layout: 'qr', drink: 'tea' } },
+  { id: 'coffee-clear', name: 'Cà phê · PE trong', spec: { kind: 'pe', media: 'clear', inks: ['brown'], font: 'oswald', layout: 'minimal', drink: 'coffee' }, data: { brand: 'QUỐC BẢO COFFEE', tag: 'CÀ PHÊ MANG ĐI', slogan: 'Đậm vị Sài Gòn' } },
+  { id: 'juice-green', name: 'Nước ép · PE xanh lá', spec: { kind: 'pe', media: 'green', inks: ['yellow', 'white'], font: 'montserrat', layout: 'band', drink: 'juice' }, data: { brand: 'ÉP TƯƠI GIA KHÁNH', tag: 'NƯỚC ÉP · DETOX' } },
+  { id: 'che-milk', name: 'Chè · PE trắng sữa', spec: { kind: 'pe', media: 'milk', inks: ['red', 'teal'], font: 'playfair', layout: 'pattern', drink: 'che' }, data: { brand: 'CHÈ AN KHANG', tag: 'CHÈ · TÀU HŨ' } },
+  { id: 'smoothie-yellow', name: 'Sinh tố · PE vàng', spec: { kind: 'pe', media: 'yellow', inks: ['brown'], font: 'dancing', layout: 'cute', drink: 'smoothie' }, data: { brand: 'Thu Hà Smoothie', tag: 'SINH TỐ · SỮA CHUA' } },
+  { id: 'kraft-black-coffee', name: 'Cà phê · kraft đen', spec: { kind: 'kraft', media: 'kblack', inks: ['white'], font: 'playfair', layout: 'minimal', drink: 'coffee' }, data: { brand: 'QUỐC BẢO COFFEE', tag: 'SPECIALTY · PHA TAY', slogan: 'Rang mộc mỗi tuần' } },
+  { id: 'kraft-juice', name: 'Nước ép · kraft trắng', spec: { kind: 'kraft', media: 'kwhite', inks: ['teal', 'red'], font: 'baloo', layout: 'cute', drink: 'juice' }, data: { brand: 'ÉP TƯƠI GIA KHÁNH', tag: 'NƯỚC ÉP · TRÁI CÂY' } },
+  { id: 'kraft-tea-band', name: 'Trà sữa · kraft dải', spec: { kind: 'kraft', media: 'kraft', inks: ['brown', 'white'], font: 'montserrat', layout: 'band', drink: 'tea' } },
+  { id: 'fabric-tea-pink', name: 'Trà sữa · vải hồng', spec: { kind: 'fabric', media: 'fpink', inks: ['white'], font: 'baloo', layout: 'pattern', drink: 'tea' } },
+  { id: 'fabric-red-che', name: 'Chè · vải đỏ', spec: { kind: 'fabric', media: 'fred', inks: ['yellow'], font: 'playfair', layout: 'classic', drink: 'che' }, data: { brand: 'CHÈ AN KHANG', tag: 'CHÈ · SỮA CHUA', slogan: 'Ngọt thanh như vị nhà' } },
+  { id: 'fabric-green-smoothie', name: 'Sinh tố · vải xanh lá', spec: { kind: 'fabric', media: 'fgreen', inks: ['white'], font: 'dancing', layout: 'minimal', drink: 'smoothie' }, data: { brand: 'Thu Hà Smoothie', tag: 'SINH TỐ · NƯỚC ÉP' } },
+  { id: 'fabric-black-coffee', name: 'Cà phê · vải đen QR', spec: { kind: 'fabric', media: 'fblack', inks: ['white'], font: 'oswald', layout: 'qr', drink: 'coffee' }, data: { brand: 'GIA KHÁNH COFFEE', tag: 'CÀ PHÊ · TRÀ', slogan: 'Quét mã — đặt món nhanh' } },
+  { id: 'fabric-cream-tea', name: 'Trà sữa · vải kem', spec: { kind: 'fabric', media: 'cream', inks: ['brown'], font: 'bvp', layout: 'band', drink: 'tea' } },
 ];
 
 export interface CCField { key: string; label: string; ph?: string; half?: boolean }

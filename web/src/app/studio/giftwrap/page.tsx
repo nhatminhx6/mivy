@@ -18,11 +18,13 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: GWSpec = GW_TEMPLATES[0].spec;
 const MATERIAL: Record<GWKind, string> = { couche: 'Giấy couche 80 in logo lặp', kraft: 'Giấy kraft in 1 màu', pelure: 'Giấy pelure (lụa) gói đồ' };
 const toBlob = (c: HTMLCanvasElement, type = 'image/png', q?: number) => new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Không tạo được ảnh'))), type, q));
 
 export default function GiftwrapPage() {
+  useMauClickDeepLink();
   const ready = useGWFonts();
   const [spec, setSpec] = useState<GWSpec>(FIRST);
   const [data, setData] = useState<GWData>(defaultGWData());
@@ -130,7 +132,7 @@ export default function GiftwrapPage() {
                   const s = t.spec;
                   const on = spec.style === s.style && spec.kind === s.kind && spec.palette === s.palette && spec.paper === s.paper && spec.ink === s.ink && spec.font === s.font;
                   return (
-                    <button key={t.id} type="button" onClick={() => setSpec(s)} data-testid="gw-tpl"
+                    <button key={t.id} type="button" onClick={() => setSpec(s)} data-testid="gw-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden aspect-square">
                         <GiftwrapSvg spec={s} data={data} logo={s.kind === spec.kind ? logo : null} mode="swatch" box={[s.tileMm * 2, s.tileMm * 2]} style={{ width: '100%', height: '100%', display: 'block' }} />

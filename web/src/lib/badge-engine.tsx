@@ -32,6 +32,8 @@ export const BD_FONTS: BDFont[] = [
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
 ];
 export const bdFont = (id: string) => BD_FONTS.find((f) => f.id === id) || BD_FONTS[0];
 
@@ -57,6 +59,10 @@ export const BD_LAYOUTS: BDLayout[] = [
   { id: 'side', kind: 'staff', name: 'Dải bên' },
   { id: 'minimal', kind: 'staff', name: 'Tối giản' },
   { id: 'bold', kind: 'staff', name: 'Nền đậm' },
+  { id: 'tile', kind: 'staff', name: 'Gạch bông' },
+  { id: 'retro', kind: 'staff', name: 'Retro' },
+  { id: 'brush', kind: 'staff', name: 'Thư pháp' },
+  { id: 'cute', kind: 'staff', name: 'Dễ thương' },
   { id: 'hero', kind: 'event', name: 'Hội nghị' },
   { id: 'dark', kind: 'event', name: 'Gala tối' },
   { id: 'geo', kind: 'event', name: 'Hình khối' },
@@ -67,6 +73,21 @@ const PICKS: [string, string, string][] = [
   ['header', 'navy', 'bvp'], ['header', 'teal', 'montserrat'], ['wave', 'indigo', 'montserrat'], ['wave', 'red', 'bvp'],
   ['side', 'forest', 'oswald'], ['minimal', 'orange', 'bvp'], ['bold', 'navy', 'montserrat'], ['bold', 'purple', 'bvp'],
   ['hero', 'navy', 'montserrat'], ['hero', 'red', 'bvp'], ['dark', 'dark', 'playfair'], ['geo', 'teal', 'oswald'],
+  ['header', 'red', 'oswald'], ['header', 'dark', 'playfair'], ['wave', 'teal', 'bvp'], ['wave', 'purple', 'montserrat'],
+  ['side', 'navy', 'bvp'], ['side', 'orange', 'montserrat'], ['minimal', 'navy', 'playfair'], ['minimal', 'teal', 'bvp'],
+  ['bold', 'red', 'oswald'], ['bold', 'forest', 'bvp'], ['hero', 'purple', 'montserrat'], ['hero', 'teal', 'oswald'],
+  ['dark', 'navy', 'playfair'], ['geo', 'orange', 'montserrat'], ['geo', 'indigo', 'bvp'],
+  ['tile', 'navy', 'playfair'], ['tile', 'teal', 'playfair'], ['tile', 'red', 'bvp'],
+  ['retro', 'orange', 'oswald'], ['retro', 'red', 'oswald'], ['retro', 'teal', 'montserrat'],
+  ['brush', 'red', 'brush'], ['brush', 'dark', 'brush'], ['brush', 'forest', 'brush'],
+  ['cute', 'purple', 'baloo'], ['cute', 'teal', 'baloo'], ['cute', 'red', 'baloo'],
+];
+export const BD_STYLES = [
+  { id: 'modern', name: 'Hiện đại', layouts: ['header', 'wave', 'side', 'minimal', 'bold', 'hero', 'dark', 'geo'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export const BD_TEMPLATES: BDTemplate[] = PICKS.map(([layout, palette, font]) => {
   const l = BD_LAYOUTS.find((x) => x.id === layout)!;
@@ -331,6 +352,39 @@ function StaffFront(c: Ctx) {
     els.push(<Bg key="bg" c={c} fill={p.paper} />);
     els.push(<rect key="t" x={-b} y={-b} width={W + 2 * b} height={1.6 * K + b} fill={p.accent} />);
     els.push(<rect key="bt" x={-b} y={H - 1.2 * K} width={W + 2 * b} height={1.2 * K + b} fill={p.ink} />);
+  } else if (L === 'tile') {
+    els.push(<Bg key="bg" c={c} fill="#F7F3EA" />);
+    const t = 7 * K, fb = 5 * K;
+    for (const [y0, k] of [[-t + 6 * K, 't'], [H - fb, 'b']] as const) for (let x = -t / 2; x < W + t; x += t) {
+      els.push(<g key={`${k}${x}`}>
+        <rect x={x} y={y0} width={t} height={t} fill={p.accent} />
+        {[[0, 0], [t, 0], [0, t], [t, t]].map(([dx, dy], j) => <circle key={j} cx={x + dx} cy={y0 + dy} r={t * 0.36} fill="#F7F3EA" />)}
+        <path d={`M${x + t / 2} ${y0 + t * 0.2}L${x + t * 0.8} ${y0 + t / 2}L${x + t / 2} ${y0 + t * 0.8}L${x + t * 0.2} ${y0 + t / 2}Z`} fill={p.accent2} />
+      </g>);
+    }
+    els.push(<rect key="l1" x={-b} y={6 * K} width={W + 2 * b} height={0.5 * K} fill={p.deep} />);
+    els.push(<rect key="l2" x={-b} y={H - fb - 0.5 * K} width={W + 2 * b} height={0.5 * K} fill={p.deep} />);
+    els.push(<rect key="fr" x={2 * K} y={8 * K} width={W - 4 * K} height={H - fb - 10 * K} rx={1 * K} fill="none" stroke={p.accent} strokeWidth={0.3 * K} />);
+  } else if (L === 'retro') {
+    els.push(<Bg key="bg" c={c} fill="#FFF1D6" />);
+    [p.accent, p.accent2, p.deep].forEach((col, i) => els.push(<rect key={`st${i}`} x={-b} y={-b + i * 1.6 * K} width={W + 2 * b} height={1.6 * K + (i ? 0 : b)} fill={col} />));
+    const cs = 2.2 * K;
+    for (let i = 0; i * cs < W + cs; i++) for (let r = 0; r < 2; r++) if ((i + r) % 2 === 0) els.push(<rect key={`ck${i}${r}`} x={-b + i * cs} y={H - 2 * cs + r * cs} width={cs} height={r ? cs + b : cs} fill={p.ink} />);
+  } else if (L === 'brush') {
+    els.push(<Bg key="bg" c={c} fill="#F4ECDD" />);
+    els.push(<rect key="v1" x={-b} y={-b} width={1.6 * K + b} height={H + 2 * b} fill={p.accent === '#C8A24A' ? p.deep : p.accent} />);
+    els.push(<rect key="v2" x={W - 1.6 * K} y={-b} width={1.6 * K + b} height={H + 2 * b} fill={p.accent === '#C8A24A' ? p.deep : p.accent} />);
+    const sy = H - 2.6 * K;
+    els.push(<path key="bs" d={`M${3 * K} ${sy} C ${W * 0.3} ${sy - 1.2 * K}, ${W * 0.6} ${sy + 0.6 * K}, ${W - 3 * K} ${sy - 0.6 * K} L ${W - 3 * K} ${sy + 0.2 * K} C ${W * 0.6} ${sy + 1.4 * K}, ${W * 0.3} ${sy - 0.2 * K}, ${3 * K} ${sy + 0.8 * K} Z`} fill="#1E1A16" />);
+  } else if (L === 'cute') {
+    els.push(<Bg key="bg" c={c} fill="#FFF6F8" />);
+    els.push(<rect key="tb" x={-b} y={-b} width={W + 2 * b} height={2.6 * K + b} fill={p.accent} />);
+    const sr = 1.6 * K;
+    for (let x = 0; x < W + sr; x += sr * 2) els.push(<circle key={`sc${x}`} cx={x} cy={2.6 * K} r={sr} fill={p.accent} />);
+    for (let x = 0; x < W + sr; x += sr * 2) els.push(<circle key={`sb${x}`} cx={x} cy={H - 1.4 * K} r={sr} fill={p.accent} />);
+    els.push(<rect key="bb" x={-b} y={H - 1.4 * K} width={W + 2 * b} height={1.4 * K + b} fill={p.accent} />);
+    const dots: [number, number][] = [[0.1, 0.25], [0.9, 0.3], [0.08, 0.62], [0.92, 0.7], [0.15, 0.88], [0.86, 0.9]];
+    dots.forEach(([dx, dy], i) => els.push(<circle key={`d${i}`} cx={W * dx} cy={H * dy} r={(i % 2 ? 0.9 : 0.6) * K} fill={i % 3 ? p.accent2 : p.accent} opacity={0.6} />));
   } else { // bold
     els.push(<Bg key="bg" c={c} fill={p.deep} />);
     els.push(<circle key="c1" cx={W * 1.02} cy={-H * 0.02} r={Math.max(W, H) * 0.42} fill={p.accent} opacity={0.55} />);
@@ -338,6 +392,8 @@ function StaffFront(c: Ctx) {
   }
 
   const company = data.company || '';
+  const styled = L === 'tile' || L === 'retro' || L === 'brush' || L === 'cute';
+  const footH = L === 'tile' ? 5.5 * K : L === 'retro' ? 4.8 * K : L === 'brush' ? 3.8 * K : L === 'cute' ? 3.2 * K : 1.2 * K;
   const onHead = L === 'header' || L === 'wave' || L === 'bold';
   const headInk = onHead ? p.onAccent : p.ink;
   const role = person.title || '';
@@ -365,11 +421,20 @@ function StaffFront(c: Ctx) {
     const shape = L === 'wave' || L === 'side' ? 'rect' : 'circle';
     const pw = shape === 'rect' ? W * 0.5 : L === 'minimal' ? W * 0.5 : W * 0.56;
     const ph = shape === 'rect' ? pw * (4 / 3) : pw;
-    const below = ly + ls + (L === 'minimal' ? 4 : 3) * K;
+    const below = ly + ls + (L === 'minimal' || styled ? 4 : 3) * K;
     const py = L === 'header' ? Math.max(headH - pw * 0.42, ly + ls + 2.2 * K) : below;
-    els.push(<Photo key="ph" id={`${uid}ph`} shape={shape} x={cx - pw / 2} y={py} w={pw} h={ph} photo={photo} name={person.name} p={p} ring={L === 'header' || L === 'bold' ? (L === 'bold' ? p.accent2 : '#FFFFFF') : undefined} ts={disp} />);
+    if (L === 'retro') {
+      const pcx = cx, pcy = py + ph / 2, R = pw * 0.56;
+      [p.accent, p.accent2, p.deep].forEach((col, i) => els.push(<circle key={`ra${i}`} cx={pcx} cy={pcy} r={R - i * 1.4 * K} fill={col} />));
+    }
+    if (L === 'cute') els.push(<circle key="cr" cx={cx} cy={py + ph / 2} r={pw * 0.56} fill="none" stroke={p.accent} strokeWidth={0.5 * K} strokeDasharray={`${1.6 * K} ${1 * K}`} strokeLinecap="round" />);
+    els.push(<Photo key="ph" id={`${uid}ph`} shape={shape} x={cx - pw / 2} y={py} w={pw} h={ph} photo={photo} name={person.name} p={p} ring={L === 'header' || L === 'bold' ? (L === 'bold' ? p.accent2 : '#FFFFFF') : L === 'tile' ? p.accent2 : undefined} ts={disp} />);
+    if (L === 'brush') {
+      const er = pw * 0.57, ecx = cx, ecy = py + ph / 2, c0 = 2 * Math.PI * er;
+      els.push(<circle key="en" cx={ecx} cy={ecy} r={er} fill="none" stroke="#1E1A16" strokeWidth={1 * K} strokeLinecap="round" strokeDasharray={`${c0 * 0.84} ${c0}`} transform={`rotate(-70 ${ecx} ${ecy})`} />);
+    }
     // tên + chức vụ + mã NV: canh giữa vùng còn lại dưới ảnh
-    const footTop = L === 'header' ? H - 4.4 * K : L === 'wave' ? H - 4.2 * K - H * 0.05 : L === 'minimal' ? H - 1.2 * K : H - 2 * K;
+    const footTop = L === 'header' ? H - 4.4 * K : L === 'wave' ? H - 4.2 * K - H * 0.05 : (L === 'minimal' || styled) ? H - footH : H - 2 * K;
     const nh = blockH(person.name, tw, 4.8 * K, disp, 2);
     const pillH = 4.2 * K;
     const roleU = role.toUpperCase();
@@ -380,9 +445,9 @@ function StaffFront(c: Ctx) {
     const ny = top0 + nh.size * 0.8;
     els.push(<Block key="nm" text={person.name} x={cx} y={ny} size={4.8 * K} ts={disp} fill={ink} maxW={tw} maxLines={2} />);
     const ty = ny + nh.h + 4.2 * K;
-    els.push(<Block key="tt" text={roleU} x={cx} y={ty} size={2.5 * K} ts={caps} fill={dark ? p.accent2 : p.accent} maxW={tw} maxLines={2} lh={1.2} />);
+    els.push(<Block key="tt" text={roleU} x={cx} y={ty} size={2.5 * K} ts={caps} fill={dark ? p.accent2 : styled && p.id === 'dark' ? p.deep : p.accent} maxW={tw} maxLines={2} lh={1.2} />);
     const pillY = Math.min(footTop - pillH - 1.4 * K, ty + rh.h + 2.8 * K);
-    els.push(<Pill key="cd" x={cx} y={pillY} h={pillH} text={code} bg={dark ? p.accent2 : L === 'minimal' ? p.ink : p.accent} fg={dark ? p.deep : '#FFFFFF'} maxW={tw} ts={bold} />);
+    els.push(<Pill key="cd" x={cx} y={pillY} h={pillH} text={code} bg={dark ? p.accent2 : (L === 'minimal' || styled) ? (L === 'brush' ? '#A8262B' : p.ink) : p.accent} fg={dark ? p.deep : '#FFFFFF'} maxW={tw} ts={bold} />);
     if (L === 'header' && data.website) els.push(<Line key="ws" t={data.website} x={W / 2} y={H - 1.65 * K} size={1.7 * K} ts={bold} fill={p.onAccent} maxW={W - 2 * m} />);
     if (L === 'wave' && data.website) els.push(<Line key="ws" t={data.website} x={W / 2} y={H - 1.7 * K} size={1.7 * K} ts={bold} fill={p.onAccent} maxW={W - 2 * m} />);
   } else {
@@ -401,7 +466,7 @@ function StaffFront(c: Ctx) {
     }
     // ảnh trái (tròn: đầu màu/nền đậm; 3×4: còn lại), chữ phải canh giữa theo chiều cao vùng nội dung
     const cTop = L === 'header' || L === 'wave' ? headH + 1.5 * K : top - 1.2 * K + ls + (data.slogan && L !== 'side' ? 3 : 1.6) * K;
-    const footTop = L === 'header' ? H - 4.4 * K : L === 'wave' ? H - 4.2 * K - H * 0.04 : L === 'minimal' ? H - 1.2 * K : H - 1.5 * K;
+    const footTop = L === 'header' ? H - 4.4 * K : L === 'wave' ? H - 4.2 * K - H * 0.04 : (L === 'minimal' || styled) ? H - footH : H - 1.5 * K;
     const shape = L === 'bold' || L === 'header' ? 'circle' : 'rect';
     const ph = Math.max(14 * K, footTop - cTop - 1.8 * K);
     const pw = shape === 'circle' ? ph : ph * 0.75;
@@ -416,8 +481,8 @@ function StaffFront(c: Ctx) {
     const nTop = cTop + Math.max(0, (footTop - cTop - total) / 2) + nh.size * 0.8;
     els.push(<Block key="nm" text={person.name} x={tx} y={nTop} size={4.4 * K} ts={disp} fill={ink} maxW={tw} maxLines={2} anchor="start" />);
     const ty = nTop + nh.h + 3.8 * K;
-    els.push(<Block key="tt" text={roleU} x={tx} y={ty} size={2.3 * K} ts={caps} fill={dark ? p.accent2 : p.accent} maxW={tw} maxLines={2} lh={1.2} anchor="start" />);
-    els.push(<Pill key="cd" x={tx} y={Math.min(footTop - pillH - 1 * K, ty + rh.h + 2.6 * K)} h={pillH} text={code} bg={dark ? p.accent2 : L === 'minimal' ? p.ink : p.accent} fg={dark ? p.deep : '#FFFFFF'} maxW={tw} ts={bold} anchor="start" />);
+    els.push(<Block key="tt" text={roleU} x={tx} y={ty} size={2.3 * K} ts={caps} fill={dark ? p.accent2 : styled && p.id === 'dark' ? p.deep : p.accent} maxW={tw} maxLines={2} lh={1.2} anchor="start" />);
+    els.push(<Pill key="cd" x={tx} y={Math.min(footTop - pillH - 1 * K, ty + rh.h + 2.6 * K)} h={pillH} text={code} bg={dark ? p.accent2 : (L === 'minimal' || styled) ? (L === 'brush' ? '#A8262B' : p.ink) : p.accent} fg={dark ? p.deep : '#FFFFFF'} maxW={tw} ts={bold} anchor="start" />);
     if ((L === 'header' || L === 'wave') && data.website) els.push(<Line key="ws" t={data.website} x={W - m} y={H - (L === 'header' ? 1.6 : 1.7) * K} size={1.6 * K} ts={bold} fill={p.onAccent} maxW={W * 0.5} anchor="end" />);
   }
   void sub;

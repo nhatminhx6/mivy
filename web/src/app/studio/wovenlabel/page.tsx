@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const firstOf = (k: WLKind): WLSpec => ({ ...WL_TEMPLATES.find((t) => t.spec.kind === k)!.spec });
 const toBlob = (c: HTMLCanvasElement, type: string, q?: number) => new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Không tạo được ảnh'))), type, q));
 
@@ -28,6 +29,7 @@ async function readFile(file: File): Promise<string> {
 }
 
 export default function WovenLabelPage() {
+  useMauClickDeepLink();
   const ready = useWLFonts();
   const [specs, setSpecs] = useState<Record<WLKind, WLSpec>>({ main: firstOf('main'), size: firstOf('size'), care: firstOf('care'), patch: firstOf('patch') });
   const [kind, setKind] = useState<WLKind>('main');
@@ -140,7 +142,7 @@ export default function WovenLabelPage() {
                   const on = spec.palette === t.spec.palette && spec.font === t.spec.font && spec.layout === t.spec.layout;
                   const ts = wlSize(t.spec.size);
                   return (
-                    <button key={t.id} type="button" onClick={() => setSpecs((s) => ({ ...s, [kind]: { ...t.spec } }))} data-testid="wl-tpl"
+                    <button key={t.id} type="button" onClick={() => setSpecs((s) => ({ ...s, [kind]: { ...t.spec } }))} data-testid="wl-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-ink/[0.05] p-3 grid place-items-center" style={{ aspectRatio: kind === 'care' ? '3 / 4' : '16 / 10' }}>
                         <div style={{ aspectRatio: `${ts.wMm} / ${ts.hMm}`, width: kind === 'care' ? undefined : '100%', height: kind === 'care' ? '100%' : undefined, filter: 'drop-shadow(0 3px 6px rgba(15,23,42,0.22))' }}>

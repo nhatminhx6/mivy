@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST = UMB_TEMPLATES[0];
 const MM_PER_IN = 25.4;
 
@@ -83,6 +84,7 @@ export default function UmbrellaPage() {
     if (!dirty) setData({ ...t.data });
   };
 
+  useMauDeepLink(UMB_TEMPLATES, pickTpl);
   // logo khách → tô đúng màu mực từng loại múi (in lụa) hoặc giữ màu gốc (in kỹ thuật số)
   useEffect(() => {
     let on = true;

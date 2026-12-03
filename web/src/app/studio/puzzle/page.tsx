@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: PZSpec = { layout: 'caption', palette: 'cream', font: 'greatvibes', size: '120', shape: 'rect', material: 'paper', lines: true };
 const MAX_PX = 5000;
 
@@ -63,6 +64,7 @@ export default function PuzzlePage() {
     setPhotoState((x) => (!x || x.sample ? { ...samplePhotos()[t.sample] } : x));
   };
 
+  useMauDeepLink(PZ_TEMPLATES, pickTemplate);
   const dims = pzDims(spec.size, spec.shape);
   const grid = pzGrid(spec.size, spec.shape);
   const size = pzSize(spec.size);

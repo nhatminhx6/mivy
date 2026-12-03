@@ -91,6 +91,8 @@ export const RB_PALETTES: RBPalette[] = [
   { id: 'teal', name: 'Xanh ngọc', ink: '#0F6E6E', soft: '#E0F0EF' },
   { id: 'purple', name: 'Tím', ink: '#5B2C83', soft: '#EEE6F4' },
   { id: 'orange', name: 'Cam đất', ink: '#B4500C', soft: '#F7E9DD' },
+  { id: 'brown', name: 'Nâu cà phê', ink: '#5A3A22', soft: '#F1E8DF' },
+  { id: 'wine', name: 'Đỏ đô', ink: '#7A1F35', soft: '#F5E4E8' },
 ];
 export const rbPalette = (id: string) => RB_PALETTES.find((p) => p.id === id) || RB_PALETTES[0];
 export const RB_NUMBER_RED = '#D42A2A'; // số nhảy: máy đóng số mực đỏ
@@ -120,6 +122,20 @@ export const RB_TEMPLATES: RBTemplate[] = [
   { id: 'logo-orange', name: 'Logo lớn · Cam đất', spec: { layout: 'logo', palette: 'orange', font: 'oswald' } },
   { id: 'bilingual-navy', name: 'Song ngữ · Navy', spec: { layout: 'bilingual', palette: 'navy', font: 'bvp' } },
   { id: 'bilingual-teal', name: 'Song ngữ · Xanh ngọc', spec: { layout: 'bilingual', palette: 'teal', font: 'montserrat' } },
+  { id: 'simple-brown', name: 'Đơn giản · Nâu', spec: { layout: 'simple', palette: 'brown', font: 'playfair' } },
+  { id: 'simple-red', name: 'Đơn giản · Đỏ', spec: { layout: 'simple', palette: 'red', font: 'oswald' } },
+  { id: 'band-teal', name: 'Dải màu · Xanh ngọc', spec: { layout: 'band', palette: 'teal', font: 'montserrat' } },
+  { id: 'band-black', name: 'Dải màu · Đen', spec: { layout: 'band', palette: 'black', font: 'oswald' } },
+  { id: 'band-wine', name: 'Dải màu · Đỏ đô', spec: { layout: 'band', palette: 'wine', font: 'playfair' } },
+  { id: 'border-navy', name: 'Viền khung · Navy', spec: { layout: 'border', palette: 'navy', font: 'playfair' } },
+  { id: 'border-brown', name: 'Viền khung · Nâu', spec: { layout: 'border', palette: 'brown', font: 'bvp' } },
+  { id: 'logo-green', name: 'Logo lớn · Xanh lá', spec: { layout: 'logo', palette: 'green', font: 'bvp' } },
+  { id: 'logo-wine', name: 'Logo lớn · Đỏ đô', spec: { layout: 'logo', palette: 'wine', font: 'montserrat' } },
+  { id: 'logo-black', name: 'Logo lớn · Đen', spec: { layout: 'logo', palette: 'black', font: 'playfair' } },
+  { id: 'bilingual-black', name: 'Song ngữ · Đen', spec: { layout: 'bilingual', palette: 'black', font: 'oswald' } },
+  { id: 'bilingual-purple', name: 'Song ngữ · Tím', spec: { layout: 'bilingual', palette: 'purple', font: 'playfair' } },
+  { id: 'bilingual-orange', name: 'Song ngữ · Cam đất', spec: { layout: 'bilingual', palette: 'orange', font: 'bvp' } },
+  { id: 'border-orange', name: 'Viền khung · Cam đất', spec: { layout: 'border', palette: 'orange', font: 'montserrat' } },
 ];
 
 // ---------- nội dung ----------

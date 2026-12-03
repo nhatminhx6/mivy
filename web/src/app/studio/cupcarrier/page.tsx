@@ -12,6 +12,7 @@ import { toDataUrl, selfContainedSvg, svgToJpeg, svgToSizedPdf } from '@/lib/svg
 import { useCCFonts, CC_FONT_CSS, CC_TEMPLATES as TEMPLATES, CC_FIELDS, defaultCCData, CupCarrierSvg, ccSizesOf, ccMediaOf, CC_HANDLES, CC_INKS, ccLowContrast, CC_FONTS, CC_LAYOUTS, CC_DRINKS, type CCSpec, type CCData, type CCLogo } from '@/lib/cupcarrier-engine';
 import { logoToMask } from '@/lib/tape-engine';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const SIDES = [{id: '1', name:'Một mặt'}, {id: '2', name:'Hai mặt'}];
 const FONT_CSS = CC_FONT_CSS;
 const templateSpec = (template: (typeof TEMPLATES)[number]): CCSpec => ({ ...template.spec, size: ccSizesOf(template.spec.kind)[0].id, handle: CC_HANDLES[0].id, faces: 1 });
@@ -32,6 +33,7 @@ function choice<T extends string | number>(label: string, value: T, options: rea
 }
 
 export default function StudioPage() {
+  useMauClickDeepLink();
   const fontsReady = useCCFonts();
   const [spec, setSpec] = useState(() => templateSpec(TEMPLATES[0]));
   const [data, setData] = useState<CCData>(() => defaultCCData());
@@ -135,7 +137,7 @@ export default function StudioPage() {
         <div className="min-w-0 space-y-4">
           <CollapsibleSection title="Mẫu thiết kế">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="cc-tpl" aria-pressed={selected === t.id}
+              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="cc-tpl" data-mau={t.id} aria-pressed={selected === t.id}
                 className={`rounded-lg border p-2 text-sm ${selected === t.id ? 'border-indigo-400 bg-indigo-500/15' : 'border-mv-hair'}`}
                 onClick={() => {
                   setData((current) => {

@@ -16,6 +16,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const T0 = BM_TEMPLATES[0];
 const FIRST: BMSpec = { ...T0.spec, size: 's50', hole: true };
 
@@ -90,6 +91,7 @@ export default function BookmarkPage() {
     setData((d) => (dirty ? switchData(d, tpl, t) : sampleFor(t)));
     setTplId(t.id);
   };
+  useMauDeepLink(BM_TEMPLATES, pickTemplate);
   const fit = bmSheetFit(spec.size, sheetId);
   const sheet = BM_SHEETS.find((s) => s.id === sheetId)!;
   const slug = slugify(`bookmark-${data.brand || ''}`, 'bookmark');

@@ -136,6 +136,22 @@ export const AW_TEMPLATES: AWTemplate[] = [
   T('spa-navy', 'Spa navy in mái', 'spa', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'print', stripeMm: 200, palette: 'navy', font: 'playfair', layout: 'center', canopy: 'brand' }),
   T('shop-black', 'Shop sọc đen', 'shop', { kind: 'french', proj: 1200, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 120, palette: 'blackgold', font: 'montserrat', layout: 'center', canopy: 'none' }),
   T('shop-navy', 'Shop navy lặp tên', 'shop', { kind: 'retract', proj: 1500, valH: 250, edge: 'scallop', fabric: 'solid', stripeMm: 200, palette: 'navy', font: 'oswald', layout: 'repeat', canopy: 'logo' }),
+  T('cafe-terra', 'Cà phê sọc đất nung', 'cafe', { kind: 'french', proj: 1000, valH: 250, edge: 'scallop', fabric: 'stripe', stripeMm: 250, palette: 'terra', font: 'lobster', layout: 'stack', canopy: 'none' }),
+  T('cafe-black', 'Cà phê đen vàng', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'blackgold', font: 'oswald', layout: 'split', canopy: 'brand' }),
+  T('bakery-lavender', 'Tiệm bánh sọc lavender', 'bakery', { kind: 'retract', proj: 1500, valH: 250, edge: 'wave', fabric: 'stripe', stripeMm: 200, palette: 'lavender', font: 'dancing', layout: 'stack', canopy: 'none' }),
+  T('bakery-coffee', 'Tiệm bánh vòm nâu', 'bakery', { kind: 'dome', proj: 1000, valH: 300, edge: 'scallop', fabric: 'solid', stripeMm: 200, palette: 'coffee', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('food-teal', 'Quán ăn xanh ngọc', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 250, palette: 'teal', font: 'baloo', layout: 'split', canopy: 'none' }),
+  T('food-green', 'Quán ăn xanh rêu in mái', 'food', { kind: 'retract', proj: 2000, valH: 300, edge: 'straight', fabric: 'print', stripeMm: 200, palette: 'green', font: 'oswald', layout: 'center', canopy: 'brand' }),
+  T('grocery-redwhite', 'Tạp hoá đỏ trắng', 'grocery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 250, palette: 'redwhite', font: 'baloo', layout: 'repeat', canopy: 'none' }),
+  T('spa-blush', 'Spa sọc hồng phấn', 'spa', { kind: 'french', proj: 1000, valH: 250, edge: 'wave', fabric: 'stripe', stripeMm: 150, palette: 'blush', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('shop-terra', 'Shop vòm đất nung', 'shop', { kind: 'dome', proj: 1000, valH: 250, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'terra', font: 'montserrat', layout: 'stack', canopy: 'logo' }),
+  T('shop-green', 'Shop sọc xanh rêu', 'shop', { kind: 'french', proj: 1200, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 150, palette: 'green', font: 'playfair', layout: 'split', canopy: 'none' }),
+  T('cafe-navy', 'Cà phê navy sọc', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 200, palette: 'navy', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('bakery-yellow', 'Tiệm bánh vàng vòm', 'bakery', { kind: 'dome', proj: 1000, valH: 250, edge: 'wave', fabric: 'stripe', stripeMm: 150, palette: 'yellow', font: 'lobster', layout: 'stack', canopy: 'none' }),
+  T('food-blackgold', 'Quán ăn đen vàng lặp tên', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'blackgold', font: 'oswald', layout: 'repeat', canopy: 'brand' }),
+  T('grocery-green', 'Tạp hoá xanh rêu', 'grocery', { kind: 'french', proj: 1200, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'green', font: 'montserrat', layout: 'split', canopy: 'logo' }),
+  T('spa-teal', 'Spa xanh ngọc vòm', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'scallop', fabric: 'solid', stripeMm: 200, palette: 'teal', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('shop-lavender', 'Shop sọc lavender', 'shop', { kind: 'retract', proj: 1500, valH: 250, edge: 'wave', fabric: 'stripe', stripeMm: 150, palette: 'lavender', font: 'montserrat', layout: 'repeat', canopy: 'none' }),
 ];
 
 export type AWData = Record<string, string>;

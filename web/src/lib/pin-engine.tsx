@@ -134,6 +134,21 @@ export const PIN_TEMPLATES: PinTemplate[] = [
   T('grad', 'grad', 'montserrat', 'Tốt nghiệp'),
   T('name', 'blue', 'bvp', 'Bảng tên xanh'),
   T('name', 'orange', 'baloo', 'Bảng tên cam'),
+  T('event', 'black', 'oswald', 'Sự kiện đen tối giản'),
+  T('event', 'red', 'montserrat', 'Hội nghị đỏ'),
+  T('club', 'navy', 'oswald', 'CLB navy vàng'),
+  T('club', 'orange', 'baloo', 'Đội nhóm cam'),
+  T('campaign', 'green', 'baloo', 'Chiến dịch xanh rừng'),
+  T('campaign', 'pink', 'baloo', 'Chiến dịch hồng'),
+  T('cafe', 'teal', 'playfair', 'Quán cà phê ngọc'),
+  T('cafe', 'sunny', 'baloo', 'Quán nước nắng'),
+  T('photo', 'navy', 'playfair', 'Ảnh kỷ niệm navy'),
+  T('photo', 'gold', 'playfair', 'Ảnh cưới vàng kim'),
+  T('tet', 'red', 'oswald', 'Tết tối giản'),
+  T('grad', 'navy', 'playfair', 'Tốt nghiệp navy'),
+  T('grad', 'black', 'montserrat', 'Tốt nghiệp đen'),
+  T('name', 'green', 'bvp', 'Bảng tên xanh rừng'),
+  T('name', 'pink', 'baloo', 'Bảng tên hồng'),
 ];
 export const defaultPinSpec: PinSpec = { layout: 'event', palette: 'navy', font: 'montserrat', size: '44', back: 'pin' };
 

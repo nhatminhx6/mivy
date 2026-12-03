@@ -2,7 +2,7 @@
 // Studio Sticker / Móc khoá mica: chọn mẫu → hình (3D có sẵn / ảnh của anh, tách nền) → chữ → kiểu cắt + cỡ
 // → xem mockup → tải PNG, file cắt SVG (lớp In + CutContour), tờ A4/A5 xếp sẵn nhiều con cho xưởng.
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AlertTriangle, Download, FileCode2, Loader2, Scissors, Upload, LayoutGrid } from 'lucide-react';
 import {
   CUT_PRESETS, CUT_SHAPES, CutoutSvg, EDGE_COLORS, ICONS_3D, KEYCHAIN_SIZES, SHEETS, STICKER_SIZES, STROKE_COLORS, SheetSvg, TEXT_COLORS, TEXT_POS,
@@ -23,7 +23,7 @@ const COPY: Record<CutKind, { title: string; sub: string; file: string }> = {
   keychain: { title: 'Móc khoá', sub: 'Móc khoá mica in hình + tên, tự chừa tai và lỗ xỏ khoen — tải file cắt laser đúng mm gửi xưởng.', file: 'moc-khoa' },
 };
 
-export function CutoutStudio({ kind }: { kind: CutKind }) {
+export function CutoutStudio({ kind, modeSwitch }: { kind: CutKind; modeSwitch?: ReactNode }) {
   const ready = useCardFonts();
   const presets = CUT_PRESETS.filter((p) => p.kind === kind);
   const first = presets[0];
@@ -95,6 +95,13 @@ export function CutoutStudio({ kind }: { kind: CutKind }) {
     if (p.icon) { setIconId(p.icon); if (source !== 'upload') setSource('icon'); } else if (source !== 'upload') setSource('none');
   };
 
+  // deep-link từ trang /mau/<slug>: ?mau=<preset id> → chọn sẵn mẫu đó
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('mau');
+    if (id && id !== presetId && presets.some((x) => x.id === id)) pickPreset(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const run = async (key: string, fn: () => Promise<void>) => {
     if (busy) return;
     setBusy(key);
@@ -155,7 +162,7 @@ export function CutoutStudio({ kind }: { kind: CutKind }) {
 
   return (
     <div className="p-6 lg:p-8">
-      <PageHeader title={COPY[kind].title} sub={COPY[kind].sub} />
+      <PageHeader title={COPY[kind].title} sub={COPY[kind].sub} actions={modeSwitch} />
       <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { onUpload(e.target.files?.[0]); e.target.value = ''; }} data-testid="cut-file" />
 
       {!ready ? (

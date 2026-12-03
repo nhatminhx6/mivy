@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 function fileToDataUrl(f: File, max = 1600): Promise<string> {
   return new Promise((res, rej) => {
     const img = new Image(); const url = URL.createObjectURL(f);
@@ -50,6 +51,7 @@ export default function WindowDecalPage() {
   const geom = wdGeom(spec);
   const slug = slugify(`decal-kinh-${data.brand || 'shop'}`, 'decal-kinh');
   const applyTpl = (t: WDTemplate) => setSpec((s) => ({ ...s, ...t.spec, inside: t.spec.type === 'oneway' ? false : s.inside }));
+  useMauDeepLink(WD_TEMPLATES, applyTpl);
   const setType = (t: WDType) => { if (t !== spec.type) applyTpl(WD_TEMPLATES.find((x) => x.spec.type === t)!); };
   const toggleBlock = (b: WDBlock) => set({ blocks: spec.blocks.includes(b) ? spec.blocks.filter((x) => x !== b) : [...spec.blocks, b] });
 

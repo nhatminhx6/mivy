@@ -11,6 +11,7 @@ import { scaleImage } from '@/lib/image-utils';
 import { toDataUrl, selfContainedSvg, svgToJpeg, svgToSizedPdf } from '@/lib/svg-export';
 import { useMCFonts, MC_FONT_CSS as FONT_CSS, MC_TEMPLATES as TEMPLATES, MC_FIELDS, MC_FOILS, MC_THEMES, MC_PALETTES, MooncakeLid, MooncakeWrap, type MCSpec, type MCData } from '@/lib/mooncakebox-engine';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const templateSpec = (template: (typeof TEMPLATES)[number]): MCSpec => ({...template.spec});
 const svgOf = (el: HTMLElement | null) => el?.querySelector('svg') ?? null;
 
@@ -29,6 +30,7 @@ function choice<T extends string | number>(label: string, value: T, options: rea
 }
 
 export default function StudioPage() {
+  useMauClickDeepLink();
   const fontsReady = useMCFonts();
   const [spec, setSpec] = useState(() => templateSpec(TEMPLATES[0]));
   const [data, setData] = useState<MCData>(() => ({...TEMPLATES[0].data}));
@@ -133,7 +135,7 @@ export default function StudioPage() {
         <div className="min-w-0 space-y-4">
           <CollapsibleSection title="Mẫu thiết kế">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="mc-tpl" aria-pressed={selected === t.id}
+              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="mc-tpl" data-mau={t.id} aria-pressed={selected === t.id}
                 className={`rounded-lg border p-2 text-sm ${selected === t.id ? 'border-indigo-400 bg-indigo-500/15' : 'border-mv-hair'}`}
                 onClick={() => {
                   setData((current) => {

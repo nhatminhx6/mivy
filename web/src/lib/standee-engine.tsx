@@ -21,11 +21,14 @@ export const ST_FONTS: STFont[] = [
   { id: 'archivo', name: 'Archivo', family: 'Archivo', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800, serif: true },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const stFont = (id: string) => ST_FONTS.find((f) => f.id === id) || ST_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 
-export const ST_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;900&family=Archivo:wght@600;800&family=Playfair+Display:wght@700;800&display=swap');`;
+export const ST_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:wght@700;900&family=Archivo:wght@600;800&family=Playfair+Display:wght@700;800&family=Baloo+2:wght@800&family=Bungee&family=Mansalva&display=swap');`;
 
 export function useSTFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -67,17 +70,38 @@ export const ST_LAYOUTS: STLayout[] = [
   { id: 'grand', name: 'Khai trương' },
   { id: 'service', name: 'Dịch vụ' },
   { id: 'event', name: 'Sự kiện' },
+  { id: 'badge', name: 'Huy hiệu nổ sao' },
+  { id: 'frame', name: 'Khung viền thanh lịch' },
+  { id: 'diagonal', name: 'Mảng chéo' },
+  { id: 'thuphap', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const ST_STYLES = [
+  { id: 'modern', name: 'Hiện đại', layouts: ['promo', 'grand', 'service', 'event', 'badge', 'frame', 'diagonal'] },
+  { id: 'thuphap', name: 'Thư pháp', layouts: ['thuphap'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 
 export interface STSpec { layout: string; palette: string; font: string; size: string }
 export interface STTemplate { id: string; name: string; spec: Omit<STSpec, 'size'> }
 const PICKS: Record<string, string[]> = {
-  promo: ['red', 'indigo', 'navy', 'purple'],
-  grand: ['red', 'navy', 'clay', 'dark'],
-  service: ['navy', 'teal', 'forest', 'indigo'],
-  event: ['dark', 'navy', 'purple', 'teal'],
+  promo: ['red', 'indigo', 'navy', 'purple', 'clay', 'teal'],
+  grand: ['red', 'navy', 'clay', 'dark', 'purple', 'forest'],
+  service: ['navy', 'teal', 'forest', 'indigo', 'clay', 'purple'],
+  event: ['dark', 'navy', 'purple', 'teal', 'red', 'indigo'],
+  badge: ['red', 'purple', 'clay', 'navy'],
+  frame: ['dark', 'forest', 'navy', 'clay'],
+  diagonal: ['indigo', 'teal', 'red', 'navy'],
+  thuphap: ['red', 'clay', 'navy'],
+  tile: ['navy', 'red', 'teal'],
+  retro: ['red', 'teal', 'purple'],
+  cute: ['purple', 'teal', 'red'],
 };
-const FONT_OF: Record<string, string> = { promo: 'montserrat', grand: 'montserrat', service: 'bvp', event: 'playfair' };
+const FONT_OF: Record<string, string> = { promo: 'montserrat', grand: 'montserrat', service: 'bvp', event: 'playfair', badge: 'montserrat', frame: 'playfair', diagonal: 'montserrat', thuphap: 'brush', tile: 'playfair', retro: 'bungee', cute: 'baloo' };
 export const ST_TEMPLATES: STTemplate[] = ST_LAYOUTS.flatMap((l) =>
   (PICKS[l.id] || []).map((palette) => ({ id: `${l.id}-${palette}`, name: `${l.name} · ${stPalette(palette).name}`, spec: { layout: l.id, palette, font: FONT_OF[l.id] || 'bvp' } })),
 );
@@ -195,7 +219,7 @@ export function StandeeSvg({ spec, data, bleed = false, style }: { spec: STSpec;
         <rect x={-b} y={-b} width={W + b * 2} height={H * 0.5 + b} fill={p.accent} />
         {data.eyebrow && <text x={cx} y={H * 0.1} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={700} fontSize={40} fill={p.onAccent} letterSpacing={3} opacity={0.9}>{(data.eyebrow || '').toUpperCase()}</text>}
         {hl.map((ln, i) => (
-          <text key={i} x={cx} y={H * 0.2 + i * (W * 0.19)} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.9, W * 0.2)} fill={p.onAccent}>{ln}</text>
+          <text key={i} x={cx} y={H * 0.2 + i * (W * 0.19)} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.8, W * 0.2, 0.68)} fill={p.onAccent}>{ln}</text>
         ))}
         {data.brand && <text x={cx} y={H * 0.46} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.brand, W * 0.84, 56)} fill={p.accent2} letterSpacing={1}>{data.brand}</text>}
         {wrap(data.title || '', 18).map((ln, i) => (
@@ -223,7 +247,63 @@ export function StandeeSvg({ spec, data, bleed = false, style }: { spec: STSpec;
         <Footer y={H * 0.86} />
       </>
     );
-  } else { // event
+  } else if (spec.layout === 'badge') {
+    const R = W * 0.3, cy = H * 0.43, n = 24;
+    const burst = Array.from({ length: n * 2 }, (_, i) => { const a = (i / (n * 2)) * Math.PI * 2; const r = i % 2 ? R * 0.88 : R; return `${i ? 'L' : 'M'}${(cx + Math.cos(a) * r).toFixed(1)} ${(cy + Math.sin(a) * r).toFixed(1)}`; }).join('') + 'Z';
+    const hl = wrap(data.highlight || '', 8);
+    return (
+      <svg viewBox={vb} xmlns="http://www.w3.org/2000/svg" style={style} preserveAspectRatio="xMidYMid meet">
+        {bg}
+        <rect x={-b} y={-b} width={W + b * 2} height={H * 0.09 + b} fill={p.accent} />
+        <text x={cx} y={H * 0.062} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.brand, W * 0.8, 48)} fill={p.onAccent} letterSpacing={2}>{data.brand}</text>
+        {data.eyebrow && <text x={cx} y={H * 0.14} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={700} fontSize={36} fill={p.sub} letterSpacing={3}>{(data.eyebrow || '').toUpperCase()}</text>}
+        {wrap(data.title || '', 13).slice(0, 2).map((ln, i) => <text key={i} x={cx} y={H * 0.195 + i * 76} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.84, 76, 0.64)} fill={p.ink}>{ln}</text>)}
+        <path d={burst} fill={p.accent} />
+        <circle cx={cx} cy={cy} r={R * 0.78} fill="none" stroke={p.onAccent} strokeWidth={4} strokeDasharray="10 8" opacity={0.7} />
+        {hl.map((ln, i) => <text key={i} x={cx} y={cy + (i - (hl.length - 1) / 2) * R * 0.42 + R * 0.13} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, R * 1.4, hl.length > 1 ? R * 0.38 : R * 0.48, 0.68)} fill={p.onAccent}>{ln}</text>)}
+        {data.subtitle && <text x={cx} y={H * 0.65} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={700} fontSize={fit(data.subtitle, W * 0.86, 38)} fill={p.ink}>{data.subtitle}</text>}
+        <g transform={`translate(0 ${H * 0.7})`}><Bullets x={pad} y={0} gap={54} size={32} color={p.ink} /></g>
+        <Footer y={H * 0.86} />
+      </svg>
+    );
+  } else if (spec.layout === 'frame') {
+    const ink = dark ? p.ink : p.ink, m1 = W * 0.05, m2 = W * 0.065;
+    return (
+      <svg viewBox={vb} xmlns="http://www.w3.org/2000/svg" style={style} preserveAspectRatio="xMidYMid meet">
+        {bg}
+        <rect x={m1} y={m1} width={W - m1 * 2} height={H - m1 * 2} fill="none" stroke={p.accent2} strokeWidth={6} />
+        <rect x={m2} y={m2} width={W - m2 * 2} height={H - m2 * 2} fill="none" stroke={p.accent2} strokeWidth={2} />
+        <g textAnchor="middle">
+          {data.brand && <text x={cx} y={H * 0.1} fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.brand, W * 0.7, 46)} fill={p.accent} letterSpacing={3}>{data.brand}</text>}
+          {data.eyebrow && <text x={cx} y={H * 0.17} fontFamily={`"${BODY}"`} fontWeight={700} fontSize={32} fill={p.sub} letterSpacing={4}>{(data.eyebrow || '').toUpperCase()}</text>}
+          {wrap(data.title || '', 14).slice(0, 3).map((ln, i) => <text key={i} x={cx} y={H * 0.26 + i * 74} fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.78, 74)} fill={ink}>{ln}</text>)}
+          <path d={`M${cx - 16} ${H * 0.45}l16 -16l16 16l-16 16z`} fill={p.accent2} />
+          <line x1={cx - W * 0.25} y1={H * 0.45} x2={cx - 30} y2={H * 0.45} stroke={p.accent2} strokeWidth={3} />
+          <line x1={cx + 30} y1={H * 0.45} x2={cx + W * 0.25} y2={H * 0.45} stroke={p.accent2} strokeWidth={3} />
+          {data.highlight && <text x={cx} y={H * 0.56} fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.highlight, W * 0.78, W * 0.15, 0.68)} fill={p.accent}>{data.highlight}</text>}
+          {data.subtitle && <text x={cx} y={H * 0.62} fontFamily={`"${BODY}"`} fontWeight={600} fontSize={fit(data.subtitle, W * 0.78, 36)} fill={p.sub}>{data.subtitle}</text>}
+          <g fontFamily={`"${BODY}"`} fontWeight={600} fontSize={34} fill={ink}>{bullets.slice(0, 4).map((bl, i) => <text key={i} x={cx} y={H * 0.69 + i * 50}>{bl}</text>)}</g>
+          <g fontFamily={`"${BODY}"`} fontWeight={600} fontSize={28} fill={p.sub}>{contact.map((c, i) => <text key={i} x={cx} y={H * 0.86 + i * 40}>{c}</text>)}</g>
+        </g>
+      </svg>
+    );
+  } else if (spec.layout === 'diagonal') {
+    const dy = H * 0.42;
+    return (
+      <svg viewBox={vb} xmlns="http://www.w3.org/2000/svg" style={style} preserveAspectRatio="xMidYMid meet">
+        {bg}
+        <path d={`M${-b} ${-b} H${W + b} V${dy - H * 0.06} L${-b} ${dy + H * 0.04} Z`} fill={p.accent} />
+        <path d={`M${-b} ${dy + H * 0.05} L${W + b} ${dy - H * 0.05} V${dy - H * 0.035} L${-b} ${dy + H * 0.065} Z`} fill={p.accent2} />
+        <text x={pad} y={H * 0.08} fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.brand, W * 0.8, 44)} fill={p.onAccent} letterSpacing={2}>{data.brand}</text>
+        {data.eyebrow && <text x={pad} y={H * 0.15} fontFamily={`"${BODY}"`} fontWeight={700} fontSize={34} fill={p.onAccent} letterSpacing={3} opacity={0.85}>{(data.eyebrow || '').toUpperCase()}</text>}
+        {wrap(data.title || '', 13).slice(0, 3).map((ln, i) => <text key={i} x={pad} y={H * 0.23 + i * 76} fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.8, 76)} fill={p.onAccent}>{ln}</text>)}
+        {data.highlight && <text x={pad} y={H * 0.56} fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.highlight, W * 0.78, W * 0.17, 0.68)} fill={p.accent}>{data.highlight}</text>}
+        {data.subtitle && <text x={pad} y={H * 0.62} fontFamily={`"${BODY}"`} fontWeight={700} fontSize={fit(data.subtitle, W * 0.8, 38)} fill={p.ink}>{data.subtitle}</text>}
+        <g transform={`translate(0 ${H * 0.68})`}><Bullets x={pad} y={0} gap={56} size={34} color={p.ink} /></g>
+        <Footer y={H * 0.86} />
+      </svg>
+    );
+  } else if (spec.layout === 'event') {
     body = (
       <>
         {bg}
@@ -254,6 +334,173 @@ export function StandeeSvg({ spec, data, bleed = false, style }: { spec: STSpec;
             </>
           );
         })()}
+      </>
+    );
+  } else if (spec.layout === 'thuphap') { // thư pháp: ensō + mộc đỏ, nền giấy dó
+    const paper = '#F4ECDD', ink = '#1E1A16', sub = '#6B5E50';
+    const r = W * 0.34, ey = H * 0.3;
+    const hl = wrap(data.highlight || '', 9);
+    const hs = hl.length > 1 ? W * 0.14 : W * 0.19;
+    const sealS = W * 0.11, sealX = W - pad - sealS, sealY = H * 0.7;
+    body = (
+      <>
+        <rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill={paper} />
+        <rect x={-b} y={-b} width={W * 0.035 + b} height={H + b * 2} fill={p.accent} />
+        <rect x={W - W * 0.035} y={-b} width={W * 0.035 + b} height={H + b * 2} fill={p.accent} />
+        {data.brand && <text x={cx} y={H * 0.055} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={800} fontSize={fit(data.brand, W * 0.7, 40)} fill={ink} letterSpacing={8}>{data.brand.toUpperCase()}</text>}
+        {data.eyebrow && <text x={cx} y={H * 0.1} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={700} fontSize={fit(data.eyebrow, W * 0.7, 34)} fill={p.accent} letterSpacing={4}>{data.eyebrow.toUpperCase()}</text>}
+        <circle cx={cx} cy={ey} r={r} fill="none" stroke={ink} strokeWidth={W * 0.035} strokeLinecap="round" strokeDasharray={`${2 * Math.PI * r * 0.86} ${2 * Math.PI * r}`} transform={`rotate(-70 ${cx} ${ey})`} opacity={0.9} />
+        <circle cx={cx} cy={ey} r={r - W * 0.03} fill="none" stroke={ink} strokeWidth={W * 0.008} strokeDasharray={`${2 * Math.PI * r * 0.3} ${2 * Math.PI * r}`} transform={`rotate(150 ${cx} ${ey})`} opacity={0.5} />
+        {hl.map((ln, i) => (
+          <text key={i} x={cx} y={ey + hs * 0.35 - (hl.length - 1) * hs * 0.5 + i * hs} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, r * 1.3, hs, 0.62)} fill={p.accent}>{ln}</text>
+        ))}
+        {wrap(data.title || '', 16).slice(0, 3).map((ln, i) => (
+          <text key={i} x={cx} y={H * 0.5 + i * 92} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.82, 84, 0.5)} fill={ink}>{ln}</text>
+        ))}
+        {data.subtitle && <text x={cx} y={H * 0.6} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={600} fontSize={fit(data.subtitle, W * 0.8, 38)} fill={sub}>{data.subtitle}</text>}
+        <path d={`M${cx - W * 0.2} ${H * 0.615} q ${W * 0.2} -18 ${W * 0.4} 0`} stroke={ink} strokeWidth={6} fill="none" strokeLinecap="round" />
+        <g fontFamily={`"${BODY}"`} fontWeight={600} fontSize={34} fill={ink}>
+          {bullets.map((bl, i) => (
+            <g key={i}>
+              <path d={`M${pad} ${H * 0.66 + i * 62 - 12} q 18 -8 40 0`} stroke={p.accent} strokeWidth={9} fill="none" strokeLinecap="round" />
+              <text x={pad + 60} y={H * 0.66 + i * 62}>{bl}</text>
+            </g>
+          ))}
+        </g>
+        <g transform={`rotate(-5 ${sealX + sealS / 2} ${sealY + sealS / 2})`}>
+          <rect x={sealX} y={sealY} width={sealS} height={sealS} rx={10} fill="#A8262B" />
+          <rect x={sealX + 10} y={sealY + 10} width={sealS - 20} height={sealS - 20} rx={6} fill="none" stroke={paper} strokeWidth={4} />
+          <text x={sealX + sealS / 2} y={sealY + sealS * 0.7} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={sealS * 0.58} fill={paper}>{((data.brand || 'A').trim()[0] || 'A').toUpperCase()}</text>
+        </g>
+        <path d={`M${pad * 0.6} ${H * 0.84} C ${W * 0.3} ${H * 0.832}, ${W * 0.6} ${H * 0.846}, ${W - pad * 0.6} ${H * 0.836}`} stroke={ink} strokeWidth={14} fill="none" strokeLinecap="round" />
+        <g textAnchor="middle">
+          {data.brand && <text x={cx} y={H * 0.885} fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.brand, W * 0.8, 70, 0.5)} fill={ink}>{data.brand}</text>}
+          <g fontFamily={`"${BODY}"`} fontWeight={600} fontSize={30} fill={sub}>
+            {contact.map((c, i) => <text key={i} x={cx} y={H * 0.915 + i * 42}>{c}</text>)}
+          </g>
+        </g>
+      </>
+    );
+  } else if (spec.layout === 'tile') { // gạch bông Đông Dương
+    const paper = '#F7F3EA', s = W / 6;
+    const cell = (x: number, y: number, k: string) => (
+      <g key={k}>
+        <rect x={x} y={y} width={s} height={s} fill={p.accent} />
+        {[[0, 0], [s, 0], [0, s], [s, s]].map(([dx, dy], j) => <circle key={j} cx={x + dx} cy={y + dy} r={s * 0.36} fill={paper} />)}
+        <path d={`M${x + s / 2} ${y + s * 0.2} L${x + s * 0.8} ${y + s / 2} L${x + s / 2} ${y + s * 0.8} L${x + s * 0.2} ${y + s / 2} Z`} fill={p.accent2} />
+        <circle cx={x + s / 2} cy={y + s / 2} r={s * 0.08} fill={p.accent} />
+        {[[0.5, 0.06], [0.5, 0.94], [0.06, 0.5], [0.94, 0.5]].map(([dx, dy], j) => <circle key={'d' + j} cx={x + s * dx} cy={y + s * dy} r={s * 0.05} fill={p.accent} />)}
+      </g>
+    );
+    const rows = (y0: number, n: number, k: string) => Array.from({ length: n * 8 }, (_, i) => cell(-s + (i % 8) * s, y0 + Math.floor(i / 8) * s, k + i));
+    const topH = s * 1.5, botY = H - s * 1.3;
+    const hl = wrap(data.highlight || '', 8);
+    const hs = hl.length > 1 ? W * 0.15 : W * 0.2;
+    const plW = W * 0.74, plH = s * 0.8;
+    body = (
+      <>
+        <rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill={paper} />
+        <clipPath id="st-tile-clip"><rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} /></clipPath>
+        <g clipPath="url(#st-tile-clip)">{rows(topH - s * 2, 2, 't')}{rows(botY, 2, 'b')}</g>
+        <rect x={-b} y={topH} width={W + b * 2} height={14} fill={p.ink} />
+        <rect x={-b} y={botY - 14} width={W + b * 2} height={14} fill={p.ink} />
+        <rect x={cx - plW / 2} y={topH - plH / 2} width={plW} height={plH} rx={plH / 2} fill={paper} stroke={p.ink} strokeWidth={8} />
+        {data.brand && <text x={cx} y={topH + 20} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.brand, plW * 0.84, 60)} fill={p.accent} letterSpacing={2}>{data.brand}</text>}
+        <rect x={pad * 0.5} y={topH + s * 0.6} width={W - pad} height={botY - topH - s * 0.9} rx={8} fill="none" stroke={p.accent} strokeWidth={4} />
+        {data.eyebrow && <text x={cx} y={H * 0.2} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={700} fontSize={fit(data.eyebrow, W * 0.7, 36)} fill={p.sub} letterSpacing={5}>{data.eyebrow.toUpperCase()}</text>}
+        {wrap(data.title || '', 16).slice(0, 3).map((ln, i) => (
+          <text key={i} x={cx} y={H * 0.26 + i * 74} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.8, 70)} fill={p.ink}>{ln}</text>
+        ))}
+        <g transform={`translate(${cx} ${H * 0.335})`}>
+          <line x1={-W * 0.22} x2={-W * 0.04} y1={0} y2={0} stroke={p.accent} strokeWidth={4} />
+          <line x1={W * 0.04} x2={W * 0.22} y1={0} y2={0} stroke={p.accent} strokeWidth={4} />
+          <path d="M0 -18 L18 0 L0 18 L-18 0 Z" fill={p.accent2} />
+        </g>
+        {hl.map((ln, i) => (
+          <text key={i} x={cx} y={H * 0.43 + i * hs * 1.02} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.8, hs)} fill={p.accent}>{ln}</text>
+        ))}
+        {data.subtitle && <text x={cx} y={H * 0.54} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={700} fontSize={fit(data.subtitle, W * 0.76, 40)} fill={p.ink}>{data.subtitle}</text>}
+        <g transform={`translate(0 ${H * 0.6})`}><Bullets x={pad * 1.1} y={0} color={p.ink} /></g>
+        <g textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={600} fontSize={32} fill={p.ink}>
+          {contact.map((c, i) => <text key={i} x={cx} y={botY - s * 0.45 - (contact.length - 1 - i) * 46}>{c}</text>)}
+        </g>
+      </>
+    );
+  } else if (spec.layout === 'retro') { // retro 70s: cầu vồng + caro
+    const paper = '#FFF1D6', ay = H * 0.3, sw = W * 0.055;
+    const arcs = [p.accent, p.accent2, p.ink];
+    const hl = wrap(data.highlight || '', 7);
+    const hs = hl.length > 1 ? W * 0.1 : W * 0.13;
+    const cs = W / 12;
+    const ray = (a: number) => { const R = W * 1.2, d = 5 * Math.PI / 180; return `M${cx} ${ay} L${cx + R * Math.cos(a - d)} ${ay + R * Math.sin(a - d)} L${cx + R * Math.cos(a + d)} ${ay + R * Math.sin(a + d)} Z`; };
+    body = (
+      <>
+        <rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill={paper} />
+        <g opacity={0.16}>{Array.from({ length: 18 }, (_, i) => <path key={i} d={ray((i * 20 * Math.PI) / 180)} fill={p.accent} />)}</g>
+        {data.brand && <text x={cx} y={H * 0.05} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.brand, W * 0.8, 50, 0.82)} fill={p.ink}>{data.brand}</text>}
+        {data.eyebrow && (
+          <g>
+            <rect x={cx - W * 0.33} y={H * 0.068} width={W * 0.66} height={60} rx={30} fill={p.ink} />
+            <text x={cx} y={H * 0.068 + 42} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={800} fontSize={fit(data.eyebrow, W * 0.58, 30)} fill={paper} letterSpacing={3}>{data.eyebrow.toUpperCase()}</text>
+          </g>
+        )}
+        {arcs.map((c, i) => { const rr = W * 0.44 - i * sw; return <path key={i} d={`M${cx - rr} ${ay} A ${rr} ${rr} 0 0 1 ${cx + rr} ${ay} V ${H * 0.36} H ${cx + rr - sw} V ${ay} A ${rr - sw} ${rr - sw} 0 0 0 ${cx - rr + sw} ${ay} V ${H * 0.36} H ${cx - rr} Z`} fill={c} />; })}
+        {hl.map((ln, i) => (
+          <text key={i} x={cx} y={ay - W * 0.02 - (hl.length - 1 - i) * hs} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.42, hs, 0.82)} fill={p.accent} stroke={p.ink} strokeWidth={6} paintOrder="stroke" strokeLinejoin="round">{ln}</text>
+        ))}
+        {wrap(data.title || '', 15).slice(0, 3).map((ln, i) => (
+          <text key={i} x={cx} y={H * 0.41 + i * 66} textAnchor="middle" fontFamily={`"Archivo"`} fontWeight={800} fontSize={fit(ln, W * 0.84, 62, 0.6)} fill={p.ink}>{ln.toUpperCase()}</text>
+        ))}
+        {data.subtitle && (
+          <g>
+            <rect x={pad} y={H * 0.505} width={W - pad * 2} height={70} rx={8} fill={p.accent} />
+            <text x={cx} y={H * 0.505 + 48} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={800} fontSize={fit(data.subtitle, W * 0.72, 36)} fill={p.onAccent}>{data.subtitle}</text>
+          </g>
+        )}
+        <g transform={`translate(0 ${H * 0.6})`}><Bullets x={pad} y={0} color={p.ink} /></g>
+        {Array.from({ length: 24 }, (_, i) => { const r0 = Math.floor(i / 12), c0 = i % 12; return (r0 + c0) % 2 ? null : <rect key={i} x={c0 * cs} y={H * 0.86 - cs + r0 * cs / 2} width={cs} height={cs / 2} fill={p.ink} />; })}
+        <Footer y={H * 0.86} />
+      </>
+    );
+  } else if (spec.layout === 'cute') { // dễ thương: mây + mèo + lấp lánh
+    const paper = '#FFF7F9', cy0 = H * 0.2, r = W * 0.11;
+    const sparkle = (x: number, y: number, s: number, c: string, k: string) => <path key={k} d={`M${x} ${y - s} Q${x + s * 0.18} ${y - s * 0.18} ${x + s} ${y} Q${x + s * 0.18} ${y + s * 0.18} ${x} ${y + s} Q${x - s * 0.18} ${y + s * 0.18} ${x - s} ${y} Q${x - s * 0.18} ${y - s * 0.18} ${x} ${y - s} Z`} fill={c} />;
+    const scallop = (y: number, up: boolean) => Array.from({ length: 9 }, (_, i) => <circle key={i} cx={-W / 16 + i * W / 7.6} cy={y} r={W / 13} fill={p.accent} />).concat(up ? [] : []);
+    const hl = wrap(data.highlight || '', 9);
+    const hs = hl.length > 1 ? W * 0.11 : W * 0.15;
+    const hy = H * 0.465;
+    body = (
+      <>
+        <rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill={paper} />
+        <rect x={-b} y={-b} width={W + b * 2} height={H * 0.075 + b} fill={p.accent} />
+        {scallop(H * 0.075, false)}
+        {data.brand && <text x={cx} y={H * 0.052} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.brand, W * 0.8, 58, 0.56)} fill={p.onAccent}>{data.brand}</text>}
+        {sparkle(W * 0.14, H * 0.16, 34, p.accent2, 's1')}{sparkle(W * 0.86, H * 0.2, 44, p.accent, 's2')}{sparkle(W * 0.08, H * 0.48, 26, p.accent, 's3')}{sparkle(W * 0.92, H * 0.56, 30, p.accent2, 's4')}{sparkle(W * 0.9, H * 0.74, 22, p.accent, 's5')}
+        <g stroke={p.ink} strokeWidth={10} strokeLinejoin="round">
+          <path d={`M${cx - r * 0.95} ${cy0 - r * 0.2} L${cx - r * 0.78} ${cy0 - r * 1.25} L${cx - r * 0.2} ${cy0 - r * 0.85} Z`} fill="#FFFFFF" />
+          <path d={`M${cx + r * 0.95} ${cy0 - r * 0.2} L${cx + r * 0.78} ${cy0 - r * 1.25} L${cx + r * 0.2} ${cy0 - r * 0.85} Z`} fill="#FFFFFF" />
+          <ellipse cx={cx} cy={cy0} rx={r * 1.12} ry={r * 0.95} fill="#FFFFFF" />
+        </g>
+        <circle cx={cx - r * 0.42} cy={cy0 - 6} r={14} fill={p.ink} /><circle cx={cx + r * 0.42} cy={cy0 - 6} r={14} fill={p.ink} />
+        <ellipse cx={cx - r * 0.72} cy={cy0 + r * 0.32} rx={22} ry={12} fill={p.accent} opacity={0.5} /><ellipse cx={cx + r * 0.72} cy={cy0 + r * 0.32} rx={22} ry={12} fill={p.accent} opacity={0.5} />
+        <path d={`M${cx - 16} ${cy0 + 26} q 16 18 32 0`} stroke={p.ink} strokeWidth={7} fill="none" strokeLinecap="round" />
+        {data.eyebrow && (
+          <g>
+            <rect x={cx - W * 0.32} y={H * 0.27} width={W * 0.64} height={64} rx={32} fill={p.accent2} />
+            <text x={cx} y={H * 0.27 + 44} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(data.eyebrow, W * 0.56, 34, 0.56)} fill={p.ink}>{data.eyebrow}</text>
+          </g>
+        )}
+        {wrap(data.title || '', 16).slice(0, 3).map((ln, i) => (
+          <text key={i} x={cx} y={H * 0.335 + i * 90} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.84, 72, 0.56)} fill={p.ink}>{ln}</text>
+        ))}
+        <rect x={pad * 0.6} y={hy - hs * 0.95} width={W - pad * 1.2} height={hs * (hl.length + 0.35)} rx={hs * 0.5} fill="#FFFFFF" stroke={p.accent} strokeWidth={8} strokeDasharray="26 18" strokeLinecap="round" />
+        {hl.map((ln, i) => (
+          <text key={i} x={cx} y={hy + i * hs} textAnchor="middle" fontFamily={disp} fontWeight={f.weight} fontSize={fit(ln, W * 0.76, hs, 0.56)} fill={p.accent}>{ln}</text>
+        ))}
+        {data.subtitle && <text x={cx} y={H * 0.575} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={700} fontSize={fit(data.subtitle, W * 0.8, 38)} fill={p.sub}>{data.subtitle}</text>}
+        <g transform={`translate(0 ${H * 0.63})`}><Bullets x={pad} y={0} color={p.ink} /></g>
+        {Array.from({ length: 9 }, (_, i) => <circle key={'f' + i} cx={-W / 16 + i * W / 7.6} cy={H * 0.86} r={W / 13} fill={p.accent} />)}
+        <Footer y={H * 0.86} />
       </>
     );
   }

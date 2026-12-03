@@ -129,6 +129,20 @@ export const HM_TEMPLATES: HmTemplate[] = [
   T('safety-silver', 'ATGT bạc', { layout: 'safety', shell: 'silver', ink: 'navyred', font: 'montserrat', kind: 'three4' }),
   T('safety-green', 'ATGT xanh lá', { layout: 'safety', shell: 'green', ink: 'white', font: 'bvp', finish: 'matte' }),
   T('minimal-black', 'Tối giản đen', { layout: 'minimal', shell: 'black', ink: 'white', font: 'bungee', inks: 1, back: false }),
+  T('bank-red', 'Ngân hàng đỏ', { layout: 'bank', shell: 'red', ink: 'white', font: 'oswald', visor: true }),
+  T('bank-silver', 'Ngân hàng bạc', { layout: 'bank', shell: 'silver', ink: 'navyred', font: 'montserrat', kind: 'three4' }),
+  T('ins-navy', 'Bảo hiểm navy', { layout: 'insurance', shell: 'navy', ink: 'whiteblue', font: 'montserrat', finish: 'matte' }),
+  T('ins-green', 'Bảo hiểm xanh lá', { layout: 'insurance', shell: 'green', ink: 'white', font: 'bvp', kind: 'three4' }),
+  T('dealer-white', 'Đại lý xe trắng', { layout: 'dealer', shell: 'white', ink: 'blackred', font: 'oswald', visor: true }),
+  T('dealer-blue', 'Đại lý xe xanh', { layout: 'dealer', shell: 'blue', ink: 'white', font: 'bungee', kind: 'three4' }),
+  T('paint-white', 'Hãng sơn trắng', { layout: 'paint', shell: 'white', ink: 'greenyellow', font: 'baloo' }),
+  T('paint-green', 'Phân bón xanh lá', { layout: 'paint', shell: 'green', ink: 'white', font: 'oswald', method: 'uv' }),
+  T('school-blue', 'Học sinh xanh', { layout: 'school', shell: 'blue', ink: 'white', font: 'baloo' }),
+  T('school-yellow', 'Học sinh vàng', { layout: 'school', shell: 'yellow', ink: 'navyred', font: 'baloo', visor: true }),
+  T('safety-white', 'ATGT trắng', { layout: 'safety', shell: 'white', ink: 'blueorange', font: 'bvp' }),
+  T('safety-orange', 'ATGT cam', { layout: 'safety', shell: 'orange', ink: 'black', font: 'montserrat', visor: true }),
+  T('minimal-white', 'Tối giản trắng', { layout: 'minimal', shell: 'white', ink: 'black', font: 'montserrat', inks: 1, back: false }),
+  T('minimal-navy', 'Tối giản navy nhám', { layout: 'minimal', shell: 'navy', ink: 'white', font: 'oswald', inks: 1, finish: 'matte', back: false }),
 ];
 
 export const hmPositions = (spec: HmSpec): HmPos[] => ['front' as HmPos, ...(spec.left ? ['left' as HmPos] : []), ...(spec.right ? ['right' as HmPos] : []), ...(spec.back ? ['back' as HmPos] : [])];

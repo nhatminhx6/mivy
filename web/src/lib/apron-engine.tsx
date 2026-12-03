@@ -170,6 +170,20 @@ export const AP_TEMPLATES: APTemplate[] = [
   T('flower-stack', 'Tiệm hoa · trắng kem', 'flower', 'stack', 'trang', 'sage', 'playfair', 3),
   T('bbq-badge', 'BBQ · đen lửa', 'bbq', 'badge', 'den', 'fire', 'oswald', 3),
   T('bbq-side', 'BBQ · denim', 'bbq', 'side', 'denim', 'white', 'oswald', 2),
+  T('cafe-side', 'Cà phê · denim', 'cafe', 'side', 'denim', 'cream', 'oswald', 2),
+  T('cafe-stack-be', 'Cà phê · be chữ nâu', 'cafe', 'stack', 'be', 'brown', 'montserrat', 2),
+  T('cafe-badge-reu', 'Cà phê · rêu thêu', 'cafe', 'badge', 'reu', 'gold', 'playfair', 2, 'embroider'),
+  T('bakery-script', 'Tiệm bánh · trắng kem', 'bakery', 'script', 'trang', 'brown', 'lobster', 2),
+  T('bakery-side', 'Tiệm bánh · nâu', 'bakery', 'side', 'nau', 'cream', 'baloo', 2),
+  T('rest-stack', 'Nhà hàng · đỏ đô', 'restaurant', 'stack', 'dodo', 'gold', 'playfair', 2),
+  T('rest-badge', 'Nhà hàng · be navy', 'restaurant', 'badge', 'be', 'navy', 'montserrat', 2),
+  T('pho-side', 'Quán phở · đỏ đô', 'pho', 'side', 'dodo', 'cream', 'oswald', 2),
+  T('pho-script', 'Quán bún · navy', 'pho', 'script', 'navy', 'white', 'dancing', 2),
+  T('spa-stack', 'Spa · trắng kem', 'spa', 'stack', 'trang', 'sage', 'montserrat', 2),
+  T('spa-badge', 'Spa · rêu thêu', 'spa', 'badge', 'reu', 'cream', 'playfair', 2, 'embroider'),
+  T('flower-script', 'Tiệm hoa · be', 'flower', 'script', 'be', 'sage', 'dancing', 2),
+  T('flower-badge', 'Tiệm hoa · navy', 'flower', 'badge', 'navy', 'cream', 'playfair', 2),
+  T('bbq-stack', 'BBQ · đỏ đô lửa', 'bbq', 'stack', 'dodo', 'fire', 'baloo', 3),
 ];
 
 export type APData = Record<string, string>;

@@ -47,6 +47,21 @@ export const BK_TEMPLATES: BKTemplate[] = [
   { id: 'ck-modern', name: 'Cơ khí · Hiện đại', spec: { industry: 'cokhi', style: 'modern', palette: 'navy', font: 'montserrat' } },
   { id: 'dl-bold', name: 'Du lịch · Mạnh mẽ', spec: { industry: 'dulich', style: 'bold', palette: 'indigo', font: 'montserrat' } },
   { id: 'dl-modern', name: 'Du lịch · Hiện đại', spec: { industry: 'dulich', style: 'modern', palette: 'teal', font: 'bvp' } },
+  { id: 'nt-modern', name: 'Nội thất · Hiện đại', spec: { industry: 'noithat', style: 'modern', palette: 'clay', font: 'montserrat' } },
+  { id: 'nt-bold', name: 'Nội thất · Mạnh mẽ', spec: { industry: 'noithat', style: 'bold', palette: 'navy', font: 'oswald' } },
+  { id: 'nt-fresh', name: 'Nội thất · Tươi trẻ', spec: { industry: 'noithat', style: 'fresh', palette: 'teal', font: 'bvp' } },
+  { id: 'mp-minimal', name: 'Mỹ phẩm · Tối giản', spec: { industry: 'mypham', style: 'minimal', palette: 'rose', font: 'montserrat' } },
+  { id: 'mp-modern', name: 'Mỹ phẩm · Hiện đại', spec: { industry: 'mypham', style: 'modern', palette: 'dark', font: 'playfair' } },
+  { id: 'mp-bold', name: 'Mỹ phẩm · Mạnh mẽ', spec: { industry: 'mypham', style: 'bold', palette: 'red', font: 'montserrat' } },
+  { id: 'tp-bold', name: 'Thực phẩm · Mạnh mẽ', spec: { industry: 'thucpham', style: 'bold', palette: 'red', font: 'oswald' } },
+  { id: 'tp-minimal', name: 'Thực phẩm · Tối giản', spec: { industry: 'thucpham', style: 'minimal', palette: 'forest', font: 'bvp' } },
+  { id: 'tp-elegant', name: 'Thực phẩm · Sang trọng', spec: { industry: 'thucpham', style: 'elegant', palette: 'dark', font: 'playfair' } },
+  { id: 'ck-minimal', name: 'Cơ khí · Tối giản', spec: { industry: 'cokhi', style: 'minimal', palette: 'dark', font: 'montserrat' } },
+  { id: 'ck-elegant', name: 'Cơ khí · Sang trọng', spec: { industry: 'cokhi', style: 'elegant', palette: 'navy', font: 'playfair' } },
+  { id: 'ck-fresh', name: 'Cơ khí · Tươi trẻ', spec: { industry: 'cokhi', style: 'fresh', palette: 'teal', font: 'bvp' } },
+  { id: 'dl-fresh', name: 'Du lịch · Tươi trẻ', spec: { industry: 'dulich', style: 'fresh', palette: 'orange', font: 'baloo' } },
+  { id: 'dl-elegant', name: 'Du lịch · Sang trọng', spec: { industry: 'dulich', style: 'elegant', palette: 'dark', font: 'playfair' } },
+  { id: 'dl-minimal', name: 'Du lịch · Tối giản', spec: { industry: 'dulich', style: 'minimal', palette: 'navy', font: 'montserrat' } },
 ];
 
 // ---------- loại trang ----------

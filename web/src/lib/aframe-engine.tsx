@@ -108,6 +108,20 @@ export const AF_TEMPLATES: AFTemplate[] = [
   { id: 'welcome-red', name: 'Khai trương · đỏ tươi', shop: 'cafe', spec: { front: 'welcome', back: 'menu', palette: 'modern-red', font: 'montserrat', art: 'party' } },
   { id: 'welcome-walnut', name: 'Khai trương · gỗ', shop: 'food', spec: { front: 'welcome', back: 'food', palette: 'wood-walnut', font: 'oswald', art: 'party' } },
   { id: 'cafe-navy', name: 'Menu cà phê · navy', shop: 'cafe', spec: { front: 'menu', back: 'hours', palette: 'modern-navy', font: 'oswald', art: 'coffee' } },
+  { id: 'tea-chalk', name: 'Menu trà sữa · bảng xanh', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'chalk-green', font: 'dancing', art: 'boba' } },
+  { id: 'tea-cream', name: 'Trà sữa · kem pastel', shop: 'tea', spec: { front: 'menu', back: 'hours', palette: 'modern-cream', font: 'baloo', art: 'boba' } },
+  { id: 'tea-promo-pink', name: 'Mua 1 tặng 1 · hồng', shop: 'tea', spec: { front: 'promo', back: 'menu', palette: 'modern-pink', font: 'montserrat', art: 'boba' } },
+  { id: 'tea-welcome-oak', name: 'Khai trương trà sữa · gỗ', shop: 'tea', spec: { front: 'welcome', back: 'menu', palette: 'wood-oak', font: 'baloo', art: 'party' } },
+  { id: 'cafe-oak', name: 'Menu cà phê · gỗ sồi', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'wood-oak', font: 'playfair', art: 'coffee' } },
+  { id: 'cafe-hours-chalk', name: 'Giờ mở cửa · bảng đen', shop: 'cafe', spec: { front: 'hours', back: 'menu', palette: 'chalk-black', font: 'dancing', art: 'coffee' } },
+  { id: 'cafe-promo-cream', name: 'Combo sáng · kem', shop: 'cafe', spec: { front: 'promo', back: 'hours', palette: 'modern-cream', font: 'playfair', art: 'coffee' } },
+  { id: 'food-red', name: 'Quán ăn · đỏ tươi', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'modern-red', font: 'oswald', art: 'bowl' } },
+  { id: 'food-navy', name: 'Cơm văn phòng · navy', shop: 'food', spec: { front: 'food', back: 'hours', palette: 'modern-navy', font: 'montserrat', art: 'bowl' } },
+  { id: 'food-promo-chalk', name: 'Món mới · bảng xanh', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'chalk-green', font: 'baloo', art: 'bowl' } },
+  { id: 'spa-walnut', name: 'Spa · gỗ óc chó', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'wood-walnut', font: 'playfair', art: 'spa' } },
+  { id: 'spa-pink', name: 'Nail · hồng', shop: 'spa', spec: { front: 'service', back: 'promo', palette: 'modern-pink', font: 'dancing', art: 'spa' } },
+  { id: 'spa-welcome-cream', name: 'Khai trương spa · kem', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'modern-cream', font: 'playfair', art: 'party' } },
+  { id: 'spa-promo-navy', name: 'Ưu đãi spa · navy', shop: 'spa', spec: { front: 'promo', back: 'service', palette: 'modern-navy', font: 'montserrat', art: 'spa' } },
 ];
 
 // ---------- nội dung ----------

@@ -132,6 +132,20 @@ export const CAP_TEMPLATES: CapTemplate[] = [
   T('logo-grey', 'Snapback tối giản', { kind: 'snap', layout: 'logo', crown: 'grey', visor: 'grey', threads: 'black', font: 'montserrat', back: true }),
   T('arc-blue', 'Team building', { kind: 'dad', layout: 'arc', crown: 'blue', visor: 'blue', threads: 'white', font: 'baloo', left: true, back: true }),
   T('wm-pink', 'Hồng pastel', { kind: 'dad', layout: 'cafe', crown: 'pink', visor: 'pink', threads: 'pinkw', font: 'playfair', right: true }),
+  T('wm-black', 'Đồng phục đen chữ vàng', { kind: 'dad', layout: 'wordmark', crown: 'black', visor: 'black', threads: 'gold', font: 'oswald', left: true, back: true }),
+  T('wm-khaki', 'Đồng phục be', { kind: 'snap', layout: 'wordmark', crown: 'khaki', visor: 'khaki', threads: 'brown', font: 'playfair', back: true }),
+  T('logo-navy', 'Logo công ty navy', { kind: 'dad', layout: 'logo', crown: 'navy', visor: 'navy', threads: 'gold', font: 'montserrat', left: true }),
+  T('badge-olive', 'Huy hiệu rêu', { kind: 'dad', layout: 'badge', crown: 'olive', visor: 'olive', threads: 'cream', font: 'oswald', back: true }),
+  T('badge-navy', 'Huy hiệu CLB navy', { kind: 'snap', layout: 'badge', crown: 'navy', visor: 'red', threads: 'white', font: 'bungee', left: true, back: true }),
+  T('arc-black', 'Chữ vòm đen cam', { kind: 'snap', layout: 'arc', crown: 'black', visor: 'black', threads: 'orange', font: 'bungee', back: true }),
+  T('run-black', 'Chạy bộ đêm', { kind: 'dad', layout: 'run', crown: 'black', visor: 'black', threads: 'orange', font: 'oswald', left: true, back: true }),
+  T('run-blue', 'Marathon xanh', { kind: 'trucker', layout: 'run', crown: 'blue', visor: 'blue', threads: 'white', font: 'montserrat', method: 'print', back: true }),
+  T('cafe-black', 'Quán cà phê đen', { kind: 'dad', layout: 'cafe', crown: 'black', visor: 'black', threads: 'cream', font: 'playfair', back: true }),
+  T('cafe-mustard', 'Quán cà phê mù tạt', { kind: 'dad', layout: 'cafe', crown: 'mustard', visor: 'mustard', threads: 'brown', font: 'baloo', right: true }),
+  T('travel-white', 'Du lịch biển', { kind: 'dad', layout: 'travel', crown: 'white', visor: 'white', threads: 'navy', font: 'oswald', left: true }),
+  T('travel-khaki', 'Phượt Hà Giang', { kind: 'trucker', layout: 'travel', crown: 'khaki', visor: 'khaki', threads: 'brown', font: 'bungee', method: 'print', back: true }),
+  T('patch-navy', 'Trucker patch navy', { kind: 'trucker', layout: 'patch', crown: 'navy', visor: 'navy', threads: 'gold', font: 'oswald', method: 'print', left: true }),
+  T('patch-olive', 'Patch rêu', { kind: 'dad', layout: 'patch', crown: 'olive', visor: 'olive', threads: 'cream', font: 'montserrat', back: true }),
 ];
 
 export const capPositions = (spec: CapSpec): CapPos[] => ['front' as CapPos, ...(spec.left ? ['left' as CapPos] : []), ...(spec.right ? ['right' as CapPos] : []), ...(spec.back ? ['back' as CapPos] : [])];

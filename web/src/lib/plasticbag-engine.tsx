@@ -88,6 +88,20 @@ export const PB_TEMPLATES: PBTemplate[] = [
   { id: 'snack-pink', name: 'Trà sữa · hồng', spec: { kind: 'tshirt', film: 'pink', inks: ['brown'], font: 'baloo', layout: 'snack' }, data: { brand: 'TRÀ SỮA THU HÀ', slogan: 'Ngọt ngào từng ngụm', tag: 'ĐẶT LÀ GIAO' } },
   { id: 'thanks-clear', name: 'Cảm ơn · trong đen', spec: { kind: 'tshirt', film: 'clear', inks: ['black'], font: 'oswald', layout: 'thanks' } },
   { id: 'shop-black', name: 'Shop · đen vàng', spec: { kind: 'die', film: 'black', inks: ['yellow', 'white'], font: 'oswald', layout: 'shop' }, data: { brand: 'AN KHANG SNEAKER', slogan: 'Giày chính hãng — đổi trả 7 ngày', tag: 'GIÀY · DÉP · PHỤ KIỆN' } },
+  { id: 'shop-green', name: 'Shop · xanh lá trắng', spec: { kind: 'die', film: 'green', inks: ['white'], font: 'bvp', layout: 'shop' }, data: { brand: 'GÁC NHỎ HOME', slogan: 'Đồ gia dụng xinh xắn', tag: 'GIA DỤNG · DECOR' } },
+  { id: 'shop-yellow', name: 'Shop · vàng navy', spec: { kind: 'die', film: 'yellow', inks: ['navy'], font: 'montserrat', layout: 'shop' }, data: { brand: 'AN KHANG TOYS', slogan: 'Đồ chơi an toàn cho bé', tag: 'ĐỒ CHƠI · SÁCH' } },
+  { id: 'fashion-milk', name: 'Thời trang · trắng đen', spec: { kind: 'die', film: 'milk', inks: ['black'], font: 'playfair', layout: 'fashion' }, data: { brand: 'BẢO NGỌC STUDIO', slogan: 'Đơn giản mà tinh tế', tag: 'MINIMAL · BASIC' } },
+  { id: 'fashion-clear', name: 'Thời trang · trong hồng', spec: { kind: 'die', film: 'clear', inks: ['pink', 'black'], font: 'dancing', layout: 'fashion' }, data: { brand: 'Gia Khánh Closet', slogan: 'Mặc đẹp mỗi ngày', tag: 'ĐẦM · ÁO · PHỤ KIỆN' } },
+  { id: 'thanks-pink', name: 'Cảm ơn · hồng nâu', spec: { kind: 'die', film: 'pink', inks: ['brown'], font: 'dancing', layout: 'thanks' } },
+  { id: 'thanks-black', name: 'Cảm ơn · đen vàng', spec: { kind: 'die', film: 'black', inks: ['yellow'], font: 'oswald', layout: 'thanks' } },
+  { id: 'pharmacy-green', name: 'Nhà thuốc · xanh lá', spec: { kind: 'tshirt', film: 'green', inks: ['white'], font: 'bvp', layout: 'pharmacy' }, data: { brand: 'NHÀ THUỐC GIA KHÁNH', slogan: 'Sức khoẻ cả nhà', tag: 'NHÀ THUỐC' } },
+  { id: 'pharmacy-clear', name: 'Nhà thuốc · trong xanh', spec: { kind: 'tshirt', film: 'clear', inks: ['blue'], font: 'montserrat', layout: 'pharmacy' }, data: { brand: 'NHÀ THUỐC THU HÀ', slogan: 'Thuốc chính hãng — tư vấn tận tâm', tag: 'NHÀ THUỐC' } },
+  { id: 'grocery-yellow', name: 'Tạp hoá · vàng đỏ', spec: { kind: 'tshirt', film: 'yellow', inks: ['red'], font: 'baloo', layout: 'grocery' }, data: { brand: 'TẠP HOÁ GIA KHÁNH', slogan: 'Có đủ — gọi là giao', tag: 'TẠP HOÁ' } },
+  { id: 'grocery-pink', name: 'Tiệm bánh · hồng', spec: { kind: 'tshirt', film: 'pink', inks: ['brown', 'white'], font: 'dancing', layout: 'grocery' }, data: { brand: 'Tiệm Bánh Bảo Ngọc', slogan: 'Bánh ngon mỗi sáng', tag: 'BÁNH NGỌT' } },
+  { id: 'snack-milk', name: 'Ăn vặt · trắng cam', spec: { kind: 'tshirt', film: 'milk', inks: ['red', 'teal'], font: 'baloo', layout: 'snack' }, data: { brand: 'ĂN VẶT QUỐC BẢO', slogan: 'Ngon — rẻ — vui', tag: 'GỌI LÀ CÓ' } },
+  { id: 'snack-black', name: 'Gà rán · đen vàng', spec: { kind: 'tshirt', film: 'black', inks: ['yellow', 'white'], font: 'oswald', layout: 'snack' }, data: { brand: 'GÀ GIÒN AN KHANG', slogan: 'Giòn tan — cay nồng', tag: 'ĐẶT LÀ GIAO' } },
+  { id: 'fashion-green', name: 'Thời trang · xanh lá', spec: { kind: 'die', film: 'green', inks: ['white', 'yellow'], font: 'montserrat', layout: 'fashion' }, data: { brand: 'AN KHANG SPORT', slogan: 'Năng động mỗi ngày', tag: 'ĐỒ THỂ THAO' } },
+  { id: 'thanks-milk', name: 'Cảm ơn · trắng đỏ', spec: { kind: 'tshirt', film: 'milk', inks: ['red'], font: 'baloo', layout: 'thanks' } },
 ];
 
 export type PBData = Record<string, string>;

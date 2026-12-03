@@ -117,6 +117,20 @@ export const WW_TEMPLATES: WWTemplate[] = [
   { id: 'cafe-pattern', name: 'Cà phê · hoạ tiết', use: 'cafe', spec: { layout: 'pattern', palette: 'coffee', font: 'lobster', icon: 'coffee', paper: 'white', mode: 2, repeat: true } },
   { id: 'ks-frame', name: 'Khách sạn · navy', use: 'ks', spec: { layout: 'frame', palette: 'navy', font: 'playfair', icon: 'bell', paper: 'white', mode: 2, repeat: false } },
   { id: 'ks-badge', name: 'Khách sạn · xanh', use: 'ks', spec: { layout: 'badge', palette: 'green', font: 'montserrat', icon: 'bell', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'nhau-center', name: 'Quán nhậu · 1 màu', use: 'nhau', spec: { layout: 'center', palette: 'green', font: 'oswald', icon: 'beer', paper: 'white', mode: 1, repeat: false } },
+  { id: 'nhau-badge', name: 'Quán nhậu · huy hiệu', use: 'nhau', spec: { layout: 'badge', palette: 'orange', font: 'baloo', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'lau-band', name: 'Lẩu nướng · dải đỏ', use: 'lau', spec: { layout: 'band', palette: 'red', font: 'oswald', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'lau-bold', name: 'Lẩu nướng · đủ màu', use: 'lau', spec: { layout: 'bold', palette: 'orange', font: 'baloo', icon: 'flame', paper: 'white', mode: 0, repeat: true } },
+  { id: 'cuoi-center', name: 'Tiệc cưới · tím', use: 'cuoi', spec: { layout: 'center', palette: 'purple', font: 'playfair', icon: 'rings', paper: 'white', mode: 2, repeat: false } },
+  { id: 'cuoi-pattern', name: 'Tiệc cưới · hoạ tiết hồng', use: 'cuoi', spec: { layout: 'pattern', palette: 'rose', font: 'lobster', icon: 'rings', paper: 'white', mode: 2, repeat: true } },
+  { id: 'haisan-center', name: 'Hải sản · bạc', use: 'haisan', spec: { layout: 'center', palette: 'sea', font: 'montserrat', icon: 'fish', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'haisan-bold', name: 'Hải sản · đủ màu', use: 'haisan', spec: { layout: 'bold', palette: 'navy', font: 'baloo', icon: 'fish', paper: 'white', mode: 0, repeat: true } },
+  { id: 'cafe-band', name: 'Cà phê · dải nâu', use: 'cafe', spec: { layout: 'band', palette: 'coffee', font: 'oswald', icon: 'coffee', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'cafe-frame', name: 'Cà phê · khung', use: 'cafe', spec: { layout: 'frame', palette: 'coffee', font: 'playfair', icon: 'coffee', paper: 'white', mode: 1, repeat: false } },
+  { id: 'ks-center', name: 'Khách sạn · bạc tím', use: 'ks', spec: { layout: 'center', palette: 'purple', font: 'playfair', icon: 'bell', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'ks-pattern', name: 'Khách sạn · hoạ tiết', use: 'ks', spec: { layout: 'pattern', palette: 'navy', font: 'montserrat', icon: 'bell', paper: 'white', mode: 2, repeat: true } },
+  { id: 'nhau-frame', name: 'Quán nhậu · khung đỏ', use: 'nhau', spec: { layout: 'frame', palette: 'red', font: 'oswald', icon: 'beer', paper: 'white', mode: 2, repeat: false } },
+  { id: 'lau-badge', name: 'Lẩu nướng · huy hiệu bạc', use: 'lau', spec: { layout: 'badge', palette: 'red', font: 'montserrat', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
 ];
 
 // ---------- nội dung ----------

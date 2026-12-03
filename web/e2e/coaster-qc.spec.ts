@@ -55,7 +55,7 @@ test('Lót ly: mọi mẫu × hình × 2 mặt, chất liệu, chữ dài, tải
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/studio/coaster');
   const tpls = page.getByTestId('co-tpl');
-  await expect(tpls).toHaveCount(12, { timeout: 120_000 });
+  await expect(tpls.nth(23)).toBeVisible({ timeout: 120_000 });
   await page.getByTestId('tab-flat').click();
   const shapes = page.getByTestId('co-shape');
   const nShapes = await shapes.count();

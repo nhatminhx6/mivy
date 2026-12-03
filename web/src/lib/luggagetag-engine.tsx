@@ -161,6 +161,20 @@ export const LT_TEMPLATES: LTTemplate[] = [
   T('stamp-pink', 'Con dấu · hồng phấn', 'stamp', 'pink', 'lobster'),
   T('min-navy', 'Tối giản · navy', 'minimal', 'navy', 'playfair'),
   T('min-pink', 'Tối giản · hồng', 'minimal', 'pink', 'bvp'),
+  T('jet-red', 'Máy bay · đỏ son', 'jet', 'red', 'oswald'),
+  T('jet-black', 'Máy bay · đen chanh', 'jet', 'black', 'montserrat'),
+  T('map-navy', 'Bản đồ chấm · navy', 'map', 'navy', 'playfair'),
+  T('map-coral', 'Bản đồ chấm · san hô', 'map', 'coral', 'baloo'),
+  T('map-pink', 'Bản đồ chấm · hồng', 'map', 'pink', 'lobster'),
+  T('wave-teal', 'Biển ngọc', 'wave', 'teal', 'montserrat'),
+  T('wave-navy', 'Biển đêm', 'wave', 'navy', 'oswald'),
+  T('suit-sky', 'Vali retro · xanh trời', 'suitcase', 'sky', 'baloo'),
+  T('suit-black', 'Vali retro · đen', 'suitcase', 'black', 'playfair'),
+  T('stamp-navy', 'Con dấu · navy', 'stamp', 'navy', 'oswald'),
+  T('stamp-coral', 'Con dấu · san hô', 'stamp', 'coral', 'playfair'),
+  T('min-black', 'Tối giản · đen', 'minimal', 'black', 'montserrat'),
+  T('min-teal', 'Tối giản · xanh ngọc', 'minimal', 'teal', 'lobster'),
+  T('min-forest', 'Tối giản · rêu', 'minimal', 'forest', 'bvp'),
 ];
 
 // ---------- nội dung ----------

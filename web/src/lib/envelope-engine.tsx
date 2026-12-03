@@ -40,11 +40,14 @@ export const ENV_FONTS: EnvFont[] = [
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'baloo', name: 'Tròn mập', family: 'Baloo 2', weight: 800 },
+  { id: 'josefin', name: 'Josefin', family: 'Josefin Sans', weight: 700 },
 ];
 export const envFont = (id: string) => ENV_FONTS.find((f) => f.id === id) || ENV_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Dancing Script';
-export const ENV_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Montserrat:wght@700;800&family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@700&family=Dancing+Script:wght@700&display=swap');`;
+export const ENV_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Montserrat:wght@700;800&family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@700&family=Dancing+Script:wght@700&family=Mansalva&family=Baloo+2:wght@700;800&family=Josefin+Sans:wght@400;700&display=swap');`;
 
 export function useEnvFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -75,6 +78,10 @@ export const LX_PALETTES: LxPalette[] = [
   { id: 'ngoc', name: 'Xanh ngọc', bg: '#0F5A46', bg2: '#0A4336', gold: '#E2BE67', ink: '#E2BE67', flower: '#F7D46A', branch: '#3B2416', foil: true },
   { id: 'cam', name: 'Cam san hô', bg: '#E8572F', bg2: '#C9431E', gold: '#FFE1A1', ink: '#FFF4DA', flower: '#FFE07A', branch: '#6B2410', foil: false },
   { id: 'den', name: 'Đen hoàng kim', bg: '#17171A', bg2: '#0B0B0D', gold: '#D4AF37', ink: '#D4AF37', flower: '#F2C94C', branch: '#8C6B3A', foil: true },
+  { id: 'giay', name: 'Giấy dó mực tàu', bg: '#F3E8CF', bg2: '#E7D6B3', gold: '#B3122B', ink: '#1C1A17', flower: '#C8102E', branch: '#1C1A17', foil: false },
+  { id: 'kem', name: 'Kem cam', bg: '#FFF1D9', bg2: '#FFE0AE', gold: '#E8572F', ink: '#6B2A12', flower: '#FF8A3D', branch: '#2F7A3D', foil: false },
+  { id: 'hongpastel', name: 'Hồng sữa', bg: '#FFE3E8', bg2: '#FFC9D3', gold: '#E0475F', ink: '#7A1F35', flower: '#FF9F43', branch: '#3E8E4F', foil: false },
+  { id: 'reu', name: 'Xanh rêu Đông Dương', bg: '#1E4A43', bg2: '#163832', gold: '#E3C27A', ink: '#F4E7C8', flower: '#E3C27A', branch: '#E3C27A', foil: true },
 ];
 export interface LtPalette { id: string; name: string; paper: string; accent: string; accent2: string; ink: string; sub: string; onAccent: string; inside: string }
 export const LT_PALETTES: LtPalette[] = [
@@ -102,7 +109,18 @@ export const envInsideColor = (spec: EnvSpec) => (envSize(spec.size).kind === 'l
 // ---------- mẫu ----------
 export interface EnvSpec { layout: string; palette: string; font: string; size: string; flap: FlapShape; window: boolean }
 export interface EnvTemplate { id: string; name: string; kind: EnvKind; spec: Pick<EnvSpec, 'layout' | 'palette' | 'font'> }
-const LX_LAYOUT_NAME: Record<string, string> = { phuc: 'Ấn Phúc', mai: 'Cành mai', wave: 'Sóng mây', frame: 'Khung thanh lịch' };
+const LX_LAYOUT_NAME: Record<string, string> = {
+  phuc: 'Ấn Phúc', mai: 'Cành mai', wave: 'Sóng mây', frame: 'Khung thanh lịch',
+  thuphap: 'Thư pháp', caudoi: 'Câu đối', bold: 'Số lớn', sun: 'Mặt trời', quyt: 'Quýt cười', bunting: 'Đèn lồng', arch: 'Vòm Đông Dương', fanfan: 'Quạt Art Deco',
+};
+// phong cách (để lọc mẫu) — mỗi phong cách khác hẳn nhau về bố cục, font, chất liệu
+export const LX_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'truyenthong', name: 'Truyền thống', layouts: ['phuc', 'mai', 'wave', 'frame'] },
+  { id: 'thuphap', name: 'Thư pháp', layouts: ['thuphap', 'caudoi'] },
+  { id: 'toigian', name: 'Tối giản', layouts: ['bold', 'sun'] },
+  { id: 'dethuong', name: 'Dễ thương', layouts: ['quyt', 'bunting'] },
+  { id: 'dongduong', name: 'Đông Dương', layouts: ['arch', 'fanfan'] },
+];
 const LT_LAYOUT_NAME: Record<string, string> = { bar: 'Sọc lề', band: 'Dải đầu', minimal: 'Tối giản', pattern: 'Hoạ tiết' };
 const T = (kind: EnvKind, layout: string, palette: string, font: string): EnvTemplate => ({
   id: `${kind}-${layout}-${palette}`, kind,
@@ -116,6 +134,21 @@ export const ENV_TEMPLATES: EnvTemplate[] = [
   T('lixi', 'phuc', 'tham', 'cormorant'), T('lixi', 'wave', 'cam', 'bvp'),
   T('letter', 'bar', 'navy', 'montserrat'), T('letter', 'band', 'teal', 'bvp'), T('letter', 'minimal', 'black', 'playfair'),
   T('letter', 'pattern', 'red', 'montserrat'), T('letter', 'minimal', 'kraft', 'cormorant'),
+  // thêm phối
+  T('lixi', 'phuc', 'den', 'cormorant'), T('lixi', 'phuc', 'ngoc', 'playfair'), T('lixi', 'mai', 'trang', 'cormorant'), T('lixi', 'mai', 'navy', 'playfair'),
+  T('lixi', 'wave', 'navy', 'bvp'), T('lixi', 'wave', 'hong', 'montserrat'), T('lixi', 'frame', 'do', 'cormorant'), T('lixi', 'frame', 'den', 'playfair'),
+  T('lixi', 'frame', 'ngoc', 'cormorant'), T('lixi', 'mai', 'cam', 'bvp'),
+  T('letter', 'bar', 'teal', 'bvp'), T('letter', 'bar', 'kraft', 'cormorant'), T('letter', 'band', 'navy', 'montserrat'), T('letter', 'band', 'black', 'playfair'),
+  T('letter', 'minimal', 'navy', 'bvp'), T('letter', 'pattern', 'teal', 'bvp'), T('letter', 'pattern', 'black', 'playfair'),
+  // phong cách mới
+  T('lixi', 'thuphap', 'giay', 'brush'), T('lixi', 'thuphap', 'do', 'brush'), T('lixi', 'thuphap', 'trang', 'brush'), T('lixi', 'thuphap', 'den', 'brush'),
+  T('lixi', 'caudoi', 'giay', 'brush'), T('lixi', 'caudoi', 'do', 'brush'), T('lixi', 'caudoi', 'tham', 'brush'),
+  T('lixi', 'bold', 'do', 'montserrat'), T('lixi', 'bold', 'trang', 'montserrat'), T('lixi', 'bold', 'den', 'bvp'), T('lixi', 'bold', 'navy', 'montserrat'),
+  T('lixi', 'sun', 'trang', 'bvp'), T('lixi', 'sun', 'do', 'bvp'), T('lixi', 'sun', 'ngoc', 'montserrat'),
+  T('lixi', 'quyt', 'kem', 'baloo'), T('lixi', 'quyt', 'hongpastel', 'baloo'), T('lixi', 'quyt', 'do', 'baloo'),
+  T('lixi', 'bunting', 'kem', 'baloo'), T('lixi', 'bunting', 'hongpastel', 'baloo'), T('lixi', 'bunting', 'cam', 'baloo'),
+  T('lixi', 'arch', 'reu', 'josefin'), T('lixi', 'arch', 'den', 'josefin'), T('lixi', 'arch', 'tham', 'cormorant'),
+  T('lixi', 'fanfan', 'reu', 'josefin'), T('lixi', 'fanfan', 'navy', 'josefin'), T('lixi', 'fanfan', 'den', 'cormorant'),
 ];
 export const envTemplates = (k: EnvKind) => ENV_TEMPLATES.filter((t) => t.kind === k);
 export const defaultEnvSpec = (k: EnvKind): EnvSpec => (k === 'lixi'
@@ -317,7 +350,282 @@ function Corner({ x, y, sx, sy, s, c }: { x: number; y: number; sx: number; sy: 
 // ---------- LÌ XÌ: mặt trước / mặt sau ----------
 interface ArtCtx { spec: EnvSpec; data: EnvData; g: EnvGeom; W: number; H: number; b: number; fid: string }
 
-function LxFront({ spec, data, W, H, b, fid, p }: ArtCtx & { p: LxPalette }) {
+
+// ---------- PHONG CÁCH MỚI (thư pháp / tối giản / dễ thương / Đông Dương) ----------
+const rnd = (seed: number) => { let x = seed; return () => { x = (x * 9301 + 49297) % 233280; return x / 233280; }; };
+const arcD = (cx: number, cy: number, r: number, a0: number, a1: number) => {
+  const p0 = [cx + r * Math.cos(a0), cy + r * Math.sin(a0)], p1 = [cx + r * Math.cos(a1), cy + r * Math.sin(a1)];
+  return `M${p0[0].toFixed(2)} ${p0[1].toFixed(2)} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${p1[0].toFixed(2)} ${p1[1].toFixed(2)}`;
+};
+// vòng ensō nét bút lông: nhiều nét chồng, đầu đậm đuôi mảnh
+function Enso({ cx, cy, r, c, k }: { cx: number; cy: number; r: number; c: string; k: number }) {
+  const a0 = -1.05;
+  return (
+    <g fill="none" stroke={c} strokeLinecap="round">
+      <path d={arcD(cx, cy, r, a0, a0 + 5.3)} strokeWidth={7.5 * k} opacity={0.9} />
+      <path d={arcD(cx, cy, r + 2.2 * k, a0 + 0.15, a0 + 4.4)} strokeWidth={3 * k} opacity={0.55} />
+      <path d={arcD(cx, cy, r - 2.4 * k, a0 + 0.4, a0 + 5.55)} strokeWidth={1.6 * k} opacity={0.6} />
+      <path d={arcD(cx, cy, r + 0.6 * k, a0 + 5.2, a0 + 5.75)} strokeWidth={1.1 * k} opacity={0.5} />
+    </g>
+  );
+}
+function Seal({ x, y, s, c, on, text }: { x: number; y: number; s: number; c: string; on: string; text: string }) {
+  const t = (text || 'AK').slice(0, 2).split('');
+  return (
+    <g>
+      <rect x={x - s / 2} y={y - s / 2} width={s} height={s} rx={s * 0.1} fill={c} />
+      <rect x={x - s * 0.4} y={y - s * 0.4} width={s * 0.8} height={s * 0.8} rx={s * 0.06} fill="none" stroke={on} strokeWidth={s * 0.04} />
+      {t.map((ch, i) => <text key={i} x={x} y={y + (i - (t.length - 1) / 2) * s * 0.34 + s * 0.12} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={800} fontSize={s * 0.34} fill={on}>{ch}</text>)}
+    </g>
+  );
+}
+function Splat({ x, y, k, c, seed }: { x: number; y: number; k: number; c: string; seed: number }) {
+  const r = rnd(seed);
+  return <g fill={c}>{Array.from({ length: 7 }).map((_, i) => <circle key={i} cx={x + (r() - 0.5) * 22 * k} cy={y + (r() - 0.5) * 16 * k} r={(0.4 + r() * 1.5) * k} opacity={0.35 + r() * 0.5} />)}</g>;
+}
+function Dots({ W, H, b, k, c }: { W: number; H: number; b: number; k: number; c: string }) {
+  const out: ReactNode[] = [];
+  for (let j = 0, y = -b; y < H + b; j++, y += 17 * k) for (let x = -b + (j % 2 ? 8.5 * k : 0); x < W + b; x += 17 * k) out.push(<circle key={`${j}-${x}`} cx={x} cy={y} r={2.6 * k} fill={c} />);
+  return <g>{out}</g>;
+}
+function Quyt({ x, y, r, p, face = true }: { x: number; y: number; r: number; p: LxPalette; face?: boolean }) {
+  return (
+    <g>
+      <ellipse cx={x} cy={y} rx={r} ry={r * 0.93} fill={p.flower} />
+      <ellipse cx={x - r * 0.4} cy={y - r * 0.42} rx={r * 0.22} ry={r * 0.13} fill="#FFFFFF" opacity={0.45} transform={`rotate(-35 ${x - r * 0.4} ${y - r * 0.42})`} />
+      <path d={`M${x} ${y - r * 0.9} q${r * 0.04} ${-r * 0.18} ${r * 0.12} ${-r * 0.24}`} stroke={p.branch} strokeWidth={r * 0.07} fill="none" strokeLinecap="round" />
+      <ellipse cx={x + r * 0.3} cy={y - r * 1.02} rx={r * 0.3} ry={r * 0.13} fill={p.branch} transform={`rotate(-22 ${x + r * 0.3} ${y - r * 1.02})`} />
+      <ellipse cx={x - r * 0.18} cy={y - r * 1.06} rx={r * 0.2} ry={r * 0.09} fill={p.branch} transform={`rotate(28 ${x - r * 0.18} ${y - r * 1.06})`} />
+      {face && (
+        <g fill="none" stroke={p.ink} strokeWidth={r * 0.06} strokeLinecap="round">
+          <path d={`M${x - r * 0.42} ${y - r * 0.02} q${r * 0.12} ${-r * 0.15} ${r * 0.24} 0`} />
+          <path d={`M${x + r * 0.18} ${y - r * 0.02} q${r * 0.12} ${-r * 0.15} ${r * 0.24} 0`} />
+          <path d={`M${x - r * 0.14} ${y + r * 0.2} q${r * 0.14} ${r * 0.16} ${r * 0.28} 0`} />
+          <ellipse cx={x - r * 0.55} cy={y + r * 0.16} rx={r * 0.13} ry={r * 0.08} fill="#FF5C7A" stroke="none" opacity={0.55} />
+          <ellipse cx={x + r * 0.55} cy={y + r * 0.16} rx={r * 0.13} ry={r * 0.08} fill="#FF5C7A" stroke="none" opacity={0.55} />
+        </g>
+      )}
+    </g>
+  );
+}
+const Spark = ({ x, y, s, c }: { x: number; y: number; s: number; c: string }) => (
+  <path d={`M${x} ${y - s} Q${x} ${y} ${x + s} ${y} Q${x} ${y} ${x} ${y + s} Q${x} ${y} ${x - s} ${y} Q${x} ${y} ${x} ${y - s} Z`} fill={c} />
+);
+function Lantern({ x, y, s, body, cap }: { x: number; y: number; s: number; body: string; cap: string }) {
+  return (
+    <g>
+      <line x1={x} y1={y - s * 0.9} x2={x} y2={y - s * 0.65} stroke={cap} strokeWidth={s * 0.08} />
+      <rect x={x - s * 0.32} y={y - s * 0.72} width={s * 0.64} height={s * 0.16} rx={s * 0.05} fill={cap} />
+      <ellipse cx={x} cy={y} rx={s * 0.62} ry={s * 0.6} fill={body} />
+      <path d={`M${x} ${y - s * 0.6} Q${x - s * 0.36} ${y} ${x} ${y + s * 0.6} M${x} ${y - s * 0.6} Q${x + s * 0.36} ${y} ${x} ${y + s * 0.6}`} fill="none" stroke={cap} strokeWidth={s * 0.05} opacity={0.5} />
+      <rect x={x - s * 0.32} y={y + s * 0.56} width={s * 0.64} height={s * 0.16} rx={s * 0.05} fill={cap} />
+      <line x1={x} y1={y + s * 0.72} x2={x} y2={y + s * 1.15} stroke={cap} strokeWidth={s * 0.1} strokeLinecap="round" />
+    </g>
+  );
+}
+function Fans({ x, y, w, h, r, p, sw }: { x: number; y: number; w: number; h: number; r: number; p: LxPalette; sw: number }) {
+  const out: ReactNode[] = [];
+  for (let j = 0, yy = y + r; yy < y + h + r * 2; j++, yy += r * 0.9) {
+    for (let xx = x - (j % 2 ? r : 0); xx < x + w + r; xx += r * 2) {
+      out.push(
+        <g key={`${j}-${xx}`}>
+          <path d={`M${xx - r} ${yy} A${r} ${r} 0 0 1 ${xx + r} ${yy} Z`} fill={p.bg} stroke={p.gold} strokeWidth={sw} />
+          {[1, 2, 3, 4, 5].map((i) => { const a = Math.PI + (i / 6) * Math.PI; return <line key={i} x1={xx} y1={yy} x2={xx + Math.cos(a) * r * 0.92} y2={yy + Math.sin(a) * r * 0.92} stroke={p.gold} strokeWidth={sw * 0.6} />; })}
+          <path d={`M${xx - r * 0.3} ${yy} A${r * 0.3} ${r * 0.3} 0 0 1 ${xx + r * 0.3} ${yy} Z`} fill={p.gold} />
+        </g>,
+      );
+    }
+  }
+  return <Clip x={x} y={y} w={w} h={h}>{out}</Clip>;
+}
+const Rot = ({ x, y, a, children }: { x: number; y: number; a: number; children: ReactNode }) => <g transform={`rotate(${a} ${x} ${y})`}>{children}</g>;
+
+function LxStyleFront({ spec, data, W, H, b, p }: ArtCtx & { p: LxPalette }): ReactNode {
+  const k = W / 170;
+  const f = envFont(spec.font), disp = f.family, dw = f.weight;
+  const bg = <rect x={-b} y={-b} width={W + 2 * b} height={H + 2 * b} fill={p.bg} />;
+  const brand = (data.brand || '').toUpperCase();
+  const yr = [data.yearName, data.year].filter(Boolean).join(' ').toUpperCase();
+  const wishLines = (sz: number, maxW: number, fam = disp, wt = dw) => split2(data.wish || '', fam, wt, sz, maxW);
+  const big = data.big || '';
+  switch (spec.layout) {
+    case 'thuphap': {
+      const cy = H * 0.4, R = W * 0.35;
+      const wl = wishLines(21 * k, W * 0.82);
+      const rr = rnd(7);
+      return (
+        <>
+          {bg}
+          <g stroke={p.ink} strokeWidth={0.35 * k} opacity={0.07}>{Array.from({ length: 40 }).map((_, i) => { const x = rr() * W, y = rr() * H; return <line key={i} x1={x} y1={y} x2={x + (rr() - 0.5) * 18 * k} y2={y + (rr() - 0.5) * 6 * k} />; })}</g>
+          <Txt x={W / 2} y={24 * k} t={yr} fam={BODY} wt={600} size={7 * k} max={W * 0.72} fill={p.ink} ls={2.2 * k} op={0.75} />
+          <circle cx={W / 2} cy={cy} r={R * 0.92} fill={p.ink} opacity={0.045} />
+          <Enso cx={W / 2} cy={cy} r={R} c={p.ink} k={k} />
+          <Splat x={W / 2 + R * 0.62} y={cy - R * 0.9} k={k} c={p.ink} seed={3} />
+          <Txt x={W / 2} y={cy + 24 * k} t={big} fam={disp} wt={dw} size={74 * k} max={R * 1.5} fill={p.ink} />
+          <Seal x={W / 2 + R * 0.74} y={cy + R * 0.8} s={21 * k} c={p.gold} on={p.bg} text={initials(data.brand || '')} />
+          {wl.map((l, i) => <Txt key={i} x={W / 2} y={H * 0.73 + i * 24 * k} t={l} fam={disp} wt={dw} size={21 * k} max={W * 0.82} fill={p.ink} />)}
+          <line x1={W / 2 - 10 * k} y1={H * 0.885} x2={W / 2 + 10 * k} y2={H * 0.885} stroke={p.gold} strokeWidth={0.9 * k} />
+          <Txt x={W / 2} y={H * 0.925} t={brand} fam={BODY} wt={700} size={8.5 * k} max={W * 0.7} fill={p.ink} ls={2.6 * k} />
+        </>
+      );
+    }
+    case 'caudoi': {
+      const sx = W * 0.26, sw = W * 0.48, y0 = H * 0.07, y1 = H * 0.76;
+      const words = (data.wish || '').trim().split(/\s+/).filter(Boolean).slice(0, 6);
+      const step = Math.min(30 * k, (y1 - y0 - 26 * k) / Math.max(words.length, 1));
+      const sz = Math.min(step * 0.82, 24 * k);
+      return (
+        <>
+          {bg}
+          <Rot x={14 * k} y={H * 0.42} a={-90}><Txt x={14 * k} y={H * 0.42 + 3 * k} t={yr} fam={BODY} wt={600} size={7 * k} max={H * 0.6} fill={p.ink} ls={2.4 * k} op={0.8} /></Rot>
+          <Rot x={W - 14 * k} y={H * 0.42} a={90}><Txt x={W - 14 * k} y={H * 0.42 + 3 * k} t={brand} fam={BODY} wt={700} size={7.5 * k} max={H * 0.6} fill={p.ink} ls={2.6 * k} op={0.8} /></Rot>
+          <rect x={sx} y={y0} width={sw} height={y1 - y0} fill={p.gold} />
+          <rect x={sx + 3 * k} y={y0 + 3 * k} width={sw - 6 * k} height={y1 - y0 - 6 * k} fill="none" stroke={p.bg} strokeWidth={0.6 * k} opacity={0.7} />
+          <rect x={sx - 5 * k} y={y0 - 4 * k} width={sw + 10 * k} height={5 * k} rx={2.5 * k} fill={p.ink} />
+          <rect x={sx - 5 * k} y={y1 - 1 * k} width={sw + 10 * k} height={5 * k} rx={2.5 * k} fill={p.ink} />
+          {words.map((w, i) => <Txt key={i} x={W / 2} y={y0 + 14 * k + (i + 0.75) * step} t={w} fam={disp} wt={dw} size={sz} max={sw * 0.84} fill={p.bg} />)}
+          <Txt x={W / 2 - 8 * k} y={H * 0.875} t={big} fam={disp} wt={dw} size={36 * k} max={W * 0.56} fill={p.ink} />
+          <Seal x={W - 18 * k} y={H * 0.86} s={15 * k} c={p.gold} on={p.bg} text={initials(data.brand || '')} />
+          <Splat x={W * 0.25} y={H * 0.88} k={k} c={p.ink} seed={11} />
+        </>
+      );
+    }
+    case 'bold': {
+      const y4 = (data.year || '').trim();
+      const parts = y4.length === 4 ? [y4.slice(0, 2), y4.slice(2)] : [y4];
+      const wl = wishLines(15 * k, W * 0.8);
+      return (
+        <>
+          {bg}
+          <Txt x={12 * k} y={24 * k} t={brand} fam={disp} wt={dw} size={9 * k} max={W * 0.55} fill={p.ink} anchor="start" ls={1.8 * k} />
+          <Txt x={W - 12 * k} y={24 * k} t={(data.yearName || '').toUpperCase()} fam={BODY} wt={600} size={6.5 * k} max={W * 0.36} fill={p.ink} anchor="end" ls={1.2 * k} op={0.8} />
+          <line x1={12 * k} y1={31 * k} x2={W - 12 * k} y2={31 * k} stroke={p.ink} strokeWidth={0.6 * k} opacity={0.4} />
+          {parts.map((t, i) => <Txt key={i} x={8 * k} y={H * 0.36 + i * 92 * k} t={t} fam={disp} wt={dw} size={112 * k} max={W - 16 * k} fill={p.gold} anchor="start" ls={-3 * k} />)}
+          <circle cx={W - 22 * k} cy={H * 0.36 + 92 * k - 8 * k} r={6 * k} fill={p.ink} />
+          {wl.map((l, i) => <Txt key={i} x={12 * k} y={H * 0.75 + i * 19 * k} t={l} fam={disp} wt={dw} size={15 * k} max={W * 0.8} fill={p.ink} anchor="start" />)}
+          <line x1={12 * k} y1={H * 0.87} x2={40 * k} y2={H * 0.87} stroke={p.gold} strokeWidth={2 * k} />
+          <Txt x={12 * k} y={H * 0.93} t={big} fam={disp} wt={dw} size={18 * k} max={W * 0.6} fill={p.gold} anchor="start" />
+        </>
+      );
+    }
+    case 'sun': {
+      const cx = W / 2, cy = H * 0.37, R = W * 0.37;
+      const wl = wishLines(15 * k, W * 0.8);
+      return (
+        <>
+          {bg}
+          <Txt x={W / 2} y={26 * k} t={brand} fam={disp} wt={dw} size={9.5 * k} max={W * 0.7} fill={p.ink} ls={3 * k} />
+          <circle cx={cx} cy={cy} r={R} fill={p.gold} />
+          {[0, 1, 2, 3, 4].map((i) => { const y = cy + R * (0.38 + i * 0.13); return <rect key={i} x={cx - R - 2} y={y} width={2 * R + 4} height={(1.2 + i * 1.3) * k} fill={p.bg} />; })}
+          <Txt x={cx} y={cy + 2 * k} t={big} fam={disp} wt={dw} size={44 * k} max={R * 1.5} fill={p.bg} />
+          {wl.map((l, i) => <Txt key={i} x={W / 2} y={H * 0.69 + i * 19 * k} t={l} fam={disp} wt={dw} size={15 * k} max={W * 0.8} fill={p.ink} />)}
+          <Txt x={W / 2} y={H * 0.84} t={yr} fam={BODY} wt={600} size={7.5 * k} max={W * 0.76} fill={p.ink} ls={2.2 * k} op={0.8} />
+          <rect x={W / 2 - 3 * k} y={H * 0.9} width={6 * k} height={6 * k} fill={p.gold} transform={`rotate(45 ${W / 2} ${H * 0.9 + 3 * k})`} />
+        </>
+      );
+    }
+    case 'quyt': {
+      const wl = wishLines(14 * k, W * 0.82);
+      const bw = Math.min(W * 0.76, measure(brand, disp, dw, 9 * k) + 22 * k);
+      return (
+        <>
+          {bg}
+          <Dots W={W} H={H} b={b} k={k} c={p.bg2} />
+          <rect x={W / 2 - bw / 2} y={14 * k} width={bw} height={16 * k} rx={8 * k} fill={p.gold} />
+          <Txt x={W / 2} y={25.5 * k} t={brand} fam={disp} wt={dw} size={9 * k} max={bw - 14 * k} fill={p.bg} ls={1 * k} />
+          <Quyt x={W / 2} y={H * 0.4} r={W * 0.29} p={p} />
+          <Quyt x={W * 0.83} y={H * 0.53} r={W * 0.1} p={p} face={false} />
+          <Spark x={W * 0.17} y={H * 0.24} s={6 * k} c={p.gold} /><Spark x={W * 0.85} y={H * 0.2} s={4 * k} c={p.gold} /><Spark x={W * 0.13} y={H * 0.55} s={3.5 * k} c={p.gold} />
+          <Txt x={W / 2 + 1.4 * k} y={H * 0.69 + 1.6 * k} t={big} fam={disp} wt={dw} size={42 * k} max={W * 0.8} fill={p.ink} />
+          <Txt x={W / 2} y={H * 0.69} t={big} fam={disp} wt={dw} size={42 * k} max={W * 0.8} fill={p.gold} />
+          {wl.map((l, i) => <Txt key={i} x={W / 2} y={H * 0.78 + i * 17 * k} t={l} fam={disp} wt={dw} size={14 * k} max={W * 0.82} fill={p.ink} />)}
+          <Txt x={W / 2} y={H * 0.93} t={yr} fam={disp} wt={dw} size={8.5 * k} max={W * 0.8} fill={p.ink} ls={1 * k} op={0.8} />
+        </>
+      );
+    }
+    case 'bunting': {
+      const wl = wishLines(14 * k, W * 0.82);
+      const rr = rnd(5);
+      const cy = H * 0.45, R = W * 0.33;
+      const yw = (x: number) => 22 * k + Math.sin((x / W) * Math.PI) * 14 * k;
+      const yb = Math.min(W * 0.6, measure(yr, disp, dw, 8.5 * k) + 20 * k);
+      return (
+        <>
+          {bg}
+          <g>{Array.from({ length: 26 }).map((_, i) => { const x = rr() * W, y = H * 0.18 + rr() * H * 0.8, c = i % 2 ? p.gold : p.flower; return i % 3 ? <circle key={i} cx={x} cy={y} r={(1 + rr() * 1.4) * k} fill={c} opacity={0.6} /> : <rect key={i} x={x} y={y} width={3 * k} height={1.6 * k} fill={c} opacity={0.6} transform={`rotate(${rr() * 180} ${x} ${y})`} />; })}</g>
+          <path d={`M${-b} ${yw(0) - 6 * k} Q${W / 2} ${yw(W / 2) + 16 * k} ${W + b} ${yw(W) - 6 * k}`} fill="none" stroke={p.ink} strokeWidth={0.8 * k} />
+          {[0.14, 0.38, 0.62, 0.86].map((t, i) => <Lantern key={i} x={W * t} y={yw(W * t) + 14 * k + (i % 2 ? 4 * k : 0)} s={13 * k} body={i % 2 ? p.flower : p.gold} cap={p.ink} />)}
+          <circle cx={W / 2} cy={cy} r={R} fill={p.bg2} />
+          <circle cx={W / 2} cy={cy} r={R - 4 * k} fill="none" stroke={p.gold} strokeWidth={1.2 * k} strokeDasharray={`${3 * k} ${2.4 * k}`} />
+          <Txt x={W / 2} y={cy + 16 * k} t={big} fam={disp} wt={dw} size={48 * k} max={R * 1.6} fill={p.gold} />
+          {wl.map((l, i) => <Txt key={i} x={W / 2} y={H * 0.735 + i * 17 * k} t={l} fam={disp} wt={dw} size={14 * k} max={W * 0.82} fill={p.ink} />)}
+          <rect x={W / 2 - yb / 2} y={H * 0.835} width={yb} height={14 * k} rx={7 * k} fill={p.gold} />
+          <Txt x={W / 2} y={H * 0.835 + 10 * k} t={yr} fam={disp} wt={dw} size={8.5 * k} max={yb - 12 * k} fill={p.bg} />
+          <Txt x={W / 2} y={H * 0.94} t={brand} fam={disp} wt={dw} size={9 * k} max={W * 0.7} fill={p.ink} ls={1.6 * k} />
+        </>
+      );
+    }
+    case 'arch': {
+      const x0 = 14 * k, x1 = W - 14 * k, r = (x1 - x0) / 2, ya = 30 * k + r, yb = H * 0.86;
+      const archD = (i: number) => `M${x0 + i} ${yb - i} V${ya} A${r - i} ${r - i} 0 0 1 ${x1 - i} ${ya} V${yb - i} Z`;
+      const wl = wishLines(12.5 * k, W * 0.7);
+      return (
+        <>
+          {bg}
+          <path d={archD(0)} fill="none" stroke={p.gold} strokeWidth={1.3 * k} />
+          <path d={archD(4 * k)} fill="none" stroke={p.gold} strokeWidth={0.5 * k} />
+          <g stroke={p.gold} strokeWidth={0.5 * k} opacity={0.55}>{Array.from({ length: 17 }).map((_, i) => { const a = Math.PI + ((i + 1) / 18) * Math.PI; return <line key={i} x1={W / 2 + Math.cos(a) * r * 0.36} y1={ya + Math.sin(a) * r * 0.36} x2={W / 2 + Math.cos(a) * (r - 8 * k)} y2={ya + Math.sin(a) * (r - 8 * k)} />; })}</g>
+          <path d={`M${W / 2 - r * 0.3} ${ya} A${r * 0.3} ${r * 0.3} 0 0 1 ${W / 2 + r * 0.3} ${ya} Z`} fill={p.gold} />
+          <line x1={x0 + 4 * k} y1={ya + 3 * k} x2={x1 - 4 * k} y2={ya + 3 * k} stroke={p.gold} strokeWidth={0.9 * k} />
+          <line x1={x0 + 4 * k} y1={ya + 6 * k} x2={x1 - 4 * k} y2={ya + 6 * k} stroke={p.gold} strokeWidth={0.4 * k} />
+          <Txt x={W / 2} y={ya + 52 * k} t={big.toUpperCase()} fam={disp} wt={dw} size={46 * k} max={W * 0.68} fill={p.ink} ls={3 * k} />
+          {wl.map((l, i) => <Txt key={i} x={W / 2} y={ya + 76 * k + i * 16 * k} t={l} fam={disp} wt={dw} size={12.5 * k} max={W * 0.7} fill={p.ink} />)}
+          {[-1, 1].map((sgn) => <rect key={sgn} x={W / 2 + sgn * 34 * k - 2 * k} y={H * 0.755 - 2 * k} width={4 * k} height={4 * k} fill={p.gold} transform={`rotate(45 ${W / 2 + sgn * 34 * k} ${H * 0.755})`} />)}
+          <Txt x={W / 2} y={H * 0.755 + 2.6 * k} t={yr} fam={BODY} wt={600} size={6.5 * k} max={W * 0.34} fill={p.gold} ls={1.4 * k} />
+          {[x0, x1].map((x, i) => <g key={i} fill={p.gold}>{[0, 1, 2].map((j) => <rect key={j} x={x - (3 + j * 2.5) * k} y={yb - (j + 1) * 3 * k} width={(6 + j * 5) * k} height={2 * k} />)}</g>)}
+          <Txt x={W / 2} y={H * 0.935} t={brand} fam={disp} wt={dw} size={9.5 * k} max={W * 0.74} fill={p.gold} ls={3.4 * k} />
+        </>
+      );
+    }
+    case 'fanfan': {
+      const cy = H * 0.36, s = W * 0.5;
+      const wl = wishLines(12.5 * k, W * 0.78);
+      return (
+        <>
+          {bg}
+          <line x1={8 * k} y1={-b} x2={8 * k} y2={H * 0.74} stroke={p.gold} strokeWidth={0.9 * k} /><line x1={11 * k} y1={-b} x2={11 * k} y2={H * 0.74} stroke={p.gold} strokeWidth={0.4 * k} />
+          <line x1={W - 8 * k} y1={-b} x2={W - 8 * k} y2={H * 0.74} stroke={p.gold} strokeWidth={0.9 * k} /><line x1={W - 11 * k} y1={-b} x2={W - 11 * k} y2={H * 0.74} stroke={p.gold} strokeWidth={0.4 * k} />
+          <Txt x={W / 2} y={28 * k} t={brand} fam={disp} wt={dw} size={9.5 * k} max={W * 0.7} fill={p.gold} ls={3.2 * k} />
+          <g transform={`rotate(45 ${W / 2} ${cy})`}>
+            <rect x={W / 2 - s / 2} y={cy - s / 2} width={s} height={s} fill={p.bg2} stroke={p.gold} strokeWidth={1.3 * k} />
+            <rect x={W / 2 - s / 2 + 5 * k} y={cy - s / 2 + 5 * k} width={s - 10 * k} height={s - 10 * k} fill="none" stroke={p.gold} strokeWidth={0.5 * k} />
+          </g>
+          {[[0, -1], [0, 1], [-1, 0], [1, 0]].map(([dx, dy], i) => <circle key={i} cx={W / 2 + dx * s * 0.707} cy={cy + dy * s * 0.707} r={2.4 * k} fill={p.gold} />)}
+          <Txt x={W / 2} y={cy + 13 * k} t={big.toUpperCase()} fam={disp} wt={dw} size={34 * k} max={s * 0.95} fill={p.ink} ls={2 * k} />
+          <Txt x={W / 2} y={H * 0.6} t={yr} fam={BODY} wt={600} size={7 * k} max={W * 0.74} fill={p.gold} ls={2 * k} />
+          {wl.map((l, i) => <Txt key={i} x={W / 2} y={H * 0.655 + i * 15 * k} t={l} fam={disp} wt={dw} size={12.5 * k} max={W * 0.78} fill={p.ink} />)}
+          <Fans x={-b} y={H * 0.75} w={W + 2 * b} h={H * 0.25 + b} r={14 * k} p={p} sw={0.8 * k} />
+        </>
+      );
+    }
+  }
+  return null;
+}
+const NEW_LX = ['thuphap', 'caudoi', 'bold', 'sun', 'quyt', 'bunting', 'arch', 'fanfan'];
+function LxStyleBack({ spec, data, W, H, b, p }: ArtCtx & { p: LxPalette }): ReactNode {
+  const k = W / 170;
+  switch (spec.layout) {
+    case 'thuphap': case 'caudoi': return <><Splat x={W * 0.8} y={H * 0.9} k={k} c={p.ink} seed={19} /><Seal x={W * 0.15} y={H * 0.92} s={13 * k} c={p.gold} on={p.bg} text={initials(data.brand || '')} /></>;
+    case 'bold': return <><line x1={12 * k} y1={H * 0.8} x2={W - 12 * k} y2={H * 0.8} stroke={p.gold} strokeWidth={2 * k} /></>;
+    case 'sun': return <circle cx={W / 2} cy={H + 6 * k} r={W * 0.3} fill={p.gold} />;
+    case 'quyt': case 'bunting': return <><Dots W={W} H={H} b={b} k={k} c={p.bg2} /><Quyt x={W * 0.8} y={H * 0.88} r={W * 0.09} p={p} /></>;
+    case 'arch': case 'fanfan': return <Fans x={-b} y={H * 0.82} w={W + 2 * b} h={H * 0.18 + b} r={12 * k} p={p} sw={0.7 * k} />;
+  }
+  return null;
+}
+
+function LxFront({ spec, data, W, H, b, fid, p, ...rest }: ArtCtx & { p: LxPalette }) {
+  if (NEW_LX.includes(spec.layout)) return <>{LxStyleFront({ spec, data, W, H, b, fid, p, ...rest })}</>;
   const k = W / 170;
   const f = envFont(spec.font), disp = f.family, dw = f.weight;
   const bg = <rect x={-b} y={-b} width={W + 2 * b} height={H + 2 * b} fill={p.bg} />;
@@ -423,13 +731,14 @@ function LxBack({ spec, data, g, W, H, b, p }: ArtCtx & { p: LxPalette }) {
           <Bud x={W * 0.45} y={H * 0.875} r={2.8 * k} fill={p.flower} stem={p.branch} />
         </g>
       )}
+      {NEW_LX.includes(spec.layout) && LxStyleBack({ spec, data, g, W, H, b, p, fid: '' })}
       {/* ấn thương hiệu nằm giữa nắp */}
       <circle cx={W / 2} cy={sealY} r={12 * k} fill="none" stroke={p.gold} strokeWidth={1 * k} />
       <circle cx={W / 2} cy={sealY} r={9.6 * k} fill="none" stroke={p.gold} strokeWidth={0.4 * k} />
       <Txt x={W / 2} y={sealY + 3.6 * k} t={initials(data.brand || '')} fam={f.family} wt={f.weight} size={10 * k} max={15 * k} fill={p.gold} />
-      <Txt x={W / 2} y={H * 0.57} t={data.greet || ''} fam={SCRIPT} wt={700} size={20 * k} max={W * 0.82} fill={p.ink} />
+      <Txt x={W / 2} y={H * 0.57} t={data.greet || ''} fam={NEW_LX.includes(spec.layout) ? f.family : SCRIPT} wt={NEW_LX.includes(spec.layout) ? f.weight : 700} size={20 * k} max={W * 0.82} fill={p.ink} />
       <Txt x={W / 2} y={H * 0.62} t={(data.brand || '').toUpperCase()} fam={f.family} wt={f.weight} size={7.5 * k} max={W * 0.6} fill={p.gold} ls={2 * k} />
-      <Txt x={W / 2} y={H * (spec.layout === 'wave' || spec.layout === 'mai' ? 0.77 : 0.9)} t={data.website || ''} fam={BODY} wt={600} size={7 * k} max={W * 0.7} fill={p.ink} op={0.85} />
+      <Txt x={W / 2} y={H * (spec.layout === 'wave' || spec.layout === 'mai' || NEW_LX.includes(spec.layout) ? 0.77 : 0.9)} t={data.website || ''} fam={BODY} wt={600} size={7 * k} max={W * 0.7} fill={p.ink} op={0.85} />
     </>
   );
 }

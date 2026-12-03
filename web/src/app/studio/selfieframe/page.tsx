@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 // đổi dịp: ô còn nguyên chữ mẫu dịp cũ → chữ mẫu dịp mới; ô khách tự viết thì giữ
 function switchData(d: SfData, from: SfPurpose, to: SfPurpose): SfData {
   const oldS = SF_SAMPLES[from], next: SfData = { ...SF_SAMPLES[to] };
@@ -57,6 +58,7 @@ export default function SelfieFramePage() {
     setSpec((s) => ({ ...s, ...t.spec }));
   };
 
+  useMauDeepLink(SF_TEMPLATES, pickTpl);
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;
   const run = async (key: string, fn: () => Promise<void>) => {
     if (busy) return;

@@ -203,6 +203,20 @@ export const PT_TEMPLATES: PtTemplate[] = [
   T('Mèo cute · đám mây', 'cute', 'cloud', 'pink', 'baloo', 'cat', { border: 'hotcut' }),
   T('Cà phê · tròn nâu', 'cute', 'r70', 'mocha', 'baloo', 'cup', undefined, { title: 'Cà Phê An Khang', sub: 'Rang xay mỗi ngày' }),
   T('Chữ ký thương hiệu · chữ nhật', 'script', 'rect', 'cream', 'montserrat', 'heart'),
+  T('CLB bóng chuyền · khiên navy', 'club', 'shield', 'navy', 'bungee', 'ball', undefined, { title: 'AN KHANG VOLLEY', center: 'AK', year: '2026' }),
+  T('CLB đạp xe · ô van đen', 'club', 'oval', 'black', 'oswald', 'bolt', undefined, { title: 'GIA KHÁNH CYCLING', center: '100K', year: 'SINCE 2024' }),
+  T('CLB bóng rổ · tròn cam', 'club', 'r90', 'orange', 'bungee', 'ball', undefined, { title: 'AN KHANG BASKET', center: 'AK', year: '2026' }),
+  T('Công ty · tròn navy', 'company', 'r70', 'navy', 'montserrat', 'star'),
+  T('Công ty · khiên đỏ đô', 'company', 'shield', 'maroon', 'playfair', 'star'),
+  T('Công ty · chữ nhật rêu', 'company', 'rect', 'forest', 'oswald', 'bolt'),
+  T('Trường · ô van navy', 'school', 'oval', 'navy', 'playfair', 'book'),
+  T('Lớp · khiên đỏ', 'school', 'shield', 'red', 'baloo', 'star', undefined, { title: '12A1', center: 'A1', year: '2024 – 2027' }),
+  T('Biển · tròn xanh trời', 'outdoor', 'r90', 'sky', 'montserrat', 'peaks', undefined, { title: 'PHÚ QUỐC', center: 'BIỂN XANH', year: '2026' }),
+  T('Phượt · núi cam', 'outdoor', 'mountain', 'orange', 'oswald', 'peaks', undefined, { title: 'HÀ GIANG', center: 'LOOP', year: '2026' }),
+  T('Tim hồng · đám mây', 'cute', 'cloud', 'pink', 'baloo', 'heart', { border: 'hotcut' }, { title: 'Bảo Ngọc', sub: 'Yêu thương mỗi ngày' }),
+  T('Trà sữa · tròn hồng', 'cute', 'r70', 'pink', 'baloo', 'cup', undefined, { title: 'Trà Sữa Thu Hà', sub: 'Ngọt ngào từng ngụm' }),
+  T('Chữ ký · ô van đen', 'script', 'oval', 'black', 'playfair', 'heart'),
+  T('Chữ ký · chữ nhật nâu', 'script', 'rect', 'mocha', 'montserrat', 'star'),
 ];
 export const defaultPtSpec = (): PtSpec => ({ ...(PT_TEMPLATES[0].spec as PtSpec), kind: 'emb', border: 'merrow', backing: 'iron', coverage: 'twill' });
 export const sampleOf = (t: PtTemplate): PtData => ({ ...PT_SAMPLES[t.spec.layout], ...(t.data || {}) } as PtData);
@@ -477,7 +491,7 @@ function compose(spec: PtSpec, data: PtData, logo: string | undefined, mode: PtM
         els.push(<Line key="t" c={c} role="title" text={data.title} cy={at(0.66)} sMax={AH * 0.17} sMin={AH * 0.1} family={disp} weight={dw} fill={p.c1} />);
         els.push(<Line key="y" c={c} role="year" text={[data.center, data.year].filter(Boolean).join(' · ')} cy={at(0.84)} sMax={AH * 0.07} sMin={2.6} family={BODY} weight={800} fill={p.c3} />);
       } else {
-        els.push(<Line key="t" c={c} role="title" text={data.title} cy={at(0.66)} sMax={AH * 0.2} sMin={AH * 0.12} family={disp} weight={dw} fill={p.c1} />);
+        els.push(<Line key="t" c={c} role="title" text={data.title} cy={at(0.64)} sMax={AH * 0.2} sMin={AH * 0.075} family={disp} weight={dw} fill={p.c1} />);
         els.push(<Line key="s" c={c} role="sub" text={data.sub} cy={at(0.83)} sMax={AH * 0.085} sMin={2.6} family={BODY} weight={800} fill={p.c2} ls={0.06} />);
         els.push(<Line key="y" c={c} role="year" text={[data.center, data.year].filter(Boolean).join(' · ')} cy={at(0.95)} sMax={AH * 0.06} sMin={2.4} family={BODY} weight={600} fill={p.c3} />);
       }
@@ -532,8 +546,18 @@ export const shade = (hex: string, k: number) => {
 };
 
 /** màu chỉ / mực thực dùng + cỡ chữ để cảnh báo */
+// Line/Arc chỉ ghi cỡ chữ vào collector khi được gọi → phân tích không render thì tự duyệt cây và gọi chúng
+function collectTexts(node: unknown): void {
+  if (Array.isArray(node)) { node.forEach(collectTexts); return; }
+  if (!node || typeof node !== 'object' || !('props' in node)) return;
+  const el = node as { type: unknown; props: Record<string, unknown> };
+  if (el.type === Line || el.type === Arc) { collectTexts((el.type as (p: unknown) => unknown)(el.props)); return; }
+  collectTexts(el.props.children);
+}
+
 export function ptAnalyze(spec: PtSpec, data: PtData, logo?: string) {
-  const { col } = compose(spec, data, logo, 'art', 'an');
+  const { body, col } = compose(spec, data, logo, 'art', 'an');
+  if (!col.texts.length) collectTexts(body);
   const sh = ptShape(spec.shape);
   const border: PtBorder = borderAllowed(sh, spec.border) ? spec.border : 'hotcut';
   if (border === 'merrow' && spec.kind !== 'pvc') col.colors.add(ptPalette(spec.palette).border.toUpperCase());

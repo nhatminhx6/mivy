@@ -84,6 +84,7 @@ test('Bộ văn phòng: mọi mẫu, chữ gọn, tải đủ file', async ({ pa
   await page.getByTestId('sf-letter').screenshot({ path: path.join(OUT, 'thu-dai.png') });
 
   // logo khách
+  await tpls.nth(0).click(); // mẫu không hình chìm → logo chỉ 1 ảnh
   const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = c.height = 200; const x = c.getContext('2d')!; x.fillStyle = '#E8731A'; x.beginPath(); x.arc(100, 100, 90, 0, 7); x.fill(); x.fillStyle = '#fff'; x.font = 'bold 90px sans-serif'; x.fillText('PT', 40, 132); return c.toDataURL('image/png').split(',')[1]; });
   await page.getByTestId('sf-logo').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
   await expect(page.locator('[data-testid="sf-letter"] svg image')).toHaveCount(1, { timeout: 10_000 });

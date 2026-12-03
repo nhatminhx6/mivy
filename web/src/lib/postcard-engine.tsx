@@ -31,12 +31,14 @@ export const PC_FONTS: PCFont[] = [
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400, script: true },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const pcFont = (id: string) => PC_FONTS.find((f) => f.id === id) || PC_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const HAND = 'Dancing Script';
 
-export const PC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Great+Vibes&family=Dancing+Script:wght@700&family=Lobster&family=Playfair+Display:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&display=swap');`;
+export const PC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Great+Vibes&family=Dancing+Script:wght@700&family=Lobster&family=Playfair+Display:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Mansalva&family=Bungee&display=swap');`;
 
 export function usePCFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -89,7 +91,7 @@ export const PC_SCENES: { id: SceneId; name: string; title: string; caption: str
 export const pcScene = (id: string) => PC_SCENES.find((s) => s.id === id) || PC_SCENES[0];
 
 // ---------- spec / mẫu ----------
-export type PCFront = 'full' | 'frame' | 'greet' | 'thanks';
+export type PCFront = 'full' | 'frame' | 'greet' | 'thanks' | 'poster' | 'polaroid' | 'tile' | 'brush';
 export type PCBack = 'classic' | 'shop';
 export interface PCSpec {
   front: PCFront; back: PCBack; scene: SceneId; palette: string; font: string;
@@ -97,6 +99,15 @@ export interface PCSpec {
 }
 export const PC_FRONTS: { id: PCFront; name: string }[] = [
   { id: 'full', name: 'Tràn ảnh' }, { id: 'frame', name: 'Khung trắng' }, { id: 'greet', name: 'Chữ lớn retro' }, { id: 'thanks', name: 'Lời cảm ơn' },
+  { id: 'poster', name: 'Poster du lịch' }, { id: 'polaroid', name: 'Polaroid' }, { id: 'tile', name: 'Gạch bông' }, { id: 'brush', name: 'Thư pháp' },
+];
+export const PC_STYLES: { id: string; name: string; fronts: PCFront[] }[] = [
+  { id: 'photo', name: 'Ảnh tràn · khung', fronts: ['full', 'frame'] },
+  { id: 'retro', name: 'Retro · poster', fronts: ['greet', 'poster'] },
+  { id: 'polaroid', name: 'Polaroid · nhật ký', fronts: ['polaroid'] },
+  { id: 'tile', name: 'Đông Dương', fronts: ['tile'] },
+  { id: 'brush', name: 'Thư pháp', fronts: ['brush'] },
+  { id: 'thanks', name: 'Cảm ơn khách', fronts: ['thanks'] },
 ];
 export const PC_BACKS: { id: PCBack; name: string }[] = [
   { id: 'classic', name: 'Bưu thiếp cổ điển' }, { id: 'shop', name: 'Cảm ơn khách (shop)' },
@@ -123,6 +134,29 @@ export const PC_TEMPLATES: PCTemplate[] = [
   T('shop-sage', 'Cảm ơn shop · xanh lá', { front: 'thanks', back: 'shop', palette: 'sage', font: 'lobster', scene: 'dalat' }),
   T('shop-photo', 'Cảm ơn · ảnh/cảnh tràn', { front: 'full', back: 'shop', palette: 'sunset', font: 'dancing', scene: 'lotus' }),
   T('shop-tet', 'Chúc Tết khách hàng', { front: 'thanks', back: 'shop', palette: 'tet', font: 'baloo', scene: 'hoian' }),
+  // thêm phối: mỗi cảnh đủ 2–3 kiểu mặt trước
+  T('hoian-greet', 'Hội An · chữ retro', { scene: 'hoian', front: 'greet', palette: 'tet', font: 'baloo' }),
+  T('hoian-frame', 'Hội An · khung kraft', { scene: 'hoian', front: 'frame', palette: 'kraft', font: 'dancing' }),
+  T('terrace-full', 'Ruộng bậc thang · tràn ảnh', { scene: 'terrace', front: 'full', palette: 'sage', font: 'greatvibes' }),
+  T('terrace-greet', 'Ruộng bậc thang · chữ retro', { scene: 'terrace', front: 'greet', palette: 'vintage', font: 'oswald' }),
+  T('beach-full', 'Biển · tràn ảnh', { scene: 'beach', front: 'full', palette: 'white', font: 'dancing' }),
+  T('beach-frame', 'Biển · khung hoàng hôn', { scene: 'beach', front: 'frame', palette: 'sunset', font: 'playfair' }),
+  T('dalat-full', 'Đà Lạt · tràn ảnh', { scene: 'dalat', front: 'full', palette: 'blush', font: 'greatvibes' }),
+  T('dalat-greet', 'Đà Lạt · chữ retro', { scene: 'dalat', front: 'greet', palette: 'navy', font: 'lobster' }),
+  T('saigon-frame', 'Sài Gòn · khung đêm', { scene: 'saigon', front: 'frame', palette: 'navy', font: 'playfair' }),
+  T('lotus-full', 'Đầm sen · tràn ảnh', { scene: 'lotus', front: 'full', palette: 'blush', font: 'dancing' }),
+  T('lotus-greet', 'Đầm sen · chữ retro', { scene: 'lotus', front: 'greet', palette: 'sage', font: 'baloo' }),
+  T('set6-greet', 'Bộ 6 bưu thiếp chữ retro', { set: true, setScenes: ALL, front: 'greet', palette: 'sunset', font: 'baloo' }),
+  T('shop-navy', 'Cảm ơn shop · navy', { front: 'thanks', back: 'shop', palette: 'navy', font: 'greatvibes', scene: 'saigon' }),
+  T('shop-vintage', 'Cảm ơn shop · kem cổ điển', { front: 'thanks', back: 'shop', palette: 'vintage', font: 'playfair', scene: 'hoian' }),
+  T('beach-poster', 'Biển · poster du lịch', { scene: 'beach', front: 'poster', palette: 'sunset', font: 'bungee' }),
+  T('dalat-poster', 'Đà Lạt · poster retro', { scene: 'dalat', front: 'poster', palette: 'vintage', font: 'oswald' }),
+  T('hoian-polaroid', 'Hội An · polaroid', { scene: 'hoian', front: 'polaroid', palette: 'kraft', font: 'brush' }),
+  T('dalat-polaroid', 'Đà Lạt · polaroid hồng', { scene: 'dalat', front: 'polaroid', palette: 'blush', font: 'brush' }),
+  T('saigon-tile', 'Sài Gòn · gạch bông', { scene: 'saigon', front: 'tile', palette: 'vintage', font: 'playfair' }),
+  T('hoian-tile', 'Hội An · gạch bông đỏ', { scene: 'hoian', front: 'tile', palette: 'tet', font: 'playfair' }),
+  T('lotus-brush', 'Đầm sen · thư pháp', { scene: 'lotus', front: 'brush', palette: 'vintage', font: 'brush' }),
+  T('terrace-brush', 'Ruộng bậc thang · thư pháp', { scene: 'terrace', front: 'brush', palette: 'sage', font: 'brush' }),
 ];
 
 export type PCData = Record<string, string>;
@@ -714,6 +748,111 @@ export function PostcardSvg({ spec, data, side, bleed = false, photo, logo, scen
             {cap.el}
           </g>
           <rect x={m * 0.03} y={m * 0.03} width={W - m * 0.06} height={H - m * 0.06} fill="none" stroke="#FFFFFF" strokeWidth={m * 0.006} opacity={0.85} rx={m * 0.015} />
+        </>
+      );
+    } else if (spec.front === 'poster') {
+      // poster du lịch: cửa sổ vòm + tiêu đề in hoa đậm
+      const land = W >= H;
+      const pad = m * 0.09;
+      const ww = land ? W * 0.5 : W - pad * 2, wh = land ? H - pad * 2 : H * 0.6;
+      const wx = pad, wy = pad, r = ww / 2;
+      const arch = `M${f2(wx)} ${f2(wy + wh)} L${f2(wx)} ${f2(wy + r)} A${f2(r)} ${f2(r)} 0 0 1 ${f2(wx + ww)} ${f2(wy + r)} L${f2(wx + ww)} ${f2(wy + wh)} Z`;
+      const tx = land ? wx + ww + (W - wx - ww) / 2 : W / 2, tw = land ? W - ww - pad * 2.6 : W - pad * 2;
+      const tsz = m * (land ? 0.13 : 0.15);
+      const probe = block({ text: title, x: tx, y: 0, maxW: tw, size: tsz, maxLines: 2, lh: 1.0, anchor: 'middle', ts: tsT, fill: p.accent, upper: true });
+      const lblS = m * 0.04, capS = m * 0.045;
+      const tot = lblS * 1.8 + probe.h + capS * 2.2;
+      const top = land ? H / 2 - tot / 2 : wy + wh + (H - wy - wh - pad * 0.6) / 2 - tot / 2;
+      const lbl = block({ text: 'VIỆT NAM', x: tx, y: top + lblS, maxW: tw, size: lblS, maxLines: 1, anchor: 'middle', ts: { ...tsBB, ls: 0.4 }, fill: p.accent2 });
+      const tt = block({ text: title, x: tx, y: top + lblS * 1.8 + probe.size * 0.82, maxW: tw, size: tsz, maxLines: 2, lh: 1.0, anchor: 'middle', ts: tsT, fill: p.accent, upper: true });
+      const cap = block({ text: caption, x: tx, y: top + lblS * 1.8 + probe.h + capS * 1.6, maxW: tw, size: capS, maxLines: 1, anchor: 'middle', ts: { ...tsB, ls: 0.06 }, fill: p.ink });
+      body = (
+        <>
+          <rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill={p.paper} />
+          <rect x={m * 0.035} y={m * 0.035} width={W - m * 0.07} height={H - m * 0.07} fill="none" stroke={p.ink} strokeWidth={m * 0.01} />
+          <defs><clipPath id={`${u}-arch`}><path d={arch} /></clipPath></defs>
+          <g clipPath={`url(#${u}-arch)`}><Fill scene={scene} photo={usePhoto} x={wx} y={wy} w={ww} h={wh} u={u} /></g>
+          <path d={arch} fill="none" stroke={p.ink} strokeWidth={m * 0.008} />
+          {[0, 1, 2].map((i) => <rect key={i} x={wx} y={wy + wh - m * 0.025 * (i + 1)} width={ww} height={m * 0.012} fill={[p.accent, p.accent2, p.paper][i]} />)}
+          {lbl.el}{tt.el}{cap.el}
+        </>
+      );
+    } else if (spec.front === 'polaroid') {
+      const land = W >= H;
+      const fh = land ? H * 0.8 : Math.min(H * 0.66, W * 0.92 * 1.18), fw = fh / 1.18;
+      const cx = land ? W * 0.36 : W / 2, cy = land ? H / 2 : H * 0.4;
+      const pp = fw * 0.06, phH = fh - pp - fw * 0.24;
+      const fx = cx - fw / 2, fy = cy - fh / 2;
+      const tt = block({ text: title, x: cx, y: fy + pp + phH + fw * 0.17, maxW: fw * 0.86, size: fw * 0.13, maxLines: 1, anchor: 'middle', ts: tsT, fill: p.ink });
+      const sx = land ? W * 0.8 : W / 2, sy = land ? H * 0.5 : fy + fh + (H - fy - fh) * 0.55;
+      const cap = block({ text: caption, x: sx, y: sy, maxW: land ? W * 0.28 : W * 0.8, size: m * 0.07, maxLines: 2, lh: 1.1, anchor: 'middle', ts: { fam: 'Mansalva', wt: 400 }, fill: p.accent });
+      const tape = (x: number, y: number, rot: number, k: string) => <rect key={k} x={x - fw * 0.16} y={y - fw * 0.045} width={fw * 0.32} height={fw * 0.09} fill={p.accent2} opacity={0.55} transform={`rotate(${rot} ${f2(x)} ${f2(y)})`} />;
+      const plane = land
+        ? `M${f2(W * 0.66)} ${f2(H * 0.78)} C${f2(W * 0.74)} ${f2(H * 0.92)} ${f2(W * 0.9)} ${f2(H * 0.84)} ${f2(W * 0.88)} ${f2(H * 0.72)}`
+        : `M${f2(W * 0.12)} ${f2(H * 0.92)} C${f2(W * 0.3)} ${f2(H * 0.98)} ${f2(W * 0.7)} ${f2(H * 0.98)} ${f2(W * 0.86)} ${f2(H * 0.9)}`;
+      const hr = mkRng(7);
+      body = (
+        <>
+          <rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill={p.paper} />
+          {spec.palette === 'kraft' && Array.from({ length: 60 }, (_, i) => { const r = mkRng(i + 3); return <rect key={i} x={r() * W} y={r() * H} width={m * 0.04} height={m * 0.002} fill="#8A6A45" opacity={0.25} transform={`rotate(${f2(r() * 180)} ${f2(r() * W)} ${f2(r() * H)})`} />; })}
+          <g transform={`rotate(-4 ${f2(cx)} ${f2(cy)})`}>
+            <rect x={fx + m * 0.008} y={fy + m * 0.012} width={fw} height={fh} fill="#000" opacity={0.12} />
+            <rect x={fx} y={fy} width={fw} height={fh} fill="#FFFFFF" />
+            <Fill scene={scene} photo={usePhoto} x={fx + pp} y={fy + pp} w={fw - pp * 2} h={phH} u={u} />
+            {tt.el}
+            {tape(fx + fw * 0.2, fy, -18, 't1')}{tape(fx + fw * 0.82, fy, 14, 't2')}
+          </g>
+          <path d={plane} fill="none" stroke={p.sub} strokeWidth={m * 0.006} strokeDasharray={`${f2(m * 0.02)} ${f2(m * 0.015)}`} />
+          {Array.from({ length: 4 }, (_, i) => heart(land ? W * (0.68 + hr() * 0.24) : W * (0.1 + hr() * 0.8), land ? H * (0.12 + hr() * 0.18) : H * (0.04 + hr() * 0.04), m * 0.03, i % 2 ? p.accent : p.accent2, `h${i}`))}
+          {cap.el}
+        </>
+      );
+    } else if (spec.front === 'tile') {
+      const bw = m * 0.1;
+      const nx = Math.max(6, Math.round(W / bw)), cw = W / nx, ny = Math.max(4, Math.round(H / bw)), ch = H / ny;
+      const cells: [number, number][] = [];
+      for (let i = 0; i < nx; i++) { cells.push([i * cw, 0]); cells.push([i * cw, H - ch]); }
+      for (let j = 1; j < ny - 1; j++) { cells.push([0, j * ch]); cells.push([W - cw, j * ch]); }
+      const rr = Math.min(cw, ch) * 0.3, dd = Math.min(cw, ch) * 0.24;
+      const ins = Math.max(cw, ch) + m * 0.025, bar = m * 0.15;
+      const ix = ins, iy = ins, iw = W - ins * 2, ih = H - ins * 2 - bar;
+      const tt = block({ text: title, x: ix, y: iy + ih + bar * 0.68, maxW: iw * 0.58, size: bar * 0.55, maxLines: 1, ts: tsT, fill: p.accent });
+      const cap = block({ text: caption, x: ix + iw, y: iy + ih + bar * 0.62, maxW: iw * 0.38, size: bar * 0.2, maxLines: 1, anchor: 'end', ts: { ...tsB, ls: 0.04 }, fill: p.sub });
+      body = (
+        <>
+          <rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill={p.accent2} />
+          <rect x={0} y={0} width={W} height={H} fill={p.paper} />
+          {cells.map(([x, y], i) => (
+            <g key={i}>
+              <rect x={x} y={y} width={cw} height={ch} fill={p.accent2} />
+              {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, c2], j) => <circle key={j} cx={x + a * cw} cy={y + c2 * ch} r={rr} fill={p.paper} />)}
+              <path d={`M${f2(x + cw / 2)} ${f2(y + ch / 2 - dd)} L${f2(x + cw / 2 + dd)} ${f2(y + ch / 2)} L${f2(x + cw / 2)} ${f2(y + ch / 2 + dd)} L${f2(x + cw / 2 - dd)} ${f2(y + ch / 2)} Z`} fill={p.accent} />
+            </g>
+          ))}
+          <Fill scene={scene} photo={usePhoto} x={ix} y={iy} w={iw} h={ih} u={u} />
+          <rect x={ix} y={iy} width={iw} height={ih} fill="none" stroke={p.accent} strokeWidth={m * 0.006} />
+          {tt.el}{cap.el}
+        </>
+      );
+    } else if (spec.front === 'brush') {
+      const land = W >= H;
+      const r = land ? Math.min(H * 0.38, W * 0.27) : Math.min(W * 0.38, H * 0.27);
+      const cx = land ? safe + r + m * 0.05 : W / 2, cy = land ? H / 2 : H * 0.36;
+      const C = 2 * Math.PI * (r + m * 0.02);
+      const tL = cx + r + m * 0.1, tW = land ? W - safe - tL : W * 0.84;
+      const tx = land ? tL + tW / 2 : W / 2, ty = land ? H * 0.5 : cy + r + (H - cy - r) * 0.5;
+      const tt = block({ text: title, x: tx, y: ty, maxW: tW, size: m * 0.16, maxLines: 2, lh: 1.0, anchor: 'middle', ts: tsT, fill: p.ink });
+      const cap = block({ text: caption, x: tx, y: ty + tt.h - tt.size * 0.2 + m * 0.06, maxW: tW, size: m * 0.042, maxLines: 1, anchor: 'middle', ts: { ...tsB, ls: 0.08 }, fill: p.sub, upper: true });
+      const sS = m * 0.1, sx = cx + r * 0.72, sy = cy + r * 0.66;
+      body = (
+        <>
+          <rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill={p.paper} />
+          <defs><clipPath id={`${u}-circ`}><circle cx={cx} cy={cy} r={r} /></clipPath></defs>
+          <g clipPath={`url(#${u}-circ)`}><Fill scene={scene} photo={usePhoto} x={cx - r} y={cy - r} w={r * 2} h={r * 2} u={u} /></g>
+          <circle cx={cx} cy={cy} r={r + m * 0.02} fill="none" stroke={p.ink} strokeWidth={m * 0.035} strokeLinecap="round" strokeDasharray={`${f2(C * 0.84)} ${f2(C)}`} transform={`rotate(-60 ${f2(cx)} ${f2(cy)})`} />
+          <rect x={sx} y={sy} width={sS} height={sS} rx={sS * 0.08} fill="#A8262B" />
+          <rect x={sx + sS * 0.12} y={sy + sS * 0.12} width={sS * 0.76} height={sS * 0.76} fill="none" stroke={p.paper} strokeWidth={sS * 0.05} />
+          {tt.el}{cap.el}
         </>
       );
     } else {

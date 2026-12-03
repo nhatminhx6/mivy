@@ -6,7 +6,7 @@ import { Suspense, useEffect, useRef, useState, type RefObject } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { ChevronLeft, ChevronRight, Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  CAL_BLEED_MM, CAL_FIELDS, CAL_FONTS, CAL_FONT_CSS, CAL_LAYOUTS, CAL_PALETTES, CAL_SIZES, CAL_TEMPLATES, CAL_YEAR,
+  CAL_BLEED_MM, CAL_FIELDS, CAL_FONTS, CAL_FONT_CSS, CAL_LAYOUTS, CAL_PALETTES, CAL_STYLES, CAL_SIZES, CAL_TEMPLATES, CAL_YEAR,
   CalendarSvg, WALL_LAYOUTS, WALL_SHEETS, WALL_SIZES, WALL_TEMPLATES, calKind, calPageCount, calPageLabel, calPalette, calSize, defaultCalData, useCalFonts,
   wallSheets, type CalData, type CalKind, type CalSpec, type Flower,
   BLOC_FIELDS, BLOC_LAYOUTS, BLOC_SIZES, BLOC_TEMPLATES, BlocPreviewSvg, BlocSheetSvg, blocDay, blocDaysInYear, blocSize, blocSlot, doyOf,
@@ -110,7 +110,9 @@ function CalendarStudio() {
   const bloc = kind === 'bloc';
   const nPages = calPageCount(spec);
   const PAGES = Array.from({ length: nPages }, (_, i) => i);
-  const templates = wall ? WALL_TEMPLATES : bloc ? BLOC_TEMPLATES : CAL_TEMPLATES;
+  const [styleFilter, setStyleFilter] = useState('all');
+  const styleLayouts = CAL_STYLES.find((x) => x.id === styleFilter)?.layouts;
+  const templates = wall ? WALL_TEMPLATES : bloc ? BLOC_TEMPLATES : CAL_TEMPLATES.filter((t) => !styleLayouts || styleLayouts.includes(t.spec.layout));
   const nDays = blocDaysInYear(CAL_YEAR);
   const bsz = blocSize(spec.size);
   const D = blocDay(doy);
@@ -230,6 +232,12 @@ function CalendarStudio() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${templates.length})`}>
+              {!wall && !bloc && (
+                <div className="flex flex-wrap gap-1.5 mb-3" data-testid="cal-styles">
+                  <button type="button" className={chip(styleFilter === 'all')} onClick={() => setStyleFilter('all')}>Mọi phong cách</button>
+                  {CAL_STYLES.map((x) => <button key={x.id} type="button" className={chip(styleFilter === x.id)} onClick={() => setStyleFilter(x.id)}>{x.name}</button>)}
+                </div>
+              )}
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
                 {templates.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;

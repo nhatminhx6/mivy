@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: CVSpec = { layout: 'couple', palette: 'cream', font: 'greatvibes', size: '40x60', land: false, depth: 30, edge: 'solid', edgeTone: 'bg' };
 const MAX_PX = 5000; // giữ đủ nét cho khổ lớn (60×90 ≈ 140dpi) mà trang không quá nặng
 
@@ -79,6 +80,7 @@ export default function CanvasPage() {
     if (!dirty && CV_SAMPLES[t.spec.layout]) setData((d) => ({ ...d, ...CV_SAMPLES[t.spec.layout] }));
     setPhotos((ps) => withSamples(ps, t.sample));
   };
+  useMauDeepLink(CV_TEMPLATES, pickTemplate);
   const setPhoto = (i: number, p: Partial<CVPhoto>) => setPhotos((ps) => ps.map((x, k) => (k === i ? { ...x, ...p } : x)));
 
   const dims = cvDims(spec);

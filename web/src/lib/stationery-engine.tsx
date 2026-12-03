@@ -58,6 +58,9 @@ export const SF_PALETTES: SPalette[] = [
   { id: 'forest', name: 'Xanh rừng', paper: '#FFFFFF', ink: '#13261C', sub: '#52735F', accent: '#1F4D3A', accent2: '#D4A537', onAccent: '#F3FBF5', tint: '#EEF4EF' },
   { id: 'gold', name: 'Kem vàng', paper: '#FBF8F1', ink: '#2A2418', sub: '#7A6D55', accent: '#B08D3C', accent2: '#2A2418', onAccent: '#FFFFFF', tint: '#F3ECDC' },
   { id: 'slate', name: 'Ghi đá', paper: '#FFFFFF', ink: '#1E252F', sub: '#5E6773', accent: '#334155', accent2: '#0EA5E9', onAccent: '#F8FAFC', tint: '#EEF1F5' },
+  { id: 'red', name: 'Đỏ', paper: '#FFFFFF', ink: '#241414', sub: '#7A5C5C', accent: '#C8102E', accent2: '#2B2B2B', onAccent: '#FFFFFF', tint: '#FBEDEE' },
+  { id: 'plum', name: 'Tím mận', paper: '#FFFFFF', ink: '#2A1730', sub: '#76627C', accent: '#5B2A6E', accent2: '#D6A85A', onAccent: '#FFFFFF', tint: '#F4EEF6' },
+  { id: 'sky', name: 'Xanh trời', paper: '#FFFFFF', ink: '#10283C', sub: '#56708A', accent: '#1E88C8', accent2: '#F2A93B', onAccent: '#FFFFFF', tint: '#EAF4FB' },
 ];
 export const sfPalette = (id: string) => SF_PALETTES.find((p) => p.id === id) || SF_PALETTES[0];
 
@@ -87,6 +90,20 @@ export const SF_TEMPLATES: SFTemplate[] = [
   { id: 'lux', name: 'Sang trọng', spec: { layout: 'frame', palette: 'gold', font: 'cormorant', watermark: true } },
   { id: 'estate', name: 'Bất động sản', spec: { layout: 'band', palette: 'forest', font: 'playfair', watermark: false } },
   { id: 'finance', name: 'Tư vấn · Tài chính', spec: { layout: 'classic', palette: 'slate', font: 'montserrat', watermark: false } },
+  { id: 'corp-red', name: 'Doanh nghiệp · đỏ', spec: { layout: 'band', palette: 'red', font: 'montserrat', watermark: false } },
+  { id: 'mini-navy', name: 'Tối giản · navy', spec: { layout: 'minimal', palette: 'navy', font: 'playfair', watermark: false } },
+  { id: 'law-navy', name: 'Luật · navy cổ điển', spec: { layout: 'classic', palette: 'navy', font: 'cormorant', watermark: true } },
+  { id: 'build-black', name: 'Xây dựng · đen', spec: { layout: 'diagonal', palette: 'black', font: 'oswald', watermark: false } },
+  { id: 'tech-sky', name: 'Công nghệ · xanh trời', spec: { layout: 'sidebar', palette: 'sky', font: 'bvp', watermark: false } },
+  { id: 'med-sky', name: 'Phòng khám · xanh trời', spec: { layout: 'wave', palette: 'sky', font: 'montserrat', watermark: true } },
+  { id: 'edu-navy', name: 'Giáo dục · navy', spec: { layout: 'arc', palette: 'navy', font: 'playfair', watermark: false } },
+  { id: 'lux-plum', name: 'Sang trọng · tím mận', spec: { layout: 'frame', palette: 'plum', font: 'cormorant', watermark: true } },
+  { id: 'spa-plum', name: 'Spa · Thẩm mỹ', spec: { layout: 'wave', palette: 'plum', font: 'prata', watermark: false } },
+  { id: 'travel-orange', name: 'Du lịch · Lữ hành', spec: { layout: 'arc', palette: 'orange', font: 'montserrat', watermark: false } },
+  { id: 'food-red', name: 'Nhà hàng · F&B', spec: { layout: 'frame', palette: 'red', font: 'playfair', watermark: false } },
+  { id: 'logistic', name: 'Vận tải · Logistics', spec: { layout: 'diagonal', palette: 'indigo', font: 'oswald', watermark: false } },
+  { id: 'agri', name: 'Nông sản · Thực phẩm', spec: { layout: 'sidebar', palette: 'forest', font: 'bvp', watermark: false } },
+  { id: 'audit', name: 'Kiểm toán · navy', spec: { layout: 'minimal', palette: 'slate', font: 'cormorant', watermark: true } },
 ];
 
 // ---------- nội dung ----------

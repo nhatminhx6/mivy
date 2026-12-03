@@ -7,7 +7,7 @@ import { useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
   WS_BLEED_MM, WS_FIELDS, WS_FONT_CSS, WS_HEADS, WS_LAYOUTS, WS_MATERIALS, WS_OCCASIONS, WS_PALETTES, WS_SAMPLES, WS_SCRIPTS,
-  WS_SIZES, WS_TEMPLATES, WelcomeSvg, defaultWsSpec, wsLayoutNeedsPhoto, wsPalette, wsPhotoDpi, wsSize, useWsFonts,
+  WS_SIZES, WS_STYLES, WS_TEMPLATES, WelcomeSvg, defaultWsSpec, wsLayoutNeedsPhoto, wsPalette, wsPhotoDpi, wsSize, useWsFonts,
   type WsData, type WsOccasion, type WsPhoto, type WsSpec,
 } from '@/lib/welcomesign-engine';
 import { selfContainedSvg, svgToJpeg, svgToPng, svgsToPrintPdf } from '@/lib/svg-export';
@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 // đổi dịp: ô còn nguyên chữ mẫu dịp cũ → chữ mẫu dịp mới; ô khách tự viết thì giữ
 function switchData(d: WsData, from: WsOccasion, to: WsOccasion): WsData {
   const oldS = WS_SAMPLES[from], next: WsData = { ...WS_SAMPLES[to] };
@@ -44,6 +45,8 @@ export default function WelcomeSignPage() {
   const [photo, setPhoto] = useState<WsPhoto | null>(null);
   const [busy, setBusy] = useState('');
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [style, setStyle] = useState('all');
+  const styleLayouts = WS_STYLES.find((x) => x.id === style)?.layouts as string[] | undefined;
   const prevRef = useRef<HTMLDivElement | null>(null);
   const texRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
@@ -61,6 +64,7 @@ export default function WelcomeSignPage() {
     if (t.spec.occasion !== spec.occasion) setData((d) => switchData(d, spec.occasion, t.spec.occasion));
     setSpec((s) => ({ ...s, ...t.spec, material: t.spec.material ?? (s.material === 'acrylic' && !t.spec.material ? 'formex' : s.material) }));
   };
+  useMauDeepLink(WS_TEMPLATES, pickTpl);
   const dpi = wsPhotoDpi(spec, data, photo);
   const usesPhoto = wsLayoutNeedsPhoto(spec.layout);
 
@@ -136,8 +140,14 @@ export default function WelcomeSignPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${WS_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="ws-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...WS_STYLES].map((x) => (
+                  <button key={x.id} type="button" onClick={() => setStyle(x.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${style === x.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{x.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {WS_TEMPLATES.map((t) => {
+                {WS_TEMPLATES.filter((t) => !styleLayouts || styleLayouts.includes(t.spec.layout)).map((t) => {
                   const tSpec: WsSpec = { ...spec, ...t.spec, material: t.spec.material ?? (spec.material === 'acrylic' ? 'formex' : spec.material) };
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.occasion === t.spec.occasion && spec.head === t.spec.head && (!t.spec.material || t.spec.material === spec.material);
                   const td = t.spec.occasion === spec.occasion ? data : switchData(data, spec.occasion, t.spec.occasion);

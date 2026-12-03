@@ -163,6 +163,20 @@ export const LB_TEMPLATES: LBTemplate[] = [
   T('s-trasua', 'Trà sữa · xếp dọc', 'stand', 'stack', 'tea', 'baloo', 'trasua', 'dots'),
   T('s-toc', 'Cắt tóc · nửa trên', 'stand', 'half', 'navy', 'oswald', 'toc'),
   T('s-cafe', 'Cà phê · xếp dọc', 'stand', 'stack', 'black', 'montserrat', 'cafe'),
+  T('r-banhmi', 'Bánh mì · vành vàng', 'round', 'ring', 'yellow', 'baloo', 'banhmi', 'dots'),
+  T('r-cafe-cream', 'Cà phê · kem chia đôi', 'round', 'split', 'cream', 'playfair', 'cafe'),
+  T('r-toc-navy', 'Cắt tóc · navy biểu tượng', 'round', 'icon', 'navy', 'oswald', 'toc', 'double'),
+  T('r-spa-black', 'Spa · đen vành', 'round', 'ring', 'black', 'playfair', 'spa', 'double'),
+  T('w-spa', 'Spa · logo trái hồng', 'wall', 'left', 'pink', 'playfair', 'spa'),
+  T('w-toc', 'Cắt tóc · sọc barber', 'wall', 'band', 'barber', 'oswald', 'toc', 'stripes'),
+  T('w-trasua', 'Trà sữa · dải ngành', 'wall', 'band', 'tea', 'baloo', 'trasua', 'dots'),
+  T('w-cafe-black', 'Cà phê · đen giữa', 'wall', 'center', 'black', 'montserrat', 'cafe'),
+  T('w-pho-cream', 'Phở · kem logo trái', 'wall', 'left', 'cream', 'playfair', 'pho'),
+  T('s-thuoc', 'Nhà thuốc · xếp dọc', 'stand', 'stack', 'pharma', 'bvp', 'thuoc'),
+  T('s-pho', 'Phở · nửa trên', 'stand', 'half', 'pho', 'montserrat', 'pho'),
+  T('s-spa', 'Spa · xếp dọc hồng', 'stand', 'stack', 'pink', 'playfair', 'spa', 'double'),
+  T('s-banhmi', 'Bánh mì · nửa trên', 'stand', 'half', 'yellow', 'baloo', 'banhmi'),
+  T('s-toc-barber', 'Cắt tóc · xếp dọc sọc', 'stand', 'stack', 'barber', 'oswald', 'toc', 'stripes'),
 ];
 export const templatesOf = (k: LBKind) => LB_TEMPLATES.filter((t) => t.spec.kind === k);
 

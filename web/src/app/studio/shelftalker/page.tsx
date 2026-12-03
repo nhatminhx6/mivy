@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, Loader2 } from 'lucide-react';
 import {
-  DAN_SHAPES, ST_FIELDS, ST_FONTS, ST_FONT_CSS, ST_INDUSTRIES, ST_KINDS, ST_PALETTES, ST_SAMPLES, ST_TEMPLATES, STRIP_H, STRIP_W,
+  DAN_SHAPES, ST_FIELDS, ST_FONTS, ST_FONT_CSS, ST_INDUSTRIES, ST_KINDS, ST_PALETTES, ST_SAMPLES, ST_TEMPLATES, SHT_STYLES, STRIP_H, STRIP_W,
   StSheetSvg, StSvg, TAG_SIZES, WOB_SHAPES, danShape, defaultStSpec, fmtPrice, parseItems, sheetInfo, stPalette, tagSize, useStFonts, wobShape,
   type Deco, type Industry, type StData, type StKind, type StSpec, type StTemplate,
 } from '@/lib/shelftalker-engine';
@@ -19,8 +19,9 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const MM_PER_IN = 25.4;
-const DECOS: { id: Deco; name: string }[] = [{ id: 'rays', name: 'Tia nắng' }, { id: 'dots', name: 'Chấm halftone' }, { id: 'stripes', name: 'Sọc chéo' }, { id: 'confetti', name: 'Hoa giấy' }];
+const DECOS: { id: Deco; name: string }[] = [{ id: 'rays', name: 'Tia nắng' }, { id: 'dots', name: 'Chấm halftone' }, { id: 'stripes', name: 'Sọc chéo' }, { id: 'confetti', name: 'Hoa giấy' }, { id: 'chalk', name: 'Bảng phấn' }, { id: 'kraft', name: 'Kraft' }, { id: 'retro', name: 'Retro' }, { id: 'tile', name: 'Gạch bông' }];
 const MATERIAL: Record<StKind, string> = {
   wobbler: 'Wobbler giấy C300 + chân nhựa', strip: 'Tem kệ (shelf strip) couche', price: 'Tem kệ (shelf strip) couche', dangler: 'Wobbler giấy C300 + chân nhựa',
 };
@@ -53,6 +54,7 @@ export default function ShelfTalkerPage() {
   const [busy, setBusy] = useState('');
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
   const [tagIdx, setTagIdx] = useState(0);
+  const [style, setStyle] = useState('all');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const oneRef = useRef<HTMLDivElement | null>(null);
   const sheetsRef = useRef<HTMLDivElement | null>(null);
@@ -70,6 +72,7 @@ export default function ShelfTalkerPage() {
     setSpec((s) => ({ ...s, ...t.spec }));
   };
 
+  useMauDeepLink(ST_TEMPLATES, pickTpl);
   const svgOf = (r: RefObject<HTMLDivElement | null>, sel = 'svg') => r.current?.querySelector(sel) as SVGSVGElement | null;
   const sheetEls = () => Array.from(sheetsRef.current?.querySelectorAll(':scope > div > svg') || []) as SVGSVGElement[];
   const run = async (key: string, fn: () => Promise<void>) => {
@@ -139,7 +142,7 @@ export default function ShelfTalkerPage() {
   const orderTitle = `${kindName} · ${shapeName}${spec.kind === 'price' ? ` · ${items.length} tem` : ''}`;
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
   const fields = ST_FIELDS.filter((f) => f.kinds.includes(spec.kind));
-  const tplSorted = [...ST_TEMPLATES].sort((a, b) => Number(b.spec.kind === spec.kind) - Number(a.spec.kind === spec.kind));
+  const tplSorted = [...(style === 'all' ? ST_TEMPLATES : ST_TEMPLATES.filter((t) => SHT_STYLES.find((x) => x.id === style)!.palettes.includes(t.spec.palette || 'red')))].sort((a, b) => Number(b.spec.kind === spec.kind) - Number(a.spec.kind === spec.kind));
   const curItem = items[Math.min(tagIdx, Math.max(0, items.length - 1))];
   const sheetPages = spec.kind === 'dangler' ? 2 : si.pages;
 
@@ -171,6 +174,9 @@ export default function ShelfTalkerPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${ST_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="sht-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...SHT_STYLES].map((x) => <button key={x.id} type="button" onClick={() => setStyle(x.id)} className={chip(style === x.id)}>{x.name}</button>)}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
                 {tplSorted.map((t) => {
                   const on = spec.kind === t.spec.kind && spec.palette === t.spec.palette && spec.industry === t.spec.industry

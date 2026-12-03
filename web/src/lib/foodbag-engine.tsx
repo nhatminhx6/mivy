@@ -94,6 +94,20 @@ export const FBG_TEMPLATES: FBGTemplate[] = [
   { id: 'chicken-white', name: 'Gà rán · trắng đỏ', spec: { kind: 'sos', paper: 'white', inks: ['red', 'black'], font: 'baloo', layout: 'chicken', pattern: false } },
   { id: 'chicken-handle', name: 'Gà rán · quai dẹt kraft', spec: { kind: 'handle', paper: 'kraft', inks: ['red', 'black'], font: 'oswald', layout: 'chicken', pattern: true }, data: { brand: 'GÀ RÁN QUỐC BẢO', tag: 'GIÒN RỤM · ĐẬM VỊ', slogan: 'Combo gia đình — giao nhanh 30 phút' } },
   { id: 'takeaway-handle', name: 'Mang đi · quai dẹt trắng', spec: { kind: 'handle', paper: 'white', inks: ['navy', 'red'], font: 'montserrat', layout: 'takeaway', pattern: false }, data: { brand: 'AN KHANG KITCHEN', tag: 'ĐỒ ĂN MANG ĐI', slogan: 'Ngon như ăn tại quán' } },
+  { id: 'banhmi-white', name: 'Bánh mì · trắng xanh', spec: { kind: 'banhmi', paper: 'white', inks: ['teal', 'red'], font: 'montserrat', layout: 'banhmi', pattern: true }, data: { brand: 'BÁNH MÌ AN KHANG', tag: 'BÁNH MÌ · XÔI · CÀ PHÊ' } },
+  { id: 'banhmi-black', name: 'Bánh mì · kraft đen', spec: { kind: 'banhmi', paper: 'black', inks: ['yellow', 'white'], font: 'oswald', layout: 'banhmi', pattern: false }, data: { brand: 'BÁNH MÌ QUỐC BẢO', tag: 'NƯỚNG LÒ THAN' } },
+  { id: 'takeaway-grease', name: 'Bún · giấy chống dầu', spec: { kind: 'sos', paper: 'grease', inks: ['navy'], font: 'bvp', layout: 'takeaway', pattern: true }, data: { brand: 'BÚN BÒ THU HÀ', tag: 'BÚN · PHỞ · HỦ TIẾU' } },
+  { id: 'takeaway-black', name: 'Cơm gà · kraft đen', spec: { kind: 'sos', paper: 'black', inks: ['yellow', 'white'], font: 'baloo', layout: 'takeaway', pattern: false }, data: { brand: 'CƠM GÀ GIA KHÁNH', tag: 'CƠM GÀ XỐI MỠ' } },
+  { id: 'bakery-white', name: 'Tiệm bánh · trắng nâu', spec: { kind: 'window', paper: 'white', inks: ['brown'], font: 'playfair', layout: 'bakery', pattern: true }, data: { brand: 'Thu Hà Bakery', tag: 'BÁNH MÌ NGỌT · CROISSANT' } },
+  { id: 'bakery-black', name: 'Tiệm bánh · đen sang', spec: { kind: 'window', paper: 'black', inks: ['white'], font: 'dancing', layout: 'bakery', pattern: false }, data: { brand: 'Bảo Ngọc Patisserie', tag: 'BÁNH NGỌT PHÁP' } },
+  { id: 'coffee-white', name: 'Cà phê · trắng navy', spec: { kind: 'window', paper: 'white', inks: ['navy', 'brown'], font: 'montserrat', layout: 'coffee', pattern: false }, data: { brand: 'GÁC NHỎ COFFEE', tag: 'CÀ PHÊ HẠT RANG MỘC' } },
+  { id: 'coffee-handle', name: 'Cà phê · túi quai kraft', spec: { kind: 'handle', paper: 'kraft', inks: ['brown', 'black'], font: 'oswald', layout: 'coffee', pattern: true }, data: { brand: 'AN KHANG COFFEE', tag: 'QUÀ TẶNG CÀ PHÊ' } },
+  { id: 'dried-kraft', name: 'Trái cây sấy · kraft', spec: { kind: 'window', paper: 'kraft', inks: ['red', 'teal'], font: 'baloo', layout: 'dried', pattern: true }, data: { brand: 'NÔNG SẢN GIA KHÁNH', tag: 'XOÀI SẤY · MÍT SẤY' } },
+  { id: 'dried-black', name: 'Hạt dinh dưỡng · đen', spec: { kind: 'window', paper: 'black', inks: ['yellow'], font: 'playfair', layout: 'dried', pattern: false }, data: { brand: 'HẠT NGON QUỐC BẢO', tag: 'HẠT ĐIỀU · MẮC CA' } },
+  { id: 'chicken-grease', name: 'Gà rán · chống dầu', spec: { kind: 'sos', paper: 'grease', inks: ['red'], font: 'oswald', layout: 'chicken', pattern: true }, data: { brand: 'GÀ GIÒN THU HÀ', tag: 'GÀ RÁN · KHOAI TÂY' } },
+  { id: 'chicken-black', name: 'Gà rán · kraft đen', spec: { kind: 'sos', paper: 'black', inks: ['red', 'yellow'], font: 'baloo', layout: 'chicken', pattern: false }, data: { brand: 'GÀ RÁN AN KHANG', tag: 'CAY · GIÒN · NGON' } },
+  { id: 'bakery-handle', name: 'Tiệm bánh · quai dẹt', spec: { kind: 'handle', paper: 'white', inks: ['pink', 'brown'], font: 'dancing', layout: 'bakery', pattern: true }, data: { brand: 'Gia Khánh Bakery', tag: 'BÁNH KEM · BÁNH NGỌT' } },
+  { id: 'dried-handle', name: 'Đặc sản · quai kraft', spec: { kind: 'handle', paper: 'kraft', inks: ['red', 'black'], font: 'montserrat', layout: 'dried', pattern: false }, data: { brand: 'ĐẶC SẢN AN KHANG', tag: 'QUÀ QUÊ · ĐẶC SẢN VÙNG MIỀN' } },
 ];
 
 /** chữ mẫu theo bố cục (khách chưa sửa chữ thì nạp theo mẫu) */

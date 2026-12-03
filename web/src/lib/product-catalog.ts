@@ -42,7 +42,7 @@ const custom = (label: string) => `/studio/print-custom?need=${encodeURIComponen
 export const PRODUCTS: CatalogProduct[] = [
   // ─── Tem nhãn & sticker ───
   { id: 'sticker', name: 'Sticker', cat: 'tem-sticker', mode: 'studio', href: '/studio/sticker', blurb: 'Sticker die-cut, dán laptop/sản phẩm, logo quán.', keywords: ['sticker', 'hình dán', 'logo quán', 'die cut'] },
-  { id: 'tem-san-pham', name: 'Tem nhãn sản phẩm', cat: 'tem-sticker', mode: 'studio', href: '/studio/sticker', blurb: 'Tem dán mỹ phẩm, thực phẩm, nước hoa, nến thơm.', keywords: ['tem nhãn', 'tem sản phẩm', 'tem mỹ phẩm', 'nhãn mác', 'nước hoa', 'thực phẩm'], tag: 'Hot' },
+  { id: 'tem-san-pham', name: 'Tem nhãn sản phẩm', cat: 'tem-sticker', mode: 'studio', href: '/studio/sticker?mode=label', blurb: 'Tem dán mỹ phẩm, thực phẩm, nước hoa, nến thơm.', keywords: ['tem nhãn', 'tem sản phẩm', 'tem mỹ phẩm', 'nhãn mác', 'nước hoa', 'thực phẩm'], tag: 'Hot' },
   { id: 'nhan-chai-hu', name: 'Nhãn chai · hũ · lọ', cat: 'tem-sticker', mode: 'studio', href: '/studio/label', blurb: 'Nhãn quấn chai, hũ mật ong, lọ gia vị, chai nước mắm — có thông tin bắt buộc.', keywords: ['nhãn chai', 'nhãn hũ', 'tem hũ', 'nhãn lọ', 'mật ong', 'nước mắm', 'chai thuỷ tinh', 'nhãn mác'], tag: 'Hot' },
   { id: 'decal', name: 'Decal dán', cat: 'tem-sticker', mode: 'studio', href: '/studio/sticker', blurb: 'Decal giấy, nhựa, trong — dán chai lọ, hộp.', keywords: ['decal', 'decal nhựa', 'decal trong', 'dán chai lọ'] },
   { id: 'nhan-ly-chai', name: 'Nhãn dán ly / chai', cat: 'tem-sticker', mode: 'studio', href: '/studio/sticker', blurb: 'Tem dán ly trà sữa, cà phê, chai nước.', keywords: ['nhãn ly', 'tem ly', 'dán chai', 'trà sữa', 'cà phê'] },

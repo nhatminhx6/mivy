@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const first = awTemplate('cafe-classic');
 const FIRST: AWSpec = { ...first.spec, widthMm: 4000, roll: 1500 };
 const WIDTHS = [2000, 3000, 4000, 5000, 6000];
@@ -38,6 +39,7 @@ function readLogo(file: File): Promise<string> {
 }
 
 export default function AwningPage() {
+  useMauClickDeepLink();
   const ready = useAWFonts();
   const [spec, setSpec] = useState<AWSpec>(FIRST);
   const [tplId, setTplId] = useState(first.id);
@@ -136,7 +138,7 @@ export default function AwningPage() {
                   const on = tplId === t.id;
                   const ts: AWSpec = { ...spec, ...t.spec };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="aw-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="aw-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-ink/[0.04]">
                         <AwningFront spec={ts} data={dirty ? data : AW_SAMPLES[t.use]} logo={logo || undefined} style={{ width: '100%', display: 'block' }} />

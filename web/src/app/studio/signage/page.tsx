@@ -17,6 +17,7 @@ import { slugify } from '@/lib/image-utils';
 import { CollapsibleSection } from '@/components/CollapsibleSection';
 import { PageHeader } from '@/components/PageHeader';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIELD_LABEL: Record<Exclude<SignField, 'icon'>, { label: string; ph: string }> = {
   name: { label: 'Tên chính', ph: 'VD: Hoa Ngọc Lan' },
   sub: { label: 'Dòng phụ', ph: 'VD: Villa · C65 / www.shop.vn' },
@@ -45,6 +46,7 @@ export default function SignagePage() {
   // mỗi mẫu có phối + cảnh riêng theo loại (lookFor) → bấm mẫu/đổi loại là áp phối đó; đã chọn tường trơn thì giữ tường trơn
   const look = (k: SignKind, id: string) => ({ ...lookFor(k, id), ...(spec.scene ? {} : { scene: '' }) });
   const pickTpl = (id: string) => { const n = tplById(id); set({ tpl: id, w: n.w, h: n.h, fontId: n.font, ...look(kind, id) }); };
+  useMauDeepLink(SIGN_TEMPLATES, (t) => pickTpl(t.id));
   const pickKind = (k: SignKind) => set({ kind: k, ...look(k, spec.tpl) });
   const dots = (list: string[], cur: string | undefined, key: 'color' | 'ink') => (
     <div className="flex flex-wrap gap-2">

@@ -144,6 +144,20 @@ export const PC_TEMPLATES: PCTemplate[] = [
   { id: 'stripes-orange', name: 'Sọc chéo · Cam', spec: { back: 'stripes', palette: 'orange', face: 'modern' } },
   { id: 'lattice-forest', name: 'Mắt lưới · Rêu', spec: { back: 'lattice', palette: 'forest', face: 'classic' } },
   { id: 'dots-blush', name: 'Chấm bi · Hồng', spec: { back: 'dots', palette: 'blush', face: 'modern' } },
+  { id: 'lattice-black', name: 'Mắt lưới · Đen', spec: { back: 'lattice', palette: 'black', face: 'modern' } },
+  { id: 'rays-red', name: 'Hào quang · Đỏ', spec: { back: 'rays', palette: 'red', face: 'classic' } },
+  { id: 'rays-navy', name: 'Hào quang · Navy', spec: { back: 'rays', palette: 'navy', face: 'modern' } },
+  { id: 'frame-navy', name: 'Khung cổ điển · Navy', spec: { back: 'frame', palette: 'navy', face: 'classic' } },
+  { id: 'frame-red', name: 'Khung cổ điển · Đỏ', spec: { back: 'frame', palette: 'red', face: 'aodai' } },
+  { id: 'dots-purple', name: 'Chấm bi · Tím', spec: { back: 'dots', palette: 'purple', face: 'modern' } },
+  { id: 'waves-teal', name: 'Vảy sóng · Ngọc', spec: { back: 'waves', palette: 'teal', face: 'classic' } },
+  { id: 'waves-black', name: 'Vảy sóng · Đen', spec: { back: 'waves', palette: 'black', face: 'aodai' } },
+  { id: 'lotus-purple', name: 'Hoa sen · Tím', spec: { back: 'lotus', palette: 'purple', face: 'aodai' } },
+  { id: 'lotus-forest', name: 'Hoa sen · Rêu', spec: { back: 'lotus', palette: 'forest', face: 'classic' } },
+  { id: 'mai-black', name: 'Hoa mai Tết · Đen', spec: { back: 'mai', palette: 'black', face: 'aodai' } },
+  { id: 'mai-navy', name: 'Hoa mai Tết · Navy', spec: { back: 'mai', palette: 'navy', face: 'aodai' } },
+  { id: 'stripes-navy', name: 'Sọc chéo · Navy', spec: { back: 'stripes', palette: 'navy', face: 'modern' } },
+  { id: 'stripes-blush', name: 'Sọc chéo · Hồng', spec: { back: 'stripes', palette: 'blush', face: 'modern' } },
 ];
 
 export interface PCData { brand: string; slogan: string; web: string; logo?: string }

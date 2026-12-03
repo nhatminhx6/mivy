@@ -35,6 +35,10 @@ export const CV_PALETTES: { id: string; name: string; accent: string; dark: stri
   { id: 'burgundy', name: 'Đỏ rượu', accent: '#7a1f2b', dark: '#4a1219', soft: '#f5e9eb' },
   { id: 'blue', name: 'Xanh dương', accent: '#2457c5', dark: '#173a85', soft: '#e7eefb' },
   { id: 'brown', name: 'Nâu cà phê', accent: '#8a5a2b', dark: '#4b3017', soft: '#f6eee4' },
+  { id: 'teal', name: 'Xanh ngọc', accent: '#0f766e', dark: '#0b4a45', soft: '#e3f3f1' },
+  { id: 'plum', name: 'Tím mận', accent: '#6b2d6b', dark: '#421b42', soft: '#f3e8f3' },
+  { id: 'terracotta', name: 'Đất nung', accent: '#b4532a', dark: '#6e3018', soft: '#f8ebe4' },
+  { id: 'slate', name: 'Xám xanh', accent: '#475569', dark: '#1e293b', soft: '#eef1f5' },
 ];
 export const CV_FONTS: { id: string; name: string; head: string; body: string; headW: number }[] = [
   { id: 'vietnam', name: 'Hiện đại', head: '"Be Vietnam Pro"', body: '"Be Vietnam Pro"', headW: 800 },

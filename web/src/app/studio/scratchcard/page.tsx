@@ -20,6 +20,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const specOf = (t: SCTemplate, prev?: SCSpec): SCSpec => ({ ...t.spec, size: prev?.size || SC_SIZES[0].id });
 const FIRST = specOf(SC_TEMPLATES[0]);
 const KEEP = ['prizes', 'seed', 'prefix', 'start'];
@@ -73,6 +74,7 @@ export default function ScratchcardPage() {
     });
   };
 
+  useMauDeepLink(SC_TEMPLATES, pickTpl);
   const svgOf = (r: RefObject<HTMLDivElement | null>, sel = 'svg') => r.current?.querySelector(sel) as SVGSVGElement | null;
   const run = async (key: string, fn: () => Promise<void>) => {
     if (busy) return;

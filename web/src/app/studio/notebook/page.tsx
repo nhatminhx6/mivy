@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const RULES: { id: NBRule; name: string }[] = [
   { id: 'lined', name: 'Kẻ ngang' }, { id: 'dot', name: 'Chấm bi' }, { id: 'grid', name: 'Ô ly' }, { id: 'blank', name: 'Trơn' },
 ];
@@ -36,6 +37,7 @@ async function readLogo(file: File, invert: boolean): Promise<NBLogo> {
 }
 
 export default function NotebookPage() {
+  useMauClickDeepLink();
   const ready = useNBFonts();
   const [spec, setSpec] = useState<NBSpec>(NB_FIRST);
   const [data, setData] = useState<NBData>(defaultNBData(NB_FIRST.layout));
@@ -163,7 +165,7 @@ export default function NotebookPage() {
                   const ts = applyTemplate(spec, t);
                   const on = spec.layout === t.spec.layout && (spec.kind === 'leather' ? spec.leather === ts.leather && spec.foil === ts.foil : spec.palette === ts.palette);
                   return (
-                    <button key={t.id} type="button" onClick={() => pick(t)} data-testid="nb-tpl"
+                    <button key={t.id} type="button" onClick={() => pick(t)} data-testid="nb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>
                         <CoverSvg spec={ts} data={thumbData(t)} logo={logo} style={{ width: '100%', height: '100%', display: 'block' }} />

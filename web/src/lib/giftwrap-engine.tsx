@@ -135,6 +135,20 @@ export const GW_TEMPLATES: GWTemplate[] = [
   T('kraft-floral', 'Kraft · hoa lá xanh rêu', { style: 'floral', kind: 'kraft', paper: 'kraft', ink: 'forest', font: 'cormorant', colors: 1, tileMm: 100 }),
   T('pelure-diag', 'Pelure · chữ chéo đen', { style: 'diag', kind: 'pelure', paper: 'white', ink: 'black', font: 'montserrat', rot: -30, colors: 1, tileMm: 80 }),
   T('pelure-mono', 'Pelure · monogram hồng', { style: 'monogram', kind: 'pelure', paper: 'pink', ink: 'rose', font: 'playfair', colors: 1, tileMm: 60 }),
+  T('logo-navy', 'Logo so le · navy', { style: 'logo', palette: 'navy', font: 'montserrat', colors: 2 }),
+  T('logo-luxe', 'Logo so le · đen vàng', { style: 'logo', palette: 'luxe', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('diag-blush', 'Chữ chéo · hồng', { style: 'diag', palette: 'blush', font: 'dancing', rot: -30, colors: 2, tileMm: 90 }),
+  T('dots-candy', 'Chấm bi · kẹo', { style: 'dots', palette: 'candy', font: 'baloo', colors: 2, tileMm: 60 }),
+  T('dots-lilac', 'Chấm bi · tím', { style: 'dots', palette: 'lilac', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('stripes-navy', 'Kẻ sọc · navy', { style: 'stripes', palette: 'navy', font: 'montserrat', colors: 2, tileMm: 80 }),
+  T('floral-blush', 'Hoa lá · hồng phấn', { style: 'floral', palette: 'blush', font: 'cormorant', colors: 3, tileMm: 100 }),
+  T('floral-lilac', 'Hoa lá · tím', { style: 'floral', palette: 'lilac', font: 'vibes', colors: 3, tileMm: 100 }),
+  T('tet-luxe', 'Tết · đen vàng', { style: 'tet', palette: 'luxe', font: 'playfair', colors: 2, tileMm: 100 }),
+  T('bday-mint', 'Sinh nhật · bạc hà', { style: 'birthday', palette: 'mint', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('mono-navy', 'Monogram · navy', { style: 'monogram', palette: 'navy', font: 'cormorant', colors: 2, tileMm: 70 }),
+  T('kraft-stripes', 'Kraft · kẻ sọc đỏ', { style: 'stripes', kind: 'kraft', paper: 'kraft', ink: 'red', font: 'montserrat', colors: 1, tileMm: 80 }),
+  T('kraft-tet', 'Kraft · Tết đỏ', { style: 'tet', kind: 'kraft', paper: 'kraft', ink: 'red', font: 'playfair', colors: 1, tileMm: 100 }),
+  T('pelure-dots', 'Pelure · chấm bi kem', { style: 'dots', kind: 'pelure', paper: 'cream', ink: 'brown', font: 'baloo', colors: 1, tileMm: 60 }),
 ];
 
 export type GWData = Record<string, string>;

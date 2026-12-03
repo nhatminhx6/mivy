@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: RBSpec = { ...RB_TEMPLATES[0].spec, width: 25, spacing: 'normal' };
 const TABLE_BG = 'linear-gradient(135deg,#F3EEE7 0%,#E6DED3 100%)';
 const mergeData = (base: RBData, patch: Partial<RBData>): RBData => {
@@ -58,6 +59,7 @@ export default function RibbonPage() {
     set(t.spec);
     if (!dirty) setData(mergeData(defaultRBData(), t.data));
   };
+  useMauDeepLink(RB_TEMPLATES, pickTemplate);
   const setInkCount = (n: number) => setSpec((s) => {
     const inks = s.inks.slice(0, n);
     for (const i of RB_INKS) { if (inks.length >= n) break; if (!inks.includes(i.id) && !rbLowContrast(i.hex, rbColor(s.color).hex)) inks.push(i.id); }

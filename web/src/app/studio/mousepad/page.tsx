@@ -20,6 +20,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: MPSpec = { layout: 'photo', palette: 'white', font: 'montserrat', size: '24x20', thick: 3, stitch: 'none', set: 'excel' };
 
 // ảnh khách: chỉ đọc trên máy, thu nhỏ ≤ maxPx
@@ -67,6 +68,7 @@ export default function MousepadPage() {
     if (!dirty) setData((d) => ({ ...d, ...MP_SAMPLES[t.spec.layout] }));
     if ((!photo || photo.sample) && t.sample !== undefined) setPhoto(samplePhotos()[t.sample]);
   };
+  useMauDeepLink(MP_TEMPLATES, pickTemplate);
   const pickLayout = (id: MPSpec['layout']) => set({ layout: id, size: sizeOk(id, spec.size) ? spec.size : '24x20' });
 
   const dpi = L.photo ? mpPhotoDpi(spec, photo) : 0;

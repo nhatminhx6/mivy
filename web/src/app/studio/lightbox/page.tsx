@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST = templatesOf('round')[0].spec;
 
 function fileToDataUrl(f: File, max = 900): Promise<string> {
@@ -43,6 +44,7 @@ function mix(a: string, b: string, t: number) {
 }
 
 export default function LightboxPage() {
+  useMauClickDeepLink();
   const ready = useLBFonts();
   const [spec, setSpec] = useState<LBSpec>(FIRST);
   const [data, setData] = useState<LBData>(sampleData(FIRST.industry));
@@ -167,7 +169,7 @@ export default function LightboxPage() {
                   const ts = lbSize(t.spec.size);
                   const td = dirty ? data : sampleData(t.spec.industry);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="lx-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="lx-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#3A332D] flex items-center justify-center p-2" style={{ aspectRatio: '4 / 3' }}>
                         <div style={{ height: '100%', aspectRatio: `${ts.wMm} / ${ts.hMm}`, maxWidth: '100%', filter: 'drop-shadow(0 0 10px rgba(255,236,200,0.35))' }}>

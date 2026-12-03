@@ -7,7 +7,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Box, Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  DielineSvg, FaceSvg, TT_CARD_BLEED_MM, TT_FIELDS, TT_FONTS, TT_FONT_CSS, TT_KINDS, TT_LAYOUTS, TT_PALETTES, TT_SIZES, TT_TEMPLATES, TT_USES,
+  DielineSvg, FaceSvg, TT_CARD_BLEED_MM, TT_FIELDS, TT_FONTS, TT_FONT_CSS, TT_KINDS, TT_LAYOUTS, TT_PALETTES, TT_SIZES, TT_STYLES, TT_TEMPLATES, TT_USES,
   defaultTTData, dieInfo, personList, ttKind, ttSize, useName, useTTFonts, type TTData, type TTKind, type TTSpec, type TTTemplate, type TTUse,
 } from '@/lib/tabletent-engine';
 import { flPalette } from '@/lib/flyer-engine';
@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const T0 = TT_TEMPLATES[0];
 const FIRST: TTSpec = { kind: 'a', size: '10x15', ...T0.spec, faces: [...T0.spec.faces] as TTSpec['faces'] };
 
@@ -53,6 +54,8 @@ async function dielinesPdf(els: SVGSVGElement[], wMm: number, hMm: number): Prom
 
 export default function TableTentPage() {
   const ready = useTTFonts();
+  const [style, setStyle] = useState('all');
+  const styleLayouts = TT_STYLES.find((x) => x.id === style)?.layouts;
   const [spec, setSpec] = useState<TTSpec>(FIRST);
   const [data, setData] = useState<TTData>(defaultTTData());
   const [dirty, setDirty] = useState(false);
@@ -89,6 +92,7 @@ export default function TableTentPage() {
     if (!dirty) setData({ ...defaultTTData(), ...(t.sample || {}) });
     setWho(0);
   };
+  useMauDeepLink(TT_TEMPLATES, pickTemplate);
   const tplOn = (t: TTTemplate) => spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && t.spec.faces.slice(0, nFaces).every((u, i) => spec.faces[i] === u);
 
   const run = async (key: string, fn: () => Promise<void>) => {
@@ -158,8 +162,14 @@ export default function TableTentPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${TT_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="tt-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...TT_STYLES].map((x) => (
+                  <button key={x.id} type="button" onClick={() => setStyle(x.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${style === x.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{x.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2.5">
-                {TT_TEMPLATES.map((t) => {
+                {TT_TEMPLATES.filter((t) => !styleLayouts || styleLayouts.includes(t.spec.layout)).map((t) => {
                   const tsz = ttSize(t.size || (spec.size === '20x10' ? '10x15' : spec.size));
                   const ts: TTSpec = { ...spec, ...t.spec, faces: [...t.spec.faces] as TTSpec['faces'], size: tsz.id };
                   const td = dirty ? data : { ...defaultTTData(), ...(t.sample || {}) };

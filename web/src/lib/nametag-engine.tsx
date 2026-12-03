@@ -135,6 +135,20 @@ export const NT_TEMPLATES: NTTemplate[] = [
   T('retail-teal', 'Bán lẻ · logo phải', { layout: 'logo-right', material: 'metalUV', palette: 'teal', font: 'montserrat', shape: 'rect', industry: 'retail' }),
   T('hosp-blue', 'Phòng khám · xanh y tế', { layout: 'logo-left', material: 'micaWhite', palette: 'blue', font: 'bvp', shape: 'rect', industry: 'hospital', bilingual: true, size: '75x25' }),
   T('hosp-silver', 'Phòng khám · bạc khắc', { layout: 'minimal', material: 'silver', palette: 'blue', font: 'oswald', shape: 'rect', industry: 'hospital', size: '60x22' }),
+  T('bank-black', 'Ngân hàng · đen lộ vàng', { layout: 'minimal', material: 'blackGold', palette: 'black', font: 'playfair', shape: 'rect', industry: 'bank', back: 'magnet' }),
+  T('bank-silver', 'Ngân hàng · bạc logo phải', { layout: 'logo-right', material: 'silver', palette: 'navy', font: 'montserrat', shape: 'rect', industry: 'bank', size: '75x25' }),
+  T('hotel-gold', 'Khách sạn · vàng khắc', { layout: 'center', material: 'gold', palette: 'black', font: 'cormorant', shape: 'oval', industry: 'hotel', bilingual: true }),
+  T('hotel-wood', 'Resort · gỗ khắc', { layout: 'bilingual', material: 'wood', palette: 'black', font: 'playfair', shape: 'rect', industry: 'hotel', bilingual: true, size: '75x25' }),
+  T('spa-pink-band', 'Spa · dải hồng', { layout: 'band', material: 'micaWhite', palette: 'pink', font: 'cormorant', shape: 'rect', industry: 'spa' }),
+  T('spa-gold', 'Spa · vàng khắc', { layout: 'center', material: 'gold', palette: 'pink', font: 'vibes', shape: 'pill', industry: 'spa', back: 'magnet' }),
+  T('rest-wood', 'Nhà hàng · gỗ', { layout: 'logo-left', material: 'wood', palette: 'black', font: 'oswald', shape: 'rect', industry: 'restaurant', size: '75x25' }),
+  T('rest-uv', 'Nhà hàng · bạc in đỏ', { layout: 'logo-right', material: 'metalUV', palette: 'red', font: 'montserrat', shape: 'pill', industry: 'restaurant' }),
+  T('retail-black', 'Bán lẻ · mica đen', { layout: 'center', material: 'micaBlack', palette: 'teal', font: 'bvp', shape: 'rect', industry: 'retail', back: 'magnet' }),
+  T('retail-red', 'Bán lẻ · dải đỏ', { layout: 'band', material: 'micaWhite', palette: 'red', font: 'bvp', shape: 'rect', industry: 'retail', size: '75x25' }),
+  T('hosp-teal', 'Nha khoa · xanh ngọc', { layout: 'topbar', material: 'micaWhite', palette: 'teal', font: 'montserrat', shape: 'rect', industry: 'hospital', bilingual: true }),
+  T('hosp-uv', 'Bệnh viện · bạc in xanh', { layout: 'band', material: 'metalUV', palette: 'blue', font: 'bvp', shape: 'rect', industry: 'hospital', size: '75x25' }),
+  T('bank-uv-orange', 'Tài chính · dải cam', { layout: 'topbar', material: 'metalUV', palette: 'orange', font: 'oswald', shape: 'rect', industry: 'bank' }),
+  T('hotel-black-pill', 'Khách sạn · mica đen bo tròn', { layout: 'bilingual', material: 'micaBlack', palette: 'black', font: 'cormorant', shape: 'pill', industry: 'hotel', bilingual: true, size: '75x25' }),
 ];
 
 // dữ liệu mẫu theo ngành (KHÔNG dùng tên chủ shop làm ví dụ)

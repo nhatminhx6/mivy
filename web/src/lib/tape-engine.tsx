@@ -106,6 +106,20 @@ export const TP_TEMPLATES: TPTemplate[] = [
   { id: 'minimal-clear', name: 'Tối giản · trong', spec: { layout: 'minimal', base: 'clear', inks: ['black'], font: 'oswald' } },
   { id: 'pattern-white', name: 'Hoạ tiết · 3 màu', spec: { layout: 'pattern', base: 'white', inks: ['navy', 'yellow', 'red'], font: 'baloo' } },
   { id: 'seal-white', name: 'Kiểm hàng · sọc đỏ', spec: { layout: 'seal', base: 'white', inks: ['red', 'black'], font: 'bvp' } },
+  { id: 'thanks-kraft', name: 'Cảm ơn · kraft nâu', spec: { layout: 'thanks', base: 'kraft', inks: ['brown'], font: 'dancing' } },
+  { id: 'thanks-yellow', name: 'Cảm ơn · vàng đen', spec: { layout: 'thanks', base: 'yellow', inks: ['black'], font: 'baloo' } },
+  { id: 'fragile-clear', name: 'Dễ vỡ · trong đỏ', spec: { layout: 'fragile', base: 'clear', inks: ['red'], font: 'oswald' } },
+  { id: 'fragile-black', name: 'Dễ vỡ · đen vàng', spec: { layout: 'fragile', base: 'black', inks: ['yellow'], font: 'oswald' } },
+  { id: 'fashion-white', name: 'Thời trang · trắng đen', spec: { layout: 'fashion', base: 'white', inks: ['black'], font: 'playfair' } },
+  { id: 'fashion-clear', name: 'Thời trang · trong', spec: { layout: 'fashion', base: 'clear', inks: ['black'], font: 'montserrat' } },
+  { id: 'beauty-kraft', name: 'Mỹ phẩm · kraft hồng', spec: { layout: 'beauty', base: 'kraft', inks: ['pink', 'brown'], font: 'dancing' } },
+  { id: 'beauty-black', name: 'Mỹ phẩm · đen hồng', spec: { layout: 'beauty', base: 'black', inks: ['pink', 'white'], font: 'playfair' } },
+  { id: 'minimal-white', name: 'Tối giản · trắng navy', spec: { layout: 'minimal', base: 'white', inks: ['navy'], font: 'montserrat' } },
+  { id: 'minimal-black', name: 'Tối giản · đen trắng', spec: { layout: 'minimal', base: 'black', inks: ['white'], font: 'bvp' } },
+  { id: 'pattern-kraft', name: 'Hoạ tiết · kraft 2 màu', spec: { layout: 'pattern', base: 'kraft', inks: ['brown', 'red'], font: 'baloo' } },
+  { id: 'pattern-yellow', name: 'Hoạ tiết · vàng', spec: { layout: 'pattern', base: 'yellow', inks: ['blue', 'red'], font: 'baloo' } },
+  { id: 'seal-yellow', name: 'Kiểm hàng · vàng đen', spec: { layout: 'seal', base: 'yellow', inks: ['black', 'red'], font: 'oswald' } },
+  { id: 'seal-clear', name: 'Kiểm hàng · trong xanh', spec: { layout: 'seal', base: 'clear', inks: ['teal'], font: 'bvp' } },
 ];
 
 export type TPData = Record<string, string>;

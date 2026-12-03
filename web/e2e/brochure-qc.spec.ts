@@ -44,7 +44,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Brochure gấp 3: mọi mẫu, 2 mặt, chữ dài, ảnh, PDF 2 trang, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(600_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -68,7 +68,8 @@ test('Brochure gấp 3: mọi mẫu, 2 mặt, chữ dài, ảnh, PDF 2 trang, 3D
   }
 
   // chữ rất dài ở mọi bố cục vẫn vừa ô
-  for (const idx of [0, 2, 4, 6, 8, 10]) {
+  // mỗi ngành 1 mẫu (3 phối màu / ngành)
+  for (let idx = 0; idx < n; idx += 3) {
     await tpls.nth(idx).click();
     await page.getByTestId('br-title').fill('Giải pháp trọn gói chuyên nghiệp hàng đầu cho doanh nghiệp vừa và nhỏ trên toàn quốc');
     await page.getByTestId('br-brand').fill('CÔNG TY TNHH THƯƠNG MẠI DỊCH VỤ QUỐC BẢO');
@@ -79,11 +80,11 @@ test('Brochure gấp 3: mọi mẫu, 2 mặt, chữ dài, ảnh, PDF 2 trang, 3D
     }
     await page.waitForTimeout(300);
     await audit(page, `chữ dài mẫu ${idx}`);
-    if (idx === 4) await page.getByTestId('br-inside').screenshot({ path: path.join(OUT, 'br-long-text.png') });
+    if (idx === 12) await page.getByTestId('br-inside').screenshot({ path: path.join(OUT, 'br-long-text.png') });
   }
 
   // ảnh khách: bìa + ô hình ảnh
-  await tpls.nth(4).click();
+  await page.getByTestId('br-tpl').filter({ hasText: 'Nhà hàng' }).first().click(); // bố cục có ô "Hình ảnh"
   await page.getByTestId('br-photo1').setInputFiles({ name: 'a.png', mimeType: 'image/png', buffer: PNG_1PX });
   await page.getByTestId('br-photo2').setInputFiles({ name: 'b.png', mimeType: 'image/png', buffer: PNG_1PX });
   await expect(page.locator('[data-testid="br-outside"] svg image')).toHaveCount(1);

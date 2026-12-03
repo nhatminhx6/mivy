@@ -88,6 +88,20 @@ export const SC_TEMPLATES: SCTemplate[] = [
   T('tt-hong', 'Thời trang · hồng', 'thoitrang', 'center', 'pink', 'montserrat', 'rect'),
   T('tet-do', 'Lì xì cào · đỏ', 'tet', 'center', 'tet', 'playfair', 'circle', 'gold'),
   T('tet-vang', 'Lì xì cào · vàng', 'tet', 'banner', 'gold', 'baloo', 'star'),
+  T('kt-vang', 'Khai trương · vàng', 'khaitruong', 'center', 'gold', 'playfair', 'circle', 'gold'),
+  T('kt-cam', 'Khai trương · cam', 'khaitruong', 'side', 'orange', 'montserrat', 'ticket'),
+  T('st-navy', 'Siêu thị · navy', 'sieuthi', 'center', 'navy', 'bvp', 'star', 'gold'),
+  T('st-hong', 'Siêu thị · hồng', 'sieuthi', 'side', 'pink', 'baloo', 'circle'),
+  T('nh-do', 'Nhà hàng · đỏ', 'nhahang', 'banner', 'tet', 'playfair', 'ticket', 'gold'),
+  T('nh-xanh', 'Nhà hàng · xanh', 'nhahang', 'center', 'green', 'bvp', 'rect'),
+  T('sk-navy', 'Sự kiện · navy', 'sukien', 'side', 'navy', 'montserrat', 'ticket', 'gold'),
+  T('sk-den', 'Sự kiện · đen', 'sukien', 'banner', 'black', 'oswald', 'rect', 'gold'),
+  T('tt-tim', 'Thời trang · tím', 'thoitrang', 'banner', 'purple', 'montserrat', 'star'),
+  T('tt-vang', 'Thời trang · vàng', 'thoitrang', 'side', 'gold', 'playfair', 'circle'),
+  T('tet-cam', 'Lì xì cào · cam', 'tet', 'side', 'orange', 'baloo', 'rect', 'gold'),
+  T('tet-hong', 'Lì xì cào · hồng', 'tet', 'center', 'pink', 'playfair', 'star', 'gold'),
+  T('st-den', 'Siêu thị · đen vàng', 'sieuthi', 'banner', 'black', 'oswald', 'circle', 'gold'),
+  T('kt-xanh', 'Khai trương · xanh', 'khaitruong', 'center', 'green', 'baloo', 'star'),
 ];
 
 // ---------- dữ liệu ----------
@@ -277,7 +291,8 @@ export function frontLayout(spec: SCSpec) {
     const zw = roundish ? Math.min(H - 2 * m, W * 0.42) : W * 0.46;
     const zh = roundish ? zw : H * 0.5;
     zone = { x: W - m - zw, y: (H - zh) / 2 + 1.5 * U, w: zw, h: zh };
-    text = { x: m, y: m, w: W - 3 * m - zw + m * 0.5, h: H - 2 * m };
+    // chừa góc dưới trái cho hình trang trí (artSlots: tâm 0.84H, bán kính 0.11H)
+    text = { x: m, y: m, w: W - 3 * m - zw + m * 0.5, h: H * 0.6 - m * 0.5 };
   } else if (lay === 'center') {
     const zh = portrait ? H * 0.3 : H * 0.36; const zy = portrait ? H * 0.42 : H * (roundish ? 0.38 : 0.35);
     // tròn/sao: to hơn ô chữ nhật để giải đọc rõ, nhưng chừa chỗ chữ hướng dẫn phía dưới

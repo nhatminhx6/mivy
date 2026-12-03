@@ -182,6 +182,20 @@ export const CD_TEMPLATES: CDTemplate[] = [
   T('car-spa', 'Spa đưa đón · hồng', 'car', 'swoosh', 'rose', 'baloo', 'spa'),
   T('car-taxi', 'Xe dịch vụ · dải vàng', 'car', 'band', 'deep', 'oswald', 'taxi'),
   T('van-cut', 'Vận tải · cắt chữ navy', 'van', 'minimal', 'navy', 'montserrat', 'logistics', 'cut'),
+  T('truck-burgundy', 'Phân phối · đỏ đô', 'truck', 'swoosh', 'burgundy', 'oswald', 'food'),
+  T('truck-cool', 'Điện lạnh · sóng bạc', 'truck', 'wave', 'cool', 'montserrat', 'aircon'),
+  T('truck-ink', 'Vận tải · khối đen vàng', 'truck', 'block', 'ink', 'archivo', 'logistics'),
+  T('truck-water-band', 'Nước uống · dải xanh', 'truck', 'band', 'water', 'baloo', 'water'),
+  T('van-water', 'Nước uống · vệt xanh', 'van', 'swoosh', 'water', 'bvp', 'water'),
+  T('van-wood', 'Nội thất · dải gỗ', 'van', 'band', 'wood', 'oswald', 'furniture'),
+  T('van-burgundy', 'Thực phẩm · khối đỏ đô', 'van', 'block', 'burgundy', 'montserrat', 'food'),
+  T('van-rose', 'Spa · sóng hồng', 'van', 'wave', 'rose', 'baloo', 'spa'),
+  T('car-teach-band', 'Dạy lái xe · dải đỏ', 'car', 'band', 'teach', 'oswald', 'driving'),
+  T('car-navy', 'Xe công ty · vệt navy', 'car', 'swoosh', 'navy', 'montserrat', 'logistics'),
+  T('car-fresh', 'Giao hàng · sóng xanh lá', 'car', 'wave', 'fresh', 'bvp', 'food'),
+  T('car-cool', 'Kỹ thuật · khối bạc', 'car', 'block', 'cool', 'archivo', 'aircon'),
+  T('car-rose-cut', 'Spa · cắt chữ hồng', 'car', 'minimal', 'rose', 'baloo', 'spa', 'cut'),
+  T('truck-cut', 'Nội thất · cắt chữ gỗ', 'truck', 'minimal', 'wood', 'oswald', 'furniture', 'cut'),
 ];
 
 // ---------- đo chữ ----------

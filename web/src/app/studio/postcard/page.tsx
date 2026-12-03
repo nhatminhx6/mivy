@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X, Box as BoxIcon } from 'lucide-react';
 import {
-  PC_BACKS, PC_BLEED_MM, PC_FIELDS, PC_FONTS, PC_FONT_CSS, PC_FRONTS, PC_PALETTES, PC_SAMPLES, PC_SCENES, PC_SIZES, PC_TEMPLATES,
+  PC_BACKS, PC_BLEED_MM, PC_FIELDS, PC_FONTS, PC_FONT_CSS, PC_FRONTS, PC_PALETTES, PC_SAMPLES, PC_SCENES, PC_SIZES, PC_STYLES, PC_TEMPLATES,
   PostcardSvg, defaultPCData, pcDims, pcScene, usePCFonts, type PCData, type PCSpec, type PCTemplate, type SceneId,
 } from '@/lib/postcard-engine';
 import { svgToJpeg, svgToPng, svgsToPrintPdf } from '@/lib/svg-export';
@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: PCSpec = { ...PC_TEMPLATES[0].spec, size: '10x15', orient: 'land', printMsg: false };
 
 async function loadImg(file: File, max = 1800): Promise<string> {
@@ -32,12 +33,14 @@ async function loadImg(file: File, max = 1800): Promise<string> {
 }
 
 export default function PostcardPage() {
+  useMauClickDeepLink();
   const ready = usePCFonts();
   const [spec, setSpec] = useState<PCSpec>(FIRST);
   const [data, setData] = useState<PCData>(defaultPCData('classic'));
   const [dirty, setDirty] = useState(false);
   const [photo, setPhoto] = useState('');
   const [logo, setLogo] = useState('');
+  const [styleFilter, setStyleFilter] = useState('all');
   const [busy, setBusy] = useState('');
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
   const frontRef = useRef<HTMLDivElement | null>(null);
@@ -158,12 +161,16 @@ export default function PostcardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${PC_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="pc-styles">
+                <button type="button" className={chip(styleFilter === 'all')} onClick={() => setStyleFilter('all')}>Mọi phong cách</button>
+                {PC_STYLES.map((x) => <button key={x.id} type="button" className={chip(styleFilter === x.id)} onClick={() => setStyleFilter(x.id)}>{x.name}</button>)}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {PC_TEMPLATES.map((t) => {
+                {PC_TEMPLATES.filter((t) => styleFilter === 'all' || PC_STYLES.find((x) => x.id === styleFilter)?.fronts.includes(t.spec.front)).map((t) => {
                   const ts: PCSpec = { ...spec, ...t.spec };
                   const sample = dirty ? data : { ...PC_SAMPLES[t.spec.back], title: pcScene(t.spec.scene).title, caption: pcScene(t.spec.scene).caption };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pc-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pc-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${tplOn(t) ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="relative rounded-lg overflow-hidden bg-ink/[0.04] shadow-sm" style={{ aspectRatio: ratio }}>
                         <PostcardSvg spec={ts} data={sample} side="front" scene={t.spec.set ? t.spec.setScenes[0] : undefined} logo={logo} style={{ width: '100%', height: '100%', display: 'block' }} />

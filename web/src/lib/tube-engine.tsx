@@ -133,6 +133,20 @@ export const TB_TEMPLATES: TBTemplate[] = [
   { id: 'candle-blush', name: 'Nến hồng tối giản', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'minimal', palette: 'blush', font: 'playfair', finish: 'print', foil: true } },
   { id: 'poster-stripe', name: 'Ống poster sọc', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'stripe', palette: 'citrus', font: 'baloo', finish: 'print', foil: false } },
   { id: 'gift-tet', name: 'Hộp quà Tết hoạ tiết', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'pattern', palette: 'jade', font: 'playfair', finish: 'print', foil: true }, data: { name: 'Trà Quà Tết An Khang', greeting: 'An khang thịnh vượng' } },
+  { id: 'tea-jade-min', name: 'Trà ngọc tối giản', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'minimal', palette: 'jade', font: 'montserrat', finish: 'print', foil: true } },
+  { id: 'tea-cream-vintage', name: 'Trà cổ điển kem', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'vintage', palette: 'cream', font: 'prata', finish: 'print', foil: false } },
+  { id: 'tea-plum-pattern', name: 'Trà hoa tím', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'pattern', palette: 'plum', font: 'cormorant', finish: 'print', foil: true } },
+  { id: 'coffee-cream', name: 'Cà phê kem cổ điển', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'vintage', palette: 'cream', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'coffee-kraft-stripe', name: 'Cà phê kraft sọc', spec: { industry: 'coffee', size: 't90', style: 'neck', layout: 'stripe', palette: 'noir', font: 'oswald', finish: 'kraft', foil: false } },
+  { id: 'wine-plum', name: 'Vang tím nhũ', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'minimal', palette: 'plum', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'wine-noir', name: 'Rượu đen sang', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'botanical', palette: 'noir', font: 'cormorant', finish: 'print', foil: true } },
+  { id: 'shirt-sky', name: 'Áo xanh trời tối giản', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'minimal', palette: 'sky', font: 'montserrat', finish: 'print', foil: false } },
+  { id: 'shirt-kraft', name: 'Áo kraft cổ điển', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'vintage', palette: 'noir', font: 'prata', finish: 'kraft', foil: false } },
+  { id: 'candle-plum', name: 'Nến tím hoạ tiết', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'pattern', palette: 'plum', font: 'cormorant', finish: 'print', foil: true } },
+  { id: 'candle-cream', name: 'Nến kem cổ điển', spec: { industry: 'candle', size: 'c60', style: 'neck', layout: 'vintage', palette: 'cream', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'poster-navy', name: 'Ống poster navy', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'minimal', palette: 'navy', font: 'montserrat', finish: 'print', foil: false } },
+  { id: 'poster-kraft', name: 'Ống poster kraft', spec: { industry: 'poster', size: 'p70', style: 'neck', layout: 'vintage', palette: 'noir', font: 'oswald', finish: 'kraft', foil: false } },
+  { id: 'tea-tet-jade', name: 'Trà Tết ngọc bích', spec: { industry: 'tea', size: 't90', style: 'lid', layout: 'tet', palette: 'jade', font: 'playfair', finish: 'print', foil: true } },
 ];
 
 export interface TBField { key: string; label: string; ph?: string; multiline?: boolean; half?: boolean; back?: boolean }

@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  QS_BANKS, QS_BLEED_MM, QS_FIELDS, QS_FONTS, QS_FONT_CSS, QS_LAYOUTS, QS_PALETTES, QS_PURPOSES, QS_SIZES, QS_STANDS, QS_TEMPLATES,
+  QS_BANKS, QS_BLEED_MM, QS_FIELDS, QS_FONTS, QS_FONT_CSS, QS_LAYOUTS, QS_PALETTES, QS_PURPOSES, QS_SIZES, QS_STANDS, QS_TEMPLATES, QS_STYLES,
   QrCardSvg, defaultQSData, purposeOf, qrItem, qsSize, tableList, useQSFonts, type Purpose, type QSData, type QSSpec,
 } from '@/lib/qrstand-engine';
 import { svgToJpeg, svgToPng, svgsToPrintPdf } from '@/lib/svg-export';
@@ -40,6 +40,8 @@ export default function QrStandPage() {
   const [bankImg, setBankImg] = useState('');
   const [busy, setBusy] = useState('');
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [style, setStyle] = useState('all');
+  const shown = style === 'all' ? QS_TEMPLATES : QS_TEMPLATES.filter((t) => QS_STYLES.find((s) => s.id === style)!.layouts.includes(t.spec.layout));
   const cardRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -129,8 +131,11 @@ export default function QrStandPage() {
             </CollapsibleSection>
 
             <CollapsibleSection title={`2 · Chọn mẫu (${QS_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="qs-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...QS_STYLES].map((s) => <button key={s.id} type="button" onClick={() => setStyle(s.id)} className={chip(style === s.id)}>{s.name}</button>)}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2.5">
-                {QS_TEMPLATES.map((t) => {
+                {shown.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
                     <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="qs-tpl"

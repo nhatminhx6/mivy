@@ -96,12 +96,19 @@ export const twStyle = (id: string) => TW_STYLES.find((s) => s.id === id) || TW_
 export type TWLayout = 'band' | 'frame';
 export interface TWSpec { style: string; palette: string; font: string; layout: TWLayout; liner: string; napkinInks: 1 | 2 }
 export interface TWTemplate { id: string; name: string; spec: Pick<TWSpec, 'style' | 'palette' | 'font' | 'layout'> }
-export const TW_TEMPLATES: TWTemplate[] = TW_STYLES.flatMap((s) => s.palettes.map((pal, i) => ({
+const TW_BASE: TWTemplate[] = TW_STYLES.flatMap((s) => s.palettes.map((pal, i) => ({
   id: `${s.id}-${pal}`,
   name: `${s.name.split(' (')[0]} · ${twPalette(pal).name}`,
   // mẫu Á đỏ dùng hoạ tiết triện (Hoa), mẫu Á chàm giữ sóng seigaiha (Nhật)
   spec: { style: s.id, palette: pal, font: s.fonts[i], layout: (i === 0 ? 'band' : 'frame') as TWLayout },
 })));
+// biến thể: mỗi màu thêm bố cục còn lại + font còn lại → mỗi kiểu quán đủ 4 mẫu
+const TW_ALT: TWTemplate[] = TW_STYLES.flatMap((s) => s.palettes.map((pal, i) => ({
+  id: `${s.id}-${pal}-${i === 0 ? 'frame' : 'band'}`,
+  name: `${s.name.split(' (')[0]} · ${twPalette(pal).name} · ${i === 0 ? 'khung' : 'dải màu'}`,
+  spec: { style: s.id, palette: pal, font: s.fonts[1 - i], layout: (i === 0 ? 'frame' : 'band') as TWLayout },
+})));
+export const TW_TEMPLATES: TWTemplate[] = TW_STYLES.flatMap((st) => [...TW_BASE, ...TW_ALT].filter((t) => t.spec.style === st.id));
 export const patternOf = (spec: Pick<TWSpec, 'style' | 'palette'>): TWPattern => (spec.palette === 'asia-red' ? 'meander' : twStyle(spec.style).pattern);
 
 // ---------- nội dung ----------

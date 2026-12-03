@@ -20,6 +20,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 function fileToDataUrl(f: File, max = 1400): Promise<string> {
   return new Promise((res, rej) => {
     const img = new Image(); const url = URL.createObjectURL(f);
@@ -61,6 +62,7 @@ export default function MenuboardPage() {
     set(t.spec);
     if (!dirty) setData(defaultMBDData(t.spec.industry));
   };
+  useMauDeepLink(MBD_TEMPLATES, pickTemplate);
   const setIndustry = (ind: MBDIndustry) => { set({ industry: ind }); if (!dirty) setData(defaultMBDData(ind)); };
 
   const run = async (key: string, fn: () => Promise<void>) => {

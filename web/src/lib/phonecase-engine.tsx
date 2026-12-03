@@ -157,6 +157,21 @@ export const PC_TEMPLATES: PCTemplate[] = [
   { id: 'zodiac-navy', name: 'Chòm sao · navy', spec: { layout: 'zodiac', palette: 'navy', font: 'montserrat' } },
   { id: 'zodiac-lilac', name: 'Chòm sao · lavender', spec: { layout: 'zodiac', palette: 'lilac', font: 'playfair' } },
   { id: 'quote-sage', name: 'Câu nói · xô thơm', spec: { layout: 'quote', palette: 'sage', font: 'baloo' } },
+  { id: 'photo-sage', name: 'Ảnh · xô thơm', spec: { layout: 'photo', palette: 'sage', font: 'dancing' } },
+  { id: 'photo-black', name: 'Ảnh · đen nhũ', spec: { layout: 'photo', palette: 'black', font: 'playfair' } },
+  { id: 'sig-blush', name: 'Tên chữ ký · hồng', spec: { layout: 'signature', palette: 'blush', font: 'greatvibes' } },
+  { id: 'sig-navy', name: 'Tên chữ ký · navy', spec: { layout: 'signature', palette: 'navy', font: 'dancing' } },
+  { id: 'floral-lilac', name: 'Hoa · lavender', spec: { layout: 'floral', palette: 'lilac', font: 'playfair' } },
+  { id: 'floral-cream', name: 'Hoa · kem nâu', spec: { layout: 'floral', palette: 'cream', font: 'dancing' } },
+  { id: 'checker-blush', name: 'Caro · hồng', spec: { layout: 'checker', palette: 'blush', font: 'baloo' } },
+  { id: 'checker-sage', name: 'Caro · xô thơm', spec: { layout: 'checker', palette: 'sage', font: 'montserrat' } },
+  { id: 'marble-blush', name: 'Vân đá · hồng', spec: { layout: 'marble', palette: 'blush', font: 'playfair' } },
+  { id: 'marble-navy', name: 'Vân đá · navy', spec: { layout: 'marble', palette: 'navy', font: 'playfair' } },
+  { id: 'couple-navy', name: 'Cặp đôi · navy', spec: { layout: 'couple', palette: 'navy', font: 'dancing' } },
+  { id: 'couple-sky', name: 'Cặp đôi · xanh trời', spec: { layout: 'couple', palette: 'sky', font: 'baloo' } },
+  { id: 'zodiac-black', name: 'Chòm sao · đen nhũ', spec: { layout: 'zodiac', palette: 'black', font: 'playfair' } },
+  { id: 'quote-cream', name: 'Câu nói · kem', spec: { layout: 'quote', palette: 'cream', font: 'playfair' } },
+  { id: 'quote-red', name: 'Câu nói · đỏ son', spec: { layout: 'quote', palette: 'red', font: 'montserrat' } },
 ];
 
 // ---------- cung hoàng đạo (chòm sao vẽ bằng chấm + nét, toạ độ 0..1) ----------

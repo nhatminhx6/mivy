@@ -15,6 +15,7 @@ export const SIGN_FONTS: SignFont[] = [
   { id: 'alexbrush', family: 'Alex Brush', weight: 400, group: 'script' },
   { id: 'dancing', family: 'Dancing Script', weight: 700, group: 'script' },
   { id: 'allura', family: 'Allura', weight: 400, group: 'script' },
+  { id: 'mansalva', family: 'Mansalva', weight: 400, group: 'script' }, // bút lông thư pháp, đủ dấu tiếng Việt
   { id: 'bevietnam', family: 'Be Vietnam Pro', weight: 800, group: 'sans' },
   { id: 'montserrat', family: 'Montserrat', weight: 800, group: 'sans' },
   { id: 'oswald', family: 'Oswald', weight: 700, group: 'sans' },
@@ -111,7 +112,7 @@ export const WALLS: { id: string; name: string; base: string }[] = [
 
 // ---------- mẫu ----------
 export type SignField = 'name' | 'sub' | 'number' | 'street' | 'icon';
-export interface SignTemplate { id: string; name: string; w: number; h: number; font: string; fields: SignField[]; shape?: 'rect' | 'arch' | 'circle' | 'oval' | 'chamfer' | 'shield' | 'hex' }
+export interface SignTemplate { id: string; name: string; w: number; h: number; font: string; fields: SignField[]; shape?: 'rect' | 'arch' | 'circle' | 'oval' | 'chamfer' | 'shield' | 'hex' | 'ticket' | 'pill' | 'diamond' | 'ribbon' | 'arrow' }
 // w/h: kích thước mặc định (mm)
 export const SIGN_TEMPLATES: SignTemplate[] = [
   { id: 'villa', name: 'Tên nhà / villa', w: 900, h: 400, font: 'greatvibes', fields: ['name', 'sub', 'icon'] },
@@ -131,6 +132,13 @@ export const SIGN_TEMPLATES: SignTemplate[] = [
   { id: 'chamfer', name: 'Vát góc công nghiệp', w: 700, h: 400, font: 'shoulders-stencil', fields: ['name', 'sub'], shape: 'chamfer' },
   { id: 'shield', name: 'Huy hiệu khiên', w: 500, h: 620, font: 'playfair', fields: ['icon', 'name', 'sub'], shape: 'shield' },
   { id: 'hex', name: 'Lục giác số nhà', w: 600, h: 520, font: 'blackops', fields: ['icon', 'number', 'street'], shape: 'hex' },
+  { id: 'ticket', name: 'Biển vé · khuyết 2 bên', w: 800, h: 360, font: 'bungee', fields: ['name', 'sub'], shape: 'ticket' },
+  { id: 'pill', name: 'Viên thuốc · icon trái', w: 900, h: 300, font: 'montserrat', fields: ['icon', 'name', 'sub'], shape: 'pill' },
+  { id: 'diamond', name: 'Số nhà kim cương', w: 520, h: 520, font: 'oswald', fields: ['number', 'street'], shape: 'diamond' },
+  { id: 'ribbon', name: 'Băng rôn đuôi én', w: 1000, h: 280, font: 'playfair', fields: ['name', 'sub'], shape: 'ribbon' },
+  { id: 'arrow', name: 'Mũi tên chỉ hướng', w: 900, h: 300, font: 'oswald', fields: ['icon', 'name', 'sub'], shape: 'arrow' },
+  { id: 'family', name: 'Bảng tên gia đình', w: 800, h: 400, font: 'allura', fields: ['name', 'number', 'street'] },
+  { id: 'medal', name: 'Huy hiệu tròn · icon giữa', w: 520, h: 520, font: 'prata', fields: ['icon', 'name', 'sub'], shape: 'circle' },
 ];
 export const tplById = (id: string) => SIGN_TEMPLATES.find((t) => t.id === id) || SIGN_TEMPLATES[0];
 
@@ -279,6 +287,11 @@ export function platePath(W: number, H: number, shape: SignTemplate['shape']): s
   if (shape === 'oval') return `M 0 ${H / 2} A ${W / 2} ${H / 2} 0 1 0 ${W} ${H / 2} A ${W / 2} ${H / 2} 0 1 0 0 ${H / 2} Z`;
   if (shape === 'chamfer') { const c = Math.min(W, H) * 0.12; return `M ${c} 0 H ${W - c} L ${W} ${c} V ${H - c} L ${W - c} ${H} H ${c} L 0 ${H - c} V ${c} Z`; }
   if (shape === 'shield') return `M 0 0 H ${W} V ${H * 0.45} C ${W} ${H * 0.75} ${W * 0.72} ${H * 0.9} ${W / 2} ${H} C ${W * 0.28} ${H * 0.9} 0 ${H * 0.75} 0 ${H * 0.45} Z`;
+  if (shape === 'ticket') { const r = H * 0.13; return `M 0 0 H ${W} V ${H / 2 - r} A ${r} ${r} 0 0 0 ${W} ${H / 2 + r} V ${H} H 0 V ${H / 2 + r} A ${r} ${r} 0 0 0 0 ${H / 2 - r} Z`; }
+  if (shape === 'pill') { const r = H / 2; return `M ${r} 0 H ${W - r} A ${r} ${r} 0 0 1 ${W - r} ${H} H ${r} A ${r} ${r} 0 0 1 ${r} 0 Z`; }
+  if (shape === 'diamond') return `M ${W / 2} 0 L ${W} ${H / 2} L ${W / 2} ${H} L 0 ${H / 2} Z`;
+  if (shape === 'ribbon') { const n = Math.min(W * 0.07, H * 0.45); return `M 0 0 H ${W} L ${W - n} ${H / 2} L ${W} ${H} H 0 L ${n} ${H / 2} Z`; }
+  if (shape === 'arrow') { const t = H * 0.5; return `M 0 0 H ${W - t} L ${W} ${H / 2} L ${W - t} ${H} H 0 Z`; }
   if (shape === 'hex') return `M ${W * 0.25} 0 H ${W * 0.75} L ${W} ${H / 2} L ${W * 0.75} ${H} H ${W * 0.25} L 0 ${H / 2} Z`;
   const c = Math.min(W, H) * 0.012;
   return `M ${c} 0 H ${W - c} Q ${W} 0 ${W} ${c} V ${H - c} Q ${W} ${H} ${W - c} ${H} H ${c} Q 0 ${H} 0 ${H - c} V ${c} Q 0 0 ${c} 0 Z`;
@@ -413,6 +426,40 @@ function Content({ t, d, W, H, font, fill, arcId, accent }: { t: SignTemplate; d
     const s = Ic ? H * 0.16 : 0; const ns = fit(d.number, main, W * 0.42, H * 0.4); const ss = fit(d.street.toUpperCase(), main, W * 0.52, H * 0.085);
     out.push(icon((W - s) / 2, H * 0.08, s));
     out.push(T(d.number, W / 2, H * 0.6, ns, main), bar(W * 0.3, H * 0.68, W * 0.4), T(d.street.toUpperCase(), W / 2, H * 0.68 + H * 0.03 + ss * 0.8, ss, main));
+  }
+  // ---- hình dáng bổ sung (đợt 2) ----
+  if (t.id === 'ticket') {
+    const ns = fit(d.name.toUpperCase(), main, W * 0.7, H * 0.28); const ss = fit(subUp, SUB, W * 0.56, H * 0.08, 0.3);
+    out.push(bar(W * 0.2, H * 0.13, W * 0.6), bar(W * 0.2, H * 0.87, W * 0.6));
+    out.push(T(d.name.toUpperCase(), W / 2, d.sub ? H * 0.5 : H / 2 + ns * 0.36, ns, main), T(subUp, W / 2, H * 0.5 + ss * 1.8, ss, SUB, 'middle', 0.3));
+  } else if (t.id === 'pill') {
+    const r = H / 2, s = Ic ? H * 0.5 : 0; const x0 = r * 0.6 + (Ic ? s + pad * 0.5 : 0); const tw = W - x0 - r * 0.7;
+    const ns = fit(d.name, main, tw, H * 0.36); const ss = fit(d.sub, SUB, tw, H * 0.13, 0.12);
+    out.push(icon(r * 0.6, (H - s) / 2, s));
+    out.push(T(d.name, x0, d.sub ? H * 0.52 : H / 2 + ns * 0.36, ns, main, 'start'), T(d.sub, x0, H * 0.52 + ss * 1.6, ss, SUB, 'start', 0.12));
+  } else if (t.id === 'diamond') {
+    const ns = fit(d.number, main, W * 0.42, H * 0.3); const ss = fit(d.street.toUpperCase(), main, W * 0.44, H * 0.06);
+    out.push(T(d.number, W / 2, H * 0.53, ns, main), bar(W * 0.33, H * 0.6, W * 0.34), T(d.street.toUpperCase(), W / 2, H * 0.6 + H * 0.025 + ss * 0.8, ss, main));
+  } else if (t.id === 'ribbon') {
+    const ns = fit(d.name, main, W * 0.7, H * 0.4); const ss = fit(subUp, SUB, W * 0.5, H * 0.12, 0.3);
+    out.push(T(d.name, W / 2, d.sub ? H * 0.52 : H / 2 + ns * 0.36, ns, main), T(subUp, W / 2, H * 0.52 + ss * 1.7, ss, SUB, 'middle', 0.3));
+    out.push(diamond(W * 0.12, H / 2, H * 0.06), diamond(W * 0.88, H / 2, H * 0.06));
+  } else if (t.id === 'arrow') {
+    const s = Ic ? H * 0.5 : 0; const x0 = pad + (Ic ? s + pad * 0.6 : 0); const tw = W - H * 0.5 - x0 - pad * 0.4;
+    const ns = fit(d.name.toUpperCase(), main, tw, H * 0.36); const ss = fit(d.sub, SUB, tw, H * 0.13, 0.12);
+    out.push(icon(pad, (H - s) / 2, s));
+    out.push(T(d.name.toUpperCase(), x0, d.sub ? H * 0.5 + ns * 0.1 : H / 2 + ns * 0.36, ns, main, 'start'), T(d.sub, x0, H * 0.5 + ns * 0.1 + ss * 1.6, ss, SUB, 'start', 0.12));
+  } else if (t.id === 'family') {
+    const ns = fit(d.name, main, W - pad * 2.4, H * 0.36); const line = [d.number, d.street.toUpperCase()].filter(Boolean).join('  ·  ');
+    const ls = fit(line, SUB, W * 0.7, H * 0.09, 0.2);
+    out.push(T(d.name, W / 2, H * 0.48, ns, main), bar(W * 0.3, H * 0.62, W * 0.4), diamond(W / 2, H * 0.62, H * 0.04));
+    out.push(<text key="fl" x={W / 2} y={H * 0.62 + H * 0.05 + ls * 0.8} fontFamily={`"${SUB.family}"`} fontWeight={SUB.weight} fontSize={ls} textAnchor="middle" letterSpacing={0.2 * ls} fill={acc}>{line}</text>);
+  } else if (t.id === 'medal') {
+    const r = Math.min(W, H) / 2; const s = Ic ? r * 0.55 : 0;
+    const ns = fit(d.name.toUpperCase(), main, r * 1.35, r * 0.24); const ss = fit(subUp, SUB, r * 1.0, r * 0.09, 0.3);
+    out.push(icon(W / 2 - s / 2, H / 2 - r * 0.72, s));
+    const ny = Ic ? H / 2 + r * 0.2 : H / 2 + ns * 0.36;
+    out.push(T(d.name.toUpperCase(), W / 2, ny, ns, main), bar(W / 2 - r * 0.3, ny + r * 0.12, r * 0.6), T(subUp, W / 2, ny + r * 0.12 + ss * 1.8, ss, SUB, 'middle', 0.3));
   }
   return <>{out.map((n, i) => <Fragment key={i}>{n}</Fragment>)}</>;
 }

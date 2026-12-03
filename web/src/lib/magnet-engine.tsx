@@ -160,6 +160,19 @@ export const MG_TEMPLATES: MgTemplate[] = [
   T('spa', 'tall', 'purple', 'bvp', true),
   T('kinder', 'house', 'sky', 'baloo'),
   T('realty', 'tall', 'navy', 'montserrat'),
+  T('food', 'r80', 'red', 'baloo'),
+  T('food', 'card', 'milktea', 'baloo', true),
+  T('food', 'r60', 'pizza', 'oswald'),
+  T('repair', 'r80', 'navy', 'montserrat', true),
+  T('repair', 'card', 'teal', 'oswald'),
+  T('taxi', 'tall', 'taxi', 'oswald', true),
+  T('taxi', 'card', 'navy', 'montserrat'),
+  T('spa', 'card', 'purple', 'bvp', true),
+  T('spa', 'drop', 'pink', 'bvp'),
+  T('kinder', 'card', 'sky', 'baloo', true),
+  T('kinder', 'r80', 'green', 'baloo'),
+  T('realty', 'house', 'navy', 'montserrat'),
+  T('realty', 'card', 'teal', 'bvp', true),
 ];
 export const defaultMgSpec = (): MgSpec => ({ ...MG_TEMPLATES[0].spec, material: 'flex', fridge: 'steel' });
 

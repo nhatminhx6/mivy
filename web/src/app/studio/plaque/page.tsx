@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST = templatesOf('company')[0].spec;
 
 // ảnh khách → dataURL thu nhỏ (chỉ trên máy, không gửi đi đâu)
@@ -36,6 +37,7 @@ function fileToDataUrl(f: File, max = 900): Promise<string> {
 }
 
 export default function PlaquePage() {
+  useMauClickDeepLink();
   const ready = usePLFonts();
   const [spec, setSpec] = useState<PLSpec>(FIRST);
   const [data, setData] = useState<PLData>(defaultPLData());
@@ -152,7 +154,7 @@ export default function PlaquePage() {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.material === t.spec.material;
                   const ts = plSize(t.spec.size);
                   return (
-                    <button key={t.id} type="button" onClick={() => setSpec(t.spec)} data-testid="pl-tpl"
+                    <button key={t.id} type="button" onClick={() => setSpec(t.spec)} data-testid="pl-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#ECE7DE] flex items-center justify-center p-1.5" style={{ aspectRatio: '4 / 3' }}>
                         <div style={{ width: thumbW, aspectRatio: `${ts.wMm} / ${ts.hMm}`, maxHeight: '100%', filter: 'drop-shadow(0 4px 6px rgba(40,30,20,0.25))' }}>

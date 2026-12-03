@@ -57,12 +57,13 @@ test('Thảm chùi chân: mọi mẫu × khổ, 1 màu, chữ dài, logo, khổ 
 
   for (let i = 0; i < n; i++) {
     await tpls.nth(i).click();
+    const oneInk = (await tpls.nth(i).getAttribute('data-mat')) !== 'felt';
     for (const sz of ['40x60', '60x90', '90x150']) {
       await page.getByTestId(`dm-size-${sz}`).click();
       await page.waitForTimeout(120);
       const r = await audit(page, `mẫu ${i} · ${sz}`);
       expect(r.n, `mẫu ${i}: có chữ`).toBeGreaterThanOrEqual(2);
-      if (i >= 8) expect(r.cols.length, `mẫu ${i} (1 màu): màu mực ${r.cols.join(',')}`).toBeLessThanOrEqual(1);
+      if (oneInk) expect(r.cols.length, `mẫu ${i} (1 màu): màu mực ${r.cols.join(',')}`).toBeLessThanOrEqual(1);
     }
     await page.getByTestId('dm-preview').screenshot({ path: path.join(OUT, `dm-${String(i).padStart(2, '0')}.png`) });
   }

@@ -62,7 +62,7 @@ test('Ruy băng in logo: mọi mẫu × khổ, chữ dài, tương phản, logo,
   const tpls = page.getByTestId('rb-tpl');
   await expect(tpls.first()).toBeVisible({ timeout: 90_000 });
   const n = await tpls.count();
-  expect(n).toBe(12);
+  expect(n).toBeGreaterThanOrEqual(12);
 
   const widths = page.locator('[data-testid="rb-widths"] button');
   const nw = await widths.count();

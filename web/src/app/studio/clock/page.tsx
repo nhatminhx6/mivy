@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 // đổi bố cục: ô còn nguyên chữ mẫu cũ → chữ mẫu bố cục mới; ô khách tự viết thì giữ
 function switchData(d: ClockData, from: ClockLayoutId, to: ClockLayoutId): ClockData {
   const oldS = CLOCK_SAMPLES[from], next: ClockData = { ...CLOCK_SAMPLES[to] };
@@ -66,6 +67,7 @@ export default function ClockPage() {
     setSpec((s) => ({ ...s, ...t.spec }));
   };
 
+  useMauDeepLink(CLOCK_TEMPLATES, pickTpl);
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;
   const run = async (key: string, fn: () => Promise<void>) => {
     if (busy) return;

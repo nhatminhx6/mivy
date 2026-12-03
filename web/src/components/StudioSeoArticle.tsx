@@ -2,6 +2,63 @@
 // Mục đích: cho Google chữ thật để xếp hạng (tool canvas không có text) + FAQ rich result.
 // Dùng <details> native → không cần JS, vẫn SSR. Trang nào chưa khai báo → render null.
 import Link from 'next/link';
+import { isStudioNoindex, ogImageUrl, studioProduct } from '@/lib/studioSeo';
+import { mauOfRoute } from '@/lib/mau';
+
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://mivy.vn').replace(/\/$/, '');
+
+// Schema Service + BreadcrumbList + link tới trang /mau của sản phẩm — render ở MỌI trang studio công khai.
+function StudioSchemaAndMau({ slug }: { slug: string }) {
+  if (isStudioNoindex(slug)) return null;
+  const p = studioProduct(slug);
+  const url = `${SITE}/studio/${slug}`;
+  const mau = mauOfRoute(slug);
+  const ld = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: `In ${p.name.toLowerCase()} theo yêu cầu`,
+      serviceType: p.name,
+      description: p.blurb,
+      url,
+      image: ogImageUrl(p.name, 'Thiết kế online · xuất file in chuẩn'),
+      provider: { '@id': `${SITE}/#business` },
+      areaServed: [{ '@type': 'City', name: 'Thành phố Hồ Chí Minh' }, { '@type': 'Country', name: 'Việt Nam' }],
+      ...(mau.length ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: `Mẫu ${p.name.toLowerCase()}`, numberOfItems: mau.length, url: `${SITE}/mau#${slug}` } } : {}),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: SITE },
+        { '@type': 'ListItem', position: 2, name: 'Sản phẩm in', item: `${SITE}/in` },
+        { '@type': 'ListItem', position: 3, name: p.name, item: url },
+      ],
+    },
+  ];
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      {mau.length > 0 && (
+        <section className="mt-10 border-t border-mv-hair pt-8" aria-label={`Mẫu ${p.name.toLowerCase()} có sẵn`}>
+          <div className="max-w-3xl mx-auto">
+            <div className="flex items-baseline justify-between gap-3 mb-3">
+              <h2 className="text-xl font-extrabold text-mv-fg">{mau.length} mẫu {p.name.toLowerCase()} có sẵn</h2>
+              <Link href="/mau" className="text-sm font-semibold text-mv-accent hover:underline shrink-0">Toàn bộ kho mẫu →</Link>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {mau.map((m) => (
+                <Link key={m.slug} href={`/mau/${m.slug}`} className="text-sm font-semibold px-3 py-1.5 rounded-lg border border-mv-hair text-mv-fg hover:bg-mv-accent-soft">
+                  {m.name}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
 
 type Faq = { q: string; a: string };
 type RelatedLink = { href: string; label: string };
@@ -2873,6 +2930,15 @@ const CONTENT: Record<string, Article> = {
 };
 
 export function StudioSeoArticle({ slug }: { slug: string }) {
+  return (
+    <>
+      <StudioSchemaAndMau slug={slug} />
+      <ArticleBody slug={slug} />
+    </>
+  );
+}
+
+function ArticleBody({ slug }: { slug: string }) {
   const a = CONTENT[slug];
   if (!a) return null;
 

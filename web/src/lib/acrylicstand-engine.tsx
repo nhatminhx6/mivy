@@ -57,6 +57,8 @@ export const AS_PALETTES: AsPalette[] = [
   { id: 'gold', name: 'Vàng đồng', ink: '#8A6420', accent: '#D4A940' },
   { id: 'mint', name: 'Xanh bạc hà', ink: '#13715F', accent: '#3CC2A0' },
   { id: 'purple', name: 'Tím', ink: '#5B2D9E', accent: '#A779F2' },
+  { id: 'coral', name: 'Cam san hô', ink: '#B4431F', accent: '#F28A5B' },
+  { id: 'sky', name: 'Xanh trời', ink: '#1F6FB2', accent: '#6CB8F0' },
 ];
 export const asPalette = (id: string) => AS_PALETTES.find((p) => p.id === id) || AS_PALETTES[0];
 
@@ -233,6 +235,22 @@ export const AS_TEMPLATES: AsTemplate[] = [
   T('khung-long', 'Khủng long', 'Trẻ em', { chars: ['dino'], base: 'oval', palette: 'mint', height: 80 }, { name: 'Bé Bin', sub: 'Tròn 3 tuổi', topText: '', sign: '' }),
   T('tot-nghiep', 'Tân cử nhân', 'Kỷ niệm', { chars: ['grad'], base: 'name', palette: 'navy', height: 120 }, { name: 'Thu Hà', sub: 'Tốt nghiệp 2026', topText: '', sign: '' }),
   T('mascot', 'Linh vật cửa hàng', 'Doanh nghiệp', { chars: ['mascot'], base: 'rect', palette: 'ink', height: 150, font: 'bvp' }, { name: 'AN KHANG CAFÉ', sub: '12 Nguyễn Huệ · 0909 123 456', topText: '', sign: 'XIN CHÀO!' }),
+  // ---- thêm: cặp nhân vật
+  T('hai-boss', 'Hai boss mèo – chó', 'Thú cưng', { kind: 'couple', chars: ['cat', 'corgi'], base: 'name', palette: 'coral', height: 100 }, { name: 'Mochi & Lu Lu', sub: 'Anh em nhà mình', topText: '', sign: '' }),
+  T('ban-than', 'Bạn thân', 'Quà tặng', { kind: 'couple', chars: ['bear', 'bunny'], base: 'oval', palette: 'rose', font: 'dancing', height: 100 }, { name: 'Best Friends', sub: 'Thu Hà & Bảo Ngọc', topText: '', sign: '' }),
+  T('khung-long-doi', 'Cặp khủng long', 'Trẻ em', { kind: 'couple', chars: ['dino', 'astro'], base: 'rect', palette: 'sky', height: 100 }, { name: 'Bin & Bon', sub: 'Hai anh em siêu quậy', topText: '', sign: '' }),
+  T('tot-nghiep-doi', 'Tốt nghiệp cùng nhau', 'Kỷ niệm', { kind: 'couple', chars: ['grad', 'grad'], base: 'name', palette: 'navy', height: 120 }, { name: 'Lớp 12A1', sub: 'Khoá 2023 – 2026', topText: '', sign: '' }),
+  // ---- thêm: nhân vật đơn
+  T('cun-tron', 'Cún tròn sinh nhật', 'Thú cưng', { chars: ['corgi'], base: 'oval', palette: 'sky', font: 'dancing', height: 80 }, { name: 'Happy Birthday', sub: 'Lu Lu tròn 3 tuổi', topText: '', sign: '' }),
+  T('meo-tho', 'Mèo cảm ơn', 'Doanh nghiệp', { chars: ['cat'], base: 'rect', palette: 'coral', height: 120, font: 'bvp' }, { name: 'CẢM ƠN BẠN', sub: 'Đã ủng hộ tiệm nhỏ', topText: '', sign: '' }),
+  T('mascot-mo-cua', 'Linh vật “Đang mở cửa”', 'Doanh nghiệp', { chars: ['mascot'], base: 'rect', palette: 'coral', height: 150, font: 'bvp' }, { name: 'TIỆM BÁNH NHÀ AN', sub: '7:00 – 21:00 mỗi ngày', topText: '', sign: 'ĐANG MỞ CỬA' }),
+  T('idol-light', 'Idol bảng cổ vũ', 'Fan merch', { chars: ['idol'], base: 'name', palette: 'rose', height: 150, font: 'vibes' }, { name: 'Thu Hà', sub: 'Fan meeting 2027', topText: '', sign: '' }),
+  // ---- thêm: chỉ chữ
+  T('topper-hpbd', 'Cake topper sinh nhật', 'Trẻ em', { kind: 'text', chars: [], base: 'oval', palette: 'rose', font: 'vibes', height: 80 }, { name: 'Bảo Anh', sub: 'Tròn 1 tuổi', topText: 'Happy Birthday', sign: '' }),
+  T('topper-anni', 'Kỷ niệm ngày cưới', 'Cưới', { kind: 'text', chars: [], base: 'oval', palette: 'gold', font: 'vibes', height: 100 }, { name: 'Quốc Bảo & Thu Hà', sub: '10 năm bên nhau', topText: 'Happy Anniversary', sign: '' }),
+  T('cam-on-thay', 'Tri ân thầy cô', 'Kỷ niệm', { kind: 'text', chars: [], base: 'rect', palette: 'navy', font: 'playfair', height: 100 }, { name: 'Cô Thu Hà', sub: 'Lớp 12A1 · 20/11/2026', topText: 'Thank you', sign: '' }),
+  T('bang-ten-ban', 'Bảng tên bàn làm việc', 'Doanh nghiệp', { kind: 'text', chars: [], base: 'rect', palette: 'ink', font: 'bvp', height: 80 }, { name: 'Trưởng phòng Kinh doanh', sub: 'Phòng 302 · Ext 18', topText: 'Gia Khánh', sign: '' }),
+  T('best-mom', 'Best Mom', 'Quà tặng', { kind: 'text', chars: [], base: 'oval', palette: 'coral', font: 'dancing', height: 80 }, { name: 'Yêu mẹ nhiều nhất', sub: 'Con Bảo Anh', topText: 'Best Mom', sign: '' }),
 ];
 export const defaultAs = () => ({ spec: { ...AS_TEMPLATES[0].spec, tpl: AS_TEMPLATES[0].id } as AsSpec, data: { ...AS_TEMPLATES[0].data } });
 

@@ -1,0 +1,5 @@
+_home                score 90 FCP 1836 LCP 2978 TBT 200 CLS 0.001 SI 1836 bytes 1156KB
+_in                  score 94 FCP 2065 LCP 2489 TBT 0 CLS 0.054 SI 2065 bytes 442KB
+_studio_invitation   score 71 FCP 1953 LCP 5134 TBT 365 CLS 0.000 SI 1953 bytes 1473KB
+_studio_mug          score 67 FCP 1938 LCP 5349 TBT 511 CLS 0.001 SI 2040 bytes 1476KB
+_studio_sticker      score 73 FCP 1952 LCP 4754 TBT 359 CLS 0.000 SI 2874 bytes 2804KB

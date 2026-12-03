@@ -75,6 +75,10 @@ export const NL_TEMPLATES: NlTemplate[] = [
   T('dino', 'baloo', 'solid'), T('unicorn', 'lobster', 'light'), T('car', 'bungee', 'solid'), T('rocket', 'baloo', 'solid'),
   T('cat', 'baloo', 'light'), T('bear', 'dancing', 'light'), T('flower', 'lobster', 'solid'), T('hero', 'bungee', 'solid'),
   T('whale', 'baloo', 'light'), T('rainbow', 'baloo', 'solid'), T('soccer', 'montserrat', 'solid'), T('crown', 'dancing', 'light'),
+  // biến thể thứ 2 mỗi chủ đề: kiểu nền còn lại + font khác
+  T('dino', 'bungee', 'light'), T('unicorn', 'dancing', 'solid'), T('car', 'montserrat', 'light'), T('rocket', 'bungee', 'light'),
+  T('cat', 'lobster', 'solid'), T('bear', 'baloo', 'solid'), T('flower', 'dancing', 'light'), T('hero', 'montserrat', 'light'),
+  T('whale', 'lobster', 'solid'), T('rainbow', 'dancing', 'light'), T('soccer', 'bungee', 'light'), T('crown', 'lobster', 'solid'),
 ];
 export const defaultNlSpec = (): NlSpec => ({ ...NL_TEMPLATES[0].spec, showSchool: true, showPhone: true });
 export const defaultNlKid = (): NlKid => ({ name: 'Gia Khánh', cls: 'Lớp 2A', school: 'TH An Khang', phone: '0909 123 456' });

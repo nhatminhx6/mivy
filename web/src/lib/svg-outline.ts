@@ -22,6 +22,7 @@ const FONTS: Record<string, Variant[]> = {
   'dancing script': [{ weight: 700, italic: false, url: '/fonts/DancingScript-700.ttf' }],
   lobster: [{ weight: 400, italic: false, url: '/fonts/Lobster-400.ttf' }],
   bungee: [{ weight: 400, italic: false, url: '/fonts/Bungee-400.ttf' }],
+  mansalva: [{ weight: 400, italic: false, url: '/fonts/Mansalva-400.ttf' }],
   'cormorant garamond': [
     { weight: 500, italic: true, url: '/fonts/CormorantGaramond-500i.ttf' },
     { weight: 600, italic: false, url: '/fonts/CormorantGaramond-600.ttf' },
@@ -171,6 +172,8 @@ export function outlineTextInto(src: SVGSVGElement, clone: SVGSVGElement): void 
   const cloneTexts = Array.from(clone.querySelectorAll('text'));
   if (srcTexts.length === 0 || srcTexts.length !== cloneTexts.length) return;
   srcTexts.forEach((t, i) => {
+    // chữ chạy cung vẽ từng ký tự → ký tự trắng (dấu cách) không có nét: bỏ hẳn, đừng để sót <text> trong file in
+    if (!(t.textContent || '').trim()) { cloneTexts[i].remove(); return; }
     const d = buildPath(t as unknown as SVGTextContentElement);
     if (!d) return; // giữ nguyên <text> clone (fallback: font vẫn được nhúng)
     const path = document.createElementNS(SVGNS, 'path');

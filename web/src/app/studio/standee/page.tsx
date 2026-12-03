@@ -5,7 +5,7 @@
 import { useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, Loader2 } from 'lucide-react';
 import {
-  ST_BLEED_MM, ST_FIELDS, ST_FONTS, ST_FONT_CSS, ST_LAYOUTS, ST_PALETTES, ST_SIZES, ST_TEMPLATES,
+  ST_BLEED_MM, ST_FIELDS, ST_FONTS, ST_FONT_CSS, ST_LAYOUTS, ST_PALETTES, ST_SIZES, ST_TEMPLATES, ST_STYLES,
   StandeeSvg, stSize, defaultSTData, useSTFonts, type STData, type STSpec,
 } from '@/lib/standee-engine';
 import { svgFileBlob, svgToJpeg, svgToPng, svgToPrintPdf } from '@/lib/svg-export';
@@ -27,6 +27,8 @@ export default function StandeePage() {
   const printRef = useRef<HTMLDivElement | null>(null);
 
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [style, setStyle] = useState('all');
+  const shown = style === 'all' ? ST_TEMPLATES : ST_TEMPLATES.filter((t) => ST_STYLES.find((s) => s.id === style)!.layouts.includes(t.spec.layout));
   const set = (p: Partial<STSpec>) => setSpec((s) => ({ ...s, ...p }));
   const setField = (key: string, v: string) => setData((d) => ({ ...d, [key]: v }));
   const sz = stSize(spec.size);
@@ -63,8 +65,11 @@ export default function StandeePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,360px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${ST_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="st-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...ST_STYLES].map((s) => <button key={s.id} type="button" onClick={() => setStyle(s.id)} className={chip(style === s.id)}>{s.name}</button>)}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2.5">
-                {ST_TEMPLATES.map((t) => {
+                {shown.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
                     <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="st-tpl"

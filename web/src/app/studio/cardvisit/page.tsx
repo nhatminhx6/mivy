@@ -5,7 +5,7 @@
 import { useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, Loader2 } from 'lucide-react';
 import {
-  CV_BLEED_MM, CV_FIELDS, CV_FONTS, CV_FONT_CSS, CV_LAYOUTS, CV_PALETTES, CV_SIZES, CV_TEMPLATES,
+  CV_BLEED_MM, CV_FIELDS, CV_FONTS, CV_FONT_CSS, CV_LAYOUTS, CV_PALETTES, CV_SIZES, CV_STYLES, CV_TEMPLATES,
   CardVisitSvg, cvSize, defaultCVData, useCVFonts, type CVData, type CVSpec,
 } from '@/lib/cardvisit-engine';
 import { svgFileBlob, svgToJpeg, svgToPng, svgsToPrintPdf } from '@/lib/svg-export';
@@ -29,6 +29,9 @@ export default function CardVisitPage() {
   const printBackRef = useRef<HTMLDivElement | null>(null);
 
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [style, setStyle] = useState('all');
+  const styleLayouts = CV_STYLES.find((x) => x.id === style)?.layouts;
+  const shown = styleLayouts ? CV_TEMPLATES.filter((t) => styleLayouts.includes(t.spec.layout)) : CV_TEMPLATES;
   const set = (p: Partial<CVSpec>) => setSpec((s) => ({ ...s, ...p }));
   const setField = (key: string, v: string) => setData((d) => ({ ...d, [key]: v }));
   const sz = cvSize(spec.size);
@@ -79,8 +82,14 @@ export default function CardVisitPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${CV_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="cv-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...CV_STYLES].map((x) => (
+                  <button key={x.id} type="button" onClick={() => setStyle(x.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${style === x.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{x.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {CV_TEMPLATES.map((t) => {
+                {shown.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
                     <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="cv-tpl"

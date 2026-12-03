@@ -67,7 +67,7 @@ test('Quạt cầm tay: mọi mẫu × hình × tay cầm, chữ dài, tải fil
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/studio/fan');
   const tpls = page.getByTestId('fan-tpl');
-  await expect(tpls).toHaveCount(14, { timeout: 120_000 });
+  await expect(tpls).toHaveCount(28, { timeout: 120_000 });
   await page.getByTestId('tab-flat').click();
   const shapes = page.getByTestId('fan-shape'), handles = page.getByTestId('fan-handle');
   expect(await shapes.count()).toBe(4);

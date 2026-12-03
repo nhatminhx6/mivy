@@ -31,11 +31,14 @@ export const SH_FONTS: SHFont[] = [
   { id: 'cormorant', name: 'Cormorant (cổ điển)', family: 'Cormorant Garamond', weight: 700, upper: true },
   { id: 'greatvibes', name: 'Great Vibes (bay bướm)', family: 'Great Vibes', weight: 400, script: true },
   { id: 'dancing', name: 'Dancing Script', family: 'Dancing Script', weight: 700, script: true },
+  { id: 'brush', name: 'Mansalva (bút lông)', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee (retro)', family: 'Bungee', weight: 400, upper: true },
+  { id: 'baloo', name: 'Baloo (dễ thương)', family: 'Baloo 2', weight: 800 },
 ];
 export const shFont = (id: string) => SH_FONTS.find((f) => f.id === id) || SH_FONTS[0];
 const SUB = 'Be Vietnam Pro';
 
-export const SH_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap');`;
+export const SH_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Great+Vibes&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useSHFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -84,7 +87,7 @@ const lum = (hex: string) => { const s = hex.replace('#', ''); const [r, g, b] =
 export const lowContrast = (satin: string, ink: string) => Math.abs(lum(shSatin(satin).bg) - lum(shInk(ink).flat)) < 70;
 
 // ---------- bố cục + mẫu ----------
-export type SHLayout = 'classic' | 'laurel' | 'script' | 'stars' | 'stripe' | 'crown';
+export type SHLayout = 'classic' | 'laurel' | 'script' | 'stars' | 'stripe' | 'crown' | 'brush' | 'tile' | 'retro' | 'cute';
 export const SH_LAYOUTS: { id: SHLayout; name: string }[] = [
   { id: 'classic', name: 'Viền kép cổ điển' },
   { id: 'laurel', name: 'Nguyệt quế' },
@@ -92,6 +95,18 @@ export const SH_LAYOUTS: { id: SHLayout; name: string }[] = [
   { id: 'stars', name: 'Rắc sao' },
   { id: 'stripe', name: 'Sọc 2 mép' },
   { id: 'crown', name: 'Vương miện' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const SH_STYLES: { id: string; name: string; layouts: SHLayout[] }[] = [
+  { id: 'sang', name: 'Sang trọng', layouts: ['classic', 'laurel', 'crown', 'script'] },
+  { id: 'tre', name: 'Sự kiện', layouts: ['stars', 'stripe'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export type SHFinish = 'rosette' | 'fringe' | 'plain';
 export const SH_FINISHES: { id: SHFinish; name: string }[] = [
@@ -116,6 +131,32 @@ export const SH_TEMPLATES: SHTemplate[] = [
   { id: 'tot-nghiep', name: 'Tốt nghiệp', spec: { layout: 'laurel', satin: 'xanh', ink: 'gold', font: 'cormorant', finish: 'fringe' }, data: { title: 'TỐT NGHIỆP 2027', sub: 'KHOA KINH TẾ', back: '' } },
   { id: 'dai-bieu', name: 'Đại biểu', spec: { layout: 'crown', satin: 'ngoc', ink: 'gold', font: 'montserrat', finish: 'rosette' }, data: { title: 'ĐẠI BIỂU', sub: 'ĐẠI HỘI ĐOÀN 2027', back: '' } },
   { id: 'phu-dau', name: 'Phù dâu', spec: { layout: 'script', satin: 'hong', ink: 'black', font: 'greatvibes', finish: 'plain' }, data: { title: 'Phù dâu', sub: 'TEAM BRIDE', back: '' } },
+  { id: 'dai-su-den', name: 'Đại sứ · đen vàng', spec: { layout: 'classic', satin: 'den', ink: 'gold', font: 'cormorant', finish: 'fringe' }, data: { title: 'ĐẠI SỨ THƯƠNG HIỆU', sub: 'GIA KHÁNH FASHION 2027', back: '#giakhanhfashion' } },
+  { id: 'le-tan', name: 'Lễ tân', spec: { layout: 'classic', satin: 'trang', ink: 'black', font: 'montserrat', finish: 'plain' }, data: { title: 'LỄ TÂN', sub: 'HỘI NGHỊ KHÁCH HÀNG 2027', back: '' } },
+  { id: 'mc', name: 'MC sự kiện', spec: { layout: 'stars', satin: 'xanh', ink: 'gold', font: 'oswald', finish: 'rosette' }, data: { title: 'MC', sub: 'GALA DINNER 2026', back: '' } },
+  { id: 'khai-truong', name: 'Khai trương', spec: { layout: 'classic', satin: 'do', ink: 'gold', font: 'playfair', finish: 'rosette' }, data: { title: 'KHAI TRƯƠNG', sub: 'AN KHANG MART · 01.01.2027', back: '' } },
+  { id: 'tan-sv-do', name: 'Tân sinh viên · đỏ', spec: { layout: 'stripe', satin: 'do', ink: 'white', font: 'montserrat', finish: 'plain' }, data: { title: 'TÂN SINH VIÊN K51', sub: 'Chào mừng tân sinh viên', back: 'K51 · 2027' } },
+  { id: 'tnv-xanh', name: 'Tình nguyện viên · xanh', spec: { layout: 'stripe', satin: 'xanh', ink: 'white', font: 'oswald', finish: 'plain' }, data: { title: 'TÌNH NGUYỆN VIÊN', sub: 'GIẢI CHẠY AN KHANG RUN', back: '' } },
+  { id: 'bride-hong', name: 'Bride to be · hồng', spec: { layout: 'script', satin: 'hong', ink: 'white', font: 'greatvibes', finish: 'rosette' }, data: { title: 'Bride to be', sub: 'CÔ DÂU BẢO NGỌC', back: '' } },
+  { id: 'sinh-nhat-hong', name: 'Sinh nhật · hồng chữ đen', spec: { layout: 'stars', satin: 'hong', ink: 'black', font: 'dancing', finish: 'fringe' }, data: { title: 'Happy Birthday', sub: 'THU HÀ · 20 TUỔI', back: '' } },
+  { id: 'sinh-nhat-ngoc', name: 'Sinh nhật · xanh ngọc', spec: { layout: 'stars', satin: 'ngoc', ink: 'white', font: 'dancing', finish: 'plain' }, data: { title: 'Happy Birthday', sub: 'QUỐC BẢO · 30 TUỔI', back: '' } },
+  { id: 'miss-trang', name: 'Hoa khôi · trắng', spec: { layout: 'crown', satin: 'trang', ink: 'gold', font: 'cormorant', finish: 'rosette' }, data: { title: 'HOA KHÔI 2027', sub: 'TRƯỜNG ĐH AN KHANG', back: '' } },
+  { id: 'vip-do', name: 'VIP · đỏ', spec: { layout: 'laurel', satin: 'do', ink: 'gold', font: 'cormorant', finish: 'fringe' }, data: { title: 'VIP', sub: 'KHÁCH MỜI DANH DỰ', back: '' } },
+  { id: 'tot-nghiep-den', name: 'Tốt nghiệp · đen', spec: { layout: 'laurel', satin: 'den', ink: 'gold', font: 'playfair', finish: 'fringe' }, data: { title: 'CLASS OF 2027', sub: 'KHOA CÔNG NGHỆ', back: '' } },
+  { id: 'dai-bieu-do', name: 'Đại biểu · đỏ', spec: { layout: 'crown', satin: 'do', ink: 'gold', font: 'montserrat', finish: 'rosette' }, data: { title: 'ĐẠI BIỂU', sub: 'HỘI NGHỊ ĐẠI BIỂU 2027', back: '' } },
+  { id: 'thu-phap-do', name: 'Thư pháp · đỏ nhũ vàng', spec: { layout: 'brush', satin: 'do', ink: 'gold', font: 'brush', finish: 'rosette' }, data: { title: 'Đại Sứ Trà Việt', sub: 'AN KHANG TEA 2027', back: '' } },
+  { id: 'thu-phap-trang', name: 'Thư pháp · trắng mực đen', spec: { layout: 'brush', satin: 'trang', ink: 'black', font: 'brush', finish: 'plain' }, data: { title: 'Tân Niên 2027', sub: 'GIA KHÁNH GROUP', back: '' } },
+  { id: 'thu-phap-den', name: 'Thư pháp · đen nhũ vàng', spec: { layout: 'brush', satin: 'den', ink: 'gold', font: 'brush', finish: 'fringe' }, data: { title: 'Chú Rể', sub: 'QUỐC BẢO & THU HÀ', back: '' } },
+  { id: 'gach-bong-xanh', name: 'Gạch bông · xanh', spec: { layout: 'tile', satin: 'xanh', ink: 'white', font: 'playfair', finish: 'plain' }, data: { title: 'BAN TỔ CHỨC', sub: 'HỘI CHỢ TẾT 2027', back: '' } },
+  { id: 'gach-bong-ngoc', name: 'Gạch bông · xanh ngọc', spec: { layout: 'tile', satin: 'ngoc', ink: 'gold', font: 'cormorant', finish: 'rosette' }, data: { title: 'LỄ TÂN', sub: 'TIỆC CƯỚI THU HÀ', back: '' } },
+  { id: 'gach-bong-do', name: 'Gạch bông · đỏ', spec: { layout: 'tile', satin: 'do', ink: 'gold', font: 'playfair', finish: 'fringe' }, data: { title: 'KHÁCH MỜI', sub: 'KHAI TRƯƠNG AN KHANG', back: '' } },
+  { id: 'retro-vang', name: 'Retro · vàng', spec: { layout: 'retro', satin: 'vang', ink: 'black', font: 'bungee', finish: 'plain' }, data: { title: 'TEAM BRIDE', sub: 'BACHELORETTE 2027', back: '' } },
+  { id: 'retro-den', name: 'Retro · đen bạc', spec: { layout: 'retro', satin: 'den', ink: 'silver', font: 'bungee', finish: 'rosette' }, data: { title: 'BIRTHDAY GIRL', sub: 'THU HÀ · 25', back: '' } },
+  { id: 'retro-xanh', name: 'Retro · xanh', spec: { layout: 'retro', satin: 'xanh', ink: 'white', font: 'bungee', finish: 'plain' }, data: { title: 'CREW', sub: 'AN KHANG RUN 2027', back: '' } },
+  { id: 'cute-hong', name: 'Dễ thương · hồng', spec: { layout: 'cute', satin: 'hong', ink: 'white', font: 'baloo', finish: 'rosette' }, data: { title: 'Bé Yêu 1 Tuổi', sub: 'GIA KHÁNH', back: '' } },
+  { id: 'cute-trang', name: 'Dễ thương · trắng', spec: { layout: 'cute', satin: 'trang', ink: 'black', font: 'baloo', finish: 'plain' }, data: { title: 'Birthday Girl', sub: 'BẢO NGỌC · 6 TUỔI', back: '' } },
+  { id: 'cute-vang', name: 'Dễ thương · vàng', spec: { layout: 'cute', satin: 'vang', ink: 'black', font: 'baloo', finish: 'fringe' }, data: { title: 'Mẹ Bỉm Sữa', sub: 'TEAM BABY SHOWER', back: '' } },
+  { id: 'chu-re', name: 'Chú rể', spec: { layout: 'script', satin: 'den', ink: 'silver', font: 'greatvibes', finish: 'plain' }, data: { title: 'Chú Rể', sub: 'QUỐC BẢO & THU HÀ', back: '' } },
 ];
 export const defaultSHSpec = (): SHSpec => ({ ...SH_TEMPLATES[0].spec, size: SH_SIZES[0].id });
 export const defaultSHData = (): SHData => ({ ...SH_TEMPLATES[0].data, names: '' });
@@ -201,11 +242,12 @@ export function SashSvg({ spec, data, name, mode, style }: { spec: SHSpec; data:
 
   // ---- khối chữ đoạn trước ----
   const script = !!fnt.script;
-  const lsT = script ? 0 : fnt.family === 'Oswald' ? 0.06 : 0.04;
+  const lsT = script || fnt.family === 'Mansalva' ? 0 : fnt.family === 'Oswald' ? 0.06 : fnt.family === 'Bungee' ? 0.02 : 0.04;
   const stripe = spec.layout === 'stripe';
-  const inner = stripe ? W * 0.2 : spec.layout === 'classic' ? W * 0.13 : W * 0.08; // mép trên/dưới dành cho viền
+  const L2 = spec.layout;
+  const inner = stripe || L2 === 'tile' ? W * 0.2 : L2 === 'retro' ? W * 0.17 : L2 === 'cute' ? W * 0.14 : spec.layout === 'classic' || L2 === 'brush' ? W * 0.13 : W * 0.08; // mép trên/dưới dành cho viền
   const avail = W - inner * 2;
-  const deco = spec.layout === 'laurel' ? W * 1.15 : spec.layout === 'crown' ? W * 0.75 : spec.layout === 'classic' || spec.layout === 'script' ? W * 0.45 : 0;
+  const deco = L2 === 'brush' ? W * 0.75 : L2 === 'tile' ? W * 0.6 : L2 === 'retro' || L2 === 'cute' ? W * 0.5 : spec.layout === 'laurel' ? W * 1.15 : spec.layout === 'crown' ? W * 0.75 : spec.layout === 'classic' || spec.layout === 'script' ? W * 0.45 : 0;
   const zoneW = fz.b - fz.a;
   const capK = script ? 0.5 : 0.72; // chiều cao chữ hoa / cỡ chữ
   const TS = { fam: fnt.family, wt: fnt.weight };
@@ -247,7 +289,9 @@ export function SashSvg({ spec, data, name, mode, style }: { spec: SHSpec; data:
 
   const decoEls: ReactNode[] = [];
   const midY = W / 2;
-  const tL = cx - tWidth / 2, tR = cx + tWidth / 2;
+  const sWidth = sub ? textW(sub, sS, { fam: SUB, wt: 600, ls: sS * 0.12 }) : 0;
+  const bW = Math.max(tWidth, sWidth);
+  const tL = cx - bW / 2, tR = cx + bW / 2;
   if (!decoOn) { /* nhường chỗ cho chữ dài */ } else if (spec.layout === 'classic') {
     for (const s of [-1, 1]) decoEls.push(<path key={`d${s}`} d={diamond(s < 0 ? tL - W * 0.22 : tR + W * 0.22, midY, W * 0.09)} fill={inkFill} />,
       <path key={`l${s}`} d={`M${f1(s < 0 ? tL - W * 0.36 : tR + W * 0.36)} ${f1(midY)}H${f1(s < 0 ? tL - W * 0.5 : tR + W * 0.5)}`} stroke={inkFill} strokeWidth={0.9} />);
@@ -257,6 +301,38 @@ export function SashSvg({ spec, data, name, mode, style }: { spec: SHSpec; data:
   } else if (spec.layout === 'crown') {
     decoEls.push(<path key="cr" d={crownPath(tL - W * 0.42, midY, W * 0.34)} fill={inkFill} />);
     decoEls.push(<path key="cr2" d={starPath(tR + W * 0.3, midY, W * 0.13)} fill={inkFill} />);
+  } else if (L2 === 'brush') {
+    const ex = tL - W * 0.4, er = W * 0.28, c = 2 * Math.PI * er;
+    decoEls.push(<circle key="en" cx={f1(ex)} cy={f1(midY)} r={f1(er)} fill="none" stroke={inkFill} strokeWidth={f1(W * 0.07)} strokeLinecap="round" strokeDasharray={`${f1(c * 0.84)} ${f1(c)}`} transform={`rotate(-60 ${f1(ex)} ${f1(midY)})`} />);
+    const ss = W * 0.4, sx = tR + W * 0.22, sy = midY - ss / 2;
+    decoEls.push(<g key="seal" transform={`rotate(-5 ${f1(sx + ss / 2)} ${f1(midY)})`}>
+      <rect x={f1(sx)} y={f1(sy)} width={f1(ss)} height={f1(ss)} rx={f1(ss * 0.08)} fill={inkFill} />
+      <rect x={f1(sx + ss * 0.1)} y={f1(sy + ss * 0.1)} width={f1(ss * 0.8)} height={f1(ss * 0.8)} rx={f1(ss * 0.05)} fill="none" stroke={bg} strokeWidth={f1(ss * 0.035)} />
+      <text x={f1(sx + ss / 2)} y={f1(sy + ss * 0.7)} textAnchor="middle" fontFamily='"Mansalva"' fontSize={f1(ss * 0.56)} fill={bg}>{(title.trim()[0] || 'A').toUpperCase()}</text>
+    </g>);
+  } else if (L2 === 'tile') {
+    for (const s of [-1, 1]) {
+      const z = W * 0.36, x = s < 0 ? tL - W * 0.14 - z : tR + W * 0.14, y = midY - z / 2;
+      decoEls.push(<g key={`tc${s}`}>
+        <rect x={f1(x)} y={f1(y)} width={f1(z)} height={f1(z)} fill="none" stroke={inkFill} strokeWidth={f1(W * 0.012)} />
+        {[[0, 0, 0], [z, 0, 90], [z, z, 180], [0, z, 270]].map(([dx, dy, a]) => <path key={`${dx}${dy}`} d={`M0 0H${f1(z * 0.32)}A${f1(z * 0.32)} ${f1(z * 0.32)} 0 0 1 0 ${f1(z * 0.32)}Z`} transform={`translate(${f1(x + dx)} ${f1(y + dy)}) rotate(${a})`} fill={inkFill} />)}
+        <path d={diamond(x + z / 2, y + z / 2, z * 0.26)} fill={inkFill} transform={`rotate(0)`} />
+        <path d={`M${f1(x + z / 2)} ${f1(y + z * 0.18)}L${f1(x + z * 0.82)} ${f1(y + z / 2)}L${f1(x + z / 2)} ${f1(y + z * 0.82)}L${f1(x + z * 0.18)} ${f1(y + z / 2)}Z`} fill="none" stroke={inkFill} strokeWidth={f1(W * 0.008)} />
+      </g>);
+    }
+  } else if (L2 === 'retro') {
+    for (const s of [-1, 1]) {
+      const bx = s < 0 ? tL - W * 0.3 : tR + W * 0.3, R = W * 0.2;
+      let d = '';
+      for (let i = 0; i < 24; i++) { const a = (i * Math.PI) / 12, rr = i % 2 ? R * 0.62 : R; d += `${i ? 'L' : 'M'}${f1(bx + Math.cos(a) * rr)} ${f1(midY + Math.sin(a) * rr)}`; }
+      decoEls.push(<path key={`b${s}`} d={d + 'Z'} fill={inkFill} />, <circle key={`bc${s}`} cx={f1(bx)} cy={f1(midY)} r={f1(R * 0.3)} fill={bg} />);
+    }
+  } else if (L2 === 'cute') {
+    const spk = (x: number, y: number, r: number) => `M${f1(x)} ${f1(y - r)}Q${f1(x + r * 0.16)} ${f1(y - r * 0.16)} ${f1(x + r)} ${f1(y)}Q${f1(x + r * 0.16)} ${f1(y + r * 0.16)} ${f1(x)} ${f1(y + r)}Q${f1(x - r * 0.16)} ${f1(y + r * 0.16)} ${f1(x - r)} ${f1(y)}Q${f1(x - r * 0.16)} ${f1(y - r * 0.16)} ${f1(x)} ${f1(y - r)}Z`;
+    for (const s of [-1, 1]) {
+      const x = s < 0 ? tL - W * 0.24 : tR + W * 0.24;
+      decoEls.push(<path key={`sp${s}`} d={spk(x, midY - W * 0.06, W * 0.15)} fill={inkFill} />, <path key={`sh${s}`} d={heartPath(x + s * W * 0.15, midY + W * 0.16, W * 0.07)} fill={inkFill} />, <circle key={`sd${s}`} cx={f1(x - s * W * 0.16)} cy={f1(midY + W * 0.14)} r={f1(W * 0.03)} fill={inkFill} />);
+    }
   } else if (spec.layout === 'script') {
     for (const s of [-1, 1]) decoEls.push(<path key={`h${s}`} d={heartPath(s < 0 ? tL - W * 0.22 : tR + W * 0.22, midY, W * 0.1)} fill={inkFill} />);
   }
@@ -271,6 +347,31 @@ export function SashSvg({ spec, data, name, mode, style }: { spec: SHSpec; data:
     for (const y of [W * 0.13 + 1.6, W - W * 0.13 - 1.6]) longEls.push(<rect key={`t${y}`} x={0} y={f1(y - 0.4)} width={L} height={0.8} fill={inkFill} />);
   } else if (spec.layout === 'laurel' || spec.layout === 'crown') {
     for (const y of [W * 0.07, W * 0.93]) longEls.push(<rect key={`a${y}`} x={0} y={f1(y - 0.5)} width={L} height={1} fill={inkFill} />);
+  } else if (L2 === 'brush') {
+    for (const [y, t] of [[W * 0.07, W * 0.05], [W * 0.93, W * 0.05]] as const) for (let x = 4, k = 0; x < L - 10; k++) {
+      const len = 70 + ((k * 37) % 50), xe = Math.min(L - 4, x + len), tt = t * (0.7 + ((k * 13) % 5) / 10);
+      longEls.push(<path key={`bs${y}${x}`} d={`M${f1(x)} ${f1(y)}Q${f1(x + len * 0.15)} ${f1(y - tt * 0.6)} ${f1(x + len * 0.5)} ${f1(y - tt * 0.45)}Q${f1(xe - len * 0.1)} ${f1(y - tt * 0.2)} ${f1(xe)} ${f1(y + tt * 0.1)}Q${f1(x + len * 0.5)} ${f1(y + tt * 0.5)} ${f1(x)} ${f1(y)}Z`} fill={inkFill} />);
+      x = xe + 8 + ((k * 7) % 12);
+    }
+  } else if (L2 === 'tile') {
+    const u = W * 0.14;
+    for (const yc of [u / 2 + W * 0.01, W - u / 2 - W * 0.01]) for (let x = u / 2; x < L; x += u) {
+      longEls.push(<path key={`td${yc}${x}`} d={`M${f1(x)} ${f1(yc - u * 0.36)}L${f1(x + u * 0.36)} ${f1(yc)}L${f1(x)} ${f1(yc + u * 0.36)}L${f1(x - u * 0.36)} ${f1(yc)}Z`} fill={inkFill} />,
+        <circle key={`tc${yc}${x}`} cx={f1(x + u / 2)} cy={f1(yc)} r={f1(u * 0.09)} fill={inkFill} />);
+    }
+    for (const y of [W * 0.165, W * 0.835]) longEls.push(<rect key={`tr${y}`} x={0} y={f1(y - 0.4)} width={L} height={0.8} fill={inkFill} />);
+  } else if (L2 === 'retro') {
+    for (const [y, h] of [[W * 0.03, W * 0.04], [W * 0.09, W * 0.025], [W * 0.135, W * 0.012]] as const) {
+      longEls.push(<rect key={`r1${y}`} x={0} y={f1(y)} width={L} height={f1(h)} fill={inkFill} />, <rect key={`r2${y}`} x={0} y={f1(W - y - h)} width={L} height={f1(h)} fill={inkFill} />);
+    }
+  } else if (L2 === 'cute') {
+    const sr = W * 0.035;
+    for (const [y, dir] of [[W * 0.09, 1], [W * 0.91, -1]] as const) {
+      let d = `M0 ${f1(y)}`;
+      for (let x = 0; x < L; x += sr * 2) d += `A${f1(sr)} ${f1(sr)} 0 0 ${dir > 0 ? 0 : 1} ${f1(x + sr * 2)} ${f1(y)}`;
+      longEls.push(<path key={`cw${y}`} d={d} fill="none" stroke={inkFill} strokeWidth={f1(W * 0.012)} strokeLinecap="round" />);
+      for (let x = sr * 4; x < L; x += sr * 8) longEls.push(<circle key={`cd${y}${x}`} cx={f1(x)} cy={f1(y - dir * sr * 1.6)} r={f1(W * 0.012)} fill={inkFill} />);
+    }
   } else if (spec.layout === 'script') {
     for (const y of [W * 0.07, W * 0.93]) for (let x = 6; x < L; x += 9) longEls.push(<circle key={`p${y}${x}`} cx={x} cy={f1(y)} r={0.9} fill={inkFill} />);
   } else if (spec.layout === 'stars') {

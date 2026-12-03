@@ -75,6 +75,12 @@ export const WS_PALETTES: WsPalette[] = [
   { id: 'burgundy', name: 'Đỏ đô', bg: '#5E1222', bg2: '#47101A', ink: '#FBEFDF', sub: '#E3C68E', accent: '#D9B26A', gold: '#D9B26A', leaf: '#B9A27A', flowers: ['#F2D6C9', '#FFFFFF', '#D9B26A', '#E6A4A4'], dark: true },
   { id: 'pastel', name: 'Pastel tiệc', bg: '#FFF8EE', bg2: '#FFE2EB', ink: '#4A2F5E', sub: '#86699A', accent: '#FF6F91', gold: '#E9B44C', leaf: '#7FC8A9', flowers: ['#FF9AB4', '#7FD3E6', '#FFD66B', '#B79CFF'] },
   { id: 'sky', name: 'Xanh em bé', bg: '#EEF6FF', bg2: '#D5E8FF', ink: '#24406B', sub: '#5D7BA6', accent: '#4A8BDB', gold: '#E9A82E', leaf: '#7FB7A0', flowers: ['#9CC8FF', '#FFFFFF', '#F5B841', '#FFB3C7'] },
+  { id: 'mono', name: 'Đen trắng tối giản', bg: '#FFFFFF', bg2: '#F1F1EF', ink: '#111111', sub: '#5E5E5E', accent: '#111111', gold: '#111111', leaf: '#9A9A9A', flowers: ['#FFFFFF', '#EEEEEE', '#DDDDDD', '#BBBBBB'] },
+  { id: 'terra', name: 'Đất nung boho', bg: '#F5E9DC', bg2: '#E8C9AE', ink: '#4A2C1E', sub: '#82604D', accent: '#B5653F', gold: '#D09A5B', leaf: '#A8977A', flowers: ['#FFFFFF', '#E8C9AE', '#B5653F', '#D09A5B'] },
+  { id: 'giay', name: 'Giấy dó · mực son', bg: '#F4ECDD', bg2: '#E8DCC6', ink: '#1E1A16', sub: '#6B5E50', accent: '#A8262B', gold: '#3A322A', leaf: '#6B5E50', flowers: ['#FFFFFF', '#E8DCC6', '#A8262B', '#6B5E50'] },
+  { id: 'tileblue', name: 'Gạch bông xanh', bg: '#F7F3EA', bg2: '#E6EEF7', ink: '#1B2433', sub: '#566177', accent: '#1F4E8C', gold: '#1F4E8C', leaf: '#6E8FAF', flowers: ['#FFFFFF', '#E6EEF7', '#1F4E8C', '#6E8FAF'] },
+  { id: 'tilered', name: 'Gạch bông đỏ', bg: '#FBF5EC', bg2: '#F3E0D6', ink: '#2A1814', sub: '#6E5650', accent: '#B03A2E', gold: '#B03A2E', leaf: '#C98A5E', flowers: ['#FFFFFF', '#F3E0D6', '#B03A2E', '#C98A5E'] },
+  { id: 'groovy', name: 'Retro 70s', bg: '#F6E7CF', bg2: '#F2C58A', ink: '#3A2418', sub: '#7A5A44', accent: '#E0662B', gold: '#E8A928', leaf: '#7A3B1E', flowers: ['#E0662B', '#E8A928', '#7A3B1E', '#D9476B'] },
   { id: 'teal', name: 'Xanh ngọc', bg: '#0F4C4A', bg2: '#0B3B39', ink: '#F4FBF8', sub: '#A8DCD1', accent: '#F2B45A', gold: '#F2B45A', leaf: '#7FC4B4', flowers: ['#F2B45A', '#FFFFFF', '#F28C6A', '#A8DCD1'], dark: true },
 ];
 export const wsPalette = (id: string) => WS_PALETTES.find((p) => p.id === id) || WS_PALETTES[0];
@@ -87,17 +93,19 @@ export const WS_HEADS: WsFont[] = [
   { id: 'prata', name: 'Prata', family: 'Prata', weight: 400 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800, caps: true },
   { id: 'bevietnam', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'bungee', name: 'Bungee (retro)', family: 'Bungee', weight: 400, caps: true },
 ];
 export const WS_SCRIPTS: WsFont[] = [
   { id: 'greatvibes', name: 'Great Vibes', family: 'Great Vibes', weight: 400 },
   { id: 'alexbrush', name: 'Alex Brush', family: 'Alex Brush', weight: 400 },
   { id: 'allura', name: 'Allura', family: 'Allura', weight: 400 },
   { id: 'dancing', name: 'Dancing Script', family: 'Dancing Script', weight: 700 },
+  { id: 'mansalva', name: 'Bút lông (thư pháp)', family: 'Mansalva', weight: 400 },
 ];
 const headOf = (id: string) => WS_HEADS.find((f) => f.id === id) || WS_HEADS[0];
 const scriptOf = (id: string) => WS_SCRIPTS.find((f) => f.id === id) || WS_SCRIPTS[0];
 const BODY = 'Be Vietnam Pro';
-export const WS_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Prata&family=Great+Vibes&family=Alex+Brush&family=Allura&family=Dancing+Script:wght@700&display=swap');`;
+export const WS_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Prata&family=Great+Vibes&family=Alex+Brush&family=Allura&family=Dancing+Script:wght@700&family=Bungee&family=Mansalva&display=swap');`;
 
 export function useWsFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -121,7 +129,7 @@ export function useWsFonts(): boolean {
 }
 
 // ---------- spec + mẫu ----------
-export type WsLayout = 'arch' | 'floral' | 'photo' | 'frame' | 'songhy' | 'party';
+export type WsLayout = 'arch' | 'floral' | 'photo' | 'frame' | 'songhy' | 'party' | 'minimal' | 'boho' | 'thuphap' | 'dongduong' | 'groovy';
 export const WS_LAYOUTS: { id: WsLayout; name: string }[] = [
   { id: 'arch', name: 'Vòm cổng hoa' },
   { id: 'floral', name: 'Hoa lá 2 góc' },
@@ -129,6 +137,22 @@ export const WS_LAYOUTS: { id: WsLayout; name: string }[] = [
   { id: 'frame', name: 'Khung mảnh sang trọng' },
   { id: 'songhy', name: 'Hỷ truyền thống' },
   { id: 'party', name: 'Tiệc vui · bóng bay' },
+  { id: 'minimal', name: 'Tối giản hiện đại' },
+  { id: 'boho', name: 'Boho · cỏ lau' },
+  { id: 'thuphap', name: 'Thư pháp · ấn son' },
+  { id: 'dongduong', name: 'Đông Dương · gạch bông' },
+  { id: 'groovy', name: 'Retro groovy' },
+];
+// phong cách → nhóm bố cục (hàng chip lọc)
+export const WS_STYLES: { id: string; name: string; layouts: WsLayout[] }[] = [
+  { id: 'classic', name: 'Hoa lá cổ điển', layouts: ['arch', 'floral', 'photo', 'frame'] },
+  { id: 'hy', name: 'Hỷ truyền thống', layouts: ['songhy'] },
+  { id: 'party', name: 'Tiệc vui', layouts: ['party'] },
+  { id: 'minimal', name: 'Tối giản', layouts: ['minimal'] },
+  { id: 'boho', name: 'Boho', layouts: ['boho'] },
+  { id: 'thuphap', name: 'Thư pháp', layouts: ['thuphap'] },
+  { id: 'dongduong', name: 'Đông Dương', layouts: ['dongduong'] },
+  { id: 'groovy', name: 'Retro', layouts: ['groovy'] },
 ];
 export interface WsSpec { occasion: WsOccasion; layout: WsLayout; palette: string; head: string; script: string; size: string; material: WsMaterial }
 export interface WsTemplate { id: string; name: string; spec: Omit<WsSpec, 'size' | 'material'> & { material?: WsMaterial } }
@@ -147,6 +171,32 @@ export const WS_TEMPLATES: WsTemplate[] = [
   T('open-party-red', 'Khai trương · đỏ vàng', 'opening', 'party', 'red', 'montserrat', 'dancing'),
   T('yep-frame-black', 'Tất niên · đen vàng', 'yep', 'frame', 'black', 'montserrat', 'greatvibes'),
   T('conf-floral-teal', 'Hội nghị · xanh ngọc', 'conference', 'frame', 'teal', 'bevietnam', 'allura', 'formex'),
+  T('wed-frame-black', 'Cưới · đen ánh kim', 'wedding', 'frame', 'black', 'playfair', 'allura'),
+  T('wed-floral-ivory', 'Cưới · hoa kem', 'wedding', 'floral', 'ivory', 'cormorant', 'greatvibes'),
+  T('wed-photo-blush', 'Cưới · ảnh hồng phấn', 'wedding', 'photo', 'blush', 'playfair', 'greatvibes'),
+  T('wed-arch-burgundy', 'Cưới · vòm đỏ đô', 'wedding', 'arch', 'burgundy', 'prata', 'alexbrush'),
+  T('wed-floral-canvas', 'Cưới · hoa trên canvas', 'wedding', 'floral', 'sage', 'cormorant', 'allura', 'canvas'),
+  T('vuquy-red-allura', 'Vu quy · đỏ son chữ mảnh', 'vuquy', 'songhy', 'red', 'cormorant', 'allura'),
+  T('bd-party-sky', 'Sinh nhật · xanh trời', 'birthday', 'party', 'sky', 'montserrat', 'dancing'),
+  T('bd-photo-blush', 'Sinh nhật · ảnh hồng', 'birthday', 'photo', 'blush', 'playfair', 'dancing'),
+  T('baby-party-pastel', 'Thôi nôi · bóng bay', 'baby', 'party', 'pastel', 'bevietnam', 'dancing'),
+  T('baby-arch-sky', 'Thôi nôi · vòm xanh', 'baby', 'arch', 'sky', 'bevietnam', 'dancing'),
+  T('open-frame-navy', 'Khai trương · navy', 'opening', 'frame', 'navy', 'montserrat', 'greatvibes'),
+  T('yep-party-black', 'Tất niên · tiệc đen', 'yep', 'party', 'black', 'montserrat', 'dancing'),
+  T('yep-frame-navy', 'Tất niên · navy', 'yep', 'frame', 'navy', 'playfair', 'allura'),
+  T('conf-frame-navy', 'Hội nghị · navy', 'conference', 'frame', 'navy', 'bevietnam', 'allura', 'formex'),
+  T('wed-minimal-mono', 'Cưới · tối giản đen trắng', 'wedding', 'minimal', 'mono', 'montserrat', 'allura'),
+  T('wed-minimal-clear', 'Cưới · tối giản mica trong', 'wedding', 'minimal', 'ivory', 'cormorant', 'greatvibes', 'acrylic'),
+  T('conf-minimal-mono', 'Hội nghị · tối giản', 'conference', 'minimal', 'mono', 'bevietnam', 'allura'),
+  T('wed-boho-terra', 'Cưới · boho cỏ lau', 'wedding', 'boho', 'terra', 'cormorant', 'alexbrush'),
+  T('baby-boho-terra', 'Thôi nôi · boho', 'baby', 'boho', 'terra', 'bevietnam', 'dancing'),
+  T('wed-thuphap-giay', 'Cưới · thư pháp ấn son', 'wedding', 'thuphap', 'giay', 'cormorant', 'mansalva'),
+  T('vuquy-thuphap-giay', 'Vu quy · thư pháp', 'vuquy', 'thuphap', 'giay', 'playfair', 'mansalva'),
+  T('yep-thuphap-black', 'Tất niên · thư pháp nền đen', 'yep', 'thuphap', 'black', 'montserrat', 'mansalva'),
+  T('wed-dongduong-blue', 'Cưới · Đông Dương gạch xanh', 'wedding', 'dongduong', 'tileblue', 'playfair', 'greatvibes'),
+  T('open-dongduong-red', 'Khai trương · gạch bông đỏ', 'opening', 'dongduong', 'tilered', 'montserrat', 'dancing'),
+  T('bd-groovy', 'Sinh nhật · retro groovy', 'birthday', 'groovy', 'groovy', 'bungee', 'dancing'),
+  T('open-groovy', 'Khai trương · retro 70s', 'opening', 'groovy', 'groovy', 'bungee', 'dancing'),
 ];
 export const defaultWsSpec = (): WsSpec => ({ material: 'formex', size: '50x70', ...WS_TEMPLATES[0].spec });
 export const wsLayoutNeedsPhoto = (l: WsLayout) => l === 'photo';
@@ -386,6 +436,65 @@ function HyMedal({ x, y, r, p }: { x: number; y: number; r: number; p: WsPalette
   );
 }
 
+// ---------- hoạ tiết phong cách mới (tối giản · boho · thư pháp · Đông Dương · groovy) ----------
+const rad = (a: number) => (a * Math.PI) / 180;
+const arcD = (cx: number, cy: number, r: number, a0: number, a1: number) =>
+  `M${f1(cx + r * Math.cos(rad(a0)))} ${f1(cy + r * Math.sin(rad(a0)))} A${f1(r)} ${f1(r)} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${f1(cx + r * Math.cos(rad(a1)))} ${f1(cy + r * Math.sin(rad(a1)))}`;
+function Enso({ x, y, r, c }: { x: number; y: number; r: number; c: string }) {
+  return (
+    <g fill="none" stroke={c} strokeLinecap="round" data-deco="enso">
+      <path d={arcD(x, y, r, -70, 245)} strokeWidth={f1(r * 0.13)} opacity={0.9} />
+      <path d={arcD(x + r * 0.02, y - r * 0.015, r * 0.95, -40, 200)} strokeWidth={f1(r * 0.035)} opacity={0.35} />
+    </g>
+  );
+}
+function SealBox({ x, y, s, c, paper }: { x: number; y: number; s: number; c: string; paper: string }) {
+  return (
+    <g data-deco="seal">
+      <rect x={f1(x)} y={f1(y)} width={f1(s)} height={f1(s)} rx={f1(s * 0.08)} fill={c} />
+      <rect x={f1(x + s * 0.1)} y={f1(y + s * 0.1)} width={f1(s * 0.8)} height={f1(s * 0.8)} rx={f1(s * 0.05)} fill="none" stroke={paper} strokeWidth={f1(s * 0.04)} />
+      <path d={`M${f1(x + s * 0.28)} ${f1(y + s * 0.34)} H${f1(x + s * 0.72)} M${f1(x + s * 0.28)} ${f1(y + s * 0.62)} H${f1(x + s * 0.72)} M${f1(x + s * 0.5)} ${f1(y + s * 0.22)} V${f1(y + s * 0.8)}`} stroke={paper} strokeWidth={f1(s * 0.08)} strokeLinecap="round" />
+    </g>
+  );
+}
+function Pampas({ x, y, len, rot, c }: { x: number; y: number; len: number; rot: number; c: string }) {
+  // cỏ lau: thân cong + chùm bông dài thon dọc 60% ngọn
+  const tufts: ReactNode[] = [];
+  for (let i = 0; i < 26; i++) {
+    const t = 0.4 + (i / 26) * 0.6, lx = t * len, side = i % 2 ? 1 : -1, l = len * 0.09 * (1 - (t - 0.4) * 0.8);
+    tufts.push(<ellipse key={i} cx={f1(lx)} cy={f1(side * l * 0.3)} rx={f1(l)} ry={f1(l * 0.22)} transform={`rotate(${side * 28} ${f1(lx)} ${f1(side * l * 0.3)})`} fill={c} opacity={0.9} />);
+  }
+  return (
+    <g transform={`translate(${f1(x)} ${f1(y)}) rotate(${f1(rot)})`} data-deco="pampas">
+      <path d={`M0 0 Q${f1(len * 0.5)} ${f1(-len * 0.04)} ${f1(len)} 0`} stroke={c} strokeWidth={f1(len * 0.008 + 0.4)} fill="none" />
+      {tufts}
+    </g>
+  );
+}
+function WsTile({ x, y, s, c, bg }: { x: number; y: number; s: number; c: string; bg: string }) {
+  const r = s * 0.24, cx = x + s / 2, cy = y + s / 2, d = s * 0.3;
+  return (
+    <g>
+      {[0, 90, 180, 270].map((a) => <path key={a} transform={`rotate(${a} ${f1(cx)} ${f1(cy)})`} d={`M${f1(x)} ${f1(y)} H${f1(x + r)} A${f1(r)} ${f1(r)} 0 0 1 ${f1(x)} ${f1(y + r)} Z`} fill={c} />)}
+      <path d={`M${f1(cx)} ${f1(cy - d)} L${f1(cx + d)} ${f1(cy)} L${f1(cx)} ${f1(cy + d)} L${f1(cx - d)} ${f1(cy)} Z`} fill={c} />
+      <circle cx={f1(cx)} cy={f1(cy)} r={f1(s * 0.12)} fill={bg} />
+      <circle cx={f1(cx)} cy={f1(cy)} r={f1(s * 0.05)} fill={c} />
+      {[[0, -1], [1, 0], [0, 1], [-1, 0]].map(([dx, dy], i) => <circle key={i} cx={f1(cx + dx * s * 0.4)} cy={f1(cy + dy * s * 0.4)} r={f1(s * 0.035)} fill={c} />)}
+    </g>
+  );
+}
+function Daisy({ x, y, r, c, center }: { x: number; y: number; r: number; c: string; center: string }) {
+  return (
+    <g data-deco="daisy">
+      {Array.from({ length: 8 }, (_, i) => {
+        const a = i * 45, px = x + Math.cos(rad(a)) * r * 0.55, py = y + Math.sin(rad(a)) * r * 0.55;
+        return <ellipse key={i} cx={f1(px)} cy={f1(py)} rx={f1(r * 0.42)} ry={f1(r * 0.24)} transform={`rotate(${a} ${f1(px)} ${f1(py)})`} fill={c} />;
+      })}
+      <circle cx={f1(x)} cy={f1(y)} r={f1(r * 0.3)} fill={center} />
+    </g>
+  );
+}
+
 // ---------- hình học + nội dung ----------
 export interface WsRender { W: number; H: number; art: ReactNode; photoSlot: { x: number; y: number; w: number; h: number } | null; textBox: Box }
 export interface WsPhoto extends CVPhoto { }
@@ -518,6 +627,79 @@ export function composeWs(spec: WsSpec, data: WsData, photo: WsPhoto | null, uid
       parts.push(<g key="cf" data-deco="confetti">{conf}</g>);
       box = { x: W * 0.12, y: H * 0.3, w: W * 0.76, h: H * 0.58 };
       if (land) box = { x: W * 0.18, y: H * 0.3, w: W * 0.64, h: H * 0.6 };
+      break;
+    }
+    case 'minimal': {
+      // tối giản: khung mảnh + vòng tròn lớn mảnh sau chữ + dấu chữ thập ở 4 góc
+      if (clear) parts.push(<path key="panel" d={rrPath(m * 0.9, m * 0.9, W - m * 1.8, H - m * 1.8, u * 1.5)} fill="#FFFFFF" data-white="1" />);
+      parts.push(<rect key="mf" x={f1(m)} y={f1(m)} width={f1(W - 2 * m)} height={f1(H - 2 * m)} fill="none" stroke={p.gold} strokeWidth={0.7} />);
+      parts.push(<circle key="mc" cx={f1(W / 2)} cy={f1(H / 2)} r={f1(Math.min(W, H) * 0.4)} fill="none" stroke={p.gold} strokeWidth={0.6} opacity={0.5} />);
+      for (const [x, y] of [[m, m], [W - m, m], [m, H - m], [W - m, H - m]])
+        parts.push(<path key={`x${x}${y}`} d={`M${f1(x - u * 2.4)} ${f1(y)} H${f1(x + u * 2.4)} M${f1(x)} ${f1(y - u * 2.4)} V${f1(y + u * 2.4)}`} stroke={p.gold} strokeWidth={1.4} />);
+      parts.push(<rect key="mb" x={f1(W / 2 - u * 5)} y={f1(m + u * 7)} width={f1(u * 10)} height={f1(u * 0.8)} fill={p.accent} />);
+      box = { x: m + u * 9, y: m + u * 11, w: W - 2 * m - u * 18, h: H - 2 * m - u * 20 };
+      break;
+    }
+    case 'boho': {
+      // boho: mặt trời tia mảnh trên đỉnh, 2 cụm vòm cầu vồng đất nung ở góc dưới + cỏ lau
+      if (clear) parts.push(<path key="panel" d={archPath(m, m, W - 2 * m, H - 2 * m)} fill="#FFFFFF" data-white="1" />);
+      else parts.push(<path key="ba" d={archPath(m, m, W - 2 * m, H - 2 * m)} fill={p.bg2} opacity={0.45} />);
+      const sr = Math.min(W, H) * 0.08, sx = W / 2, sy = m + u * 6 + sr;
+      parts.push(<circle key="sun" cx={f1(sx)} cy={f1(sy)} r={f1(sr)} fill={p.accent} opacity={0.85} />);
+      for (let i = 0; i < 12; i++) { const a = 180 + i * (180 / 11); parts.push(<line key={`ry${i}`} x1={f1(sx + Math.cos(rad(a)) * sr * 1.25)} y1={f1(sy + Math.sin(rad(a)) * sr * 1.25)} x2={f1(sx + Math.cos(rad(a)) * sr * 1.6)} y2={f1(sy + Math.sin(rad(a)) * sr * 1.6)} stroke={p.accent} strokeWidth={1.4} strokeLinecap="round" />); }
+      const rr = Math.min(W, H) * 0.2, cols = [p.accent, p.gold, p.bg2, p.leaf];
+      for (const [cx, k] of [[m * 0.4, 0], [W - m * 0.4, 1]] as const)
+        cols.forEach((c, i) => parts.push(<path key={`rb${k}${i}`} d={`M${f1(cx - (rr - i * rr * 0.22))} ${f1(H + 2)} A${f1(rr - i * rr * 0.22)} ${f1(rr - i * rr * 0.22)} 0 0 1 ${f1(cx + (rr - i * rr * 0.22))} ${f1(H + 2)} Z`} fill={c} />));
+      const pl = Math.min(W, H) * 0.42;
+      parts.push(<Pampas key="p1" x={m * 0.6} y={H - rr * 0.6} len={pl} rot={-62} c={p.sub} />);
+      parts.push(<Pampas key="p2" x={m * 0.6} y={H - rr * 0.6} len={pl * 0.8} rot={-38} c={p.gold} />);
+      parts.push(<Pampas key="p3" x={W - m * 0.6} y={H - rr * 0.6} len={pl} rot={-118} c={p.sub} />);
+      parts.push(<Pampas key="p4" x={W - m * 0.6} y={H - rr * 0.6} len={pl * 0.8} rot={-142} c={p.gold} />);
+      const top = sy + sr * 1.8;
+      box = land ? { x: W * 0.24, y: top, w: W * 0.52, h: H - top - rr * 1.05 } : { x: m + u * 8, y: top, w: W - 2 * m - u * 16, h: H - top - rr * 1.15 };
+      break;
+    }
+    case 'thuphap': {
+      // thư pháp: vòng ensō bút lông + ấn son, chữ bên dưới (ngang: ensō bên trái)
+      if (clear) parts.push(<path key="panel" d={rrPath(m * 0.9, m * 0.9, W - m * 1.8, H - m * 1.8, u * 1.5)} fill={p.bg} data-white="1" />);
+      const er = land ? H * 0.24 : W * 0.24, ss = er * 0.42;
+      const ex = land ? W * 0.24 : W / 2, ey = land ? H / 2 : m + u * 6 + er;
+      parts.push(<Enso key="en" x={ex} y={ey} r={er} c={p.ink} />);
+      parts.push(<SealBox key="se" x={ex - ss / 2} y={ey - ss / 2} s={ss} c={p.accent} paper={p.bg} />);
+      parts.push(<path key="st" d={land ? `M${f1(W * 0.46)} ${f1(m + u * 4)} q${f1(-u * 1.2)} ${f1(H * 0.35)} 0 ${f1(H - 2 * m - u * 8)}` : `M${f1(W * 0.3)} ${f1(H - m - u * 3)} q${f1(W * 0.2)} ${f1(-u * 1.6)} ${f1(W * 0.4)} 0`} stroke={p.ink} strokeWidth={f1(u * 0.7)} strokeLinecap="round" fill="none" opacity={0.55} />);
+      if (land) box = { x: W * 0.5, y: m + u * 8, w: W * 0.5 - m - u * 6, h: H - 2 * m - u * 16 };
+      else { const top = ey + er + u * 6; box = { x: m + u * 5, y: top, w: W - 2 * m - u * 10, h: H - top - m - u * 7 }; }
+      break;
+    }
+    case 'dongduong': {
+      // Đông Dương: nền gạch bông phủ kín, tấm kem ở giữa viền đôi
+      const s = Math.min(W, H) / Math.round(Math.min(W, H) / (u * 9));
+      const cells: ReactNode[] = [];
+      if (!clear) for (let y = -s; y < H + s; y += s) for (let x = -s; x < W + s; x += s) cells.push(<WsTile key={`${f1(x)}-${f1(y)}`} x={x} y={y} s={s} c={p.accent} bg={p.bg} />);
+      parts.push(<g key="tiles" data-deco="tiles">{cells}</g>);
+      const pi = s * 1.5;
+      parts.push(<rect key="pn" x={f1(pi)} y={f1(pi)} width={f1(W - pi * 2)} height={f1(H - pi * 2)} fill={clear ? '#FFFFFF' : p.bg} stroke={p.accent} strokeWidth={2.2} data-white={clear ? '1' : undefined} />);
+      parts.push(<rect key="pn2" x={f1(pi + u * 1.4)} y={f1(pi + u * 1.4)} width={f1(W - pi * 2 - u * 2.8)} height={f1(H - pi * 2 - u * 2.8)} fill="none" stroke={p.accent} strokeWidth={0.8} />);
+      parts.push(<WsTile key="tc" x={W / 2 - u * 4} y={pi + u * 4} s={u * 8} c={p.accent} bg={p.bg} />);
+      box = { x: pi + u * 6, y: pi + u * 14, w: W - pi * 2 - u * 12, h: H - pi * 2 - u * 19 };
+      break;
+    }
+    case 'groovy': {
+      // retro groovy: cầu vồng sọc to dưới đáy + hoa cúc 70s + sóng ở đỉnh
+      if (clear) parts.push(<path key="panel" d={rrPath(m * 0.9, m * 0.9, W - m * 1.8, H - m * 1.8, u * 5)} fill="#FFFFFF" data-white="1" />);
+      const cols = [p.accent, p.gold, p.leaf, p.flowers[3] || p.accent];
+      const R0 = Math.min(W * 0.46, H * 0.36), sw = R0 * 0.16;
+      cols.forEach((c, i) => parts.push(<path key={`gr${i}`} d={arcD(W / 2, H + 2, R0 - i * sw, 180, 360)} stroke={c} strokeWidth={f1(sw)} fill="none" />));
+      const wy = m + u * 3;
+      cols.slice(0, 3).forEach((c, i) => {
+        let d = `M${f1(-5)} ${f1(wy + i * u * 2.2)}`;
+        for (let x = -5; x < W + 10; x += u * 10) d += ` q${f1(u * 2.5)} ${f1(-u * 2)} ${f1(u * 5)} 0 t${f1(u * 5)} 0`;
+        parts.push(<path key={`wv${i}`} d={d} stroke={c} strokeWidth={f1(u * 1.4)} fill="none" />);
+      });
+      parts.push(<Daisy key="d1" x={m + u * 6} y={H * 0.5} r={u * 5} c="#FFFFFF" center={p.gold} />);
+      parts.push(<Daisy key="d2" x={W - m - u * 6} y={H * 0.36} r={u * 4} c="#FFFFFF" center={p.accent} />);
+      const top = wy + u * 10;
+      box = { x: m + u * 13, y: top, w: W - 2 * m - u * 26, h: H - R0 - u * 4 - top };
       break;
     }
   }

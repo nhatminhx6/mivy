@@ -183,6 +183,20 @@ export const TS_TEMPLATES: TSTemplate[] = [
   T('run-black', 'Chạy bộ · đen', 'tee', 'run', 'den', 'white', 'oswald', 3),
   T('family-white', 'Gia đình · trắng', 'tee', 'family', 'trang', 'berry', 'baloo', 4, 'dtf'),
   T('minimal-grey', 'Tối giản · xám', 'tee', 'minimal', 'xam', 'black', 'oswald', 1),
+  T('company-black', 'Công ty · đen', 'tee', 'company', 'den', 'cream', 'playfair', 2),
+  T('company-royal', 'Công ty · xanh dương', 'tee', 'company', 'duong', 'white', 'bvp', 1),
+  T('crest-polo-black', 'Polo thêu · đen', 'polo', 'crest', 'den', 'navygold', 'playfair', 3, 'screen', true),
+  T('crest-polo-cream', 'Polo thêu · kem', 'polo', 'crest', 'kem', 'black', 'playfair', 2, 'screen', true),
+  T('class-navy', 'Áo lớp · navy', 'tee', 'class', 'navy', 'cream', 'bungee', 2),
+  T('class-yellow', 'Áo lớp · vàng', 'tee', 'class', 'vang', 'black', 'baloo', 2),
+  T('jersey-black', 'Áo đội · đen', 'tee', 'jersey', 'den', 'cream', 'oswald', 2),
+  T('jersey-teal', 'Áo đội · ngọc', 'tee', 'jersey', 'ngoc', 'white', 'oswald', 1),
+  T('team-red', 'Team building · đỏ', 'tee', 'team', 'do', 'white', 'bungee', 2),
+  T('team-royal', 'Team building · xanh dương', 'tee', 'team', 'duong', 'white', 'montserrat', 1),
+  T('run-teal', 'Chạy bộ · ngọc', 'tee', 'run', 'ngoc', 'white', 'oswald', 2),
+  T('family-cream', 'Gia đình · kem', 'tee', 'family', 'kem', 'teal', 'baloo', 4, 'dtf'),
+  T('minimal-black', 'Tối giản · đen', 'tee', 'minimal', 'den', 'white', 'playfair', 1),
+  T('minimal-cream', 'Tối giản · kem', 'tee', 'minimal', 'kem', 'black', 'bvp', 1),
 ];
 
 // ---------- màu ----------

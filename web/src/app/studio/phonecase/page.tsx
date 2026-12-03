@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: PCSpec = { model: 'p61', caseType: 'hard', layout: 'photo', palette: 'blush', font: 'greatvibes', phone: 'black', rim: 'black' };
 const DPI = 300;
 
@@ -58,6 +59,7 @@ export default function PhoneCasePage() {
     if (t.spec.layout !== spec.layout) setData((x) => (dirty ? switchPCData(x, spec.layout, t.spec.layout) : defaultPCData(t.spec.layout)));
     set(t.spec);
   };
+  useMauDeepLink(PC_TEMPLATES, pickTemplate);
   const tplData = (layout: PCSpec['layout']) => (dirty ? switchPCData(data, spec.layout, layout) : PC_SAMPLES[layout]);
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;
   const slug = slugify(`op-lung-${data.name || data.quote || ''}`, 'op-lung');

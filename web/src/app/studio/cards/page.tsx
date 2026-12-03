@@ -3,15 +3,15 @@
 // (300dpi, lề xén 3mm, vạch cắt) đưa thẳng cho xưởng. Mẫu = bố cục × màu × font, render code 100%.
 
 import { useEffect, useRef, useState } from 'react';
-import { Box, Download, FileDown, Loader2 } from 'lucide-react';
+import { Box, Download, FileDown, Loader2, Scissors, Upload, X } from 'lucide-react';
 import {
-  CARD_BLEED_MM, CARD_FIELDS, CARD_FONT_CSS, CARD_KINDS, CARD_LAYOUTS, CARD_SIZES, CARD_TEMPLATES, CardSvg, NAME_FONTS,
+  CARD_BLEED_MM, CARD_FIELDS, CARD_PHOTO_LAYOUTS, artList, artSrc, CARD_FONT_CSS, CARD_KINDS, CARD_LAYOUTS, CARD_SIZES, CARD_TEMPLATES, WEDDING_STYLES, BIRTHDAY_STYLES, CardSvg, NAME_FONTS,
   cardSize, defaultCardData, palettesFor, useCardFonts, type CardData, type CardKind, type CardSpec,
 } from '@/lib/card-engine';
 import { lunarLine } from '@/lib/lunar';
 import { svgFileBlob, svgToJpeg, svgToPng, svgToPrintPdf } from '@/lib/svg-export';
 import { downloadBlob } from '@/lib/html-export';
-import { slugify } from '@/lib/image-utils';
+import { cutoutImage, scaleImage, slugify } from '@/lib/image-utils';
 import { CollapsibleSection } from '@/components/CollapsibleSection';
 import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
@@ -31,6 +31,7 @@ export default function CardsPage() {
   const printRef = useRef<HTMLDivElement | null>(null);
   const view3d = useRef<Mockup3DHandle | null>(null);
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const fileRef = useRef<HTMLInputElement | null>(null);
 
   // ?kind=birthday mở thẳng thiệp sinh nhật
   useEffect(() => {
@@ -47,7 +48,10 @@ export default function CardsPage() {
     return { ...ds, [kind]: d };
   });
   const pickKind = (k: CardKind) => setSpec((s) => ({ ...FIRST[k], size: k === s.kind ? s.size : FIRST[k].size }));
-  const templates = CARD_TEMPLATES.filter((t) => t.spec.kind === kind);
+  const [style, setStyle] = useState('all');
+  const styleList = kind === 'wedding' ? WEDDING_STYLES : BIRTHDAY_STYLES;
+  const styleLayouts = styleList.find((x) => x.id === style)?.layouts;
+  const templates = CARD_TEMPLATES.filter((t) => t.spec.kind === kind && (!styleLayouts || styleLayouts.includes(t.spec.layout)));
   const sz = cardSize(spec.size);
   const slug = slugify(kind === 'wedding' ? `thiep-cuoi-${data.groom || ''}-${data.bride || ''}` : `thiep-sinh-nhat-${data.name || ''}`, 'thiep');
 
@@ -99,6 +103,10 @@ export default function CardsPage() {
   // dev: QC chụp 3D lớn ở góc mặc định
   if (process.env.NODE_ENV !== 'production' && typeof window !== 'undefined') (window as unknown as { __cdSnap?: (w: number, h: number) => Promise<string> }).__cdSnap = async (w, h) => (await view3d.current!.snapshot(w, h)).toDataURL('image/png');
 
+  // ảnh cưới của khách: thu nhỏ trong trình duyệt, tách nền tuỳ chọn (không gửi server)
+  const onPhoto = (f?: File | null) => f && run('up', async () => setField('photo', await scaleImage(f, 1600)));
+  const removeBg = () => data.photo && run('bg', async () => setField('photo', await cutoutImage(data.photo)));
+
   const orderTitle = `${CARD_KINDS.find((k) => k.id === kind)?.name} ${sz.name} · ${CARD_LAYOUTS.find((l) => l.id === spec.layout)?.name}`;
 
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
@@ -119,6 +127,14 @@ export default function CardsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${templates.length})`}>
+              {(
+                <div className="flex flex-wrap gap-1.5 mb-3" data-testid="card-styles">
+                  {[{ id: 'all', name: 'Tất cả' }, ...styleList].map((x) => (
+                    <button key={x.id} type="button" onClick={() => setStyle(x.id)}
+                      className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${style === x.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{x.name}</button>
+                  ))}
+                </div>
+              )}
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
                 {templates.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
@@ -149,6 +165,34 @@ export default function CardsPage() {
                 ))}
               </div>
             </CollapsibleSection>
+
+            {CARD_PHOTO_LAYOUTS.has(spec.layout) && (
+              <CollapsibleSection title={kind === 'wedding' ? 'Hình cô dâu chú rể' : 'Ảnh / hình'}>
+                <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { onPhoto(e.target.files?.[0]); e.target.value = ''; }} data-testid="card-photo-file" />
+                <div className="grid grid-cols-4 sm:grid-cols-7 gap-2" data-testid="card-art">
+                  <button type="button" onClick={() => fileRef.current?.click()} title="Tải ảnh của mình"
+                    className={`aspect-square rounded-lg border-2 border-dashed grid place-items-center text-[10px] text-slate-400 text-center p-1 ${data.photo ? 'border-mv-accent bg-mv-accent-soft' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
+                    {data.photo ? <img src={data.photo} alt="" className="w-full h-full object-cover rounded" /> : busy === 'up' ? <Loader2 className="w-4 h-4 animate-spin" /> : <span className="grid place-items-center gap-1"><Upload className="w-4 h-4" />Ảnh của mình</span>}
+                  </button>
+                  {artList(kind).map((a) => {
+                    const on = !data.photo && (artList(kind).some((x) => x.id === data.art) ? data.art : artList(kind)[0].id) === a.id;
+                    return (
+                      <button key={a.id} type="button" onClick={() => { setField('photo', ''); setField('art', a.id); }} title={a.name}
+                        className={`aspect-square rounded-lg border p-1 bg-white ${on ? 'border-mv-accent ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
+                        <img src={artSrc(kind, a.id)} alt={a.name} className="w-full h-full object-contain" loading="lazy" />
+                      </button>
+                    );
+                  })}
+                </div>
+                {data.photo && (
+                  <div className="flex flex-wrap items-center gap-2 mt-3">
+                    <button type="button" onClick={removeBg} className="mv-btn mv-btn-ghost !text-xs" data-testid="card-photo-bg">{busy === 'bg' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Scissors className="w-3.5 h-3.5" />} Tách nền</button>
+                    <button type="button" onClick={() => setField('photo', '')} className="mv-btn mv-btn-ghost !text-xs"><X className="w-3.5 h-3.5" /> Dùng hình mẫu</button>
+                  </div>
+                )}
+                <p className="text-[11px] text-slate-500 mt-2">Ảnh xử lý ngay trên máy, không tải lên server. Mẫu <b>Hình cô dâu chú rể</b> đẹp nhất khi ảnh đã tách nền.</p>
+              </CollapsibleSection>
+            )}
 
             <CollapsibleSection title="3 · Màu, font & khổ">
               <div className="space-y-4">

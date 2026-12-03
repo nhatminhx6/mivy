@@ -151,6 +151,18 @@ export const NP_TEMPLATES: NPTemplate[] = [
   { id: 'bank-bold', name: 'Logo chìm · Navy', sample: 'bank', spec: { layout: 'bold', palette: 'navy', font: 'bvp', paper: 'white', ruling: 'grid' } },
   { id: 'land-corner', name: 'Logo góc · Xanh lá', sample: 'land', spec: { layout: 'corner', palette: 'green', font: 'montserrat', paper: 'yellow', ruling: 'lines' } },
   { id: 'shop-minimal', name: 'Tối giản · Đen', sample: 'shop', spec: { layout: 'minimal', palette: 'black', font: 'oswald', paper: 'white', ruling: 'blank' } },
+  { id: 'office-corner', name: 'Văn phòng · Logo góc tím', sample: 'office', spec: { layout: 'corner', palette: 'purple', font: 'bvp', paper: 'white', ruling: 'grid' } },
+  { id: 'office-todo', name: 'Văn phòng · To-do navy', sample: 'office', spec: { layout: 'todo', palette: 'navy', font: 'montserrat', paper: 'yellow', ruling: 'check' } },
+  { id: 'bank-band', name: 'Ngân hàng · Dải đỏ đô', sample: 'bank', spec: { layout: 'band', palette: 'bank', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'land-band', name: 'Bất động sản · Dải đen vàng', sample: 'land', spec: { layout: 'band', palette: 'black', font: 'playfair', paper: 'white', ruling: 'dots' } },
+  { id: 'school-band', name: 'Trường học · Dải cam', sample: 'school', spec: { layout: 'band', palette: 'orange', font: 'bvp', paper: 'yellow', ruling: 'lines' } },
+  { id: 'school-todo', name: 'Trường học · To-do xanh lá', sample: 'school', spec: { layout: 'todo', palette: 'green', font: 'bvp', paper: 'mint', ruling: 'check' } },
+  { id: 'event-minimal', name: 'Hội nghị · Tối giản đen', sample: 'event', spec: { layout: 'minimal', palette: 'black', font: 'oswald', paper: 'white', ruling: 'dots' } },
+  { id: 'event-corner', name: 'Hội nghị · Logo góc navy', sample: 'event', spec: { layout: 'corner', palette: 'navy', font: 'montserrat', paper: 'blue', ruling: 'lines' } },
+  { id: 'spa-minimal', name: 'Spa · Tối giản tím', sample: 'spa', spec: { layout: 'minimal', palette: 'purple', font: 'playfair', paper: 'pink', ruling: 'blank' } },
+  { id: 'spa-band', name: 'Spa · Dải xanh ngọc', sample: 'spa', spec: { layout: 'band', palette: 'teal', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'tech-bold', name: 'Công nghệ · Logo chìm cam', sample: 'tech', spec: { layout: 'bold', palette: 'orange', font: 'montserrat', paper: 'white', ruling: 'grid' } },
+  { id: 'shop-pattern', name: 'Shop · Viền chấm cam', sample: 'shop', spec: { layout: 'pattern', palette: 'orange', font: 'montserrat', paper: 'pink', ruling: 'lines' } },
 ];
 export const npSample = (id: string): NPData => ({ ...(SAMPLES[id] || SAMPLES.office), logo: '' });
 export const defaultNPData = (): NPData => npSample('office');

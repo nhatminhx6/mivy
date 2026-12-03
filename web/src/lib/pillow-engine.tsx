@@ -149,6 +149,10 @@ export const PW_TEMPLATES: PWTemplate[] = [
   ['family', 'mint', 'dancing'], ['pet', 'sun', 'baloo'], ['petbone', 'sky', 'baloo'], ['quote', 'black', 'playfair'],
   ['floral', 'cream', 'dancing'], ['cafe', 'coffee', 'montserrat'], ['homestay', 'mint', 'montserrat'], ['noel', 'noel', 'lobster'],
   ['baby', 'lavender', 'dancing'], ['couple', 'navy', 'dancing'],
+  ['bday', 'sun', 'baloo'], ['bdayfull', 'lavender', 'dancing'], ['couple', 'black', 'playfair'], ['polaroid', 'sky', 'dancing'],
+  ['family', 'cream', 'playfair'], ['pet', 'mint', 'lobster'], ['petbone', 'coffee', 'baloo'], ['quote', 'rose', 'vibes'],
+  ['floral', 'lavender', 'vibes'], ['cafe', 'cream', 'playfair'], ['homestay', 'navy', 'montserrat'], ['noel', 'cream', 'dancing'],
+  ['baby', 'sky', 'baloo'], ['quote', 'sun', 'montserrat'],
 ].map(([layout, palette, font]) => ({ id: `${layout}-${palette}`, name: `${pwLayout(layout).name} · ${pwPalette(palette).name}`, spec: { layout, palette, font } }));
 
 export const defaultPWData = (layout = 'bday'): PWData => ({ ...pwLayout(layout).sample });

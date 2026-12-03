@@ -11,6 +11,7 @@ import { scaleImage } from '@/lib/image-utils';
 import { toDataUrl, selfContainedSvg, svgToJpeg, svgToSizedPdf } from '@/lib/svg-export';
 import { useNLFonts, NL_FONT_CSS, NL_TEMPLATES as TEMPLATES, NonlaSvg, defaultNLSpec, nlLayout, NL_SAMPLES, NL_SIZES, NL_PALETTES, NL_FONTS, NL_STRAPS, NL_METHODS, type NLSpec, type NLData, type NLLogo } from '@/lib/nonla-engine';
 import { logoToMask } from '@/lib/tape-engine';
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 async function readLogo(href: string): Promise<NLLogo> {
   const image = new Image();
   image.src = href;
@@ -37,6 +38,7 @@ function choice<T extends string | number>(label: string, value: T, options: rea
 }
 
 export default function StudioPage() {
+  useMauClickDeepLink();
   const fontsReady = useNLFonts();
   const [spec, setSpec] = useState(() => templateSpec(TEMPLATES[0]));
   const [data, setData] = useState<NLData>(() => NL_SAMPLES[TEMPLATES[0].spec.layout]);
@@ -136,7 +138,7 @@ export default function StudioPage() {
         <div className="min-w-0 space-y-4">
           <CollapsibleSection title="Mẫu thiết kế">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="nl-tpl" aria-pressed={selected === t.id}
+              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="nl-tpl" data-mau={t.id} aria-pressed={selected === t.id}
                 className={`rounded-lg border p-2 text-sm ${selected === t.id ? 'border-indigo-400 bg-indigo-500/15' : 'border-mv-hair'}`}
                 onClick={() => {
                   setData((current) => {

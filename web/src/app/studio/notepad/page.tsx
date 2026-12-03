@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: NPSpec = { kind: 'sticky', layout: 'band', palette: 'navy', font: 'bvp', paper: 'yellow', shape: 'sq', padSize: 'a6', ruling: 'lines', sheets: 100 };
 
 async function loadLogo(file: File): Promise<string> {
@@ -54,6 +55,7 @@ export default function NotepadPage() {
     set(t.spec);
     if (!dirty) setData((d) => ({ ...npSample(t.sample), logo: d.logo }));
   };
+  useMauDeepLink(NP_TEMPLATES, pickTemplate);
   const dims = mainSheetDims(spec);
   const paperHex = mainPaper(spec);
   const kindName = NP_KINDS.find((k) => k.id === spec.kind)!.name;

@@ -28,13 +28,15 @@ export const IV_FONTS: IVFont[] = [
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700 },
   { id: 'prata', name: 'Prata', family: 'Prata', weight: 400 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const ivFont = (id: string) => IV_FONTS.find((f) => f.id === id) || IV_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SERIF = 'Cormorant Garamond';
 const SCRIPT = 'Great Vibes';
 
-export const IV_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Prata&family=Montserrat:wght@800&family=Great+Vibes&display=swap');`;
+export const IV_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Prata&family=Montserrat:wght@800&family=Great+Vibes&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useIVFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -70,6 +72,11 @@ export const IV_PALETTES: IVPalette[] = [
   { id: 'emerald', name: 'Lục bảo', bg: '#0F3B33', bg2: '#145046', ink: '#F2EEDF', sub: '#BFD3CB', accent: '#1B5E52', gold: '#D2B064', light: false, foil: true },
   { id: 'blush', name: 'Hồng phấn', bg: '#FBEDEA', bg2: '#F4DCD6', ink: '#3E2A2A', sub: '#7D6060', accent: '#C98B86', gold: '#B9876B', light: true, foil: true },
   { id: 'white-red', name: 'Trắng đỏ', bg: '#FFFFFF', bg2: '#FBECEC', ink: '#1F1A1A', sub: '#5E5555', accent: '#C8102E', gold: '#C8102E', light: true, foil: false },
+  { id: 'paper', name: 'Giấy dó mực tàu', bg: '#F4ECDD', bg2: '#EADFC8', ink: '#1E1A16', sub: '#6B5E50', accent: '#A8262B', gold: '#A8262B', light: true, foil: false },
+  { id: 'tile', name: 'Gạch bông xanh', bg: '#F7F3EA', bg2: '#EDE6D6', ink: '#1A2B45', sub: '#5A6680', accent: '#1F4E8C', gold: '#B8913F', light: true, foil: true },
+  { id: 'tile-red', name: 'Gạch bông đỏ', bg: '#F7F3EA', bg2: '#EDE6D6', ink: '#2B1512', sub: '#7A5A50', accent: '#A8262B', gold: '#B8913F', light: true, foil: true },
+  { id: 'retro', name: 'Retro kem', bg: '#FFF1D6', bg2: '#F7E2B8', ink: '#2B1D12', sub: '#6E5B45', accent: '#E0412B', gold: '#E8A33D', light: true, foil: false },
+  { id: 'retro-teal', name: 'Retro xanh', bg: '#FFF1D6', bg2: '#F7E2B8', ink: '#163C3A', sub: '#4F6B66', accent: '#0F766E', gold: '#E8A33D', light: true, foil: false },
   { id: 'white-navy', name: 'Trắng navy', bg: '#FFFFFF', bg2: '#EEF2F8', ink: '#16233B', sub: '#4E5E7A', accent: '#1F3A68', gold: '#1F3A68', light: true, foil: false },
 ];
 export const ivPalette = (id: string) => IV_PALETTES.find((p) => p.id === id) || IV_PALETTES[0];
@@ -95,10 +102,18 @@ export const IV_OCC_KEYS = ['kicker', 'title', 'subtitle', 'time', 'agenda', 'dr
 export const ivOccText = (o: IVOcc) => ({ ...OCC_TEXT[o] });
 
 // ---------- bố cục + mẫu ----------
-export type IVLayoutId = 'classic' | 'artdeco' | 'modern' | 'gala' | 'botanical' | 'seal';
+export type IVLayoutId = 'classic' | 'artdeco' | 'modern' | 'gala' | 'botanical' | 'seal' | 'brush' | 'tile' | 'retro';
 export const IV_LAYOUTS: { id: IVLayoutId; name: string }[] = [
   { id: 'classic', name: 'Cổ điển viền kép' }, { id: 'artdeco', name: 'Art-deco' }, { id: 'modern', name: 'Hiện đại dải màu' },
   { id: 'gala', name: 'Gala ánh sao' }, { id: 'botanical', name: 'Lá cành' }, { id: 'seal', name: 'Huy hiệu ruy băng' },
+  { id: 'brush', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro' },
+];
+export const IV_STYLES = [
+  { id: 'sang', name: 'Sang trọng', layouts: ['classic', 'artdeco', 'gala', 'seal', 'botanical'] },
+  { id: 'modern', name: 'Hiện đại', layouts: ['modern'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
 ];
 export interface IVSpec { layout: IVLayoutId; palette: string; font: string; occ: IVOcc; size: string; fold: boolean; foil: boolean; lunar: boolean; rsvpCard: boolean }
 export interface IVTemplate { id: string; name: string; spec: Pick<IVSpec, 'layout' | 'palette' | 'font' | 'occ'> }
@@ -115,6 +130,29 @@ export const IV_TEMPLATES: IVTemplate[] = [
   { id: 'ht-modern', name: 'Hội thảo', spec: { layout: 'modern', palette: 'navy', font: 'montserrat', occ: 'hoithao' } },
   { id: 'tg-ivory', name: 'Tân gia lá cành', spec: { layout: 'botanical', palette: 'ivory', font: 'prata', occ: 'tangia' } },
   { id: 'tn-classic', name: 'Tốt nghiệp', spec: { layout: 'classic', palette: 'burgundy', font: 'playfair', occ: 'totnghiep' } },
+  { id: 'kt-emerald', name: 'Khai trương lục bảo', spec: { layout: 'classic', palette: 'emerald', font: 'prata', occ: 'khaitruong' } },
+  { id: 'kt-modern', name: 'Khai trương hiện đại', spec: { layout: 'modern', palette: 'white-red', font: 'montserrat', occ: 'khaitruong' } },
+  { id: 'hn-artdeco', name: 'Hội nghị art deco', spec: { layout: 'artdeco', palette: 'navy', font: 'playfair', occ: 'hoinghi' } },
+  { id: 'hn-seal', name: 'Hội nghị con dấu', spec: { layout: 'seal', palette: 'white-navy', font: 'cormorant', occ: 'hoinghi' } },
+  { id: 'gala-navy', name: 'Gala navy ánh kim', spec: { layout: 'gala', palette: 'navy', font: 'prata', occ: 'gala' } },
+  { id: 'gala-artdeco', name: 'Tất niên art deco', spec: { layout: 'artdeco', palette: 'burgundy', font: 'playfair', occ: 'gala' } },
+  { id: 'kn-black', name: 'Kỷ niệm đen vàng', spec: { layout: 'classic', palette: 'black', font: 'cormorant', occ: 'kyniem' } },
+  { id: 'rm-modern', name: 'Ra mắt sản phẩm', spec: { layout: 'modern', palette: 'black', font: 'montserrat', occ: 'ramat' } },
+  { id: 'rm-seal', name: 'Ra mắt con dấu đỏ', spec: { layout: 'seal', palette: 'white-red', font: 'playfair', occ: 'ramat' } },
+  { id: 'ht-classic', name: 'Hội thảo lục bảo', spec: { layout: 'classic', palette: 'emerald', font: 'playfair', occ: 'hoithao' } },
+  { id: 'tg-blush', name: 'Tân gia hồng phấn', spec: { layout: 'botanical', palette: 'blush', font: 'prata', occ: 'tangia' } },
+  { id: 'tg-emerald', name: 'Tân gia lục bảo', spec: { layout: 'botanical', palette: 'emerald', font: 'cormorant', occ: 'tangia' } },
+  { id: 'tn-navy', name: 'Tốt nghiệp navy', spec: { layout: 'seal', palette: 'navy', font: 'playfair', occ: 'totnghiep' } },
+  { id: 'tp-tangia', name: 'Tân gia thư pháp', spec: { layout: 'brush', palette: 'paper', font: 'brush', occ: 'tangia' } },
+  { id: 'tp-kyniem', name: 'Kỷ niệm thư pháp', spec: { layout: 'brush', palette: 'paper', font: 'prata', occ: 'kyniem' } },
+  { id: 'tp-khaitruong', name: 'Khai trương thư pháp', spec: { layout: 'brush', palette: 'paper', font: 'brush', occ: 'khaitruong' } },
+  { id: 'gb-hoinghi', name: 'Hội nghị gạch bông', spec: { layout: 'tile', palette: 'tile', font: 'playfair', occ: 'hoinghi' } },
+  { id: 'gb-kyniem', name: 'Kỷ niệm gạch bông đỏ', spec: { layout: 'tile', palette: 'tile-red', font: 'prata', occ: 'kyniem' } },
+  { id: 'gb-tangia', name: 'Tân gia gạch bông', spec: { layout: 'tile', palette: 'tile', font: 'cormorant', occ: 'tangia' } },
+  { id: 'rt-ramat', name: 'Ra mắt retro', spec: { layout: 'retro', palette: 'retro', font: 'bungee', occ: 'ramat' } },
+  { id: 'rt-gala', name: 'Tất niên retro', spec: { layout: 'retro', palette: 'retro-teal', font: 'bungee', occ: 'gala' } },
+  { id: 'rt-khaitruong', name: 'Khai trương retro', spec: { layout: 'retro', palette: 'retro', font: 'montserrat', occ: 'khaitruong' } },
+  { id: 'tn-modern', name: 'Tốt nghiệp hiện đại', spec: { layout: 'modern', palette: 'white-navy', font: 'montserrat', occ: 'totnghiep' } },
 ];
 export const defaultIVSpec = (): IVSpec => ({ ...IV_TEMPLATES[2].spec, size: 'dl', fold: false, foil: true, lunar: true, rsvpCard: true });
 export const ivHasFoil = (spec: IVSpec) => spec.foil && ivPalette(spec.palette).foil;
@@ -572,6 +610,71 @@ function decor(c: Ctx, layout: IVLayoutId, W: number, H: number, b: number, face
           </>
         ),
         safe: { x: m + 4, y: m + W * 0.2, w: W - (m + 4) * 2, h: H - (m + W * 0.2) * 2 },
+      };
+    }
+    case 'brush': {
+      const ink = C(c, c.p.ink), red = C(c, c.p.accent);
+      const er = W * 0.13, ey = m + er + 2, c0 = 2 * Math.PI * er;
+      const ss = W * 0.1;
+      return {
+        deco: (
+          <>
+            {bgR}
+            <rect x={-b} y={-b} width={2.4 + b} height={H + b * 2} fill={red} />
+            <rect x={W - 2.4} y={-b} width={2.4 + b} height={H + b * 2} fill={red} />
+            {isCover && <circle cx={W / 2} cy={ey} r={er} fill="none" stroke={ink} strokeWidth={W * 0.025} strokeLinecap="round" strokeDasharray={`${c0 * 0.84} ${c0}`} transform={`rotate(-70 ${W / 2} ${ey})`} />}
+            <path d={`M${m} ${H - m * 0.9} C ${W * 0.35} ${H - m * 1.15}, ${W * 0.6} ${H - m * 0.7}, ${W - m - ss - 3} ${H - m * 0.95}`} stroke={ink} strokeWidth={1.4} fill="none" strokeLinecap="round" />
+            <g transform={`rotate(-5 ${W - m - ss / 2} ${H - m - ss / 2})`}>
+              <rect x={W - m - ss} y={H - m - ss} width={ss} height={ss} rx={0.8} fill={red} />
+              <rect x={W - m - ss + 1} y={H - m - ss + 1} width={ss - 2} height={ss - 2} rx={0.5} fill="none" stroke={bgOf(c)} strokeWidth={0.35} />
+            </g>
+          </>
+        ),
+        safe: { x: m + 2, y: isCover ? ey + er + 6 : m + 6, w: W - (m + 2) * 2, h: H - (isCover ? ey + er + 6 : m + 6) - m - ss - 2 },
+      };
+    }
+    case 'tile': {
+      const t = W / 7, acc = C(c, c.p.accent), gold = C(c, c.p.gold, true), bg = bgOf(c);
+      const cell = (x: number, y: number, k: string) => (
+        <g key={k}>
+          <rect x={x} y={y} width={t} height={t} fill={acc} />
+          {[[0, 0], [t, 0], [0, t], [t, t]].map(([dx, dy], j) => <circle key={j} cx={x + dx} cy={y + dy} r={t * 0.36} fill={bg} />)}
+          <path d={`M${x + t / 2} ${y + t * 0.2}L${x + t * 0.8} ${y + t / 2}L${x + t / 2} ${y + t * 0.8}L${x + t * 0.2} ${y + t / 2}Z`} fill={gold} />
+          <circle cx={x + t / 2} cy={y + t / 2} r={t * 0.07} fill={acc} />
+        </g>
+      );
+      const top = t * 0.6, bot = H - t * 0.6;
+      return {
+        deco: (
+          <>
+            {bgR}
+            <clipPath id={`${c.gid}-tl`}><rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} /></clipPath>
+            <g clipPath={`url(#${c.gid}-tl)`}>{Array.from({ length: 9 }, (_, i) => [cell(-t / 2 + i * t, top - t, `a${i}`), cell(-t / 2 + i * t, bot, `b${i}`)])}</g>
+            <rect x={-b} y={top} width={W + b * 2} height={0.8} fill={acc} />
+            <rect x={-b} y={bot - 0.8} width={W + b * 2} height={0.8} fill={acc} />
+            <rect x={m * 0.55} y={top + 3} width={W - m * 1.1} height={bot - top - 6} fill="none" stroke={gold} strokeWidth={0.3} />
+          </>
+        ),
+        safe: { x: m + 3, y: top + 9, w: W - (m + 3) * 2, h: bot - top - 18 },
+      };
+    }
+    case 'retro': {
+      const cols = [C(c, c.p.accent), C(c, c.p.gold), C(c, c.p.ink)];
+      const sw = W * 0.045, R = W * 0.3, ay = isCover ? m + R + 2 : 0;
+      const arches = isCover ? cols.map((col, i) => { const r = R - i * sw; return <path key={i} d={`M${W / 2 - r} ${ay} A ${r} ${r} 0 0 1 ${W / 2 + r} ${ay} H ${W / 2 + r - sw} A ${r - sw} ${r - sw} 0 0 0 ${W / 2 - r + sw} ${ay} Z`} fill={col} />; }) : null;
+      const sb = H - m * 0.5;
+      return {
+        deco: (
+          <>
+            {bgR}
+            {isCover && (() => { const r = R - 3 * sw - 1.5; return <path d={`M${W / 2 - r} ${ay} A ${r} ${r} 0 0 1 ${W / 2 + r} ${ay} Z`} fill={C(c, c.p.gold)} opacity={0.45} />; })()}
+            {arches}
+            {isCover && <rect x={m} y={ay} width={W - m * 2} height={0.9} fill={cols[2]} />}
+            {!isCover && cols.map((col, i) => <rect key={i} x={-b} y={-b + i * 2.2} width={W + b * 2} height={2.2 + (i ? 0 : b)} fill={col} />)}
+            {cols.map((col, i) => <rect key={`b${i}`} x={-b} y={sb + i * 1.6} width={W + b * 2} height={1.6 + (i === 2 ? b + m : 0)} fill={col} />)}
+          </>
+        ),
+        safe: { x: m + 1, y: isCover ? ay + 7 : m + 6, w: W - (m + 1) * 2, h: sb - (isCover ? ay + 7 : m + 6) - 6 },
       };
     }
     default: { // seal: viền + huy hiệu ruy băng ở đầu (chỉ mặt bìa/trước)

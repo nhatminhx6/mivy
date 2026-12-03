@@ -43,6 +43,7 @@ export const TT_FONTS: TTFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
 ];
 export const ttFont = (id: string) => TT_FONTS.find((f) => f.id === id) || TT_FONTS[0];
 const BODY = 'Be Vietnam Pro';
@@ -123,6 +124,17 @@ export const TT_LAYOUTS = [
   { id: 'minimal', name: 'Tối giản' },
   { id: 'frame', name: 'Khung sang' },
   { id: 'photo', name: 'Ảnh lớn' },
+  { id: 'chalk', name: 'Bảng phấn' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro diner' },
+  { id: 'brush', name: 'Thư pháp' },
+];
+export const TT_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'modern', name: 'Hiện đại', layouts: ['band', 'bold', 'minimal', 'frame', 'photo'] },
+  { id: 'chalk', name: 'Bảng phấn', layouts: ['chalk'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro diner', layouts: ['retro'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
 ];
 export interface TTSpec { kind: TTKind; size: string; layout: string; palette: string; font: string; faces: [TTUse, TTUse, TTUse] }
 export interface TTTemplate { id: string; name: string; spec: Pick<TTSpec, 'layout' | 'palette' | 'font' | 'faces'>; size?: string; sample?: Record<string, string> }
@@ -144,6 +156,34 @@ export const TT_TEMPLATES: TTTemplate[] = [
   { id: 'menu-mini', name: 'Menu mini nhà hàng', spec: { layout: 'band', palette: 'red', font: 'bvp', faces: ['room', 'review', 'wifi'] },
     sample: { brand: 'BẾP NHÀ QUỐC BẢO', roomTitle: 'MÓN ĐẶC BIỆT HÔM NAY', roomHotline: 'Gọi phục vụ: bấm chuông trên bàn', footer: '0909 123 456 · bepnhaquocbao.vn' } },
   { id: 'khuyen-mai', name: 'Khuyến mãi · ảnh', spec: { layout: 'photo', palette: 'red', font: 'montserrat', faces: ['happy', 'combo', 'review'] } },
+  { id: 'mon-moi-forest', name: 'Món mới · ảnh xanh rêu', spec: { layout: 'photo', palette: 'forest', font: 'playfair', faces: ['combo', 'review', 'wifi'] } },
+  { id: 'happy-hour-purple', name: 'Happy hour · tím', spec: { layout: 'bold', palette: 'purple', font: 'oswald', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'wifi-qr-dark', name: 'Wifi + QR · đen', spec: { layout: 'minimal', palette: 'dark', font: 'montserrat', faces: ['wifi', 'review', 'combo'] } },
+  { id: 'dat-cho-red', name: 'Bàn đặt trước · đỏ', spec: { layout: 'frame', palette: 'red', font: 'playfair', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'dat-cho-teal', name: 'Bàn đặt trước · xanh ngọc', spec: { layout: 'minimal', palette: 'teal', font: 'bvp', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'danh-gia-orange', name: 'Đánh giá · cam', spec: { layout: 'band', palette: 'orange', font: 'baloo', faces: ['review', 'combo', 'wifi'] } },
+  { id: 'room-clay', name: 'Room service · đất nung', spec: { layout: 'band', palette: 'clay', font: 'playfair', faces: ['room', 'wifi', 'review'] } },
+  { id: 'bang-ten-dark', name: 'Bảng tên · đen', size: '20x10', spec: { layout: 'frame', palette: 'dark', font: 'playfair', faces: ['name', 'name', 'name'] } },
+  { id: 'bang-ten-teal', name: 'Bảng tên · xanh ngọc', size: '20x10', spec: { layout: 'bold', palette: 'teal', font: 'montserrat', faces: ['name', 'name', 'name'] } },
+  { id: 'combo-orange', name: 'Combo · cam', spec: { layout: 'photo', palette: 'orange', font: 'baloo', faces: ['combo', 'happy', 'wifi'] } },
+  { id: 'so-ban-navy', name: 'Số bàn · navy', spec: { layout: 'minimal', palette: 'navy', font: 'oswald', faces: ['table', 'table', 'wifi'] } },
+  { id: 'so-ban-rose', name: 'Số bàn · hồng', spec: { layout: 'frame', palette: 'rose', font: 'playfair', faces: ['table', 'table', 'review'] } },
+  { id: 'khuyen-mai-indigo', name: 'Khuyến mãi · chàm', spec: { layout: 'bold', palette: 'indigo', font: 'montserrat', faces: ['happy', 'combo', 'review'] } },
+  { id: 'menu-mini-forest', name: 'Menu mini · xanh rêu', spec: { layout: 'frame', palette: 'forest', font: 'bvp', faces: ['room', 'review', 'wifi'] } },
+  { id: 'phan-combo', name: 'Bảng phấn · món mới', spec: { layout: 'chalk', palette: 'orange', font: 'brush', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'phan-happy', name: 'Bảng phấn · happy hour', spec: { layout: 'chalk', palette: 'red', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'phan-so-ban', name: 'Bảng phấn · số bàn', spec: { layout: 'chalk', palette: 'teal', font: 'brush', faces: ['table', 'table', 'wifi'] } },
+  { id: 'gach-wifi', name: 'Gạch bông · wifi', spec: { layout: 'tile', palette: 'navy', font: 'playfair', faces: ['wifi', 'review', 'combo'] } },
+  { id: 'gach-dat-cho', name: 'Gạch bông · đặt bàn', spec: { layout: 'tile', palette: 'red', font: 'playfair', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'gach-menu', name: 'Gạch bông · menu mini', spec: { layout: 'tile', palette: 'teal', font: 'bvp', faces: ['room', 'wifi', 'review'] } },
+  { id: 'diner-combo', name: 'Retro diner · combo', spec: { layout: 'retro', palette: 'red', font: 'oswald', faces: ['combo', 'happy', 'wifi'] } },
+  { id: 'diner-review', name: 'Retro diner · đánh giá', spec: { layout: 'retro', palette: 'orange', font: 'baloo', faces: ['review', 'combo', 'wifi'] } },
+  { id: 'diner-so-ban', name: 'Retro diner · số bàn', spec: { layout: 'retro', palette: 'teal', font: 'oswald', faces: ['table', 'table', 'review'] } },
+  { id: 'thu-phap-dat-cho', name: 'Thư pháp · đặt bàn', spec: { layout: 'brush', palette: 'red', font: 'brush', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'thu-phap-tra', name: 'Thư pháp · trà quán', spec: { layout: 'brush', palette: 'clay', font: 'brush', faces: ['combo', 'wifi', 'review'],
+  },
+    sample: { brand: 'TRÀ QUÁN THU HÀ', comboKicker: 'TRÀ MỚI', comboName: 'Trà sen Tây Hồ ướp tay', comboPrice: '65.000đ', comboOld: '', comboDesc: 'Pha ấm đất, kèm mứt gừng — đủ 2–3 người' } },
+  { id: 'thu-phap-ten', name: 'Thư pháp · bảng tên', size: '20x10', spec: { layout: 'brush', palette: 'red', font: 'playfair', faces: ['name', 'name', 'name'] } },
 ];
 
 // ---------- đo & đặt chữ ----------
@@ -358,6 +398,11 @@ function Stack({ els, box, keyBase = 0 }: { els: El[]; box: { x: number; y: numb
 // ---------- màu theo bố cục ----------
 interface Cols { bg: string; ink: string; sub: string; accent: string; chipBg: string; chipInk: string; line: string; star: string }
 function colsOf(layout: string, p: FLPalette): Cols {
+  // phong cách có chất liệu riêng: nền cố định theo chất liệu, giữ màu nhấn của bảng màu khi hợp
+  if (layout === 'chalk') return { bg: '#26322C', ink: '#F4F1E8', sub: '#C9CEC6', accent: '#F2C14E', chipBg: '#F2C14E', chipInk: '#26322C', line: '#F4F1E8', star: '#F2C14E' };
+  if (layout === 'tile') return { bg: '#F7F3EA', ink: '#1B2433', sub: '#5B6475', accent: p.accent, chipBg: p.accent, chipInk: p.onAccent, line: p.accent, star: '#F2A900' };
+  if (layout === 'retro') return { bg: '#F4E9D3', ink: '#3A2418', sub: '#7A5A44', accent: p.accent, chipBg: p.accent2, chipInk: p.on2, line: p.accent, star: p.accent2 };
+  if (layout === 'brush') return { bg: '#F4ECDD', ink: '#1E1A16', sub: '#6B5E50', accent: '#A8262B', chipBg: '#A8262B', chipInk: '#FFF6EC', line: '#1E1A16', star: '#A8262B' };
   if (layout === 'bold') return { bg: p.accent, ink: p.onAccent, sub: p.onAccent, accent: p.accent2, chipBg: p.accent2, chipInk: p.on2, line: p.onAccent, star: p.accent2 };
   if (layout === 'frame') {
     const light = p.id === 'dark' ? '#F4F2EC' : '#FFFFFF';
@@ -535,6 +580,79 @@ export function FaceArt({ spec, data, use, person = null, photo, logo, bleedU = 
     if (footL) nodes.push(<TextLines key="foot" L={footL} cx={W / 2} y={footY - pad * 0.5} fill={c.sub} />);
     const top = by + (brandL ? brandL.h : 0) + pad * 0.5;
     box = { x: pad * 1.3, y: top, w: W - pad * 2.6, h: footY - pad * 0.95 - top };
+  } else if (spec.layout === 'chalk') {
+    // bảng phấn: khung gỗ + vệt phấn mờ + gạch phấn 2 đầu
+    const fw = pad * 0.42;
+    nodes.push(<rect key="wood" x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill="none" stroke="#8A5A33" strokeWidth={(fw + b) * 2} />);
+    nodes.push(<rect key="wood2" x={fw} y={fw} width={W - fw * 2} height={H - fw * 2} fill="none" stroke="#5E3B1F" strokeWidth={base * 0.006} />);
+    for (let i = 0; i < 6; i++) nodes.push(<path key={`sm${i}`} d={`M${W * (0.1 + i * 0.15)} ${H * (0.2 + (i % 3) * 0.25)} q${base * 0.12} ${-base * 0.03} ${base * 0.24} 0`} stroke="#FFFFFF" strokeWidth={base * 0.03} strokeLinecap="round" opacity={0.035} fill="none" />);
+    const ty = pad * 1.15;
+    if (logo) nodes.push(logoNode(W / 2 - base * 0.05, ty, base * 0.1));
+    const by = ty + (logo ? base * 0.12 : 0);
+    if (brandL) nodes.push(<TextLines key="brand" L={brandL} cx={W / 2} y={by} fill={c.accent} />);
+    const ly = by + (brandL ? brandL.h : 0) + pad * 0.22;
+    nodes.push(<path key="cl" d={`M${W * 0.36} ${ly} q${W * 0.14} ${-base * 0.012} ${W * 0.28} 0`} stroke={c.ink} strokeWidth={base * 0.006} strokeLinecap="round" fill="none" opacity={0.8} />);
+    if (footL) nodes.push(<TextLines key="foot" L={footL} cx={W / 2} y={footY - pad * 0.35} fill={c.sub} />);
+    const top = ly + pad * 0.45;
+    box = { x: pad * 1.2, y: top, w: W - pad * 2.4, h: footY - pad * 0.8 - top };
+  } else if (spec.layout === 'tile') {
+    // gạch bông: dải gạch đầu + đáy, viền đôi màu nhấn
+    const s = W / 8, rows = 1;
+    const cells: ReactNode[] = [];
+    for (const yy of [-b - s + s * rows, H - s * rows]) for (let x = -s; x < W + s; x += s) {
+      const cx = x + s / 2, cy = (yy < 0 ? 0 : yy) + s / 2 - (yy < 0 ? 0 : 0), r = s * 0.24, d = s * 0.3, y0 = cy - s / 2;
+      cells.push(
+        <g key={`t${x}-${yy}`}>
+          {[0, 90, 180, 270].map((a) => <path key={a} transform={`rotate(${a} ${cx} ${cy})`} d={`M${x} ${y0} H${x + r} A${r} ${r} 0 0 1 ${x} ${y0 + r} Z`} fill={p.accent} />)}
+          <path d={`M${cx} ${cy - d} L${cx + d} ${cy} L${cx} ${cy + d} L${cx - d} ${cy} Z`} fill={p.accent} />
+          <circle cx={cx} cy={cy} r={s * 0.12} fill={c.bg} /><circle cx={cx} cy={cy} r={s * 0.05} fill={p.accent} />
+        </g>,
+      );
+    }
+    nodes.push(<rect key="tb" x={-b} y={-b} width={W + b * 2} height={s + b} fill={c.bg} />);
+    nodes.push(<g key="tiles">{cells}</g>);
+    nodes.push(<rect key="tl1" x={-b} y={s} width={W + b * 2} height={base * 0.008} fill={p.accent} />);
+    nodes.push(<rect key="tl2" x={-b} y={H - s - base * 0.008} width={W + b * 2} height={base * 0.008} fill={p.accent} />);
+    const ty = s + pad * 0.55;
+    if (logo) nodes.push(logoNode(W / 2 - base * 0.05, ty, base * 0.1));
+    const by = ty + (logo ? base * 0.12 : 0);
+    if (brandL) nodes.push(<TextLines key="brand" L={brandL} cx={W / 2} y={by} fill={c.accent} />);
+    const fy = H - s - pad * 0.35 - (footL ? footL.h : 0);
+    if (footL) nodes.push(<TextLines key="foot" L={footL} cx={W / 2} y={fy} fill={c.sub} />);
+    const top = by + (brandL ? brandL.h : 0) + pad * 0.45;
+    box = { x: pad, y: top, w: W - pad * 2, h: fy - pad * 0.35 - top };
+  } else if (spec.layout === 'retro') {
+    // retro diner: dải caro đầu, 3 sọc màu chân, khung bo dày
+    const cs = W / 16, ch = cs * 2;
+    for (let r = 0; r < 2; r++) for (let i = -1; i < 17; i++) if ((i + r) % 2 === 0) nodes.push(<rect key={`ck${r}-${i}`} x={i * cs} y={r * cs - (r === 0 ? b : 0)} width={cs} height={cs + (r === 0 ? b : 0)} fill={c.ink} />);
+    const sw = base * 0.022, cols = [p.accent, p.accent2, c.ink];
+    cols.forEach((col, i) => nodes.push(<rect key={`st${i}`} x={-b} y={H + b - (3 - i) * sw - (i === 2 ? 0 : 0)} width={W + b * 2} height={sw + (i === 2 ? b : 0)} fill={col} />));
+    nodes.push(<rect key="rf" x={pad * 0.42} y={ch + pad * 0.3} width={W - pad * 0.84} height={H - ch - pad * 0.3 - sw * 3 - pad * 0.3} rx={base * 0.04} fill="none" stroke={c.ink} strokeWidth={base * 0.008} />);
+    const ty = ch + pad * 0.75;
+    if (logo) nodes.push(logoNode(W / 2 - base * 0.05, ty, base * 0.1));
+    const by = ty + (logo ? base * 0.12 : 0);
+    if (brandL) nodes.push(<TextLines key="brand" L={brandL} cx={W / 2} y={by} fill={c.accent} />);
+    const fy = H - sw * 3 - pad * 0.75 - (footL ? footL.h : 0);
+    if (footL) nodes.push(<TextLines key="foot" L={footL} cx={W / 2} y={fy} fill={c.sub} />);
+    const top = by + (brandL ? brandL.h : 0) + pad * 0.4;
+    box = { x: pad * 1.1, y: top, w: W - pad * 2.2, h: fy - pad * 0.35 - top };
+  } else if (spec.layout === 'brush') {
+    // thư pháp: nét bút lông ngang trên + ấn son góc, nền giấy dó
+    const y = pad * 0.75;
+    nodes.push(<path key="bs" d={`M${W * 0.12} ${y + base * 0.006} C${W * 0.35} ${y - base * 0.018} ${W * 0.62} ${y - base * 0.006} ${W * 0.88} ${y + base * 0.004}`} stroke={c.ink} strokeWidth={base * 0.026} strokeLinecap="round" fill="none" opacity={0.88} />);
+    nodes.push(<path key="bs2" d={`M${W * 0.5} ${y + base * 0.01} C${W * 0.66} ${y} ${W * 0.8} ${y + base * 0.006} ${W * 0.92} ${y + base * 0.014}`} stroke={c.ink} strokeWidth={base * 0.008} strokeLinecap="round" fill="none" opacity={0.45} />);
+    const ss = base * 0.075, sx = W - pad * 0.55 - ss, sy = H - pad * 0.55 - ss;
+    nodes.push(<rect key="se" x={sx} y={sy} width={ss} height={ss} rx={ss * 0.1} fill={c.accent} />);
+    nodes.push(<rect key="se2" x={sx + ss * 0.1} y={sy + ss * 0.1} width={ss * 0.8} height={ss * 0.8} rx={ss * 0.05} fill="none" stroke={c.bg} strokeWidth={ss * 0.05} />);
+    nodes.push(<path key="se3" d={`M${sx + ss * 0.28} ${sy + ss * 0.34} H${sx + ss * 0.72} M${sx + ss * 0.28} ${sy + ss * 0.62} H${sx + ss * 0.72} M${sx + ss * 0.5} ${sy + ss * 0.22} V${sy + ss * 0.8}`} stroke={c.bg} strokeWidth={ss * 0.08} strokeLinecap="round" />);
+    const ty = pad * 1.45;
+    if (logo) nodes.push(logoNode(W / 2 - base * 0.05, ty, base * 0.1));
+    const by = ty + (logo ? base * 0.12 : 0);
+    if (brandL) nodes.push(<TextLines key="brand" L={brandL} cx={W / 2} y={by} fill={c.accent} />);
+    const fy = footY - ss * 0.9;
+    if (footL) nodes.push(<TextLines key="foot" L={footL} cx={W / 2} y={fy} fill={c.sub} />);
+    const top = by + (brandL ? brandL.h : 0) + pad * 0.45;
+    box = { x: pad, y: top, w: W - pad * 2, h: fy - pad * 0.4 - top };
   } else { // photo
     const pr = landscape ? { x: -b, y: -b, w: W * 0.42 + b, h: H + b * 2 } : { x: -b, y: -b, w: W + b * 2, h: H * 0.42 + b };
     const clipId = `${uid}-clip`;
@@ -617,7 +735,7 @@ export function DielineSvg({ spec, data, person = null, photo, logo, screen = fa
   const info = dieInfo(spec); const M = TT_SHEET_MARGIN;
   const p = flPalette(spec.palette);
   const fp = (i: number): FaceProps => ({ spec, data, use: spec.faces[i], person, photo, logo, faceIdx: i });
-  const plain = spec.layout === 'bold' ? p.accent : spec.layout === 'frame' ? p.deep : p.paper;
+  const plain = spec.layout === 'bold' ? p.accent : spec.layout === 'frame' ? p.deep : ['chalk', 'tile', 'retro', 'brush'].includes(spec.layout) ? colsOf(spec.layout, p).bg : p.paper;
   const art: ReactNode[] = [];
   if (spec.kind === 'a') {
     const D = info.base!;

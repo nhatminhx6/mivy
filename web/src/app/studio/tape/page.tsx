@@ -17,10 +17,12 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: TPSpec = { ...TP_TEMPLATES[0].spec, width: 48, rep: 300 };
 const KRAFT_BG = 'linear-gradient(135deg,#C9A06F 0%,#B98C5C 55%,#AE8152 100%)';
 
 export default function TapePage() {
+  useMauClickDeepLink();
   const ready = useTPFonts();
   const [spec, setSpec] = useState<TPSpec>(FIRST);
   const [data, setData] = useState<TPData>(defaultTPData());
@@ -125,7 +127,7 @@ export default function TapePage() {
                   const on = spec.layout === t.spec.layout && spec.base === t.spec.base && spec.font === t.spec.font && spec.inks.join() === t.spec.inks.join();
                   const ts: TPSpec = { ...spec, ...t.spec };
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="tp-tpl"
+                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="tp-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden px-2 py-3" style={{ background: 'linear-gradient(135deg,#CFA678,#B98C5C)' }}>
                         <div className="shadow-[0_2px_6px_rgba(0,0,0,0.25)]" style={{ aspectRatio: `${ts.rep} / ${ts.width}` }}>

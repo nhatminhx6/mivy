@@ -95,7 +95,7 @@ test('Ly in logo: mọi ly × dung tích × mẫu, khuôn quạt đúng toán, t
       }
     }
   }
-  expect(n).toBe(72);
+  expect(n).toBe(6 * (await tpls.count()));
 
   // ly nhựa: 1 màu → khuôn ghi đúng 1 màu pha
   await page.locator('[data-testid="cup-colors"] button').first().click();

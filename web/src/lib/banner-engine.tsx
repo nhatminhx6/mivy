@@ -156,6 +156,20 @@ export const BN_TEMPLATES: BNTemplate[] = [
   T('wedding', 'blush', 'playfair', true), T('wedding', 'ivory', 'cormorant'),
   T('birthday', 'purple', 'baloo'),
   T('hiring', 'indigo', 'bvp'), T('hiring', 'orange', 'oswald'),
+  T('grand', 'navy', 'playfair'),
+  T('grand', 'burgundy', 'cormorant', true),
+  T('grand', 'teal', 'montserrat'),
+  T('promo', 'black', 'oswald'),
+  T('promo', 'teal', 'baloo'),
+  T('welcome', 'burgundy', 'playfair'),
+  T('welcome', 'black', 'montserrat', true),
+  T('yep', 'burgundy', 'cormorant'),
+  T('yep', 'purple', 'montserrat', true),
+  T('wedding', 'burgundy', 'playfair'),
+  T('wedding', 'teal', 'cormorant', true),
+  T('birthday', 'blush', 'baloo', true),
+  T('birthday', 'orange', 'baloo'),
+  T('hiring', 'red', 'montserrat'),
 ];
 
 export type BNData = Record<string, string>;

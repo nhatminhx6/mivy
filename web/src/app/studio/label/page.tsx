@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: LBSpec = LB_TEMPLATES[0].spec;
 const CHECKER = 'repeating-conic-gradient(#E5E7EB 0% 25%, #FFFFFF 0% 50%) 50% / 10px 10px';
 
@@ -69,6 +70,7 @@ export default function LabelPage() {
     set({ industry: id, container: ind.container });
     if (!dirty) setData(defaultLBData(id));
   };
+  useMauDeepLink(LB_TEMPLATES, pickTemplate);
   const slug = slugify(`nhan-${data.brand || ''}-${data.name || ''}`, 'nhan-chai');
   const mat = LB_MATERIALS.find((m) => m.id === spec.material)!;
   const opts = { spec, data, logo, photo };

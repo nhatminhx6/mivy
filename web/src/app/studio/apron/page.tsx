@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: APSpec = { style: 'bib', pocket: 'center', industry: 'cafe', layout: 'badge', material: 'kaki', fabric: 'den', inks: 'cream', font: 'montserrat', method: 'screen', nInk: 2 };
 const METHODS: { id: APMethod; name: string; note: string }[] = [
   { id: 'screen', name: 'In lụa (1–3 màu)', note: 'Bền, rẻ khi làm nhiều (từ ~20 chiếc). Màu đặc.' },
@@ -118,6 +119,7 @@ export default function ApronPage() {
     if (!dirty) setData((d) => ({ ...defaultAPData(t.spec.industry), names: d.names || '' }));
     else if (changed) setData((d) => ({ ...switchIndustryData(d, spec.industry, t.spec.industry), names: d.names || '' }));
   };
+  useMauDeepLink(AP_TEMPLATES, pickTemplate);
   const slug = slugify(`tap-de-${data.brand || ''}`, 'tap-de');
   const svgOf = (r: RefObject<HTMLDivElement | null>, sel = 'svg') => r.current?.querySelector(sel) as SVGSVGElement | null;
 

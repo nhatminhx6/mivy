@@ -155,6 +155,20 @@ export const WL_TEMPLATES: WLTemplate[] = [
   { id: 'care-cotton', name: 'Nhãn giặt cotton kem', spec: { kind: 'care', size: 'c35', fold: 'straight', material: 'cottonprint', palette: 'care-ivory', font: 'bvp', layout: 'center', icon: 'none', finish: 'deboss' } },
   { id: 'patch-brown', name: 'Mác da nâu ép chìm', spec: { kind: 'patch', size: 'p70', fold: 'diecut', material: 'pu', palette: 'pu-brown', font: 'oswald', layout: 'classic', icon: 'none', finish: 'deboss' } },
   { id: 'patch-black', name: 'Mác PU đen in kem', spec: { kind: 'patch', size: 'p60', fold: 'diecut', material: 'pu', palette: 'pu-black', font: 'playfair', layout: 'badge', icon: 'leaf', finish: 'ink' } },
+  { id: 'olive', name: 'Xanh rêu tự nhiên', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'olive-cream', font: 'prata', layout: 'center', icon: 'leaf', finish: 'deboss' } },
+  { id: 'street-white', name: 'Streetwear trắng', spec: { kind: 'main', size: 'm60', fold: 'straight', material: 'damask', palette: 'black-white', font: 'bungee', layout: 'stack', icon: 'bolt', finish: 'deboss' } },
+  { id: 'luxe-navy', name: 'Sang trọng navy', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'navy-ivory', font: 'playfair', layout: 'frame', icon: 'crown', finish: 'deboss' } },
+  { id: 'kids-heart', name: 'Trẻ em · tim', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'pastel-pink', font: 'baloo', layout: 'logo', icon: 'heart', finish: 'deboss' } },
+  { id: 'script-ivory', name: 'Chữ viết tay ngà', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'ivory-black', font: 'lobster', layout: 'script', icon: 'none', finish: 'deboss' } },
+  { id: 'printed-beige', name: 'Nhãn in be', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'printed', palette: 'beige-brown', font: 'montserrat', layout: 'logo', icon: 'needle', finish: 'deboss' } },
+  { id: 'gold-script', name: 'Đen vàng viết tay', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'black-gold', font: 'dancing', layout: 'script', icon: 'star', finish: 'deboss' } },
+  { id: 'size-red', name: 'Size đen đỏ', spec: { kind: 'size', size: 's15', fold: 'endfold', material: 'damask', palette: 'black-red', font: 'bungee', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'size-ivory', name: 'Size ngà', spec: { kind: 'size', size: 's20', fold: 'centerfold', material: 'satin', palette: 'ivory-black', font: 'cormorant', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'care-black', name: 'Nhãn giặt satin đen', spec: { kind: 'care', size: 'c30', fold: 'centerfold', material: 'satinprint', palette: 'care-black', font: 'bvp', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'care-small', name: 'Nhãn giặt nhỏ', spec: { kind: 'care', size: 'c25', fold: 'straight', material: 'cottonprint', palette: 'care-white', font: 'bvp', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'patch-tan', name: 'Mác da bò vàng nâu', spec: { kind: 'patch', size: 'p80', fold: 'diecut', material: 'leather', palette: 'pu-tan', font: 'playfair', layout: 'classic', icon: 'none', finish: 'deboss' } },
+  { id: 'patch-camel', name: 'Mác da lạc đà huy hiệu', spec: { kind: 'patch', size: 'p70', fold: 'diecut', material: 'leather', palette: 'pu-camel', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'patch-small', name: 'Mác PU nhỏ ép chìm', spec: { kind: 'patch', size: 'p50', fold: 'diecut', material: 'pu', palette: 'pu-brown', font: 'montserrat', layout: 'badge', icon: 'leaf', finish: 'deboss' } },
 ];
 
 // ---------- nội dung ----------

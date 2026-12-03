@@ -16,6 +16,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: HTSpec = { ...HT_TEMPLATES[0].spec, eyelet: false };
 
 // logo khách: thu nhỏ trên máy (giữ nền trong suốt), không gửi đi đâu
@@ -47,7 +48,9 @@ async function sheetsPdf(els: SVGSVGElement[], wMm: number, hMm: number): Promis
 }
 
 export default function HangtagPage() {
+  useMauClickDeepLink();
   const ready = useHTFonts();
+  const [htGroup, setHtGroup] = useState('all');
   const [spec, setSpec] = useState<HTSpec>(FIRST);
   const [data, setData] = useState<HTData>(defaultHTData());
   const [logo, setLogo] = useState('');
@@ -70,7 +73,7 @@ export default function HangtagPage() {
   const isTag = spec.kind === 'tag';
   const set = (p: Partial<HTSpec>) => setSpec((s) => ({ ...s, ...p }));
   const setField = (key: string, v: string) => setData((d) => ({ ...d, [key]: v }));
-  const setKind = (k: HTKind) => { if (k !== spec.kind) { const t = HT_TEMPLATES.find((x) => x.spec.kind === k)!; setSpec({ ...t.spec, eyelet: spec.eyelet }); } };
+  const setKind = (k: HTKind) => { if (k !== spec.kind) { setHtGroup('all'); const t = HT_TEMPLATES.find((x) => x.spec.kind === k)!; setSpec({ ...t.spec, eyelet: spec.eyelet }); } };
   const fit = htSheetFit(spec.shape, sheetId);
   const sheet = HT_SHEETS.find((s) => s.id === sheetId)!;
   const name = isTag ? 'Tag treo' : 'Thẻ cảm ơn';
@@ -123,7 +126,8 @@ export default function HangtagPage() {
   const orderTitle = `${name} ${sh.name} · ${matName}${isTag && spec.eyelet ? ' · khoen kim loại' : ''}`;
 
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
-  const tpls = HT_TEMPLATES.filter((t) => t.spec.kind === spec.kind);
+  const groups = [...new Set(HT_TEMPLATES.filter((t) => t.spec.kind === spec.kind).map((t) => t.group))];
+  const tpls = HT_TEMPLATES.filter((t) => t.spec.kind === spec.kind && (htGroup === 'all' || t.group === htGroup));
   const shapes = HT_SHAPES.filter((s) => s.kind === spec.kind);
   const fields = HT_FIELDS.filter((f) => f.kinds.includes(spec.kind));
   const field = (f: (typeof HT_FIELDS)[number]) => (
@@ -151,12 +155,15 @@ export default function HangtagPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${tpls.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="ht-groups">
+                {['all', ...groups].map((g) => <button key={g} type="button" onClick={() => setHtGroup(g)} className={chip(htGroup === g)}>{g === 'all' ? 'Tất cả' : g}</button>)}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-2.5">
                 {tpls.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   const ts = htShape(t.spec.shape);
                   return (
-                    <button key={t.id} type="button" onClick={() => setSpec({ ...t.spec, eyelet: spec.eyelet })} data-testid="ht-tpl"
+                    <button key={t.id} type="button" onClick={() => setSpec({ ...t.spec, eyelet: spec.eyelet })} data-testid="ht-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-ink/[0.04] p-2 grid place-items-center" style={{ aspectRatio: isTag ? '3 / 4' : '16 / 11' }}>
                         <div style={{ aspectRatio: `${ts.wMm} / ${ts.hMm}`, height: isTag ? '100%' : undefined, width: isTag ? undefined : '100%', filter: 'drop-shadow(0 4px 8px rgba(15,23,42,0.18))' }}>

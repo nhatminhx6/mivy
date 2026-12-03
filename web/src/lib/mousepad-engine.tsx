@@ -194,6 +194,21 @@ export const MP_TEMPLATES: MPTemplate[] = [
   { id: 'pastel-mint', name: 'Pastel bạc hà', spec: { layout: 'pastel', palette: 'mint', font: 'baloo', size: '24x20' } },
   { id: 'pastel-lav', name: 'Pastel tím · tròn', spec: { layout: 'pastel', palette: 'lavender', font: 'baloo', size: 'c22' } },
   { id: 'quote-black', name: 'Câu nói tạo động lực', spec: { layout: 'quote', palette: 'black', font: 'playfair', size: '24x20' } },
+  { id: 'photo-cream', name: 'Ảnh gia đình · kem', sample: 2, spec: { layout: 'photo', palette: 'cream', font: 'playfair', size: '24x20' } },
+  { id: 'polaroid-mint', name: 'Polaroid bạc hà', sample: 0, spec: { layout: 'polaroid', palette: 'mint', font: 'dancing', size: '24x20' } },
+  { id: 'polaroid-lav', name: 'Polaroid tím · tròn', sample: 1, spec: { layout: 'polaroid', palette: 'lavender', font: 'dancing', size: 'c22' } },
+  { id: 'logo-black', name: 'Logo công ty · đen', spec: { layout: 'logo', palette: 'black', font: 'montserrat', size: '24x20' } },
+  { id: 'logo-cream-desk', name: 'Quà đối tác · desk mat kem', spec: { layout: 'logo', palette: 'cream', font: 'playfair', size: '80x30', stitch: 'accent' } },
+  { id: 'gaming-cyan-sq', name: 'Gaming neon xanh · vuông', spec: { layout: 'gaming', palette: 'neoncyan', font: 'oswald', size: '24x20' } },
+  { id: 'gaming-pink-desk', name: 'Gaming neon hồng · desk mat', spec: { layout: 'gaming', palette: 'neonpink', font: 'bungee', size: '90x40', stitch: 'black' } },
+  { id: 'cal-navy', name: 'Lịch 2027 · navy', spec: { layout: 'calendar', palette: 'navy', font: 'montserrat', size: '80x30', stitch: 'black' } },
+  { id: 'cal-mint', name: 'Lịch 2027 · bạc hà', spec: { layout: 'calendar', palette: 'mint', font: 'baloo', size: '24x20' } },
+  { id: 'sc-word', name: 'Phím tắt Word', spec: { layout: 'shortcuts', palette: 'navy', font: 'bvp', size: '80x30', set: 'word', stitch: 'black' } },
+  { id: 'sc-windows', name: 'Phím tắt Windows', spec: { layout: 'shortcuts', palette: 'black', font: 'bvp', size: '90x40', set: 'windows', stitch: 'black' } },
+  { id: 'sc-macos', name: 'Phím tắt macOS', spec: { layout: 'shortcuts', palette: 'white', font: 'bvp', size: '80x30', set: 'macos', stitch: 'black' } },
+  { id: 'pastel-pink', name: 'Pastel hồng', spec: { layout: 'pastel', palette: 'pink', font: 'baloo', size: '24x20' } },
+  { id: 'quote-cream', name: 'Câu nói · kem', spec: { layout: 'quote', palette: 'cream', font: 'playfair', size: '24x20' } },
+  { id: 'quote-navy-desk', name: 'Câu nói · desk mat navy', spec: { layout: 'quote', palette: 'navy', font: 'montserrat', size: '80x30', stitch: 'accent' } },
 ];
 
 export type MPData = Record<string, string>;

@@ -20,6 +20,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST = NT_TEMPLATES[0].spec;
 
 function fileToDataUrl(f: File, max = 900): Promise<{ src: string; w: number; h: number }> {
@@ -88,6 +89,7 @@ export default function NametagPage() {
     if (!dirty) setData(defaultNTData(ind));
   };
 
+  useMauDeepLink(NT_TEMPLATES, pickTemplate);
   const run = async (key: string, fn: () => Promise<void>) => {
     if (busy) return;
     setBusy(key);

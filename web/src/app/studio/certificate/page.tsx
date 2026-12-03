@@ -6,7 +6,7 @@ import { useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { Download, FileDown, ImagePlus, Loader2, Sparkles, X } from 'lucide-react';
 import {
-  CT_BLEED_MM, CT_FIELDS, CT_FONT_CSS, CT_KINDS, CT_LAYOUTS, CT_NAME_FONTS, CT_PALETTES, CT_SIZES, CT_TEMPLATES, CT_TITLE_FONTS,
+  CT_BLEED_MM, CT_FIELDS, CT_FONT_CSS, CT_KINDS, CT_LAYOUTS, CT_NAME_FONTS, CT_STYLES, CT_PALETTES, CT_SIZES, CT_TEMPLATES, CT_TITLE_FONTS,
   CertificateSvg, ctDims, ctPalette, ctPeople, ctSerial, ctTitleFont, samplePreset, useCTFonts,
   type CTData, type CTKind, type CTSpec, type CTTemplate, type Frame3D,
 } from '@/lib/certificate-engine';
@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST = CT_TEMPLATES[0];
 const MAX_PEOPLE = 300;
 
@@ -37,6 +38,7 @@ export default function CertificatePage() {
   const [preset, setPreset] = useState(FIRST.preset);
   const [data, setData] = useState<CTData>(() => samplePreset(FIRST.preset));
   const [dirty, setDirty] = useState(false);
+  const [styleFilter, setStyleFilter] = useState('all');
   const [busy, setBusy] = useState('');
   const [tab, setTab] = useState<'3d' | 'flat'>('3d');
   const [idx, setIdx] = useState(0);
@@ -69,6 +71,7 @@ export default function CertificatePage() {
       return out;
     });
   };
+  useMauDeepLink(CT_TEMPLATES, pickTpl);
   const setKind = (k: CTKind) => { if (k !== spec.kind) pickTpl(CT_TEMPLATES.find((t) => t.spec.kind === k)!); };
 
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;
@@ -145,8 +148,10 @@ export default function CertificatePage() {
 
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
   const fields = CT_FIELDS.filter((f) => (!f.kinds || f.kinds.includes(spec.kind)) && (!f.bi || spec.bilingual) && !(f.key === 'name' && data.list?.trim()));
-  const tpls = CT_TEMPLATES.filter((t) => t.spec.kind === spec.kind);
-  const others = CT_TEMPLATES.filter((t) => t.spec.kind !== spec.kind);
+  const styleLayouts = CT_STYLES.find((x) => x.id === styleFilter)?.layouts;
+  const inStyle = (t: CTTemplate) => !styleLayouts || styleLayouts.includes(t.spec.layout);
+  const tpls = CT_TEMPLATES.filter((t) => t.spec.kind === spec.kind && inStyle(t));
+  const others = CT_TEMPLATES.filter((t) => t.spec.kind !== spec.kind && inStyle(t));
   const orderTitle = `${kindName} ${spec.size.toUpperCase()} ${spec.orient === 'land' ? 'ngang' : 'dọc'} · ${people.length} tấm${spec.foil ? ' · ép kim' : ''}`;
   const busyTxt = (k: string, txt: string) => (busy.startsWith(k) && busy.includes(' ') ? busy.split(' ')[1] : txt);
   const ar = `${dm.wMm} / ${dm.hMm}`;
@@ -199,6 +204,10 @@ export default function CertificatePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${CT_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="ct-styles">
+                <button type="button" className={chip(styleFilter === 'all')} onClick={() => setStyleFilter('all')}>Mọi phong cách</button>
+                {CT_STYLES.map((x) => <button key={x.id} type="button" className={chip(styleFilter === x.id)} onClick={() => setStyleFilter(x.id)}>{x.name}</button>)}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">{tpls.map(thumb)}</div>
               <div className="text-[11px] text-slate-400 mt-3 mb-1.5">Mẫu loại khác</div>
               <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">{others.map(thumb)}</div>

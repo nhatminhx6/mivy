@@ -20,6 +20,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: TBSpec = TB_TEMPLATES[0].spec;
 
 async function fileToPng(file: Blob, maxSide: number): Promise<{ src: string; w: number; h: number }> {
@@ -77,6 +78,7 @@ export default function TumblerPage() {
     if (t.spec.layout !== spec.layout) setData((d) => (dirty ? switchTBData(d, spec.layout, t.spec.layout) : defaultTBData(t.spec.layout)));
     setSpec(t.spec); setWho(0);
   };
+  useMauDeepLink(TB_TEMPLATES, pickTemplate);
   const slug = slugify(`binh-giu-nhiet-${data.brand || data.team || people[0].name || ''}`, 'binh-giu-nhiet');
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;
 

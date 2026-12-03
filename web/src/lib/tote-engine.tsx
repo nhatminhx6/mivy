@@ -120,6 +120,18 @@ export const TT_TEMPLATES: TTTemplate[] = [
   { id: 'city-trang', name: 'Sài Gòn · trắng', spec: { layout: 'city', fabric: 'trang', inks: 'black', font: 'oswald', nInk: 2 } },
   { id: 'event-kem', name: 'Hội thảo · kem', spec: { layout: 'event', fabric: 'kem', inks: 'indigo', font: 'montserrat', nInk: 3 } },
   { id: 'event-den', name: 'Sự kiện · đen', spec: { layout: 'event', fabric: 'den', inks: 'white', font: 'baloo', nInk: 2 } },
+  { id: 'logo-kem', name: 'Logo shop · kem', spec: { layout: 'logo', fabric: 'kem', inks: 'navy', font: 'montserrat', nInk: 2 } },
+  { id: 'logo-navy', name: 'Logo shop · navy', spec: { layout: 'logo', fabric: 'navy', inks: 'cream', font: 'playfair', nInk: 2 } },
+  { id: 'quote-moc', name: 'Câu chữ · mộc', spec: { layout: 'quote', fabric: 'moc', inks: 'espresso', font: 'playfair', nInk: 2 } },
+  { id: 'quote-reu', name: 'Câu chữ · rêu', spec: { layout: 'quote', fabric: 'reu', inks: 'cream', font: 'prata', nInk: 2 } },
+  { id: 'leaf-kem', name: 'Cây lá · kem', spec: { layout: 'leaf', fabric: 'kem', inks: 'forest', font: 'prata', nInk: 2 } },
+  { id: 'coffee-den', name: 'Cà phê · đen', spec: { layout: 'coffee', fabric: 'den', inks: 'cream', font: 'oswald', nInk: 2 } },
+  { id: 'coffee-kem', name: 'Cà phê · kem', spec: { layout: 'coffee', fabric: 'kem', inks: 'espresso', font: 'playfair', nInk: 2 } },
+  { id: 'books-moc', name: 'Tiệm sách · mộc', spec: { layout: 'books', fabric: 'moc', inks: 'espresso', font: 'playfair', nInk: 2 } },
+  { id: 'books-navy', name: 'Tiệm sách · navy', spec: { layout: 'books', fabric: 'navy', inks: 'cream', font: 'prata', nInk: 2 } },
+  { id: 'city-moc', name: 'Sài Gòn · mộc', spec: { layout: 'city', fabric: 'moc', inks: 'espresso', font: 'oswald', nInk: 2 } },
+  { id: 'event-trang', name: 'Hội thảo · trắng', spec: { layout: 'event', fabric: 'trang', inks: 'indigo', font: 'montserrat', nInk: 2 } },
+  { id: 'event-navy', name: 'Sự kiện · navy', spec: { layout: 'event', fabric: 'navy', inks: 'white', font: 'montserrat', nInk: 2 } },
 ];
 
 export type TTData = Record<string, string>;

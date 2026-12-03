@@ -42,6 +42,9 @@ export const CT_TITLE_FONTS: CTFont[] = [
   { id: 'cormorant', name: 'Cormorant', fam: 'Cormorant Garamond', wt: 700 },
   { id: 'prata', name: 'Prata', fam: 'Prata', wt: 400 },
   { id: 'montserrat', name: 'Montserrat', fam: 'Montserrat', wt: 800 },
+  { id: 'brush', name: 'Bút lông', fam: 'Mansalva', wt: 400 },
+  { id: 'bungee', name: 'Retro', fam: 'Bungee', wt: 400 },
+  { id: 'baloo', name: 'Tròn', fam: 'Baloo 2', wt: 800 },
 ];
 export const ctTitleFont = (id: string) => CT_TITLE_FONTS.find((f) => f.id === id) || CT_TITLE_FONTS[0];
 export const CT_NAME_FONTS: CTFont[] = [
@@ -49,6 +52,8 @@ export const CT_NAME_FONTS: CTFont[] = [
   { id: 'alex', name: 'Thư pháp (Alex Brush)', fam: 'Alex Brush', wt: 400 },
   { id: 'serif', name: 'Có chân (Cormorant)', fam: 'Cormorant Garamond', wt: 700 },
   { id: 'sans', name: 'Không chân (Be Vietnam)', fam: 'Be Vietnam Pro', wt: 800 },
+  { id: 'brush', name: 'Bút lông (Mansalva)', fam: 'Mansalva', wt: 400 },
+  { id: 'baloo', name: 'Tròn (Baloo)', fam: 'Baloo 2', wt: 800 },
 ];
 export const ctNameFont = (id: string) => CT_NAME_FONTS.find((f) => f.id === id) || CT_NAME_FONTS[0];
 const BODY: TF = { fam: 'Be Vietnam Pro', wt: 600 };
@@ -56,7 +61,7 @@ const BODYB: TF = { fam: 'Be Vietnam Pro', wt: 800 };
 const ITAL: TF = { fam: 'Cormorant Garamond', wt: 500, it: true };
 const SERIF: TF = { fam: 'Cormorant Garamond', wt: 700 };
 
-export const CT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Prata&family=Montserrat:wght@800&family=Great+Vibes&family=Alex+Brush&display=swap');`;
+export const CT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Prata&family=Montserrat:wght@800&family=Great+Vibes&family=Alex+Brush&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useCTFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -98,12 +103,18 @@ export const CT_PALETTES: CTPalette[] = [
   { id: 'purple', name: 'Tím hoàng gia', paper: '#FCFAFF', paper2: '#E7DFF3', frame: '#4B2A7B', frame2: '#2F1852', accent: '#4B2A7B', ink: '#241634', sub: '#655A78', gold: '#C9A54E', onFrame: '#FFFFFF' },
   { id: 'green', name: 'Xanh lá', paper: '#F8FBF5', paper2: '#DCEAD3', frame: '#1F5A35', frame2: '#123B22', accent: '#1F5A35', ink: '#16261D', sub: '#5D6E62', gold: '#C9A13B', onFrame: '#FFFFFF' },
   { id: 'brown', name: 'Nâu kem', paper: '#FAF4E8', paper2: '#EADBC0', frame: '#6B4A2E', frame2: '#4A3220', accent: '#5A3B22', ink: '#2F1F16', sub: '#7D6655', gold: '#B8904A', onFrame: '#FAF4E8' },
+  { id: 'tile', name: 'Gạch bông xanh', paper: '#FAF6EC', paper2: '#EFE4CC', frame: '#1F4E79', frame2: '#143657', accent: '#1F4E79', ink: '#1B2A3A', sub: '#5D6B7A', gold: '#C9A13B', onFrame: '#FFFFFF' },
+  { id: 'tilered', name: 'Gạch bông đỏ', paper: '#FBF5EA', paper2: '#F0E2C8', frame: '#9E2A2B', frame2: '#6E1A1B', accent: '#9E2A2B', ink: '#2A1A14', sub: '#6B5446', gold: '#C9A13B', onFrame: '#FFF4DA' },
+  { id: 'retro', name: 'Retro cam kem', paper: '#F8EED8', paper2: '#EEDDB8', frame: '#E2552B', frame2: '#2E8C83', accent: '#2B2350', ink: '#2B2350', sub: '#6E6585', gold: '#F2B33D', onFrame: '#FFFFFF' },
+  { id: 'kids', name: 'Thiếu nhi xanh', paper: '#FFFDF6', paper2: '#FFF1D6', frame: '#3A86FF', frame2: '#2765C9', accent: '#FF5D73', ink: '#2B2D42', sub: '#6C6F86', gold: '#FFBE0B', onFrame: '#FFFFFF' },
+  { id: 'kidsmint', name: 'Thiếu nhi bạc hà', paper: '#FBFFFC', paper2: '#DFF5EA', frame: '#2EC4B6', frame2: '#1E9C90', accent: '#7B5CD6', ink: '#2B2D42', sub: '#6C6F86', gold: '#FF9F1C', onFrame: '#FFFFFF' },
+  { id: 'ink', name: 'Mực tàu giấy dó', paper: '#F6EFE2', paper2: '#E9DCC4', frame: '#1E1A16', frame2: '#000000', accent: '#1E1A16', ink: '#1E1A16', sub: '#6B5E50', gold: '#A8262B', onFrame: '#F6EFE2' },
   { id: 'slate', name: 'Xám thanh lịch', paper: '#FBFBFA', paper2: '#E2E5E8', frame: '#2F3A45', frame2: '#1D252D', accent: '#22303C', ink: '#1F2A33', sub: '#66727D', gold: '#B9975B', onFrame: '#FFFFFF' },
 ];
 export const ctPalette = (id: string) => CT_PALETTES.find((p) => p.id === id) || CT_PALETTES[0];
 
 // ---------- bố cục viền ----------
-export type CTLayout = 'classic' | 'formal' | 'laurel' | 'modern' | 'ribbon' | 'minimal';
+export type CTLayout = 'classic' | 'formal' | 'laurel' | 'modern' | 'ribbon' | 'minimal' | 'tile' | 'retro' | 'kids' | 'brush';
 export const CT_LAYOUTS: { id: CTLayout; name: string }[] = [
   { id: 'classic', name: 'Cổ điển · hoa văn góc' },
   { id: 'formal', name: 'Trang trọng · viền đậm' },
@@ -111,6 +122,18 @@ export const CT_LAYOUTS: { id: CTLayout; name: string }[] = [
   { id: 'modern', name: 'Hiện đại · dải màu' },
   { id: 'ribbon', name: 'Ruy băng chéo góc' },
   { id: 'minimal', name: 'Tối giản' },
+  { id: 'tile', name: 'Gạch bông Đông Dương' },
+  { id: 'retro', name: 'Retro cầu vồng' },
+  { id: 'kids', name: 'Thiếu nhi · ngôi sao' },
+  { id: 'brush', name: 'Thư pháp · ensō' },
+];
+export const CT_STYLES: { id: string; name: string; layouts: CTLayout[] }[] = [
+  { id: 'classic', name: 'Trang trọng', layouts: ['classic', 'formal', 'laurel', 'ribbon'] },
+  { id: 'modern', name: 'Hiện đại · tối giản', layouts: ['modern', 'minimal'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'kids', name: 'Thiếu nhi', layouts: ['kids'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
 ];
 export type Frame3D = 'gold' | 'wood' | 'black';
 
@@ -215,6 +238,27 @@ export const CT_TEMPLATES: CTTemplate[] = [
   T('sk-ribbon', 'Sự kiện · ruy băng đỏ rượu', 'event', { kind: 'event', layout: 'ribbon', palette: 'wine', font: 'playfair' }),
   T('sk-modern-purple', 'Sự kiện · tím dọc', 'event', { kind: 'event', layout: 'modern', palette: 'purple', font: 'montserrat', orient: 'port', nameFont: 'sans', frame3d: 'black' }),
   T('sk-minimal-brown', 'Sự kiện · nâu kem', 'event', { kind: 'event', layout: 'minimal', palette: 'brown', font: 'cormorant', nameFont: 'alex', frame3d: 'wood' }),
+  T('hsg-laurel', 'Học sinh giỏi · nguyệt quế đỏ', 'school', { kind: 'khen', layout: 'laurel', palette: 'red', font: 'playfair', foil: true }),
+  T('hsg-formal-navy', 'Học sinh giỏi · navy trang trọng', 'school', { kind: 'khen', layout: 'formal', palette: 'navy', font: 'prata', nameFont: 'serif' }),
+  T('hstt-modern', 'Học sinh tiên tiến · hiện đại xanh', 'school2', { kind: 'khen', layout: 'modern', palette: 'blue', font: 'montserrat', nameFont: 'sans', frame3d: 'black' }),
+  T('nv-classic-wine', 'Nhân viên xuất sắc · cổ điển đỏ rượu', 'company', { kind: 'khen', layout: 'classic', palette: 'wine', font: 'cormorant', quochieu: false, frame3d: 'wood' }),
+  T('nv-modern-teal', 'Nhân viên xuất sắc · hiện đại ngọc', 'company', { kind: 'khen', layout: 'modern', palette: 'teal', font: 'montserrat', quochieu: false, nameFont: 'sans', frame3d: 'black' }),
+  T('nv-minimal-black', 'Nhân viên xuất sắc · đen tối giản', 'company', { kind: 'khen', layout: 'minimal', palette: 'black', font: 'prata', quochieu: false, frame3d: 'black', foil: true }),
+  T('bk-laurel-navy', 'Bằng khen · nguyệt quế navy', 'bangkhen', { kind: 'bangkhen', layout: 'laurel', palette: 'navy', font: 'playfair', nameFont: 'serif', foil: true }),
+  T('bk-classic-brown', 'Bằng khen · cổ điển nâu', 'bangkhen', { kind: 'bangkhen', layout: 'classic', palette: 'brown', font: 'prata', nameFont: 'serif', frame3d: 'wood' }),
+  T('cn-ribbon-blue', 'Khoá học · ruy băng xanh', 'course', { kind: 'course', layout: 'ribbon', palette: 'blue', font: 'playfair' }),
+  T('cn-classic-purple', 'Khoá học · cổ điển tím', 'course', { kind: 'course', layout: 'classic', palette: 'purple', font: 'cormorant' }),
+  T('cn-modern-port', 'Khoá học · hiện đại dọc', 'course', { kind: 'course', layout: 'modern', palette: 'teal', font: 'montserrat', orient: 'port', nameFont: 'sans', frame3d: 'black' }),
+  T('sk-laurel-black', 'Sự kiện · nguyệt quế đen vàng', 'event', { kind: 'event', layout: 'laurel', palette: 'black', font: 'playfair', foil: true, frame3d: 'black' }),
+  T('sk-formal-slate', 'Sự kiện · xám trang trọng', 'event', { kind: 'event', layout: 'formal', palette: 'slate', font: 'prata', nameFont: 'serif' }),
+  T('hsg-kids', 'Học sinh giỏi · thiếu nhi', 'school', { kind: 'khen', layout: 'kids', palette: 'kids', font: 'baloo', nameFont: 'baloo' }),
+  T('hstt-kids-port', 'Bé ngoan · bạc hà dọc', 'school2', { kind: 'khen', layout: 'kids', palette: 'kidsmint', font: 'baloo', nameFont: 'baloo', orient: 'port' }),
+  T('nv-tile', 'Nhân viên xuất sắc · gạch bông', 'company', { kind: 'khen', layout: 'tile', palette: 'tile', font: 'playfair', nameFont: 'serif', quochieu: false, frame3d: 'wood' }),
+  T('sk-tile-red', 'Sự kiện · gạch bông đỏ', 'event', { kind: 'event', layout: 'tile', palette: 'tilered', font: 'prata', nameFont: 'vibes' }),
+  T('sk-retro', 'Sự kiện · retro cầu vồng', 'event', { kind: 'event', layout: 'retro', palette: 'retro', font: 'bungee', nameFont: 'baloo', frame3d: 'black' }),
+  T('cn-retro-port', 'Khoá học · retro dọc', 'course', { kind: 'course', layout: 'retro', palette: 'retro', font: 'bungee', nameFont: 'sans', orient: 'port' }),
+  T('cn-brush', 'Khoá học · thư pháp', 'course', { kind: 'course', layout: 'brush', palette: 'ink', font: 'brush', nameFont: 'brush', frame3d: 'wood' }),
+  T('nv-brush-port', 'Nhân viên xuất sắc · thư pháp dọc', 'company', { kind: 'khen', layout: 'brush', palette: 'ink', font: 'brush', nameFont: 'brush', orient: 'port', quochieu: false, frame3d: 'black' }),
 ];
 
 // ---------- danh sách người nhận ----------
@@ -838,6 +882,105 @@ function Layout({ c }: { c: Ctx }) {
         <Content c={c} box={land ? box : { ...box, h: medalY - rr - 60 - box.y }} />
         <Signatures c={c} x={land ? box.x + box.w * 0.3 : box.x} y={H - ins - 80 - sigH} w={land ? box.w * 0.7 : box.w} serial={false} />
         <SerialTag c={c} x={W - ins - 50} y={ins + 80} anchor="end" />
+      </>
+    );
+  }
+
+  if (spec.layout === 'tile') {
+    const ins = m, band = land ? 150 : 140;
+    const nx = Math.max(6, Math.round((W - 2 * ins) / band)), cw = (W - 2 * ins) / nx;
+    const ny = Math.max(6, Math.round((H - 2 * ins) / band)), ch = (H - 2 * ins) / ny;
+    const edge = mix(P.paper, P.paper2, 0.45);
+    const cells: [number, number][] = [];
+    for (let i = 0; i < nx; i++) { cells.push([ins + i * cw, ins]); cells.push([ins + i * cw, H - ins - ch]); }
+    for (let j = 1; j < ny - 1; j++) { cells.push([ins, ins + j * ch]); cells.push([W - ins - cw, ins + j * ch]); }
+    const r = Math.min(cw, ch) * 0.3, d = Math.min(cw, ch) * 0.24;
+    const inner = ins + Math.max(cw, ch) + 30;
+    const box: Box = { x: inner + 110, y: inner + 60, w: W - 2 * (inner + 110), h: H - 2 * (inner + 60) - sigH - 20, align: 'center' };
+    return (
+      <>
+        {watermark}
+        {cells.map(([x, y], i) => (
+          <g key={i}>
+            <rect x={x} y={y} width={cw} height={ch} fill={P.frame} />
+            {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b2], j) => <circle key={j} cx={x + a * cw} cy={y + b2 * ch} r={r} fill={edge} />)}
+            <path d={`M${f1(x + cw / 2)} ${f1(y + ch / 2 - d)} L${f1(x + cw / 2 + d)} ${f1(y + ch / 2)} L${f1(x + cw / 2)} ${f1(y + ch / 2 + d)} L${f1(x + cw / 2 - d)} ${f1(y + ch / 2)} Z`} fill={G} />
+            <circle cx={x + cw / 2} cy={y + ch / 2} r={d * 0.28} fill={P.frame} />
+          </g>
+        ))}
+        <rect x={inner - 12} y={inner - 12} width={W - 2 * (inner - 12)} height={H - 2 * (inner - 12)} fill="none" stroke={G} strokeWidth={3} />
+        <Content c={c} box={box} />
+        <Signatures c={c} x={box.x - 60} y={H - inner - 40 - sigH} w={box.w + 120} />
+      </>
+    );
+  }
+
+  if (spec.layout === 'retro') {
+    const ins = m + 10, R = land ? 380 : 330, bw = R * 0.2;
+    const edge = mix(P.paper, P.paper2, 0.45);
+    const q = (cx: number, cy: number, rr: number, dx: number) => `M${f1(cx)} ${f1(cy)} L${f1(cx + dx * rr)} ${f1(cy)} A${f1(rr)} ${f1(rr)} 0 0 ${dx > 0 ? 1 : 0} ${f1(cx)} ${f1(cy + rr)} Z`;
+    const cols = [P.frame, G, P.frame2, edge];
+    const box: Box = { x: ins + (land ? 300 : 230), y: ins + 170, w: W - 2 * (ins + (land ? 300 : 230)), h: H - 2 * ins - 170 - 130 - sigH - 20, align: 'center' };
+    return (
+      <>
+        <rect x={ins} y={ins} width={W - 2 * ins} height={H - 2 * ins} fill="none" stroke={P.accent} strokeWidth={8} />
+        {[1, -1].map((dx) => cols.map((col, i) => <path key={`${dx}-${i}`} d={q(dx > 0 ? ins + 4 : W - ins - 4, ins + 4, R - 4 - bw * i, dx)} fill={col} />))}
+        {[0, 1, 2].map((i) => <rect key={i} x={ins + 4} y={H - ins - 30 - i * 30} width={W - 2 * ins - 8} height={18} fill={[P.frame, G, P.frame2][i]} />)}
+        {[[0.5, ins + 70], [0.3, ins + 110], [0.7, ins + 110]].map(([fx, y], i) => <path key={i} d={starPath(W * fx, y, i ? 16 : 22, i ? 7 : 9)} fill={G} />)}
+        <Content c={c} box={box} />
+        <Signatures c={c} x={box.x - 60} y={H - ins - 130 - sigH} w={box.w + 120} />
+      </>
+    );
+  }
+
+  if (spec.layout === 'kids') {
+    const ins = m + 10;
+    const fx = (col: string) => (mask ? P.paper : col);
+    const fun = ['#FF5D73', '#FFBE0B', '#3A86FF', '#2EC4B6', '#9B5DE5'];
+    const n = land ? 16 : 11;
+    const dots = Array.from({ length: n }, (_, i) => ({ x: ins + 260 + (i * (W - 2 * ins - 520)) / (n - 1), dy: i % 2 ? 14 : -14, r: i % 3 ? 10 : 15, col: fun[i % 5] }));
+    const box: Box = { x: ins + 220, y: ins + 170, w: W - 2 * (ins + 220), h: H - 2 * (ins + 170) - sigH - 20, align: 'center' };
+    return (
+      <>
+        <rect x={ins} y={ins} width={W - 2 * ins} height={H - 2 * ins} rx={70} fill="none" stroke={P.frame} strokeWidth={12} strokeDasharray="44 28" strokeLinecap="round" />
+        <rect x={ins + 36} y={ins + 36} width={W - 2 * (ins + 36)} height={H - 2 * (ins + 36)} rx={44} fill="none" stroke={G} strokeWidth={4} />
+        {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b2], i) => (
+          <path key={i} d={starPath(a ? W - ins - 120 : ins + 120, b2 ? H - ins - 120 : ins + 120, 62, 27)} fill={fx(fun[i])} transform={`rotate(${i * 17 - 10} ${a ? W - ins - 120 : ins + 120} ${b2 ? H - ins - 120 : ins + 120})`} />
+        ))}
+        {dots.map((d, i) => <circle key={i} cx={d.x} cy={ins + 82 + d.dy} r={d.r} fill={fx(d.col)} />)}
+        {dots.map((d, i) => <circle key={`b${i}`} cx={d.x} cy={H - ins - 82 - d.dy} r={d.r} fill={fx(fun[(i + 2) % 5])} />)}
+        <Content c={c} box={box} />
+        <Signatures c={c} x={box.x - 60} y={H - ins - 120 - sigH} w={box.w + 120} />
+      </>
+    );
+  }
+
+  if (spec.layout === 'brush') {
+    const ins = m + 10;
+    const stroke = (x0: number, x1: number, y: number, t: number, seed: number) => {
+      const n = 24, top: string[] = [], bot: string[] = [];
+      for (let i = 0; i <= n; i++) {
+        const u = i / n, x = x0 + (x1 - x0) * u;
+        const taper = Math.min(1, u / 0.12, (1 - u) / 0.25) * 0.7 + 0.3;
+        const wob = Math.sin(u * 9 + seed) * t * 0.08;
+        top.push(`${f1(x)} ${f1(y - t * 0.5 * taper + wob)}`);
+        bot.push(`${f1(x)} ${f1(y + t * 0.5 * taper + Math.sin(u * 13 + seed * 2) * t * 0.1)}`);
+      }
+      return `M${top.join(' L')} L${bot.reverse().join(' L')} Z`;
+    };
+    const er = land ? 145 : 125, ecx = W - ins - er - 70, ecy = ins + er + 70, C = 2 * Math.PI * er;
+    const sS = 140, sx = ins + 70, sy = H - ins - 140 - sS;
+    const box: Box = { x: ins + (land ? 330 : 250), y: ins + 190, w: W - 2 * (ins + (land ? 330 : 250)), h: H - 2 * ins - 190 - 150 - sigH - 20, align: 'center' };
+    return (
+      <>
+        <path d={stroke(ins + 40, W * 0.46, ins + 85, 88, 1)} fill={P.frame} />
+        <path d={stroke(W * 0.54, W - ins - 40, H - ins - 75, 80, 4)} fill={P.frame} />
+        <circle cx={ecx} cy={ecy} r={er} fill="none" stroke={P.frame} strokeWidth={34} strokeLinecap="round" strokeDasharray={`${f1(C * 0.84)} ${f1(C)}`} transform={`rotate(-58 ${ecx} ${ecy})`} />
+        <rect x={sx} y={sy} width={sS} height={sS} rx={8} fill={G} />
+        <rect x={sx + 10} y={sy + 10} width={sS - 20} height={sS - 20} fill="none" stroke={P.paper} strokeWidth={4} />
+        <Txt x={sx + sS / 2} y={sy + sS * 0.64} t="Khen" size={sS * 0.34} f={{ fam: 'Mansalva', wt: 400 }} fill={P.paper} />
+        <Content c={c} box={box} />
+        <Signatures c={c} x={box.x - 60} y={H - ins - 150 - sigH} w={box.w + 120} />
       </>
     );
   }

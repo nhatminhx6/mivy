@@ -89,7 +89,7 @@ test('Thẻ hành lý: 3 loại × mọi mẫu, danh sách tên, file in, 3D', a
   await page.getByTestId('lt-tour').fill('Tour Đà Nẵng – Hội An – Bà Nà Hills – Cù Lao Chàm 5N4Đ');
   for (const kind of ['pvc', 'leather', 'rubber']) {
     await page.getByTestId(`lt-kind-${kind}`).click();
-    for (let i = 0; i < 12; i += 2) { await tpls.nth(i).click(); await page.waitForTimeout(60); await audit(page, kind, `${kind} chữ dài mẫu ${i}`); }
+    for (let i = 0; i < await tpls.count(); i += 2) { await tpls.nth(i).click(); await page.waitForTimeout(60); await audit(page, kind, `${kind} chữ dài mẫu ${i}`); }
   }
   const logoUrl = await page.evaluate(() => {
     const c = document.createElement('canvas'); c.width = c.height = 120;

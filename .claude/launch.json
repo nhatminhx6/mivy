@@ -4,8 +4,22 @@
     {
       "name": "mivy-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "web", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "web",
+        "run",
+        "dev"
+      ],
       "port": 3009
+    },
+    {
+      "name": "mivy-verify",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd web && NEXT_DIST_DIR=.next-verify npx next dev -p 3010"
+      ],
+      "port": 3010
     }
   ]
 }

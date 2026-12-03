@@ -95,7 +95,7 @@ export function useMBFonts(): boolean {
 }
 
 // ---------- phong cách (= mẫu) ----------
-export type Motif = 'lotus' | 'flame' | 'deco' | 'wave' | 'leaf' | 'neon';
+export type Motif = 'lotus' | 'flame' | 'deco' | 'wave' | 'leaf' | 'neon' | 'tile' | 'retro' | 'kraft' | 'minimal';
 export interface MBPal {
   paper: string; ink: string; sub: string; accent: string; accent2: string; rule: string;
   cover: string; coverInk: string; coverAccent: string; inside: string;
@@ -130,6 +130,15 @@ export const MB_STYLES: MBStyle[] = [
     pal: { paper: '#F5F3E8', ink: '#23331F', sub: '#5D6B52', accent: '#4E7D3A', accent2: '#B8923F', rule: '#D6D9C2', cover: '#3E5F2E', coverInk: '#F3F0E0', coverAccent: '#D8C27A', inside: '#E7E6D4' } },
   { id: 'bar-navy', name: 'Bar · navy ánh kim', cuisine: 'bar', font: 'montserrat', motif: 'neon', leather: 'navy', foil: 'gold',
     pal: { paper: '#141B2D', ink: '#EDE7DA', sub: '#9AA6BF', accent: '#E3B04B', accent2: '#2EC4B6', rule: '#2C3650', cover: '#0E1424', coverInk: '#EDE7DA', coverAccent: '#E3B04B', inside: '#1D2640' } },
+  // phong cách mới: gạch bông Việt, retro quán nhậu, kraft mộc, tối giản Nhật
+  { id: 'viet-gachbong', name: 'Việt · gạch bông xanh', cuisine: 'viet', font: 'playfair', motif: 'tile', leather: 'navy', foil: 'gold',
+    pal: { paper: '#FBF7EE', ink: '#1F3550', sub: '#56677A', accent: '#2F5D8A', accent2: '#C98B5A', rule: '#D5DEE6', cover: '#24476B', coverInk: '#FBF2E0', coverAccent: '#E3BE7E', inside: '#E8ECEF' } },
+  { id: 'lau-retro', name: 'Quán nhậu · retro caro', cuisine: 'lau', font: 'oswald', motif: 'retro', leather: 'do', foil: 'gold',
+    pal: { paper: '#FFF6E5', ink: '#1E1B18', sub: '#6B5B4B', accent: '#D7263D', accent2: '#1B998B', rule: '#EAD7B5', cover: '#D7263D', coverInk: '#FFF6E5', coverAccent: '#FFD166', inside: '#F3E3C3' } },
+  { id: 'chay-kraft', name: 'Chay · giấy kraft mộc', cuisine: 'chay', font: 'cormorant', motif: 'kraft', leather: 'nau', foil: 'deboss',
+    pal: { paper: '#E9D9BC', ink: '#3B2A18', sub: '#6A543C', accent: '#5E7A3A', accent2: '#8C3B2A', rule: '#CDB48C', cover: '#C9A57A', coverInk: '#3B2A18', coverAccent: '#5E7A3A', inside: '#DCC6A0' } },
+  { id: 'nhat-toigian', name: 'Nhật Bản · tối giản', cuisine: 'asia', font: 'bvp', motif: 'minimal', leather: 'be', foil: 'deboss',
+    pal: { paper: '#F6F3EC', ink: '#2A2A28', sub: '#77736A', accent: '#2A2A28', accent2: '#A8553A', rule: '#DDD7CA', cover: '#EDE7DA', coverInk: '#2A2A28', coverAccent: '#A8553A', inside: '#E4DDCE' } },
 ];
 export const mbStyle = (id: string) => MB_STYLES.find((s) => s.id === id) || MB_STYLES[0];
 
@@ -486,6 +495,36 @@ function Corner({ motif, x, y, sx, sy, k, c, c2 }: { motif: Motif; x: number; y:
         ))}
       </g>
     );
+    case 'tile': return (
+      <g transform={tr}>
+        <rect x={0} y={0} width={14} height={14} fill={c2} fillOpacity={0.18} />
+        <path d="M0 0 H7 A7 7 0 0 1 0 7 Z" fill={c} />
+        <path d="M14 14 H7 A7 7 0 0 1 14 7 Z" fill={c} />
+        {[45, 135, 225, 315].map((a) => <ellipse key={a} cx={7} cy={4.6} rx={1.1} ry={2.4} fill={c2} transform={`rotate(${a} 7 7)`} />)}
+        <circle cx={7} cy={7} r={0.9} fill={c} />
+        <rect x={0} y={0} width={14} height={14} fill="none" stroke={c} strokeWidth={0.3} />
+        <path d="M17 0 H24 M0 17 V24" stroke={c} strokeWidth={0.4} />
+      </g>
+    );
+    case 'retro': return (
+      <g transform={tr}>
+        {[0, 1, 2, 3].map((i) => [0, 1, 2, 3].map((j) => (i + j) % 2 === 0 && i + j < 5 ? <rect key={`${i}${j}`} x={i * 2.6} y={j * 2.6} width={2.6} height={2.6} fill={c} /> : null))}
+        <path d={Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, r = i % 2 ? 1.4 : 3.4; return `${i ? 'L' : 'M'}${(16 + r * Math.cos(a)).toFixed(2)} ${(16 + r * Math.sin(a)).toFixed(2)}`; }).join(' ') + 'Z'} fill={c2} />
+      </g>
+    );
+    case 'kraft': return (
+      <g transform={tr} fill="none" stroke={c} strokeWidth={0.4} strokeLinecap="round">
+        <path d="M0 20 V0 H20" strokeDasharray="1.4 1.2" />
+        <path d="M5 13 C7 9 10 7 14 6" stroke={c2} />
+        {[[7, 10.5, -50], [10, 8, -35], [12.6, 6.8, -15]].map(([px, py, a], i) => <ellipse key={i} cx={px} cy={py} rx={1.9} ry={0.8} transform={`rotate(${a} ${px} ${py})`} fill={c} fillOpacity={0.55} stroke="none" />)}
+      </g>
+    );
+    case 'minimal': return (
+      <g transform={tr}>
+        <path d="M0 0 H10" stroke={c} strokeWidth={0.3} />
+        <circle cx={13} cy={0} r={0.7} fill={c2} />
+      </g>
+    );
     case 'neon': default: return (
       <g transform={tr} fill="none" stroke={c} strokeWidth={0.45}>
         <path d="M0 0 L18 0 M0 0 L0 18 M4 4 L12 4 L4 12 Z" />
@@ -742,6 +781,8 @@ function Frame({ g, st, b, small }: { g: Geo; st: MBStyle; b: number; small?: bo
     <g>
       <rect x={-b} y={-b} width={g.W + b * 2} height={g.H + b * 2} fill={p.paper} />
       <rect x={m} y={m} width={g.W - m * 2} height={g.H - m * 2} fill="none" stroke={p.rule} strokeWidth={0.35 * k} />
+      {st.motif === 'kraft' && <rect x={m + 1.4 * k} y={m + 1.4 * k} width={g.W - m * 2 - 2.8 * k} height={g.H - m * 2 - 2.8 * k} rx={1.5 * k} fill="none" stroke={p.ink} strokeOpacity={0.45} strokeWidth={0.25 * k} strokeDasharray={`${1.4 * k} ${1.1 * k}`} />}
+      {st.motif === 'retro' && <rect x={m + 1.4 * k} y={m + 1.4 * k} width={g.W - m * 2 - 2.8 * k} height={g.H - m * 2 - 2.8 * k} fill="none" stroke={p.accent} strokeWidth={0.6 * k} />}
       {st.motif === 'deco' && <rect x={m + 1.4 * k} y={m + 1.4 * k} width={g.W - m * 2 - 2.8 * k} height={g.H - m * 2 - 2.8 * k} fill="none" stroke={p.accent} strokeWidth={0.25 * k} />}
       <Corner motif={st.motif} x={m + 1 * k} y={m + 1 * k} sx={1} sy={1} k={ck} c={p.accent} c2={p.accent2} />
       <Corner motif={st.motif} x={g.W - m - 1 * k} y={m + 1 * k} sx={-1} sy={1} k={ck} c={p.accent} c2={p.accent2} />

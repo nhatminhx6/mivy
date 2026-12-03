@@ -140,6 +140,19 @@ export const NB_TEMPLATES: NBTemplate[] = [
   { id: 'k-pattern', name: 'Kraft · hoạ tiết', spec: { kind: 'kraft', layout: 'pattern', palette: 'kraft-dark', font: 'playfair' } },
   { id: 'k-corp', name: 'Kraft · doanh nghiệp', spec: { kind: 'kraft', layout: 'corporate', palette: 'kraft-navy', font: 'montserrat' } },
   { id: 'k-school', name: 'Kraft · trường học', spec: { kind: 'kraft', layout: 'school', palette: 'kraft-red', font: 'bvp' } },
+  { id: 'w-corp-sage', name: 'Doanh nghiệp · xanh lá nhạt', spec: { kind: 'wire', layout: 'corporate', palette: 'sage', font: 'bvp' } },
+  { id: 'w-event-black', name: 'Hội nghị · đen ánh kim', spec: { kind: 'wire', layout: 'event', palette: 'black', font: 'cormorant' } },
+  { id: 'w-event-navy', name: 'Hội nghị · navy', spec: { kind: 'wire', layout: 'event', palette: 'navy', font: 'playfair' } },
+  { id: 'w-school-coral', name: 'Trường học · san hô', spec: { kind: 'wire', layout: 'school', palette: 'coral', font: 'bvp' } },
+  { id: 'w-pattern-sage', name: 'Hoạ tiết · xanh lá', spec: { kind: 'wire', layout: 'pattern', palette: 'sage', font: 'playfair' } },
+  { id: 'w-pattern-navy', name: 'Hoạ tiết · navy', spec: { kind: 'wire', layout: 'pattern', palette: 'navy', font: 'montserrat' } },
+  { id: 'w-tet-black', name: 'Quà Tết · đen ánh kim', spec: { kind: 'wire', layout: 'tet', palette: 'black', font: 'playfair' } },
+  { id: 'l-min-navy', name: 'Da navy · ép vàng', spec: { kind: 'leather', layout: 'minimal', leather: 'navy', foil: 'gold', font: 'playfair' } },
+  { id: 'l-min-be', name: 'Da be sữa · ép đồng', spec: { kind: 'leather', layout: 'minimal', leather: 'be', foil: 'copper', font: 'cormorant' } },
+  { id: 'l-corner-reu', name: 'Da xanh rêu · ép vàng', spec: { kind: 'leather', layout: 'corner', leather: 'reu', foil: 'gold', font: 'playfair' } },
+  { id: 'l-event-den', name: 'Da đen · hội nghị ép bạc', spec: { kind: 'leather', layout: 'event', leather: 'den', foil: 'silver', font: 'montserrat' } },
+  { id: 'k-minimal', name: 'Kraft · logo giữa', spec: { kind: 'kraft', layout: 'minimal', palette: 'kraft-dark', font: 'cormorant' } },
+  { id: 'k-pattern-navy', name: 'Kraft · hoạ tiết navy', spec: { kind: 'kraft', layout: 'pattern', palette: 'kraft-navy', font: 'montserrat' } },
 ];
 export const templatesOfKind = (k: NBKind) => NB_TEMPLATES.filter((t) => t.spec.kind === k);
 const KIND_DEFAULT: Record<NBKind, Partial<NBSpec>> = {

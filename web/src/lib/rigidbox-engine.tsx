@@ -125,6 +125,20 @@ export const RB_TEMPLATES: RBTemplate[] = [
   { id: 'navy-pattern', name: 'Navy lưới bạc', spec: { layout: 'pattern', palette: 'navy', font: 'bvp', foil: 'silver' } },
   { id: 'kraft-tet', name: 'Kraft Tết', spec: { layout: 'tet', palette: 'kraft', font: 'playfair', foil: 'gold' } },
   { id: 'black-band', name: 'Đen dải vàng', spec: { layout: 'band', palette: 'black', font: 'playfair', foil: 'gold' } },
+  { id: 'tet-burgundy', name: 'Tết đỏ đô kim', spec: { layout: 'tet', palette: 'burgundy', font: 'playfair', foil: 'gold' } },
+  { id: 'tet-navy', name: 'Tết navy vàng', spec: { layout: 'tet', palette: 'navy', font: 'cormorant', foil: 'gold' } },
+  { id: 'red-center', name: 'Đỏ monogram vàng', spec: { layout: 'center', palette: 'red', font: 'playfair', foil: 'gold' } },
+  { id: 'teal-center', name: 'Xanh ngọc monogram', spec: { layout: 'center', palette: 'teal', font: 'cormorant', foil: 'gold' } },
+  { id: 'burgundy-frame', name: 'Đỏ đô khung góc', spec: { layout: 'frame', palette: 'burgundy', font: 'cormorant', foil: 'gold' } },
+  { id: 'black-frame', name: 'Đen khung bạc', spec: { layout: 'frame', palette: 'black', font: 'playfair', foil: 'silver' } },
+  { id: 'pink-frame', name: 'Hồng khung nhũ hồng', spec: { layout: 'frame', palette: 'pink', font: 'playfair', foil: 'rose' } },
+  { id: 'navy-band', name: 'Navy dải bạc', spec: { layout: 'band', palette: 'navy', font: 'montserrat', foil: 'silver' } },
+  { id: 'cream-band', name: 'Kem dải vàng', spec: { layout: 'band', palette: 'cream', font: 'cormorant', foil: 'gold' } },
+  { id: 'black-pattern', name: 'Đen hoạ tiết vàng', spec: { layout: 'pattern', palette: 'black', font: 'cormorant', foil: 'gold' } },
+  { id: 'teal-pattern', name: 'Xanh ngọc hoạ tiết', spec: { layout: 'pattern', palette: 'teal', font: 'bvp', foil: 'gold' } },
+  { id: 'cream-minimal', name: 'Kem tối giản', spec: { layout: 'minimal', palette: 'cream', font: 'montserrat', foil: 'none' } },
+  { id: 'black-minimal', name: 'Đen tối giản nhũ', spec: { layout: 'minimal', palette: 'black', font: 'bvp', foil: 'silver' } },
+  { id: 'pink-minimal', name: 'Hồng tối giản', spec: { layout: 'minimal', palette: 'pink', font: 'cormorant', foil: 'rose' } },
 ];
 
 export type RBData = Record<string, string>;

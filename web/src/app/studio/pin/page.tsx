@@ -161,7 +161,7 @@ export default function PinPage() {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette;
                   const td = t.spec.layout === spec.layout ? d1 : switchData(data, spec.layout, t.spec.layout);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="pin-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="pin-tpl" data-mau={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#E9ECF1] grid place-items-center p-3 aspect-square">
                         <PinSvg spec={{ ...spec, ...t.spec }} data={td} photo={photo} style={{ width: '100%', height: '100%', display: 'block', filter: 'drop-shadow(0 3px 5px rgba(15,23,42,0.3))' }} />

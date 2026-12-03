@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: CapSpec = { ...CAP_TEMPLATES[0].spec };
 
 async function loadLogo(file: File): Promise<string> {
@@ -83,6 +84,7 @@ export default function CapPage() {
     if (!dirty) setData(defaultCapData(t.spec.layout));
     else if (changed) setData((d) => switchLayoutData(d, spec.layout, t.spec.layout));
   };
+  useMauDeepLink(CAP_TEMPLATES, pickTemplate);
   const slug = slugify(`mu-${data.brand || ''}`, 'mu-luoi-trai');
   const q$ = (sel: string) => hidRef.current?.querySelector(sel) as SVGSVGElement | null;
 

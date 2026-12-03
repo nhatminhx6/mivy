@@ -30,7 +30,7 @@ export const FL_FONTS: FLFont[] = [
 export const flFont = (id: string) => FL_FONTS.find((f) => f.id === id) || FL_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 
-export const FL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&display=swap');`;
+export const FL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Mansalva&display=swap');`;
 
 export function useFLFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -46,7 +46,7 @@ export function useFLFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = [...FL_FONTS.map((f) => `${f.weight} 40px "${f.family}"`), `600 40px "${BODY}"`, `800 40px "${BODY}"`];
+    const probe = [...FL_FONTS.map((f) => `${f.weight} 40px "${f.family}"`), `600 40px "${BODY}"`, `800 40px "${BODY}"`, '400 40px "Mansalva"'];
     sheet
       .then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123'))))
       .catch(() => null)
@@ -81,17 +81,23 @@ export const FL_LAYOUTS: FLLayout[] = [
   { id: 'menu', name: 'Menu quán' },
   { id: 'hiring', name: 'Tuyển dụng' },
   { id: 'course', name: 'Lớp học' },
+  { id: 'swiss', name: 'Tối giản Thuỵ Sĩ' },
+  { id: 'retro', name: 'Retro tia nắng' },
+  { id: 'brutal', name: 'Khối đậm (brutal)' },
 ];
 
 export interface FLSpec { layout: string; palette: string; font: string; size: string; sides: 1 | 2 }
 export interface FLTemplate { id: string; name: string; spec: Pick<FLSpec, 'layout' | 'palette' | 'font'> }
 const PICKS: Record<string, [string, string][]> = {
-  grand: [['red', 'montserrat'], ['navy', 'montserrat']],
-  sale: [['red', 'oswald'], ['purple', 'oswald']],
-  service: [['rose', 'playfair'], ['dark', 'playfair'], ['teal', 'bvp']],
-  menu: [['forest', 'baloo'], ['clay', 'baloo']],
-  hiring: [['orange', 'montserrat'], ['navy', 'oswald']],
-  course: [['indigo', 'bvp'], ['teal', 'montserrat']],
+  grand: [['red', 'montserrat'], ['navy', 'montserrat'], ['dark', 'playfair'], ['purple', 'oswald'], ['clay', 'baloo']],
+  sale: [['red', 'oswald'], ['purple', 'oswald'], ['orange', 'montserrat'], ['indigo', 'oswald'], ['dark', 'oswald']],
+  service: [['rose', 'playfair'], ['dark', 'playfair'], ['teal', 'bvp'], ['navy', 'playfair'], ['purple', 'bvp']],
+  menu: [['forest', 'baloo'], ['clay', 'baloo'], ['red', 'oswald'], ['dark', 'playfair'], ['orange', 'baloo']],
+  hiring: [['orange', 'montserrat'], ['navy', 'oswald'], ['indigo', 'montserrat'], ['teal', 'bvp'], ['red', 'oswald']],
+  swiss: [['red', 'montserrat'], ['navy', 'bvp'], ['dark', 'montserrat']],
+  retro: [['clay', 'baloo'], ['orange', 'playfair'], ['teal', 'baloo']],
+  brutal: [['purple', 'oswald'], ['indigo', 'montserrat'], ['forest', 'oswald']],
+  course: [['indigo', 'bvp'], ['teal', 'montserrat'], ['orange', 'baloo'], ['navy', 'playfair'], ['purple', 'montserrat']],
 };
 export const FL_TEMPLATES: FLTemplate[] = FL_LAYOUTS.flatMap((l) =>
   (PICKS[l.id] || []).map(([palette, font]) => ({ id: `${l.id}-${palette}`, name: `${l.name} · ${flPalette(palette).name}`, spec: { layout: l.id, palette, font } })),
@@ -153,6 +159,9 @@ export const FL_SAMPLES: Record<string, FLData> = {
     prices: 'Giao tiếp cơ bản (3 tháng) | 3.600K\nGiao tiếp nâng cao | 4.200K\nLuyện thi IELTS 6.5+ | 8.900K\nTiếng Anh trẻ em | 2.800K',
   },
 };
+FL_SAMPLES.swiss = { ...FL_SAMPLES.sale };
+FL_SAMPLES.retro = { ...FL_SAMPLES.grand };
+FL_SAMPLES.brutal = { ...FL_SAMPLES.course };
 export const defaultFLData = (layout = 'grand'): FLData => ({ ...(FL_SAMPLES[layout] || FL_SAMPLES.grand) });
 
 // ---------- đo chữ thật ----------
@@ -289,9 +298,12 @@ export function FlyerSvg({ spec, data, side = 'front', bleed = false, photo, sty
     );
   };
 
+  // độ sáng màu hex (0 tối – 1 sáng) — để tự đảo màu chữ/QR khi bảng màu đậm (vd Đen vàng)
+  const lumOf = (hex: string) => { const h = (hex || '#000').replace('#', ''); const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); return 0.299 * r + 0.587 * g + 0.114 * b; };
   // QR thật (ô trắng + vùng yên tĩnh)
-  const QR = ({ x, y, s, fg }: { x: number; y: number; s: number; fg: string }) => {
+  const QR = ({ x, y, s, fg: fg0 }: { x: number; y: number; s: number; fg: string }) => {
     if (!data.website?.trim()) return null;
+    const fg = lumOf(fg0) > 0.55 ? '#16181D' : fg0; // QR luôn đậm trên ô trắng
     const q = qrPath(qrUrl(data.website));
     const pad = s * 0.08, cell = (s - pad * 2) / q.n;
     return (
@@ -304,7 +316,10 @@ export function FlyerSvg({ spec, data, side = 'front', bleed = false, photo, sty
 
   // dải liên hệ cuối trang: SĐT to, địa chỉ, web + QR bên phải
   const FOOT = 250;
-  const Footer = ({ bg, fg, fg2, ic, qrFg, round = false }: { bg: string; fg: string; fg2: string; ic: string; qrFg: string; round?: boolean }) => {
+  const Footer = ({ bg, fg: fg0, fg2: fg20, ic, qrFg, round = false }: { bg: string; fg: string; fg2: string; ic: string; qrFg: string; round?: boolean }) => {
+    // chữ chân trang phải tương phản với nền chân trang
+    const flip = (c: string) => (Math.abs(lumOf(c) - lumOf(bg)) < 0.35 ? (lumOf(bg) < 0.5 ? '#FFFFFF' : '#16181D') : c);
+    const fg = flip(fg0), fg2 = flip(fg20);
     const y0 = H - FOOT;
     const hasQr = !!data.website?.trim();
     const qs = 176;
@@ -617,7 +632,7 @@ export function FlyerSvg({ spec, data, side = 'front', bleed = false, photo, sty
         <Footer bg={p.ink === '#F4F2EC' ? p.deep : p.ink} fg={p.paper} fg2={p.paper} ic={p.accent} qrFg={p.ink} />
       </>
     );
-  } else {
+  } else if (!['swiss', 'retro', 'brutal'].includes(spec.layout)) {
     // ===== LỚP HỌC: vòng tròn lớn góc phải chứa ảnh, ngày khai giảng, lộ trình đánh số =====
     const R = W * 0.4, ccx = W * 0.86, ccy = H * 0.15;
     const pr = R * 0.74;
@@ -640,6 +655,105 @@ export function FlyerSvg({ spec, data, side = 'front', bleed = false, photo, sty
         {data.subtitle && <g><Ico k="clock" x={m} y={stY} s={38} color={p.accent} /><text x={m + 54} y={stY + 31} fontFamily={`"${BODY}"`} fontWeight={600} fontSize={fitSize(data.subtitle, W - m * 2 - 54, 32, B6)} fill={p.sub}>{data.subtitle}</text></g>}
         <Bullets x={m} y={y + 4} w={W - m * 2} maxH={LIMIT - y - 4} size={32} gap={64} marker="num" ink={p.ink} mk={p.accent} mkInk={p.onAccent} />
         <Footer bg={p.accent} fg={p.onAccent} fg2={p.onAccent} ic={p.accent2} qrFg={p.deep} round />
+      </>
+    );
+  } else if (spec.layout === 'swiss') {
+    // ===== TỐI GIẢN THUỴ SĨ: lưới trái, tiêu đề khổng lồ canh trái, tròn điểm nhấn tràn mép =====
+    const dark = p.id === 'dark';
+    const R = 250, ccx = W - 110, ccy = 300;
+    const hl = fitBlock(data.highlight || '', R * 1.05, 74, D, 3);
+    let y = m + 10;
+    const brand = block({ text: data.brand, x: m + 40, y, maxW: W * 0.45, size: 28, maxLines: 1, ts: { ...B8, ls: 4 }, fill: p.ink, upper: true });
+    y = 620;
+    const eb = block({ text: data.eyebrow, x: m + 40, y, maxW: W - m * 2 - 40, size: 30, maxLines: 1, ts: { ...B8, ls: 5 }, fill: p.accent, upper: true }); y += eb.h + 14;
+    const tt = block({ text: data.title, x: m + 40, y, maxW: W - m * 2 - 40, size: 124, maxLines: 3, lh: 0.98, ts: D, fill: p.ink, upper: f.id !== 'playfair' }); y += tt.h + 22;
+    const st = block({ text: y + 50 < LIMIT ? data.subtitle : '', x: m + 40, y, maxW: W - m * 2 - 40, size: 32, maxLines: 1, ts: B6, fill: p.sub }); y += st.h + 30;
+    body = (
+      <>
+        {bg(p.paper)}
+        <rect x={m} y={m} width={14} height={H - FOOT - m * 2} fill={p.accent} />
+        {Array.from({ length: 5 }).map((_, i) => <line key={i} x1={m + 40} y1={m + 70 + i * 100} x2={m + 40 + (i % 2 ? 120 : 60)} y2={m + 70 + i * 100} stroke={p.ink} strokeOpacity={0.25} strokeWidth={4} />)}
+        {brand.el}
+        <circle cx={ccx} cy={ccy} r={R} fill={p.accent} />
+        {data.highlight && <g textAnchor="middle" fontFamily={`"${f.family}"`} fontWeight={f.weight} fill={p.onAccent}>{hl.lines.map((ln, i) => <text key={i} x={ccx - 95} y={ccy + hl.size * 0.36 + (i - (hl.lines.length - 1) / 2) * hl.size * 1.02} fontSize={fitSize(ln, R * 1.05, hl.size, D)}>{ln}</text>)}</g>}
+        <line x1={m + 40} y1={600} x2={W - m} y2={600} stroke={p.ink} strokeWidth={4} />
+        {eb.el}{tt.el}{st.el}
+        <line x1={m + 40} y1={y - 12} x2={m + 200} y2={y - 12} stroke={p.accent} strokeWidth={8} />
+        <Bullets x={m + 40} y={y + 14} w={W - m * 2 - 40} maxH={LIMIT - y - 14} size={32} gap={58} marker="num" ink={p.ink} mk={p.ink} mkInk={p.paper} />
+        <Footer bg={dark ? p.deep : p.ink} fg={p.paper} fg2={p.paper} ic={p.accent} qrFg={p.ink} />
+      </>
+    );
+  } else if (spec.layout === 'retro') {
+    // ===== RETRO 70s: tia nắng, mặt trời, 3 sọc ngang, chữ tròn =====
+    const sunY = 360, sunR = 200, n = 24;
+    const pr = sunR - 26;
+    const brand = block({ text: data.brand, x: cx, y: m - 6, maxW: W - m * 2, size: 34, maxLines: 1, anchor: 'middle', ts: { ...B8, ls: 5 }, fill: p.deep, upper: true });
+    let y = sunY + sunR + 100;
+    const eb = block({ text: data.eyebrow, x: cx, y, maxW: W - m * 2, size: 30, maxLines: 1, anchor: 'middle', ts: { ...B8, ls: 4 }, fill: p.accent, upper: true }); y += eb.h + 8;
+    const tt = block({ text: data.title, x: cx, y, maxW: W - m * 2, size: 84, maxLines: 2, lh: 1.02, anchor: 'middle', ts: D, fill: p.deep }); y += tt.h + 14;
+    const hlTxt = data.highlight || '';
+    const hlS = fitSize(hlTxt, 520, 46, D), hlW = textW(hlTxt, hlS, D) + 80;
+    const hlY = y; if (hlTxt) y += 104;
+    const st = block({ text: y + 50 < LIMIT ? data.subtitle : '', x: cx, y, maxW: W - m * 2, size: 30, maxLines: 1, anchor: 'middle', ts: B6, fill: p.sub }); y += st.h + 20;
+    const circ = (x0: number, y0: number, r: number) => `M${x0 - r} ${y0}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
+    body = (
+      <>
+        {bg(p.paper)}
+        {Array.from({ length: n }, (_, i) => {
+          if (i % 2) return null;
+          const a0 = (i / n) * Math.PI * 2, a1 = ((i + 1) / n) * Math.PI * 2, L = H;
+          return <path key={i} d={`M${cx} ${sunY}L${cx + Math.cos(a0) * L} ${sunY + Math.sin(a0) * L}L${cx + Math.cos(a1) * L} ${sunY + Math.sin(a1) * L}Z`} fill={p.accent2} opacity={0.28} />;
+        })}
+        <rect x={-b} y={sunY + sunR - 70} width={W + b * 2} height={150} fill={p.paper} />
+        {[p.accent, p.accent2, p.deep].map((col, i) => <rect key={i} x={-b} y={sunY + sunR - 60 + i * 44} width={W + b * 2} height={30} fill={col} />)}
+        <circle cx={cx} cy={sunY} r={sunR} fill={p.accent} />
+        {photoSlot(circ(cx, sunY, pr), { x: cx - pr, y: sunY - pr, w: pr * 2, h: pr * 2 }, { c1: p.accent2, c2: p.accent, ink: p.onAccent, icon: 'grand' })}
+        <circle cx={cx} cy={sunY} r={pr} fill="none" stroke={p.paper} strokeWidth={10} />
+        {brand.el}{eb.el}{tt.el}
+        {hlTxt && <g><path d={rr(cx - hlW / 2, hlY, hlW, 84, 42)} fill={p.accent} /><path d={rr(cx - hlW / 2 + 8, hlY + 8, hlW - 16, 68, 34)} fill="none" stroke={p.onAccent} strokeOpacity={0.6} strokeWidth={3} /><text x={cx} y={hlY + 42 + hlS * 0.35} textAnchor="middle" fontFamily={`"${f.family}"`} fontWeight={f.weight} fontSize={hlS} fill={p.onAccent}>{hlTxt}</text></g>}
+        {st.el}
+        <Bullets x={m + 40} y={y} w={W - m * 2 - 80} maxH={LIMIT - y} size={32} gap={58} marker="dot" ink={p.ink} mk={p.accent} mkInk={p.onAccent} />
+        <Footer bg={p.deep} fg={p.onAccent} fg2={p.onAccent} ic={p.accent2} qrFg={p.deep} round />
+      </>
+    );
+  } else if (spec.layout === 'brutal') {
+    // ===== KHỐI ĐẬM: thẻ viền đen dày + bóng cứng lệch, nhãn dán xoay =====
+    const ink = '#16181D', sh = 14, bw = 6;
+    const card = (x: number, y0: number, w: number, h: number, fill: string, key: string) => (
+      <g key={key}><rect x={x + sh} y={y0 + sh} width={w} height={h} rx={18} fill={ink} /><rect x={x} y={y0} width={w} height={h} rx={18} fill={fill} stroke={ink} strokeWidth={bw} /></g>
+    );
+    const cw = W - m * 2 - sh;
+    const ebTxt = (data.eyebrow || '').toUpperCase();
+    const ebS = fitSize(ebTxt, W * 0.5, 28, { ...B8, ls: 3 }), ebW = ebTxt ? textW(ebTxt, ebS, { ...B8, ls: 3 }) + 48 : 0;
+    const brand = block({ text: data.brand, x: m, y: m - 4, maxW: W - m * 2 - ebW - 30, size: 34, maxLines: 1, ts: { ...B8, ls: 2 }, fill: p.on2, upper: true });
+    const tY = m + 90;
+    const tt = fitBlock(data.title || '', cw - 70, 96, D, 3);
+    const tH = tt.lines.length * tt.size * 1.02 + 80;
+    const phY = tY + tH + 44, phH = 330;
+    let y = phY + phH + 50;
+    const st = block({ text: y + 50 < LIMIT ? data.subtitle : '', x: m, y, maxW: cw, size: 32, maxLines: 1, ts: B8, fill: p.on2 }); y += st.h + 26;
+    const bTop = y, bH = Math.max(0, LIMIT - bTop - 20);
+    const hlTxt = data.highlight || '';
+    const hlS = fitSize(hlTxt, 360, 48, D), hlW = textW(hlTxt, hlS, D) + 60;
+    const hx = W - m - hlW - 10, hy = phY + phH - 125;
+    const rect = (x: number, y0: number, w: number, h: number) => `M${x} ${y0}H${x + w}V${y0 + h}H${x}Z`;
+    body = (
+      <>
+        {bg(p.accent2)}
+        {Array.from({ length: 12 }).map((_, i) => <circle key={i} cx={W - 60 - (i % 4) * 34} cy={H - FOOT - 70 - Math.floor(i / 4) * 34} r={6} fill={ink} opacity={0.25} />)}
+        {brand.el}
+        {ebTxt && <g><path d={rr(W - m - ebW, m - 6, ebW, 56, 28)} fill={ink} /><text x={W - m - ebW / 2} y={m + 31} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={800} fontSize={ebS} letterSpacing={3} fill={p.accent2}>{ebTxt}</text></g>}
+        {card(m, tY, cw, tH, '#FFFFFF', 'c1')}
+        <g fontFamily={`"${f.family}"`} fontWeight={f.weight} fill={ink}>{tt.lines.map((ln, i) => <text key={i} x={m + 35} y={tY + 40 + tt.size * 0.9 + i * tt.size * 1.02} fontSize={fitSize(ln, cw - 70, tt.size, D)}>{ln}</text>)}</g>
+        <rect x={m + sh} y={phY + sh} width={cw} height={phH} rx={18} fill={ink} />
+        {photoSlot(rr(m, phY, cw, phH, 18), { x: m, y: phY, w: cw, h: phH }, { c1: p.accent, c2: p.deep, ink: p.onAccent, icon: spec.layout === 'brutal' ? 'course' : 'grand' })}
+        <path d={rr(m, phY, cw, phH, 18)} fill="none" stroke={ink} strokeWidth={bw} />
+        {hlTxt && <g transform={`rotate(-6 ${hx + hlW / 2} ${hy + 50})`}><rect x={hx + 8} y={hy + 8} width={hlW} height={100} rx={14} fill={ink} /><rect x={hx} y={hy} width={hlW} height={100} rx={14} fill={p.accent} stroke={ink} strokeWidth={bw} /><text x={hx + hlW / 2} y={hy + 50 + hlS * 0.35} textAnchor="middle" fontFamily={`"${f.family}"`} fontWeight={f.weight} fontSize={hlS} fill={p.onAccent}>{hlTxt}</text></g>}
+        {st.el}
+        {bH > 80 && card(m, bTop, cw, bH, '#FFFFFF', 'c2')}
+        {bH > 80 && <Bullets x={m + 32} y={bTop + 26} w={cw - 64} maxH={bH - 40} size={30} gap={56} marker="check" ink={ink} mk={p.accent} mkInk={p.onAccent} />}
+        <Footer bg={ink} fg="#FFFFFF" fg2="#FFFFFF" ic={p.accent2} qrFg={ink} />
+        {void rect}
       </>
     );
   }

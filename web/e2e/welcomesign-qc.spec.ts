@@ -64,6 +64,7 @@ test('Bảng chào mừng: mọi mẫu × khổ, chữ dài, ảnh, mica, tải 
     for (let z = 0; z < nSizes; z++) {
       await sizes.nth(z).click();
       await audit(page, `mẫu ${i} khổ ${z}`, 9);
+      if (i >= 26 && z === 1) await tpls.nth(i).screenshot({ path: path.join(OUT, `ws-${String(i).padStart(2, '0')}.png`) });
     }
   }
   await page.getByTestId('tab-flat').click();

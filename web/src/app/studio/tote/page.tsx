@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: TTSpec = { layout: 'logo', fabric: 'moc', inks: 'espresso', font: 'playfair', size: '35x40', gusset: 0, method: 'screen', nInk: 2, back: false };
 
 /** logo khách: thu nhỏ ≤1200px, giữ nền trong (PNG) — chỉ ở trên máy khách */
@@ -86,6 +87,7 @@ export default function TotePage() {
     if (!dirty) setData(defaultTTData(t.spec.layout));
     else if (changed) setData((d) => switchLayoutData(d, spec.layout, t.spec.layout));
   };
+  useMauDeepLink(TT_TEMPLATES, pickTemplate);
   const slug = slugify(`tui-vai-${data.brand || ''}`, 'tui-vai');
   const svgOf = (r: RefObject<HTMLDivElement | null>, sel = 'svg') => r.current?.querySelector(sel) as SVGSVGElement | null;
 

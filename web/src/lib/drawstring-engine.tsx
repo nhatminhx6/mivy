@@ -121,6 +121,20 @@ export const DS_TEMPLATES: DSTemplate[] = [
   { id: 'brand-moc', name: 'Thương hiệu · mộc', spec: { layout: 'brand', fabric: 'moc', inks: 'forest', font: 'bvp', nInk: 2 } },
   { id: 'sport-cam', name: 'Đội · cam', spec: { layout: 'sport', fabric: 'cam', inks: 'mono', font: 'oswald', nInk: 2 } },
   { id: 'sport-den', name: 'Đội · đen', spec: { layout: 'sport', fabric: 'den', inks: 'gold', font: 'oswald', nInk: 3 } },
+  { id: 'race-navy', name: 'Giải chạy · navy vàng', spec: { layout: 'race', fabric: 'navy', inks: 'gold', font: 'montserrat', nInk: 2 } },
+  { id: 'race-cam', name: 'Giải chạy · cam', spec: { layout: 'race', fabric: 'cam', inks: 'mono', font: 'oswald', nInk: 2 } },
+  { id: 'event-den', name: 'Sự kiện · đen vàng', spec: { layout: 'event', fabric: 'den', inks: 'gold', font: 'playfair', nInk: 2 } },
+  { id: 'event-moc', name: 'Hội thảo · vải mộc', spec: { layout: 'event', fabric: 'moc', inks: 'navy', font: 'bvp', nInk: 2 } },
+  { id: 'club-den', name: 'CLB · đen neon', spec: { layout: 'club', fabric: 'den', inks: 'neon', font: 'oswald', nInk: 3 } },
+  { id: 'club-trang', name: 'CLB · trắng xanh', spec: { layout: 'club', fabric: 'trang', inks: 'royal', font: 'montserrat', nInk: 2 } },
+  { id: 'school-trang', name: 'Lớp · trắng', spec: { layout: 'school', fabric: 'trang', inks: 'navy', font: 'baloo', nInk: 2 } },
+  { id: 'school-do', name: 'Lớp · đỏ', spec: { layout: 'school', fabric: 'do', inks: 'gold', font: 'playfair', nInk: 2 } },
+  { id: 'brand-den', name: 'Thương hiệu · đen', spec: { layout: 'brand', fabric: 'den', inks: 'mono', font: 'montserrat', nInk: 2 } },
+  { id: 'brand-navy', name: 'Thương hiệu · navy', spec: { layout: 'brand', fabric: 'navy', inks: 'ice', font: 'bvp', nInk: 2 } },
+  { id: 'brand-vang', name: 'Thương hiệu · vàng', spec: { layout: 'brand', fabric: 'vang', inks: 'black', font: 'baloo', nInk: 2 } },
+  { id: 'sport-xanh', name: 'Đội · xanh dương', spec: { layout: 'sport', fabric: 'xanh', inks: 'mono', font: 'oswald', nInk: 2 } },
+  { id: 'sport-la', name: 'Đội · xanh lá', spec: { layout: 'sport', fabric: 'la', inks: 'gold', font: 'montserrat', nInk: 2 } },
+  { id: 'sport-trang', name: 'Đội · trắng đen', spec: { layout: 'sport', fabric: 'trang', inks: 'black', font: 'oswald', nInk: 2 } },
 ];
 
 export type DSData = Record<string, string>;

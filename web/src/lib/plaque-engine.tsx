@@ -132,6 +132,20 @@ export const PL_TEMPLATES: PLTemplate[] = [
   T('n-gold', 'Số nhà · inox vàng', 'number', 'number', 'black', 'oswald', 'inoxGold', '20x14'),
   T('n-mica', 'Số phòng · mica logo', 'number', 'numberLogo', 'navy', 'montserrat', 'mica', '20x14', 'gold'),
   T('n-wood', 'Số nhà · gỗ', 'number', 'number', 'cream', 'playfair', 'wood', '15x15'),
+  T('c-teal-center', 'Mica xanh ngọc · chữ nổi bạc', 'company', 'center', 'teal', 'montserrat', 'mica', '60x40', 'silver'),
+  T('c-red-band', 'Mica đỏ · dải đầu', 'company', 'band', 'red', 'bvp', 'mica', '60x40', 'gold'),
+  T('c-cream-bi', 'Mica kem · song ngữ', 'company', 'bilingual', 'cream', 'cormorant', 'mica', '60x40', 'ink'),
+  T('c-alu-bi', 'Alu xước · song ngữ', 'company', 'bilingual', 'navy', 'bvp', 'alu', '80x50', 'ink'),
+  T('c-inox-center', 'Inox trắng · cổ điển', 'company', 'center', 'black', 'playfair', 'inox', '60x40', 'ink'),
+  T('c-gold-left', 'Inox vàng · logo trái', 'company', 'logoLeft', 'black', 'montserrat', 'inoxGold', '80x50', 'ink'),
+  T('c-wood-center', 'Gỗ khắc · cổ điển', 'company', 'center', 'cream', 'playfair', 'wood', '60x40', 'ink'),
+  T('c-big-navy', 'Mica navy · khổ lớn', 'company', 'band', 'navy', 'montserrat', 'mica', '100x60', 'gold'),
+  T('r-black', 'Phòng ban · mica đen', 'room', 'roomCenter', 'black', 'cormorant', 'mica', '30x10', 'silver'),
+  T('r-inox', 'Phòng ban · inox', 'room', 'roomLeft', 'black', 'bvp', 'inox', '30x10', 'ink'),
+  T('r-teal', 'Chức danh · mica xanh ngọc', 'room', 'title', 'teal', 'montserrat', 'mica', '30x15', 'ink'),
+  T('r-door', 'Biển cửa · alu', 'room', 'roomCenter', 'navy', 'oswald', 'alu', '25x8', 'ink'),
+  T('n-inox', 'Số nhà · inox trắng', 'number', 'number', 'black', 'oswald', 'inox', '20x14', 'ink'),
+  T('n-red', 'Số phòng · mica đỏ', 'number', 'numberLogo', 'red', 'montserrat', 'mica', '20x14', 'gold'),
 ];
 export const templatesOf = (k: PLKind) => PL_TEMPLATES.filter((t) => t.spec.kind === k);
 

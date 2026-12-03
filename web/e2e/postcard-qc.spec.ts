@@ -76,6 +76,7 @@ test('Postcard: mọi mẫu, khổ, bộ, ảnh, tải file, 3D', async ({ page 
     await tpls.nth(i).click();
     await page.waitForTimeout(150);
     await audit(page, `mẫu ${i}`);
+    if (i >= 28) await page.getByTestId('pc-front').screenshot({ path: path.join(OUT, `mau-${String(i).padStart(2, '0')}.png`) });
   }
   await gallery(page, 'pc-all.png');
 

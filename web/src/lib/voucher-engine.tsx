@@ -40,12 +40,14 @@ export const VC_FONTS: VCFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const vcFont = (id: string) => VC_FONTS.find((f) => f.id === id) || VC_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
 
-export const VC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Great+Vibes&display=swap');`;
+export const VC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Great+Vibes&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useVCFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -164,12 +166,19 @@ export const VC_FIELDS: VCField[] = [
 export interface VCSpec { kind: VCKind; layout: string; theme: VCTheme; palette: string; font: string; size: string; foil: boolean; goal: number }
 export interface VCTemplate { id: string; name: string; spec: Omit<VCSpec, 'size' | 'goal'> }
 export const VC_LAYOUTS: Record<VCKind, { id: string; name: string }[]> = {
-  voucher: [{ id: 'bold', name: 'Nền màu đậm' }, { id: 'frame', name: 'Khung viền thanh lịch' }],
+  voucher: [{ id: 'bold', name: 'Nền màu đậm' }, { id: 'frame', name: 'Khung viền thanh lịch' }, { id: 'brush', name: 'Thư pháp' }, { id: 'retro', name: 'Retro' }, { id: 'tile', name: 'Gạch bông' }, { id: 'cute', name: 'Dễ thương' }],
   loyalty: [{ id: 'band', name: 'Lệch trái' }, { id: 'center', name: 'Canh giữa' }],
   coupon: [{ id: 'ticket', name: 'Vé xé' }],
 };
 const T = (id: string, name: string, kind: VCKind, layout: string, theme: VCTheme, palette: string, font: string, foil: boolean): VCTemplate =>
   ({ id, name, spec: { kind, layout, theme, palette, font, foil } });
+export const VC_STYLES = [
+  { id: 'sang', name: 'Sang trọng', layouts: ['bold', 'frame', 'band', 'center', 'ticket'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
+];
 export const VC_TEMPLATES: VCTemplate[] = [
   T('v-spa', 'Spa · hồng nude', 'voucher', 'frame', 'spa', 'rose', 'playfair', true),
   T('v-nhahang', 'Nhà hàng · đỏ rượu', 'voucher', 'bold', 'nhahang', 'wine', 'playfair', true),
@@ -184,6 +193,33 @@ export const VC_TEMPLATES: VCTemplate[] = [
   T('c-thoitrang', 'Thời trang · đen', 'coupon', 'ticket', 'thoitrang', 'noir', 'oswald', false),
   T('c-tet', 'Tết · đỏ', 'coupon', 'ticket', 'tet', 'red', 'montserrat', true),
   T('c-nhahang', 'Nhà hàng · navy', 'coupon', 'ticket', 'nhahang', 'navy', 'playfair', true),
+  // thêm phối
+  T('v-spa-noir', 'Spa · đen sang', 'voucher', 'bold', 'spa', 'noir', 'cormorant', true),
+  T('v-cafe', 'Cà phê · nâu', 'voucher', 'frame', 'cafe', 'coffee', 'playfair', false),
+  T('v-cafe-forest', 'Cà phê · xanh rừng', 'voucher', 'bold', 'cafe', 'forest', 'baloo', false),
+  T('v-nhahang-navy', 'Nhà hàng · navy', 'voucher', 'frame', 'nhahang', 'navy', 'cormorant', true),
+  T('v-cuoi-rose', 'Tiệc cưới · hồng', 'voucher', 'bold', 'cuoi', 'rose', 'playfair', true),
+  T('v-thoitrang-wine', 'Thời trang · đỏ rượu', 'voucher', 'frame', 'thoitrang', 'wine', 'oswald', true),
+  T('v-tet-noir', 'Tết · đen vàng', 'voucher', 'frame', 'tet', 'noir', 'playfair', true),
+  T('l-nhahang', 'Nhà hàng · đỏ rượu', 'loyalty', 'center', 'nhahang', 'wine', 'playfair', true),
+  T('l-spa-ivory', 'Spa · ngà', 'loyalty', 'band', 'spa', 'ivory', 'cormorant', false),
+  T('l-cafe-navy', 'Trà sữa · navy', 'loyalty', 'center', 'cafe', 'navy', 'baloo', false),
+  T('l-tet', 'Tết · đỏ', 'loyalty', 'band', 'tet', 'red', 'montserrat', true),
+  T('c-spa', 'Spa · hồng', 'coupon', 'ticket', 'spa', 'rose', 'playfair', false),
+  T('c-cafe-forest', 'Cà phê · xanh rừng', 'coupon', 'ticket', 'cafe', 'forest', 'baloo', false),
+  T('c-cuoi', 'Tiệc cưới · đỏ rượu', 'coupon', 'ticket', 'cuoi', 'wine', 'cormorant', true),
+  T('v-brush-tet', 'Thư pháp · Tết đỏ', 'voucher', 'brush', 'tet', 'red', 'brush', false),
+  T('v-brush-tra', 'Thư pháp · trà xanh', 'voucher', 'brush', 'cafe', 'forest', 'brush', false),
+  T('v-brush-noir', 'Thư pháp · mực đen', 'voucher', 'brush', 'nhahang', 'noir', 'brush', false),
+  T('v-retro-cafe', 'Retro · cà phê', 'voucher', 'retro', 'cafe', 'coffee', 'bungee', false),
+  T('v-retro-red', 'Retro · đỏ', 'voucher', 'retro', 'thoitrang', 'red', 'bungee', false),
+  T('v-retro-navy', 'Retro · navy', 'voucher', 'retro', 'nhahang', 'navy', 'oswald', false),
+  T('v-tile-navy', 'Gạch bông · navy', 'voucher', 'tile', 'nhahang', 'navy', 'playfair', false),
+  T('v-tile-forest', 'Gạch bông · xanh rừng', 'voucher', 'tile', 'spa', 'forest', 'cormorant', false),
+  T('v-tile-red', 'Gạch bông · đỏ', 'voucher', 'tile', 'tet', 'red', 'playfair', false),
+  T('v-cute-rose', 'Dễ thương · hồng', 'voucher', 'cute', 'spa', 'rose', 'baloo', false),
+  T('v-cute-forest', 'Dễ thương · trà', 'voucher', 'cute', 'cafe', 'forest', 'baloo', false),
+  T('v-cute-navy', 'Dễ thương · navy', 'voucher', 'cute', 'thoitrang', 'navy', 'baloo', false),
 ];
 export const GOALS = [8, 10, 12];
 
@@ -374,7 +410,9 @@ function Perforation({ x, H, color }: { x: number; H: number; color: string }) {
 function VoucherStub({ c, x0, back }: { c: Ctx; x0: number; back: boolean }) {
   const { P, H, data, spec } = c; const sz = vcSize(spec.size); const Sx = (sz.stubMm || 50) * U; const k = sz.hMm / 99;
   const band = spec.layout === 'frame' ? P.bg2 : P.bg;
-  const bandInk = spec.layout === 'frame' ? P.ink : P.onBg;
+  // chữ trên dải đầu cuống: tự chọn sáng/tối theo độ sáng của dải (bảng màu đậm như nâu, đỏ rượu, đen)
+  const darkBand = (() => { const h = band.replace('#', ''); const [r, g, b] = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)); return 0.299 * r + 0.587 * g + 0.114 * b < 140; })();
+  const bandInk = spec.layout === 'frame' ? (darkBand ? '#FFFFFF' : P.ink) : P.onBg;
   if (back) {
     return <g data-region="stub">
       <rect x={x0} y={0} width={Sx} height={H} fill={band} />
@@ -428,21 +466,80 @@ function VoucherFront(c: Ctx): ReactNode {
       <QR data={data} x={W - 8 * U - qs} y={H - 8 * U - qs} s={qs} fg={P.bg2} />
     </g>;
   } else {
-    const cx = Sx + M / 2, tw = M * 0.74;
+    const L = spec.layout, styled = L === 'brush' || L === 'retro' || L === 'tile' || L === 'cute';
+    const TF = L === 'brush' ? 'Mansalva' : L === 'retro' ? 'Bungee' : L === 'tile' ? c.disp : L === 'cute' ? 'Baloo 2' : SCRIPT;
+    const TW = L === 'tile' ? c.dw : L === 'cute' ? 800 : 400;
+    const ttl = L === 'retro' || L === 'tile' ? (data.title || 'GIFT VOUCHER').toUpperCase() : titleScript(data.title);
+    const cx = Sx + M / 2, tw = M * (styled ? 0.66 : 0.74);
     const bs = fitSize(data.brand || '', tw, 5.2 * U * k, D);
-    const ts = fitSize(data.title || 'Gift Voucher', tw, 10.5 * U * k, { fam: SCRIPT, wt: 400 });
+    const ts = fitSize(ttl, tw, (L === 'retro' || L === 'tile' ? 7 : 10.5) * U * k, { fam: TF, wt: TW });
     const vs = fitSize(data.value || '', tw, 11 * U * k, D);
     const [note] = Block({ text: data.valueNote || '', x: cx, y: H * 0.7, maxW: M * 0.56, size: 2.8 * U * k, ts: labelTS, fill: P.sub, maxLines: 1, anchor: 'middle' });
     const qsm = Math.min(16 * U * k, H * 0.17);
+    const inkC = P.bg === '#151515' ? '#1E1A16' : P.bg;
+    let deco: ReactNode;
+    if (L === 'brush') {
+      const er = H * 0.17, ex = W - H * 0.17 - 9 * U, ey = H * 0.3, c0 = 2 * Math.PI * er;
+      deco = <>
+        <rect x={Sx} y={0} width={M} height={H} fill="#F4ECDD" />
+        <circle cx={ex} cy={ey} r={er} fill="none" stroke="#1E1A16" strokeWidth={2.2 * U * k} strokeLinecap="round" strokeDasharray={`${c0 * 0.84} ${c0}`} transform={`rotate(-60 ${ex} ${ey})`} opacity={0.85} />
+        <path d={`M${Sx + 4 * U} ${4 * U} H${W - 4 * U}`} stroke={inkC} strokeWidth={1.4 * U} strokeLinecap="round" />
+        <path d={`M${Sx + 4 * U} ${H - 4 * U} H${W - 4 * U}`} stroke={inkC} strokeWidth={1.4 * U} strokeLinecap="round" />
+        <path d={`M${cx - tw * 0.3} ${H * 0.5} q ${tw * 0.3} ${-2 * U * k} ${tw * 0.6} 0`} stroke="#1E1A16" strokeWidth={0.8 * U * k} fill="none" strokeLinecap="round" />
+        <g transform={`rotate(-5 ${Sx + 14 * U * k} ${H * 0.3})`}>
+          <rect x={Sx + 8 * U * k} y={H * 0.3 - 6 * U * k} width={12 * U * k} height={12 * U * k} rx={U} fill="#A8262B" />
+          <text x={Sx + 14 * U * k} y={H * 0.3 + 3.2 * U * k} textAnchor="middle" fontFamily='"Mansalva"' fontSize={8 * U * k} fill="#F4ECDD">{((data.brand || 'A').trim()[0] || 'A').toUpperCase()}</text>
+        </g>
+      </>;
+    } else if (L === 'retro') {
+      const R = Math.hypot(M, H), n = 28; let rd = '';
+      for (let i = 0; i < n; i += 2) { const a0 = (i / n) * Math.PI * 2, a1 = ((i + 1) / n) * Math.PI * 2; rd += `M${cx} ${H * 0.55}L${cx + Math.cos(a0) * R} ${H * 0.55 + Math.sin(a0) * R}L${cx + Math.cos(a1) * R} ${H * 0.55 + Math.sin(a1) * R}Z`; }
+      deco = <>
+        <rect x={Sx} y={0} width={M} height={H} fill="#FFF1D6" />
+        <clipPath id={`${c.uid}-rc`}><rect x={Sx} y={0} width={M} height={H} /></clipPath>
+        <path d={rd} fill={P.gold} opacity={0.22} clipPath={`url(#${c.uid}-rc)`} />
+        {[P.bg, P.gold, P.bg2].map((col, i) => <rect key={i} x={Sx} y={i * 2.2 * U * k} width={M} height={2.2 * U * k} fill={col} />)}
+        <rect x={Sx + 5 * U} y={9 * U * k} width={M - 10 * U} height={H - 13 * U * k} rx={4 * U} fill="none" stroke={P.ink} strokeWidth={0.6 * U} />
+      </>;
+    } else if (L === 'tile') {
+      const t = 10 * U * k, tile = (x: number, y: number, key: string) => <g key={key}>
+        <rect x={x} y={y} width={t} height={t} fill={P.bg} />
+        {[[0, 0], [t, 0], [0, t], [t, t]].map(([dx, dy], j) => <circle key={j} cx={x + dx} cy={y + dy} r={t * 0.36} fill="#F7F3EA" />)}
+        <path d={`M${x + t / 2} ${y + t * 0.2}L${x + t * 0.8} ${y + t / 2}L${x + t / 2} ${y + t * 0.8}L${x + t * 0.2} ${y + t / 2}Z`} fill={P.gold} />
+      </g>;
+      deco = <>
+        <rect x={Sx} y={0} width={M} height={H} fill="#F7F3EA" />
+        <clipPath id={`${c.uid}-tc`}><rect x={Sx} y={0} width={M} height={H} /></clipPath>
+        <g clipPath={`url(#${c.uid}-tc)`}>{Array.from({ length: Math.ceil(M / t) + 1 }, (_, i) => [tile(Sx + i * t, -t * 0.45, `a${i}`), tile(Sx + i * t, H - t * 0.55, `b${i}`)])}</g>
+        <rect x={Sx} y={t * 0.55} width={M} height={U * 0.5} fill={P.bg2} />
+        <rect x={Sx} y={H - t * 0.55 - U * 0.5} width={M} height={U * 0.5} fill={P.bg2} />
+        <rect x={Sx + 4 * U} y={t * 0.55 + 2.5 * U} width={M - 8 * U} height={H - t * 1.1 - 5 * U} fill="none" stroke={P.gold} strokeWidth={U * 0.25} />
+      </>;
+    } else if (L === 'cute') {
+      const sp = (x: number, y: number, r: number) => `M${x} ${y - r}Q${x + r * 0.16} ${y - r * 0.16} ${x + r} ${y}Q${x + r * 0.16} ${y + r * 0.16} ${x} ${y + r}Q${x - r * 0.16} ${y + r * 0.16} ${x - r} ${y}Q${x - r * 0.16} ${y - r * 0.16} ${x} ${y - r}Z`;
+      deco = <>
+        <rect x={Sx} y={0} width={M} height={H} fill="#FFF6F8" />
+        <rect x={Sx + 4 * U} y={4 * U} width={M - 8 * U} height={H - 8 * U} rx={6 * U} fill="none" stroke={P.bg} strokeWidth={0.6 * U} strokeDasharray={`${2.4 * U} ${1.6 * U}`} strokeLinecap="round" />
+        <path d={sp(Sx + 12 * U * k, H * 0.28, 4 * U * k)} fill={P.gold} />
+        <path d={sp(W - 13 * U * k, H * 0.24, 5 * U * k)} fill={P.bg} />
+        <path d={sp(W - 20 * U * k, H * 0.36, 2.4 * U * k)} fill={P.gold} />
+        {[[0.18, 0.55], [0.86, 0.6], [0.3, 0.16], [0.72, 0.12]].map(([fx, fy], i) => <circle key={i} cx={Sx + M * fx} cy={H * fy} r={(i % 2 ? 1 : 0.7) * U * k} fill={i % 2 ? P.bg : P.gold} opacity={0.7} />)}
+      </>;
+    } else {
+      deco = <>
+        <rect x={Sx} y={0} width={M} height={H} fill={P.paper} />
+        <Motif theme={spec.theme} b={{ x: W - 37 * U * k, y: 7 * U, w: 30 * U * k, h: 30 * U * k }} c={G} c2={P.bg2} id={`${c.uid}-m1`} />
+        <Motif theme={spec.theme} b={{ x: Sx + 7 * U, y: 7 * U, w: 24 * U * k, h: 24 * U * k }} c={G} c2={P.bg} id={`${c.uid}-m2`} />
+        <rect x={Sx + 4 * U} y={4 * U} width={M - 8 * U} height={H - 8 * U} fill="none" stroke={G} strokeWidth={U * 0.45} />
+        <rect x={Sx + 5.4 * U} y={5.4 * U} width={M - 10.8 * U} height={H - 10.8 * U} fill="none" stroke={G} strokeWidth={U * 0.15} />
+      </>;
+    }
+    const titleFill = styled ? (L === 'brush' ? '#1E1A16' : P.bg === '#EDE3D2' ? P.ink : P.bg) : G;
     main = <g data-region="main">
-      <rect x={Sx} y={0} width={M} height={H} fill={P.paper} />
-      <Motif theme={spec.theme} b={{ x: W - 37 * U * k, y: 7 * U, w: 30 * U * k, h: 30 * U * k }} c={G} c2={P.bg2} id={`${c.uid}-m1`} />
-      <Motif theme={spec.theme} b={{ x: Sx + 7 * U, y: 7 * U, w: 24 * U * k, h: 24 * U * k }} c={G} c2={P.bg} id={`${c.uid}-m2`} />
-      <rect x={Sx + 4 * U} y={4 * U} width={M - 8 * U} height={H - 8 * U} fill="none" stroke={G} strokeWidth={U * 0.45} />
-      <rect x={Sx + 5.4 * U} y={5.4 * U} width={M - 10.8 * U} height={H - 10.8 * U} fill="none" stroke={G} strokeWidth={U * 0.15} />
+      {deco}
       <Txt x={cx} y={H * 0.2} s={bs} fam={c.disp} wt={c.dw} fill={P.ink} anchor="middle">{data.brand}</Txt>
       {data.tagline && <Txt x={cx} y={H * 0.2 + 5 * U * k} s={fitSize(data.tagline, tw, 2.3 * U * k, { ...labelTS, ls: 0.5 * U })} fam={BODY} wt={600} fill={P.sub} anchor="middle" ls={0.5 * U * k}>{data.tagline}</Txt>}
-      <Txt x={cx} y={H * 0.46} s={ts} fam={SCRIPT} wt={400} fill={G} anchor="middle">{titleScript(data.title)}</Txt>
+      <Txt x={cx} y={H * 0.46} s={ts} fam={TF} wt={TW} fill={titleFill} anchor="middle">{ttl}</Txt>
       <Txt x={cx} y={H * 0.61} s={vs} fam={c.disp} wt={c.dw} fill={P.ink} anchor="middle">{data.value}</Txt>
       {note}
       <Txt x={Sx + 10 * U} y={H - 14 * U * k} s={2.7 * U * k} fam={BODY} wt={600} fill={P.sub}>{`HSD: ${data.expiry || ''}`}</Txt>

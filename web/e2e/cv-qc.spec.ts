@@ -56,12 +56,12 @@ test('Tạo CV: 10 bố cục sạch, đổi màu, nội dung dài, ảnh, tải
   }
   // đổi màu: bảng màu có sẵn + màu tự chọn → nền cột đổi theo
   const pal = page.getByTestId('cv-palettes').locator('button');
-  expect(await pal.count()).toBe(5);
+  expect(await pal.count()).toBe(9);
   await tpls.nth(0).click();
   const bgOf = () => page.evaluate(() => getComputedStyle(document.querySelector('[aria-hidden] [data-cv-sheet] > div > div') as HTMLElement).backgroundColor);
   const seen = new Set<string>();
-  for (let k = 0; k < 5; k++) { await pal.nth(k).click(); seen.add(await bgOf()); }
-  expect(seen.size, 'mỗi bảng màu phải đổi nền cột').toBe(5);
+  for (let k = 0; k < 9; k++) { await pal.nth(k).click(); seen.add(await bgOf()); }
+  expect(seen.size, 'mỗi bảng màu phải đổi nền cột').toBe(9);
   await page.getByTestId('cv-color').fill('#c2410c');
   expect(await bgOf()).toBe('rgb(126, 42, 8)');
   for (let i = 0; i < 10; i++) { await tpls.nth(i).click(); await page.waitForTimeout(120); await page.getByTestId('cv-preview').screenshot({ path: path.join(OUT, `cv-custom-${i + 1}.png`) }); }

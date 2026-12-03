@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: TSSpec = { kind: 'tee', layout: 'company', color: 'navy', inks: 'white', font: 'montserrat', method: 'screen', nInk: 2, embroider: false, sleeve: false };
 const MAX_PEOPLE_PAGES = 60;
 
@@ -102,6 +103,7 @@ function TShirtStudio() {
     if (!dirty) setData(defaultTSData(t.spec.layout));
     else if (changed) setData((d) => switchLayoutData(d, spec.layout, t.spec.layout));
   };
+  useMauDeepLink(TS_TEMPLATES, pickTemplate);
   const slug = slugify(`ao-thun-${data.brand || data.cls || data.dest || ''}`, 'ao-thun');
   const q$ = (sel: string) => hidRef.current?.querySelector(sel) as SVGSVGElement | null;
 

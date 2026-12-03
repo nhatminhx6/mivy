@@ -140,6 +140,22 @@ export const TB_TEMPLATES: TBTemplate[] = [
   { id: 'cafe-cream', name: 'Ly quán cà phê · kem', spec: { layout: 'cafe', product: 'tumbler600', finish: 'cream', method: 'uv', palette: 'coffee', font: 'playfair' } },
   { id: 'thanks-navy', name: 'Cảm ơn nhân viên · ly', spec: { layout: 'vip', product: 'tumbler900', finish: 'navy', method: 'laser', palette: 'white', font: 'montserrat' } },
   { id: 'corp-tumbler', name: 'Ly giữ nhiệt doanh nghiệp', spec: { layout: 'corp', product: 'tumbler600', finish: 'black', method: 'laser', palette: 'gold', font: 'oswald' } },
+  { id: 'corp-navy-uv', name: 'Doanh nghiệp · navy in UV', spec: { layout: 'corp', product: 'flask500', finish: 'navy', method: 'uv', palette: 'gold', font: 'bvp' } },
+  { id: 'corp-white-uv', name: 'Doanh nghiệp · trắng in màu', spec: { layout: 'corp', product: 'tumbler900', finish: 'white', method: 'uv', palette: 'ocean', font: 'montserrat' } },
+  { id: 'vip-black-script', name: 'Tri ân VIP · đen khắc', spec: { layout: 'vip', product: 'tumbler600', finish: 'black', method: 'laser', palette: 'gold', font: 'playfair' } },
+  { id: 'vip-wine', name: 'Tri ân VIP · đỏ đô', spec: { layout: 'vip', product: 'flask500', finish: 'wine', method: 'uv', palette: 'gold', font: 'playfair' } },
+  { id: 'anniv-steel', name: 'Kỷ niệm · inox khắc', spec: { layout: 'anniv', product: 'flask500', finish: 'steel', method: 'laser', palette: 'ink', font: 'oswald' } },
+  { id: 'anniv-black-gold', name: 'Kỷ niệm · đen in vàng', spec: { layout: 'anniv', product: 'tumbler900', finish: 'black', method: 'uv', palette: 'gold', font: 'playfair' } },
+  { id: 'event-navy', name: 'Sự kiện · navy', spec: { layout: 'event', product: 'tumbler600', finish: 'navy', method: 'laser', palette: 'white', font: 'bvp' } },
+  { id: 'event-white', name: 'Sự kiện · trắng in UV', spec: { layout: 'event', product: 'flask500', finish: 'white', method: 'uv', palette: 'ink', font: 'oswald' } },
+  { id: 'gym-white', name: 'Gym · trắng in cam', spec: { layout: 'gym', product: 'sport750', finish: 'white', method: 'uv', palette: 'ocean', font: 'oswald' } },
+  { id: 'gym-moss', name: 'Gym · xanh rêu khắc', spec: { layout: 'gym', product: 'sport750', finish: 'moss', method: 'laser', palette: 'gold', font: 'montserrat' } },
+  { id: 'minimal-cream', name: 'Tên riêng · kem in nâu', spec: { layout: 'minimal', product: 'tumbler600', finish: 'cream', method: 'uv', palette: 'coffee', font: 'playfair' } },
+  { id: 'minimal-black', name: 'Tên riêng · đen khắc', spec: { layout: 'minimal', product: 'flask500', finish: 'black', method: 'laser', palette: 'gold', font: 'montserrat' } },
+  { id: 'tet-black', name: 'Quà Tết · đen in vàng', spec: { layout: 'tet', product: 'tumbler900', finish: 'black', method: 'uv', palette: 'gold', font: 'playfair' } },
+  { id: 'team-black', name: 'Team · đen số neon', spec: { layout: 'team', product: 'sport750', finish: 'black', method: 'uv', palette: 'neon', font: 'oswald' } },
+  { id: 'cafe-black', name: 'Quán cà phê · đen khắc', spec: { layout: 'cafe', product: 'tumbler900', finish: 'black', method: 'laser', palette: 'coffee', font: 'bvp' } },
+  { id: 'cafe-pink', name: 'Quán cà phê · hồng phấn', spec: { layout: 'cafe', product: 'tumbler600', finish: 'pink', method: 'uv', palette: 'ink', font: 'playfair' } },
 ];
 
 // ---------- nội dung ----------

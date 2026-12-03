@@ -65,10 +65,24 @@ function build(name: string, blurb: string, keywords: string[], slug: string): M
     description,
     keywords: keywords.length ? keywords : undefined,
     alternates: { canonical: url },
-    openGraph: { title: ogTitle, description, url, type: 'website', siteName: 'Mivy', locale: 'vi_VN' },
-    twitter: { card: 'summary_large_image', title: ogTitle, description },
+    openGraph: {
+      title: ogTitle, description, url, type: 'website', siteName: 'Mivy', locale: 'vi_VN',
+      images: [{ url: ogImageUrl(name, 'Thiết kế online · xuất file in chuẩn'), width: 1200, height: 630, alt: name }],
+    },
+    twitter: { card: 'summary_large_image', title: ogTitle, description, images: [ogImageUrl(name, 'Thiết kế online · xuất file in chuẩn')] },
   };
 }
+
+// Tên + mô tả sản phẩm của 1 route studio (dùng cho trang /mau, schema, ảnh OG).
+export function studioProduct(slug: string): { name: string; blurb: string; keywords: string[] } {
+  const e = CATALOG.get(slug) || PUBLIC_OVERRIDES[slug];
+  if (e) return { name: e.name, blurb: e.blurb, keywords: uniq(e.keywords) };
+  const name = humanize(slug);
+  return { name, blurb: `${name} in theo yêu cầu, nhận đơn lẻ số lượng ít.`, keywords: [] };
+}
+
+export const ogImageUrl = (title: string, sub?: string) =>
+  `${SITE}/og?t=${encodeURIComponent(title)}${sub ? `&s=${encodeURIComponent(sub)}` : ''}`;
 
 export function studioMeta(slug: string): Metadata {
   if (PRIVATE.has(slug)) {

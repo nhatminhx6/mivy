@@ -19,6 +19,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: TBSpec = TB_TEMPLATES[0].spec;
 const MM_PER_IN = 25.4;
 
@@ -82,6 +83,7 @@ export default function TubePage() {
     set({ industry: id, size: ind.size });
     if (!dirty) setData(defaultTBData(id));
   };
+  useMauDeepLink(TB_TEMPLATES, pickTemplate);
   const slug = slugify(`ong-${data.brand || ''}-${data.name || ''}`, 'hop-ong');
   const opts = { spec, data, logo };
   const pal = tbPalette(spec.palette);

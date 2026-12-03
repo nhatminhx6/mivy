@@ -142,6 +142,20 @@ export const PEN_TEMPLATES: PenTemplate[] = [
   { id: 'metal-champ', name: 'Champagne · Tri ân', spec: { model: 'metal', method: 'laser', body: 'm-champ', layout: 'name', font: 'dancing', inks: ['black'], clipOn: true, box: true } },
   { id: 'stylus-logo', name: 'Cảm ứng · Khắc logo', spec: { model: 'stylus', method: 'laser', body: 'm-gun', layout: 'logo-brand', font: 'bvp', inks: ['white'], clipOn: true, box: false } },
   { id: 'stylus-uv', name: 'Cảm ứng · UV màu', spec: { model: 'stylus', method: 'uv', body: 'm-chrome', layout: 'divider', font: 'montserrat', inks: ['red', 'navy'], clipOn: true, box: false } },
+  { id: 'click-green', name: 'Nhựa bấm · xanh lá', spec: { model: 'click', method: 'pad', body: 'p-green', layout: 'logo-brand', font: 'bvp', inks: ['white'], clipOn: true, box: false } },
+  { id: 'click-orange', name: 'Nhựa bấm · cam hotline', spec: { model: 'click', method: 'pad', body: 'p-orange', layout: 'hotline', font: 'oswald', inks: ['white'], clipOn: true, box: false } },
+  { id: 'click-yellow', name: 'Nhựa bấm · vàng 2 màu', spec: { model: 'click', method: 'pad', body: 'p-yellow', layout: 'logo-2line', font: 'montserrat', inks: ['navy', 'red'], clipOn: true, box: false } },
+  { id: 'click-purple', name: 'Nhựa bấm · tím', spec: { model: 'click', method: 'pad', body: 'p-purple', layout: 'divider', font: 'montserrat', inks: ['white'], clipOn: true, box: false } },
+  { id: 'click-black-uv', name: 'Nhựa bấm · đen UV', spec: { model: 'click', method: 'uv', body: 'p-black', layout: 'logo-2line', font: 'bvp', inks: ['gold', 'white'], clipOn: true, box: false } },
+  { id: 'cap-white', name: 'Nắp đậy · trắng hotline', spec: { model: 'cap', method: 'pad', body: 'p-white', layout: 'hotline', font: 'oswald', inks: ['red'], clipOn: true, box: false } },
+  { id: 'cap-navy', name: 'Nắp đậy · navy logo', spec: { model: 'cap', method: 'pad', body: 'p-navy', layout: 'logo-brand', font: 'montserrat', inks: ['white'], clipOn: true, box: false } },
+  { id: 'cap-green-event', name: 'Nắp đậy · Hội thảo xanh', spec: { model: 'cap', method: 'pad', body: 'p-green', layout: 'event', font: 'bvp', inks: ['white'], clipOn: true, box: false }, sample: { brand: 'HỘI THẢO NÔNG NGHIỆP XANH', line2: 'Cần Thơ · 20/03/2027' } },
+  { id: 'metal-wine', name: 'Kim loại · đỏ rượu khắc tên', spec: { model: 'metal', method: 'laser', body: 'm-wine', layout: 'name', font: 'vibes', inks: ['white'], clipOn: true, box: true } },
+  { id: 'metal-teal', name: 'Kim loại · xanh ngọc logo', spec: { model: 'metal', method: 'laser', body: 'm-teal', layout: 'logo-2line', font: 'montserrat', inks: ['white'], clipOn: true, box: true } },
+  { id: 'metal-gun', name: 'Kim loại · xám súng', spec: { model: 'metal', method: 'laser', body: 'm-gun', layout: 'divider', font: 'oswald', inks: ['white'], clipOn: true, box: false } },
+  { id: 'metal-black-uv', name: 'Kim loại · đen in vàng', spec: { model: 'metal', method: 'uv', body: 'm-black', layout: 'logo-brand', font: 'playfair', inks: ['gold'], clipOn: true, box: true } },
+  { id: 'stylus-champ', name: 'Cảm ứng · champagne khắc tên', spec: { model: 'stylus', method: 'laser', body: 'm-champ', layout: 'name', font: 'dancing', inks: ['black'], clipOn: true, box: false } },
+  { id: 'stylus-navy', name: 'Cảm ứng · navy logo', spec: { model: 'stylus', method: 'laser', body: 'm-navy', layout: 'logo-2line', font: 'bvp', inks: ['white'], clipOn: true, box: false } },
 ];
 
 // ---------- nội dung ----------

@@ -21,7 +21,7 @@ const M = 90; // lề an toàn trong mỗi ô (9mm từ nếp gấp / mép xén)
 
 // ---------- bố cục theo ngành ----------
 export type Role = 'cover' | 'back' | 'about' | 'services' | 'prices' | 'prices2' | 'why' | 'steps' | 'promo' | 'gallery';
-type CoverStyle = 'bold' | 'photoTop' | 'framed';
+type CoverStyle = 'bold' | 'photoTop' | 'framed' | 'split' | 'centered';
 export interface BRLayout { id: string; name: string; cover: CoverStyle; flap: Role; inside: [Role, Role, Role]; art: string }
 export const BR_LAYOUTS: BRLayout[] = [
   { id: 'company', name: 'Hồ sơ năng lực', cover: 'bold', flap: 'why', inside: ['about', 'services', 'steps'], art: 'company' },
@@ -30,6 +30,10 @@ export const BR_LAYOUTS: BRLayout[] = [
   { id: 'school', name: 'Trường · khoá học', cover: 'bold', flap: 'why', inside: ['about', 'prices', 'steps'], art: 'school' },
   { id: 'realestate', name: 'Bất động sản · dự án', cover: 'photoTop', flap: 'why', inside: ['about', 'gallery', 'prices'], art: 'realestate' },
   { id: 'clinic', name: 'Phòng khám', cover: 'framed', flap: 'promo', inside: ['about', 'services', 'steps'], art: 'clinic' },
+  { id: 'cafe', name: 'Quán cà phê', cover: 'split', flap: 'promo', inside: ['gallery', 'prices', 'prices2'], art: 'cafe' },
+  { id: 'gym', name: 'Phòng gym · yoga', cover: 'centered', flap: 'promo', inside: ['about', 'prices', 'why'], art: 'gym' },
+  { id: 'travel', name: 'Du lịch · tour', cover: 'split', flap: 'why', inside: ['about', 'gallery', 'prices'], art: 'travel' },
+  { id: 'studio', name: 'Studio ảnh cưới', cover: 'centered', flap: 'promo', inside: ['about', 'prices', 'steps'], art: 'studio' },
 ];
 export const brLayout = (id: string) => BR_LAYOUTS.find((l) => l.id === id) || BR_LAYOUTS[0];
 /** vai trò 3 ô mặt ngoài (trái→phải) */
@@ -38,12 +42,16 @@ export const outsideRoles = (l: BRLayout): Role[] => [l.flap, 'back', 'cover'];
 export interface BRSpec { layout: string; palette: string; font: string }
 export interface BRTemplate { id: string; name: string; spec: BRSpec }
 const PICKS: Record<string, [string, string][]> = {
-  company: [['navy', 'montserrat'], ['indigo', 'bvp']],
-  spa: [['rose', 'playfair'], ['dark', 'playfair']],
-  restaurant: [['forest', 'baloo'], ['clay', 'oswald']],
-  school: [['indigo', 'montserrat'], ['orange', 'baloo']],
-  realestate: [['dark', 'playfair'], ['teal', 'montserrat']],
-  clinic: [['teal', 'bvp'], ['navy', 'bvp']],
+  company: [['navy', 'montserrat'], ['indigo', 'bvp'], ['dark', 'oswald']],
+  spa: [['rose', 'playfair'], ['dark', 'playfair'], ['purple', 'playfair']],
+  restaurant: [['forest', 'baloo'], ['clay', 'oswald'], ['red', 'baloo']],
+  school: [['indigo', 'montserrat'], ['orange', 'baloo'], ['teal', 'montserrat']],
+  realestate: [['dark', 'playfair'], ['teal', 'montserrat'], ['navy', 'playfair']],
+  clinic: [['teal', 'bvp'], ['navy', 'bvp'], ['indigo', 'montserrat']],
+  cafe: [['clay', 'playfair'], ['dark', 'oswald'], ['forest', 'baloo']],
+  gym: [['dark', 'oswald'], ['orange', 'montserrat'], ['red', 'oswald']],
+  travel: [['teal', 'montserrat'], ['orange', 'baloo'], ['navy', 'playfair']],
+  studio: [['rose', 'playfair'], ['dark', 'playfair'], ['purple', 'montserrat']],
 };
 export const BR_TEMPLATES: BRTemplate[] = BR_LAYOUTS.flatMap((l) =>
   (PICKS[l.id] || []).map(([palette, font]) => ({ id: `${l.id}-${palette}`, name: `${l.name} · ${flPalette(palette).name}`, spec: { layout: l.id, palette, font } })),
@@ -161,6 +169,41 @@ const SAMPLES: Record<string, BRData> = {
     stepsTitle: 'Quy trình khám', steps: 'Đặt lịch | Qua hotline hoặc website\nThăm khám & chụp phim | Bác sĩ khám trực tiếp\nTư vấn phác đồ | Báo giá rõ ràng từng hạng mục\nĐiều trị | Vô trùng, không đau\nTái khám | Nhắc lịch, chăm sóc sau điều trị',
     promoTitle: 'THÁNG NỤ CƯỜI', promo: 'GIẢM 20%', promoNote: 'Giảm 20% niềng răng & bọc sứ khi đặt lịch trước 31/01/2027. Khám & chụp phim miễn phí.',
     phone: '0901 111 222', hours: 'T2 – CN · 8:00 – 20:00', website: 'nhakhoasaomai.vn', email: 'datlich@nhakhoasaomai.vn', address: '35 Phan Xích Long, P.2, Q. Phú Nhuận, TP.HCM',
+  },
+  cafe: {
+    brand: 'GÓC PHỐ COFFEE', tagline: 'RANG XAY TẠI CHỖ · TỪ 2019', title: 'Một tách cà phê, một góc phố bình yên', subtitle: 'Cà phê phin truyền thống & specialty, bánh nướng mỗi sáng',
+    galleryTitle: 'Không gian quán', gallery: 'Hai tầng thoáng mát, góc làm việc yên tĩnh có ổ cắm, wifi mạnh. Nhận đặt chỗ nhóm và sự kiện nhỏ.',
+    pricesTitle: 'Cà phê', prices: 'Cà phê phin đen | 25K\nCà phê sữa đá | 29K\nBạc xỉu | 32K\nCà phê muối | 35K\nCold brew cam sả | 45K\nLatte nóng | 45K\nPour-over Đà Lạt | 55K',
+    prices2Title: 'Trà & bánh', prices2: 'Trà đào cam sả | 39K\nTrà ô long sữa | 39K\nMatcha latte | 45K\nCroissant bơ | 35K\nBánh chuối nướng | 29K\nTiramisu | 45K',
+    promoTitle: 'THẺ TÍCH ĐIỂM', promo: 'MUA 9 TẶNG 1', promoNote: 'Mỗi ly được 1 dấu, đủ 9 dấu tặng 1 ly bất kỳ. Áp dụng tại quán.',
+    phone: '0912 345 678', hours: '6:30 – 22:30 mỗi ngày', website: 'gocphocoffee.vn', email: 'hello@gocphocoffee.vn', address: '24 Trần Quang Khải, P. Tân Định, Q.1, TP.HCM',
+  },
+  gym: {
+    brand: 'IRONFIT GYM & YOGA', tagline: 'MỞ CỬA 5:00 – 22:00', title: 'Khoẻ hơn mỗi ngày, đúng cách ngay từ đầu', subtitle: 'Máy tập nhập khẩu · PT kèm 1–1 · Lớp yoga, boxing, dance',
+    aboutTitle: 'Về IronFit', about: 'IronFit có 1.200m² sàn tập với khu tạ tự do, cardio, phòng yoga riêng và xông hơi. Huấn luyện viên có chứng chỉ quốc tế lên giáo án theo thể trạng từng người.',
+    stats: '1.200m² | Sàn tập\n30+ | Lớp nhóm mỗi tuần\n18 | Huấn luyện viên\n5:00 | Mở cửa sớm',
+    pricesTitle: 'Gói tập', prices: 'Gói 1 tháng | 590K\nGói 3 tháng | 1,5tr\nGói 6 tháng | 2,7tr\nGói 12 tháng | 4,8tr\nPT 1–1 (12 buổi) | 3,6tr\nYoga không giới hạn | 790K',
+    whyTitle: 'Vì sao chọn IronFit', why: 'Đo InBody miễn phí | Theo dõi tiến độ mỗi tháng\nGiáo án cá nhân | Phù hợp mục tiêu giảm mỡ, tăng cơ\nXông hơi & tủ đồ | Miễn phí cho hội viên\nBảo lưu linh hoạt | Tối đa 60 ngày',
+    promoTitle: 'KHAI TRƯƠNG CHI NHÁNH MỚI', promo: 'TẬP THỬ 7 NGÀY', promoNote: 'Miễn phí 7 ngày tập thử + 1 buổi PT định hướng. Mang brochure đến quầy lễ tân.',
+    phone: '0933 777 888', hours: '5:00 – 22:00 mỗi ngày', website: 'ironfit.vn', email: 'hoivien@ironfit.vn', address: '210 Cộng Hoà, P.12, Q. Tân Bình, TP.HCM',
+  },
+  travel: {
+    brand: 'BẢO AN TRAVEL', tagline: 'TOUR TRỌN GÓI 2027', title: 'Đi để thấy Việt Nam đẹp đến nhường nào', subtitle: 'Tour đoàn & gia đình · Khởi hành hằng tuần từ TP.HCM',
+    aboutTitle: 'Về Bảo An Travel', about: 'Hơn 10 năm tổ chức tour trong nước, Bảo An Travel lo trọn vé máy bay, khách sạn, hướng dẫn viên và bảo hiểm. Lịch trình thong thả, không ép mua sắm.',
+    stats: '10 năm | Kinh nghiệm\n40.000+ | Khách đã đi\n4.8★ | Đánh giá\n100% | Khởi hành đúng lịch',
+    galleryTitle: 'Điểm đến nổi bật', gallery: 'Phú Quốc · Đà Lạt · Hạ Long · Sa Pa · Côn Đảo · Quy Nhơn. Khách sạn 4 sao gần biển, ăn đặc sản địa phương.',
+    pricesTitle: 'Tour nổi bật', prices: 'Đà Lạt 3N2Đ | 2,49tr\nPhú Quốc 3N2Đ | 3,99tr\nQuy Nhơn 4N3Đ | 4,59tr\nHạ Long – Ninh Bình 4N3Đ | 6,9tr\nSa Pa – Fansipan 4N3Đ | 7,2tr\nCôn Đảo 2N1Đ | 4,2tr',
+    whyTitle: 'Vì sao chọn Bảo An', why: 'Giá trọn gói | Không phụ thu ẩn\nHướng dẫn viên tận tâm | Kinh nghiệm 5 năm trở lên\nLịch trình thong thả | Không ép mua sắm\nHỗ trợ 24/7 | Trong suốt chuyến đi',
+    phone: '1900 2468', hours: 'T2 – CN · 8:00 – 21:00', website: 'baoantravel.vn', email: 'tour@baoantravel.vn', address: '88 Nguyễn Thị Minh Khai, P. Võ Thị Sáu, Q.3, TP.HCM',
+  },
+  studio: {
+    brand: 'GIA KHÁNH WEDDING', tagline: 'CHỤP ẢNH CƯỚI · VÁY CƯỚI · TRANG ĐIỂM', title: 'Lưu giữ khoảnh khắc đẹp nhất đời bạn', subtitle: 'Concept riêng cho từng cặp đôi · Studio & ngoại cảnh',
+    aboutTitle: 'Về Gia Khánh Wedding', about: 'Đội ngũ nhiếp ảnh, trang điểm và stylist hơn 8 năm kinh nghiệm. Hơn 300 mẫu váy cưới thiết kế, phim trường 2.000m² và các gói ngoại cảnh Đà Lạt, Phú Quốc.',
+    stats: '8 năm | Kinh nghiệm\n3.000+ | Cặp đôi\n300+ | Mẫu váy cưới\n2.000m² | Phim trường',
+    pricesTitle: 'Gói chụp', prices: 'Gói phim trường | 6,9tr\nGói ngoại cảnh TP.HCM | 9,9tr\nGói Đà Lạt 2 ngày | 18,9tr\nGói Phú Quốc 2 ngày | 24,9tr\nThuê váy cưới ngày cưới | từ 3tr\nTrang điểm cô dâu | 2,5tr',
+    stepsTitle: 'Quy trình', steps: 'Tư vấn concept | Chọn phong cách, địa điểm\nThử váy & lịch chụp | Thử miễn phí không giới hạn\nNgày chụp | Trang điểm, stylist đi cùng\nChọn ảnh & chỉnh sửa | Duyệt online\nNhận album | Album, ảnh phóng, file gốc',
+    promoTitle: 'ĐẶT LỊCH THÁNG NÀY', promo: 'TẶNG ẢNH 60×90', promoNote: 'Tặng ảnh phóng 60×90 khung gỗ và video hậu trường cho gói từ 9,9tr.',
+    phone: '0977 246 810', hours: '9:00 – 21:00 mỗi ngày', website: 'giakhanhwedding.vn', email: 'booking@giakhanhwedding.vn', address: '156 Hồ Văn Huê, P.9, Q. Phú Nhuận, TP.HCM',
   },
 };
 export const BR_SAMPLES = SAMPLES;
@@ -333,6 +376,83 @@ function Art({ kind, x, y, w, h, p, gid }: { kind: string; x: number; y: number;
       </g>
     );
   }
+  if (kind === 'cafe') {
+    // ly cà phê có khói + hạt cà phê rơi
+    const cy = y + h * 0.58, cw = m * 0.42, ch = m * 0.34;
+    return (
+      <g>{grad}{bg}
+        <ellipse cx={cx} cy={cy + ch * 0.55} rx={cw * 0.95} ry={ch * 0.16} fill={light} opacity={0.18} />
+        <path d={`M${cx - cw / 2} ${cy - ch / 2}H${cx + cw / 2}L${cx + cw * 0.4} ${cy + ch / 2}Q${cx} ${cy + ch * 0.62} ${cx - cw * 0.4} ${cy + ch / 2}Z`} fill={light} opacity={0.92} />
+        <path d={`M${cx + cw * 0.46} ${cy - ch * 0.25}a${cw * 0.18} ${cw * 0.18} 0 1 1 ${-cw * 0.05} ${ch * 0.45}`} fill="none" stroke={light} strokeWidth={m * 0.03} opacity={0.92} />
+        <rect x={cx - cw / 2} y={cy - ch / 2} width={cw} height={ch * 0.12} fill={p.accent2} />
+        {[-0.18, 0, 0.18].map((dx, i) => <path key={i} d={`M${cx + dx * cw} ${cy - ch * 0.62}q${cw * 0.1} ${-ch * 0.2} 0 ${-ch * 0.4}t0 ${-ch * 0.4}`} fill="none" stroke={light} strokeWidth={m * 0.012} strokeLinecap="round" opacity={0.6} />)}
+        {[[0.15, 0.2, 20], [0.82, 0.24, -30], [0.12, 0.72, 50], [0.86, 0.7, -10], [0.24, 0.42, 70]].map(([fx, fy, rot], i) => (
+          <g key={i} transform={`rotate(${rot} ${x + w * fx} ${y + h * fy})`}>
+            <ellipse cx={x + w * fx} cy={y + h * fy} rx={m * 0.045} ry={m * 0.032} fill={p.accent2} opacity={0.85} />
+            <path d={`M${x + w * fx - m * 0.04} ${y + h * fy}q${m * 0.04} ${m * 0.012} ${m * 0.08} 0`} stroke={p.deep} strokeWidth={m * 0.006} fill="none" />
+          </g>
+        ))}
+      </g>
+    );
+  }
+  if (kind === 'gym') {
+    // tạ đơn chéo + vòng năng lượng
+    const L = m * 0.62, t = m * 0.05;
+    const bell = (rot: number) => (
+      <g transform={`rotate(${rot} ${cx} ${y + h * 0.5})`}>
+        <rect x={cx - L / 2} y={y + h * 0.5 - t / 2} width={L} height={t} rx={t / 2} fill={light} opacity={0.9} />
+        {[-1, 1].map((sd) => <g key={sd}>
+          <rect x={cx + sd * L * 0.36 - t * 0.9} y={y + h * 0.5 - t * 2.6} width={t * 1.8} height={t * 5.2} rx={t * 0.4} fill={p.accent2} />
+          <rect x={cx + sd * L * 0.46 - t * 0.7} y={y + h * 0.5 - t * 1.9} width={t * 1.4} height={t * 3.8} rx={t * 0.4} fill={light} opacity={0.85} />
+        </g>)}
+      </g>
+    );
+    return (
+      <g>{grad}{bg}
+        <circle cx={cx} cy={y + h * 0.5} r={m * 0.4} fill="none" stroke={light} strokeWidth={m * 0.012} opacity={0.25} />
+        <circle cx={cx} cy={y + h * 0.5} r={m * 0.32} fill={light} opacity={0.08} />
+        {bell(-28)}{bell(28)}
+        {[[0.14, 0.2], [0.86, 0.22], [0.16, 0.82], [0.84, 0.8]].map(([fx, fy], i) => <path key={i} d={`M${x + w * fx} ${y + h * fy - m * 0.04}l${m * 0.02} ${m * 0.03}l-${m * 0.03} 0l${m * 0.02} ${m * 0.05}`} stroke={p.accent2} strokeWidth={m * 0.01} fill="none" strokeLinejoin="round" />)}
+      </g>
+    );
+  }
+  if (kind === 'travel') {
+    // núi + mặt trời + biển + máy bay
+    const base = y + h * 0.72;
+    return (
+      <g>{grad}{bg}
+        <circle cx={x + w * 0.72} cy={y + h * 0.3} r={m * 0.12} fill={p.accent2} />
+        <path d={`M${x} ${base}L${x + w * 0.28} ${y + h * 0.36}L${x + w * 0.46} ${y + h * 0.56}L${x + w * 0.62} ${y + h * 0.42}L${x + w} ${base}Z`} fill={light} opacity={0.22} />
+        <path d={`M${x} ${base}L${x + w * 0.2} ${y + h * 0.5}L${x + w * 0.36} ${y + h * 0.62}L${x + w * 0.5} ${y + h * 0.52}L${x + w * 0.78} ${base}Z`} fill={light} opacity={0.35} />
+        <path d={`M${x + w * 0.28} ${y + h * 0.36}l${-w * 0.04} ${h * 0.05}l${w * 0.03} ${-h * 0.01}l${w * 0.03} ${h * 0.02}Z`} fill={light} opacity={0.9} />
+        <rect x={x} y={base} width={w} height={y + h - base} fill={p.deep} />
+        {[0, 1, 2].map((i) => <path key={i} d={`M${x} ${base + h * (0.05 + i * 0.06)}q${w * 0.08} ${-h * 0.025} ${w * 0.16} 0t${w * 0.16} 0t${w * 0.16} 0t${w * 0.16} 0t${w * 0.16} 0t${w * 0.16} 0`} stroke={light} strokeWidth={m * 0.006} fill="none" opacity={0.5 - i * 0.12} />)}
+        <g transform={`translate(${x + w * 0.24} ${y + h * 0.18}) rotate(-14)`}>
+          <path d={`M0 0L${m * 0.16} 0L${m * 0.2} ${-m * 0.012}L${m * 0.16} ${-m * 0.024}L0 ${-m * 0.024}Z`} fill={light} />
+          <path d={`M${m * 0.07} ${-m * 0.012}L${m * 0.04} ${m * 0.06}L${m * 0.07} ${m * 0.06}L${m * 0.12} ${-m * 0.012}Z`} fill={light} opacity={0.9} />
+          <path d={`M${m * 0.01} ${-m * 0.012}L${-m * 0.005} ${-m * 0.05}L${m * 0.02} ${-m * 0.05}L${m * 0.04} ${-m * 0.012}Z`} fill={light} opacity={0.9} />
+        </g>
+        <path d={`M${x + w * 0.06} ${y + h * 0.24}q${w * 0.08} ${-h * 0.05} ${w * 0.17} ${-h * 0.05}`} stroke={light} strokeWidth={m * 0.006} strokeDasharray={`${m * 0.02} ${m * 0.015}`} fill="none" opacity={0.6} />
+      </g>
+    );
+  }
+  if (kind === 'studio') {
+    // máy ảnh + 2 nhẫn cưới + trái tim
+    const cy = y + h * 0.5, bw = m * 0.5, bh = m * 0.32;
+    return (
+      <g>{grad}{bg}
+        <circle cx={cx} cy={cy} r={m * 0.4} fill={light} opacity={0.08} />
+        <rect x={cx - bw / 2} y={cy - bh / 2} width={bw} height={bh} rx={m * 0.04} fill={light} opacity={0.92} />
+        <rect x={cx - bw * 0.22} y={cy - bh / 2 - m * 0.05} width={bw * 0.24} height={m * 0.06} rx={m * 0.015} fill={light} opacity={0.92} />
+        <circle cx={cx} cy={cy + bh * 0.04} r={bh * 0.36} fill={p.deep} />
+        <circle cx={cx} cy={cy + bh * 0.04} r={bh * 0.24} fill={p.accent} />
+        <circle cx={cx - bh * 0.08} cy={cy - bh * 0.06} r={bh * 0.07} fill={light} opacity={0.7} />
+        <circle cx={cx + bw * 0.38} cy={cy - bh * 0.3} r={m * 0.018} fill={p.accent2} />
+        {[[-0.62, 0.62], [-0.5, 0.66]].map(([dx, dy], i) => <circle key={i} cx={cx + dx * m * 0.5} cy={y + h * dy} r={m * 0.06} fill="none" stroke={p.accent2} strokeWidth={m * 0.014} />)}
+        <path d={`M${x + w * 0.78} ${y + h * 0.3}c${-m * 0.04} ${-m * 0.05} ${-m * 0.1} 0 ${-m * 0.05} ${m * 0.05}l${m * 0.05} ${m * 0.05}l${m * 0.05} ${-m * 0.05}c${m * 0.05} ${-m * 0.05} ${-m * 0.01} ${-m * 0.1} ${-m * 0.05} ${-m * 0.05}Z`} fill={p.accent2} />
+      </g>
+    );
+  }
   if (kind === 'realestate') {
     const base = y + h * 0.78;
     const towers = [[0.12, 0.42, 0.16], [0.3, 0.6, 0.15], [0.5, 0.72, 0.17], [0.7, 0.52, 0.15], [0.86, 0.34, 0.12]];
@@ -374,7 +494,7 @@ function Art({ kind, x, y, w, h, p, gid }: { kind: string; x: number; y: number;
   );
 }
 
-const CTA: Record<string, string> = { restaurant: 'ĐẶT BÀN · ĐẶT TIỆC', realestate: 'HOTLINE BÁN HÀNG', school: 'ĐĂNG KÝ HỌC THỬ MIỄN PHÍ', clinic: 'ĐẶT LỊCH KHÁM', spa: 'ĐẶT LỊCH NGAY' };
+const CTA: Record<string, string> = { cafe: 'ĐẶT CHỖ · GIAO TẬN NƠI', gym: 'ĐĂNG KÝ TẬP THỬ', travel: 'ĐẶT TOUR NGAY', studio: 'ĐẶT LỊCH TƯ VẤN', restaurant: 'ĐẶT BÀN · ĐẶT TIỆC', realestate: 'HOTLINE BÁN HÀNG', school: 'ĐĂNG KÝ HỌC THỬ MIỄN PHÍ', clinic: 'ĐẶT LỊCH KHÁM', spa: 'ĐẶT LỊCH NGAY' };
 
 // ---------- SVG 1 mặt brochure ----------
 export function BrochureSvg({ spec, data, side, bleed = false, guides = false, photo1, photo2, style }: {
@@ -468,6 +588,47 @@ export function BrochureSvg({ spec, data, side, bleed = false, guides = false, p
             <path d={rr(cx, top, bw, pillH, pillH / 2)} fill={p.paper} />
             <g>{block({ text: brand, x: cx + bw / 2, y: top + pillH * 0.2, maxW: bw - 56, size: 32, ts: { ...D, ls: 1 }, fill: p.accent, maxLines: 1, anchor: 'middle' }).el}</g>
             <rect x={cx} y={ph + 30} width={90} height={10} rx={5} fill={p.accent2} />
+            {r.el}
+          </>
+        );
+      }
+      if (L.cover === 'split') {
+        // nửa trên tranh/ảnh tràn lề, nửa dưới khối màu nhấn chứa tiêu đề
+        const ph = H * 0.5, on = onColor(p.accent, p);
+        const r = fitV(bottom - ph - 150, (k) => {
+          let y = ph + 150;
+          const t2 = block({ text: data.title, x: cx, y, maxW: cw, size: 100 * k, ts: D, fill: on, maxLines: 4, lh: 1.06 }); y += t2.h + 22 * k;
+          const t3 = block({ text: data.subtitle, x: cx, y, maxW: cw, size: 34 * k, ts: B6, fill: on, maxLines: 3, lh: 1.35, opacity: 0.88 }); y += t3.h;
+          return { el: <>{t2.el}{t3.el}</>, h: y - ph - 150 };
+        });
+        return (
+          <>
+            {bgRect(x, w, p.accent)}
+            {slot(x, -b, w + b, ph + b, `M${x} ${-b}H${x + w + b}V${ph}H${x}Z`, photo1)}
+            <rect x={x} y={ph - 6} width={w + b} height={12} fill={p.accent2} />
+            {block({ text: brand, x: cx, y: ph + 46, maxW: cw, size: 34, ts: { ...D, ls: 2 }, fill: p.accent2, maxLines: 1 }).el}
+            {block({ text: data.tagline, x: cx, y: ph + 96, maxW: cw, size: 22, ts: { ...B8, ls: 3 }, fill: on, upper: true, maxLines: 1, opacity: 0.8 }).el}
+            {r.el}
+          </>
+        );
+      }
+      if (L.cover === 'centered') {
+        // nền đậm, ô tranh bo góc ở giữa, chữ căn giữa
+        const bg = p.deep, on = onColor(bg, p);
+        const wy = top + 150, wh = H * 0.38;
+        const r = fitV(bottom - (wy + wh + 70) - 10, (k) => {
+          let y = wy + wh + 70;
+          const t2 = block({ text: data.title, x: x + w / 2, y, maxW: cw - 10, size: 86 * k, ts: D, fill: on, maxLines: 3, lh: 1.08, anchor: 'middle' }); y += t2.h + 20 * k;
+          const t3 = block({ text: data.subtitle, x: x + w / 2, y, maxW: cw - 30, size: 30 * k, ts: B6, fill: on, maxLines: 3, lh: 1.35, anchor: 'middle', opacity: 0.85 }); y += t3.h;
+          return { el: <>{t2.el}{t3.el}</>, h: y - (wy + wh + 70) };
+        });
+        return (
+          <>
+            {bgRect(x, w, bg)}
+            {block({ text: brand, x: x + w / 2, y: top + 10, maxW: cw, size: 40, ts: { ...D, ls: 3 }, fill: p.accent2, maxLines: 1, anchor: 'middle' }).el}
+            {block({ text: data.tagline, x: x + w / 2, y: top + 74, maxW: cw, size: 22, ts: { ...B8, ls: 3 }, fill: on, upper: true, maxLines: 1, anchor: 'middle', opacity: 0.75 }).el}
+            <path d={rr(cx - 14, wy - 14, cw + 28, wh + 28, 52)} fill="none" stroke={p.accent2} strokeWidth={4} />
+            {slot(cx, wy, cw, wh, rr(cx, wy, cw, wh, 40), photo1)}
             {r.el}
           </>
         );

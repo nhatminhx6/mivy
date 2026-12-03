@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: DSSpec = { layout: 'race', material: 'du', fabric: 'den', inks: 'neon', font: 'oswald', size: '35x45', method: 'screen', nInk: 3, back: false };
 const MAT_ORDER: Record<DSMaterial, string> = { du: 'Túi rút vải dù in lụa', canvas: 'Túi rút canvas', nonwoven: 'Túi rút vải không dệt' };
 
@@ -87,6 +88,7 @@ export default function DrawstringPage() {
     if (!dirty) setData(defaultDSData(t.spec.layout));
     else if (changed) setData((d) => switchLayoutData(d, spec.layout, t.spec.layout));
   };
+  useMauDeepLink(DS_TEMPLATES, pickTemplate);
   const slug = slugify(`tui-rut-${data.brand || ''}`, 'tui-rut');
   const svgOf = (r: RefObject<HTMLDivElement | null>, sel = 'svg') => r.current?.querySelector(sel) as SVGSVGElement | null;
 

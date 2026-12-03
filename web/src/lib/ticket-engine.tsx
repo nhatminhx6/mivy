@@ -172,6 +172,18 @@ export const TK_TEMPLATES: TKTemplate[] = [
   T('cinema-stage', 'Chiếu phim · đêm', 'cinema', 'stage', 'gold', 'oswald', 'c'),
   T('entry-retro', 'Vé cổng · cổ điển', 'entry', 'retro', 'teal', 'baloo', 'std'),
   T('entry-clean', 'Vé cổng · tối giản', 'entry', 'clean', 'forest', 'oswald', 'std'),
+  T('concert-blocks', 'Ca nhạc · khối đỏ', 'concert', 'blocks', 'red', 'bungee', 'vip'),
+  T('concert-deco', 'Ca nhạc · đêm vàng', 'concert', 'deco', 'gold', 'oswald', 'vip', true),
+  T('fair-retro', 'Hội chợ · kem cổ điển', 'fair', 'retro', 'cream', 'baloo', 'std'),
+  T('fair-stage', 'Hội chợ · hoàng hôn', 'fair', 'stage', 'sunset', 'montserrat', 'early'),
+  T('gala-stage', 'Gala · sân khấu neon', 'gala', 'stage', 'neon', 'playfair', 'guest', true),
+  T('gala-clean', 'Gala · kem thanh lịch', 'gala', 'clean', 'cream', 'playfair', 'guest'),
+  T('seminar-deco', 'Hội thảo · đen vàng', 'seminar', 'deco', 'gold', 'montserrat', 'vip', true),
+  T('seminar-confetti', 'Hội thảo · ngọc', 'seminar', 'confetti', 'teal', 'montserrat', 'early'),
+  T('cinema-blocks', 'Chiếu phim · khối xanh', 'cinema', 'blocks', 'blue', 'oswald', 'a'),
+  T('cinema-confetti', 'Chiếu phim · hoàng hôn', 'cinema', 'confetti', 'sunset', 'bungee', 'b'),
+  T('entry-stage', 'Vé cổng · neon', 'entry', 'stage', 'neon', 'oswald', 'std'),
+  T('entry-blocks', 'Vé cổng · đỏ', 'entry', 'blocks', 'red', 'baloo', 'std'),
 ];
 
 // ---------- số vé · QR · ghế ----------

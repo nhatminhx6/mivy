@@ -259,6 +259,20 @@ export const FAN_TEMPLATES: FanTemplate[] = [
   T('realty', 'square', 'integrated', 'blackyellow', 'oswald'),
   T('sport', 'round', 'integrated', 'redyellow', 'oswald'),
   T('sport', 'fold', 'stick', 'redyellow', 'bungee'),
+  T('school', 'square', 'stick', 'teal', 'montserrat'),
+  T('school', 'round', 'stick', 'purple', 'baloo'),
+  T('opening', 'square', 'integrated', 'blackyellow', 'oswald'),
+  T('opening', 'heart', 'integrated', 'pink', 'playfair'),
+  T('campaign', 'heart', 'integrated', 'teal', 'bvp'),
+  T('campaign', 'fold', 'stick', 'sky', 'montserrat'),
+  T('music', 'round', 'integrated', 'neon', 'bungee'),
+  T('music', 'fold', 'stick', 'purple', 'oswald'),
+  T('clinic', 'heart', 'integrated', 'pink', 'bvp'),
+  T('clinic', 'fold', 'stick', 'teal', 'montserrat'),
+  T('realty', 'round', 'stick', 'red', 'playfair'),
+  T('realty', 'square', 'stick', 'navygold', 'montserrat'),
+  T('sport', 'square', 'integrated', 'blackyellow', 'oswald'),
+  T('sport', 'heart', 'integrated', 'red', 'bungee'),
 ];
 export const defaultFanSpec = (): FanSpec => ({ ...FAN_TEMPLATES[0].spec });
 

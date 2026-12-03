@@ -16,6 +16,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 // ảnh khách → dataURL thu nhỏ (chỉ nằm trên máy; dataURL để nhúng thẳng vào SVG/3D/file in)
 async function toDataUrl(file: Blob, maxSide: number, png = false): Promise<string> {
   const bmp = await createImageBitmap(file);
@@ -51,6 +52,7 @@ export default function MugPage() {
     if (t.spec.layout !== spec.layout) setData((d) => (dirty ? switchMugData(d, spec.layout, t.spec.layout) : defaultMugData(t.spec.layout)));
     set(t.spec);
   };
+  useMauDeepLink(MUG_TEMPLATES, pickTemplate);
   const slug = slugify(`ly-su-${data.name || data.brand || data.title || ''}`, 'ly-su');
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;
 

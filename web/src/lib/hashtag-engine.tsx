@@ -13,6 +13,8 @@ export interface HtSpec { tpl: string; texts: string[]; palette: string; fontSet
 export const HT_OCCASIONS = [
   { id: '2011', name: '20/11' }, { id: 'bday', name: 'Sinh nhật' }, { id: 'wedding', name: 'Đám cưới' },
   { id: 'grad', name: 'Tốt nghiệp' }, { id: 'open', name: 'Khai trương' }, { id: 'tet', name: 'Tết' },
+  { id: 'baby', name: 'Đầy tháng · thôi nôi' }, { id: 'love', name: 'Valentine · kỷ niệm' }, { id: 'women', name: '8/3 · 20/10' },
+  { id: 'season', name: 'Trung thu · Noel' }, { id: 'company', name: 'Công ty · team' },
 ];
 export const HT_PALETTES = [
   { id: 'red', name: 'Đỏ – đen', a: '#D7263D', b: '#1F2329' },
@@ -20,6 +22,10 @@ export const HT_PALETTES = [
   { id: 'gold', name: 'Vàng đồng', a: '#B8862B', b: '#2A2118' },
   { id: 'navy', name: 'Xanh navy', a: '#2457C5', b: '#14213D' },
   { id: 'purple', name: 'Tím', a: '#7446D6', b: '#24183D' },
+  { id: 'sky', name: 'Xanh baby', a: '#3B9BE8', b: '#1D3557' },
+  { id: 'orange', name: 'Cam', a: '#F07B12', b: '#2B1D10' },
+  { id: 'teal', name: 'Xanh ngọc', a: '#0F9488', b: '#123B37' },
+  { id: 'blackgold', name: 'Đen – vàng', a: '#C9A13B', b: '#141414' },
 ];
 export const HT_FONTSETS = [
   { id: 'f1', name: 'Bay bổng', script: 'greatvibes', bold: 'montserrat' },
@@ -27,7 +33,7 @@ export const HT_FONTSETS = [
   { id: 'f3', name: 'Vui tươi', script: 'lobster', bold: 'bungee' },
   { id: 'f4', name: 'Sang trọng', script: 'alexbrush', bold: 'playfair' },
 ];
-export const HT_DECOS = ['red_heart', 'sparkles', 'birthday_cake', 'party_popper', 'ring', 'trophy', 'glowing_star', 'wrapped_gift', 'crown'];
+export const HT_DECOS = ['red_heart', 'sparkles', 'birthday_cake', 'party_popper', 'ring', 'trophy', 'glowing_star', 'wrapped_gift', 'crown', 'teddy_bear', 'rocket', 'gem_stone', 'dress', 'camera', 'thumbs_up'];
 export const HT_SIZES = [300, 400, 500, 600, 800]; // chiều ngang (mm)
 export const HT_ROLE_LABEL: Record<HtRole, string> = { script: 'chữ bay', bold: 'chữ đậm', small: 'dòng nhỏ' };
 
@@ -56,6 +62,46 @@ export const HT_TEMPLATES: HtTemplate[] = [
     { t: 'Khai trương', role: 'script', c: 'b', s: 0.85 }, { t: 'Hồng phát', role: 'bold', c: 'a', s: 1.15 }] },
   { id: 'tet', occasion: 'tet', name: 'Chúc mừng năm mới', deco: 'sparkles', decoPos: 'both', palette: 'red', fontSet: 'f2', lines: [
     { t: 'Chúc mừng', role: 'script', c: 'b', s: 0.8 }, { t: 'Năm mới 2027', role: 'bold', c: 'a' }, { t: 'An khang thịnh vượng', role: 'small', c: 'b', s: 0.5 }] },
+  // ---- đầy tháng · thôi nôi
+  { id: 'day-thang', occasion: 'baby', name: 'Mừng đầy tháng', deco: 'teddy_bear', decoPos: 'right', palette: 'sky', fontSet: 'f2', lines: [
+    { t: 'Mừng', role: 'script', c: 'b', s: 0.75 }, { t: 'Đầy Tháng', role: 'bold', c: 'a', s: 1.1 }, { t: 'Bé Gia Khánh', role: 'small', c: 'b', s: 0.5 }] },
+  { id: 'thoi-noi', occasion: 'baby', name: 'Thôi nôi', deco: 'birthday_cake', decoPos: 'both', palette: 'pink', fontSet: 'f2', lines: [
+    { t: 'Thôi Nôi', role: 'script', c: 'a', s: 1.2 }, { t: 'Bé Thu An · 1 tuổi', role: 'bold', c: 'b', s: 0.55 }] },
+  { id: 'baby-hello', occasion: 'baby', name: 'Hello Baby', deco: 'sparkles', decoPos: 'right', palette: 'sky', fontSet: 'f3', lines: [
+    { t: 'Hello', role: 'script', c: 'b', s: 0.85 }, { t: 'BABY', role: 'bold', c: 'a', s: 1.25 }] },
+  // ---- cưới mở rộng
+  { id: 'bride-to-be', occasion: 'wedding', name: 'Bride to be', deco: 'ring', decoPos: 'right', palette: 'pink', fontSet: 'f4', lines: [
+    { t: 'Bride', role: 'script', c: 'a', s: 1.2 }, { t: 'TO BE', role: 'bold', c: 'b', s: 0.6 }] },
+  { id: 'vu-quy', occasion: 'wedding', name: 'Lễ Vu Quy', deco: 'red_heart', decoPos: 'both', palette: 'red', fontSet: 'f4', lines: [
+    { t: 'Lễ Vu Quy', role: 'script', c: 'a', s: 1.15 }, { t: 'Thu Hà & Quốc Bảo', role: 'small', c: 'b', s: 0.5 }] },
+  { id: 'happy-wedding', occasion: 'wedding', name: 'Happy Wedding', deco: 'sparkles', decoPos: 'both', palette: 'blackgold', fontSet: 'f1', lines: [
+    { t: 'Happy', role: 'script', c: 'b', s: 0.85 }, { t: 'WEDDING', role: 'bold', c: 'a', s: 1.1 }] },
+  // ---- valentine · kỷ niệm
+  { id: 'anniversary', occasion: 'love', name: 'Kỷ niệm ngày cưới', deco: 'red_heart', decoPos: 'right', palette: 'red', fontSet: 'f4', lines: [
+    { t: 'Happy', role: 'script', c: 'b', s: 0.8 }, { t: 'Anniversary', role: 'script', c: 'a', s: 1.15 }, { t: '10 năm bên nhau', role: 'small', c: 'b', s: 0.5 }] },
+  { id: 'valentine', occasion: 'love', name: 'Valentine', deco: 'red_heart', decoPos: 'both', palette: 'pink', fontSet: 'f1', lines: [
+    { t: 'Happy', role: 'script', c: 'b', s: 0.8 }, { t: 'Valentine', role: 'script', c: 'a', s: 1.2 }] },
+  { id: 'love-you', occasion: 'love', name: 'Love you', deco: 'gem_stone', decoPos: 'right', palette: 'purple', fontSet: 'f3', lines: [
+    { t: 'Love you', role: 'script', c: 'a', s: 1.1 }, { t: 'TO THE MOON', role: 'bold', c: 'b', s: 0.55 }] },
+  // ---- 8/3 · 20/10
+  { id: '8-3', occasion: 'women', name: 'Quốc tế Phụ nữ', deco: 'dress', decoPos: 'right', palette: 'pink', fontSet: 'f2', lines: [
+    { t: 'Happy', role: 'script', c: 'b', s: 0.8 }, { t: 'Women’s Day', role: 'script', c: 'a', s: 1.1 }, { t: '8 · 3', role: 'bold', c: 'b', s: 0.6 }] },
+  { id: '20-10', occasion: 'women', name: 'Phụ nữ Việt Nam', deco: 'red_heart', decoPos: 'both', palette: 'purple', fontSet: 'f1', lines: [
+    { t: 'Mừng ngày', role: 'script', c: 'b', s: 0.75 }, { t: 'Phụ nữ Việt Nam', role: 'script', c: 'a', s: 1.05 }, { t: '20 · 10', role: 'bold', c: 'b', s: 0.55 }] },
+  // ---- trung thu · noel
+  { id: 'trung-thu', occasion: 'season', name: 'Trung thu', deco: 'glowing_star', decoPos: 'both', palette: 'orange', fontSet: 'f2', lines: [
+    { t: 'Vui Tết', role: 'script', c: 'b', s: 0.8 }, { t: 'Trung Thu', role: 'bold', c: 'a', s: 1.15 }] },
+  { id: 'noel', occasion: 'season', name: 'Merry Christmas', deco: 'wrapped_gift', decoPos: 'both', palette: 'red', fontSet: 'f1', lines: [
+    { t: 'Merry', role: 'script', c: 'b', s: 0.85 }, { t: 'Christmas', role: 'script', c: 'a', s: 1.2 }] },
+  // ---- công ty · team
+  { id: 'year-end', occasion: 'company', name: 'Year End Party', deco: 'party_popper', decoPos: 'both', palette: 'blackgold', fontSet: 'f3', lines: [
+    { t: 'Year End', role: 'script', c: 'a', s: 1.05 }, { t: 'PARTY 2026', role: 'bold', c: 'b', s: 0.75 }] },
+  { id: 'team-building', occasion: 'company', name: 'Team building', deco: 'rocket', decoPos: 'right', palette: 'teal', fontSet: 'f3', lines: [
+    { t: 'Team', role: 'script', c: 'b', s: 0.85 }, { t: 'BUILDING', role: 'bold', c: 'a', s: 1.1 }, { t: 'Đoàn kết · Bứt phá', role: 'small', c: 'b', s: 0.5 }] },
+  { id: 'sn-cong-ty', occasion: 'company', name: 'Sinh nhật công ty', deco: 'trophy', decoPos: 'right', palette: 'navy', fontSet: 'f4', lines: [
+    { t: 'Happy', role: 'script', c: 'b', s: 0.8 }, { t: '10th Anniversary', role: 'bold', c: 'a', s: 0.85 }, { t: 'Cảm ơn hành trình cùng nhau', role: 'small', c: 'b', s: 0.5 }] },
+  { id: 'khai-truong-2', occasion: 'open', name: 'Grand Opening', deco: 'sparkles', decoPos: 'both', palette: 'blackgold', fontSet: 'f4', lines: [
+    { t: 'Grand', role: 'script', c: 'b', s: 0.85 }, { t: 'OPENING', role: 'bold', c: 'a', s: 1.1 }] },
 ];
 export const htTpl = (id: string) => HT_TEMPLATES.find((t) => t.id === id) || HT_TEMPLATES[0];
 export const htSpecFrom = (t: HtTemplate, widthMm = 500): HtSpec => ({ tpl: t.id, texts: t.lines.map((l) => l.t), palette: t.palette, fontSet: t.fontSet, deco: t.deco, widthMm });

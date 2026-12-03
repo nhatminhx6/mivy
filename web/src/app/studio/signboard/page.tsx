@@ -19,11 +19,13 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const ARROWS: SBArrow[] = ['trái', 'phải', 'lên', 'xuống'];
 const enc = new TextEncoder();
 
 export default function SignboardPage() {
   const ready = useSBFonts();
+  const [group, setGroup] = useState('Tất cả');
   const [spec, setSpec] = useState<SBSpec>(defaultSBSpec());
   const [data, setData] = useState<SBData>({});
   const [busy, setBusy] = useState('');
@@ -44,6 +46,7 @@ export default function SignboardPage() {
   const setList = spec.set.includes(spec.sign) ? spec.set : [spec.sign, ...spec.set];
   const edit = (k: keyof SBEdit, v: string) => setData((d) => ({ ...d, [spec.sign]: { ...(d[spec.sign] || {}), [k]: v } }));
   const pick = (id: string) => set({ sign: id, set: spec.set.includes(id) ? spec.set : [...spec.set, id] });
+  useMauDeepLink(SB_TEMPLATES, (t) => setSpec((s) => ({ ...s, ...t.spec, set: s.set.includes(t.spec.sign) ? s.set : [...s.set, t.spec.sign] })));
   const toggleSet = (id: string) => setSpec((s) => {
     const has = s.set.includes(id);
     if (has && s.set.length <= 1) return s;
@@ -145,8 +148,14 @@ export default function SignboardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${SB_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="sb-groups">
+                {['Tất cả', ...Array.from(new Set(SB_STYLES.map((x) => x.group)))].map((gname) => (
+                  <button key={gname} type="button" onClick={() => setGroup(gname)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${group === gname ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{gname}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {SB_TEMPLATES.map((t) => {
+                {SB_TEMPLATES.filter((t) => group === 'Tất cả' || SB_STYLES.find((x) => x.id === t.spec.style)?.group === group).map((t) => {
                   const on = spec.style === t.spec.style && spec.sign === t.spec.sign && spec.size === t.spec.size && spec.material === t.spec.material;
                   const ts = sbSize(t.spec.size);
                   return (

@@ -47,6 +47,10 @@ export const ST_PALETTES: StPalette[] = [
   { id: 'purple', name: 'Tím mỹ phẩm', bg: '#6A1B9A', bg2: '#4C1170', accent: '#F9C9DD', onBg: '#FFFFFF', onAccent: '#5A1585', ink: '#2A0F3A', price: '#7B1FA2' },
   { id: 'blue', name: 'Xanh điện máy', bg: '#0D4FB3', bg2: '#083A86', accent: '#FFD400', onBg: '#FFFFFF', onAccent: '#0D3A80', ink: '#0B1C36', price: '#0D4FB3' },
   { id: 'orange', name: 'Cam năng động', bg: '#FF6A00', bg2: '#E05300', accent: '#FFFFFF', onBg: '#FFFFFF', onAccent: '#E05300', ink: '#2A1406', price: '#E85A00' },
+  { id: 'chalk', name: 'Bảng phấn', bg: '#24332C', bg2: '#17211C', accent: '#FFE066', onBg: '#F4F1E8', onAccent: '#24332C', ink: '#24332C', price: '#2F4A3E' },
+  { id: 'kraft', name: 'Giấy kraft', bg: '#C9A273', bg2: '#8A6438', accent: '#B3261E', onBg: '#2B1D12', onAccent: '#FFFFFF', ink: '#2B1D12', price: '#B3261E' },
+  { id: 'retro', name: 'Retro kem', bg: '#FFF1D6', bg2: '#F3C969', accent: '#E0412B', onBg: '#1F2A44', onAccent: '#FFFFFF', ink: '#1F2A44', price: '#E0412B' },
+  { id: 'tile', name: 'Gạch bông', bg: '#F7F3EA', bg2: '#C9A13B', accent: '#1F4E8C', onBg: '#1A2B45', onAccent: '#FFFFFF', ink: '#1A2B45', price: '#1F4E8C' },
   { id: 'black', name: 'Đen vàng cao cấp', bg: '#151515', bg2: '#000000', accent: '#F5C542', onBg: '#FFFFFF', onAccent: '#151515', ink: '#151515', price: '#151515' },
 ];
 export const stPalette = (id: string) => ST_PALETTES.find((p) => p.id === id) || ST_PALETTES[0];
@@ -57,6 +61,8 @@ export const ST_FONTS: StFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700, ls: 0.01 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
 ];
 export const stFont = (id: string) => ST_FONTS.find((f) => f.id === id) || ST_FONTS[0];
 
@@ -108,13 +114,20 @@ export const ST_SAMPLES: Record<Industry, StData> = {
 };
 
 // ---------- spec + mẫu ----------
-export type Deco = 'rays' | 'dots' | 'stripes' | 'confetti';
+export type Deco = 'rays' | 'dots' | 'stripes' | 'confetti' | 'chalk' | 'kraft' | 'retro' | 'tile';
 export interface StSpec {
   kind: StKind; wob: WobShape; dan: DanShape; tag: TagSize;
   palette: string; font: string; industry: Industry; deco: Deco; focus: 'value' | 'word';
 }
 export const defaultStSpec: StSpec = { kind: 'wobbler', wob: 'burst', dan: 'burst', tag: 't60', palette: 'red', font: 'montserrat', industry: 'grocery', deco: 'rays', focus: 'value' };
 export interface StTemplate { id: string; name: string; spec: Partial<StSpec> & { kind: StKind; industry: Industry } }
+export const SHT_STYLES: { id: string; name: string; palettes: string[] }[] = [
+  { id: 'sale', name: 'Siêu thị · sale', palettes: ['red', 'yellow', 'green', 'pink', 'purple', 'blue', 'orange', 'black'] },
+  { id: 'chalk', name: 'Bảng phấn', palettes: ['chalk'] },
+  { id: 'kraft', name: 'Kraft tự nhiên', palettes: ['kraft'] },
+  { id: 'retro', name: 'Retro', palettes: ['retro'] },
+  { id: 'tile', name: 'Gạch bông', palettes: ['tile'] },
+];
 export const ST_TEMPLATES: StTemplate[] = [
   { id: 'wob-sale', name: 'Wobbler SALE nổ', spec: { kind: 'wobbler', wob: 'burst', palette: 'red', industry: 'grocery', deco: 'rays', focus: 'value', font: 'montserrat' } },
   { id: 'wob-arrow', name: 'Wobbler mũi tên giá sốc', spec: { kind: 'wobbler', wob: 'arrow', palette: 'yellow', industry: 'grocery', deco: 'stripes', focus: 'value', font: 'oswald' } },
@@ -129,6 +142,32 @@ export const ST_TEMPLATES: StTemplate[] = [
   { id: 'dan-sale', name: 'Bảng treo siêu sale', spec: { kind: 'dangler', dan: 'burst', palette: 'red', industry: 'grocery', deco: 'rays', focus: 'value', font: 'montserrat' } },
   { id: 'dan-baby', name: 'Bảng treo tròn mẹ bé', spec: { kind: 'dangler', dan: 'circle', palette: 'pink', industry: 'baby', deco: 'confetti', focus: 'word', font: 'baloo' } },
   { id: 'dan-elec', name: 'Bảng treo điện máy', spec: { kind: 'dangler', dan: 'rect', palette: 'blue', industry: 'electronics', deco: 'stripes', focus: 'value', font: 'oswald' } },
+  { id: 'wob-elec', name: 'Wobbler mũi tên điện máy', spec: { kind: 'wobbler', wob: 'arrow', palette: 'blue', industry: 'electronics', deco: 'stripes', focus: 'value', font: 'oswald' } },
+  { id: 'wob-orange', name: 'Wobbler nổ cam', spec: { kind: 'wobbler', wob: 'burst', palette: 'orange', industry: 'grocery', deco: 'rays', focus: 'word', font: 'baloo' } },
+  { id: 'wob-black', name: 'Wobbler tròn đen sang', spec: { kind: 'wobbler', wob: 'circle100', palette: 'black', industry: 'beauty', deco: 'dots', focus: 'value', font: 'montserrat' } },
+  { id: 'wob-pharma-bubble', name: 'Wobbler bong bóng nhà thuốc', spec: { kind: 'wobbler', wob: 'bubble', palette: 'green', industry: 'pharmacy', deco: 'dots', focus: 'word', font: 'bvp' } },
+  { id: 'strip-baby', name: 'Shelf strip mẹ bé', spec: { kind: 'strip', palette: 'pink', industry: 'baby', deco: 'confetti', font: 'baloo' } },
+  { id: 'strip-beauty', name: 'Shelf strip mỹ phẩm', spec: { kind: 'strip', palette: 'purple', industry: 'beauty', deco: 'dots', font: 'montserrat' } },
+  { id: 'strip-shock', name: 'Shelf strip giá sốc', spec: { kind: 'strip', palette: 'yellow', industry: 'grocery', deco: 'rays', font: 'oswald' } },
+  { id: 'tag-red', name: 'Tem giá đỏ siêu thị', spec: { kind: 'price', tag: 't90', palette: 'red', industry: 'grocery', font: 'montserrat' } },
+  { id: 'tag-baby', name: 'Tem giá mẹ bé', spec: { kind: 'price', tag: 't60', palette: 'pink', industry: 'baby', font: 'baloo' } },
+  { id: 'tag-elec', name: 'Tem giá điện máy', spec: { kind: 'price', tag: 't90', palette: 'blue', industry: 'electronics', font: 'oswald' } },
+  { id: 'dan-pharma', name: 'Bảng treo tròn nhà thuốc', spec: { kind: 'dangler', dan: 'circle', palette: 'green', industry: 'pharmacy', deco: 'dots', focus: 'word', font: 'bvp' } },
+  { id: 'dan-beauty', name: 'Bảng treo mỹ phẩm', spec: { kind: 'dangler', dan: 'rect', palette: 'purple', industry: 'beauty', deco: 'confetti', focus: 'word', font: 'montserrat' } },
+  { id: 'dan-orange', name: 'Bảng treo nổ cam', spec: { kind: 'dangler', dan: 'burst', palette: 'orange', industry: 'grocery', deco: 'rays', focus: 'value', font: 'oswald' } },
+  { id: 'wob-chalk', name: 'Wobbler bảng phấn', spec: { kind: 'wobbler', wob: 'circle100', palette: 'chalk', industry: 'grocery', deco: 'chalk', focus: 'word', font: 'brush' } },
+  { id: 'strip-chalk', name: 'Shelf strip bảng phấn', spec: { kind: 'strip', palette: 'chalk', industry: 'grocery', deco: 'chalk', font: 'brush' } },
+  { id: 'dan-chalk', name: 'Bảng treo bảng phấn', spec: { kind: 'dangler', dan: 'rect', palette: 'chalk', industry: 'grocery', deco: 'chalk', focus: 'value', font: 'brush' } },
+  { id: 'wob-kraft', name: 'Wobbler kraft tự nhiên', spec: { kind: 'wobbler', wob: 'bubble', palette: 'kraft', industry: 'grocery', deco: 'kraft', focus: 'word', font: 'brush' } },
+  { id: 'tag-kraft', name: 'Tem giá kraft', spec: { kind: 'price', tag: 't90', palette: 'kraft', industry: 'grocery', font: 'brush' } },
+  { id: 'dan-kraft', name: 'Bảng treo kraft', spec: { kind: 'dangler', dan: 'circle', palette: 'kraft', industry: 'beauty', deco: 'kraft', focus: 'word', font: 'montserrat' } },
+  { id: 'wob-retro', name: 'Wobbler retro nổ', spec: { kind: 'wobbler', wob: 'burst', palette: 'retro', industry: 'grocery', deco: 'retro', focus: 'value', font: 'oswald' } },
+  { id: 'strip-retro', name: 'Shelf strip retro', spec: { kind: 'strip', palette: 'retro', industry: 'grocery', deco: 'retro', font: 'oswald' } },
+  { id: 'dan-retro', name: 'Bảng treo retro', spec: { kind: 'dangler', dan: 'burst', palette: 'retro', industry: 'baby', deco: 'retro', focus: 'word', font: 'baloo' } },
+  { id: 'wob-tile', name: 'Wobbler gạch bông', spec: { kind: 'wobbler', wob: 'circle100', palette: 'tile', industry: 'pharmacy', deco: 'tile', focus: 'value', font: 'playfair' } },
+  { id: 'tag-tile', name: 'Tem giá gạch bông', spec: { kind: 'price', tag: 't60', palette: 'tile', industry: 'pharmacy', font: 'playfair' } },
+  { id: 'dan-tile', name: 'Bảng treo gạch bông', spec: { kind: 'dangler', dan: 'rect', palette: 'tile', industry: 'beauty', deco: 'tile', focus: 'word', font: 'playfair' } },
+  { id: 'dan-black', name: 'Bảng treo đen vàng', spec: { kind: 'dangler', dan: 'rect', palette: 'black', industry: 'electronics', deco: 'stripes', focus: 'value', font: 'montserrat' } },
 ];
 
 // ---------- giá ----------
@@ -293,8 +332,70 @@ function fitOne(text: string, maxW: number, size: number, fam: string, wt: numbe
 }
 
 // ---------- hoạ tiết nền ----------
-function decoNode(deco: Deco, p: StPalette, W: number, H: number, b: number, seed = 3): ReactNode {
+function decoNode(deco: Deco, p: StPalette, W: number, H: number, b: number, seed = 3, d = ''): ReactNode {
   const x0 = -b, y0 = -b, x1 = W + b, y1 = H + b;
+  const m = Math.min(W, H);
+  // vạch chạy theo mép hình bế, cách mép `at` (mask cắt nửa ngoài nét)
+  const ring = (at: number, w: number, c: string, k: string, dash?: string, op = 1) => (
+    <g key={k} opacity={op}>
+      <path d={d} fill="none" stroke={c} strokeWidth={f1((at + w / 2) * 2)} strokeDasharray={dash} strokeLinejoin="round" />
+      <path d={d} fill="none" stroke={p.bg} strokeWidth={f1((at - w / 2) * 2)} strokeLinejoin="round" />
+    </g>
+  );
+  if (deco === 'retro') {
+    const s = m * 0.028, cx = W / 2, cy = H / 2, R = Math.hypot(W, H), n = 32;
+    let rd = '';
+    for (let i = 0; i < n; i += 2) { const a0 = (i / n) * Math.PI * 2, a1 = ((i + 1) / n) * Math.PI * 2; rd += `M${f1(cx)} ${f1(cy)}L${f1(cx + Math.cos(a0) * R)} ${f1(cy + Math.sin(a0) * R)}L${f1(cx + Math.cos(a1) * R)} ${f1(cy + Math.sin(a1) * R)}Z`; }
+    return (
+      <g>
+        <path d={rd} fill={p.bg2} opacity={0.35} />
+        <path d={d} fill="none" stroke={p.onBg} strokeWidth={f1(s * 6)} strokeLinejoin="round" />
+        <path d={d} fill="none" stroke={p.bg2} strokeWidth={f1(s * 4)} strokeLinejoin="round" />
+        <path d={d} fill="none" stroke={p.accent} strokeWidth={f1(s * 2)} strokeLinejoin="round" />
+      </g>
+    );
+  }
+  if (deco === 'tile') {
+    const u = m / 6, out: ReactNode[] = [];
+    for (let y = y0 - u; y <= y1; y += u) for (let x = x0 - u; x <= x1; x += u) {
+      out.push(<path key={`${x}-${y}`} d={`M${f1(x + u / 2)} ${f1(y + u * 0.22)}L${f1(x + u * 0.78)} ${f1(y + u / 2)}L${f1(x + u / 2)} ${f1(y + u * 0.78)}L${f1(x + u * 0.22)} ${f1(y + u / 2)}Z M${f1(x)} ${f1(y)}m${f1(-u * 0.3)} 0a${f1(u * 0.3)} ${f1(u * 0.3)} 0 1 0 ${f1(u * 0.6)} 0a${f1(u * 0.3)} ${f1(u * 0.3)} 0 1 0 ${f1(-u * 0.6)} 0`} />);
+    }
+    const s = m * 0.04;
+    return (
+      <g>
+        <g fill={p.accent} opacity={0.08}>{out}</g>
+        <path d={d} fill="none" stroke={p.accent} strokeWidth={f1(s * 2)} strokeLinejoin="round" />
+        {ring(s * 1.35, m * 0.008, p.bg2, 'g')}
+        <path d={d} fill="none" stroke={p.accent} strokeWidth={f1(s * 2)} strokeLinejoin="round" />
+        <path d={d} fill="none" stroke={p.bg2} strokeWidth={f1(s * 1.1)} strokeDasharray={`${f1(m * 0.02)} ${f1(m * 0.03)}`} strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    );
+  }
+  if (deco === 'chalk') {
+    const s = m * 0.04;
+    return (
+      <g>
+        <ellipse cx={f1(W * 0.3)} cy={f1(H * 0.35)} rx={f1(W * 0.45)} ry={f1(H * 0.3)} fill="#FFFFFF" opacity={0.045} />
+        <ellipse cx={f1(W * 0.7)} cy={f1(H * 0.7)} rx={f1(W * 0.4)} ry={f1(H * 0.25)} fill="#FFFFFF" opacity={0.035} />
+        {ring(s * 1.6, m * 0.006, p.onBg, 'b', `${f1(m * 0.03)} ${f1(m * 0.015)}`, 0.6)}
+        {ring(s, m * 0.012, p.onBg, 'a', undefined, 0.85)}
+        <path d={d} fill="none" stroke="#5B3A21" strokeWidth={f1(s * 0.9)} strokeLinejoin="round" />
+      </g>
+    );
+  }
+  if (deco === 'kraft') {
+    let sd = seed * 7919 + 13;
+    const rnd = () => ((sd = (sd * 9301 + 49297) % 233280) / 233280);
+    const n = Math.round((W * H) / 18), out: ReactNode[] = [];
+    for (let i = 0; i < n; i++) out.push(<circle key={i} cx={f1(x0 + rnd() * (x1 - x0))} cy={f1(y0 + rnd() * (y1 - y0))} r={f1(m * (0.002 + rnd() * 0.004))} fill={i % 3 ? p.bg2 : '#FFFFFF'} opacity={0.35} />);
+    const s = m * 0.05;
+    return (
+      <g>
+        {ring(s, m * 0.009, p.onBg, 'k', `${f1(m * 0.035)} ${f1(m * 0.02)}`, 0.8)}
+        {out}
+      </g>
+    );
+  }
   if (deco === 'rays') {
     const cx = W / 2, cy = H / 2, R = Math.hypot(W, H), n = 24;
     let d = '';
@@ -351,7 +452,7 @@ function shell(sh: Shape, p: StPalette, deco: Deco, o: BodyOpts, content: ReactN
       </defs>
       <g mask={`url(#${mid})`}>
         <rect x={-b - 1} y={-b - 1} width={sh.W + b * 2 + 2} height={sh.H + b * 2 + 2} fill={p.bg} />
-        {decoNode(deco, p, sh.W, sh.H, b)}
+        {decoNode(deco, p, sh.W, sh.H, b, 3, sh.d)}
         {extra}
       </g>
       {content}

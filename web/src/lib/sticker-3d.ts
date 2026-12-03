@@ -39,12 +39,12 @@ function linerSvg(res: CutResult, lw: number, lh: number, centers: [number, numb
   return svg;
 }
 
-type Place = (u: number, v: number) => THREE.Vector3; // (u phải, v lên) mm quanh tâm → toạ độ mm
+export type Place = (u: number, v: number) => THREE.Vector3; // (u phải, v lên) mm quanh tâm → toạ độ mm
 
-interface Tex { front: THREE.Texture; back: THREE.Texture }
+export interface Tex { front: THREE.Texture; back: THREE.Texture }
 
 // 1 con sticker: lưới seg×seg uốn theo place(); mặt trước in phủ bóng, mặt sau giấy keo trắng
-function sticker(W: number, H: number, t: Tex, place: Place, seg = 72): THREE.Group {
+export function sticker(W: number, H: number, t: Tex, place: Place, seg = 72): THREE.Group {
   const g = new THREE.PlaneGeometry(1, 1, seg, seg);
   const pos = g.attributes.position as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {

@@ -13,6 +13,7 @@ import { useRBFonts, RB_FONT_CSS, RB_TEMPLATES as TEMPLATES, RB_FIELDS, RBFaceSv
 
 
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FONT_CSS = RB_FONT_CSS;
 const templateSpec = (template: (typeof TEMPLATES)[number]): RBSpec => ({ handle: false, ...template.spec, window: template.spec.window ?? false });
 const svgOf = (el: HTMLElement | null) => el?.querySelector('svg') ?? null;
@@ -32,6 +33,7 @@ function choice<T extends string | number>(label: string, value: T, options: rea
 }
 
 export default function StudioPage() {
+  useMauClickDeepLink();
   const fontsReady = useRBFonts();
   const [spec, setSpec] = useState(() => templateSpec(TEMPLATES[0]));
   const [data, setData] = useState<RBData>(() => defaultRBData(TEMPLATES[0].spec.product, rbSize(TEMPLATES[0].spec.size)));
@@ -133,7 +135,7 @@ export default function StudioPage() {
         <div className="min-w-0 space-y-4">
           <CollapsibleSection title="Mẫu thiết kế">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="rb-tpl" aria-pressed={selected === t.id}
+              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="rb-tpl" data-mau={t.id} aria-pressed={selected === t.id}
                 className={`rounded-lg border p-2 text-sm ${selected === t.id ? 'border-indigo-400 bg-indigo-500/15' : 'border-mv-hair'}`}
                 onClick={() => {
                   setData((current) => {

@@ -136,6 +136,20 @@ export const WD_TEMPLATES: WDTemplate[] = [
   T('pp-pay', 'Chấp nhận thanh toán', 'print', 'white', 'coffee', 'oswald', false, ['open', 'payment', 'wifi', 'door']),
   T('ow-sale', '1 chiều · Sale tràn kính', 'oneway', 'white', 'red', 'montserrat', false, [], 'sale'),
   T('ow-brand', '1 chiều · Hình ảnh thương hiệu', 'oneway', 'white', 'navy', 'playfair', false, [], 'brand'),
+  T('cafe-gold', 'Cà phê · vàng kim vòm', 'cut', 'gold', 'coffee', 'playfair', true, ['brand', 'hours', 'wifi', 'door'], 'sale'),
+  T('bakery-white', 'Tiệm bánh · chữ trắng', 'cut', 'white', 'mint', 'lobster', true, ['brand', 'hours', 'open'], 'sale'),
+  T('salon-black', 'Salon tóc · chữ đen', 'cut', 'black', 'mono', 'playfair', false, ['brand', 'hours', 'payment', 'door'], 'sale'),
+  T('shop-red-promo', 'Shop · đỏ khuyến mãi', 'cut', 'red', 'red', 'oswald', false, ['brand', 'promo', 'hours'], 'sale'),
+  T('pharmacy-green', 'Nhà thuốc · chữ xanh', 'cut', 'green', 'pharmacy', 'bvp', false, ['brand', 'hours', 'door'], 'sale'),
+  T('office-band', 'Văn phòng · dải mờ', 'cut', 'white', 'navy', 'montserrat', false, ['brand', 'band', 'door'], 'sale'),
+  T('pp-cafe', 'Cà phê · thẻ in', 'print', 'white', 'coffee', 'playfair', true, ['brand', 'hours', 'wifi', 'payment'], 'sale'),
+  T('pp-spa', 'Spa · thẻ in navy', 'print', 'white', 'navy', 'playfair', false, ['brand', 'hours', 'open', 'door'], 'sale'),
+  T('pp-shop', 'Shop thời trang · tối giản', 'print', 'white', 'mono', 'montserrat', false, ['brand', 'hours', 'promo', 'payment'], 'sale'),
+  T('pp-red-open', 'Quán ăn · OPEN đỏ', 'print', 'white', 'red', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('pp-pharmacy-band', 'Nhà thuốc · dải xanh', 'print', 'white', 'pharmacy', 'montserrat', false, ['brand', 'band', 'hours', 'payment'], 'sale'),
+  T('ow-sale-navy', '1 chiều · Sale navy', 'oneway', 'white', 'navy', 'oswald', false, [], 'sale'),
+  T('ow-brand-coffee', '1 chiều · Thương hiệu cà phê', 'oneway', 'white', 'coffee', 'playfair', false, [], 'brand'),
+  T('ow-brand-mint', '1 chiều · Thương hiệu trà sữa', 'oneway', 'white', 'mint', 'lobster', false, [], 'brand'),
 ];
 export const WD_FIRST: WDSpec = { ...WD_TEMPLATES[0].spec, glass: 'door90', wCm: 90, hCm: 200, door: true, inside: false };
 

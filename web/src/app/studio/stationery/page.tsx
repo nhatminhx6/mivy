@@ -17,6 +17,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: SFSpec = SF_TEMPLATES[0].spec;
 
 // logo khách: thu nhỏ trên máy (giữ nền trong suốt), không gửi đi đâu
@@ -34,6 +35,7 @@ async function loadLogo(file: File): Promise<string> {
 const toBlob = (c: HTMLCanvasElement, type: string, q?: number) => new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Không tạo được ảnh'))), type, q));
 
 export default function StationeryPage() {
+  useMauClickDeepLink();
   const ready = useSFFonts();
   const [spec, setSpec] = useState<SFSpec>(FIRST);
   const [data, setData] = useState<SFData>(defaultSFData());
@@ -128,7 +130,7 @@ export default function StationeryPage() {
                 {SF_TEMPLATES.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette;
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="sf-tpl"
+                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="sf-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-md overflow-hidden bg-white shadow-sm" style={{ aspectRatio: '210 / 297' }}>
                         <LetterheadSvg spec={t.spec} data={data} logo={lgo} sample style={{ width: '100%', height: '100%', display: 'block' }} />

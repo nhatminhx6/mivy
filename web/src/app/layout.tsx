@@ -45,10 +45,10 @@ export const metadata: Metadata = {
       'Thiết kế thiệp cưới, sticker, tem nhãn, bao bì, card visit… online miễn phí, xuất file in chuẩn rồi gửi yêu cầu in. Nhận cả đơn lẻ.',
     images: [
       {
-        url: `${siteUrl}/assets/recruitment-team.png`,
+        url: `${siteUrl}/og?t=${encodeURIComponent('Thiết kế & đặt in online')}&s=${encodeURIComponent('Xuất file in chuẩn miễn phí · nhận cả đơn lẻ')}`,
         width: 1200,
         height: 630,
-        alt: 'Mivy Studio — AI Poster & Creative Workspace',
+        alt: 'Mivy — Thiết kế & đặt in online, xuất file in chuẩn miễn phí',
       },
     ],
   },
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: 'Mivy — Thiết kế & đặt in online, xuất file in chuẩn miễn phí',
     description:
       'Thiết kế thiệp cưới, sticker, tem nhãn, bao bì… online miễn phí, xuất file in chuẩn rồi gửi yêu cầu in.',
-    images: [`${siteUrl}/assets/recruitment-team.png`],
+    images: [`${siteUrl}/og?t=${encodeURIComponent('Thiết kế & đặt in online')}&s=${encodeURIComponent('Xuất file in chuẩn miễn phí · nhận cả đơn lẻ')}`],
   },
   robots: {
     index: true,
@@ -101,6 +101,20 @@ export default function RootLayout({
         },
         description:
           'Công cụ thiết kế online miễn phí cho dân in: thiệp, sticker, tem nhãn, bao bì, card visit… xuất file in chuẩn (tràn lề, vạch cắt, CMYK) rồi đặt in, nhận cả đơn lẻ.',
+      },
+      {
+        '@type': 'ProfessionalService',
+        '@id': `${siteUrl}/#business`,
+        name: 'Mivy — Thiết kế & đặt in',
+        url: siteUrl,
+        description:
+          'Dịch vụ in ấn theo yêu cầu: thiệp cưới, sticker, tem nhãn, bao bì, card visit, menu… Tự thiết kế miễn phí, file in chuẩn, nhận cả đơn lẻ số lượng ít. Giao hàng toàn quốc.',
+        areaServed: [
+          { '@type': 'City', name: 'Thành phố Hồ Chí Minh' },
+          { '@type': 'Country', name: 'Việt Nam' },
+        ],
+        priceRange: '₫',
+        knowsLanguage: 'vi',
       },
     ],
   };

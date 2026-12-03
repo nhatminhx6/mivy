@@ -148,6 +148,18 @@ export const DB_TEMPLATES: DBTemplate[] = [
   T('gas-speed', 'Gas · nước bình', 'speed', 'water', 'oswald', 'gas'),
   T('gas-split', 'Gas · cột đen', 'split', 'ink', 'oswald', 'gas'),
   T('giatui-badge', 'Giặt ủi · huy hiệu', 'badge', 'cocoa', 'montserrat', 'giatui'),
+  T('com-badge', 'Quán cơm · huy hiệu kem', 'badge', 'cream', 'baloo', 'com'),
+  T('com-split', 'Cơm nhà · cột nâu', 'split', 'cocoa', 'bvp', 'com'),
+  T('pho-band', 'Phở · dải đỏ đô', 'band', 'burgundy', 'bvp', 'pho'),
+  T('pho-speed', 'Bún phở · tốc độ', 'speed', 'ink', 'oswald', 'pho'),
+  T('taphoa-badge', 'Tạp hoá · huy hiệu navy', 'badge', 'navy', 'montserrat', 'taphoa'),
+  T('taphoa-speed', 'Đi chợ hộ · tốc độ', 'speed', 'forest', 'baloo', 'taphoa'),
+  T('thuoc-badge', 'Nhà thuốc · huy hiệu', 'badge', 'pharma', 'bvp', 'thuoc'),
+  T('hoa-band', 'Hoa tươi · dải kem', 'band', 'cream', 'lobster', 'hoa'),
+  T('hoa-split', 'Hoa tươi · cột tím', 'split', 'plum', 'baloo', 'hoa'),
+  T('gas-band', 'Gas · dải đen', 'band', 'ink', 'oswald', 'gas'),
+  T('giatui-band', 'Giặt ủi · dải xanh nước', 'band', 'water', 'montserrat', 'giatui'),
+  T('giatui-speed', 'Giặt ủi · tốc độ', 'speed', 'navy', 'montserrat', 'giatui'),
 ];
 
 // ---------- đo chữ ----------
@@ -425,7 +437,9 @@ function backFace(c: FaceCtx): ReactNode {
           {[0, 1, 2, 3, 4].map((i) => <rect key={i} x={-w * 0.2 + i * w * 0.2} y={-h * 0.2} width={w * 0.07} height={h * 1.5} fill={p.acc} transform={`rotate(28 ${w / 2} ${h / 2})`} />)}
         </g>
         <Speed color={p.acc} x={pad * 0.6} y={pad + h * 0.04} w={w * 0.08} h={h * 0.12} n={3} />
-        <Scooter color={p.acc} x={pad * 0.6 + w * 0.085} y={pad + h * 0.03} s={w * 0.15} />
+        {logo
+          ? <LogoImg src={logo} x={pad * 0.6 + w * 0.085} y={pad + h * 0.03} s={w * 0.15} />
+          : <Scooter color={p.acc} x={pad * 0.6 + w * 0.085} y={pad + h * 0.03} s={w * 0.15} />}
         {fitText(d.brand || '', { x: pad + w * 0.25, y: pad * 0.7, w: w - pad * 2 - w * 0.25, h: h * 0.3 }, { ...brandOpts, anchor: 'start' }).node}
         <rect x={pad} y={h * 0.38} width={w - pad * 2} height={h * 0.13} rx={h * 0.065} fill={p.acc} />
         {service({ x: pad * 2, y: h * 0.38, w: w - pad * 4, h: h * 0.13 }, p.onAcc)}

@@ -18,6 +18,7 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
+import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: RBSpec = { kind: 'lid', size: 'tet', palette: 'red', layout: 'tet', font: 'playfair', foil: 'gold', tray: 'auto', ribbon: true, logoFoil: true };
 const MATERIAL: Record<RBKind, string> = { lid: 'Hộp cứng nắp rời bồi giấy mỹ thuật', magnet: 'Hộp nam châm (nắp gập)', drawer: 'Hộp ngăn kéo (trượt)' };
 
@@ -50,6 +51,7 @@ async function sheetsPdf(pages: { el: SVGSVGElement; wMm: number; hMm: number; d
 }
 
 export default function RigidBoxPage() {
+  useMauClickDeepLink();
   const ready = useRBFonts();
   const [spec, setSpec] = useState<RBSpec>(FIRST);
   const [data, setData] = useState<RBData>(defaultRBData());
@@ -180,7 +182,7 @@ export default function RigidBoxPage() {
                 {RB_TEMPLATES.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.foil === t.spec.foil;
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="rb-tpl"
+                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="rb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm" style={{ aspectRatio: `${g.W} / ${g.D}` }}>
                         <RBFaceSvg role="top" w={g.W} h={g.D} spec={{ ...spec, ...t.spec }} data={data} logo={logo} style={{ width: '100%', height: '100%', display: 'block' }} />

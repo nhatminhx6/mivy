@@ -72,6 +72,20 @@ export const PZ_TEMPLATES: PZTemplate[] = [
   { id: 'travel-stamp', name: 'Du lịch · tem', sample: 1, spec: { layout: 'travel', palette: 'navy', font: 'playfair' } },
   { id: 'cap-wedding', name: 'Ảnh cưới · đen vàng', sample: 0, spec: { layout: 'caption', palette: 'dark', font: 'greatvibes' } },
   { id: 'pol-sage', name: 'Polaroid xanh lá', sample: 2, spec: { layout: 'polaroid', palette: 'sage', font: 'cormorant' } },
+  { id: 'full-dark', name: 'Ảnh tràn · khung đen', sample: 0, spec: { layout: 'full', palette: 'dark', font: 'playfair' } },
+  { id: 'cap-sage', name: 'Ảnh + dòng chữ · xanh lá', sample: 1, spec: { layout: 'caption', palette: 'sage', font: 'dancing' } },
+  { id: 'pol-blush', name: 'Polaroid hồng', sample: 3, spec: { layout: 'polaroid', palette: 'blush', font: 'greatvibes' } },
+  { id: 'pol-navy', name: 'Polaroid navy', sample: 1, spec: { layout: 'polaroid', palette: 'navy', font: 'cormorant' } },
+  { id: 'title-sunny', name: 'Chữ lớn · vàng tươi', sample: 2, spec: { layout: 'title', palette: 'sunny', font: 'montserrat' } },
+  { id: 'title-dark', name: 'Chữ lớn · đen sang', sample: 0, spec: { layout: 'title', palette: 'dark', font: 'playfair' } },
+  { id: 'bday-sunny', name: 'Sinh nhật vàng', sample: 2, spec: { layout: 'birthday', palette: 'sunny', font: 'montserrat' } },
+  { id: 'bday-navy', name: 'Sinh nhật navy', sample: 3, spec: { layout: 'birthday', palette: 'navy', font: 'dancing' } },
+  { id: 'kids-blush', name: 'Bé gái 30 mảnh', sample: 3, spec: { layout: 'kids', palette: 'blush', font: 'montserrat', size: '30' } },
+  { id: 'kids-sage', name: 'Bé trai 30 mảnh', sample: 2, spec: { layout: 'kids', palette: 'sage', font: 'montserrat', size: '30' } },
+  { id: 'love-cream', name: 'Cặp đôi · trái tim kem', sample: 0, spec: { layout: 'love', palette: 'cream', font: 'dancing', shape: 'heart' } },
+  { id: 'love-dark', name: 'Cặp đôi · trái tim đen vàng', sample: 0, spec: { layout: 'love', palette: 'dark', font: 'greatvibes', shape: 'heart' } },
+  { id: 'travel-sage', name: 'Du lịch · xanh lá', sample: 1, spec: { layout: 'travel', palette: 'sage', font: 'playfair' } },
+  { id: 'travel-sunny', name: 'Du lịch · vàng tươi', sample: 2, spec: { layout: 'travel', palette: 'sunny', font: 'playfair' } },
 ];
 
 export type PZData = Record<string, string>;

@@ -72,7 +72,7 @@ test('Giấy note in logo: 4 loại × mẫu × dáng bế, chữ dài, logo, t�
 
   const tpls = page.getByTestId('np-tpl');
   await expect(tpls.first()).toBeVisible({ timeout: 90_000 });
-  expect(await tpls.count()).toBe(12);
+  expect(await tpls.count()).toBe(24);
 
   await page.getByTestId('tab-flat').click();
 

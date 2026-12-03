@@ -150,6 +150,20 @@ export const CT_TEMPLATES: CtTemplate[] = [
   { id: 'm-handmade', name: 'Handmade · kraft xanh', spec: { style: 'mailer', board: 'kraft', print: '2', inks: ['brown', 'green'], palette: 'mint', layout: 'corner', font: 'playfair', icons: ['fragile'] } },
   { id: 'm-black', name: 'Sang trọng · đen vàng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'black', layout: 'minimal', font: 'playfair', icons: [] } },
   { id: 'm-snack', name: 'Ăn vặt · vàng vui', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'yellow', layout: 'pattern', font: 'baloo', icons: ['up'] } },
+  { id: 'rsc-navy-band', name: 'Phân phối · dải navy', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'navy'], palette: 'pink', layout: 'band', font: 'oswald', icons: ['up', 'stack'] } },
+  { id: 'rsc-white-red', name: 'Thực phẩm · trắng đỏ', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'red'], palette: 'pink', layout: 'center', font: 'montserrat', icons: ['up', 'dry'] } },
+  { id: 'rsc-green-corner', name: 'Rau sạch · kraft xanh', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'green'], palette: 'pink', layout: 'corner', font: 'baloo', icons: ['up', 'dry'] } },
+  { id: 'rsc-orange-stripe', name: 'Phụ tùng · sọc cam', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'orange'], palette: 'pink', layout: 'stripe', font: 'oswald', icons: IC_ALL } },
+  { id: 'rsc-pink-minimal', name: 'Shop quà · trắng hồng', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'pink'], palette: 'pink', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'rsc-blue-stencil', name: 'Kho hàng · stencil xanh', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'blue'], palette: 'pink', layout: 'stencil', font: 'stencil', icons: ['up', 'stack', 'dry'] } },
+  { id: 'rsc-brown-center', name: 'Cà phê hạt · kraft nâu', spec: { style: 'rsc', board: 'kraft', print: '1', inks: ['brown', 'brown'], palette: 'pink', layout: 'center', font: 'playfair', icons: ['up', 'dry'] } },
+  { id: 'm-mint', name: 'Bánh handmade · bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['green', 'green'], palette: 'mint', layout: 'pattern', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm-lilac', name: 'Nến thơm · tím lilac', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'lilac', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm-lilac-band', name: 'Phụ kiện · lilac dải', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'lilac', layout: 'band', font: 'montserrat', icons: [] } },
+  { id: 'm-navy-corner', name: 'Đồng hồ · navy góc', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'navy', layout: 'corner', font: 'playfair', icons: [] } },
+  { id: 'm-black-band', name: 'Nước hoa · đen dải', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'black', layout: 'band', font: 'montserrat', icons: [] } },
+  { id: 'm-yellow-center', name: 'Đồ chơi · vàng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'yellow', layout: 'center', font: 'baloo', icons: [] } },
+  { id: 'm-kraft-red', name: 'Mailer kraft · chữ đỏ', spec: { style: 'mailer', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'pink', layout: 'band', font: 'oswald', icons: ['fragile'] } },
 ];
 export const ctTemplatesFor = (st: CtStyle) => CT_TEMPLATES.filter((t) => t.spec.style === st);
 export const ctSpecFor = (t: CtTemplate, size?: string, flute?: string): CtSpec => ({
