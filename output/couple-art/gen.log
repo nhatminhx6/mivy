@@ -1,0 +1,16 @@
+chibi-s11.png 31s
+silhouette-s11.png 9s
+floral-s11.png 10s
+forehead-s11.png 34s
+umbrella-s11.png 146s
+carry-s11.png 36s
+Traceback (most recent call last):
+  File "/Users/minh.nn1/Projects/personal/mivy/back-end/scripts/gen_couple_art.py", line 79, in <module>
+    main()
+  File "/Users/minh.nn1/Projects/personal/mivy/back-end/scripts/gen_couple_art.py", line 74, in main
+    dst.write_bytes(fetch(desc + TAIL, seed))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/minh.nn1/Projects/personal/mivy/back-end/scripts/gen_couple_art.py", line 59, in fetch
+    raise RuntimeError(f"gen failed: {last}")
+RuntimeError: gen failed: You have exceeded your ZeroGPU quota (60s requested vs. 0s left). Try again in 0:00:00. Authenticate with a Hugging Face token for more quota - https://huggingface.co/settings/tokens
+EXIT 1
