@@ -1,0 +1,2582 @@
+[
+{
+"id": "mt51742",
+"name": "Lotus",
+"w": 2200,
+"h": 1889,
+"cat": "sen",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP154545.jpg",
+"fw": 3898,
+"src": "met",
+"slot": {
+"x": 0.905,
+"y": 0.099,
+"w": 0.13,
+"h": 0.5
+},
+"empty": 61.7
+},
+{
+"id": "mt51794",
+"name": "Kingfisher and Lotus",
+"w": 1142,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "Jin Zhang",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-33002-002.jpg",
+"fw": 2046,
+"src": "met",
+"slot": {
+"x": 0.805,
+"y": 0.286,
+"w": 0.32,
+"h": 0.299
+},
+"empty": 9.2
+},
+{
+"id": "mt78135",
+"name": "Two Egrets and Lotus",
+"w": 1166,
+"h": 2200,
+"cat": "sen",
+"culture": "Japan",
+"creator": "Sakai Hōitsu",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP700715.jpg",
+"fw": 2089,
+"src": "met",
+"slot": {
+"x": 0.745,
+"y": 0.029,
+"w": 0.32,
+"h": 0.3
+},
+"empty": 13.2
+},
+{
+"id": "mt45245",
+"name": "Hōtei Pointing to the Moon",
+"w": 1183,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Shinno Noami",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-36_100_56_jps-005.jpg",
+"fw": 2119,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.199,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 15.1
+},
+{
+"id": "mt54631",
+"name": "Crow and the Moon",
+"w": 1687,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211806.jpg",
+"fw": 2853,
+"src": "met",
+"slot": {
+"x": 0.835,
+"y": 0.027,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 28.6
+},
+{
+"id": "mt845132",
+"name": "Moon amid Clouds",
+"w": 984,
+"h": 2200,
+"cat": "tu-quy",
+"culture": "Japan",
+"creator": "Seisetsu Shūcho",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-25911-002.jpg",
+"fw": 1762,
+"src": "met",
+"slot": {
+"x": 0.41,
+"y": 0.226,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 9.9
+},
+{
+"id": "mt77179",
+"name": "Hotei Pointing at the Moon",
+"w": 2200,
+"h": 1788,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Fūgai Ekun",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP700713.jpg",
+"fw": 3636,
+"src": "met",
+"slot": {
+"x": 0.335,
+"y": 0.147,
+"w": 0.16,
+"h": 0.417
+},
+"empty": 8.2
+},
+{
+"id": "mt48985",
+"name": "Rabbits under the Moon, Peonies, and Hollyhocks",
+"w": 930,
+"h": 2200,
+"cat": "hoa",
+"culture": "Japan",
+"creator": "Ogata Kōrin",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/4077.jpg",
+"fw": 1666,
+"src": "met",
+"slot": {
+"x": 0.835,
+"y": 0.03,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 41.6
+},
+{
+"id": "mt916605",
+"name": "Plum Blossoms under the Moon at Dawn",
+"w": 1228,
+"h": 2200,
+"cat": "hoa",
+"culture": "Japan",
+"creator": "Kawabata Gyokushō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-39977-002.jpg",
+"fw": 2200,
+"src": "met",
+"slot": {
+"x": 0.32,
+"y": 0.05,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 8.8
+},
+{
+"id": "mt57240",
+"name": "Crane and Sun",
+"w": 1930,
+"h": 1424,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Hokusai School",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/38_106_1_115885.jpg",
+"fw": 1930,
+"src": "met",
+"slot": {
+"x": 0.905,
+"y": 0.027,
+"w": 0.13,
+"h": 0.5
+},
+"empty": 9.8
+},
+{
+"id": "mt51788",
+"name": "Crane under Prunus",
+"w": 1049,
+"h": 2200,
+"cat": "tung-hac",
+"culture": "China",
+"creator": "Xiang He",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-32997-002.jpg",
+"fw": 1878,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.219,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 48.1
+},
+{
+"id": "mt54751",
+"name": "Crane Among Reeds",
+"w": 1802,
+"h": 2200,
+"cat": "tung-hac",
+"culture": "Japan",
+"creator": "Kawabata Gyokushō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211880.jpg",
+"fw": 3015,
+"src": "met",
+"slot": {
+"x": 0.485,
+"y": 0.029,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 2.9
+},
+{
+"id": "mt45728",
+"name": "Crane, Tortoise, Pine, and Bamboo under a Rising Sun",
+"w": 1277,
+"h": 2200,
+"cat": "tung-hac",
+"culture": "Japan",
+"creator": "Kano Chikanobu",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-36_100_6_jps-008.jpg",
+"fw": 2287,
+"src": "met",
+"slot": {
+"x": 0.38,
+"y": 0.354,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 14.8
+},
+{
+"id": "mt39993",
+"name": "Crane in a bamboo grove",
+"w": 1290,
+"h": 1911,
+"cat": "tung-hac",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP235494.jpg",
+"fw": 1290,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.027,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 51.2
+},
+{
+"id": "mt51873",
+"name": "Crane Beneath a Banana Tree",
+"w": 1060,
+"h": 2200,
+"cat": "tung-hac",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-35898-002.jpg",
+"fw": 1899,
+"src": "met",
+"slot": {
+"x": 0.49,
+"y": 0.077,
+"w": 0.32,
+"h": 0.299
+},
+"empty": 15.6
+},
+{
+"id": "mt36090",
+"name": "White Crane Mountain, leaf from Album for Zhou Lianggong",
+"w": 1893,
+"h": 1486,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Ye Xin",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP153914.jpg",
+"fw": 1893,
+"src": "met",
+"slot": {
+"x": 0.64,
+"y": 0.236,
+"w": 0.2,
+"h": 0.357
+},
+"empty": 11.8
+},
+{
+"id": "mt44702",
+"name": "Sparse trees and pavilion",
+"w": 1799,
+"h": 1593,
+"cat": "tung-hac",
+"culture": "China",
+"creator": "Wang Meng",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP160429.jpg",
+"fw": 1799,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.028,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 53.6
+},
+{
+"id": "mt77168",
+"name": "Cranes",
+"w": 1097,
+"h": 1970,
+"cat": "tung-hac",
+"culture": "Japan",
+"creator": "Nagasawa Rosetsu 長澤蘆雪",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP276234.jpg",
+"fw": 1097,
+"src": "met",
+"slot": {
+"x": 0.71,
+"y": 0.162,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 4.2
+},
+{
+"id": "mt45659",
+"name": "Dragon pine",
+"w": 815,
+"h": 2200,
+"cat": "tung-hac",
+"culture": "China",
+"creator": "Wu Boli",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP235489.jpg",
+"fw": 1460,
+"src": "met",
+"slot": {
+"x": 0.835,
+"y": 0.03,
+"w": 0.26,
+"h": 0.38
+},
+"empty": 39.5
+},
+{
+"id": "mt36178",
+"name": "Hawk, pine, plum, and rock",
+"w": 745,
+"h": 2200,
+"cat": "tung-hac",
+"culture": "China",
+"creator": "Zhu Cheng",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-24795-002.jpg",
+"fw": 1334,
+"src": "met",
+"slot": {
+"x": 0.835,
+"y": 0.218,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 24.2
+},
+{
+"id": "mt54609",
+"name": "Two Crows on a Pine Branch",
+"w": 1656,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211800.jpg",
+"fw": 2876,
+"src": "met",
+"slot": {
+"x": 0.23,
+"y": 0.026,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 14.2
+},
+{
+"id": "mt44566",
+"name": "Cranes, Pine Tree, and Lichen",
+"w": 780,
+"h": 2200,
+"cat": "tung-hac",
+"culture": "China",
+"creator": "Ren Yi (Ren Bonian)",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-36425-002.jpg",
+"fw": 1397,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.028,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 27.1
+},
+{
+"id": "mt36055",
+"name": "Landscape with great pine",
+"w": 2200,
+"h": 2083,
+"cat": "tung-hac",
+"culture": "China",
+"creator": "Ma Lin",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP153508.jpg",
+"fw": 3793,
+"src": "met",
+"slot": {
+"x": 0.445,
+"y": 0.026,
+"w": 0.32,
+"h": 0.296
+},
+"empty": 44.1
+},
+{
+"id": "mt36432",
+"name": "Plum blossoms",
+"w": 1839,
+"h": 1548,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Jin Nong",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP160540.jpg",
+"fw": 1839,
+"src": "met",
+"slot": {
+"x": 0.83,
+"y": 0.03,
+"w": 0.16,
+"h": 0.417
+},
+"empty": 25.8
+},
+{
+"id": "mt49247",
+"name": "Bamboo, plum, and rock",
+"w": 784,
+"h": 1406,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Li Fangying",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/1971_256_O.JPG",
+"fw": 784,
+"src": "met",
+"slot": {
+"x": 0.23,
+"y": 0.095,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 10.0
+},
+{
+"id": "mt845166",
+"name": "Ink Plum and Bamboo",
+"w": 916,
+"h": 2200,
+"cat": "tu-quy",
+"culture": "Japan",
+"creator": "Hoashi Kyōu 帆足杏雨",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-26050-002.jpg",
+"fw": 1641,
+"src": "met",
+"slot": {
+"x": 0.47,
+"y": 0.029,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 17.5
+},
+{
+"id": "mt72711",
+"name": "Blossoming Plum",
+"w": 1568,
+"h": 1696,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Tang Yifen",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP164323.jpg",
+"fw": 1568,
+"src": "met",
+"slot": {
+"x": 0.425,
+"y": 0.028,
+"w": 0.4,
+"h": 0.236
+},
+"empty": 7.6
+},
+{
+"id": "mt45671",
+"name": "The Pure Whiteness of Winter",
+"w": 1311,
+"h": 2200,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Xu Jing",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP276260.jpg",
+"fw": 2278,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.03,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 37.9
+},
+{
+"id": "mt49024",
+"name": "Landscape with Waterfall",
+"w": 1394,
+"h": 2200,
+"cat": "tu-quy",
+"culture": "Japan",
+"creator": "Nakabayashi Chikutō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP221066.jpg",
+"fw": 2421,
+"src": "met",
+"slot": {
+"x": 0.19,
+"y": 0.028,
+"w": 0.32,
+"h": 0.297
+},
+"empty": 22.8
+},
+{
+"id": "mt40445",
+"name": "Plum Branch",
+"w": 1471,
+"h": 2200,
+"cat": "tu-quy",
+"culture": "Korea",
+"creator": "Yi Yu-won",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP109335.jpg",
+"fw": 2455,
+"src": "met",
+"slot": {
+"x": 0.325,
+"y": 0.027,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 7.3
+},
+{
+"id": "mt48980",
+"name": "Spring and Summer Flowers with Bamboo",
+"w": 2200,
+"h": 1670,
+"cat": "hoa",
+"culture": "Japan",
+"creator": "",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-1982_244_17_jps-001.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.61,
+"y": 0.145,
+"w": 0.2,
+"h": 0.355
+},
+"empty": 20.4
+},
+{
+"id": "mt44638",
+"name": "Viewing plum blossoms by moonlight",
+"w": 1696,
+"h": 1586,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Ma Yuan",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP160432.jpg",
+"fw": 1696,
+"src": "met",
+"slot": {
+"x": 0.77,
+"y": 0.027,
+"w": 0.4,
+"h": 0.235
+},
+"empty": 41.1
+},
+{
+"id": "mt49049",
+"name": "Cherry Blossoms",
+"w": 1223,
+"h": 1968,
+"cat": "tu-quy",
+"culture": "Japan",
+"creator": "Matsumura Goshun",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP276293.jpg",
+"fw": 1223,
+"src": "met",
+"slot": {
+"x": 0.82,
+"y": 0.053,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 14.4
+},
+{
+"id": "mt49240",
+"name": "Landscapes and Flowers",
+"w": 2200,
+"h": 1729,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Wang Shishen",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP161088.jpg",
+"fw": 3847,
+"src": "met",
+"slot": {
+"x": 0.235,
+"y": 0.236,
+"w": 0.2,
+"h": 0.357
+},
+"empty": 10.8
+},
+{
+"id": "mt48890",
+"name": "Bamboo",
+"w": 1512,
+"h": 2200,
+"cat": "tu-quy",
+"culture": "Japan",
+"creator": "Katsushika Hokusai",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-24985-001.jpg",
+"fw": 2427,
+"src": "met",
+"slot": {
+"x": 0.835,
+"y": 0.22,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 8.1
+},
+{
+"id": "mt51307",
+"name": "Bamboo Studies",
+"w": 1970,
+"h": 959,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP165715_CRD.jpg",
+"fw": 1970,
+"src": "met",
+"slot": {
+"x": 0.8,
+"y": 0.021,
+"w": 0.13,
+"h": 0.495
+},
+"empty": 13.2
+},
+{
+"id": "mt52946",
+"name": "Bamboo and Poem",
+"w": 567,
+"h": 1957,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Zheng Xie",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/1985_214_150_O.JPG",
+"fw": 567,
+"src": "met",
+"slot": {
+"x": 0.67,
+"y": 0.177,
+"w": 0.32,
+"h": 0.3
+},
+"empty": 13.2
+},
+{
+"id": "mt54707",
+"name": "Squirrel on Bamboo",
+"w": 2200,
+"h": 1590,
+"cat": "tu-quy",
+"culture": "Japan",
+"creator": "Kano Tan'yū",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211852.jpg",
+"fw": 3900,
+"src": "met",
+"slot": {
+"x": 0.865,
+"y": 0.048,
+"w": 0.2,
+"h": 0.359
+},
+"empty": 3.7
+},
+{
+"id": "mt51482",
+"name": "Immortals' Studio by Stream and Bamboo",
+"w": 1552,
+"h": 1405,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/13_220_32_O.jpg",
+"fw": 1552,
+"src": "met",
+"slot": {
+"x": 0.53,
+"y": 0.05,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 10.6
+},
+{
+"id": "mt57211",
+"name": "Bamboo Shoots",
+"w": 1741,
+"h": 2200,
+"cat": "hoa",
+"culture": "Japan",
+"creator": "Shibata Zeshin",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP205548.jpg",
+"fw": 1871,
+"src": "met",
+"slot": {
+"x": 0.5,
+"y": 0.075,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 5.2
+},
+{
+"id": "mt45756",
+"name": "Ink bamboo",
+"w": 2200,
+"h": 1104,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Tang Yin",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP205421_CRD.jpg",
+"fw": 3830,
+"src": "met",
+"slot": {
+"x": 0.25,
+"y": 0.23,
+"w": 0.2,
+"h": 0.36
+},
+"empty": 11.2
+},
+{
+"id": "mt54567",
+"name": "Kingfisher and Bamboo",
+"w": 2200,
+"h": 1649,
+"cat": "tu-quy",
+"culture": "Japan",
+"creator": "Sesshū Tōyō 雪舟等楊",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-14_76_8_jps-002.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.73,
+"y": 0.107,
+"w": 0.2,
+"h": 0.36
+},
+"empty": 7.3
+},
+{
+"id": "mt54594",
+"name": "Sparrow and Bamboo",
+"w": 1467,
+"h": 2200,
+"cat": "tu-quy",
+"culture": "Japan",
+"creator": "Kano Tan'yū",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-14_76_35_jps-004.jpg",
+"fw": 2627,
+"src": "met",
+"slot": {
+"x": 0.47,
+"y": 0.24,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 4.8
+},
+{
+"id": "mt49244",
+"name": "Orchids and bamboo",
+"w": 2200,
+"h": 1115,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Zheng Xie",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP204895_CRD.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.755,
+"y": 0.03,
+"w": 0.13,
+"h": 0.495
+},
+"empty": 6.8
+},
+{
+"id": "mt39936",
+"name": "Finches and bamboo",
+"w": 2200,
+"h": 1188,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Emperor Huizong",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP151504_CRD.jpg",
+"fw": 3766,
+"src": "met",
+"slot": {
+"x": 0.2,
+"y": 0.028,
+"w": 0.16,
+"h": 0.417
+},
+"empty": 7.8
+},
+{
+"id": "mt39917",
+"name": "Bamboo",
+"w": 1676,
+"h": 1004,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP144239_CRD.jpg",
+"fw": 1676,
+"src": "met",
+"slot": {
+"x": 0.22,
+"y": 0.225,
+"w": 0.2,
+"h": 0.358
+},
+"empty": 9.9
+},
+{
+"id": "mt51800",
+"name": "Gathering at the Orchid Pavilion",
+"w": 2200,
+"h": 1255,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Qian Gong",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP203126_CRD.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.335,
+"y": 0.167,
+"w": 0.16,
+"h": 0.412
+},
+"empty": 24.6
+},
+{
+"id": "mt51394",
+"name": "Gathering at the Orchid Pavilion",
+"w": 2200,
+"h": 2171,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP153557.jpg",
+"fw": 3538,
+"src": "met",
+"slot": {
+"x": 0.19,
+"y": 0.025,
+"w": 0.32,
+"h": 0.299
+},
+"empty": 56.3
+},
+{
+"id": "mt48901",
+"name": "Gathering at the Orchid Pavilion",
+"w": 2200,
+"h": 780,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Qian Gu",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP204430_CRD.jpg",
+"fw": 3833,
+"src": "met",
+"slot": {
+"x": 0.28,
+"y": 0.141,
+"w": 0.2,
+"h": 0.352
+},
+"empty": 45.8
+},
+{
+"id": "mt53456",
+"name": "Orchid Pavilion Gathering; Autumn Harvest Festival",
+"w": 2200,
+"h": 1044,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Ike no Taiga",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP362631.jpg",
+"fw": 3891,
+"src": "met",
+"slot": {
+"x": 0.22,
+"y": 0.063,
+"w": 0.2,
+"h": 0.358
+},
+"empty": 24.0
+},
+{
+"id": "mt51566",
+"name": "The Orchid Pavilion",
+"w": 1879,
+"h": 821,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP201244_CRD.jpg",
+"fw": 1879,
+"src": "met",
+"slot": {
+"x": 0.905,
+"y": 0.023,
+"w": 0.13,
+"h": 0.494
+},
+"empty": 28.7
+},
+{
+"id": "mt36026",
+"name": "Spring Ablutions at the Orchid Pavilion",
+"w": 1970,
+"h": 1734,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Wang Wenzhi",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/13_220_118_O.jpg",
+"fw": 1970,
+"src": "met",
+"slot": {
+"x": 0.35,
+"y": 0.028,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 8.6
+},
+{
+"id": "mt902224",
+"name": "After Ike no Taiga's “Orchid Pavilion Gathering\"",
+"w": 1003,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Aoki Shukuya",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-32424-002.jpg",
+"fw": 1796,
+"src": "met",
+"slot": {
+"x": 0.23,
+"y": 0.052,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 30.0
+},
+{
+"id": "mt49144",
+"name": "After Wang Xizhi's \"Preface to the Orchid Pavilion Gathering Collection\"",
+"w": 1482,
+"h": 2200,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Bada Shanren (Zhu Da)",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-36010-002.jpg",
+"fw": 2654,
+"src": "met",
+"slot": {
+"x": 0.19,
+"y": 0.286,
+"w": 0.32,
+"h": 0.3
+},
+"empty": 10.6
+},
+{
+"id": "mt40133",
+"name": "Orchids",
+"w": 1884,
+"h": 2200,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Ma Lin",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP154082.jpg",
+"fw": 3201,
+"src": "met",
+"slot": {
+"x": 0.23,
+"y": 0.026,
+"w": 0.4,
+"h": 0.236
+},
+"empty": 5.4
+},
+{
+"id": "mt40284",
+"name": "Narcissus",
+"w": 2200,
+"h": 1646,
+"cat": "tu-quy",
+"culture": "China",
+"creator": "Zhao Mengjian",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP151496.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.58,
+"y": 0.027,
+"w": 0.2,
+"h": 0.36
+},
+"empty": 9.7
+},
+{
+"id": "mt51621",
+"name": "Eight landscapes",
+"w": 1654,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Lu Han",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP154492.jpg",
+"fw": 2896,
+"src": "met",
+"slot": {
+"x": 0.305,
+"y": 0.026,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 16.2
+},
+{
+"id": "mt36131",
+"name": "Landscapes with poems",
+"w": 981,
+"h": 648,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Gong Xian",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/1981_4_1a.jpg",
+"fw": 981,
+"src": "met",
+"slot": {
+"x": 0.095,
+"y": 0.023,
+"w": 0.13,
+"h": 0.5
+},
+"empty": 16.3
+},
+{
+"id": "mt49173",
+"name": "Returning Home",
+"w": 705,
+"h": 1113,
+"cat": "thuyen",
+"culture": "China",
+"creator": "Shitao (Zhu Ruoji)",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP143725_CRD.jpg",
+"fw": 705,
+"src": "met",
+"slot": {
+"x": 0.5,
+"y": 0.161,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 8.8
+},
+{
+"id": "mt40054",
+"name": "Odes of the State of Bin",
+"w": 2200,
+"h": 1052,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Ma Hezhi",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP213064_CRD.jpg",
+"fw": 3832,
+"src": "met",
+"slot": {
+"x": 0.095,
+"y": 0.021,
+"w": 0.13,
+"h": 0.5
+},
+"empty": 16.5
+},
+{
+"id": "mt929079",
+"name": "Orchids and Rocks",
+"w": 1525,
+"h": 2200,
+"cat": "tu-quy",
+"culture": "Korea",
+"creator": "Yi Ha-eung",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-44394-002.jpg",
+"fw": 2732,
+"src": "met",
+"slot": {
+"x": 0.605,
+"y": 0.149,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 7.2
+},
+{
+"id": "mt74688",
+"name": "Sketch of a Horse",
+"w": 2200,
+"h": 1912,
+"cat": "thu-vat",
+"culture": "India (Pahari Hills)",
+"creator": "",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP166100.jpg",
+"fw": 3738,
+"src": "met",
+"slot": {
+"x": 0.725,
+"y": 0.075,
+"w": 0.4,
+"h": 0.236
+},
+"empty": 12.9
+},
+{
+"id": "mt853188",
+"name": "Horse and Groom",
+"w": 2200,
+"h": 1650,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Unidentified",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-25340-002.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.685,
+"y": 0.147,
+"w": 0.2,
+"h": 0.36
+},
+"empty": 10.9
+},
+{
+"id": "mt45222",
+"name": "Monk Renshō Riding His Horse Backwards",
+"w": 2200,
+"h": 1632,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Matsumura Goshun",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-36_100_18_jps-012.jpg",
+"fw": 3916,
+"src": "met",
+"slot": {
+"x": 0.58,
+"y": 0.189,
+"w": 0.2,
+"h": 0.358
+},
+"empty": 3.2
+},
+{
+"id": "mt51582",
+"name": "Horse and Landscape",
+"w": 1895,
+"h": 2200,
+"cat": "thu-vat",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP154416.jpg",
+"fw": 2917,
+"src": "met",
+"slot": {
+"x": 0.38,
+"y": 0.026,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 12.3
+},
+{
+"id": "mt54735",
+"name": "Jumping Fish",
+"w": 1674,
+"h": 2200,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Watanabe Seitei",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211863.jpg",
+"fw": 2882,
+"src": "met",
+"slot": {
+"x": 0.745,
+"y": 0.027,
+"w": 0.26,
+"h": 0.376
+},
+"empty": 5.1
+},
+{
+"id": "mt54612",
+"name": "Eagle Attacking Fish",
+"w": 1671,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211809.jpg",
+"fw": 2864,
+"src": "met",
+"slot": {
+"x": 0.77,
+"y": 0.027,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 14.2
+},
+{
+"id": "mt54617",
+"name": "Fish in a Whirlpool",
+"w": 1682,
+"h": 2200,
+"cat": "thuyen",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211790.jpg",
+"fw": 2893,
+"src": "met",
+"slot": {
+"x": 0.575,
+"y": 0.027,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 11.7
+},
+{
+"id": "mt54675",
+"name": "Bird Catching Fish Among Reeds",
+"w": 1706,
+"h": 2200,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Watanabe Seitei",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211833.jpg",
+"fw": 2907,
+"src": "met",
+"slot": {
+"x": 0.77,
+"y": 0.027,
+"w": 0.4,
+"h": 0.236
+},
+"empty": 14.2
+},
+{
+"id": "mt54741",
+"name": "Bottom of the Sea Showing Cray Fish",
+"w": 1643,
+"h": 2200,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Seki Shūkō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211870.jpg",
+"fw": 2853,
+"src": "met",
+"slot": {
+"x": 0.605,
+"y": 0.03,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 3.9
+},
+{
+"id": "mt39937",
+"name": "Fish at play",
+"w": 2200,
+"h": 1980,
+"cat": "thu-vat",
+"culture": "China",
+"creator": "Zhao Kexiong",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP153501.jpg",
+"fw": 3783,
+"src": "met",
+"slot": {
+"x": 0.34,
+"y": 0.028,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 77.2
+},
+{
+"id": "mt45670",
+"name": "Flowers, fish, and crabs",
+"w": 1566,
+"h": 2200,
+"cat": "thu-vat",
+"culture": "China",
+"creator": "Liu Jie",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-19134-002.jpg",
+"fw": 2805,
+"src": "met",
+"slot": {
+"x": 0.205,
+"y": 0.028,
+"w": 0.26,
+"h": 0.377
+},
+"empty": 26.8
+},
+{
+"id": "mt41491",
+"name": "Fish and rocks",
+"w": 1247,
+"h": 2200,
+"cat": "thu-vat",
+"culture": "China",
+"creator": "Bada Shanren (Zhu Da)",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-19461-002.jpg",
+"fw": 2230,
+"src": "met",
+"slot": {
+"x": 0.835,
+"y": 0.21,
+"w": 0.26,
+"h": 0.38
+},
+"empty": 6.6
+},
+{
+"id": "mt754013",
+"name": "Red lotus and fish",
+"w": 1323,
+"h": 2200,
+"cat": "thu-vat",
+"culture": "China",
+"creator": "Tang Guang",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-14063-024.jpg",
+"fw": 2370,
+"src": "met",
+"slot": {
+"x": 0.835,
+"y": 0.027,
+"w": 0.26,
+"h": 0.38
+},
+"empty": 35.3
+},
+{
+"id": "mt49063",
+"name": "Tiger",
+"w": 943,
+"h": 2200,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Gan Ku",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/36_100_11_O2.jpg",
+"fw": 1010,
+"src": "met",
+"slot": {
+"x": 0.32,
+"y": 0.03,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 4.7
+},
+{
+"id": "mt57300",
+"name": "Tiger",
+"w": 2200,
+"h": 1595,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Hokusai School",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-1310-001.jpg",
+"fw": 3522,
+"src": "met",
+"slot": {
+"x": 0.095,
+"y": 0.048,
+"w": 0.13,
+"h": 0.497
+},
+"empty": 25.2
+},
+{
+"id": "mt74669",
+"name": "Nobleman Hunting a Tiger",
+"w": 1191,
+"h": 1226,
+"cat": "thu-vat",
+"culture": "Western India, Rajasthan, Udaipur or Kota",
+"creator": "",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP166084.jpg",
+"fw": 1191,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.029,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 28.3
+},
+{
+"id": "mt38047",
+"name": "Study for a Tiger Hunt",
+"w": 2200,
+"h": 986,
+"cat": "thu-vat",
+"culture": "Western India, Rajasthan, Kota",
+"creator": "Sheikh Taju",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP342079.jpg",
+"fw": 3857,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.044,
+"w": 0.2,
+"h": 0.356
+},
+"empty": 21.1
+},
+{
+"id": "mt757347",
+"name": "Tiger, Tigress and Cub",
+"w": 2200,
+"h": 872,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Kishi Chikudō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-17989-073.jpg",
+"fw": 3710,
+"src": "met",
+"slot": {
+"x": 0.095,
+"y": 0.089,
+"w": 0.13,
+"h": 0.494
+},
+"empty": 4.6
+},
+{
+"id": "mt57306",
+"name": "Monkey and Bee",
+"w": 1942,
+"h": 1472,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Hokusai School",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/38_106_13_115897.jpg",
+"fw": 1942,
+"src": "met",
+"slot": {
+"x": 0.095,
+"y": 0.046,
+"w": 0.13,
+"h": 0.5
+},
+"empty": 5.6
+},
+{
+"id": "mt54634",
+"name": "Monkey Hanging from Grapevines",
+"w": 1691,
+"h": 2200,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211816.jpg",
+"fw": 2900,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.027,
+"w": 0.26,
+"h": 0.377
+},
+"empty": 16.4
+},
+{
+"id": "mt54620",
+"name": "Waterfall, Eagle and Monkey",
+"w": 1672,
+"h": 2200,
+"cat": "thu-vat",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211793.jpg",
+"fw": 2849,
+"src": "met",
+"slot": {
+"x": 0.4,
+"y": 0.209,
+"w": 0.26,
+"h": 0.376
+},
+"empty": 44.6
+},
+{
+"id": "mt54604",
+"name": "Eagle Attacking a Monkey",
+"w": 1072,
+"h": 1969,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP279656.jpg",
+"fw": 1072,
+"src": "met",
+"slot": {
+"x": 0.805,
+"y": 0.03,
+"w": 0.32,
+"h": 0.3
+},
+"empty": 12.5
+},
+{
+"id": "mt57273",
+"name": "Chidori Birds",
+"w": 2200,
+"h": 1470,
+"cat": "thuyen",
+"culture": "Japan",
+"creator": "Katsushika Hokusai",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-24990-001.jpg",
+"fw": 3659,
+"src": "met",
+"slot": {
+"x": 0.4,
+"y": 0.03,
+"w": 0.2,
+"h": 0.358
+},
+"empty": 5.1
+},
+{
+"id": "mt54671",
+"name": "Birds and Flowers",
+"w": 1697,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Watanabe Seitei",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211829.jpg",
+"fw": 2857,
+"src": "met",
+"slot": {
+"x": 0.655,
+"y": 0.05,
+"w": 0.32,
+"h": 0.297
+},
+"empty": 16.9
+},
+{
+"id": "mt51689",
+"name": "Landscape with Birds",
+"w": 2187,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP154425.jpg",
+"fw": 3662,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.03,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 44.8
+},
+{
+"id": "mt36144",
+"name": "Flowers and Birds",
+"w": 2200,
+"h": 1905,
+"cat": "hoa-dieu",
+"culture": "China",
+"creator": "Ren Yi (Ren Bonian)",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-32361-001.jpg",
+"fw": 3410,
+"src": "met",
+"slot": {
+"x": 0.905,
+"y": 0.075,
+"w": 0.13,
+"h": 0.497
+},
+"empty": 2.0
+},
+{
+"id": "mt54684",
+"name": "Three Birds on Branch",
+"w": 1684,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Watanabe Seitei",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211836.jpg",
+"fw": 2890,
+"src": "met",
+"slot": {
+"x": 0.62,
+"y": 0.027,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 9.1
+},
+{
+"id": "mt54745",
+"name": "Small Birds and Bamboo",
+"w": 1747,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Kawabata Gyokushō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211874.jpg",
+"fw": 3128,
+"src": "met",
+"slot": {
+"x": 0.62,
+"y": 0.052,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 3.4
+},
+{
+"id": "mt54698",
+"name": "Birds on a Branch",
+"w": 1700,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Watanabe Seitei",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211844.jpg",
+"fw": 2850,
+"src": "met",
+"slot": {
+"x": 0.685,
+"y": 0.027,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 11.6
+},
+{
+"id": "mt51619",
+"name": "Birds, Insects and Flowers",
+"w": 1593,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "China",
+"creator": "Yi Zhai",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP154434.jpg",
+"fw": 2853,
+"src": "met",
+"slot": {
+"x": 0.505,
+"y": 0.072,
+"w": 0.26,
+"h": 0.377
+},
+"empty": 6.8
+},
+{
+"id": "mt51600",
+"name": "Two Birds and Bamboo Plant",
+"w": 2200,
+"h": 1583,
+"cat": "hoa-dieu",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP154467.jpg",
+"fw": 2504,
+"src": "met",
+"slot": {
+"x": 0.875,
+"y": 0.028,
+"w": 0.16,
+"h": 0.417
+},
+"empty": 15.4
+},
+{
+"id": "mt54639",
+"name": "Owl Mocked by Small Birds",
+"w": 1667,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211821.jpg",
+"fw": 2887,
+"src": "met",
+"slot": {
+"x": 0.245,
+"y": 0.14,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 21.6
+},
+{
+"id": "mt40353",
+"name": "Mynah Birds Attacking an Owl",
+"w": 2200,
+"h": 1824,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Sesson Shūkei",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-29_100_453_jps-003.jpg",
+"fw": 3613,
+"src": "met",
+"slot": {
+"x": 0.56,
+"y": 0.024,
+"w": 0.16,
+"h": 0.416
+},
+"empty": 14.9
+},
+{
+"id": "mt54615",
+"name": "Two Birds on a Branch",
+"w": 1678,
+"h": 2200,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211812.jpg",
+"fw": 2829,
+"src": "met",
+"slot": {
+"x": 0.29,
+"y": 0.027,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 4.8
+},
+{
+"id": "mt57229",
+"name": "Sketches of Birds and Animals",
+"w": 2200,
+"h": 730,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP232503_CRD.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.235,
+"y": 0.076,
+"w": 0.2,
+"h": 0.348
+},
+"empty": 3.3
+},
+{
+"id": "mt78221",
+"name": "Mynah Birds",
+"w": 1945,
+"h": 870,
+"cat": "hoa-dieu",
+"culture": "Japan",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP281419.jpg",
+"fw": 1945,
+"src": "met",
+"slot": {
+"x": 0.155,
+"y": 0.067,
+"w": 0.13,
+"h": 0.494
+},
+"empty": 24.8
+},
+{
+"id": "mt54646",
+"name": "Snow Landscape",
+"w": 1612,
+"h": 2200,
+"cat": "mua-dong",
+"culture": "Japan",
+"creator": "Hashimoto Gahō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211828.jpg",
+"fw": 2725,
+"src": "met",
+"slot": {
+"x": 0.23,
+"y": 0.029,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 5.2
+},
+{
+"id": "mt49026",
+"name": "Herons in the Snow",
+"w": 1247,
+"h": 2200,
+"cat": "mua-dong",
+"culture": "Japan",
+"creator": "Nakabayashi Chikutō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP277632.jpg",
+"fw": 2233,
+"src": "met",
+"slot": {
+"x": 0.32,
+"y": 0.323,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 10.2
+},
+{
+"id": "mt57189",
+"name": "Lacquer Paintings of Various Subjects: Bird and Willow in Snow",
+"w": 1959,
+"h": 2200,
+"cat": "mua-dong",
+"culture": "Japan",
+"creator": "Shibata Zeshin",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP205528.jpg",
+"fw": 3051,
+"src": "met",
+"slot": {
+"x": 0.19,
+"y": 0.071,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 5.9
+},
+{
+"id": "mt54640",
+"name": "Crow Flying in the Snow",
+"w": 1689,
+"h": 2200,
+"cat": "mua-dong",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211822.jpg",
+"fw": 2901,
+"src": "met",
+"slot": {
+"x": 0.245,
+"y": 0.027,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 12.3
+},
+{
+"id": "mt671026",
+"name": "Puppies in the Snow",
+"w": 2200,
+"h": 2000,
+"cat": "mua-dong",
+"culture": "Japan",
+"creator": "Nagasawa Rosetsu 長澤蘆雪",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-13581-004.jpg",
+"fw": 3624,
+"src": "met",
+"slot": {
+"x": 0.19,
+"y": 0.203,
+"w": 0.32,
+"h": 0.297
+},
+"empty": 2.9
+},
+{
+"id": "mt57190",
+"name": "Lacquer Paintings of Various Subjects: Snow Shelter for a Tree with Sparrow",
+"w": 1940,
+"h": 2200,
+"cat": "mua-dong",
+"culture": "Japan",
+"creator": "Shibata Zeshin",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP205529.jpg",
+"fw": 2983,
+"src": "met",
+"slot": {
+"x": 0.82,
+"y": 0.093,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 4.8
+},
+{
+"id": "mt77191",
+"name": "In Verdant Mountains Hoping for Snow",
+"w": 2200,
+"h": 1650,
+"cat": "mua-dong",
+"culture": "Japan",
+"creator": "Urakami (Uragami) Gyokudō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-29457-002.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.2,
+"y": 0.087,
+"w": 0.13,
+"h": 0.5
+},
+"empty": 17.4
+},
+{
+"id": "mt49092",
+"name": "Light Snow on the Mountain Pass",
+"w": 1358,
+"h": 1951,
+"cat": "mua-dong",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP156829.jpg",
+"fw": 1358,
+"src": "met",
+"slot": {
+"x": 0.49,
+"y": 0.028,
+"w": 0.32,
+"h": 0.3
+},
+"empty": 53.7
+},
+{
+"id": "mt35970",
+"name": "Song of the Lute",
+"w": 2200,
+"h": 1742,
+"cat": "thuyen",
+"culture": "China",
+"creator": "Ding Yunpeng",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-16368-003.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.19,
+"y": 0.025,
+"w": 0.2,
+"h": 0.354
+},
+"empty": 8.5
+},
+{
+"id": "mt670926",
+"name": "Shimabara Courtesans Exorcizing Demons",
+"w": 898,
+"h": 2200,
+"cat": "thuyen",
+"culture": "Japan",
+"creator": "Miyagawa Isshō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-29303-002.jpg",
+"fw": 1606,
+"src": "met",
+"slot": {
+"x": 0.31,
+"y": 0.078,
+"w": 0.26,
+"h": 0.38
+},
+"empty": 12.5
+},
+{
+"id": "mt45072",
+"name": "Landscape",
+"w": 2200,
+"h": 1104,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Sesson Shūkei",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-1982_244_16_cc-001.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.445,
+"y": 0.11,
+"w": 0.2,
+"h": 0.36
+},
+"empty": 11.0
+},
+{
+"id": "mt45070",
+"name": "Landscape",
+"w": 2200,
+"h": 1855,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Kano Motonobu",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-41805-002.jpg",
+"fw": 3507,
+"src": "met",
+"slot": {
+"x": 0.655,
+"y": 0.195,
+"w": 0.2,
+"h": 0.355
+},
+"empty": 7.2
+},
+{
+"id": "mt51498",
+"name": "Landscape",
+"w": 2200,
+"h": 1729,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP154411.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.67,
+"y": 0.025,
+"w": 0.2,
+"h": 0.357
+},
+"empty": 52.2
+},
+{
+"id": "mt51502",
+"name": "Landscape",
+"w": 2200,
+"h": 1541,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP154415.jpg",
+"fw": 3633,
+"src": "met",
+"slot": {
+"x": 0.325,
+"y": 0.029,
+"w": 0.2,
+"h": 0.357
+},
+"empty": 6.8
+},
+{
+"id": "mt51624",
+"name": "Landscape",
+"w": 1676,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Wu Tong",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-32885-002.jpg",
+"fw": 2939,
+"src": "met",
+"slot": {
+"x": 0.835,
+"y": 0.027,
+"w": 0.26,
+"h": 0.376
+},
+"empty": 35.0
+},
+{
+"id": "mt671033",
+"name": "Landscape",
+"w": 2200,
+"h": 793,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Unkoku Tōban",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/2015_300_220_D1_Burke.jpg",
+"fw": 3940,
+"src": "met",
+"slot": {
+"x": 0.89,
+"y": 0.028,
+"w": 0.16,
+"h": 0.417
+},
+"empty": 29.6
+},
+{
+"id": "mt51541",
+"name": "Landscape",
+"w": 2200,
+"h": 2089,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP160906.jpg",
+"fw": 3779,
+"src": "met",
+"slot": {
+"x": 0.35,
+"y": 0.153,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 7.8
+},
+{
+"id": "mt51793",
+"name": "Landscape",
+"w": 1638,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Dong Gao",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-33001-002.jpg",
+"fw": 2904,
+"src": "met",
+"slot": {
+"x": 0.835,
+"y": 0.03,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 31.8
+},
+{
+"id": "mt53570",
+"name": "Landscape",
+"w": 1641,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Wu Tong",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-32888-002.jpg",
+"fw": 2935,
+"src": "met",
+"slot": {
+"x": 0.16,
+"y": 0.03,
+"w": 0.26,
+"h": 0.377
+},
+"empty": 34.2
+},
+{
+"id": "mt54696",
+"name": "Landscape",
+"w": 1576,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Hashimoto Gahō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211843.jpg",
+"fw": 2715,
+"src": "met",
+"slot": {
+"x": 0.26,
+"y": 0.029,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 4.9
+},
+{
+"id": "mt36071",
+"name": "Landscape",
+"w": 1378,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Wang Hui",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-37658-002.jpg",
+"fw": 2468,
+"src": "met",
+"slot": {
+"x": 0.23,
+"y": 0.028,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 23.8
+},
+{
+"id": "mt51481",
+"name": "Landscape",
+"w": 892,
+"h": 1930,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/13_220_29_21031.jpg",
+"fw": 892,
+"src": "met",
+"slot": {
+"x": 0.77,
+"y": 0.028,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 60.5
+},
+{
+"id": "mt54710",
+"name": "Landscape",
+"w": 1689,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Kawabata Gyokushō",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211855.jpg",
+"fw": 3024,
+"src": "met",
+"slot": {
+"x": 0.29,
+"y": 0.05,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 9.0
+},
+{
+"id": "mt49079",
+"name": "Mountain Landscape",
+"w": 1970,
+"h": 1591,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Soga Shōhaku",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/36_100_66_O2_sf.jpg",
+"fw": 1970,
+"src": "met",
+"slot": {
+"x": 0.755,
+"y": 0.099,
+"w": 0.13,
+"h": 0.5
+},
+"empty": 7.1
+},
+{
+"id": "mt45642",
+"name": "Mountain Landscape",
+"w": 1291,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Gakuo Zokyu",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-36_100_10_jps-006.jpg",
+"fw": 2312,
+"src": "met",
+"slot": {
+"x": 0.365,
+"y": 0.217,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 7.3
+},
+{
+"id": "mt45352",
+"name": "Autumn Landscape",
+"w": 1422,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Yosa Buson",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP221130.jpg",
+"fw": 2470,
+"src": "met",
+"slot": {
+"x": 0.235,
+"y": 0.097,
+"w": 0.32,
+"h": 0.298
+},
+"empty": 19.5
+},
+{
+"id": "mt54619",
+"name": "Rocky Landscape",
+"w": 1671,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211792.jpg",
+"fw": 2860,
+"src": "met",
+"slot": {
+"x": 0.19,
+"y": 0.027,
+"w": 0.32,
+"h": 0.297
+},
+"empty": 10.4
+},
+{
+"id": "mt49052",
+"name": "Autumn Landscape",
+"w": 2200,
+"h": 1697,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Okamoto Toyohiko",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/36_100_84_O2_sf.jpg",
+"fw": 2519,
+"src": "met",
+"slot": {
+"x": 0.76,
+"y": 0.123,
+"w": 0.2,
+"h": 0.357
+},
+"empty": 2.8
+},
+{
+"id": "mt54628",
+"name": "Rocky Landscape",
+"w": 1679,
+"h": 2200,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Kawanabe Kyōsai 河鍋暁斎",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP211803.jpg",
+"fw": 2840,
+"src": "met",
+"slot": {
+"x": 0.23,
+"y": 0.027,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 36.8
+},
+{
+"id": "mt51858",
+"name": "Landscape with Autumn Foliage",
+"w": 1906,
+"h": 1232,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Shen Zhou",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP156825.jpg",
+"fw": 1906,
+"src": "met",
+"slot": {
+"x": 0.695,
+"y": 0.023,
+"w": 0.16,
+"h": 0.419
+},
+"empty": 18.3
+},
+{
+"id": "mt51856",
+"name": "Landscape with Four Pines",
+"w": 2200,
+"h": 1656,
+"cat": "son-thuy",
+"culture": "China",
+"creator": "Shen Zhou",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-37449-002.jpg",
+"fw": 3923,
+"src": "met",
+"slot": {
+"x": 0.535,
+"y": 0.026,
+"w": 0.2,
+"h": 0.358
+},
+"empty": 31.1
+},
+{
+"id": "mt44696",
+"name": "Gibbons in a Landscape",
+"w": 2200,
+"h": 1070,
+"cat": "son-thuy",
+"culture": "Japan",
+"creator": "Sesson Shūkei 雪村周継",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-15584-008.jpg",
+"fw": 3894,
+"src": "met",
+"slot": {
+"x": 0.41,
+"y": 0.103,
+"w": 0.13,
+"h": 0.495
+},
+"empty": 9.6
+}
+]

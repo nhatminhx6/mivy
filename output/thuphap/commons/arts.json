@@ -1,0 +1,822 @@
+[
+{
+"id": "wc000",
+"name": "Bada Shanren - Lotus and Ducks - Google Art Project",
+"w": 1016,
+"h": 1826,
+"cat": "sen",
+"culture": "China",
+"creator": "Bada Shanren",
+"date": "1696",
+"full": "https://upload.wikimedia.org/wikipedia/commons/6/69/Bada_Shanren_-_Lotus_and_Ducks_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1016,
+"src": "wc",
+"slot": {
+"x": 0.245,
+"y": 0.028,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 19.2
+},
+{
+"id": "wc007",
+"name": "LiShan-LotusFlowers-ShanghaiMuseum-May27-08",
+"w": 1072,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "Li Shan",
+"date": "1735",
+"full": "https://upload.wikimedia.org/wikipedia/commons/d/dc/LiShan-LotusFlowers-ShanghaiMuseum-May27-08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1728,
+"src": "wc",
+"slot": {
+"x": 0.605,
+"y": 0.029,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 28.7
+},
+{
+"id": "wc008",
+"name": "Lotus and Mandarin Ducks LACMA M.78.39",
+"w": 709,
+"h": 2015,
+"cat": "sen",
+"culture": "China",
+"creator": "\nXie Jin (China, 1747-1819)",
+"date": "1818date QS:P571,+1818-00-00T00:00:00Z/9",
+"full": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Lotus_and_Mandarin_Ducks_LACMA_M.78.39.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 709,
+"src": "wc",
+"slot": {
+"x": 0.835,
+"y": 0.129,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 24.7
+},
+{
+"id": "wc009",
+"name": "Lotuses on a Summer Evening (IA mma lotuses on a summer evening 41486)",
+"w": 919,
+"h": 1978,
+"cat": "sen",
+"culture": "China",
+"creator": "\nYun Shouping",
+"date": "",
+"full": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Lotuses_on_a_Summer_Evening_%28IA_mma_lotuses_on_a_summer_evening_41486%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 919,
+"src": "wc",
+"slot": {
+"x": 0.635,
+"y": 0.028,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 6.6
+},
+{
+"id": "wc014",
+"name": "Xiao Junxian - Lotus Ink on paper, hanging scroll, with one seal of the artist",
+"w": 1135,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "Xiao Junxian",
+"date": "",
+"full": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Xiao_Junxian_-_Lotus_Ink_on_paper%2C_hanging_scroll%2C_with_one_seal_of_the_artist.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 2738,
+"src": "wc",
+"slot": {
+"x": 0.65,
+"y": 0.33,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 6.7
+},
+{
+"id": "wc019",
+"name": "元 佚名 蓮花圖 軸-Lotus and waterbirds MET DT242921",
+"w": 1611,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "\nUnknown authorUnknown author",
+"date": "circa 1300date QS:P571,+1300-00-00T00:00",
+"full": "https://upload.wikimedia.org/wikipedia/commons/0/0a/%E5%85%83_%E4%BD%9A%E5%90%8D_%E8%93%AE%E8%8A%B1%E5%9C%96_%E8%BB%B8-Lotus_and_waterbirds_MET_DT242921.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 2468,
+"src": "wc",
+"slot": {
+"x": 0.205,
+"y": 0.073,
+"w": 0.26,
+"h": 0.377
+},
+"empty": 10.2
+},
+{
+"id": "wc028",
+"name": "清 石濤 (朱若極) 花石圖 軸-Hibiscus, Lotus, and Rock MET DT375237",
+"w": 1168,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "Shitao",
+"date": "circa 1705date QS:P571,+1705-00-00T00:00",
+"full": "https://upload.wikimedia.org/wikipedia/commons/8/8f/%E6%B8%85_%E7%9F%B3%E6%BF%A4_%28%E6%9C%B1%E8%8B%A5%E6%A5%B5%29_%E8%8A%B1%E7%9F%B3%E5%9C%96_%E8%BB%B8-Hibiscus%2C_Lotus%2C_and_Rock_MET_DT375237.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1875,
+"src": "wc",
+"slot": {
+"x": 0.52,
+"y": 0.029,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 34.4
+},
+{
+"id": "wc035",
+"name": "Lü Ji Egret, Eagle, and the falling Lotus Flowers. 190x105,2cm. Palace Museum Be",
+"w": 1209,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "Lü Ji",
+"date": "15th centurydate QS:P571,+1450-00-00T00:",
+"full": "https://upload.wikimedia.org/wikipedia/commons/0/0c/L%C3%BC_Ji_Egret%2C_Eagle%2C_and_the_falling_Lotus_Flowers._190x105%2C2cm._Palace_Museum_Beijing.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1316,
+"src": "wc",
+"slot": {
+"x": 0.755,
+"y": 0.027,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 7.2
+},
+{
+"id": "wc041",
+"name": "Bada Shanren (Zhu Da) - Birds in a lotus pond - 1989.363.135 - Metropolitan Muse",
+"w": 2200,
+"h": 1004,
+"cat": "sen",
+"culture": "China",
+"creator": "Bada Shanren",
+"date": "1690",
+"full": "https://upload.wikimedia.org/wikipedia/commons/7/73/Bada_Shanren_%28Zhu_Da%29_-_Birds_in_a_lotus_pond_-_1989.363.135_-_Metropolitan_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 3891,
+"src": "wc",
+"slot": {
+"x": 0.13,
+"y": 0.242,
+"w": 0.2,
+"h": 0.352
+},
+"empty": 4.8
+},
+{
+"id": "wc042",
+"name": "Gao Fenghan - Ink Lotus after Bada Shanren - 2000.38.2 - Minneapolis Institute o",
+"w": 733,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "Gao Fenghan",
+"date": "1727 ",
+"full": "https://upload.wikimedia.org/wikipedia/commons/1/13/Gao_Fenghan_-_Ink_Lotus_after_Bada_Shanren_-_2000.38.2_-_Minneapolis_Institute_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 2261,
+"src": "wc",
+"slot": {
+"x": 0.74,
+"y": 0.354,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 20.2
+},
+{
+"id": "wc044",
+"name": "Zhu Da - Lotus and Waterfowl - 1956.1 - Art Institute of Chicago",
+"w": 841,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "Bada Shanren",
+"date": "1697 ",
+"full": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Zhu_Da_-_Lotus_and_Waterfowl_-_1956.1_-_Art_Institute_of_Chicago.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1107,
+"src": "wc",
+"slot": {
+"x": 0.485,
+"y": 0.352,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 20.7
+},
+{
+"id": "wc045",
+"name": "Zhu Da 朱耷 - Two Grasshoppers on Lotus Leaves - y1963-39 f - Princeton University",
+"w": 1426,
+"h": 1990,
+"cat": "sen",
+"culture": "China",
+"creator": "Bada Shanren",
+"date": "1681",
+"full": "https://upload.wikimedia.org/wikipedia/commons/1/15/Zhu_Da_%E6%9C%B1%E8%80%B7_-_Two_Grasshoppers_on_Lotus_Leaves_-_y1963-39_f_-_Princeton_University_Art_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1426,
+"src": "wc",
+"slot": {
+"x": 0.505,
+"y": 0.115,
+"w": 0.32,
+"h": 0.297
+},
+"empty": 5.2
+},
+{
+"id": "wc051",
+"name": "清 八大山人 （朱耷） 蓮塘戲禽圖 卷-Birds in a lotus pond MET DP205834",
+"w": 2200,
+"h": 1096,
+"cat": "sen",
+"culture": "China",
+"creator": "Bada Shanren",
+"date": "circa 1690date QS:P571,+1690-00-00T00:00",
+"full": "https://upload.wikimedia.org/wikipedia/commons/f/f2/%E6%B8%85_%E5%85%AB%E5%A4%A7%E5%B1%B1%E4%BA%BA_%EF%BC%88%E6%9C%B1%E8%80%B7%EF%BC%89_%E8%93%AE%E5%A1%98%E6%88%B2%E7%A6%BD%E5%9C%96_%E5%8D%B7-Birds_in_a_lotus_pond_MET_DP205834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 3567,
+"src": "wc",
+"slot": {
+"x": 0.13,
+"y": 0.23,
+"w": 0.2,
+"h": 0.36
+},
+"empty": 12.2
+},
+{
+"id": "wc053",
+"name": "清 八大山人 （朱耷） 蓮塘戲禽圖 卷-Birds in a lotus pond MET DP205836",
+"w": 2200,
+"h": 1004,
+"cat": "sen",
+"culture": "China",
+"creator": "Bada Shanren",
+"date": "circa 1690date QS:P571,+1690-00-00T00:00",
+"full": "https://upload.wikimedia.org/wikipedia/commons/7/71/%E6%B8%85_%E5%85%AB%E5%A4%A7%E5%B1%B1%E4%BA%BA_%EF%BC%88%E6%9C%B1%E8%80%B7%EF%BC%89_%E8%93%AE%E5%A1%98%E6%88%B2%E7%A6%BD%E5%9C%96_%E5%8D%B7-Birds_in_a_lotus_pond_MET_DP205836.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 3891,
+"src": "wc",
+"slot": {
+"x": 0.13,
+"y": 0.242,
+"w": 0.2,
+"h": 0.352
+},
+"empty": 4.8
+},
+{
+"id": "wc060",
+"name": "Bian Shoumin - Lotus Leaves and Water Reeds - 1989.363.164 - Metropolitan Museum",
+"w": 2200,
+"h": 936,
+"cat": "sen",
+"culture": "China",
+"creator": "Bian Shoumin",
+"date": "between 1729 and 1750date QS:P,+1750-00-",
+"full": "https://upload.wikimedia.org/wikipedia/commons/6/62/Bian_Shoumin_-_Lotus_Leaves_and_Water_Reeds_-_1989.363.164_-_Metropolitan_Museum_of_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 3944,
+"src": "wc",
+"slot": {
+"x": 0.545,
+"y": 0.094,
+"w": 0.13,
+"h": 0.494
+},
+"empty": 22.3
+},
+{
+"id": "wc065",
+"name": "Chen Jiayan - Birds by a Lotus Pond - 1999.130.1 - Yale University Art Gallery",
+"w": 947,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "Chen Jiayan",
+"date": "1643 ",
+"full": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Chen_Jiayan_-_Birds_by_a_Lotus_Pond_-_1999.130.1_-_Yale_University_Art_Gallery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 823,
+"src": "wc",
+"slot": {
+"x": 0.16,
+"y": 0.17,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 24.0
+},
+{
+"id": "wc068",
+"name": "Chinese - Ducks in a Lotus Pond - Walters 3566",
+"w": 743,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "\nAnonymous (China)Unknown author",
+"date": "17th centurydate QS:P571,+1650-00-00T00:",
+"full": "https://upload.wikimedia.org/wikipedia/commons/6/63/Chinese_-_Ducks_in_a_Lotus_Pond_-_Walters_3566.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 605,
+"src": "wc",
+"slot": {
+"x": 0.835,
+"y": 0.029,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 12.9
+},
+{
+"id": "wc069",
+"name": "Chinese - Ducks in a Lotus Pond - Walters 3566 - Detail A",
+"w": 1280,
+"h": 1374,
+"cat": "sen",
+"culture": "China",
+"creator": "\nAnonymous (China)Unknown author",
+"date": "17th centurydate QS:P571,+1650-00-00T00:",
+"full": "https://upload.wikimedia.org/wikipedia/commons/3/32/Chinese_-_Ducks_in_a_Lotus_Pond_-_Walters_3566_-_Detail_A.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1676,
+"src": "wc",
+"slot": {
+"x": 0.835,
+"y": 0.028,
+"w": 0.26,
+"h": 0.377
+},
+"empty": 9.6
+},
+{
+"id": "wc070",
+"name": "Chinese - Ducks in a Lotus Pond - Walters 3566 - Detail B",
+"w": 1280,
+"h": 1638,
+"cat": "sen",
+"culture": "China",
+"creator": "\nAnonymous (China)Unknown author",
+"date": "17th centurydate QS:P571,+1650-00-00T00:",
+"full": "https://upload.wikimedia.org/wikipedia/commons/2/28/Chinese_-_Ducks_in_a_Lotus_Pond_-_Walters_3566_-_Detail_B.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1407,
+"src": "wc",
+"slot": {
+"x": 0.515,
+"y": 0.027,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 15.7
+},
+{
+"id": "wc071",
+"name": "Chinese - Ducks in a Lotus Pond - Walters 3566 - Detail C",
+"w": 1800,
+"h": 1419,
+"cat": "sen",
+"culture": "China",
+"creator": "\nAnonymous (China)Unknown author",
+"date": "17th centurydate QS:P571,+1650-00-00T00:",
+"full": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Chinese_-_Ducks_in_a_Lotus_Pond_-_Walters_3566_-_Detail_C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1800,
+"src": "wc",
+"slot": {
+"x": 0.13,
+"y": 0.234,
+"w": 0.2,
+"h": 0.354
+},
+"empty": 12.8
+},
+{
+"id": "wc082",
+"name": "Autumn Moon LACMA M.2007.73.1",
+"w": 656,
+"h": 2200,
+"cat": "trang",
+"culture": "Japan",
+"creator": "\nŌtagaki Rengetsu (Japan, 1791-1875), Wada Gesshin (Japan, 1800-1870)",
+"date": "1870date QS:P571,+1870-00-00T00:00:00Z/9",
+"full": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Autumn_Moon_LACMA_M.2007.73.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1601,
+"src": "wc",
+"slot": {
+"x": 0.16,
+"y": 0.221,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 4.9
+},
+{
+"id": "wc092",
+"name": "Moonlit Landscape MET LC-TR 168 1ab 2020 sr1-006",
+"w": 858,
+"h": 2200,
+"cat": "trang",
+"culture": "China",
+"creator": "\nCreator:Nagasawa Rosetsu 長澤蘆雪",
+"date": "1794–95",
+"full": "https://upload.wikimedia.org/wikipedia/commons/d/de/Moonlit_Landscape_MET_LC-TR_168_1ab_2020_sr1-006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1524,
+"src": "wc",
+"slot": {
+"x": 0.32,
+"y": 0.029,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 4.3
+},
+{
+"id": "wc095",
+"name": "Plum Blossoms under a Crescent Moon LACMA M.2006.198.2 (1 of 2)",
+"w": 546,
+"h": 2200,
+"cat": "trang",
+"culture": "Japan",
+"creator": "\nTakada Keiho (Japan, 1674-1755)",
+"date": "1741date QS:P571,+1741-00-00T00:00:00Z/9",
+"full": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Plum_Blossoms_under_a_Crescent_Moon_LACMA_M.2006.198.2_%281_of_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 485,
+"src": "wc",
+"slot": {
+"x": 0.23,
+"y": 0.055,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 3.2
+},
+{
+"id": "wc101",
+"name": "The Spirit of the Deceased Yūgao Entwined in Moonflower Vines, based on the prin",
+"w": 834,
+"h": 2200,
+"cat": "trang",
+"culture": "China",
+"creator": "Yoshitoshi",
+"date": "circa 1892date QS:P571,+1892-00-00T00:00",
+"full": "https://upload.wikimedia.org/wikipedia/commons/6/68/The_Spirit_of_the_Deceased_Y%C5%ABgao_Entwined_in_Moonflower_Vines%2C_based_on_the_print_%E2%80%9CThe_Lady_of_the_Evening_Faces%2C%E2%80%9D_from_the_series_One_Hundred_Aspects_of_the_Moon_%28Tsuki_hyakushi-_Genji_Y%C5%ABgao_no_maki%29_MET_LC-SL_7_2019_13_1ad_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1517,
+"src": "wc",
+"slot": {
+"x": 0.28,
+"y": 0.176,
+"w": 0.26,
+"h": 0.38
+},
+"empty": 7.9
+},
+{
+"id": "wc103",
+"name": "明 顧懿德 倣王蒙玩月圖 軸-Enjoying the Moon- Landscape in the Manner of Wang Meng MET 13 22",
+"w": 1280,
+"h": 1784,
+"cat": "trang",
+"culture": "China",
+"creator": "\nCreator:Gu Yide",
+"date": "dated 1628",
+"full": "https://upload.wikimedia.org/wikipedia/commons/6/6e/%E6%98%8E_%E9%A1%A7%E6%87%BF%E5%BE%B7_%E5%80%A3%E7%8E%8B%E8%92%99%E7%8E%A9%E6%9C%88%E5%9C%96_%E8%BB%B8-Enjoying_the_Moon-_Landscape_in_the_Manner_of_Wang_Meng_MET_13_220_111_d1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1435,
+"src": "wc",
+"slot": {
+"x": 0.16,
+"y": 0.029,
+"w": 0.26,
+"h": 0.38
+},
+"empty": 7.4
+},
+{
+"id": "wc109",
+"name": "清 浸月圖 軸-Plum Blossoms in Moonlight MET DP146993",
+"w": 768,
+"h": 1975,
+"cat": "trang",
+"culture": "China",
+"creator": "Tong Yu",
+"date": "second half of the 18th century",
+"full": "https://upload.wikimedia.org/wikipedia/commons/4/42/%E6%B8%85_%E6%B5%B8%E6%9C%88%E5%9C%96_%E8%BB%B8-Plum_Blossoms_in_Moonlight_MET_DP146993.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 958,
+"src": "wc",
+"slot": {
+"x": 0.385,
+"y": 0.216,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 10.1
+},
+{
+"id": "wc115",
+"name": "Chen Shuren - Fishing Boat in the Moonlight (undated)",
+"w": 970,
+"h": 2200,
+"cat": "trang",
+"culture": "China",
+"creator": "Chen Shuren",
+"date": "Unknown date",
+"full": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Chen_Shuren_-_Fishing_Boat_in_the_Moonlight_%28undated%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 2284,
+"src": "wc",
+"slot": {
+"x": 0.485,
+"y": 0.102,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 5.8
+},
+{
+"id": "wc118",
+"name": "Clevelandart 1997.89",
+"w": 1812,
+"h": 1772,
+"cat": "trang",
+"culture": "China",
+"creator": "Ma Yuan",
+"date": "1189date QS:P571,+1189-00-00T00:00:00Z/9",
+"full": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Clevelandart_1997.89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 3209,
+"src": "wc",
+"slot": {
+"x": 0.16,
+"y": 0.026,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 5.0
+},
+{
+"id": "wc120",
+"name": "Gao Jianfu, Moonlight (1928)",
+"w": 693,
+"h": 2200,
+"cat": "trang",
+"culture": "China",
+"creator": "Gao Jianfu",
+"date": "1928",
+"full": "https://upload.wikimedia.org/wikipedia/commons/5/50/Gao_Jianfu%2C_Moonlight_%281928%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1008,
+"src": "wc",
+"slot": {
+"x": 0.805,
+"y": 0.29,
+"w": 0.32,
+"h": 0.299
+},
+"empty": 34.3
+},
+{
+"id": "wc130",
+"name": "元 佚名 對月圖 軸-Monk Reading a Sutra by Moonlight MET DP123753",
+"w": 796,
+"h": 1816,
+"cat": "trang",
+"culture": "China",
+"creator": "\nUnknown authorUnknown author",
+"date": "circa 1332date QS:P571,+1332-00-00T00:00",
+"full": "https://upload.wikimedia.org/wikipedia/commons/3/3a/%E5%85%83_%E4%BD%9A%E5%90%8D_%E5%B0%8D%E6%9C%88%E5%9C%96_%E8%BB%B8-Monk_Reading_a_Sutra_by_Moonlight_MET_DP123753.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 755,
+"src": "wc",
+"slot": {
+"x": 0.175,
+"y": 0.125,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 14.7
+},
+{
+"id": "wc134",
+"name": "'Egret, Moon and Wave', ink on paper by Sesson Shûkei",
+"w": 1337,
+"h": 1029,
+"cat": "trang",
+"culture": "China",
+"creator": "Sesson Shûkei",
+"date": "16th centurydate QS:P,+1550-00-00T00:00:",
+"full": "https://upload.wikimedia.org/wikipedia/commons/6/6d/%27Egret%2C_Moon_and_Wave%27%2C_ink_on_paper_by_Sesson_Sh%C3%BBkei.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1933,
+"src": "wc",
+"slot": {
+"x": 0.22,
+"y": 0.026,
+"w": 0.2,
+"h": 0.357
+},
+"empty": 5.2
+},
+{
+"id": "wc135",
+"name": "'Gibbons Grasping at the Moon' by Mizuta Chikuho, Honolulu Museum of Art 13218.1",
+"w": 380,
+"h": 2200,
+"cat": "trang",
+"culture": "China",
+"creator": "Mizuta Chikuho",
+"date": "1930sdate QS:P,+1930-00-00T00:00:00Z/8",
+"full": "https://upload.wikimedia.org/wikipedia/commons/6/6b/%27Gibbons_Grasping_at_the_Moon%27_by_Mizuta_Chikuho%2C_Honolulu_Museum_of_Art_13218.1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 955,
+"src": "wc",
+"slot": {
+"x": 0.395,
+"y": 0.175,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 18.4
+},
+{
+"id": "wc136",
+"name": "Arashiyama under a Summer's Moon by Shiokawa Bunrin",
+"w": 1056,
+"h": 2200,
+"cat": "trang",
+"culture": "China",
+"creator": "Shiokawa Bunrin",
+"date": "19th centurydate QS:P,+1850-00-00T00:00:",
+"full": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Arashiyama_under_a_Summer%27s_Moon_by_Shiokawa_Bunrin.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1302,
+"src": "wc",
+"slot": {
+"x": 0.16,
+"y": 0.029,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 25.6
+},
+{
+"id": "wc137",
+"name": "Cherry Blossom under Misty Moon by Konoshima Okoku",
+"w": 1280,
+"h": 1613,
+"cat": "trang",
+"culture": "China",
+"creator": "Konoshima Okoku",
+"date": "",
+"full": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Cherry_Blossom_under_Misty_Moon_by_Konoshima_Okoku.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1375,
+"src": "wc",
+"slot": {
+"x": 0.67,
+"y": 0.028,
+"w": 0.26,
+"h": 0.377
+},
+"empty": 5.6
+},
+{
+"id": "wc138",
+"name": "Collaborative painting by Edo literati artists, mid 1810s, Honolulu Museum of Ar",
+"w": 904,
+"h": 1902,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Sakai Hōitsu, Kuwagata Keisai, Kubo Shunman, Tani Bunchō, and Tani Bun'ichi",
+"date": "mid 1810s",
+"full": "https://upload.wikimedia.org/wikipedia/commons/7/73/Collaborative_painting_by_Edo_literati_artists%2C_mid_1810s%2C_Honolulu_Museum_of_Art%2C_13166.1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 904,
+"src": "wc",
+"slot": {
+"x": 0.715,
+"y": 0.29,
+"w": 0.32,
+"h": 0.299
+},
+"empty": 3.5
+},
+{
+"id": "wc144",
+"name": "Scholar Gazing at the Moon, Japan, Edo period, 1600s, ink and color on silk - Jo",
+"w": 1843,
+"h": 1213,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Daderot",
+"date": "2017-11-03 16:48:44",
+"full": "https://upload.wikimedia.org/wikipedia/commons/0/07/Scholar_Gazing_at_the_Moon%2C_Japan%2C_Edo_period%2C_1600s%2C_ink_and_color_on_silk_-_Jordan_Schnitzer_Museum_of_Art%2C_University_of_Oregon_-_Eugene%2C_Oregon_-_DSC09345.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 3304,
+"src": "wc",
+"slot": {
+"x": 0.61,
+"y": 0.182,
+"w": 0.2,
+"h": 0.356
+},
+"empty": 14.7
+},
+{
+"id": "wc146",
+"name": "Wolf under the Moon by Okamoto Shuki",
+"w": 864,
+"h": 1607,
+"cat": "trang",
+"culture": "China",
+"creator": "Okamoto Shuki",
+"date": "",
+"full": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Wolf_under_the_Moon_by_Okamoto_Shuki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 864,
+"src": "wc",
+"slot": {
+"x": 0.805,
+"y": 0.296,
+"w": 0.32,
+"h": 0.298
+},
+"empty": 15.8
+},
+{
+"id": "wc149",
+"name": "月に鴉図-Crow and the Moon MET DP211806",
+"w": 1872,
+"h": 2200,
+"cat": "trang",
+"culture": "China",
+"creator": "Kawanabe Kyōsai",
+"date": "circa 1887date QS:P571,+1887-00-00T00:00",
+"full": "https://upload.wikimedia.org/wikipedia/commons/1/16/%E6%9C%88%E3%81%AB%E9%B4%89%E5%9B%B3-Crow_and_the_Moon_MET_DP211806.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 2896,
+"src": "wc",
+"slot": {
+"x": 0.835,
+"y": 0.03,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 37.4
+},
+{
+"id": "wc158",
+"name": "Miscellaneous Studies (IA mma miscellaneous studies 37395)",
+"w": 1118,
+"h": 1065,
+"cat": "trang",
+"culture": "China",
+"creator": "\nChen Hongshou",
+"date": "",
+"full": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Miscellaneous_Studies_%28IA_mma_miscellaneous_studies_37395%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1468,
+"src": "wc",
+"slot": {
+"x": 0.835,
+"y": 0.026,
+"w": 0.26,
+"h": 0.377
+},
+"empty": 16.7
+},
+{
+"id": "wc160",
+"name": "南宋 佚名 倣馬遠 松陰玩月圖 冊頁-Viewing the Moon under a Pine Tree MET DP153498",
+"w": 1677,
+"h": 1671,
+"cat": "trang",
+"culture": "China",
+"creator": "Ma Yuan",
+"date": "early 13th centurydate QS:P571,+1250-00-",
+"full": "https://upload.wikimedia.org/wikipedia/commons/3/39/%E5%8D%97%E5%AE%8B_%E4%BD%9A%E5%90%8D_%E5%80%A3%E9%A6%AC%E9%81%A0_%E6%9D%BE%E9%99%B0%E7%8E%A9%E6%9C%88%E5%9C%96_%E5%86%8A%E9%A0%81-Viewing_the_Moon_under_a_Pine_Tree_MET_DP153498.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 3308,
+"src": "wc",
+"slot": {
+"x": 0.25,
+"y": 0.025,
+"w": 0.26,
+"h": 0.377
+},
+"empty": 6.1
+},
+{
+"id": "wc162",
+"name": "Gao Qipei - Bamboo, Plum Blossoms and Moon - Walters 35298E",
+"w": 1280,
+"h": 644,
+"cat": "trang",
+"culture": "China",
+"creator": "Gao Qipei",
+"date": "1713date QS:P571,+1713-00-00T00:00:00Z/9",
+"full": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Gao_Qipei_-_Bamboo%2C_Plum_Blossoms_and_Moon_-_Walters_35298E.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+"fw": 1800,
+"src": "wc",
+"slot": {
+"x": 0.905,
+"y": 0.089,
+"w": 0.13,
+"h": 0.495
+},
+"empty": 22.2
+}
+]
