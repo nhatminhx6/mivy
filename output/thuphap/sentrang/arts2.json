@@ -1,0 +1,142 @@
+[
+{
+"id": "mt77196",
+"name": "Egrets in a Lotus Pond",
+"w": 956,
+"h": 2200,
+"cat": "sen",
+"culture": "Japan",
+"creator": "Yamamoto Baiitsu",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-13580-002_cropped.jpg",
+"fw": 1535,
+"slot": {
+"x": 0.335,
+"y": 0.028,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 3.2,
+"src": "met"
+},
+{
+"id": "mt671056",
+"name": "Zhou Maoshu Admiring Lotuses",
+"w": 2200,
+"h": 1388,
+"cat": "sen",
+"culture": "Japan",
+"creator": "Kaihō Yūsetsu",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-12232-283.jpg",
+"fw": 3520,
+"slot": {
+"x": 0.61,
+"y": 0.024,
+"w": 0.2,
+"h": 0.357
+},
+"empty": 4.0,
+"src": "met"
+},
+{
+"id": "mt45419",
+"name": "Landscape in Moonlight",
+"w": 810,
+"h": 1438,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Kano Tan'yū",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP276500.jpg",
+"fw": 810,
+"slot": {
+"x": 0.23,
+"y": 0.028,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 6.6,
+"src": "met"
+},
+{
+"id": "mt57166",
+"name": "Fireflies Over the Uji River by Moonlight",
+"w": 1323,
+"h": 2200,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Suzuki Shōnen",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-36813-002.jpg",
+"fw": 1449,
+"slot": {
+"x": 0.59,
+"y": 0.027,
+"w": 0.4,
+"h": 0.237
+},
+"empty": 27.4,
+"src": "met"
+},
+{
+"id": "mt45418",
+"name": "Landscape in Moonlight",
+"w": 803,
+"h": 1466,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Kano Tan'yū",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP276286.jpg",
+"fw": 803,
+"slot": {
+"x": 0.74,
+"y": 0.027,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 4.5,
+"src": "met"
+},
+{
+"id": "mt45420",
+"name": "Landscape in Moonlight",
+"w": 812,
+"h": 1384,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Kano Tan'yū",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP276502.jpg",
+"fw": 812,
+"slot": {
+"x": 0.275,
+"y": 0.029,
+"w": 0.4,
+"h": 0.238
+},
+"empty": 4.2,
+"src": "met"
+},
+{
+"id": "mt51392",
+"name": "Moonlit terrace",
+"w": 2200,
+"h": 2035,
+"cat": "trang",
+"culture": "China",
+"creator": "Unidentified",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP153542.jpg",
+"fw": 3400,
+"slot": {
+"x": 0.205,
+"y": 0.027,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 4.5,
+"src": "met"
+}
+]

@@ -1,0 +1,277 @@
+[
+{
+"id": "mt55293",
+"name": "Fish and Lotus",
+"w": 818,
+"h": 2200,
+"cat": "sen",
+"culture": "Japan",
+"creator": "Kano Yasunobu",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-36_100_94_jps-007.jpg",
+"fw": 1424,
+"slot": {
+"x": 0.835,
+"y": 0.199,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 9.5,
+"src": "met"
+},
+{
+"id": "mt51553",
+"name": "Herons in a Lotus Pond",
+"w": 704,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "Unidentified artist",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-32738-002.jpg",
+"fw": 1178,
+"slot": {
+"x": 0.34,
+"y": 0.053,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 10.7,
+"src": "met"
+},
+{
+"id": "m1985-18",
+"name": "Lotuses, Insects, and Birds",
+"w": 1108,
+"h": 2200,
+"cat": "sen",
+"culture": "Korea",
+"creator": "",
+"date": "1800s",
+"full": "https://openaccess-cdn.clevelandart.org/1985.18/1985.18_full.tif",
+"fw": 2518,
+"slot": {
+"x": 0.77,
+"y": 0.028,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 12.0
+},
+{
+"id": "m1981-34",
+"name": "Swallow and Lotus",
+"w": 1078,
+"h": 2200,
+"cat": "sen",
+"culture": "China",
+"creator": "Fachang Muqi (Chinese, 1220–1280)",
+"date": "mid-1200s",
+"full": "https://openaccess-cdn.clevelandart.org/1981.34/1981.34_full.tif",
+"fw": 2363,
+"slot": {
+"x": 0.67,
+"y": 0.275,
+"w": 0.32,
+"h": 0.299
+},
+"empty": 8.1
+},
+{
+"id": "m2001-165",
+"name": "Bird on a Lotus Bud",
+"w": 533,
+"h": 2200,
+"cat": "sen",
+"culture": "Japan",
+"creator": "Kano Tan’yū (Japanese, 1602–1674)",
+"date": "1600s",
+"full": "https://openaccess-cdn.clevelandart.org/2001.165/2001.165_full.tif",
+"fw": 1575,
+"slot": {
+"x": 0.455,
+"y": 0.271,
+"w": 0.4,
+"h": 0.24
+},
+"empty": 5.9
+},
+{
+"id": "mt57204",
+"name": "Cat Tails and Moon",
+"w": 1632,
+"h": 2200,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Shibata Zeshin",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP205541.jpg",
+"fw": 1754,
+"slot": {
+"x": 0.445,
+"y": 0.03,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 21.4,
+"src": "met"
+},
+{
+"id": "mt853796",
+"name": "Fisherman viewing the moon",
+"w": 1135,
+"h": 2200,
+"cat": "trang",
+"culture": "China",
+"creator": "Ye Guang",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-23105-002.jpg",
+"fw": 1903,
+"slot": {
+"x": 0.235,
+"y": 0.052,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 8.3,
+"src": "met"
+},
+{
+"id": "mt53408",
+"name": "White Plum Blossoms and Moon",
+"w": 1235,
+"h": 2200,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Itō Jakuchū",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-12232-273.jpg",
+"fw": 1955,
+"slot": {
+"x": 0.44,
+"y": 0.028,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 38.7,
+"src": "met"
+},
+{
+"id": "mt829409",
+"name": "Boat under the Moon",
+"w": 841,
+"h": 2200,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Nagasawa Roshū 長澤蘆洲",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-25766-002.jpg",
+"fw": 1391,
+"slot": {
+"x": 0.485,
+"y": 0.029,
+"w": 0.4,
+"h": 0.239
+},
+"empty": 3.9,
+"src": "met"
+},
+{
+"id": "mt916604",
+"name": "Plum Blossoms under the Moon at Dawn",
+"w": 500,
+"h": 2200,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Okuhara Seiko",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-39976-002.jpg",
+"fw": 841,
+"slot": {
+"x": 0.16,
+"y": 0.03,
+"w": 0.26,
+"h": 0.379
+},
+"empty": 7.9,
+"src": "met"
+},
+{
+"id": "mt36084",
+"name": "Flowering Plum in Moonlight and Snow",
+"w": 1270,
+"h": 2200,
+"cat": "trang",
+"culture": "China",
+"creator": "Liu Shiru",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/DP-37469-002.jpg",
+"fw": 2095,
+"slot": {
+"x": 0.835,
+"y": 0.213,
+"w": 0.26,
+"h": 0.378
+},
+"empty": 14.8,
+"src": "met"
+},
+{
+"id": "mt45648",
+"name": "Landscape in the Moonlight",
+"w": 1091,
+"h": 2200,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Yōgetsu",
+"date": "",
+"full": "https://images.metmuseum.org/CRDImages/as/original/LC-36_100_96_jps-014.jpg",
+"fw": 1786,
+"slot": {
+"x": 0.19,
+"y": 0.079,
+"w": 0.26,
+"h": 0.38
+},
+"empty": 11.5,
+"src": "met"
+},
+{
+"id": "m1987-37",
+"name": "Mountain Landscape in Moonlight",
+"w": 1476,
+"h": 2200,
+"cat": "trang",
+"culture": "China",
+"creator": "",
+"date": "1200s",
+"full": "https://openaccess-cdn.clevelandart.org/1987.37/1987.37_full.tif",
+"fw": 4800,
+"slot": {
+"x": 0.19,
+"y": 0.285,
+"w": 0.32,
+"h": 0.299
+},
+"empty": 7.6
+},
+{
+"id": "m2015-478",
+"name": "Gibbons Reaching for the Moon",
+"w": 436,
+"h": 2200,
+"cat": "trang",
+"culture": "Japan",
+"creator": "Kano Tan’yū (Japanese, 1602–1674)",
+"date": "1600s",
+"full": "https://openaccess-cdn.clevelandart.org/2015.478/2015.478_full.tif",
+"fw": 1539,
+"slot": {
+"x": 0.19,
+"y": 0.277,
+"w": 0.32,
+"h": 0.3
+},
+"empty": 10.7
+}
+]
