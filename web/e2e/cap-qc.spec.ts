@@ -33,7 +33,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Mũ lưỡi trai: mọi mẫu × loại mũ, vị trí, thêu/in, tải file, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1891680);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

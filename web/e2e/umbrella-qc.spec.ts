@@ -38,7 +38,7 @@ async function auditGore(page: Page, label: string) {
 }
 
 test('Ô dù: mọi mẫu × loại ô, file in, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(1_100_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

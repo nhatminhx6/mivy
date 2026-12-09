@@ -29,10 +29,19 @@ export const BK_INDUSTRIES: { id: Industry; name: string }[] = [
   { id: 'noithat', name: 'Nội thất' }, { id: 'mypham', name: 'Mỹ phẩm' }, { id: 'thucpham', name: 'Thực phẩm' },
   { id: 'cokhi', name: 'Cơ khí · vật tư' }, { id: 'dulich', name: 'Du lịch' },
 ];
-export type Style = 'modern' | 'minimal' | 'bold' | 'elegant' | 'fresh';
+type BaseStyle = 'modern' | 'minimal' | 'bold' | 'elegant' | 'fresh';
+export type Style = BaseStyle | 'enso' | 'tile' | 'retro' | 'cute';
+// phong cách "gu" = khung của 1 phong cách gốc + hoạ tiết riêng (ensō/gạch bông/sọc retro/tim)
+const BASE_OF: Record<Style, BaseStyle> = { modern: 'modern', minimal: 'minimal', bold: 'bold', elegant: 'elegant', fresh: 'fresh', enso: 'elegant', tile: 'minimal', retro: 'bold', cute: 'fresh' };
 export const BK_STYLES: { id: Style; name: string }[] = [
   { id: 'modern', name: 'Hiện đại' }, { id: 'minimal', name: 'Tối giản' }, { id: 'bold', name: 'Mạnh mẽ' },
   { id: 'elegant', name: 'Sang trọng' }, { id: 'fresh', name: 'Tươi trẻ' },
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
+];
+export const BK_GU: { id: string; name: string; styles: Style[] }[] = [
+  { id: 'enso', name: 'Thư pháp', styles: ['enso'] }, { id: 'tile', name: 'Gạch bông', styles: ['tile'] },
+  { id: 'retro', name: 'Retro', styles: ['retro'] }, { id: 'cute', name: 'Dễ thương', styles: ['cute'] },
+  { id: 'mini', name: 'Tối giản', styles: ['minimal'] },
 ];
 export interface BKSpec { style: Style; palette: string; font: string; size: string; industry: Industry }
 export interface BKTemplate { id: string; name: string; spec: Omit<BKSpec, 'size'> }
@@ -62,6 +71,25 @@ export const BK_TEMPLATES: BKTemplate[] = [
   { id: 'dl-fresh', name: 'Du lịch · Tươi trẻ', spec: { industry: 'dulich', style: 'fresh', palette: 'orange', font: 'baloo' } },
   { id: 'dl-elegant', name: 'Du lịch · Sang trọng', spec: { industry: 'dulich', style: 'elegant', palette: 'dark', font: 'playfair' } },
   { id: 'dl-minimal', name: 'Du lịch · Tối giản', spec: { industry: 'dulich', style: 'minimal', palette: 'navy', font: 'montserrat' } },
+  { id: 'nt-elegant-forest', name: 'Nội thất · Sang trọng · rừng', spec: { industry: 'noithat', style: 'elegant', palette: 'forest', font: 'playfair' } },
+  { id: 'nt-minimal-clay', name: 'Nội thất · Tối giản · đất nung', spec: { industry: 'noithat', style: 'minimal', palette: 'clay', font: 'bvp' } },
+  { id: 'mp-elegant-rose', name: 'Mỹ phẩm · Sang trọng · hồng nude', spec: { industry: 'mypham', style: 'elegant', palette: 'rose', font: 'playfair' } },
+  { id: 'mp-fresh-purple', name: 'Mỹ phẩm · Tươi trẻ · tím', spec: { industry: 'mypham', style: 'fresh', palette: 'purple', font: 'baloo' } },
+  { id: 'tp-fresh-orange', name: 'Thực phẩm · Tươi trẻ · cam', spec: { industry: 'thucpham', style: 'fresh', palette: 'orange', font: 'baloo' } },
+  { id: 'tp-modern-forest', name: 'Thực phẩm · Hiện đại · rừng', spec: { industry: 'thucpham', style: 'modern', palette: 'forest', font: 'montserrat' } },
+  { id: 'ck-bold-red', name: 'Cơ khí · Mạnh mẽ · đỏ', spec: { industry: 'cokhi', style: 'bold', palette: 'red', font: 'oswald' } },
+  { id: 'ck-minimal-indigo', name: 'Cơ khí · Tối giản · indigo', spec: { industry: 'cokhi', style: 'minimal', palette: 'indigo', font: 'bvp' } },
+  { id: 'dl-elegant-navy', name: 'Du lịch · Sang trọng · navy', spec: { industry: 'dulich', style: 'elegant', palette: 'navy', font: 'playfair' } },
+  { id: 'dl-fresh-teal', name: 'Du lịch · Tươi trẻ · xanh ngọc', spec: { industry: 'dulich', style: 'fresh', palette: 'teal', font: 'baloo' } },
+  { id: 'dl-bold-clay', name: 'Du lịch · Mạnh mẽ · đất nung', spec: { industry: 'dulich', style: 'bold', palette: 'clay', font: 'oswald' } },
+  { id: 'st-enso-tp', name: 'Thực phẩm · Thư pháp', spec: { industry: 'thucpham', style: 'enso', palette: 'inkpaper', font: 'brush' } },
+  { id: 'st-enso-dl', name: 'Du lịch · Thư pháp', spec: { industry: 'dulich', style: 'enso', palette: 'inkpaper', font: 'brush' } },
+  { id: 'st-tile-nt', name: 'Nội thất · Gạch bông', spec: { industry: 'noithat', style: 'tile', palette: 'tileblue', font: 'playfair' } },
+  { id: 'st-tile-tp', name: 'Thực phẩm · Gạch bông', spec: { industry: 'thucpham', style: 'tile', palette: 'tileblue', font: 'montserrat' } },
+  { id: 'st-retro-dl', name: 'Du lịch · Retro 70s', spec: { industry: 'dulich', style: 'retro', palette: 'retro70', font: 'bungee' } },
+  { id: 'st-retro-ck', name: 'Cơ khí · Retro 70s', spec: { industry: 'cokhi', style: 'retro', palette: 'retro70', font: 'bungee' } },
+  { id: 'st-cute-mp', name: 'Mỹ phẩm · Dễ thương', spec: { industry: 'mypham', style: 'cute', palette: 'candy', font: 'baloo' } },
+  { id: 'st-cute-tp', name: 'Thực phẩm · Dễ thương', spec: { industry: 'thucpham', style: 'cute', palette: 'candy', font: 'baloo' } },
 ];
 
 // ---------- loại trang ----------
@@ -386,7 +414,60 @@ export interface PageCtx {
 }
 export function pageDims(spec: Pick<BKSpec, 'size'>) { const sz = bkSize(spec.size); return { W: sz.wMm * U, H: sz.hMm * U, sz }; }
 
+// hoạ tiết theo gu: under = sau nền (dưới nội dung), over = trên cùng nhưng chỉ ở mép/lề (không đè chữ)
+function styleDeco(sty: Style, c: { W: number; H: number; b: number; k: number; m: number; p: FLPalette; left: boolean; full: boolean }): { under: ReactNode[]; over: ReactNode[] } {
+  const { W, H, b, k, m, p, left, full } = c;
+  const under: ReactNode[] = [], over: ReactNode[] = [];
+  const ox = left ? 0 : W; // mép ngoài
+  if (sty === 'enso') {
+    const R = 170 * k, th = 20 * k, cx = full ? W * 0.8 : (left ? W * 0.22 : W * 0.78), cy = H * 0.8;
+    const a0 = -1.2, a1 = a0 + 1.74 * Math.PI, ic = cx + th * 0.45, r2 = R - th;
+    const d = `M${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)}A${R} ${R} 0 1 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}L${ic + r2 * Math.cos(a1)} ${cy + r2 * Math.sin(a1)}A${r2} ${r2} 0 1 0 ${ic + r2 * Math.cos(a0)} ${cy + r2 * Math.sin(a0)}Z`;
+    under.push(<path key="enso" d={d} fill={full ? '#FFFFFF' : p.ink} opacity={full ? 0.1 : 0.08} />);
+    const s = 34 * k, sx = full ? W - m * 0.35 - s : left ? m * 0.35 : W - m * 0.35 - s, sy = 13 * k;
+    over.push(<g key="seal"><rect x={sx} y={sy} width={s} height={s} rx={3 * k} fill="#B22D2D" /><rect x={sx + 6 * k} y={sy + 6 * k} width={s - 12 * k} height={s - 12 * k} fill="none" stroke="#F3EBDA" strokeWidth={2 * k} /><path d={`M${sx + s / 2} ${sy + 10 * k}V${sy + s - 10 * k}M${sx + 11 * k} ${sy + s / 2}H${sx + s - 11 * k}`} stroke="#F3EBDA" strokeWidth={2.4 * k} /></g>);
+  } else if (sty === 'tile') {
+    const t = 26 * k, x0 = full ? -b : left ? -b : W - t;
+    const cols = full ? Math.ceil((W + b * 2) / t) : 1;
+    const ys = full ? [H - t] : Array.from({ length: Math.ceil((H + b * 2) / t) }, (_, i) => -b + i * t);
+    const strip: ReactNode[] = [];
+    strip.push(<rect key="bgs" x={x0} y={full ? H - t : -b} width={full ? W + b * 2 : t + b} height={full ? t + b : H + b * 2} fill={mix(p.accent, p.paper, 0.82)} />);
+    ys.forEach((y, i) => { for (let j = 0; j < cols; j++) {
+      const x = full ? -b + j * t : (left ? 0 : W - t), h = t / 2, q = t * 0.2;
+      strip.push(<path key={`t${i}-${j}`} fillRule="evenodd" d={`M${x + 2 * k} ${y + 2 * k}h${t - 4 * k}v${t - 4 * k}h${-(t - 4 * k)}Z M${x + h} ${y + q}L${x + t - q} ${y + h}L${x + h} ${y + t - q}L${x + q} ${y + h}Z`} fill={p.accent} />);
+      strip.push(<circle key={`d${i}-${j}`} cx={x + h} cy={y + h} r={2.6 * k} fill={p.accent2} />);
+    } });
+    over.push(<g key="tile">{strip}</g>);
+  } else if (sty === 'retro') {
+    const cols = full ? [p.accent2, p.paper, p.accent2] : [p.deep, p.accent, p.accent2];
+    cols.forEach((col, i) => over.push(<rect key={`rs${i}`} x={-b} y={i === 0 ? -b : i * 10 * k} width={W + b * 2} height={i === 0 ? 10 * k + b : 10 * k} fill={col} />));
+    const cx = full ? W : (left ? W : 0);
+    [150, 120, 90].forEach((r, i) => under.push(<circle key={`ra${i}`} cx={cx} cy={H} r={r * k} fill={[p.accent, p.accent2, p.deep][i]} opacity={full ? 0.25 : 0.14} />));
+  } else if (sty === 'cute') {
+    const heart = (x: number, y: number, s: number, fill: string, key: string) => <path key={key} d={`M${x} ${y + s * 0.35}C${x - s} ${y - s * 0.3} ${x - s * 0.45} ${y - s * 0.95} ${x} ${y - s * 0.4}C${x + s * 0.45} ${y - s * 0.95} ${x + s} ${y - s * 0.3} ${x} ${y + s * 0.35}Z`} fill={fill} />;
+    const hx = full ? W - m * 0.55 : (left ? m * 0.5 : W - m * 0.5);
+    over.push(heart(hx, 30 * k, 20 * k, p.accent, 'h1'), heart(hx + (left && !full ? 26 : -26) * k, 20 * k, 11 * k, p.accent2, 'h2'));
+    const rr = 14 * k, n = Math.ceil((W + b * 2) / (rr * 2)) + 1;
+    const sc = Array.from({ length: n }, (_, i) => `M${-b + i * rr * 2} ${H + b}A${rr} ${rr * 0.8} 0 0 1 ${-b + (i + 1) * rr * 2} ${H + b}Z`).join('');
+    over.push(<path key="scal" d={sc} transform={`translate(0 ${-b})`} fill={mix(p.accent, p.paper, 0.45)} />);
+    void ox;
+  }
+  return { under, over };
+}
+
 function renderPage(c: PageCtx): ReactNode {
+  const out = renderPageBase(c) as ReactNode[];
+  const sty = c.spec.style;
+  if (BASE_OF[sty] === sty || !Array.isArray(out)) return out;
+  const { W, H } = pageDims(c.spec);
+  const k = Math.min(W, H) / 840;
+  const p = FL_PALETTES.find((x) => x.id === c.spec.palette) || FL_PALETTES[0];
+  const type = c.pages[c.index];
+  const d = styleDeco(sty, { W, H, b: c.bleed ? BK_BLEED_MM * U : 0, k, m: 15 * U * k, p, left: (c.index + 1) % 2 === 0, full: type === 'cover' || type === 'back' });
+  return [out[0], ...d.under, ...out.slice(1), ...d.over];
+}
+
+function renderPageBase(c: PageCtx): ReactNode {
   const { spec, data, pages, index, photos, uid } = c;
   const { W, H } = pageDims(spec);
   const b = c.bleed ? BK_BLEED_MM * U : 0;
@@ -402,7 +483,7 @@ function renderPage(c: PageCtx): ReactNode {
   const BR: TS = { fam: BODY, wt: 600 };
   const dark = isDarkHex(p.paper);
   const tint = mix(p.accent, p.paper, dark ? 0.82 : 0.9);
-  const st = spec.style;
+  const st = BASE_OF[spec.style];
   const pageNo = index + 1;
   const left = pageNo % 2 === 0; // trang chẵn = trang trái
   const ind = spec.industry;

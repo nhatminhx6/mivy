@@ -44,6 +44,11 @@ const FONTS: Record<string, Variant[]> = {
   'black ops one': [{ weight: 400, italic: false, url: '/fonts/BlackOpsOne-400.ttf' }],
   oswald: [{ weight: 700, italic: false, url: '/fonts/Oswald-700.ttf' }],
   prata: [{ weight: 400, italic: false, url: '/fonts/Prata-400.ttf' }],
+  // tranh thư pháp
+  'kolker brush': [{ weight: 400, italic: false, url: '/fonts/KolkerBrush-400.ttf' }],
+  'water brush': [{ weight: 400, italic: false, url: '/fonts/WaterBrush-400.ttf' }],
+  'comforter brush': [{ weight: 400, italic: false, url: '/fonts/ComforterBrush-400.ttf' }],
+  'sedgwick ave display': [{ weight: 400, italic: false, url: '/fonts/SedgwickAveDisplay-400.ttf' }],
 };
 
 function pickVariant(family: string, weight: number, italic: boolean): Variant | null {

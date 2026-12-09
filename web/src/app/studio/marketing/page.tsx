@@ -10,7 +10,7 @@ import { marketingZip } from '@/lib/marketing-zip';
 import { balancedPages, resolveStorySource, clampStoryPageInState, normalizePointList } from '@/lib/balanced-pages';
 import { IndustryForm } from '@/components/marketing/IndustryForm';
 import { makeIndustryCopy } from '@/lib/industry-concepts';
-import { STICKER_PRESETS, getPreset } from '@/lib/sticker-engine';
+import { STICKER_PRESETS, getPreset, findStickerPlace, measureTextBlocks, type StickerPlace } from '@/lib/sticker-engine';
 import { SEASON_PRESETS, getSeason } from '@/lib/season-engine';
 import { SEASON_MOTIFS, SEASON_VARIANTS, motifIconSvg, seasonMotifOf } from '@/lib/season-decor';
 import { FONT_PRESETS } from '@/lib/brand-presets';
@@ -81,7 +81,8 @@ export default function MarketingStudioPage() {
   const [cuttingIdx, setCuttingIdx] = useState<number | null>(null); // đang tách nền ảnh sản phẩm thứ idx
   const [noiDungOpen, setNoiDungOpen] = useState(true); // thu/mở khối Nội dung
   const [previewUrl, setPreviewUrl] = useState<string>('');
-  const [htmlStyleId, setHtmlStyleId] = useState<string>('minimal_light'); // luôn render bằng skin (đã bỏ canvas cũ)
+  const [htmlStyleId, setHtmlStyleId] = useState<string>('minimal_light');
+  const [stickerPlace, setStickerPlace] = useState<StickerPlace | null>(null); // luôn render bằng skin (đã bỏ canvas cũ)
   const [htmlSizeId, setHtmlSizeId] = useState<string>('feed45'); // khổ xuất: 4:5 / 1:1 / 9:16 / 16:9
   // Xem thành phẩm in (poster treo quán) bằng 3D — mặc định vẫn là bản thiết kế phẳng (sản phẩm chính là ảnh đăng mạng)
   const [previewTab, setPreviewTab] = useState<'3d' | 'flat'>('flat');
@@ -744,7 +745,21 @@ export default function MarketingStudioPage() {
     bgY: state.backgroundY,
   };
   const htmlFrameOpts = { borderWidth: state.borderWidth, borderColor: state.borderColor, borderRadius: state.borderRadius };
-  const activeHtmlTemplate = htmlStyleId ? buildAdTemplate(adContent, htmlStyleId, state.season, decorOpts, htmlFrameOpts, htmlSizeId, htmlBgId) : null;
+  // Sticker sale: render poster KHÔNG sticker → đo chữ → tìm chỗ trống gần góc đã chọn (không đè chữ/nút)
+  const stickerOn = !!state.sticker && state.sticker.preset !== 'none';
+  const baseTplForSticker = htmlStyleId && stickerOn ? buildAdTemplate(adContent, htmlStyleId, state.season, decorOpts, htmlFrameOpts, htmlSizeId, htmlBgId) : null;
+  const stickerKey = baseTplForSticker ? `${baseTplForSticker.w}x${baseTplForSticker.h}|${state.sticker?.preset}|${state.sticker?.text}|${state.sticker?.corner}|${baseTplForSticker.html}` : '';
+  useEffect(() => {
+    if (!baseTplForSticker) { setStickerPlace(null); return; }
+    const t = setTimeout(() => {
+      const blocks = measureTextBlocks(baseTplForSticker.html, baseTplForSticker.w, baseTplForSticker.h);
+      const pl = findStickerPlace(state.sticker!, baseTplForSticker.w, baseTplForSticker.h, blocks);
+      setStickerPlace((old) => (JSON.stringify(old) === JSON.stringify(pl) ? old : pl));
+    }, 60);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stickerKey]);
+  const activeHtmlTemplate = htmlStyleId ? buildAdTemplate(adContent, htmlStyleId, state.season, decorOpts, htmlFrameOpts, htmlSizeId, htmlBgId, stickerOn ? { ...state.sticker!, place: stickerPlace } : undefined) : null;
   // 3D: xuất đúng template HTML đang hiện ra PNG → texture → poster treo tường / dán / giá đứng
   const scene3d: PosterScene = posterScene ?? (activeHtmlTemplate ? defaultScene(activeHtmlTemplate.w, activeHtmlTemplate.h) : 'frame');
   const print3d = activeHtmlTemplate ? posterPrintSize(activeHtmlTemplate.w, activeHtmlTemplate.h) : null;
@@ -798,9 +813,10 @@ export default function MarketingStudioPage() {
     return { file, fileName: `mivy-poster-${htmlStyleId || 'in'}-${ps.wMm / 10}x${ps.hMm / 10}cm.pdf`, preview };
   };
   // hook cho QC: chạy makeFiles thật (không cần đăng nhập)
-  if (process.env.NODE_ENV !== 'production' && typeof window !== 'undefined') (window as unknown as { __posterPrint?: () => Promise<{ fileType: string; fileSize: number; fileName: string; previewType: string; previewSize: number; head: string }> }).__posterPrint = async () => {
+  if (process.env.NODE_ENV !== 'production' && typeof window !== 'undefined') (window as unknown as { __posterPrint?: (withData?: boolean) => Promise<{ fileType: string; fileSize: number; fileName: string; previewType: string; previewSize: number; head: string; b64?: string }> }).__posterPrint = async (withData?: boolean) => {
     const f = await makePosterFiles();
-    return { fileType: f.file.type, fileSize: f.file.size, fileName: f.fileName, previewType: f.preview.type, previewSize: f.preview.size, head: await f.file.slice(0, 5).text() };
+    const b64 = withData ? await new Promise<string>((res) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1]); fr.readAsDataURL(f.file); }) : undefined;
+    return { fileType: f.file.type, fileSize: f.file.size, fileName: f.fileName, previewType: f.preview.type, previewSize: f.preview.size, head: await f.file.slice(0, 5).text(), b64 };
   };
   const isProductLayout = AD_LAYOUTS.find((s) => s.id === htmlStyleId)?.layout === 'product';
   const styleList = styleGroup === 'Tất cả' ? AD_LAYOUTS : AD_LAYOUTS.filter((s) => s.group === styleGroup);
@@ -852,7 +868,7 @@ export default function MarketingStudioPage() {
               const tpl = buildAdTemplate(adContent, s.id, state.season, decorOpts)!;
               const w = 72; const sc = w / tpl.w;
               return (
-                <button key={s.id} type="button" onClick={() => setHtmlStyleId(s.id)} title={s.name}
+                <button key={s.id} type="button" onClick={() => setHtmlStyleId(s.id)} title={s.name} data-testid="skin-btn" data-mau={s.id}
                   className={`shrink-0 rounded-lg overflow-hidden border bg-black/40 relative transition-colors ${htmlStyleId === s.id ? 'border-indigo-500 ring-2 ring-indigo-500/50' : 'border-mv-hair hover:border-white/30'}`}
                   style={{ width: w, height: Math.round(tpl.h * sc) }}>
                   <div style={{ width: tpl.w, height: tpl.h, transform: `scale(${sc})`, transformOrigin: 'top left', pointerEvents: 'none' }} dangerouslySetInnerHTML={{ __html: tpl.html }} />
@@ -929,6 +945,7 @@ export default function MarketingStudioPage() {
                 <PreviewTabs value={previewTab} onChange={setPreviewTab} />
               </div>
             )}
+            {previewTab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d} rebuildKey={`${tplKey}|${scene3d}|${posterFrame}`} refitKey={`${scene3d}|${htmlSizeId}`} debounce={700} className={`rounded-xl w-full ${activeHtmlTemplate.w > activeHtmlTemplate.h ? 'aspect-[4/3]' : 'aspect-[4/5] max-h-[42vh]'}`} />}
             {previewTab === '3d' && activeHtmlTemplate && (
               <div className="space-y-2" data-testid="poster-3d">
                 <Mockup3DView ref={view3d} build={build3d} rebuildKey={`${tplKey}|${scene3d}|${posterFrame}`} refitKey={`${scene3d}|${htmlSizeId}`} debounce={700} className={`rounded-xl w-full ${activeHtmlTemplate.w > activeHtmlTemplate.h ? 'aspect-[4/3]' : 'aspect-[4/5] max-h-[42vh]'}`} />
@@ -1253,8 +1270,8 @@ export default function MarketingStudioPage() {
             );
           })()}
 
-          {/* Sticker — chỉ cho bản canvas */}
-          {!htmlStyleId && (
+          {/* Sticker sale — dán SVG lên poster */}
+          {(
           <div className="flex items-start gap-3 flex-wrap">
             <span className="mv-label w-24 shrink-0 pt-3">Sticker</span>
             <div className="flex items-center gap-2 flex-wrap">
@@ -1262,7 +1279,7 @@ export default function MarketingStudioPage() {
           <select
             value={state.sticker?.preset || 'none'}
             onChange={(e) => setStickerPreset(e.target.value)}
-            title="Dán sticker sale lên poster"
+            title="Dán sticker sale lên poster" data-testid="sticker-select"
             className="mv-input !w-auto !py-2 !px-3 !text-xs font-semibold"
           >
             {STICKER_PRESETS.map((p) => <option key={p.id} value={p.id}>{p.id === 'none' ? '🏷️ Sticker: Không' : `🏷️ ${p.label}`}</option>)}
@@ -1277,7 +1294,7 @@ export default function MarketingStudioPage() {
                 className="mv-input !w-40 !py-2 !px-3 !text-xs"
               />
               <div className="mv-seg">
-                {(['tl', 'tr', 'bl', 'br'] as StickerCorner[]).map((c) => (
+                {(['tl', 'tr'] as StickerCorner[]).map((c) => (
                   <button key={c} type="button" onClick={() => setStickerCorner(c)}
                     title={{ tl: 'Trên trái', tr: 'Trên phải', bl: 'Dưới trái', br: 'Dưới phải' }[c]}
                     data-active={state.sticker?.corner === c}

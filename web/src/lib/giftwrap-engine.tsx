@@ -28,6 +28,10 @@ export const GW_PALETTES: GWPalette[] = [
   { id: 'party', name: 'Tiệc vui', bg: '#FFF6DF', c: ['#FF6B6B', '#4D96FF', '#FFC93C'] },
   { id: 'luxe', name: 'Đen ánh vàng', bg: '#141414', c: ['#C9A45C', '#8C7444', '#E8D9B0'] },
   { id: 'lilac', name: 'Tím oải hương', bg: '#EEE6FA', c: ['#7B5EA7', '#F4B6C2', '#3D2E5C'] },
+  { id: 'coral', name: 'San hô', bg: '#FFE6DE', c: ['#E8664F', '#FFC94A', '#8A3020'] },
+  { id: 'ocean', name: 'Xanh biển', bg: '#E1F0F7', c: ['#2C7DA0', '#F6C177', '#163E56'] },
+  { id: 'butter', name: 'Vàng bơ', bg: '#FFF6D6', c: ['#E2A80F', '#7FB069', '#5A3E06'] },
+  { id: 'terra', name: 'Đất nung', bg: '#F4E2D4', c: ['#B85C38', '#E3A857', '#5C2A16'] },
 ];
 export const gwPalette = (id: string) => GW_PALETTES.find((p) => p.id === id) || GW_PALETTES[0];
 
@@ -69,10 +73,12 @@ export const GW_FONTS: GWFont[] = [
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'dancing', name: 'Dancing Script', family: 'Dancing Script', weight: 700 },
   { id: 'vibes', name: 'Great Vibes', family: 'Great Vibes', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const gwFont = (id: string) => GW_FONTS.find((f) => f.id === id) || GW_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const GW_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');`;
+export const GW_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Mansalva&family=Bungee&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');`;
 
 export function useGWFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -107,6 +113,14 @@ export const GW_STYLES: GWStyle[] = [
   { id: 'noel', name: 'Noel', rot: true },
   { id: 'birthday', name: 'Sinh nhật', rot: true },
   { id: 'monogram', name: 'Monogram', rot: false },
+  { id: 'enso', name: 'Thư pháp · ensō', rot: false },
+  { id: 'tile', name: 'Gạch bông', rot: false },
+  { id: 'retro', name: 'Retro cầu vồng', rot: false },
+  { id: 'cute', name: 'Dễ thương', rot: false },
+];
+export const GW_GU: { id: string; name: string; styles: string[] }[] = [
+  { id: 'enso', name: 'Thư pháp', styles: ['enso'] }, { id: 'tile', name: 'Gạch bông', styles: ['tile'] },
+  { id: 'retro', name: 'Retro', styles: ['retro'] }, { id: 'cute', name: 'Dễ thương', styles: ['cute', 'dots'] },
 ];
 export const gwStyle = (id: string) => GW_STYLES.find((s) => s.id === id) || GW_STYLES[0];
 
@@ -148,7 +162,168 @@ export const GW_TEMPLATES: GWTemplate[] = [
   T('mono-navy', 'Monogram · navy', { style: 'monogram', palette: 'navy', font: 'cormorant', colors: 2, tileMm: 70 }),
   T('kraft-stripes', 'Kraft · kẻ sọc đỏ', { style: 'stripes', kind: 'kraft', paper: 'kraft', ink: 'red', font: 'montserrat', colors: 1, tileMm: 80 }),
   T('kraft-tet', 'Kraft · Tết đỏ', { style: 'tet', kind: 'kraft', paper: 'kraft', ink: 'red', font: 'playfair', colors: 1, tileMm: 100 }),
+  T('st-enso-sage', 'Thư pháp · ensō kem rêu', { style: 'enso', palette: 'sage', font: 'brush', colors: 2, tileMm: 90 }),
+  T('st-enso-kraft', 'Thư pháp · kraft mực đen', { style: 'enso', kind: 'kraft', paper: 'kraft', ink: 'black', font: 'brush', colors: 1, tileMm: 90 }),
+  T('st-tile-navy', 'Gạch bông · navy vàng', { style: 'tile', palette: 'navy', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('st-tile-mint', 'Gạch bông · bạc hà', { style: 'tile', palette: 'mint', font: 'playfair', colors: 3, tileMm: 80 }),
+  T('st-retro-party', 'Retro · cầu vồng tiệc vui', { style: 'retro', palette: 'party', font: 'bungee', colors: 3, tileMm: 90 }),
+  T('st-retro-kraft', 'Retro · kraft đỏ', { style: 'retro', kind: 'kraft', paper: 'kraft', ink: 'red', font: 'bungee', colors: 1, tileMm: 90 }),
+  T('st-cute-blush', 'Dễ thương · tim hồng', { style: 'cute', palette: 'blush', font: 'baloo', colors: 3, tileMm: 80 }),
+  T('st-cute-lilac', 'Dễ thương · tim tím', { style: 'cute', palette: 'lilac', font: 'baloo', colors: 2, tileMm: 80 }),
   T('pelure-dots', 'Pelure · chấm bi kem', { style: 'dots', kind: 'pelure', paper: 'cream', ink: 'brown', font: 'baloo', colors: 1, tileMm: 60 }),
+  T('st-enso-navy', 'Thư pháp · navy nhũ', { style: 'enso', palette: 'navy', font: 'brush', colors: 2, tileMm: 100 }),
+  T('st-tile-blush', 'Gạch bông · hồng phấn', { style: 'tile', palette: 'blush', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('st-retro-candy', 'Retro 70s · kẹo', { style: 'retro', palette: 'candy', font: 'bungee', colors: 3, tileMm: 100 }),
+  T('st-cute-mint', 'Dễ thương · bạc hà', { style: 'cute', palette: 'mint', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('st-enso-tet', 'Thư pháp · Tết', { style: 'enso', palette: 'tet', font: 'brush', colors: 2, tileMm: 100 }),
+  T('st-tile-luxe', 'Gạch bông · sang', { style: 'tile', palette: 'luxe', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('st-retro-noel', 'Retro 70s · Noel', { style: 'retro', palette: 'noel', font: 'bungee', colors: 3, tileMm: 100 }),
+  T('st-cute-candy', 'Dễ thương · kẹo', { style: 'cute', palette: 'candy', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('m60-logo-coral', 'Logo so le · san hô', { style: 'logo', palette: 'coral', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('m60-diag-ocean', 'Chữ chéo · xanh biển', { style: 'diag', palette: 'ocean', font: 'montserrat', rot: -30, colors: 2, tileMm: 90 }),
+  T('m60-dots-butter', 'Chấm bi · vàng bơ', { style: 'dots', palette: 'butter', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m60-stripes-terra', 'Kẻ sọc · đất nung', { style: 'stripes', palette: 'terra', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m60-floral-coral', 'Hoa lá · san hô', { style: 'floral', palette: 'coral', font: 'cormorant', colors: 3, tileMm: 100 }),
+  T('m60-floral-butter', 'Hoa lá · vàng bơ', { style: 'floral', palette: 'butter', font: 'vibes', colors: 3, tileMm: 100 }),
+  T('m60-bday-ocean', 'Sinh nhật · xanh biển', { style: 'birthday', palette: 'ocean', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m60-mono-terra', 'Monogram · đất nung', { style: 'monogram', palette: 'terra', font: 'playfair', colors: 2, tileMm: 70 }),
+  T('m60-enso-terra', 'Thư pháp · đất nung', { style: 'enso', palette: 'terra', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m60-tile-ocean', 'Gạch bông · xanh biển', { style: 'tile', palette: 'ocean', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m60-tile-terra', 'Gạch bông · đất nung', { style: 'tile', palette: 'terra', font: 'cormorant', colors: 3, tileMm: 80 }),
+  T('m60-retro-butter', 'Retro · vàng bơ', { style: 'retro', palette: 'butter', font: 'bungee', colors: 3, tileMm: 90 }),
+  T('m60-retro-ocean', 'Retro · xanh biển', { style: 'retro', palette: 'ocean', font: 'bungee', colors: 3, tileMm: 100 }),
+  T('m60-cute-coral', 'Dễ thương · san hô', { style: 'cute', palette: 'coral', font: 'baloo', colors: 3, tileMm: 80 }),
+  T('m60-cute-butter', 'Dễ thương · vàng bơ', { style: 'cute', palette: 'butter', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('m60-noel-luxe', 'Noel · đen vàng', { style: 'noel', palette: 'luxe', font: 'playfair', colors: 3, tileMm: 90 }),
+  T('m76-logo-sage', 'Logo so le · xanh xô thơm', { style: 'logo', palette: 'sage', font: 'cormorant', colors: 2 }),
+  T('m76-logo-navy-kraft', 'Logo so le · kraft navy', { style: 'logo', kind: 'kraft', palette: 'navy', font: 'montserrat', colors: 1 }),
+  T('m76-logo-terra', 'Logo so le · đất nung', { style: 'logo', palette: 'terra', font: 'playfair', colors: 2 }),
+  T('m76-logo-lilac', 'Logo so le · tím', { style: 'logo', palette: 'lilac', font: 'dancing', colors: 2 }),
+  T('m76-diag-coral', 'Chữ chéo · san hô', { style: 'diag', palette: 'coral', font: 'baloo', rot: -30, colors: 2, tileMm: 90 }),
+  T('m76-diag-sage-kraft', 'Chữ chéo · kraft xanh', { style: 'diag', kind: 'kraft', palette: 'sage', font: 'montserrat', rot: -30, colors: 1, tileMm: 90 }),
+  T('m76-diag-butter', 'Chữ chéo · vàng bơ', { style: 'diag', palette: 'butter', font: 'bungee', rot: -30, colors: 2, tileMm: 90 }),
+  T('m76-mono-sage', 'Monogram · xanh xô thơm', { style: 'monogram', palette: 'sage', font: 'cormorant', colors: 2 }),
+  T('m76-mono-blush', 'Monogram · hồng', { style: 'monogram', palette: 'blush', font: 'vibes', colors: 2 }),
+  T('m76-mono-luxe', 'Monogram · đen vàng', { style: 'monogram', palette: 'luxe', font: 'playfair', colors: 2 }),
+  T('m76-stripes-mint', 'Sọc logo · bạc hà', { style: 'stripes', palette: 'mint', font: 'baloo', colors: 2 }),
+  T('m76-stripes-navy', 'Sọc logo · navy', { style: 'stripes', palette: 'navy', font: 'montserrat', colors: 2 }),
+  T('m76-stripes-coral-kraft', 'Sọc logo · kraft san hô', { style: 'stripes', kind: 'kraft', palette: 'coral', font: 'bungee', colors: 1 }),
+  T('m76-dots-lilac', 'Chấm bi · tím', { style: 'dots', palette: 'lilac', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m76-dots-coral', 'Chấm bi · san hô', { style: 'dots', palette: 'coral', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m76-floral-sage', 'Hoa lá · xanh xô thơm', { style: 'floral', palette: 'sage', font: 'dancing', colors: 2 }),
+  T('m92-stripes-mint-luxe-1', 'Sọc logo · đen ánh vàng', { style: 'stripes', palette: 'luxe', font: 'baloo', colors: 2 }),
+  T('m92-stripes-mint-party-2', 'Sọc logo · tiệc vui', { style: 'stripes', palette: 'party', font: 'baloo', colors: 2 }),
+  T('m92-stripes-terra-butter-3', 'Kẻ sọc · vàng bơ', { style: 'stripes', palette: 'butter', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m92-stripes-coral-kraft-party-4', 'Sọc logo · kraft tiệc vui', { style: 'stripes', kind: 'kraft', palette: 'party', font: 'bungee', colors: 1 }),
+  T('m92-diag-coral-terra-5', 'Chữ chéo · đất nung', { style: 'diag', palette: 'terra', font: 'baloo', rot: -30, colors: 2, tileMm: 90 }),
+  T('m92-noel-green-blush-6', 'Hồng pastel · xanh đỏ', { style: 'noel', palette: 'blush', font: 'dancing', colors: 3, tileMm: 90 }),
+  T('m92-cute-butter-sage-7', 'Dễ thương · xanh rêu kem', { style: 'cute', palette: 'sage', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('m92-bday-party-butter-8', 'Sinh nhật · vàng bơ', { style: 'birthday', palette: 'butter', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m92-enso-terra-luxe-9', 'Thư pháp · đen ánh vàng', { style: 'enso', palette: 'luxe', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m92-floral-coral-lilac-10', 'Hoa lá · tím oải hương', { style: 'floral', palette: 'lilac', font: 'cormorant', colors: 3, tileMm: 100 }),
+  T('m92-stripes-mint-lilac-11', 'Sọc logo · tím oải hương', { style: 'stripes', palette: 'lilac', font: 'baloo', colors: 2 }),
+  T('m92-bday-ocean-navy-13', 'Sinh nhật · navy vàng', { style: 'birthday', palette: 'navy', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m92-dots-coral-noel-14', 'Chấm bi · noel', { style: 'dots', palette: 'noel', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m92-enso-terra-candy-15', 'Thư pháp · kẹo đỏ trắng', { style: 'enso', palette: 'candy', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m92-dots-coral-ocean-16', 'Chấm bi · xanh biển', { style: 'dots', palette: 'ocean', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m108-bday-ocean-navy-13-lilac-1', 'Sinh nhật · tím oải hương', { style: 'birthday', palette: 'lilac', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m108-enso-terra-luxe-9-butter-2', 'Thư pháp · vàng bơ', { style: 'enso', palette: 'butter', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m108-floral-coral-lilac-10-tet-4', 'Hoa lá · đỏ Tết', { style: 'floral', palette: 'tet', font: 'cormorant', colors: 3, tileMm: 100 }),
+  T('m108-enso-terra-lilac-6', 'Thư pháp · tím oải hương', { style: 'enso', palette: 'lilac', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m108-logo-terra-candy-7', 'Logo so le · kẹo đỏ trắng', { style: 'logo', palette: 'candy', font: 'playfair', colors: 2 }),
+  T('m108-stripes-mint-party-2-noel-8', 'Sọc logo · noel', { style: 'stripes', palette: 'noel', font: 'baloo', colors: 2 }),
+  T('m108-logo-coral-lilac-9', 'Logo so le · tím oải hương', { style: 'logo', palette: 'lilac', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('m108-tile-ocean-coral-10', 'Gạch bông · san hô', { style: 'tile', palette: 'coral', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m108-bday-party-butter-8-coral-11', 'Sinh nhật · san hô', { style: 'birthday', palette: 'coral', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m108-dots-coral-terra-12', 'Chấm bi · đất nung', { style: 'dots', palette: 'terra', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m108-floral-coral-ocean-13', 'Hoa lá · xanh biển', { style: 'floral', palette: 'ocean', font: 'cormorant', colors: 3, tileMm: 100 }),
+  T('m108-diag-navy-tet-14', 'Chữ chéo · đỏ Tết', { style: 'diag', palette: 'tet', font: 'montserrat', rot: -30, colors: 2, tileMm: 90 }),
+  T('m108-st-cute-mint-luxe-16', 'Dễ thương · đen ánh vàng', { style: 'cute', palette: 'luxe', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('m124-stripes-mint-party-2-noel-8-navy-1', 'Sọc logo · navy vàng', { style: 'stripes', palette: 'navy', font: 'baloo', colors: 2 }),
+  T('m124-enso-terra-luxe-9-butter-2-ocean-2', 'Thư pháp · xanh biển', { style: 'enso', palette: 'ocean', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m124-st-retro-party-navy-3', 'Retro · cầu vồng navy vàng', { style: 'retro', palette: 'navy', font: 'bungee', colors: 3, tileMm: 90 }),
+  T('m124-stripes-mint-party-2-noel-8-butter-4', 'Sọc logo · vàng bơ', { style: 'stripes', palette: 'butter', font: 'baloo', colors: 2 }),
+  T('m124-enso-terra-luxe-9-butter-2-mint-5', 'Thư pháp · bạc hà', { style: 'enso', palette: 'mint', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m124-tile-ocean-coral-10-candy-8', 'Gạch bông · kẹo đỏ trắng', { style: 'tile', palette: 'candy', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m124-enso-terra-luxe-9-butter-2-blush-9', 'Thư pháp · hồng pastel', { style: 'enso', palette: 'blush', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m124-diag-navy-luxe-10', 'Chữ chéo · đen ánh vàng', { style: 'diag', palette: 'luxe', font: 'montserrat', rot: -30, colors: 2, tileMm: 90 }),
+  T('m124-diag-ocean-noel-11', 'Chữ chéo · noel', { style: 'diag', palette: 'noel', font: 'montserrat', rot: -30, colors: 2, tileMm: 90 }),
+  T('m124-diag-navy-sage-12', 'Chữ chéo · xanh rêu kem', { style: 'diag', palette: 'sage', font: 'montserrat', rot: -30, colors: 2, tileMm: 90 }),
+  T('m124-logo-terra-candy-7-navy-13', 'Logo so le · navy vàng', { style: 'logo', palette: 'navy', font: 'playfair', colors: 2 }),
+  T('m124-bday-ocean-blush-14', 'Sinh nhật · hồng pastel', { style: 'birthday', palette: 'blush', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m124-logo-coral-lilac-9-blush-16', 'Logo so le · hồng pastel', { style: 'logo', palette: 'blush', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('m140-diag-navy-luxe-10-party-1', 'Chữ chéo · tiệc vui', { style: 'diag', palette: 'party', font: 'montserrat', rot: -30, colors: 2, tileMm: 90 }),
+  T('m140-stripes-mint-party-2-noel-8-navy-1-blush-2', 'Sọc logo · hồng pastel', { style: 'stripes', palette: 'blush', font: 'baloo', colors: 2 }),
+  T('m140-tile-ocean-tet-3', 'Gạch bông · đỏ Tết', { style: 'tile', palette: 'tet', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m140-bday-ocean-navy-13-lilac-1-noel-4', 'Sinh nhật · noel', { style: 'birthday', palette: 'noel', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m140-tile-ocean-noel-5', 'Gạch bông · noel', { style: 'tile', palette: 'noel', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m140-stripes-terra-lilac-6', 'Kẻ sọc · tím oải hương', { style: 'stripes', palette: 'lilac', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m140-logo-coral-butter-7', 'Logo so le · vàng bơ', { style: 'logo', palette: 'butter', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('m140-retro-ocean-tet-8', 'Retro · đỏ Tết', { style: 'retro', palette: 'tet', font: 'bungee', colors: 3, tileMm: 100 }),
+  T('m140-dots-coral-ocean-16-navy-9', 'Chấm bi · navy vàng', { style: 'dots', palette: 'navy', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m140-diag-navy-blush-10', 'Chữ chéo · hồng pastel', { style: 'diag', palette: 'blush', font: 'montserrat', rot: -30, colors: 2, tileMm: 90 }),
+  T('m140-stripes-coral-kraft-party-4-blush-11', 'Sọc logo · kraft hồng pastel', { style: 'stripes', kind: 'kraft', palette: 'blush', font: 'bungee', colors: 1 }),
+  T('m140-stripes-coral-kraft-noel-12', 'Sọc logo · kraft noel', { style: 'stripes', kind: 'kraft', palette: 'noel', font: 'bungee', colors: 1 }),
+  T('m140-noel-green-ocean-13', 'Xanh biển · xanh đỏ', { style: 'noel', palette: 'ocean', font: 'dancing', colors: 3, tileMm: 90 }),
+  T('m140-diag-navy-luxe-10-candy-14', 'Chữ chéo · kẹo đỏ trắng', { style: 'diag', palette: 'candy', font: 'montserrat', rot: -30, colors: 2, tileMm: 90 }),
+  T('m140-dots-coral-noel-14-party-15', 'Chấm bi · tiệc vui', { style: 'dots', palette: 'party', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m140-noel-green-lilac-16', 'Tím oải hương · xanh đỏ', { style: 'noel', palette: 'lilac', font: 'dancing', colors: 3, tileMm: 90 }),
+  T('m156-stripes-mint-party-2-noel-8-navy-1-blush-2-tet-1', 'Sọc logo · đỏ Tết', { style: 'stripes', palette: 'tet', font: 'baloo', colors: 2 }),
+  T('m156-noel-green-lilac-16-mint-2', 'Bạc hà · xanh đỏ', { style: 'noel', palette: 'mint', font: 'dancing', colors: 3, tileMm: 90 }),
+  T('m156-stripes-coral-kraft-party-4-blush-11-luxe-3', 'Sọc logo · kraft đen ánh vàng', { style: 'stripes', kind: 'kraft', palette: 'luxe', font: 'bungee', colors: 1 }),
+  T('m156-logo-terra-candy-7-navy-13-tet-4', 'Logo so le · đỏ Tết', { style: 'logo', palette: 'tet', font: 'playfair', colors: 2 }),
+  T('m156-noel-green-lilac-16-butter-5', 'Vàng bơ · xanh đỏ', { style: 'noel', palette: 'butter', font: 'dancing', colors: 3, tileMm: 90 }),
+  T('m156-stripes-terra-lilac-6-noel-6', 'Kẻ sọc · noel', { style: 'stripes', palette: 'noel', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m156-stripes-terra-lilac-6-luxe-7', 'Kẻ sọc · đen ánh vàng', { style: 'stripes', palette: 'luxe', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m156-diag-navy-blush-10-mint-8', 'Chữ chéo · bạc hà', { style: 'diag', palette: 'mint', font: 'montserrat', rot: -30, colors: 2, tileMm: 90 }),
+  T('m156-stripes-terra-lilac-6-tet-9', 'Kẻ sọc · đỏ Tết', { style: 'stripes', palette: 'tet', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m156-stripes-terra-lilac-6-ocean-10', 'Kẻ sọc · xanh biển', { style: 'stripes', palette: 'ocean', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m156-retro-butter-blush-11', 'Retro · hồng pastel', { style: 'retro', palette: 'blush', font: 'bungee', colors: 3, tileMm: 90 }),
+  T('m156-bday-ocean-blush-14-candy-12', 'Sinh nhật · kẹo đỏ trắng', { style: 'birthday', palette: 'candy', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m156-tile-ocean-noel-5-sage-13', 'Gạch bông · xanh rêu kem', { style: 'tile', palette: 'sage', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m156-noel-green-ocean-13-party-14', 'Tiệc vui · xanh đỏ', { style: 'noel', palette: 'party', font: 'dancing', colors: 3, tileMm: 90 }),
+  T('m156-stripes-terra-lilac-6-navy-15', 'Kẻ sọc · navy vàng', { style: 'stripes', palette: 'navy', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m156-stripes-terra-blush-16', 'Kẻ sọc · hồng pastel', { style: 'stripes', palette: 'blush', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m172-diag-coral-lilac-1', 'Chữ chéo · tím oải hương', { style: 'diag', palette: 'lilac', font: 'baloo', rot: -30, colors: 2, tileMm: 90 }),
+  T('m172-dots-coral-noel-14-party-15-luxe-2', 'Chấm bi · đen ánh vàng', { style: 'dots', palette: 'luxe', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m172-mono-terra-coral-3', 'Monogram · san hô', { style: 'monogram', palette: 'coral', font: 'playfair', colors: 2, tileMm: 70 }),
+  T('m172-logo-terra-candy-7-navy-13-tet-4-party-4', 'Logo so le · tiệc vui', { style: 'logo', palette: 'party', font: 'playfair', colors: 2 }),
+  T('m172-bday-ocean-navy-13-lilac-1-noel-4-terra-5', 'Sinh nhật · đất nung', { style: 'birthday', palette: 'terra', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m172-st-tile-navy-lilac-6', 'Gạch bông · tím oải hương', { style: 'tile', palette: 'lilac', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m172-stripes-mint-party-2-noel-8-butter-4-sage-7', 'Sọc logo · xanh rêu kem', { style: 'stripes', palette: 'sage', font: 'baloo', colors: 2 }),
+  T('m172-logo-terra-candy-7-navy-13-ocean-8', 'Logo so le · xanh biển', { style: 'logo', palette: 'ocean', font: 'playfair', colors: 2 }),
+  T('m172-stripes-terra-lilac-6-tet-9-party-9', 'Kẻ sọc · tiệc vui', { style: 'stripes', palette: 'party', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m172-enso-terra-noel-10', 'Thư pháp · noel', { style: 'enso', palette: 'noel', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m172-stripes-coral-kraft-party-4-lilac-11', 'Sọc logo · kraft tím oải hương', { style: 'stripes', kind: 'kraft', palette: 'lilac', font: 'bungee', colors: 1 }),
+  T('m172-cute-coral-noel-12', 'Dễ thương · noel', { style: 'cute', palette: 'noel', font: 'baloo', colors: 3, tileMm: 80 }),
+  T('m172-stripes-mint-party-2-noel-8-navy-1-terra-13', 'Sọc logo · đất nung', { style: 'stripes', palette: 'terra', font: 'baloo', colors: 2 }),
+  T('m172-dots-mint-sage-14', 'Chấm bi · xanh rêu kem', { style: 'dots', palette: 'sage', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m172-logo-terra-candy-7-navy-13-tet-4-noel-15', 'Logo so le · noel', { style: 'logo', palette: 'noel', font: 'playfair', colors: 2 }),
+  T('m172-st-retro-noel-mint-16', 'Retro 70s · Bạc hà', { style: 'retro', palette: 'mint', font: 'bungee', colors: 3, tileMm: 100 }),
+  T('m189-stripes-coral-kraft-party-4-lilac-11-butter-1', 'Sọc logo · kraft vàng bơ', { style: 'stripes', kind: 'kraft', palette: 'butter', font: 'bungee', colors: 1 }),
+  T('m189-dots-mint-sage-14-tet-2', 'Chấm bi · đỏ Tết', { style: 'dots', palette: 'tet', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m189-stripes-terra-lilac-6-tet-9-party-9-coral-3', 'Kẻ sọc · san hô', { style: 'stripes', palette: 'coral', font: 'playfair', colors: 2, tileMm: 80 }),
+  T('m189-dots-coral-noel-14-party-15-luxe-2-blush-4', 'Chấm bi · hồng pastel', { style: 'dots', palette: 'blush', font: 'baloo', colors: 2, tileMm: 70 }),
+  T('m189-enso-terra-luxe-9-butter-2-party-5', 'Thư pháp · tiệc vui', { style: 'enso', palette: 'party', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m189-bday-party-butter-8-sage-6', 'Sinh nhật · xanh rêu kem', { style: 'birthday', palette: 'sage', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m189-enso-terra-noel-10-coral-7', 'Thư pháp · san hô', { style: 'enso', palette: 'coral', font: 'brush', colors: 2, tileMm: 90 }),
+  T('m189-st-retro-noel-mint-16-sage-8', 'Retro 70s · Xanh rêu kem', { style: 'retro', palette: 'sage', font: 'bungee', colors: 3, tileMm: 100 }),
+  T('m189-noel-green-blush-6-candy-9', 'Kẹo đỏ trắng · xanh đỏ', { style: 'noel', palette: 'candy', font: 'dancing', colors: 3, tileMm: 90 }),
+  T('m189-cute-coral-noel-12-ocean-10', 'Dễ thương · xanh biển', { style: 'cute', palette: 'ocean', font: 'baloo', colors: 3, tileMm: 80 }),
+  T('m189-stripes-mint-party-2-noel-8-navy-1-candy-11', 'Sọc logo · kẹo đỏ trắng', { style: 'stripes', palette: 'candy', font: 'baloo', colors: 2 }),
+  T('m189-retro-ocean-tet-8-terra-12', 'Retro · đất nung', { style: 'retro', palette: 'terra', font: 'bungee', colors: 3, tileMm: 100 }),
+  T('m189-floral-coral-noel-13', 'Hoa lá · noel', { style: 'floral', palette: 'noel', font: 'cormorant', colors: 3, tileMm: 100 }),
+  T('m189-stripes-coral-kraft-noel-12-terra-14', 'Sọc logo · kraft đất nung', { style: 'stripes', kind: 'kraft', palette: 'terra', font: 'bungee', colors: 1 }),
+  T('m189-cute-butter-sage-7-tet-15', 'Dễ thương · đỏ Tết', { style: 'cute', palette: 'tet', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('m189-retro-ocean-tet-8-luxe-16', 'Retro · đen ánh vàng', { style: 'retro', palette: 'luxe', font: 'bungee', colors: 3, tileMm: 100 }),
+  T('m189-mono-terra-coral-3-mint-17', 'Monogram · bạc hà', { style: 'monogram', palette: 'mint', font: 'playfair', colors: 2, tileMm: 70 }),
+  T('m189-st-retro-noel-mint-16-lilac-18', 'Retro 70s · Tím oải hương', { style: 'retro', palette: 'lilac', font: 'bungee', colors: 3, tileMm: 100 }),
+  T('m189-st-retro-party-coral-19', 'Retro · cầu vồng san hô', { style: 'retro', palette: 'coral', font: 'bungee', colors: 3, tileMm: 90 }),
+  T('m189-bday-ocean-blush-14-candy-12-luxe-20', 'Sinh nhật · đen ánh vàng', { style: 'birthday', palette: 'luxe', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m189-cute-butter-party-21', 'Dễ thương · tiệc vui', { style: 'cute', palette: 'party', font: 'baloo', colors: 2, tileMm: 80 }),
+  T('m189-bday-ocean-navy-13-lilac-1-noel-4-tet-22', 'Sinh nhật · đỏ Tết', { style: 'birthday', palette: 'tet', font: 'baloo', colors: 3, tileMm: 90 }),
+  T('m189-floral-coral-ocean-13-candy-23', 'Hoa lá · kẹo đỏ trắng', { style: 'floral', palette: 'candy', font: 'cormorant', colors: 3, tileMm: 100 }),
+  T('m189-mono-terra-coral-3-candy-24', 'Monogram · kẹo đỏ trắng', { style: 'monogram', palette: 'candy', font: 'playfair', colors: 2, tileMm: 70 }),
 ];
 
 export type GWData = Record<string, string>;
@@ -387,6 +562,47 @@ function motifs(style: string, c: Ctx): Motif[] {
       const t = (k + 0.5) * p; // tâm dải nền giữa 2 sọc: x − y = (k+0.5)p
       const cx = (t + T) / 2 % T, cy = (T - t) / 2 % T;
       out.push(textMotif(cx, cy, bt, s, font.family, font.weight, C(cols.length > 2 ? 2 : 0), 45));
+    }
+  } else if (style === 'enso' || style === 'tile' || style === 'retro' || style === 'cute') {
+    // phong cách: lưới so le, xen ô tên shop
+    const C1 = C(cols.length > 1 ? 1 : 0), C2 = C(cols.length > 2 ? 2 : 0);
+    for (let ci = 0; ci < n; ci++) for (let ri = 0; ri < n; ri++) {
+      const x = (ci + 0.5) * cell, y = (ri + 0.5) * cell + (style === 'tile' ? 0 : (ci % 2) * cell * 0.5);
+      if (style !== 'tile' && (ci + ri) % 4 === 1) {
+        const [bt, fs] = brandFit(c, brand, cell * 0.2, cell * 1.4, cell * 0.5);
+        out.push(textMotif(x, y, bt, fs, font.family, font.weight, C(0), 0));
+        continue;
+      }
+      if (style === 'enso') {
+        const Rr = cell * 0.34, th = Rr * 0.17, a0 = -1.2 + ((ci * 3 + ri) % 5) * 0.5, a1 = a0 + Math.PI * 1.72;
+        const P = (r: number, a: number, ox = 0) => `${(ox + r * Math.cos(a)).toFixed(2)} ${(r * Math.sin(a)).toFixed(2)}`;
+        const d = `M${P(Rr, a0)}A${Rr} ${Rr} 0 1 1 ${P(Rr, a1)}L${P(Rr - th, a1, th * 0.45)}A${Rr - th} ${Rr - th} 0 1 0 ${P(Rr - th, a0, th * 0.45)}Z`;
+        const q = Rr * 0.32;
+        out.push({ x, y, r: Rr * 1.1, node: (k) => <g key={k}><path d={d} fill={C(0)} />{(ci + ri) % 2 === 0 && <rect x={Rr * 0.5} y={Rr * 0.45} width={q} height={q} fill={C1} />}</g> });
+      } else if (style === 'tile') {
+        const h = cell / 2, e = cell * 0.04, kk = cell * 0.3, brandCell = (ci + ri) % 4 === 1 && (ci % 2 === 0);
+        if (brandCell) {
+          const [bt, fs] = brandFit(c, brand, cell * 0.16, cell * 0.8, cell * 0.3);
+          out.push({ x, y, r: cell * 0.71, node: (k) => <g key={k}><path d={`M${-h + e} ${-h + e}H${h - e}V${h - e}H${-h + e}Z`} fill="none" stroke={C(0)} strokeWidth={cell * 0.02} /><text x={0} y={fs * 0.34} textAnchor="middle" fontFamily={`"${font.family}"`} fontWeight={font.weight} fontSize={fs} fill={C(0)}>{bt}</text></g> });
+          continue;
+        }
+        out.push({ x, y, r: cell * 0.71, node: (k) => (
+          <g key={k}>
+            <path fillRule="evenodd" d={`M${-h + e} ${-h + e}H${h - e}V${h - e}H${-h + e}Z M0 ${-kk}L${kk} 0L0 ${kk}L${-kk} 0Z`} fill={C(0)} />
+            <circle r={kk * 0.36} fill={C1} />
+            {[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy], j) => <circle key={j} cx={sx * h * 0.72} cy={sy * h * 0.72} r={cell * 0.035} fill={C2} />)}
+          </g>
+        ) });
+      } else if (style === 'retro') {
+        const ro = cell * 0.4, bw = ro * 0.2, gp = ro * 0.08;
+        const arc = (r1: number) => { const r0 = r1 - bw; return `M${-r1} ${ro * 0.4}A${r1} ${r1} 0 0 1 ${r1} ${ro * 0.4}L${r0} ${ro * 0.4}A${r0} ${r0} 0 0 0 ${-r0} ${ro * 0.4}Z`; };
+        out.push({ x, y, r: ro * 1.05, node: (k) => <g key={k}><path d={arc(ro)} fill={C(0)} /><path d={arc(ro - bw - gp)} fill={C1} /><path d={arc(ro - 2 * (bw + gp))} fill={C2} /></g> });
+      } else {
+        const hs = cell * 0.3, pick = (ci * 2 + ri) % 3;
+        out.push({ x, y, r: hs * 1.1, node: (k) => pick === 0 ? <g key={k}><path d={heart(hs * 1.1)} fill={C(0)} /></g>
+          : pick === 1 ? <g key={k}><circle r={hs * 0.22} fill={C1} /><circle cx={hs * 0.5} cy={hs * 0.35} r={hs * 0.12} fill={C2} /></g>
+          : <g key={k}><path d={star(hs * 0.45, 5, 0.5)} fill={C1} /></g> });
+      }
     }
   } else if (style === 'monogram') {
     // lưới thoi: chữ viết tắt trong khung tròn đôi xen hoa 4 cánh

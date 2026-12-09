@@ -69,6 +69,7 @@ test('Sổ tay: 3 loại × mọi mẫu × khổ, file in, 3D', async ({ page })
         await sizes.nth(s).click();
         await page.waitForTimeout(60);
         await audit(page, `${kind} mẫu ${i} khổ ${s}`);
+        if (kind === 'wire' && s === 0 && i >= 13) await tpls.nth(i).screenshot({ path: path.join(OUT, `style-${i}.png`) });
         total++;
       }
     }

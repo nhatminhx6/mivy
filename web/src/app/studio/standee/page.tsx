@@ -26,7 +26,7 @@ export default function StandeePage() {
   const previewRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
 
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [style, setStyle] = useState('all');
   const shown = style === 'all' ? ST_TEMPLATES : ST_TEMPLATES.filter((t) => ST_STYLES.find((s) => s.id === style)!.layouts.includes(t.spec.layout));
   const set = (p: Partial<STSpec>) => setSpec((s) => ({ ...s, ...p }));
@@ -72,7 +72,7 @@ export default function StandeePage() {
                 {shown.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="st-tpl"
+                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="st-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-ink/[0.04] shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>
                         <StandeeSvg spec={{ ...t.spec, size: spec.size }} data={data} style={{ width: '100%', height: '100%', display: 'block' }} />

@@ -16,7 +16,7 @@ export interface Card3DPal { bg: string; panel: string; ink: string; accent: str
 export interface Card3DOpts {
   el: SVGSVGElement | null; // thiệp không lề xén (đúng khổ)
   wMm: number; hMm: number;
-  kind: 'wedding' | 'birthday';
+  kind: string; // 'wedding' → phong bì, còn lại → đế gỗ
   pal: Card3DPal;
   initials: string;          // chữ lồng trên dấu sáp (vd "B&H")
   fontCss: string;

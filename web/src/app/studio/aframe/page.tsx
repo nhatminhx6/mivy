@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  AF_ARTS, AF_BLEED_MM, AF_DPI, AF_FONTS, AF_FONT_CSS, AF_GROUPS, AF_LAYOUTS, AF_PALETTES, AF_SAMPLES, AF_SIZES, AF_STYLE_NAME, AF_TEMPLATES,
+  AF_ARTS, AF_BLEED_MM, AF_DPI, AF_FONTS, AF_FONT_CSS, AF_GROUPS, AF_LAYOUTS, AF_PALETTES, AF_SAMPLES, AF_SIZES, AF_STYLE_NAME, AF_STYLE_IDS, AF_TEMPLATES,
   AFrameSvg, afPalette, afSize, defaultAFData, faceLayout, layoutsOf, useAFFonts,
   type AFData, type AFLayoutId, type AFSpec, type AFStyle, type AFTemplate,
 } from '@/lib/aframe-engine';
@@ -20,7 +20,8 @@ import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Moc
 
 import { useMauDeepLink } from '@/lib/use-mau-deeplink';
 const FIRST: AFTemplate = AF_TEMPLATES[0];
-const FRAME_OF: Record<AFStyle, AFFrame> = { chalk: 'oak', modern: 'black', wood: 'black' };
+const FRAME_OF: Record<AFStyle, AFFrame> = { chalk: 'oak', modern: 'black', wood: 'black', ink: 'oak', tile: 'black', retro: 'oak', cute: 'black' };
+const NEW_STYLES: AFStyle[] = ['ink', 'tile', 'retro', 'cute'];
 const FRAMES: { id: AFFrame; name: string }[] = [{ id: 'oak', name: 'Khung gỗ sồi' }, { id: 'walnut', name: 'Khung gỗ óc chó' }, { id: 'black', name: 'Khung sắt đen' }];
 
 // ảnh khách: thu nhỏ ngay trên máy (không gửi đi đâu) → dataURL
@@ -41,10 +42,11 @@ export default function AFramePage() {
   const [spec, setSpec] = useState<AFSpec>({ ...FIRST.spec, size: '60x90' });
   const [data, setData] = useState<AFData>(defaultAFData(FIRST.shop));
   const [dirty, setDirty] = useState(false);
+  const [styleFilter, setStyleFilter] = useState<'all' | AFStyle>('all');
   const [photo, setPhoto] = useState('');
   const [logo, setLogo] = useState('');
   const [frame, setFrame] = useState<AFFrame>(FRAME_OF[afPalette(FIRST.spec.palette).style]);
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [busy, setBusy] = useState('');
   const srcFront = useRef<HTMLDivElement | null>(null);
   const srcBack = useRef<HTMLDivElement | null>(null);
@@ -131,11 +133,17 @@ export default function AFramePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,380px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${AF_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="af-styles">
+                {(['all', ...NEW_STYLES] as const).map((st) => (
+                  <button key={st} type="button" onClick={() => setStyleFilter(st)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st === 'all' ? 'Tất cả' : AF_STYLE_NAME[st]}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2.5">
-                {AF_TEMPLATES.map((t) => {
+                {AF_TEMPLATES.filter((t) => styleFilter === 'all' || afPalette(t.spec.palette).style === styleFilter).map((t) => {
                   const on = spec.front === t.spec.front && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.art === t.spec.art;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="af-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="af-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>
                         <AFrameSvg spec={{ ...t.spec, size: spec.size }} data={dirty ? data : AF_SAMPLES[t.shop]} face="front" photo={photo || undefined} logo={logo || undefined} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -206,7 +214,7 @@ export default function AFramePage() {
 
             <CollapsibleSection title="4 · Màu, font, khổ & khung">
               <div className="space-y-4">
-                {(['chalk', 'modern', 'wood'] as AFStyle[]).map((st) => (
+                {AF_STYLE_IDS.map((st) => (
                   <div key={st}>
                     <div className="mv-label mb-1.5">{AF_STYLE_NAME[st]}</div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5" data-testid={`af-palettes-${st}`}>
@@ -254,6 +262,7 @@ export default function AFramePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
+            {tab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d} rebuildKey={rebuild} refitKey={spec.size} debounce={450} className="rounded-lg aspect-[4/5] w-full max-h-[64vh]" />}
             {tab === '3d' ? (
               <Mockup3DView ref={view3d} build={build3d} rebuildKey={rebuild} refitKey={spec.size} debounce={450} className="rounded-lg aspect-[4/5] w-full max-h-[64vh]" />
             ) : (

@@ -33,20 +33,20 @@ async function audit(page: Page, label: string) {
 }
 
 test('Thiệp: mọi mẫu cưới + sinh nhật sạch layout, chụp lại để soi', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(420_000);
   await page.goto('/studio/cards');
-  await expect(page.getByTestId('card-tpl')).toHaveCount(78, { timeout: 60_000 });
+  await expect(page.getByTestId('card-tpl')).toHaveCount(112, { timeout: 60_000 });
   await page.getByTestId('tab-flat').click(); // mặc định tab 3D → soi bản thiết kế phẳng
-  for (const kind of ['Thiệp cưới', 'Sinh nhật']) {
+  for (const kind of ['Thiệp cưới', 'Sinh nhật', 'Đầy tháng · Thôi nôi', 'Tân gia']) {
     await page.getByRole('button', { name: kind, exact: true }).click();
     const tpls = page.getByTestId('card-tpl');
     const n = await tpls.count();
-    expect(n).toBeGreaterThanOrEqual(24);
+    expect(n).toBeGreaterThanOrEqual(kind === 'Thiệp cưới' || kind === 'Sinh nhật' ? 24 : 12);
     for (let i = 0; i < n; i++) {
       await tpls.nth(i).click();
       const name = (await tpls.nth(i).innerText()).trim();
       await audit(page, `${kind} · ${name}`);
-      if (i % 4 === 0 || (kind === 'Thiệp cưới' && i >= 60) || (kind === 'Sinh nhật' && i >= 40)) await page.getByTestId('card-preview').screenshot({ path: path.join(OUT, `${kind === 'Sinh nhật' ? 'bd' : 'wd'}-${String(i).padStart(2, '0')}.png`) });
+      if (i % 4 === 0 || (kind === 'Thiệp cưới' && i >= 60) || (kind === 'Sinh nhật' && i >= 40) || kind === 'Tân gia' || kind.startsWith('Đầy')) await page.getByTestId('card-preview').screenshot({ path: path.join(OUT, `${({ 'Sinh nhật': 'bd', 'Đầy tháng · Thôi nôi': 'bb', 'Tân gia': 'hm' } as Record<string, string>)[kind] || 'wd'}-${String(i).padStart(2, '0')}.png`) });
     }
   }
 });
@@ -54,7 +54,7 @@ test('Thiệp: mọi mẫu cưới + sinh nhật sạch layout, chụp lại đ�
 test('Thiệp: đổi khổ + tên/địa chỉ dài vẫn không tràn', async ({ page }) => {
   test.setTimeout(240_000);
   await page.goto('/studio/cards');
-  await expect(page.getByTestId('card-tpl')).toHaveCount(78, { timeout: 60_000 });
+  await expect(page.getByTestId('card-tpl')).toHaveCount(112, { timeout: 60_000 });
   await page.getByTestId('tab-flat').click(); // mặc định tab 3D → soi bản thiết kế phẳng
   await page.getByTestId('card-groom').fill('Nguyễn Trần Hoàng Gia Khánh');
   await page.getByTestId('card-bride').fill('Lê Phạm Ngọc Thu Hà Phương');
@@ -86,7 +86,7 @@ test('Thiệp: đổi khổ + tên/địa chỉ dài vẫn không tràn', async 
 test('Thiệp: tải PNG + file in PDF', async ({ page }) => {
   test.setTimeout(120_000);
   await page.goto('/studio/cards');
-  await expect(page.getByTestId('card-tpl')).toHaveCount(78, { timeout: 60_000 });
+  await expect(page.getByTestId('card-tpl')).toHaveCount(112, { timeout: 60_000 });
   await page.getByTestId('tab-flat').click(); // mặc định tab 3D → soi bản thiết kế phẳng
   const [png] = await Promise.all([page.waitForEvent('download'), page.getByTestId('card-png').click()]);
   const pngPath = path.join(OUT, png.suggestedFilename());

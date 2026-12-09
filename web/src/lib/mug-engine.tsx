@@ -43,13 +43,15 @@ export const MUG_FONTS: MugFont[] = [
   { id: 'montserrat', name: 'Montserrat (hiện đại)', family: 'Montserrat', weight: 800 },
   { id: 'lobster', name: 'Lobster (vui)', family: 'Lobster', weight: 400 },
   { id: 'oswald', name: 'Oswald (gọn, mạnh)', family: 'Oswald', weight: 700 },
+  { id: 'brush', name: 'Bút lông (thư pháp)', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee (retro)', family: 'Bungee', weight: 400 },
 ];
 export const mugFont = (id: string) => MUG_FONTS.find((f) => f.id === id) || MUG_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
 const HAND = 'Dancing Script';
 
-export const MUG_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Montserrat:wght@800&family=Lobster&family=Oswald:wght@700&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap');`;
+export const MUG_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Montserrat:wght@800&family=Lobster&family=Oswald:wght@700&family=Great+Vibes&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useMugFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -82,6 +84,13 @@ export const MUG_PALETTES: MugPalette[] = [
   { id: 'black', name: 'Đen tối giản', bg: '#1C1C1E', ink: '#1C1C1E', accent: '#1C1C1E', accent2: '#E8B44A', soft: '#E7E7E7', onAccent: '#FFFFFF' },
   { id: 'sky', name: 'Trời xanh', bg: '#DDEFFC', ink: '#123A5C', accent: '#2E86DE', accent2: '#FF9F43', soft: '#C6E2F8', onAccent: '#FFFFFF' },
   { id: 'lilac', name: 'Tím lavender', bg: '#EDE4FA', ink: '#3B2464', accent: '#7E57C2', accent2: '#F06292', soft: '#DCCEF4', onAccent: '#FFFFFF' },
+  { id: 'inkpaper', name: 'Mực tàu giấy dó', bg: '#F3EBDA', ink: '#1E1A17', accent: '#A8262B', accent2: '#1E1A17', soft: '#E6D9BE', onAccent: '#FFFFFF' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F7EFDF', ink: '#16324F', accent: '#1F4E79', accent2: '#D9A441', soft: '#F7EFDF', onAccent: '#FFFFFF' },
+  { id: 'tilered', name: 'Gạch bông đỏ', bg: '#F7EEDC', ink: '#3A1712', accent: '#A8322B', accent2: '#1F6F6A', soft: '#F7EEDC', onAccent: '#FFFFFF' },
+  { id: 'retro', name: 'Retro 70s cam', bg: '#FFF1D6', ink: '#3A1F14', accent: '#E8603C', accent2: '#2E8C83', soft: '#F2B33D', onAccent: '#FFFFFF' },
+  { id: 'retroteal', name: 'Retro 70s ngọc', bg: '#F6EAD0', ink: '#1E3532', accent: '#2E7D75', accent2: '#C8452F', soft: '#F2B33D', onAccent: '#FFFFFF' },
+  { id: 'pastel', name: 'Kẹo hồng', bg: '#FFE6EE', ink: '#4A2338', accent: '#FF6F91', accent2: '#FFC94D', soft: '#FFE6EE', onAccent: '#FFFFFF' },
+  { id: 'cutemint', name: 'Kẹo bạc hà', bg: '#E0F5EC', ink: '#173D33', accent: '#2BAE88', accent2: '#FFB547', soft: '#E0F5EC', onAccent: '#FFFFFF' },
   { id: 'gold', name: 'Vàng kim', bg: '#FFF4D6', ink: '#3A2A08', accent: '#C9961A', accent2: '#D0343F', soft: '#F8E4A8', onAccent: '#FFFFFF' },
 ];
 export const mugPalette = (id: string) => MUG_PALETTES.find((p) => p.id === id) || MUG_PALETTES[0];
@@ -99,6 +108,17 @@ export const MUG_LAYOUTS: MugLayout[] = [
   { id: 'corporate', name: 'Logo công ty', photos: 0, logo: true },
   { id: 'tet', name: 'Quà Tết', photos: 0, logo: true },
   { id: 'name', name: 'Tên lặp hoạ tiết', photos: 0 },
+  { id: 'brush', name: 'Thư pháp', photos: 0 },
+  { id: 'tile', name: 'Gạch bông', photos: 0 },
+  { id: 'retro', name: 'Retro 70s', photos: 0 },
+  { id: 'cute', name: 'Dễ thương', photos: 0 },
+];
+export const MUG_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'classic', name: 'Quà tặng thường', layouts: ['birthday', 'photo', 'collage', 'mother', 'teacher', 'love', 'quote', 'best', 'corporate', 'tet', 'name'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro 70s', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export const mugLayout = (id: string) => MUG_LAYOUTS.find((l) => l.id === id) || MUG_LAYOUTS[0];
 
@@ -133,6 +153,150 @@ export const MUG_TEMPLATES: MugTemplate[] = [
   { id: 'corp-black', name: 'Quà doanh nghiệp đen', spec: { layout: 'corporate', palette: 'black', font: 'montserrat', mode: 'rh' } },
   { id: 'tet-gold', name: 'Quà Tết vàng kim', spec: { layout: 'tet', palette: 'gold', font: 'playfair', mode: 'two' } },
   { id: 'name-rose', name: 'Tên hoạ tiết hồng', spec: { layout: 'name', palette: 'rose', font: 'lobster', mode: 'full' } },
+  { id: 'brush-ink', name: 'Thư pháp mực tàu', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush', mode: 'two' } },
+  { id: 'brush-rh', name: 'Thư pháp một mặt', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush', mode: 'rh' } },
+  { id: 'tile-blue', name: 'Gạch bông lam', spec: { layout: 'tile', palette: 'tile', font: 'playfair', mode: 'two' } },
+  { id: 'tile-red', name: 'Gạch bông đỏ', spec: { layout: 'tile', palette: 'tilered', font: 'playfair', mode: 'two' } },
+  { id: 'retro-orange', name: 'Retro 70s cam', spec: { layout: 'retro', palette: 'retro', font: 'bungee', mode: 'two' } },
+  { id: 'retro-teal', name: 'Retro 70s ngọc', spec: { layout: 'retro', palette: 'retroteal', font: 'bungee', mode: 'two' } },
+  { id: 'cute-pink', name: 'Mèo hồng dễ thương', spec: { layout: 'cute', palette: 'pastel', font: 'baloo', mode: 'two' } },
+  { id: 'cute-mint', name: 'Mèo bạc hà dễ thương', spec: { layout: 'cute', palette: 'cutemint', font: 'baloo', mode: 'full' } },
+  { id: 'brush-red', name: 'Thư pháp đỏ son', spec: { layout: 'brush', palette: 'red', font: 'brush', mode: 'two' } },
+  { id: 'tile-full', name: 'Gạch bông lam tràn ly', spec: { layout: 'tile', palette: 'tile', font: 'playfair', mode: 'full' } },
+  { id: 'retro-red', name: 'Retro 70s kem', spec: { layout: 'retro', palette: 'cream', font: 'bungee', mode: 'two' } },
+  { id: 'cute-lilac', name: 'Mèo tím dễ thương', spec: { layout: 'cute', palette: 'lilac', font: 'baloo', mode: 'two' } },
+  { id: 'brush-black', name: 'Thư pháp nền đen', spec: { layout: 'brush', palette: 'black', font: 'brush', mode: 'two' } },
+  { id: 'tile-cream', name: 'Gạch bông kem', spec: { layout: 'tile', palette: 'cream', font: 'playfair', mode: 'two' } },
+  { id: 'retro-rose', name: 'Retro 70s hồng', spec: { layout: 'retro', palette: 'rose', font: 'bungee', mode: 'two' } },
+  { id: 'cute-sky', name: 'Mèo xanh dễ thương', spec: { layout: 'cute', palette: 'sky', font: 'baloo', mode: 'two' } },
+  { id: 'm60-corporate-gold', name: 'Logo công ty · vàng kim', spec: { layout: 'corporate', palette: 'gold', font: 'montserrat', mode: 'two' } },
+  { id: 'm60-name-lilac', name: 'In tên · tím', spec: { layout: 'name', palette: 'lilac', font: 'baloo', mode: 'full' } },
+  { id: 'm60-quote-gold', name: 'Câu chữ · vàng kim', spec: { layout: 'quote', palette: 'gold', font: 'playfair', mode: 'rh' } },
+  { id: 'm60-best-black', name: 'Nhân viên xuất sắc · đen', spec: { layout: 'best', palette: 'black', font: 'oswald', mode: 'two' } },
+  { id: 'm60-brush-gold', name: 'Thư pháp · vàng kim', spec: { layout: 'brush', palette: 'gold', font: 'brush', mode: 'full' } },
+  { id: 'm60-tile-navy', name: 'Gạch bông · navy', spec: { layout: 'tile', palette: 'navy', font: 'playfair', mode: 'rh' } },
+  { id: 'm60-cute-rose', name: 'Dễ thương · hồng', spec: { layout: 'cute', palette: 'rose', font: 'baloo', mode: 'two' } },
+  { id: 'm60-photo-lilac', name: 'In ảnh · tím', spec: { layout: 'photo', palette: 'lilac', font: 'playfair', mode: 'full' } },
+  { id: 'm60-collage-navy', name: 'Ghép ảnh · navy', spec: { layout: 'collage', palette: 'navy', font: 'baloo', mode: 'rh' } },
+  { id: 'm60-birthday-navy', name: 'Sinh nhật · navy', spec: { layout: 'birthday', palette: 'navy', font: 'baloo', mode: 'two' } },
+  { id: 'm60-teacher-rose', name: 'Tặng thầy cô · hồng', spec: { layout: 'teacher', palette: 'rose', font: 'playfair', mode: 'full' } },
+  { id: 'm60-corporate-sky', name: 'Logo công ty · xanh trời', spec: { layout: 'corporate', palette: 'sky', font: 'montserrat', mode: 'rh' } },
+  { id: 'm60-name-cream', name: 'In tên · kem', spec: { layout: 'name', palette: 'cream', font: 'baloo', mode: 'two' } },
+  { id: 'm60-quote-red', name: 'Câu chữ · đỏ', spec: { layout: 'quote', palette: 'red', font: 'playfair', mode: 'full' } },
+  { id: 'm60-best-lilac', name: 'Nhân viên xuất sắc · tím', spec: { layout: 'best', palette: 'lilac', font: 'oswald', mode: 'rh' } },
+  { id: 'm60-brush-cream', name: 'Thư pháp · kem', spec: { layout: 'brush', palette: 'cream', font: 'brush', mode: 'two' } },
+  { id: 'm76-tet-mint-1', name: 'Cốc quà Tết 2027 tông bạc hà', spec: { layout: 'tet', palette: 'mint', font: 'playfair', mode: 'full' } },
+  { id: 'm76-cute-tile-2', name: 'Cốc mèo tím dễ thương tông đông dương', spec: { layout: 'cute', palette: 'tile', font: 'baloo', mode: 'two' } },
+  { id: 'm76-name-navy-3', name: 'Cốc in tên tông navy vàng', spec: { layout: 'name', palette: 'navy', font: 'baloo', mode: 'two' } },
+  { id: 'm76-love-mint-4', name: 'Cốc cặp đôi hồng tông bạc hà', spec: { layout: 'love', palette: 'mint', font: 'lobster', mode: 'full' } },
+  { id: 'm76-best-mint-5', name: 'Cốc sếp tốt nhất quả đất tông bạc hà', spec: { layout: 'best', palette: 'mint', font: 'montserrat', mode: 'two' } },
+  { id: 'm76-corporate-pastel-6', name: 'Cốc logo công ty tông kẹo hồng', spec: { layout: 'corporate', palette: 'pastel', font: 'montserrat', mode: 'rh' } },
+  { id: 'm76-mother-navy-7', name: 'Cốc mẹ tuyệt nhất tông navy vàng', spec: { layout: 'mother', palette: 'navy', font: 'lobster', mode: 'two' } },
+  { id: 'm76-teacher-cream-8', name: 'Cốc tri ân 20/11 tông kem cà phê', spec: { layout: 'teacher', palette: 'cream', font: 'playfair', mode: 'two' } },
+  { id: 'm76-tile-mint-9', name: 'Cốc gạch bông lam tông bạc hà', spec: { layout: 'tile', palette: 'mint', font: 'playfair', mode: 'two' } },
+  { id: 'm76-photo-retroteal-10', name: 'Cốc in ảnh tông retro 70s ngọc', spec: { layout: 'photo', palette: 'retroteal', font: 'playfair', mode: 'full' } },
+  { id: 'm76-retro-lilac-11', name: 'Cốc retro 70s ngọc tông tím lavender', spec: { layout: 'retro', palette: 'lilac', font: 'bungee', mode: 'two' } },
+  { id: 'm76-quote-pastel-12', name: 'Cốc cà phê trước đã tông kẹo hồng', spec: { layout: 'quote', palette: 'pastel', font: 'playfair', mode: 'two' } },
+  { id: 'm76-birthday-red-13', name: 'Cốc sinh nhật tông đỏ son', spec: { layout: 'birthday', palette: 'red', font: 'baloo', mode: 'two' } },
+  { id: 'm76-brush-tile-14', name: 'Cốc thư pháp một mặt tông đông dương', spec: { layout: 'brush', palette: 'tile', font: 'brush', mode: 'rh' } },
+  { id: 'm76-collage-cutemint-15', name: 'Cốc ghép 3 ảnh hồng tông kẹo bạc hà', spec: { layout: 'collage', palette: 'cutemint', font: 'baloo', mode: 'full' } },
+  { id: 'm76-tet-tilered-16', name: 'Cốc quà Tết vàng kim tông gạch bông đỏ', spec: { layout: 'tet', palette: 'tilered', font: 'playfair', mode: 'two' } },
+  { id: 'm108-tet-tile-1', name: 'Cốc quà Tết · Đông Dương', spec: { layout: 'tet', palette: 'tile', font: 'playfair', mode: 'two' } },
+  { id: 'm108-best-tile-2', name: 'Cốc sếp tốt nhất · Đông Dương', spec: { layout: 'best', palette: 'tile', font: 'montserrat', mode: 'two' } },
+  { id: 'm108-quote-rose-3', name: 'Cà phê trước đã · Hồng phấn', spec: { layout: 'quote', palette: 'rose', font: 'playfair', mode: 'two' } },
+  { id: 'm108-brush-lilac-4', name: 'Thư pháp mực tàu · Tím lavender', spec: { layout: 'brush', palette: 'lilac', font: 'brush', mode: 'two' } },
+  { id: 'm108-tile-inkpaper-5', name: 'Gạch bông · Mực tàu giấy dó', spec: { layout: 'tile', palette: 'inkpaper', font: 'playfair', mode: 'rh' } },
+  { id: 'm108-teacher-retroteal-6', name: 'Tri ân 20/11 · Retro 70s ngọc', spec: { layout: 'teacher', palette: 'retroteal', font: 'playfair', mode: 'two' } },
+  { id: 'm108-birthday-tilered-7', name: 'Sinh nhật · Gạch bông đỏ', spec: { layout: 'birthday', palette: 'tilered', font: 'baloo', mode: 'two' } },
+  { id: 'm108-corporate-tilered-8', name: 'Quà doanh nghiệp · Gạch bông đỏ', spec: { layout: 'corporate', palette: 'tilered', font: 'montserrat', mode: 'two' } },
+  { id: 'm108-collage-tilered-9', name: 'Ghép 3 ảnh · Gạch bông đỏ', spec: { layout: 'collage', palette: 'tilered', font: 'lobster', mode: 'full' } },
+  { id: 'm108-photo-gold-10', name: 'In ảnh · Vàng kim', spec: { layout: 'photo', palette: 'gold', font: 'playfair', mode: 'full' } },
+  { id: 'm108-love-navy-11', name: 'Cốc valentine · Navy vàng', spec: { layout: 'love', palette: 'navy', font: 'lobster', mode: 'two' } },
+  { id: 'm108-retro-red-12', name: 'Cốc retro 70s · Đỏ son', spec: { layout: 'retro', palette: 'red', font: 'bungee', mode: 'two' } },
+  { id: 'm108-mother-retro-13', name: 'Mẹ tuyệt nhất · Retro 70s', spec: { layout: 'mother', palette: 'retro', font: 'lobster', mode: 'two' } },
+  { id: 'm108-name-red-14', name: 'Tên hoạ tiết · Đỏ son', spec: { layout: 'name', palette: 'red', font: 'baloo', mode: 'full' } },
+  { id: 'm108-cute-gold-15', name: 'Cốc dễ thương · Vàng kim', spec: { layout: 'cute', palette: 'gold', font: 'baloo', mode: 'two' } },
+  { id: 'm108-tet-inkpaper-16', name: 'Cốc quà Tết · Mực tàu giấy dó', spec: { layout: 'tet', palette: 'inkpaper', font: 'playfair', mode: 'two' } },
+  { id: 'm92-corporate-red-1', name: 'Cốc logo công ty · đỏ son', spec: { layout: 'corporate', palette: 'red', font: 'montserrat', mode: 'rh' } },
+  { id: 'm92-birthday-cream-2', name: 'Cốc sinh nhật · kem cà phê', spec: { layout: 'birthday', palette: 'cream', font: 'baloo', mode: 'two' } },
+  { id: 'm92-retro-mint-3', name: 'Cốc retro 70s · bạc hà', spec: { layout: 'retro', palette: 'mint', font: 'bungee', mode: 'two' } },
+  { id: 'm92-best-navy-4', name: 'Cốc sếp tốt nhất · navy vàng', spec: { layout: 'best', palette: 'navy', font: 'montserrat', mode: 'two' } },
+  { id: 'm92-cute-black-5', name: 'Cốc mèo dễ thương · đen tối giản', spec: { layout: 'cute', palette: 'black', font: 'baloo', mode: 'two' } },
+  { id: 'm92-tet-lilac-6', name: 'Cốc quà Tết · tím lavender', spec: { layout: 'tet', palette: 'lilac', font: 'playfair', mode: 'two' } },
+  { id: 'm92-photo-inkpaper-7', name: 'Cốc ảnh kỷ niệm · mực tàu giấy dó', spec: { layout: 'photo', palette: 'inkpaper', font: 'playfair', mode: 'two' } },
+  { id: 'm92-teacher-pastel-8', name: 'Cốc tri ân 20/11 · kẹo hồng', spec: { layout: 'teacher', palette: 'pastel', font: 'playfair', mode: 'two' } },
+  { id: 'm92-collage-gold-9', name: 'Cốc ghép ảnh · vàng kim', spec: { layout: 'collage', palette: 'gold', font: 'baloo', mode: 'rh' } },
+  { id: 'm92-tile-retroteal-10', name: 'Cốc gạch bông · retro 70s ngọc', spec: { layout: 'tile', palette: 'retroteal', font: 'playfair', mode: 'rh' } },
+  { id: 'm92-mother-red-11', name: 'Cốc mẹ tuyệt nhất · đỏ son', spec: { layout: 'mother', palette: 'red', font: 'playfair', mode: 'two' } },
+  { id: 'm92-love-retroteal-12', name: 'Cốc valentine · retro 70s ngọc', spec: { layout: 'love', palette: 'retroteal', font: 'lobster', mode: 'two' } },
+  { id: 'm92-name-retroteal-13', name: 'Cốc tên riêng · retro 70s ngọc', spec: { layout: 'name', palette: 'retroteal', font: 'lobster', mode: 'full' } },
+  { id: 'm92-quote-retro-14', name: 'Cốc câu chữ · retro 70s', spec: { layout: 'quote', palette: 'retro', font: 'playfair', mode: 'two' } },
+  { id: 'm92-brush-retroteal-15', name: 'Cốc thư pháp · retro 70s ngọc', spec: { layout: 'brush', palette: 'retroteal', font: 'brush', mode: 'two' } },
+  { id: 'm92-corporate-mint-16', name: 'Cốc logo công ty · bạc hà', spec: { layout: 'corporate', palette: 'mint', font: 'montserrat', mode: 'rh' } },
+  { id: 'm124-teacher-pastel-8-retro-1', name: 'Cốc tri ân 20/11 · retro 70s cam', spec: { layout: 'teacher', palette: 'retro', font: 'playfair', mode: 'two' } },
+  { id: 'm124-collage-tilered-9-red-2', name: 'Ghép 3 ảnh · Đỏ', spec: { layout: 'collage', palette: 'red', font: 'lobster', mode: 'full' } },
+  { id: 'm124-corporate-sky-tilered-3', name: 'Logo công ty · gạch bông đỏ', spec: { layout: 'corporate', palette: 'tilered', font: 'montserrat', mode: 'rh' } },
+  { id: 'm124-photo-gold-10-tile-4', name: 'In ảnh · Gạch bông lam', spec: { layout: 'photo', palette: 'tile', font: 'playfair', mode: 'full' } },
+  { id: 'm124-corporate-tilered-8-cutemint-5', name: 'Quà doanh nghiệp · Kẹo bạc hà', spec: { layout: 'corporate', palette: 'cutemint', font: 'montserrat', mode: 'two' } },
+  { id: 'm124-best-black-cutemint-6', name: 'Nhân viên xuất sắc · kẹo bạc hà', spec: { layout: 'best', palette: 'cutemint', font: 'oswald', mode: 'two' } },
+  { id: 'm124-quote-red-navy-7', name: 'Câu chữ · xanh navy', spec: { layout: 'quote', palette: 'navy', font: 'playfair', mode: 'full' } },
+  { id: 'm124-best-red-tile-8', name: 'Nhất quả đất · gạch bông lam', spec: { layout: 'best', palette: 'tile', font: 'oswald', mode: 'two' } },
+  { id: 'm124-brush-gold-sky-9', name: 'Thư pháp · xanh trời', spec: { layout: 'brush', palette: 'sky', font: 'brush', mode: 'full' } },
+  { id: 'm124-mother-red-11-cutemint-10', name: 'Cốc mẹ tuyệt nhất · kẹo bạc hà son', spec: { layout: 'mother', palette: 'cutemint', font: 'playfair', mode: 'two' } },
+  { id: 'm124-teacher-pastel-8-tilered-11', name: 'Cốc tri ân 20/11 · gạch bông đỏ', spec: { layout: 'teacher', palette: 'tilered', font: 'playfair', mode: 'two' } },
+  { id: 'm124-birthday-red-13-inkpaper-12', name: 'Cốc sinh nhật tông mực tàu giấy dó son', spec: { layout: 'birthday', palette: 'inkpaper', font: 'baloo', mode: 'two' } },
+  { id: 'm124-tet-gold-black-13', name: 'Cốc quà Tết · đen', spec: { layout: 'tet', palette: 'black', font: 'playfair', mode: 'two' } },
+  { id: 'm124-corporate-gold-red-14', name: 'Logo công ty · đỏ', spec: { layout: 'corporate', palette: 'red', font: 'montserrat', mode: 'two' } },
+  { id: 'm124-best-black-retro-15', name: 'Nhân viên xuất sắc · retro 70s cam', spec: { layout: 'best', palette: 'retro', font: 'oswald', mode: 'two' } },
+  { id: 'm124-love-black-retro-16', name: 'Cặp đôi retro 70s cam tối giản', spec: { layout: 'love', palette: 'retro', font: 'playfair', mode: 'two' } },
+  { id: 'm140-love-black-retro-16-sky-1', name: 'Cặp đôi xanh trời tối giản', spec: { layout: 'love', palette: 'sky', font: 'playfair', mode: 'two' } },
+  { id: 'm140-love-mint-4-tile-2', name: 'Cốc cặp đôi hồng tông gạch bông lam', spec: { layout: 'love', palette: 'tile', font: 'lobster', mode: 'full' } },
+  { id: 'm140-brush-gold-sky-9-tilered-3', name: 'Thư pháp · gạch bông đỏ', spec: { layout: 'brush', palette: 'tilered', font: 'brush', mode: 'full' } },
+  { id: 'm140-tile-retroteal-10-rose-4', name: 'Cốc gạch bông · hồng phấn', spec: { layout: 'tile', palette: 'rose', font: 'playfair', mode: 'rh' } },
+  { id: 'm140-tet-gold-navy-5', name: 'Quà Tết xanh navy', spec: { layout: 'tet', palette: 'navy', font: 'playfair', mode: 'two' } },
+  { id: 'm140-best-black-retro-15-sky-6', name: 'Nhân viên xuất sắc · xanh trời', spec: { layout: 'best', palette: 'sky', font: 'oswald', mode: 'two' } },
+  { id: 'm140-best-black-cutemint-6-retroteal-7', name: 'Nhân viên xuất sắc · retro 70s ngọc', spec: { layout: 'best', palette: 'retroteal', font: 'oswald', mode: 'two' } },
+  { id: 'm140-love-black-retro-16-inkpaper-8', name: 'Cặp đôi mực tàu giấy dó tối giản', spec: { layout: 'love', palette: 'inkpaper', font: 'playfair', mode: 'two' } },
+  { id: 'm140-brush-retroteal-15-cutemint-9', name: 'Cốc thư pháp · kẹo bạc hà', spec: { layout: 'brush', palette: 'cutemint', font: 'brush', mode: 'two' } },
+  { id: 'm140-love-retroteal-12-black-10', name: 'Cốc valentine · đen', spec: { layout: 'love', palette: 'black', font: 'lobster', mode: 'two' } },
+  { id: 'm140-mother-red-11-inkpaper-11', name: 'Cốc mẹ tuyệt nhất · mực tàu giấy dó son', spec: { layout: 'mother', palette: 'inkpaper', font: 'playfair', mode: 'two' } },
+  { id: 'm140-corporate-gold-red-14-rose-12', name: 'Logo công ty · hồng phấn', spec: { layout: 'corporate', palette: 'rose', font: 'montserrat', mode: 'two' } },
+  { id: 'm140-tet-gold-cutemint-13', name: 'Quà Tết kẹo bạc hà', spec: { layout: 'tet', palette: 'cutemint', font: 'playfair', mode: 'two' } },
+  { id: 'm140-best-mint-5-retro-14', name: 'Cốc sếp tốt nhất quả đất tông retro 70s cam', spec: { layout: 'best', palette: 'retro', font: 'montserrat', mode: 'two' } },
+  { id: 'm140-love-mint-4-retro-15', name: 'Cốc cặp đôi hồng tông retro 70s cam', spec: { layout: 'love', palette: 'retro', font: 'lobster', mode: 'full' } },
+  { id: 'm140-brush-red-rose-16', name: 'Thư pháp hồng phấn son', spec: { layout: 'brush', palette: 'rose', font: 'brush', mode: 'two' } },
+  { id: 'm156-brush-gold-tile-1', name: 'Thư pháp · gạch bông lam', spec: { layout: 'brush', palette: 'tile', font: 'brush', mode: 'full' } },
+  { id: 'm156-tet-lilac-6-sky-2', name: 'Cốc quà Tết · xanh trời', spec: { layout: 'tet', palette: 'sky', font: 'playfair', mode: 'two' } },
+  { id: 'm156-quote-mint-cutemint-3', name: 'Câu chữ kẹo bạc hà', spec: { layout: 'quote', palette: 'cutemint', font: 'baloo', mode: 'two' } },
+  { id: 'm156-tile-mint-9-sky-4', name: 'Cốc gạch bông lam tông xanh trời', spec: { layout: 'tile', palette: 'sky', font: 'playfair', mode: 'two' } },
+  { id: 'm156-love-retroteal-12-pastel-5', name: 'Cốc valentine · kẹo hồng', spec: { layout: 'love', palette: 'pastel', font: 'lobster', mode: 'two' } },
+  { id: 'm156-love-mint-4-tile-2-cream-6', name: 'Cốc cặp đôi hồng tông kem cà phê', spec: { layout: 'love', palette: 'cream', font: 'lobster', mode: 'full' } },
+  { id: 'm156-love-red-rose-7', name: 'Valentine hồng phấn', spec: { layout: 'love', palette: 'rose', font: 'lobster', mode: 'two' } },
+  { id: 'm156-retro-lilac-11-navy-8', name: 'Cốc retro 70s ngọc tông xanh navy', spec: { layout: 'retro', palette: 'navy', font: 'bungee', mode: 'two' } },
+  { id: 'm156-love-black-retro-16-sky-1-retroteal-9', name: 'Cặp đôi retro 70s ngọc tối giản', spec: { layout: 'love', palette: 'retroteal', font: 'playfair', mode: 'two' } },
+  { id: 'm156-quote-pastel-12-cutemint-10', name: 'Cốc cà phê trước đã tông kẹo bạc hà', spec: { layout: 'quote', palette: 'cutemint', font: 'playfair', mode: 'two' } },
+  { id: 'm156-best-mint-5-retro-14-tilered-11', name: 'Cốc sếp tốt nhất quả đất tông gạch bông đỏ', spec: { layout: 'best', palette: 'tilered', font: 'montserrat', mode: 'two' } },
+  { id: 'm156-birthday-red-13-inkpaper-12-cutemint-12', name: 'Cốc sinh nhật tông kẹo bạc hà son', spec: { layout: 'birthday', palette: 'cutemint', font: 'baloo', mode: 'two' } },
+  { id: 'm156-love-black-retro-16-sky-1-tile-13', name: 'Cặp đôi gạch bông lam tối giản', spec: { layout: 'love', palette: 'tile', font: 'playfair', mode: 'two' } },
+  { id: 'm156-teacher-pastel-8-tilered-11-rose-14', name: 'Cốc tri ân 20/11 · hồng phấn', spec: { layout: 'teacher', palette: 'rose', font: 'playfair', mode: 'two' } },
+  { id: 'm156-collage-tilered-9-red-2-gold-15', name: 'Ghép 3 ảnh · Vàng kim', spec: { layout: 'collage', palette: 'gold', font: 'lobster', mode: 'full' } },
+  { id: 'm156-tet-gold-cutemint-13-cream-16', name: 'Quà Tết kem cà phê', spec: { layout: 'tet', palette: 'cream', font: 'playfair', mode: 'two' } },
+  { id: 'm172-tet-lilac-6-sky-2-red-1', name: 'Cốc quà Tết · đỏ', spec: { layout: 'tet', palette: 'red', font: 'playfair', mode: 'two' } },
+  { id: 'm172-corporate-red-1-gold-2', name: 'Cốc logo công ty · vàng kim son', spec: { layout: 'corporate', palette: 'gold', font: 'montserrat', mode: 'rh' } },
+  { id: 'm172-birthday-red-13-retroteal-3', name: 'Cốc sinh nhật tông retro 70s ngọc son', spec: { layout: 'birthday', palette: 'retroteal', font: 'baloo', mode: 'two' } },
+  { id: 'm172-tet-lilac-6-sky-2-mint-4', name: 'Cốc quà Tết · bạc hà', spec: { layout: 'tet', palette: 'mint', font: 'playfair', mode: 'two' } },
+  { id: 'm172-best-black-cutemint-6-retroteal-7-mint-5', name: 'Nhân viên xuất sắc · bạc hà', spec: { layout: 'best', palette: 'mint', font: 'oswald', mode: 'two' } },
+  { id: 'm172-teacher-retroteal-6-sky-6', name: 'Tri ân 20/11 · Xanh trời', spec: { layout: 'teacher', palette: 'sky', font: 'playfair', mode: 'two' } },
+  { id: 'm172-retro-mint-3-inkpaper-7', name: 'Cốc retro 70s · mực tàu giấy dó', spec: { layout: 'retro', palette: 'inkpaper', font: 'bungee', mode: 'two' } },
+  { id: 'm172-teacher-pastel-8-tilered-11-rose-14-black-8', name: 'Cốc tri ân 20/11 · đen', spec: { layout: 'teacher', palette: 'black', font: 'playfair', mode: 'two' } },
+  { id: 'm172-love-black-navy-9', name: 'Cặp đôi xanh navy tối giản', spec: { layout: 'love', palette: 'navy', font: 'playfair', mode: 'two' } },
+  { id: 'm172-birthday-red-13-black-10', name: 'Cốc sinh nhật tông đen son', spec: { layout: 'birthday', palette: 'black', font: 'baloo', mode: 'two' } },
+  { id: 'm172-tile-retroteal-10-rose-4-gold-11', name: 'Cốc gạch bông · vàng kim', spec: { layout: 'tile', palette: 'gold', font: 'playfair', mode: 'rh' } },
+  { id: 'm172-corporate-sky-cutemint-12', name: 'Logo công ty · kẹo bạc hà', spec: { layout: 'corporate', palette: 'cutemint', font: 'montserrat', mode: 'rh' } },
+  { id: 'm172-brush-gold-sky-9-inkpaper-13', name: 'Thư pháp · mực tàu giấy dó', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush', mode: 'full' } },
+  { id: 'm172-tet-gold-navy-5-retro-14', name: 'Quà Tết retro 70s cam', spec: { layout: 'tet', palette: 'retro', font: 'playfair', mode: 'two' } },
+  { id: 'm172-brush-gold-sky-9-tilered-3-retro-15', name: 'Thư pháp · retro 70s cam', spec: { layout: 'brush', palette: 'retro', font: 'brush', mode: 'full' } },
+  { id: 'm172-collage-cutemint-15-retroteal-16', name: 'Cốc ghép 3 ảnh hồng tông retro 70s ngọc', spec: { layout: 'collage', palette: 'retroteal', font: 'baloo', mode: 'full' } },
 ];
 
 export type MugData = Record<string, string>;
@@ -151,6 +315,7 @@ export const MUG_FIELDS: Record<string, MugField[]> = {
   tet: [{ key: 'title', label: 'Câu chúc lớn' }, { key: 'date', label: 'Dòng năm' }, { key: 'brand', label: 'Thương hiệu / người tặng' }, { key: 'wish', label: 'Lời chúc mặt sau', multiline: true }],
   name: [{ key: 'name', label: 'Tên (lặp hoạ tiết)' }, { key: 'title', label: 'Dòng nhỏ dưới tên' }],
 };
+for (const k of ['brush', 'tile', 'retro', 'cute']) MUG_FIELDS[k] = [{ key: 'title', label: 'Câu chữ (to)', multiline: true }, { key: 'name', label: 'Dòng nhỏ / tên chủ ly' }, { key: 'wish', label: 'Lời nhắn mặt sau', multiline: true }];
 
 export const MUG_SAMPLES: Record<string, MugData> = {
   birthday: { title: 'Chúc mừng sinh nhật', name: 'Thu Hà', wish: 'Tuổi mới luôn rạng rỡ, bình an và thật nhiều niềm vui nhé!', name2: 'Quốc Bảo' },
@@ -164,6 +329,10 @@ export const MUG_SAMPLES: Record<string, MugData> = {
   corporate: { brand: 'AN KHANG GROUP', title: 'Đồng hành cùng thành công', extra: 'ankhang.vn · 1900 6868' },
   tet: { title: 'An Khang Thịnh Vượng', date: 'Xuân Đinh Mùi 2027', brand: 'AN KHANG GROUP', wish: 'Kính chúc Quý khách năm mới an khang, vạn sự như ý.' },
   name: { name: 'Gia Khánh', title: 'Ly này của mình nha' },
+  brush: { title: 'Tĩnh tâm', name: 'Ly trà của Quốc Bảo', wish: 'Chậm lại một chút, nhấp một ngụm trà, mọi chuyện rồi sẽ ổn.' },
+  tile: { title: 'Cà phê sáng Sài Gòn', name: 'Ly của Thu Hà', wish: 'Một ly cà phê sữa đá, một góc phố quen.' },
+  retro: { title: 'Good Vibes Only', name: 'Gia Khánh', wish: 'Sống vui, sống chill, cà phê luôn thật đầy!' },
+  cute: { title: 'Meo meo, chào buổi sáng!', name: 'Ly của Bảo Ngọc', wish: 'Uống nước đầy đủ nha, mèo nhắc rồi đó!' },
 };
 export const defaultMugData = (layout = 'birthday'): MugData => ({ ...(MUG_SAMPLES[layout] || MUG_SAMPLES.birthday) });
 // đổi bố cục khi khách đã sửa: giữ ô khách tự viết, ô còn chữ mẫu cũ → chữ mẫu mới
@@ -650,6 +819,137 @@ function panel(layout: string, side: 'A' | 'B', box: Box, p: MugPalette, f: MugF
           gap(3), { k: 'g', h: 8, render: (y, h) => <Flower x={box.x + box.w / 2} y={y + h / 2} r={h / 2} petal="#F6C445" center={p.accent} /> },
         ]} />
       );
+    case 'brush': {
+      const cx = box.x + box.w / 2;
+      if (side === 'A') {
+        const r = Math.min(box.w, box.h) * 0.4, cy = box.y + box.h * 0.44, C = 2 * Math.PI * r;
+        const sk = r * 0.3;
+        return (
+          <>
+            <circle cx={cx} cy={cy} r={r * 0.96} fill={p.soft} opacity={0.75} />
+            <circle cx={cx} cy={cy} r={r} fill="none" stroke={p.ink} strokeWidth={r * 0.13} strokeLinecap="round" strokeDasharray={`${C * 0.84} ${C}`} transform={`rotate(-58 ${cx} ${cy})`} />
+            <circle cx={cx} cy={cy} r={r * 1.09} fill="none" stroke={p.ink} strokeWidth={r * 0.025} strokeDasharray={`${C * 0.3} ${C}`} transform={`rotate(-30 ${cx} ${cy})`} opacity={0.6} />
+            <g transform={`translate(${cx + r * 0.58} ${cy + r * 0.5})`}>
+              <rect width={sk} height={sk * 1.25} rx={sk * 0.08} fill={p.accent} />
+              <rect x={sk * 0.12} y={sk * 0.12} width={sk * 0.76} height={sk * 1.01} fill="none" stroke="#FFFFFF" strokeWidth={sk * 0.05} />
+              <path d={`M${sk * 0.3} ${sk * 0.38}H${sk * 0.7}M${sk * 0.5} ${sk * 0.28}V${sk * 1.0}M${sk * 0.3} ${sk * 0.7}H${sk * 0.7}`} stroke="#FFFFFF" strokeWidth={sk * 0.08} strokeLinecap="round" />
+            </g>
+            <Stack box={{ x: cx - r * 0.66, y: cy - r * 0.62, w: r * 1.32, h: r * 1.24 }} items={[
+              T(d.title || '', { fam: disp, weight: dw, max: 16, min: 6, maxLines: 3, lh: 1.25 }),
+            ]} />
+            <Stack box={{ x: inner.x, y: cy + r * 1.16, w: inner.w, h: box.y + box.h - (cy + r * 1.16) }} items={[
+              T(d.name || '', { fam: BODY, weight: 800, max: 4, min: 3, maxLines: 1, fill: p.accent, ls: 0.16, upper: true }),
+            ]} />
+          </>
+        );
+      }
+      return (
+        <>
+          <path d={`M${box.x + box.w * 0.12} ${box.y + box.h * 0.8}C${box.x + box.w * 0.4} ${box.y + box.h * 0.76} ${box.x + box.w * 0.65} ${box.y + box.h * 0.84} ${box.x + box.w * 0.88} ${box.y + box.h * 0.78}L${box.x + box.w * 0.86} ${box.y + box.h * 0.82}C${box.x + box.w * 0.6} ${box.y + box.h * 0.88} ${box.x + box.w * 0.35} ${box.y + box.h * 0.8} ${box.x + box.w * 0.12} ${box.y + box.h * 0.84}Z`} fill={p.ink} opacity={0.85} />
+          <Stack box={{ ...inner, h: inner.h * 0.78 }} items={[
+            T(d.wish || '', { fam: disp, weight: dw, max: 8.5, min: 4, maxLines: 5, lh: 1.3, widthK: 0.9 }),
+          ]} />
+        </>
+      );
+    }
+    case 'tile': {
+      const k = box.w / 6;
+      const cell = (x: number, y: number, key: string) => <g key={key}>
+        <rect x={x} y={y} width={k} height={k} fill={p.accent} />
+        {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([fx, fy], j) => <circle key={j} cx={x + fx * k} cy={y + fy * k} r={k * 0.3} fill={p.bg} />)}
+        <path d={`M${x + k / 2} ${y + k * 0.22}L${x + k * 0.78} ${y + k / 2}L${x + k / 2} ${y + k * 0.78}L${x + k * 0.22} ${y + k / 2}Z`} fill={p.accent2} />
+      </g>;
+      const rowOf = (y: number, key: string) => Array.from({ length: 6 }, (_, i) => cell(box.x + i * k, y, `${key}${i}`));
+      const body: Box = { x: inner.x, y: box.y + k * 1.5, w: inner.w, h: box.h - k * 3 };
+      return (
+        <>
+          <defs><clipPath id={`${uid}-tc`}><rect x={box.x} y={box.y} width={box.w} height={box.h} /></clipPath></defs>
+          <rect x={box.x} y={box.y} width={box.w} height={box.h} fill={p.bg} />
+          <g clipPath={`url(#${uid}-tc)`}>{rowOf(box.y, 't')}{rowOf(box.y + box.h - k, 'b')}</g>
+          <rect x={box.x} y={box.y + k * 1.12} width={box.w} height={0.6} fill={p.accent} />
+          <rect x={box.x} y={box.y + box.h - k * 1.12 - 0.6} width={box.w} height={0.6} fill={p.accent} />
+          {side === 'A' ? (
+            <Stack box={body} items={[
+              T(d.title || '', { fam: disp, weight: dw, max: 12, min: 5.5, maxLines: 3, lh: 1.1, fill: p.accent }),
+              gap(2.5),
+              { k: 'g', h: 3, render: (y, h) => <path d={`M${box.x + box.w / 2} ${y}l${h / 2} ${h / 2}l${-h / 2} ${h / 2}l${-h / 2} ${-h / 2}Z`} fill={p.accent2} /> },
+              gap(2.5),
+              T(d.name || '', { fam: BODY, weight: 800, max: 4.2, maxLines: 1, fill: p.ink, ls: 0.16, upper: true }),
+            ]} />
+          ) : (
+            <Stack box={body} items={[T(d.wish || '', { fam: disp, weight: dw, max: 7, min: 3.6, maxLines: 5, lh: 1.3, fill: p.ink, widthK: 0.9 })]} />
+          )}
+        </>
+      );
+    }
+    case 'retro': {
+      const cx = box.x + box.w / 2, st = box.h * 0.045;
+      const rInk = p.ink.toLowerCase() === p.bg.toLowerCase() ? (p.onAccent || '#FFFFFF') : p.ink; // bảng nền tối (ink trùng nền) → chữ sáng
+      const cols = [p.accent, p.soft, p.accent2];
+      const sy = box.y + box.h - st * 3;
+      const stripes = cols.map((c, i) => <rect key={`s${i}`} x={box.x} y={sy + i * st} width={box.w} height={st} fill={c} />);
+      if (side === 'A') {
+        const ar = box.w * 0.38, ay = box.y + box.h * 0.46;
+        return (
+          <>
+            <rect x={box.x} y={box.y} width={box.w} height={box.h} fill={p.bg} />
+            {cols.map((c, i) => { const r = ar * (1 - i * 0.18); return <path key={i} d={`M${cx - r} ${ay}A${r} ${r} 0 0 1 ${cx + r} ${ay}Z`} fill={c} />; })}
+            <path d={`M${cx - ar * 0.46} ${ay}A${ar * 0.46} ${ar * 0.46} 0 0 1 ${cx + ar * 0.46} ${ay}Z`} fill={p.bg} />
+            {stripes}
+            <Stack box={{ x: inner.x, y: ay + 2, w: inner.w, h: sy - ay - 4 }} items={[
+              T(d.title || '', { fam: disp, weight: dw, max: 11, min: 4.6, maxLines: 2, lh: 1.08, fill: rInk, upper: true }),
+              gap(1.8),
+              T(d.name || '', { fam: BODY, weight: 800, max: 4.2, maxLines: 1, fill: p.accent, ls: 0.16, upper: true }),
+            ]} />
+          </>
+        );
+      }
+      return (
+        <>
+          <rect x={box.x} y={box.y} width={box.w} height={box.h} fill={p.bg} />
+          {cols.map((c, i) => <rect key={`t${i}`} x={box.x} y={box.y + i * st} width={box.w} height={st} fill={c} />)}
+          {stripes}
+          <Stack box={{ ...inner, y: box.y + st * 3 + 3, h: box.h - st * 6 - 6 }} items={[
+            T(d.wish || '', { fam: BODY, weight: 800, max: 7, min: 3.6, maxLines: 5, lh: 1.3, fill: rInk, widthK: 0.9 }),
+          ]} />
+        </>
+      );
+    }
+    case 'cute': {
+      const cx = box.x + box.w / 2;
+      const star = (x: number, y: number, k: number, c: string, key: string) => <path key={key} d={`M${x} ${y - k}Q${x} ${y} ${x + k} ${y}Q${x} ${y} ${x} ${y + k}Q${x} ${y} ${x - k} ${y}Q${x} ${y} ${x} ${y - k}Z`} fill={c} />;
+      if (side === 'A') {
+        const r = box.w * 0.17, fy = box.y + box.h * 0.27;
+        return (
+          <>
+            <path d={`M${cx - r * 0.85} ${fy - r * 0.45}L${cx - r * 0.7} ${fy - r * 1.25}L${cx - r * 0.15} ${fy - r * 0.85}Z M${cx + r * 0.85} ${fy - r * 0.45}L${cx + r * 0.7} ${fy - r * 1.25}L${cx + r * 0.15} ${fy - r * 0.85}Z`} fill={p.accent} stroke={p.accent} strokeWidth={r * 0.12} strokeLinejoin="round" />
+            <circle cx={cx} cy={fy} r={r} fill={p.accent} />
+            <ellipse cx={cx - r * 0.36} cy={fy - r * 0.05} rx={r * 0.1} ry={r * 0.14} fill={p.ink} />
+            <ellipse cx={cx + r * 0.36} cy={fy - r * 0.05} rx={r * 0.1} ry={r * 0.14} fill={p.ink} />
+            <ellipse cx={cx - r * 0.6} cy={fy + r * 0.25} rx={r * 0.16} ry={r * 0.1} fill="#FFFFFF" opacity={0.5} />
+            <ellipse cx={cx + r * 0.6} cy={fy + r * 0.25} rx={r * 0.16} ry={r * 0.1} fill="#FFFFFF" opacity={0.5} />
+            <path d={`M${cx - r * 0.16} ${fy + r * 0.2}Q${cx - r * 0.08} ${fy + r * 0.32} ${cx} ${fy + r * 0.2}Q${cx + r * 0.08} ${fy + r * 0.32} ${cx + r * 0.16} ${fy + r * 0.2}`} fill="none" stroke={p.ink} strokeWidth={r * 0.06} strokeLinecap="round" />
+            {star(cx - r * 1.7, fy - r * 0.7, r * 0.3, p.accent2, 's1')}
+            {star(cx + r * 1.6, fy - r * 1.0, r * 0.24, p.accent, 's2')}
+            {star(cx + r * 1.5, fy + r * 0.5, r * 0.18, p.accent2, 's3')}
+            <Stack box={{ x: inner.x, y: fy + r * 1.3, w: inner.w, h: box.y + box.h * 0.96 - (fy + r * 1.3) }} items={[
+              T(d.title || '', { fam: disp, weight: dw, max: 11, min: 5, maxLines: 3, lh: 1.12, fill: p.ink }),
+              gap(2),
+              T(d.name || '', { fam: BODY, weight: 800, max: 4.2, maxLines: 1, fill: p.accent, ls: 0.1 }),
+            ]} />
+          </>
+        );
+      }
+      return (
+        <>
+          {[[0.15, 0.15, 0.06], [0.85, 0.2, 0.045], [0.12, 0.85, 0.045], [0.88, 0.82, 0.06]].map(([fx, fy, k], i) => star(box.x + box.w * fx, box.y + box.h * fy, box.w * k, i % 2 ? p.accent : p.accent2, `b${i}`))}
+          {[0, 1, 2].map((i) => { const x = cx + (i - 1) * box.w * 0.12, y = box.y + box.h * 0.82 - (i % 2) * 2.5, k = box.w * 0.035; return <g key={`paw${i}`} fill={p.accent} opacity={0.7}><ellipse cx={x} cy={y} rx={k} ry={k * 0.85} />{[-1, -0.35, 0.35, 1].map((t, j) => <circle key={j} cx={x + t * k * 0.95} cy={y - k * (1.05 - Math.abs(t) * 0.25)} r={k * 0.32} />)}</g>; })}
+          <Stack box={{ ...inner, y: inner.y + inner.h * 0.12, h: inner.h * 0.6 }} items={[
+            T(d.wish || '', { fam: disp, weight: dw, max: 8, min: 4, maxLines: 5, lh: 1.22, fill: p.ink, widthK: 0.88 }),
+          ]} />
+        </>
+      );
+    }
     case 'name':
     default:
       if (side === 'A') return (

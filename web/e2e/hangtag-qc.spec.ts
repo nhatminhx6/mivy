@@ -46,7 +46,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Tag treo: mọi mẫu × hình bế, file in, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1897280);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

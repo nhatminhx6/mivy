@@ -48,7 +48,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Bảng tên cài áo: mẫu × khổ × hình dáng, danh sách 30 người, file sản xuất, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1_200_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

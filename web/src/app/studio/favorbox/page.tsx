@@ -7,7 +7,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  FB_DATA, FB_FIELDS, FB_FOILS, FB_FONTS, FB_FONT_CSS, FB_KINDS, FB_LAYOUTS, FB_OCCS, FB_PALETTES, FB_TPLS,
+  FB_DATA, FB_FIELDS, FB_FOILS, FB_FONTS, FB_FONT_CSS, FB_KINDS, FB_LAYOUTS, FB_OCCS, FB_PALETTES, FB_STYLES, FB_TPLS,
   FaceSvg, FavorDieline, FavorSheet, FavorThumb, fbDieline, fbFaces, fbSize, fbSizesFor, fbSpecFor, fbTpl, sheetLayout, useFbFonts,
   type FbData, type FbKind, type FbSpec, type Occ,
 } from '@/lib/favorbox-engine';
@@ -46,7 +46,8 @@ function FavorStudio() {
   const [touched, setTouched] = useState(false);
   const [occ, setOcc] = useState<Occ | 'all'>('all');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
+  const [styleFilter, setStyleFilter] = useState('all');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const hidden = useRef<HTMLDivElement | null>(null);
 
@@ -118,7 +119,7 @@ function FavorStudio() {
 
   const onLogo = async (f?: File | null) => { if (!f) return; try { setLogo(await readLogo(f)); } catch { alert('Không đọc được ảnh logo.'); } };
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
-  const tpls = FB_TPLS.filter((t) => occ === 'all' || t.occ === occ);
+  const tpls = FB_TPLS.filter((t) => (occ === 'all' || t.occ === occ) && (styleFilter === 'all' || !!FB_STYLES.find((st) => st.id === styleFilter)?.layouts.includes(t.layout)));
   const orderTitle = `${kind.name} ${sz.name}${foilOn ? ` · ép ${FB_FOILS.find((f) => f.id === spec.foil)!.name.toLowerCase()}` : ''}`;
 
   return (
@@ -137,6 +138,9 @@ function FavorStudio() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${FB_TPLS.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2" data-testid="fb-styles">
+                {[{ id: 'all', name: 'Mọi phong cách' }, ...FB_STYLES].map((st) => <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>)}
+              </div>
               <div className="flex flex-wrap gap-1.5 mb-3" data-testid="fb-occs">
                 <button type="button" onClick={() => setOcc('all')} className={chip(occ === 'all')}>Tất cả</button>
                 {FB_OCCS.map((o) => <button key={o.id} type="button" onClick={() => setOcc(o.id)} className={chip(occ === o.id)}>{o.name}</button>)}
@@ -146,7 +150,7 @@ function FavorStudio() {
                   const on = spec.tpl === t.id;
                   const tSpec: FbSpec = { ...spec, tpl: t.id, palette: t.palette, font: t.font, foil: t.palette === 'kraft' ? 'none' : t.foil, layout: t.layout };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t.id)} data-testid="fb-tpl" data-id={t.id} data-active={on}
+                    <button key={t.id} type="button" onClick={() => pickTpl(t.id)} data-testid="fb-tpl" data-mau={t.id} data-id={t.id} data-active={on}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-[#EFEBE4] aspect-square grid place-items-center p-1.5">
                         <FavorThumb spec={tSpec} data={touched ? data : FB_DATA[t.occ]} logo={logo || undefined} style={{ maxWidth: '100%', maxHeight: '100%', display: 'block', filter: 'drop-shadow(0 1px 2px rgba(0,0,0,.18))' }} />
@@ -236,6 +240,7 @@ function FavorStudio() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
+            {tab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d(spec, data, logo)} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={350} className="rounded-lg aspect-[4/3] w-full" />}
             {tab === '3d' ? (
               <Mockup3DView ref={view3d} build={build3d(spec, data, logo)} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={350} className="rounded-lg aspect-[4/3] w-full" />
             ) : die && (

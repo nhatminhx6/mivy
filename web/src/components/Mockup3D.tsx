@@ -12,6 +12,33 @@ const loadCore = () => (coreP ??= import('@/lib/mockup3d'));
 
 const BG = 'linear-gradient(180deg,#F7F5F1 0%,#E5E0D7 100%)';
 
+// Tốc độ trang: three.js (~540KB) + dựng cảnh WebGL rất nặng. Chỉ bắt đầu khi khung 3D
+// sắp vào màn hình (mobile: ô xem trước nằm dưới form) VÀ trình duyệt đã rảnh sau khi tải
+// trang → không tranh băng thông/CPU với lần vẽ đầu. Giao diện không đổi (vẫn spinner → 3D).
+function whenNearAndIdle(el: Element, cb: () => void): () => void {
+  let done = false, io: IntersectionObserver | null = null, idle = 0, t: ReturnType<typeof setTimeout> | undefined;
+  const w = window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (h: number) => void };
+  const go = () => { if (!done) { done = true; cb(); } };
+  const afterIdle = () => {
+    if (w.requestIdleCallback) idle = w.requestIdleCallback(go, { timeout: 1500 });
+    else t = setTimeout(go, 200);
+  };
+  const near = () => {
+    if (document.readyState === 'complete') afterIdle();
+    else window.addEventListener('load', afterIdle, { once: true });
+  };
+  if (typeof IntersectionObserver === 'undefined') near();
+  else {
+    io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io?.disconnect(); near(); } }, { rootMargin: '200px' });
+    io.observe(el);
+  }
+  return () => {
+    done = true; io?.disconnect(); window.removeEventListener('load', afterIdle);
+    if (idle && w.cancelIdleCallback) w.cancelIdleCallback(idle);
+    if (t) clearTimeout(t);
+  };
+}
+
 /** nạp builder của sản phẩm (đọc thiết kế mới nhất tại thời điểm gọi) */
 export type BuildFn = () => Promise<Builder>;
 
@@ -28,7 +55,9 @@ export const Mockup3DView = forwardRef<Mockup3DHandle, {
   refitKey: string;
   debounce?: number;
   className?: string;
-}>(function Mockup3DView({ build, rebuildKey, refitKey, debounce = 150, className }, ref) {
+  /** ẩn khung (đang xem bản thiết kế) nhưng vẫn giữ snapshot() chạy được; khung 3D chỉ dựng khi hiện lần đầu */
+  hidden?: boolean;
+}>(function Mockup3DView({ build, rebuildKey, refitKey, debounce = 150, className, hidden }, ref) {
   const host = useRef<HTMLDivElement | null>(null);
   const viewer = useRef<Viewer | null>(null);
   const buildRef = useRef(build);
@@ -39,14 +68,16 @@ export const Mockup3DView = forwardRef<Mockup3DHandle, {
 
   useEffect(() => {
     let dead = false;
-    (async () => {
+    const el = host.current;
+    if (!el) return;
+    const stop = whenNearAndIdle(el, async () => {
       try {
         const [core, b] = await Promise.all([loadCore(), buildRef.current()]);
         if (dead || !host.current) return;
         viewer.current = core.createViewer(host.current, b, () => setErr(true), () => { if (!dead) setReady(true); });
       } catch { if (!dead) setErr(true); }
-    })();
-    return () => { dead = true; viewer.current?.dispose(); viewer.current = null; };
+    });
+    return () => { dead = true; stop(); viewer.current?.dispose(); viewer.current = null; };
   }, []);
 
   useEffect(() => {
@@ -67,7 +98,7 @@ export const Mockup3DView = forwardRef<Mockup3DHandle, {
   }), []);
 
   return (
-    <div className={`relative overflow-hidden ${className || ''}`} style={{ background: BG }} data-testid="mockup-3d">
+    <div className={`relative overflow-hidden ${className || ''}`} style={{ background: BG }} data-testid="mockup-3d" hidden={hidden}>
       <div ref={host} className="absolute inset-0" />
       {!ready && !err && <div className="absolute inset-0 grid place-items-center"><Loader2 className="w-5 h-5 animate-spin text-slate-400" /></div>}
       {err && <div className="absolute inset-0 grid place-items-center text-xs text-slate-500 px-6 text-center">Trình duyệt chưa hỗ trợ xem 3D — xem bản thiết kế phẳng nhé.</div>}
@@ -83,9 +114,16 @@ export const Mockup3DView = forwardRef<Mockup3DHandle, {
 // thumbnail tĩnh: chụp bằng 1 renderer dùng chung (đỡ tốn GPU hơn nhiều khung 3D chạy cùng lúc)
 export function Mockup3DThumb({ build, rebuildKey, px = 420 }: { build: BuildFn; rebuildKey: string; px?: number }) {
   const [src, setSrc] = useState('');
+  const [go, setGo] = useState(false);
+  const box = useRef<HTMLDivElement | null>(null);
   const buildRef = useRef(build);
   buildRef.current = build;
   useEffect(() => {
+    if (go || !box.current) return;
+    return whenNearAndIdle(box.current, () => setGo(true));
+  }, [go]);
+  useEffect(() => {
+    if (!go) return;
     let dead = false;
     const t = setTimeout(async () => {
       try {
@@ -95,18 +133,18 @@ export function Mockup3DThumb({ build, rebuildKey, px = 420 }: { build: BuildFn;
       } catch { /* bỏ qua: giữ ảnh cũ */ }
     }, 350);
     return () => { dead = true; clearTimeout(t); };
-  }, [rebuildKey, px]);
+  }, [rebuildKey, px, go]);
   return src
     ? <img src={src} alt="" className="w-full h-full object-cover block" draggable={false} />
-    : <div className="w-full h-full grid place-items-center" style={{ background: BG }}><Loader2 className="w-4 h-4 animate-spin text-slate-400" /></div>;
+    : <div ref={box} className="w-full h-full grid place-items-center" style={{ background: BG }}><Loader2 className="w-4 h-4 animate-spin text-slate-400" /></div>;
 }
 
 /** toggle "Thành phẩm 3D | Bản thiết kế" dùng chung cho ô xem trước */
 export function PreviewTabs({ value, onChange }: { value: '3d' | 'flat'; onChange: (v: '3d' | 'flat') => void }) {
   return (
     <div className="mv-seg !p-0.5 text-xs" role="tablist">
-      <button type="button" className="mv-seg-btn !py-1 !px-2.5" data-active={value === '3d'} onClick={() => onChange('3d')} data-testid="tab-3d">Thành phẩm 3D</button>
       <button type="button" className="mv-seg-btn !py-1 !px-2.5" data-active={value === 'flat'} onClick={() => onChange('flat')} data-testid="tab-flat">Bản thiết kế</button>
+      <button type="button" className="mv-seg-btn !py-1 !px-2.5" data-active={value === '3d'} onClick={() => onChange('3d')} data-testid="tab-3d">Thành phẩm 3D</button>
     </div>
   );
 }

@@ -7,11 +7,11 @@ import { useSearchParams } from 'next/navigation';
 import { Download, FileDown, Loader2 } from 'lucide-react';
 import {
   PKG_FIELDS, PKG_FONTS, PKG_FONT_CSS, PKG_KINDS, PKG_PALETTES,
-  PackagingSvg, carryLookData, defaultPkgData, pkgNetMm, pkgSize, pkgTemplates, sizesForKind, usePkgFonts,
+  PKG_STYLES, PackagingSvg, carryLookData, defaultPkgData, pkgNetMm, pkgSize, pkgTemplates, sizesForKind, usePkgFonts,
   type PkgData, type PkgKind, type PkgSpec,
 } from '@/lib/packaging-engine';
 import { svgFileBlob, svgToSizedPdf } from '@/lib/svg-export';
-import { Mockup3DThumb, Mockup3DView, type Mockup3DHandle } from '@/components/Mockup3D';
+import { Mockup3DThumb, Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
 const build3d = (spec: PkgSpec, data: PkgData) => () => import('@/lib/packaging-3d').then((m) => m.packagingBuilder(spec, data));
 import { downloadBlob } from '@/lib/html-export';
@@ -42,6 +42,7 @@ function PackagingStudio() {
   const [touched, setTouched] = useState(false); // khách đã sửa chữ → đổi mẫu giữ nguyên chữ của khách
   const [busy, setBusy] = useState('');
   const view3d = useRef<Mockup3DHandle | null>(null);
+  const [view, setView] = useState<'3d' | 'flat'>('flat');
   const printRef = useRef<HTMLDivElement | null>(null);
 
   const set = (p: Partial<PkgSpec>) => setSpec((s) => ({ ...s, ...p }));
@@ -54,13 +55,14 @@ function PackagingStudio() {
     if (!touched) setData(sampleFor(next));
   };
   const pickTemplate = (t: Omit<PkgSpec, 'size'>) => {
-    set({ palette: t.palette, font: t.font, look: t.look });
+    set({ palette: t.palette, font: t.font, look: t.look, style: t.style });
     if (!touched) setData(sampleFor(t));
   };
   // đang ở trang mà bấm link catalog khác loại (?kind=…) → chuyển loại
   useEffect(() => { pickKind(qKind); }, [qKind]); // eslint-disable-line react-hooks/exhaustive-deps
   const sz = pkgSize(spec.size);
   const net = pkgNetMm(spec);
+  const [styleFilter, setStyleFilter] = useState('all');
   const templates = pkgTemplates(spec.kind);
   const kindSlug = spec.kind === 'box' ? 'hop-giay' : spec.kind === 'carry' ? 'hop-quai-xach' : 'tui-giay';
   const slug = slugify(`${kindSlug}-${data.brand || ''}`, kindSlug);
@@ -73,6 +75,7 @@ function PackagingStudio() {
 
   const toBlob = (c: HTMLCanvasElement, type: string, q?: number) => new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error('Không tạo được ảnh'))), type, q));
   const shot = async (px: number, watermark = false) => {
+    if (!view3d.current) { setView('3d'); for (let i = 0; i < 50 && !view3d.current; i++) await new Promise((r) => setTimeout(r, 100)); await new Promise((r) => setTimeout(r, 600)); }
     if (!view3d.current) throw new Error('Chưa dựng xong ảnh 3D, thử lại nhé.');
     return view3d.current.snapshot(px, px, { watermark });
   };
@@ -105,15 +108,20 @@ function PackagingStudio() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${templates.length})`}>
+              {spec.kind !== 'carry' && <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="pkg-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...PKG_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {templates.map((t) => {
-                  const on = spec.palette === t.spec.palette && spec.look === t.spec.look;
+                {templates.filter((t) => spec.kind === 'carry' || styleFilter === 'all' || t.spec.style === styleFilter).map((t) => {
+                  const on = spec.palette === t.spec.palette && spec.look === t.spec.look && spec.style === t.spec.style;
                   const tData = touched ? data : sampleFor(t.spec);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t.spec)} data-testid="pkg-tpl" data-active={on}
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t.spec)} data-testid="pkg-tpl" data-mau={t.id} data-active={on}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm aspect-square">
-                        <Mockup3DThumb build={build3d({ ...spec, palette: t.spec.palette, font: t.spec.font, look: t.spec.look }, tData)} rebuildKey={JSON.stringify([spec.kind, spec.size, t.spec, tData])} />
+                        <Mockup3DThumb build={build3d({ ...spec, palette: t.spec.palette, font: t.spec.font, look: t.spec.look, style: t.spec.style }, tData)} rebuildKey={JSON.stringify([spec.kind, spec.size, t.spec, tData])} />
                       </div>
                       <div className="text-[11px] font-medium text-slate-300 mt-1.5 px-0.5 truncate">{t.name}</div>
                     </button>
@@ -165,14 +173,20 @@ function PackagingStudio() {
           </div>
 
           <div className="lg:sticky lg:top-4 self-start glass-card p-4 rounded-2xl space-y-3 hover:!transform-none border border-indigo-500/40 ring-1 ring-indigo-500/25 bg-indigo-500/[0.06]">
-            <span className="text-sm font-bold text-mv-fg">Thành phẩm</span>
-            <Mockup3DView ref={view3d} build={build3d(spec, data)} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.kind}|${spec.size}`} className="rounded-lg aspect-square w-full" />
-            <div className="pt-1">
-              <div className="text-[11px] text-slate-400 mb-1">Dàn khuôn bế · file gửi xưởng</div>
-              <div className="mx-auto rounded-lg overflow-hidden bg-white border border-mv-hair" style={{ aspectRatio: `${net.wMm} / ${net.hMm}` }}>
-                <PackagingSvg spec={spec} data={data} style={{ width: '100%', height: '100%', display: 'block' }} />
-              </div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold text-mv-fg">Xem trước</span>
+              <PreviewTabs value={view} onChange={setView} />
             </div>
+            {view === '3d'
+              ? <Mockup3DView ref={view3d} build={build3d(spec, data)} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.kind}|${spec.size}`} className="rounded-lg aspect-square w-full" />
+              : (
+                <div data-testid="pkg-flat">
+                  <div className="text-[11px] text-slate-400 mb-1">Dàn khuôn bế · file gửi xưởng</div>
+                  <div className="mx-auto rounded-lg overflow-hidden bg-white border border-mv-hair" style={{ aspectRatio: `${net.wMm} / ${net.hMm}` }}>
+                    <PackagingSvg spec={spec} data={data} style={{ width: '100%', height: '100%', display: 'block' }} />
+                  </div>
+                </div>
+              )}
             <div className="text-[11px] text-slate-400 text-center">Tấm khuôn {Math.round(net.wMm)}×{Math.round(net.hMm)}mm · nét cắt liền + nét bế đứt</div>
             <div className="grid grid-cols-3 gap-2 pt-1">
               <button type="button" onClick={downloadPng} className="mv-btn mv-btn-ghost !flex justify-center !py-2.5 !text-xs" data-testid="pkg-png">{busy === 'png' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />} PNG</button>

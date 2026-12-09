@@ -76,6 +76,12 @@ export const AP_FABRICS: APFabric[] = [
   { id: 'denim', name: 'Denim (jean)', color: '#3E5C82', thread: '#D9A441', dark: true, denim: true },
   { id: 'be', name: 'Be', color: '#D9C4A0', thread: '#B9A27A' },
   { id: 'trang', name: 'Trắng kem', color: '#F1ECE0', thread: '#D6CFBE' },
+  { id: 'mustard', name: 'Vàng mù tạt', color: '#C9962E', thread: '#B07F22' },
+  { id: 'hong', name: 'Hồng đất', color: '#C98B80', thread: '#B0756A' },
+  { id: 'sage', name: 'Xanh sage', color: '#8FA58A', thread: '#7A9075' },
+  { id: 'terra', name: 'Đất nung', color: '#A4482A', thread: '#8A3A20', dark: true },
+  { id: 'charcoal', name: 'Xám than', color: '#3A3D42', thread: '#55595F', dark: true },
+  { id: 'sky', name: 'Xanh nhạt', color: '#BFD8E8', thread: '#A3C2D6' },
 ];
 export const apFabric = (id: string) => AP_FABRICS.find((f) => f.id === id) || AP_FABRICS[0];
 
@@ -102,10 +108,12 @@ export const AP_FONTS: APFont[] = [
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'dancing', name: 'Dancing Script', family: 'Dancing Script', weight: 700, script: true },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400, script: true },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400, script: true },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const apFont = (id: string) => AP_FONTS.find((f) => f.id === id) || AP_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const AP_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&family=Lobster&display=swap');`;
+export const AP_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Mansalva&family=Bungee&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&family=Lobster&display=swap');`;
 
 export function useAPFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -148,6 +156,14 @@ export const AP_LAYOUTS: { id: string; name: string }[] = [
   { id: 'stack', name: 'Icon + tên xếp dọc' },
   { id: 'side', name: 'Icon trái · chữ phải' },
   { id: 'script', name: 'Chữ viết tay' },
+  { id: 'enso', name: 'Thư pháp · ensō' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro cầu vồng' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const AP_GU: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'enso', name: 'Thư pháp', layouts: ['enso'] }, { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] }, { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 
 export interface APSpec {
@@ -184,6 +200,152 @@ export const AP_TEMPLATES: APTemplate[] = [
   T('flower-script', 'Tiệm hoa · be', 'flower', 'script', 'be', 'sage', 'dancing', 2),
   T('flower-badge', 'Tiệm hoa · navy', 'flower', 'badge', 'navy', 'cream', 'playfair', 2),
   T('bbq-stack', 'BBQ · đỏ đô lửa', 'bbq', 'stack', 'dodo', 'fire', 'baloo', 3),
+  T('cafe-mustard', 'Cà phê · vàng mù tạt', 'cafe', 'badge', 'mustard', 'brown', 'montserrat', 2),
+  T('cafe-script-den', 'Cà phê · đen chữ vàng thêu', 'cafe', 'script', 'den', 'gold', 'lobster', 2, 'embroider'),
+  T('bakery-hong', 'Tiệm bánh · hồng đất', 'bakery', 'stack', 'hong', 'brown', 'lobster', 2),
+  T('bakery-navy', 'Tiệm bánh · navy', 'bakery', 'badge', 'navy', 'cream', 'playfair', 2),
+  T('rest-reu', 'Nhà hàng · xanh rêu', 'restaurant', 'side', 'reu', 'cream', 'playfair', 2),
+  T('pho-mustard', 'Quán phở · vàng mù tạt', 'pho', 'badge', 'mustard', 'black', 'baloo', 2),
+  T('spa-hong', 'Spa · hồng đất', 'spa', 'script', 'hong', 'brown', 'dancing', 2),
+  T('spa-side-navy', 'Spa · navy', 'spa', 'side', 'navy', 'white', 'montserrat', 2),
+  T('flower-hong', 'Tiệm hoa · hồng đất', 'flower', 'badge', 'hong', 'navy', 'playfair', 3),
+  T('bbq-mustard', 'BBQ · vàng mù tạt', 'bbq', 'side', 'mustard', 'black', 'oswald', 2),
+  T('st-enso-cafe', 'Thư pháp · cà phê be', 'cafe', 'enso', 'be', 'black', 'brush', 2),
+  T('st-enso-pho', 'Thư pháp · quán phở đen', 'pho', 'enso', 'den', 'cream', 'brush', 2),
+  T('st-tile-rest', 'Gạch bông · nhà hàng trắng', 'restaurant', 'tile', 'trang', 'navy', 'playfair', 2),
+  T('st-tile-bakery', 'Gạch bông · tiệm bánh navy', 'bakery', 'tile', 'navy', 'cream', 'playfair', 2),
+  T('st-retro-cafe', 'Retro · cà phê mù tạt', 'cafe', 'retro', 'mustard', 'brown', 'bungee', 3),
+  T('st-retro-bbq', 'Retro · BBQ đen lửa', 'bbq', 'retro', 'den', 'fire', 'bungee', 3),
+  T('st-cute-bakery', 'Dễ thương · tiệm bánh hồng', 'bakery', 'cute', 'hong', 'brown', 'baloo', 2),
+  T('st-cute-flower', 'Dễ thương · tiệm hoa trắng', 'flower', 'cute', 'trang', 'sage', 'baloo', 3),
+  T('m60-cafe-badge-terra', 'Cà phê · huy hiệu đất nung', 'cafe', 'badge', 'terra', 'cream', 'montserrat', 2),
+  T('m60-cafe-stack-sage', 'Cà phê · sage', 'cafe', 'stack', 'sage', 'brown', 'playfair', 2),
+  T('m60-bakery-script-sky', 'Tiệm bánh · xanh nhạt', 'bakery', 'script', 'sky', 'navy', 'dancing', 2),
+  T('m60-bakery-cute-sage', 'Tiệm bánh · dễ thương sage', 'bakery', 'cute', 'sage', 'brown', 'baloo', 3),
+  T('m60-restaurant-side-charcoal', 'Nhà hàng · xám than', 'restaurant', 'side', 'charcoal', 'gold', 'oswald', 2),
+  T('m60-restaurant-tile-sky', 'Nhà hàng · gạch bông xanh', 'restaurant', 'tile', 'sky', 'navy', 'playfair', 2),
+  T('m60-pho-badge-charcoal', 'Quán phở · xám than', 'pho', 'badge', 'charcoal', 'white', 'oswald', 2),
+  T('m60-pho-enso-terra', 'Quán bún · thư pháp đất', 'pho', 'enso', 'terra', 'cream', 'brush', 2),
+  T('m60-spa-script-sage', 'Spa · chữ viết sage', 'spa', 'script', 'sage', 'sage', 'dancing', 1),
+  T('m60-spa-stack-sky', 'Nail · xanh nhạt', 'spa', 'stack', 'sky', 'navy', 'playfair', 2),
+  T('m60-flower-script-terra', 'Tiệm hoa · đất nung', 'flower', 'script', 'terra', 'cream', 'dancing', 2),
+  T('m60-flower-cute-sky', 'Tiệm hoa · dễ thương', 'flower', 'cute', 'sky', 'black', 'baloo', 3),
+  T('m60-bbq-retro-charcoal', 'BBQ · retro xám than', 'bbq', 'retro', 'charcoal', 'fire', 'bungee', 3),
+  T('m60-bbq-badge-terra', 'Nướng · huy hiệu đất', 'bbq', 'badge', 'terra', 'fire', 'oswald', 2),
+  T('m60-cafe-retro-sage', 'Cà phê · retro sage', 'cafe', 'retro', 'sage', 'brown', 'bungee', 3),
+  T('m60-restaurant-enso-charcoal', 'Quán ăn · thư pháp than', 'restaurant', 'enso', 'charcoal', 'cream', 'brush', 2),
+  T('m76-cafe-tile-navy-0', 'Cà phê · gạch bông navy', 'cafe', 'tile', 'navy', 'cream', 'playfair', 2),
+  T('m76-cafe-cute-hong-1', 'Trà sữa · dễ thương hồng', 'cafe', 'cute', 'hong', 'brown', 'baloo', 3),
+  T('m76-cafe-enso-trang-2', 'Trà quán · thư pháp trắng', 'cafe', 'enso', 'trang', 'black', 'brush', 1),
+  T('m76-bakery-retro-be-3', 'Tiệm bánh · retro be', 'bakery', 'retro', 'be', 'brown', 'bungee', 3),
+  T('m76-bakery-side-denim-4', 'Tiệm bánh · denim', 'bakery', 'side', 'denim', 'cream', 'dancing', 2),
+  T('m76-bakery-badge-terra-5', 'Tiệm bánh · huy hiệu đất nung', 'bakery', 'badge', 'terra', 'cream', 'playfair', 2),
+  T('m76-bbq-stack-charcoal-6', 'Quán nướng · xếp dọc than', 'bbq', 'stack', 'charcoal', 'fire', 'oswald', 2),
+  T('m76-bbq-tile-den-7', 'Quán nướng · gạch bông đen', 'bbq', 'tile', 'den', 'fire', 'oswald', 2),
+  T('m76-pho-retro-be-8', 'Bún phở · retro be', 'pho', 'retro', 'be', 'brown', 'bungee', 3),
+  T('m76-pho-tile-trang-9', 'Phở · gạch bông trắng', 'pho', 'tile', 'trang', 'black', 'playfair', 1),
+  T('m76-restaurant-enso-be-10', 'Quán ăn · thư pháp be', 'restaurant', 'enso', 'be', 'black', 'brush', 1),
+  T('m76-restaurant-badge-mustard-11', 'Cơm tấm · huy hiệu vàng', 'restaurant', 'badge', 'mustard', 'black', 'montserrat', 1),
+  T('m76-spa-cute-hong-12', 'Tiệm nail · dễ thương hồng', 'spa', 'cute', 'hong', 'brown', 'baloo', 2),
+  T('m76-spa-badge-den-13', 'Spa · huy hiệu đen vàng', 'spa', 'badge', 'den', 'gold', 'playfair', 1),
+  T('m76-flower-side-sage-14', 'Tiệm hoa · sage', 'flower', 'side', 'sage', 'cream', 'dancing', 2),
+  T('m76-flower-retro-terra-15', 'Tiệm hoa · retro đất nung', 'flower', 'retro', 'terra', 'cream', 'bungee', 2),
+  T('m92-pho-retro-sage', 'Bún phở · vải xanh sage', 'pho', 'retro', 'sage', 'brown', 'bungee', 3),
+  T('m92-pho-tile-mustard', 'Phở · vải vàng mù tạt', 'pho', 'tile', 'mustard', 'black', 'playfair', 1),
+  T('m92-bakery-retro-trang', 'Tiệm bánh · vải trắng kem', 'bakery', 'retro', 'trang', 'brown', 'bungee', 3),
+  T('m92-restaurant-stack-navy', 'Nhà hàng · vải navy', 'restaurant', 'stack', 'navy', 'gold', 'playfair', 2),
+  T('m92-flower-badge-nau', 'Tiệm hoa · vải nâu cà phê', 'flower', 'badge', 'nau', 'cream', 'playfair', 2),
+  T('m92-spa-cute-be', 'Tiệm nail · vải be', 'spa', 'cute', 'be', 'brown', 'baloo', 2),
+  T('m92-flower-badge-reu', 'Tiệm hoa · vải xanh rêu', 'flower', 'badge', 'reu', 'cream', 'playfair', 2),
+  T('m92-bakery-script-hong', 'Tiệm bánh · vải hồng đất', 'bakery', 'script', 'hong', 'navy', 'dancing', 2),
+  T('m92-restaurant-tile-hong', 'Nhà hàng · vải hồng đất', 'restaurant', 'tile', 'hong', 'navy', 'playfair', 2),
+  T('m92-pho-side-reu', 'Quán phở · vải xanh rêu', 'pho', 'side', 'reu', 'cream', 'oswald', 2),
+  T('m92-flower-script-sage', 'Tiệm hoa · vải xanh sage', 'flower', 'script', 'sage', 'brown', 'dancing', 2),
+  T('m92-flower-cute-sage', 'Dễ thương · vải xanh sage', 'flower', 'cute', 'sage', 'brown', 'baloo', 3),
+  T('m92-spa-badge-terra', 'Spa · vải đất nung', 'spa', 'badge', 'terra', 'cream', 'playfair', 2, 'embroider'),
+  T('m92-pho-script-denim', 'Quán bún · vải denim (jean)', 'pho', 'script', 'denim', 'white', 'dancing', 2),
+  T('m92-cafe-side-navy', 'Cà phê · vải navy', 'cafe', 'side', 'navy', 'cream', 'oswald', 2),
+  T('m92-cafe-tile-den', 'Cà phê · vải đen', 'cafe', 'tile', 'den', 'cream', 'playfair', 2),
+  T('m108-restaurant-script-terra-1', 'Nhà hàng · chữ viết tay đất nung', 'restaurant', 'script', 'terra', 'gold', 'lobster', 2, 'embroider'),
+  T('m108-restaurant-enso-navy-2', 'Quán ăn · thư pháp navy', 'restaurant', 'enso', 'navy', 'cream', 'brush', 2),
+  T('m108-bbq-badge-charcoal-3', 'BBQ · huy hiệu tròn xám than', 'bbq', 'badge', 'charcoal', 'fire', 'oswald', 3),
+  T('m108-restaurant-enso-reu-4', 'Quán ăn · thư pháp xanh rêu', 'restaurant', 'enso', 'reu', 'cream', 'brush', 2),
+  T('m108-spa-side-denim-5', 'Spa · icon trái denim', 'spa', 'side', 'denim', 'white', 'montserrat', 2),
+  T('m108-bbq-side-nau-6', 'BBQ · icon trái nâu cà phê', 'bbq', 'side', 'nau', 'white', 'oswald', 2),
+  T('m108-cafe-badge-navy-7', 'Cà phê · huy hiệu tròn navy', 'cafe', 'badge', 'navy', 'cream', 'montserrat', 2),
+  T('m108-restaurant-side-dodo-8', 'Nhà hàng · icon trái đỏ đô', 'restaurant', 'side', 'dodo', 'gold', 'oswald', 2),
+  T('m108-restaurant-side-nau-9', 'Nhà hàng · icon trái nâu cà phê', 'restaurant', 'side', 'nau', 'gold', 'oswald', 2),
+  T('m108-spa-script-trang-10', 'Spa · chữ viết tay trắng kem', 'spa', 'script', 'trang', 'brown', 'dancing', 2),
+  T('m108-bbq-tile-denim-11', 'Quán nướng · gạch bông denim', 'bbq', 'tile', 'denim', 'fire', 'oswald', 2),
+  T('m108-bakery-script-be-12', 'Tiệm bánh · chữ viết tay be', 'bakery', 'script', 'be', 'brown', 'lobster', 2),
+  T('m108-bbq-stack-denim-13', 'Quán nướng · xếp dọc denim', 'bbq', 'stack', 'denim', 'fire', 'oswald', 2),
+  T('m108-cafe-badge-hong-14', 'Cà phê · huy hiệu tròn hồng đất', 'cafe', 'badge', 'hong', 'brown', 'montserrat', 2),
+  T('m108-flower-badge-dodo-15', 'Tiệm hoa · huy hiệu tròn đỏ đô', 'flower', 'badge', 'dodo', 'cream', 'playfair', 2),
+  T('m108-bakery-tile-terra-16', 'Tiệm bánh · gạch bông đất nung', 'bakery', 'tile', 'terra', 'cream', 'playfair', 2),
+  T('m124-cafe-script-den-dodo-1', 'Cà phê · đỏ đô chữ vàng thêu', 'cafe', 'script', 'dodo', 'gold', 'lobster', 2, 'embroider'),
+  T('m124-cafe-mustard-sage-2', 'Cà phê · xanh sage', 'cafe', 'badge', 'sage', 'brown', 'montserrat', 2),
+  T('m124-bakery-retro-be-3-sage-3', 'Tiệm bánh · retro xanh sage', 'bakery', 'retro', 'sage', 'brown', 'bungee', 3),
+  T('m124-flower-retro-terra-15-charcoal-4', 'Tiệm hoa · retro xám than', 'flower', 'retro', 'charcoal', 'cream', 'bungee', 2),
+  T('m124-bakery-script-hong-mustard-5', 'Tiệm bánh · vải vàng mù tạt', 'bakery', 'script', 'mustard', 'navy', 'dancing', 2),
+  T('m124-spa-script-trang-10-mustard-6', 'Spa · chữ viết tay vàng mù tạt', 'spa', 'script', 'mustard', 'brown', 'dancing', 2),
+  T('m124-st-retro-bbq-nau-7', 'Retro · BBQ nâu cà phê lửa', 'bbq', 'retro', 'nau', 'fire', 'bungee', 3),
+  T('m124-pho-retro-sage-trang-8', 'Bún phở · vải trắng kem', 'pho', 'retro', 'trang', 'brown', 'bungee', 3),
+  T('m124-bbq-badge-nau-9', 'BBQ · nâu cà phê lửa', 'bbq', 'badge', 'nau', 'fire', 'oswald', 3),
+  T('m124-cafe-badge-navy-7-nau-10', 'Cà phê · huy hiệu tròn nâu cà phê', 'cafe', 'badge', 'nau', 'cream', 'montserrat', 2),
+  T('m124-cafe-mustard-trang-11', 'Cà phê · trắng kem', 'cafe', 'badge', 'trang', 'brown', 'montserrat', 2),
+  T('m124-cafe-badge-terra-denim-12', 'Cà phê · huy hiệu denim (jean)', 'cafe', 'badge', 'denim', 'cream', 'montserrat', 2),
+  T('m124-pho-tile-mustard-hong-13', 'Phở · vải hồng đất', 'pho', 'tile', 'hong', 'black', 'playfair', 1),
+  T('m124-cafe-script-den-terra-14', 'Cà phê · đất nung chữ vàng thêu', 'cafe', 'script', 'terra', 'gold', 'lobster', 2, 'embroider'),
+  T('m124-st-tile-bakery-reu-15', 'Gạch bông · tiệm bánh xanh rêu', 'bakery', 'tile', 'reu', 'cream', 'playfair', 2),
+  T('m124-bakery-script-be-12-sage-16', 'Tiệm bánh · chữ viết tay xanh sage', 'bakery', 'script', 'sage', 'brown', 'lobster', 2),
+  T('m140-bakery-script-be-12-sage-16-mustard-1', 'Tiệm bánh · chữ viết tay vàng mù tạt', 'bakery', 'script', 'mustard', 'brown', 'lobster', 2),
+  T('m140-pho-tile-mustard-hong-13-be-2', 'Phở · vải be', 'pho', 'tile', 'be', 'black', 'playfair', 1),
+  T('m140-pho-script-denim-den-3', 'Quán bún · vải đen', 'pho', 'script', 'den', 'white', 'dancing', 2),
+  T('m140-cafe-tile-navy-0-denim-4', 'Cà phê · gạch bông denim (jean)', 'cafe', 'tile', 'denim', 'cream', 'playfair', 2),
+  T('m140-flower-script-terra-charcoal-5', 'Tiệm hoa · xám than', 'flower', 'script', 'charcoal', 'cream', 'dancing', 2),
+  T('m140-cafe-script-den-dodo-1-reu-6', 'Cà phê · xanh rêu chữ vàng thêu', 'cafe', 'script', 'reu', 'gold', 'lobster', 2, 'embroider'),
+  T('m140-flower-badge-dodo-15-den-7', 'Tiệm hoa · huy hiệu tròn đen', 'flower', 'badge', 'den', 'cream', 'playfair', 2),
+  T('m140-pho-tile-mustard-hong-13-sage-8', 'Phở · vải xanh sage', 'pho', 'tile', 'sage', 'black', 'playfair', 1),
+  T('m140-spa-badge-terra-dodo-9', 'Spa · vải đỏ đô', 'spa', 'badge', 'dodo', 'cream', 'playfair', 2, 'embroider'),
+  T('m140-cafe-badge-terra-denim-12-charcoal-10', 'Cà phê · huy hiệu xám than', 'cafe', 'badge', 'charcoal', 'cream', 'montserrat', 2),
+  T('m140-bakery-hong-mustard-11', 'Tiệm bánh · vàng mù tạt', 'bakery', 'stack', 'mustard', 'brown', 'lobster', 2),
+  T('m140-pho-script-reu-12', 'Quán bún · xanh rêu', 'pho', 'script', 'reu', 'white', 'dancing', 2),
+  T('m140-pho-stack-denim-13', 'Quán phở · denim (jean)', 'pho', 'stack', 'denim', 'cream', 'baloo', 3),
+  T('m140-st-retro-bbq-terra-14', 'Retro · BBQ đất nung lửa', 'bbq', 'retro', 'terra', 'fire', 'bungee', 3),
+  T('m140-rest-reu-terra-15', 'Nhà hàng · đất nung', 'restaurant', 'side', 'terra', 'cream', 'playfair', 2),
+  T('m140-restaurant-script-terra-1-dodo-16', 'Nhà hàng · chữ viết tay đỏ đô', 'restaurant', 'script', 'dodo', 'gold', 'lobster', 2, 'embroider'),
+  T('m156-rest-stack-nau-1', 'Nhà hàng · nâu cà phê', 'restaurant', 'stack', 'nau', 'gold', 'playfair', 2),
+  T('m156-cafe-badge-terra-denim-12-charcoal-10-reu-2', 'Cà phê · huy hiệu xanh rêu', 'cafe', 'badge', 'reu', 'cream', 'montserrat', 2),
+  T('m156-bakery-badge-terra-5-nau-3', 'Tiệm bánh · huy hiệu nâu cà phê', 'bakery', 'badge', 'nau', 'cream', 'playfair', 2),
+  T('m156-flower-script-sage-hong-4', 'Tiệm hoa · vải hồng đất', 'flower', 'script', 'hong', 'brown', 'dancing', 2),
+  T('m156-spa-stack-sky-be-5', 'Nail · be', 'spa', 'stack', 'be', 'navy', 'playfair', 2),
+  T('m156-bakery-script-be-12-sage-16-mustard-1-hong-6', 'Tiệm bánh · chữ viết tay hồng đất', 'bakery', 'script', 'hong', 'brown', 'lobster', 2),
+  T('m156-st-tile-bakery-reu-15-dodo-7', 'Gạch bông · tiệm bánh đỏ đô', 'bakery', 'tile', 'dodo', 'cream', 'playfair', 2),
+  T('m156-spa-script-trang-10-be-8', 'Spa · chữ viết tay be', 'spa', 'script', 'be', 'brown', 'dancing', 2),
+  T('m156-cafe-script-den-terra-14-denim-9', 'Cà phê · denim (jean) chữ vàng thêu', 'cafe', 'script', 'denim', 'gold', 'lobster', 2, 'embroider'),
+  T('m156-restaurant-script-terra-1-charcoal-10', 'Nhà hàng · chữ viết tay xám than', 'restaurant', 'script', 'charcoal', 'gold', 'lobster', 2, 'embroider'),
+  T('m156-spa-stack-mustard-11', 'Spa · vàng mù tạt', 'spa', 'stack', 'mustard', 'sage', 'montserrat', 2),
+  T('m156-spa-badge-terra-denim-12', 'Spa · vải denim (jean)', 'spa', 'badge', 'denim', 'cream', 'playfair', 2, 'embroider'),
+  T('m156-spa-stack-sky-hong-13', 'Nail · hồng đất', 'spa', 'stack', 'hong', 'navy', 'playfair', 2),
+  T('m156-bbq-badge-charcoal-3-navy-14', 'BBQ · huy hiệu tròn navy', 'bbq', 'badge', 'navy', 'fire', 'oswald', 3),
+  T('m156-st-tile-bakery-denim-15', 'Gạch bông · tiệm bánh denim (jean)', 'bakery', 'tile', 'denim', 'cream', 'playfair', 2),
+  T('m156-restaurant-stack-navy-reu-16', 'Nhà hàng · vải xanh rêu', 'restaurant', 'stack', 'reu', 'gold', 'playfair', 2),
+  T('m172-bbq-badge-charcoal-3-navy-14-denim-1', 'BBQ · huy hiệu tròn denim (jean)', 'bbq', 'badge', 'denim', 'fire', 'oswald', 3),
+  T('m172-flower-badge-dodo-15-den-7-terra-2', 'Tiệm hoa · huy hiệu tròn đất nung', 'flower', 'badge', 'terra', 'cream', 'playfair', 2),
+  T('m172-restaurant-enso-reu-4-terra-3', 'Quán ăn · thư pháp đất nung', 'restaurant', 'enso', 'terra', 'cream', 'brush', 2),
+  T('m172-bakery-navy-denim-4', 'Tiệm bánh · denim (jean)', 'bakery', 'badge', 'denim', 'cream', 'playfair', 2),
+  T('m172-restaurant-stack-navy-denim-5', 'Nhà hàng · vải denim (jean)', 'restaurant', 'stack', 'denim', 'gold', 'playfair', 2),
+  T('m172-spa-badge-terra-navy-6', 'Spa · vải navy', 'spa', 'badge', 'navy', 'cream', 'playfair', 2, 'embroider'),
+  T('m172-spa-side-navy-nau-7', 'Spa · nâu cà phê', 'spa', 'side', 'nau', 'white', 'montserrat', 2),
+  T('m172-bakery-script-hong-sage-8', 'Tiệm bánh · vải xanh sage', 'bakery', 'script', 'sage', 'navy', 'dancing', 2),
+  T('m172-restaurant-enso-navy-2-nau-9', 'Quán ăn · thư pháp nâu cà phê', 'restaurant', 'enso', 'nau', 'cream', 'brush', 2),
+  T('m172-restaurant-script-terra-1-charcoal-10-denim-10', 'Nhà hàng · chữ viết tay denim (jean)', 'restaurant', 'script', 'denim', 'gold', 'lobster', 2, 'embroider'),
+  T('m172-pho-badge-charcoal-terra-11', 'Quán phở · đất nung', 'pho', 'badge', 'terra', 'white', 'oswald', 2),
+  T('m172-spa-badge-terra-nau-12', 'Spa · vải nâu cà phê', 'spa', 'badge', 'nau', 'cream', 'playfair', 2, 'embroider'),
+  T('m172-bbq-retro-charcoal-navy-13', 'BBQ · retro navy', 'bbq', 'retro', 'navy', 'fire', 'bungee', 3),
+  T('m172-restaurant-enso-reu-4-den-14', 'Quán ăn · thư pháp đen', 'restaurant', 'enso', 'den', 'cream', 'brush', 2),
+  T('m172-bakery-retro-be-3-hong-15', 'Tiệm bánh · retro hồng đất', 'bakery', 'retro', 'hong', 'brown', 'bungee', 3),
+  T('m172-flower-retro-terra-15-dodo-16', 'Tiệm hoa · retro đỏ đô', 'flower', 'retro', 'dodo', 'cream', 'bungee', 2),
 ];
 
 export type APData = Record<string, string>;
@@ -375,7 +537,72 @@ function mark(x: Ctx, cx: number, cy: number, size: number, key: string): Item[]
   if (x.logo) return [{ k: 1, n: x.logoBox(cx - size / 2, cy - size / 2, size, size) }];
   return icon(x.industry, cx - size / 2, cy - size / 2, size, x.c, key);
 }
+// ---------- 4 bố cục phong cách (mảng đặc → in lụa/thêu được) ----------
+function styleLayout(kind: 'enso' | 'tile' | 'retro' | 'cute', x: Ctx, H: number): Item[] {
+  const { W, u, c, data, disp } = x;
+  const items: Item[] = [];
+  const sm = Math.min(W, H);
+  let top = 0, bot = H;
+  if (kind === 'tile' || kind === 'cute') {
+    const band = Math.min(H * 0.12, W * 0.1), n = Math.max(5, Math.round(W / band)), w1 = W / n;
+    [0, H - band].forEach((y0, row) => {
+      for (let k = 0; k < n; k++) {
+        const x0 = k * w1, cx = x0 + w1 / 2, cy = y0 + band / 2;
+        if (kind === 'tile') {
+          const e = w1 * 0.06, kk = Math.min(w1, band) * 0.32;
+          items.push({ k: 1, n: <path key={`tl${row}-${k}`} fillRule="evenodd" d={`M${x0 + e} ${y0 + e}H${x0 + w1 - e}V${y0 + band - e}H${x0 + e}Z M${cx} ${cy - kk}L${cx + kk} ${cy}L${cx} ${cy + kk}L${cx - kk} ${cy}Z`} fill={c(1)} /> });
+          items.push({ k: 2, n: <circle key={`td${row}-${k}`} cx={cx} cy={cy} r={kk * 0.34} fill={c(2)} /> });
+        } else {
+          const rr = w1 / 2, yb = row === 0 ? band * 0.5 : H - band * 0.5;
+          items.push({ k: k % 2 ? 2 : 1, n: <path key={`sc${row}-${k}`} d={row === 0 ? `M${x0} 0H${x0 + w1}V${yb}A${rr} ${rr * 0.8} 0 0 1 ${x0} ${yb}Z` : `M${x0} ${H}H${x0 + w1}V${yb}A${rr} ${rr * 0.8} 0 0 0 ${x0} ${yb}Z`} fill={c(k % 2 ? 2 : 1)} /> });
+        }
+      }
+    });
+    top = band + H * 0.04; bot = H - band - H * 0.03;
+  }
+  const avail = bot - top;
+  if (kind === 'enso') {
+    const R = Math.min(avail * 0.24, W * 0.22), cx = W / 2, cy = top + R + u * 1.2, th = R * 0.15, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+    const P = (r: number, a: number, ox = 0) => `${(cx + ox + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+    items.push({ k: 1, n: <path key="enso" d={`M${P(R, a0)}A${R} ${R} 0 1 1 ${P(R, a1)}L${P(R - th, a1, th * 0.45)}A${R - th} ${R - th} 0 1 0 ${P(R - th, a0, th * 0.45)}Z`} fill={c(1)} /> });
+    const q = R * 0.3;
+    items.push({ k: 2, n: <rect key="seal" x={cx + R * 0.52} y={cy + R * 0.5} width={q} height={q} rx={q * 0.08} fill={c(2)} /> });
+    items.push(...mark(x, cx, cy, R * 1.05, 'en'));
+    top = cy + R + H * 0.04;
+  } else if (kind === 'retro') {
+    const ro0 = Math.min(avail * 0.34, W * 0.3), bw = ro0 * 0.13, gap = ro0 * 0.06, base = top + ro0 + u;
+    [2, 1, 2].forEach((kk, i) => {
+      const ro = ro0 - i * (bw + gap), ri = ro - bw;
+      items.push({ k: kk as 1 | 2, n: <path key={`ra${i}`} d={`M${W / 2 - ro} ${base}A${ro} ${ro} 0 0 1 ${W / 2 + ro} ${base}L${W / 2 + ri} ${base}A${ri} ${ri} 0 0 0 ${W / 2 - ri} ${base}Z`} fill={c(kk)} /> });
+      const yb = base - bw * 0.7 - i * (bw * 0.9 + gap), x1 = W / 2 - ro0 - gap * 1.5, x2 = W / 2 + ro0 + gap * 1.5;
+      if (x1 > u * 4) items.push({ k: kk as 1 | 2, n: <g key={`rs${i}`}><rect x={u} y={yb} width={x1 - u} height={bw * 0.55} fill={c(kk)} /><rect x={x2} y={yb} width={W - u - x2} height={bw * 0.55} fill={c(kk)} /></g> });
+    });
+    const ri0 = ro0 - 3 * (bw + gap) + gap;
+    items.push(...mark(x, W / 2, base - ri0 * 0.5, ri0 * 0.9, 're'));
+    top = base + H * 0.04;
+  } else {
+    const isz = Math.min(avail * 0.3, W * 0.34);
+    items.push(...mark(x, W / 2, top + isz / 2, isz, kind === 'tile' ? 'ti' : 'cu'));
+    top = top + isz + H * 0.03;
+  }
+  const rest = bot - top;
+  const brandMaxW = kind === 'cute' ? W * 0.74 : W * 0.92;
+  items.push({ k: 1, n: textBlock(data.brand, disp, { x: W / 2, top, bottom: top + rest * 0.5, maxW: brandMaxW }, { size: Math.min(rest * 0.32, sm * 0.2), maxLines: 2, lh: 1.04, fill: c(1), upper: kind === 'retro', key: 'b' }) });
+  if (kind === 'cute') {
+    const hs = Math.min(W * 0.04, rest * 0.08), hy = top + rest * 0.25;
+    const heart = (hx: number) => `M${hx} ${hy + hs * 0.9}C${hx - hs * 1.5} ${hy - hs * 0.1} ${hx - hs * 0.7} ${hy - hs * 1.2} ${hx} ${hy - hs * 0.45}C${hx + hs * 0.7} ${hy - hs * 1.2} ${hx + hs * 1.5} ${hy - hs * 0.1} ${hx} ${hy + hs * 0.9}Z`;
+    items.push({ k: 2, n: <path key="hearts" d={heart(W * 0.065) + heart(W * 0.935)} fill={c(2)} /> });
+  }
+  items.push({ k: 2, n: textBlock(data.tagline, { fam: BODY, wt: 800 }, { x: W / 2, top: top + rest * 0.54, bottom: top + rest * 0.76, maxW: W * 0.9 }, { size: rest * 0.12, fill: c(2), key: 't' }) });
+  items.push({ k: 1, n: textBlock(data.since, { fam: BODY, wt: 600 }, { x: W / 2, top: top + rest * 0.78, bottom: bot, maxW: W * 0.8 }, { size: rest * 0.09, fill: c(1), key: 's' }) });
+  return items;
+}
+
 const LAYOUTS: Record<string, (x: Ctx, H: number) => Item[]> = {
+  enso: (x, H) => styleLayout('enso', x, H),
+  tile: (x, H) => styleLayout('tile', x, H),
+  retro: (x, H) => styleLayout('retro', x, H),
+  cute: (x, H) => styleLayout('cute', x, H),
   // huy hiệu tròn: 2 vòng, tên quán chạy cung trên, năm/địa chỉ cung dưới, icon giữa, 2 ngôi sao 2 bên
   badge(x, H) {
     const { W, u, c, data } = x;

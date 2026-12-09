@@ -33,11 +33,13 @@ export const PIN_FONTS: PinFont[] = [
   { id: 'baloo', name: 'Baloo (tròn)', family: 'Baloo 2', weight: 800 },
   { id: 'oswald', name: 'Oswald (cao)', family: 'Oswald', weight: 700 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee (retro)', family: 'Bungee', weight: 400 },
 ];
 export const pinFont = (id: string) => PIN_FONTS.find((f) => f.id === id) || PIN_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Lobster';
-export const PIN_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Lobster&display=swap');`;
+export const PIN_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Lobster&family=Mansalva&family=Bungee&display=swap');`;
 
 export function usePinFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -75,12 +77,16 @@ export const PIN_PALETTES: PinPalette[] = [
   { id: 'gold', name: 'Vàng kim', bg: '#F7E7B4', bg2: '#EFD58A', ink: '#7A0F1C', sub: '#8F3B22', accent: '#B3121F', onAccent: '#FFF3D0', deco: '#C8102E' },
   { id: 'grad', name: 'Xanh tốt nghiệp', bg: '#0E2347', bg2: '#16305C', ink: '#FFFFFF', sub: '#C7D3EA', accent: '#E3B33F', onAccent: '#0E2347', deco: '#E3B33F' },
   { id: 'blue', name: 'Xanh dương', bg: '#EAF3FF', bg2: '#D2E5FF', ink: '#0C2340', sub: '#3E5A80', accent: '#1565C0', onAccent: '#FFFFFF', deco: '#FFB300' },
+  { id: 'inkpaper', name: 'Giấy dó · mực son', bg: '#F3EBDA', bg2: '#E8DCC2', ink: '#1E1A17', sub: '#6B5E52', accent: '#A8262B', onAccent: '#FFFFFF', deco: '#A8262B' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F4EDE0', bg2: '#E9DFC9', ink: '#1F4E79', sub: '#4B6A8A', accent: '#1F4E79', onAccent: '#FFFFFF', deco: '#D9A441' },
+  { id: 'retro', name: 'Retro 70s', bg: '#F3E6CF', bg2: '#EAD8B8', ink: '#3A2A1E', sub: '#6E5640', accent: '#E8603C', onAccent: '#FFFFFF', deco: '#2E8C83' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', bg2: '#FBD3DF', ink: '#7A2443', sub: '#A65272', accent: '#E2557A', onAccent: '#FFFFFF', deco: '#FFB84C' },
   { id: 'orange', name: 'Cam năng động', bg: '#FFF4E8', bg2: '#FFE2C2', ink: '#3A1D05', sub: '#7A4B23', accent: '#F26B1D', onAccent: '#FFFFFF', deco: '#2B7A78' },
 ];
 export const pinPalette = (id: string) => PIN_PALETTES.find((p) => p.id === id) || PIN_PALETTES[0];
 
 // ---------- bố cục + chữ mẫu ----------
-export type PinLayoutId = 'event' | 'club' | 'campaign' | 'cafe' | 'photo' | 'tet' | 'grad' | 'name';
+export type PinLayoutId = 'event' | 'club' | 'campaign' | 'cafe' | 'photo' | 'tet' | 'grad' | 'name' | 'brush' | 'tile' | 'retro' | 'cute';
 export type PinData = Record<string, string>;
 export interface PinFieldDef { key: string; label: string; ph?: string }
 export interface PinLayout { id: PinLayoutId; name: string; fields: PinFieldDef[]; nameKey?: string; photo?: boolean }
@@ -103,6 +109,17 @@ export const PIN_LAYOUTS: PinLayout[] = [
     { key: 'title', label: 'Chữ to (năm / lớp)' }, { key: 'sub', label: 'Tên người' }, { key: 'bottom', label: 'Chữ vòng dưới (trường)' }] },
   { id: 'name', name: 'Bảng tên', nameKey: 'title', fields: [
     { key: 'top', label: 'Dòng chào trên' }, { key: 'title', label: 'Tên (to nhất)' }, { key: 'sub', label: 'Chức vụ / nhóm' }] },
+  { id: 'brush', name: 'Thư pháp', fields: [{ key: 'title', label: 'Chữ thư pháp (1–2 chữ)' }, { key: 'sub', label: 'Dòng nhỏ dưới' }] },
+  { id: 'tile', name: 'Gạch bông', fields: [{ key: 'title', label: 'Chữ to giữa' }, { key: 'sub', label: 'Dòng nhỏ dưới' }] },
+  { id: 'retro', name: 'Retro 70s', fields: [{ key: 'title', label: 'Chữ to' }, { key: 'sub', label: 'Dòng nhỏ' }] },
+  { id: 'cute', name: 'Dễ thương', fields: [{ key: 'title', label: 'Chữ to (tên)' }, { key: 'sub', label: 'Dòng nhỏ' }] },
+];
+export const PIN_STYLES: { id: string; name: string; layouts: PinLayoutId[] }[] = [
+  { id: 'classic', name: 'Sự kiện · CLB', layouts: ['event', 'club', 'campaign', 'cafe', 'photo', 'tet', 'grad', 'name'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export const pinLayout = (id: string) => PIN_LAYOUTS.find((l) => l.id === id) || PIN_LAYOUTS[0];
 
@@ -115,6 +132,10 @@ export const PIN_SAMPLES: Record<PinLayoutId, PinData> = {
   tet: { top: 'XUÂN ĐINH MÙI 2027', title: 'PHÚC', bottom: 'AN KHANG THỊNH VƯỢNG' },
   grad: { title: '2027', sub: 'Thu Hà', bottom: 'ĐẠI HỌC KINH TẾ · KHOÁ 49' },
   name: { top: 'XIN CHÀO, TÔI LÀ', title: 'Gia Khánh', sub: 'Tình nguyện viên' },
+  brush: { title: 'An', sub: 'tâm an · vạn sự an' },
+  tile: { title: 'Sài Gòn', sub: 'gạch bông · cà phê' },
+  retro: { title: 'Good vibes', sub: 'stay groovy' },
+  cute: { title: 'Bảo Ngọc', sub: 'vui ghê!' },
 };
 
 export interface PinSpec { layout: PinLayoutId; palette: string; font: string; size: string; back: PinBack }
@@ -149,6 +170,70 @@ export const PIN_TEMPLATES: PinTemplate[] = [
   T('grad', 'black', 'montserrat', 'Tốt nghiệp đen'),
   T('name', 'green', 'bvp', 'Bảng tên xanh rừng'),
   T('name', 'pink', 'baloo', 'Bảng tên hồng'),
+  T('brush', 'inkpaper', 'brush', 'Thư pháp · giấy dó'),
+  T('brush', 'black', 'brush', 'Thư pháp · đen'),
+  T('tile', 'tile', 'playfair', 'Gạch bông · lam'),
+  T('tile', 'tet', 'playfair', 'Gạch bông · đỏ'),
+  T('retro', 'retro', 'bungee', 'Retro 70s · kem'),
+  T('retro', 'grad', 'bungee', 'Retro 70s · navy'),
+  T('cute', 'candy', 'baloo', 'Dễ thương · kẹo hồng'),
+  T('cute', 'blue', 'baloo', 'Dễ thương · xanh'),
+  T('brush', 'red', 'brush', 'Thư pháp · đỏ son'),
+  T('tile', 'navy', 'playfair', 'Gạch bông · navy'),
+  T('retro', 'orange', 'bungee', 'Retro 70s · cam'),
+  T('cute', 'pink', 'baloo', 'Dễ thương · hồng'),
+  T('brush', 'kraft', 'brush', 'Thư pháp · kraft'),
+  T('tile', 'teal', 'playfair', 'Gạch bông · ngọc'),
+  T('retro', 'sunny', 'bungee', 'Retro 70s · nắng'),
+  T('cute', 'teal', 'baloo', 'Dễ thương · ngọc'),
+  T('brush', 'blue', 'brush', 'Thư pháp · xanh dương'),
+  T('cafe', 'orange', 'montserrat', 'Merch quán cà phê · cam năng động'),
+  T('campaign', 'grad', 'baloo', 'Chiến dịch · khẩu hiệu · tốt nghiệp'),
+  T('club', 'teal', 'oswald', 'CLB · đội nhóm · xanh ngọc'),
+  T('cute', 'red', 'baloo', 'Dễ thương · đỏ thể thao'),
+  T('event', 'gold', 'montserrat', 'Sự kiện · hội thảo · vàng kim'),
+  T('grad', 'teal', 'montserrat', 'Tốt nghiệp · xanh ngọc'),
+  T('name', 'tet', 'bvp', 'Bảng tên · đỏ Tết'),
+  T('photo', 'black', 'playfair', 'Ảnh · cặp đôi · đen tối giản'),
+  T('retro', 'tile', 'bungee', 'Retro · gạch bông'),
+  T('tet', 'sunny', 'playfair', 'Tết · nắng Sài Gòn'),
+  T('tile', 'red', 'playfair', 'Gạch bông · đỏ thể thao'),
+  T('brush', 'sunny', 'brush', 'Thư pháp · nắng Sài Gòn'),
+  T('cafe', 'retro', 'montserrat', 'Merch quán cà phê · retro'),
+  T('campaign', 'blue', 'baloo', 'Chiến dịch · khẩu hiệu · xanh dương'),
+  T('club', 'gold', 'oswald', 'CLB · đội nhóm · vàng kim'),
+  T('cute', 'tile', 'baloo', 'Huy hiệu dễ thương gạch bông lam'),
+  T('photo', 'green', 'baloo', 'Huy hiệu ảnh xanh rừng'),
+  T('photo', 'tile', 'playfair', 'Huy hiệu ảnh gạch bông lam'),
+  T('event', 'blue', 'montserrat', 'Huy hiệu sự kiện xanh dương'),
+  T('tet', 'orange', 'playfair', 'Huy hiệu tết cam năng động'),
+  T('tile', 'pink', 'playfair', 'Huy hiệu gạch bông hồng ngọt'),
+  T('retro', 'black', 'bungee', 'Huy hiệu retro 70s đen tối giản'),
+  T('retro', 'candy', 'bungee', 'Huy hiệu retro 70s kẹo hồng'),
+  T('event', 'retro', 'montserrat', 'Huy hiệu sự kiện retro 70s'),
+  T('name', 'inkpaper', 'baloo', 'Huy hiệu bảng tên giấy dó · mực son'),
+  T('brush', 'green', 'brush', 'Huy hiệu thư pháp xanh rừng'),
+  T('tet', 'kraft', 'playfair', 'Huy hiệu tết kraft cà phê'),
+  T('name', 'navy', 'baloo', 'Huy hiệu bảng tên navy vàng'),
+  T('brush', 'navy', 'brush', 'Huy hiệu thư pháp navy vàng'),
+  T('cute', 'inkpaper', 'baloo', 'Huy hiệu dễ thương giấy dó · mực son'),
+  T('club', 'pink', 'baloo', 'Huy hiệu CLB hồng ngọt'),
+  T('campaign', 'teal', 'baloo', 'Chiến dịch xanh ngọc'),
+  T('campaign', 'gold', 'baloo', 'Chiến dịch vàng kim'),
+  T('event', 'orange', 'oswald', 'Hội thảo cam'),
+  T('name', 'teal', 'baloo', 'Bảng tên xanh ngọc'),
+  T('name', 'gold', 'bvp', 'Bảng tên vàng kim'),
+  T('cafe', 'red', 'oswald', 'Quán cà phê đỏ'),
+  T('campaign', 'black', 'baloo', 'Chiến dịch đen'),
+  T('photo', 'sunny', 'playfair', 'Ảnh vàng nắng'),
+  T('club', 'sunny', 'baloo', 'CLB vàng nắng'),
+  T('photo', 'blue', 'playfair', 'Ảnh xanh dương'),
+  T('cafe', 'pink', 'montserrat', 'Quán cà phê hồng'),
+  T('photo', 'red', 'playfair', 'Ảnh đỏ'),
+  T('campaign', 'red', 'baloo', 'Chiến dịch đỏ'),
+  T('photo', 'orange', 'baloo', 'Ảnh cam'),
+  T('club', 'blue', 'oswald', 'CLB xanh dương'),
+  T('event', 'sunny', 'montserrat', 'Hội thảo vàng nắng'),
 ];
 export const defaultPinSpec: PinSpec = { layout: 'event', palette: 'navy', font: 'montserrat', size: '44', back: 'pin' };
 
@@ -475,6 +560,69 @@ export function PinFace({ spec, data, photo, uid }: PinFaceProps) {
           <Cap y={-7.2 * k} s={11 * k} fill={p.ink} tassel={p.accent} />
           <Line text={data.title || ''} y={(two ? 4.8 : 6.4) * k} o={{ ...disp, size: (two ? 7.4 : 8.6) * k, fill: p.accent, r: ri - 1.2 * k }} />
           <Fit2 text={data.sub || ''} y={11.4 * k} minOne={2.9 * k} o={nameO} />
+        </>
+      );
+      break;
+    }
+    case 'brush': {
+      const Re = rs * 0.62, cy = -2.2 * k, C = 2 * Math.PI * Re, q = 4.2 * k, sx = Re * 0.5, sy = cy + Re * 0.42;
+      content = (
+        <>
+          {bg}
+          <circle cy={f2(cy)} r={f2(Re)} fill="none" stroke={p.ink} strokeWidth={f2(Re * 0.13)} strokeLinecap="round" strokeDasharray={`${f2(C * 0.84)} ${f2(C)}`} strokeDashoffset={f2(C * 0.16)} />
+          <Line text={data.title || ''} y={cy + 4.4 * k} o={{ ...disp, size: 13 * k, fill: p.ink, maxW: Re * 1.4 }} />
+          <rect x={f2(sx)} y={f2(sy)} width={f2(q)} height={f2(q)} fill="none" stroke={p.deco} strokeWidth={f2(q * 0.12)} />
+          <path d={`M${f2(sx + q * 0.26)} ${f2(sy + q * 0.38)}h${f2(q * 0.48)}M${f2(sx + q * 0.5)} ${f2(sy + q * 0.22)}v${f2(q * 0.56)}M${f2(sx + q * 0.26)} ${f2(sy + q * 0.64)}h${f2(q * 0.48)}`} stroke={p.deco} strokeWidth={f2(q * 0.09)} />
+          <Line text={data.sub || ''} y={14.6 * k} o={{ ...disp, size: 3.6 * k, fill: p.deco, r: rs - 0.6 * k, min: 1.3 }} />
+        </>
+      );
+      break;
+    }
+    case 'tile': {
+      const ri = rs * 0.68, rm = (ri + Rc) / 2, n = 14, ds = (Rc - ri) * 0.5;
+      content = (
+        <>
+          <circle r={f2(Rc)} fill={p.accent} />
+          {Array.from({ length: n }).map((_, i) => {
+            const a = (i / n) * Math.PI * 2, x = rm * Math.cos(a), y = rm * Math.sin(a), d = ds * (i % 2 ? 0.55 : 0.9);
+            return <path key={i} d={`M${f2(x)} ${f2(y - d)}L${f2(x + d)} ${f2(y)}L${f2(x)} ${f2(y + d)}L${f2(x - d)} ${f2(y)}Z`} fill={i % 2 ? p.onAccent : p.deco} />;
+          })}
+          <circle r={f2(ri)} fill={p.bg} />
+          <circle r={f2(ri - 0.9 * k)} fill="none" stroke={p.deco} strokeWidth={f2(0.45 * k)} />
+          <path d={`M0 ${f2(-ri * 0.66)}l${f2(2 * k)} ${f2(2 * k)}l${f2(-2 * k)} ${f2(2 * k)}l${f2(-2 * k)} ${f2(-2 * k)}Z`} fill={p.deco} />
+          <Fit2 text={data.title || ''} y={2.8 * k} minOne={5 * k} o={{ ...disp, size: 6.4 * k, fill: p.ink, r: ri - 1.4 * k, min: 1.6 }} />
+          <Line text={data.sub || ''} y={8.6 * k} o={{ family: BODY, weight: 600, size: 2.4 * k, fill: p.sub, r: ri - 1 * k, min: 1.2 }} />
+        </>
+      );
+      break;
+    }
+    case 'retro': {
+      const cols3 = [p.accent, '#F2B33D', p.deco], by = -1.2 * k, Rr = rs * 0.82, sw = Rr * 0.16;
+      content = (
+        <>
+          {bg}
+          {cols3.map((c, i) => { const rr = Rr - sw / 2 - i * sw * 1.12; return <path key={i} d={`M${f2(-rr)} ${f2(by)}A${f2(rr)} ${f2(rr)} 0 0 1 ${f2(rr)} ${f2(by)}`} fill="none" stroke={c} strokeWidth={f2(sw)} />; })}
+          <circle cy={f2(by)} r={f2(Rr * 0.2)} fill="#F2B33D" />
+          <Line text={(data.title || '').toUpperCase()} y={8.4 * k} o={{ ...disp, size: 5.8 * k, fill: p.ink, r: rs - 1 * k, min: 1.6 }} />
+          {cols3.map((c, i) => { const y = 13.4 * k + i * 1.6 * k, w = chord(Rc, y + 1.1 * k, 0); return <rect key={`s${i}`} x={f2(-w / 2)} y={f2(y)} width={f2(w)} height={f2(1.1 * k)} fill={c} />; })}
+          <Line text={data.sub || ''} y={-14.4 * k} o={{ family: BODY, weight: 800, size: 2.4 * k, fill: p.sub, r: rs - 0.8 * k, ls: 0.14, min: 1.2 }} />
+        </>
+      );
+      break;
+    }
+    case 'cute': {
+      const e = 6.8 * k, cy = -5 * k, sw = e * 0.09;
+      content = (
+        <>
+          {bg}
+          <path d={`M${f2(-e * 0.92)} ${f2(cy - e * 0.2)}L${f2(-e * 0.78)} ${f2(cy - e * 1.05)}L${f2(-e * 0.28)} ${f2(cy - e * 0.72)}M${f2(e * 0.92)} ${f2(cy - e * 0.2)}L${f2(e * 0.78)} ${f2(cy - e * 1.05)}L${f2(e * 0.28)} ${f2(cy - e * 0.72)}`} fill={p.bg2} stroke={p.ink} strokeWidth={f2(sw)} strokeLinejoin="round" />
+          <ellipse cy={f2(cy)} rx={f2(e)} ry={f2(e * 0.82)} fill={p.bg2} stroke={p.ink} strokeWidth={f2(sw)} />
+          <circle cx={f2(-e * 0.36)} cy={f2(cy - e * 0.06)} r={f2(e * 0.1)} fill={p.ink} /><circle cx={f2(e * 0.36)} cy={f2(cy - e * 0.06)} r={f2(e * 0.1)} fill={p.ink} />
+          <path d={`M${f2(-e * 0.18)} ${f2(cy + e * 0.2)}q${f2(e * 0.09)} ${f2(e * 0.13)} ${f2(e * 0.18)} 0q${f2(e * 0.09)} ${f2(e * 0.13)} ${f2(e * 0.18)} 0`} stroke={p.ink} strokeWidth={f2(sw * 0.7)} fill="none" strokeLinecap="round" />
+          <ellipse cx={f2(-e * 0.58)} cy={f2(cy + e * 0.26)} rx={f2(e * 0.15)} ry={f2(e * 0.1)} fill={p.accent} /><ellipse cx={f2(e * 0.58)} cy={f2(cy + e * 0.26)} rx={f2(e * 0.15)} ry={f2(e * 0.1)} fill={p.accent} />
+          <path d={star(-12.5 * k, -7 * k, 2 * k)} fill={p.deco} /><path d={star(12.5 * k, -3 * k, 1.6 * k)} fill={p.accent} /><path d={star(-10 * k, 2.4 * k, 1.1 * k)} fill={p.accent} />
+          <Line text={data.title || ''} y={9.4 * k} o={{ ...disp, size: 6 * k, fill: p.accent, r: rs - 1 * k, min: 1.6 }} />
+          <Line text={data.sub || ''} y={14.4 * k} o={{ ...disp, size: 3 * k, fill: p.ink, r: rs - 0.8 * k, min: 1.2 }} />
         </>
       );
       break;

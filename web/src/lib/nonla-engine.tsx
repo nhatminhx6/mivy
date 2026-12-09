@@ -37,10 +37,13 @@ export const NL_FONTS: NLFont[] = [
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400, script: true },
   { id: 'dancing', name: 'Dancing (viết tay)', family: 'Dancing Script', weight: 700, script: true },
   { id: 'vibes', name: 'Great Vibes (thư pháp)', family: 'Great Vibes', weight: 400, script: true },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Retro', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Tròn dễ thương', family: 'Baloo 2', weight: 800 },
 ];
 export const nlFont = (id: string) => NL_FONTS.find((f) => f.id === id) || NL_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const NL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Lobster&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');`;
+export const NL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Lobster&family=Dancing+Script:wght@700&family=Great+Vibes&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useNLFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -56,7 +59,7 @@ export function useNLFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = ['800 40px "Playfair Display"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '700 40px "Cormorant Garamond"', '400 40px "Lobster"', '700 40px "Dancing Script"', '400 40px "Great Vibes"'];
+    const probe = ['400 40px "Mansalva"', '400 40px "Bungee"', '800 40px "Baloo 2"', '800 40px "Playfair Display"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '700 40px "Cormorant Garamond"', '400 40px "Lobster"', '700 40px "Dancing Script"', '400 40px "Great Vibes"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -72,6 +75,8 @@ export const NL_PALETTES: NLPalette[] = [
   { id: 'ink', name: 'Mực tàu', ink1: '#1B1B1B', ink2: '#A8121E', ink3: '#5B5B5B' },
   { id: 'hue', name: 'Tím Huế', ink1: '#55267E', ink2: '#B0802A', ink3: '#2F6B3B' },
   { id: 'jade', name: 'Xanh ngọc', ink1: '#0E6A62', ink2: '#B8325E', ink3: '#D99A2B' },
+  { id: 'retro70', name: 'Retro 70s', ink1: '#3A2418', ink2: '#E8603C', ink3: '#2E8C83' },
+  { id: 'candy', name: 'Hồng kẹo', ink1: '#5B2340', ink2: '#E2557A', ink3: '#D99A2B' },
   { id: 'brown', name: 'Nâu cà phê', ink1: '#5A361E', ink2: '#2E5E4E', ink3: '#B07040' },
 ];
 export const nlPalette = (id: string) => NL_PALETTES.find((p) => p.id === id) || NL_PALETTES[0];
@@ -102,7 +107,7 @@ export const NL_STRAPS: { id: string; name: string; color: string }[] = [
 export const nlStrap = (id: string) => NL_STRAPS.find((s) => s.id === id) || NL_STRAPS[0];
 
 // ---------- bố cục + chữ mẫu ----------
-export type NLLayoutId = 'gift' | 'hello' | 'hoian' | 'hue' | 'festival' | 'lotus' | 'poem' | 'teacher' | 'tet' | 'trip' | 'bamboo';
+export type NLLayoutId = 'gift' | 'hello' | 'hoian' | 'hue' | 'festival' | 'lotus' | 'poem' | 'teacher' | 'tet' | 'trip' | 'bamboo' | 'enso' | 'tile' | 'retro' | 'cute';
 export type NLData = Record<string, string>;
 export interface NLField { key: string; label: string; multiline?: boolean }
 export interface NLLayout { id: NLLayoutId; name: string; fields: NLField[]; logo?: boolean }
@@ -117,7 +122,14 @@ export const NL_LAYOUTS: NLLayout[] = [
   { id: 'teacher', name: 'Tri ân thầy cô 20/11', fields: [{ key: 'title', label: 'Chữ lớn' }, { key: 'sub', label: 'Ngày · lớp' }] },
   { id: 'tet', name: 'Xuân · Tết', fields: [{ key: 'title', label: 'Chữ lớn' }, { key: 'sub', label: 'Lời chúc' }] },
   { id: 'trip', name: 'Du lịch công ty', fields: [{ key: 'title', label: 'Tên đoàn / công ty' }, { key: 'sub', label: 'Chuyến đi · năm' }] },
+  { id: 'enso', name: 'Thư pháp · vòng Ensō', fields: [{ key: 'title', label: 'Chữ lớn' }, { key: 'sub', label: 'Dòng dưới' }] },
+  { id: 'tile', name: 'Gạch bông', fields: [{ key: 'title', label: 'Chữ lớn' }, { key: 'sub', label: 'Dòng dưới' }] },
+  { id: 'retro', name: 'Retro cầu vồng', fields: [{ key: 'title', label: 'Chữ lớn' }, { key: 'sub', label: 'Dòng dưới' }] },
+  { id: 'cute', name: 'Dễ thương · tim', fields: [{ key: 'title', label: 'Chữ lớn' }, { key: 'sub', label: 'Dòng dưới' }] },
   { id: 'bamboo', name: 'Lũy tre · logo', logo: true, fields: [{ key: 'title', label: 'Tên thương hiệu' }, { key: 'sub', label: 'Slogan' }] },
+];
+export const NL_STYLES: { id: string; name: string }[] = [
+  { id: 'all', name: 'Tất cả' }, { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export const nlLayout = (id: string) => NL_LAYOUTS.find((l) => l.id === id) || NL_LAYOUTS[0];
 
@@ -133,6 +145,10 @@ export const NL_SAMPLES: Record<NLLayoutId, NLData> = {
   tet: { title: 'Xuân Đinh Mùi 2027', sub: 'An khang thịnh vượng' },
   trip: { title: 'Team An Khang', sub: 'Du lịch Hè 2027 · Đà Nẵng' },
   bamboo: { title: 'GIA KHÁNH TEA', sub: 'Trà xanh Thái Nguyên' },
+  enso: { title: 'Tĩnh tại', sub: 'Trà quán An Khang · Hội An' },
+  tile: { title: 'Sài Gòn xưa', sub: 'Gạch bông · nắng sớm' },
+  retro: { title: 'Việt Nam', sub: 'Good vibes · 2027' },
+  cute: { title: 'Bé yêu Việt Nam', sub: 'Lớp Mầm Hoa Hồng' },
 };
 
 export interface NLSpec { layout: NLLayoutId; palette: string; font: string; size: string; method: NLMethod; strap: string }
@@ -164,7 +180,73 @@ export const NL_TEMPLATES: NLTemplate[] = [
   { id: 'tet-brown', name: 'Xuân · nâu trầm', spec: { layout: 'tet', palette: 'brown', font: 'lobster' } },
   { id: 'trip-navy', name: 'Du lịch · navy', spec: { layout: 'trip', palette: 'navy', font: 'playfair' } },
   { id: 'bamboo-jade', name: 'Lũy tre · xanh ngọc', spec: { layout: 'bamboo', palette: 'jade', font: 'bvp' } },
+  { id: 'st-enso-ink', name: 'Thư pháp · mực tàu', spec: { layout: 'enso', palette: 'ink', font: 'brush' } },
+  { id: 'st-enso-red', name: 'Thư pháp · đỏ son', spec: { layout: 'enso', palette: 'red', font: 'brush' } },
+  { id: 'st-tile-navy', name: 'Gạch bông · xanh chàm', spec: { layout: 'tile', palette: 'navy', font: 'playfair' } },
+  { id: 'st-tile-jade', name: 'Gạch bông · xanh ngọc', spec: { layout: 'tile', palette: 'jade', font: 'bvp' } },
+  { id: 'st-retro-70', name: 'Retro cầu vồng', spec: { layout: 'retro', palette: 'retro70', font: 'bungee' } },
+  { id: 'st-retro-brown', name: 'Retro · nâu cà phê', spec: { layout: 'retro', palette: 'brown', font: 'bungee' } },
+  { id: 'st-cute-candy', name: 'Dễ thương · hồng kẹo', spec: { layout: 'cute', palette: 'candy', font: 'baloo' } },
+  { id: 'st-cute-jade', name: 'Dễ thương · xanh ngọc', spec: { layout: 'cute', palette: 'jade', font: 'baloo' } },
+  { id: 'st-tile-red', name: 'Gạch bông · đỏ son', spec: { layout: 'tile', palette: 'red', font: 'playfair' } },
+  { id: 'st-retro-navy', name: 'Retro · xanh chàm', spec: { layout: 'retro', palette: 'navy', font: 'bungee' } },
   { id: 'festival-hue', name: 'Áo dài · tím Huế', spec: { layout: 'festival', palette: 'hue', font: 'dancing' } },
+  { id: 'st-enso-lotus', name: 'Thư pháp · sen hồng', spec: { layout: 'enso', palette: 'lotus', font: 'brush' } },
+  { id: 'st-tile-hue', name: 'Gạch bông · tím Huế', spec: { layout: 'tile', palette: 'hue', font: 'playfair' } },
+  { id: 'st-retro-red', name: 'Retro · đỏ', spec: { layout: 'retro', palette: 'red', font: 'bungee' } },
+  { id: 'st-cute-lotus', name: 'Dễ thương · sen', spec: { layout: 'cute', palette: 'lotus', font: 'baloo' } },
+  { id: 'st-enso-navy', name: 'Thư pháp · navy', spec: { layout: 'enso', palette: 'navy', font: 'brush' } },
+  { id: 'st-tile-brown', name: 'Gạch bông · nâu', spec: { layout: 'tile', palette: 'brown', font: 'playfair' } },
+  { id: 'st-retro-candy', name: 'Retro · hồng kẹo', spec: { layout: 'retro', palette: 'candy', font: 'bungee' } },
+  { id: 'st-cute-red', name: 'Dễ thương · đỏ', spec: { layout: 'cute', palette: 'red', font: 'baloo' } },
+  { id: 'st-enso-jade', name: 'Thư pháp · ngọc', spec: { layout: 'enso', palette: 'jade', font: 'brush' } },
+  { id: 'st-retro-jade', name: 'Retro · ngọc', spec: { layout: 'retro', palette: 'jade', font: 'bungee' } },
+  { id: 'st-tile-lotus', name: 'Gạch bông · sen hồng', spec: { layout: 'tile', palette: 'lotus', font: 'playfair' } },
+  { id: 'st-cute-navy', name: 'Dễ thương · navy', spec: { layout: 'cute', palette: 'navy', font: 'baloo' } },
+  { id: 'm76-lotus-red-1', name: 'Nón lá hoa sen tông son đỏ', spec: { layout: 'lotus', palette: 'red', font: 'dancing' } },
+  { id: 'm76-cute-brown-2', name: 'Nón lá dễ thương tông nâu', spec: { layout: 'cute', palette: 'brown', font: 'baloo' } },
+  { id: 'm76-festival-candy-3', name: 'Nón lá áo dài tông hồng', spec: { layout: 'festival', palette: 'candy', font: 'dancing' } },
+  { id: 'm76-hue-candy-4', name: 'Nón lá xứ Huế tông hồng', spec: { layout: 'hue', palette: 'candy', font: 'cormorant' } },
+  { id: 'm76-retro-hue-5', name: 'Nón lá retro tông tím Huế', spec: { layout: 'retro', palette: 'hue', font: 'bungee' } },
+  { id: 'm76-tet-ink-6', name: 'Nón lá du xuân tông mực', spec: { layout: 'tet', palette: 'ink', font: 'playfair' } },
+  { id: 'm76-hello-candy-7', name: 'Nón lá chào khách tông hồng', spec: { layout: 'hello', palette: 'candy', font: 'vibes' } },
+  { id: 'm76-tile-ink-8', name: 'Nón lá gạch bông tông mực', spec: { layout: 'tile', palette: 'ink', font: 'playfair' } },
+  { id: 'm76-hoian-ink-9', name: 'Nón lá phố Hội tông mực', spec: { layout: 'hoian', palette: 'ink', font: 'cormorant' } },
+  { id: 'm76-bamboo-retro70-10', name: 'Nón lá luỹ tre tông thập niên 70', spec: { layout: 'bamboo', palette: 'retro70', font: 'bvp' } },
+  { id: 'm76-gift-jade-11', name: 'Nón lá quà biếu tông ngọc', spec: { layout: 'gift', palette: 'jade', font: 'cormorant' } },
+  { id: 'm76-trip-retro70-12', name: 'Nón lá đi chơi tông thập niên 70', spec: { layout: 'trip', palette: 'retro70', font: 'bvp' } },
+  { id: 'm76-teacher-lotus-13', name: 'Nón lá ơn thầy tông sen', spec: { layout: 'teacher', palette: 'lotus', font: 'lobster' } },
+  { id: 'm76-enso-candy-14', name: 'Nón lá thư pháp tông hồng', spec: { layout: 'enso', palette: 'candy', font: 'brush' } },
+  { id: 'm76-poem-red-15', name: 'Nón lá thơ tông son đỏ', spec: { layout: 'poem', palette: 'red', font: 'dancing' } },
+  { id: 'm76-lotus-navy-16', name: 'Nón lá hoa sen tông chàm', spec: { layout: 'lotus', palette: 'navy', font: 'cormorant' } },
+  { id: 'm92-enso-brown-1', name: 'Nón lá thư pháp · nâu cà phê', spec: { layout: 'enso', palette: 'brown', font: 'brush' } },
+  { id: 'm92-cute-ink-2', name: 'Nón lá dễ thương · mực tàu', spec: { layout: 'cute', palette: 'ink', font: 'baloo' } },
+  { id: 'm92-festival-retro70-3', name: 'Nón lá lễ hội áo dài · retro 70s', spec: { layout: 'festival', palette: 'retro70', font: 'dancing' } },
+  { id: 'm92-tet-navy-4', name: 'Nón lá xuân · tết · xanh chàm · vàng', spec: { layout: 'tet', palette: 'navy', font: 'playfair' } },
+  { id: 'm92-retro-ink-5', name: 'Nón lá retro · mực tàu', spec: { layout: 'retro', palette: 'ink', font: 'bungee' } },
+  { id: 'm92-poem-lotus-6', name: 'Nón lá bài thơ · hoa sen tối giản', spec: { layout: 'poem', palette: 'lotus', font: 'dancing' } },
+  { id: 'm92-tile-retro70-7', name: 'Nón lá gạch bông · retro 70s', spec: { layout: 'tile', palette: 'retro70', font: 'bvp' } },
+  { id: 'm92-hoian-retro70-8', name: 'Nón lá hội an · đèn lồng · retro 70s', spec: { layout: 'hoian', palette: 'retro70', font: 'cormorant' } },
+  { id: 'm92-hello-lotus-9', name: 'Nón lá xin chào việt nam · hoa sen tối giản', spec: { layout: 'hello', palette: 'lotus', font: 'vibes' } },
+  { id: 'm92-trip-ink-10', name: 'Nón lá du lịch công ty · mực tàu', spec: { layout: 'trip', palette: 'ink', font: 'bvp' } },
+  { id: 'm92-gift-hue-11', name: 'Nón lá quà tặng đối tác · Huế · sông Hương', spec: { layout: 'gift', palette: 'hue', font: 'cormorant' } },
+  { id: 'm92-bamboo-lotus-12', name: 'Nón lá lũy tre · logo · hoa sen tối giản', spec: { layout: 'bamboo', palette: 'lotus', font: 'bvp' } },
+  { id: 'm108-enso-hue-1', name: 'Nón lá thư pháp · Huế · sông Hương', spec: { layout: 'enso', palette: 'hue', font: 'brush' } },
+  { id: 'm108-cute-hue-2', name: 'Nón lá dễ thương · Huế · sông Hương', spec: { layout: 'cute', palette: 'hue', font: 'baloo' } },
+  { id: 'm108-hue-brown-3', name: 'Nón lá Huế · nâu cà phê', spec: { layout: 'hue', palette: 'brown', font: 'cormorant' } },
+  { id: 'm108-tile-candy-4', name: 'Nón lá gạch bông · hồng kẹo', spec: { layout: 'tile', palette: 'candy', font: 'playfair' } },
+  { id: 'm108-gift-brown-5', name: 'Nón lá quà tặng đối tác · nâu cà phê', spec: { layout: 'gift', palette: 'brown', font: 'cormorant' } },
+  { id: 'm108-retro-lotus-6', name: 'Nón lá retro · hoa sen tối giản', spec: { layout: 'retro', palette: 'lotus', font: 'bungee' } },
+  { id: 'm108-poem-candy-7', name: 'Nón lá bài thơ · hồng kẹo', spec: { layout: 'poem', palette: 'candy', font: 'dancing' } },
+  { id: 'm108-festival-navy-8', name: 'Nón lá lễ hội áo dài · xanh chàm · vàng', spec: { layout: 'festival', palette: 'navy', font: 'dancing' } },
+  { id: 'm108-trip-hue-9', name: 'Nón lá du lịch công ty · Huế · sông Hương', spec: { layout: 'trip', palette: 'hue', font: 'playfair' } },
+  { id: 'm108-teacher-navy-10', name: 'Nón lá tri ân thầy cô · xanh chàm · vàng', spec: { layout: 'teacher', palette: 'navy', font: 'playfair' } },
+  { id: 'm108-tet-jade-11', name: 'Nón lá xuân · xanh ngọc', spec: { layout: 'tet', palette: 'jade', font: 'playfair' } },
+  { id: 'm108-hello-retro70-12', name: 'Nón lá Xin chào Việt Nam · retro 70s', spec: { layout: 'hello', palette: 'retro70', font: 'vibes' } },
+  { id: 'm108-hoian-lotus-13', name: 'Nón lá Hội An · hoa sen tối giản', spec: { layout: 'hoian', palette: 'lotus', font: 'cormorant' } },
+  { id: 'm108-lotus-brown-14', name: 'Nón lá hoa sen · nâu cà phê', spec: { layout: 'lotus', palette: 'brown', font: 'dancing' } },
+  { id: 'm108-bamboo-navy-15', name: 'Nón lá lũy tre · xanh chàm · vàng', spec: { layout: 'bamboo', palette: 'navy', font: 'bvp' } },
+  { id: 'm108-enso-retro70-16', name: 'Nón lá thư pháp · retro 70s', spec: { layout: 'enso', palette: 'retro70', font: 'brush' } },
 ];
 
 // ---------- đo chữ ----------
@@ -544,6 +626,70 @@ function NLFace({ spec, data, logo, uid }: NLFaceProps) {
         </>
       );
       break;
+    case 'enso': {
+      const R = H * 0.19, a0 = -1.2, a1 = a0 + 1.74 * Math.PI;
+      const P = (a: number, r: number) => `${f2(r * Math.cos(a))} ${f2(r * Math.sin(a))}`;
+      out = (
+        <>
+          <Place rho={at(0.34)}>
+            <path d={`M${P(a0, R)} A${f2(R)} ${f2(R)} 0 1 1 ${P(a1, R)}`} fill="none" stroke={ink.i1} strokeWidth={f2(R * 0.16)} strokeLinecap="round" />
+            <path d={`M${P(a0 + 0.35, R * 1.08)} A${f2(R * 1.08)} ${f2(R * 1.08)} 0 1 1 ${P(a1 - 0.3, R * 1.08)}`} fill="none" stroke={ink.i1} strokeWidth={f2(R * 0.035)} strokeLinecap="round" opacity={0.6} />
+            <rect x={f2(R * 0.55)} y={f2(R * 0.55)} width={f2(R * 0.36)} height={f2(R * 0.36)} rx={f2(R * 0.03)} fill={ink.i2} />
+          </Place>
+          {title(at(0.76), H * 0.2)}
+          {sub(at(0.93), H * 0.07)}
+        </>
+      );
+      break;
+    }
+    case 'tile': {
+      const t = H * 0.13, rr = at(0.34), n = Math.max(3, Math.floor((2 * (g.half * rr - SAFE_MM * 1.5)) / (t * 1.15)));
+      const span = (n - 1) * t * 1.15 / rr;
+      out = (
+        <>
+          <WaveArc rho={at(0.34) - t * 0.75} half={g.half - SAFE_MM / (at(0.34) - t * 0.75)} amp={0} n={1} stroke={ink.i2} w={H * 0.012} />
+          {Array.from({ length: n }, (_, i) => (
+            <Place key={i} rho={rr} al={MID + span / 2 - (span * i) / Math.max(1, n - 1)}>
+              <path fillRule="evenodd" fill={ink.i1} d={`M${f2(-t / 2)} ${f2(-t / 2)}h${f2(t)}v${f2(t)}h${f2(-t)}Z M0 ${f2(-t * 0.36)}L${f2(t * 0.36)} 0L0 ${f2(t * 0.36)}L${f2(-t * 0.36)} 0Z`} />
+              <circle r={f2(t * 0.13)} fill={ink.i2} />
+            </Place>
+          ))}
+          <WaveArc rho={at(0.34) + t * 0.75} half={g.half - SAFE_MM / (at(0.34) + t * 0.75)} amp={0} n={1} stroke={ink.i2} w={H * 0.012} />
+          {title(at(0.74), H * 0.17)}
+          {sub(at(0.92), H * 0.07)}
+        </>
+      );
+      break;
+    }
+    case 'retro': {
+      const R = H * 0.3, bw = R * 0.16;
+      const cols = [ink.i2, ink.i3, ink.i1];
+      out = (
+        <>
+          <Place rho={at(0.5)}>
+            {cols.map((c, k) => { const r = R - bw * (0.5 + k * 1.15); return <path key={k} d={`M${f2(-r)} 0 A${f2(r)} ${f2(r)} 0 0 1 ${f2(r)} 0`} fill="none" stroke={c} strokeWidth={f2(bw)} />; })}
+          </Place>
+          {cols.map((c, k) => <WaveArc key={k} rho={at(0.52 + k * 0.035)} half={g.half - SAFE_MM / at(0.52 + k * 0.035)} amp={0} n={1} stroke={c} w={H * 0.018} />)}
+          {title(at(0.76), H * 0.15)}
+          {sub(at(0.93), H * 0.065)}
+        </>
+      );
+      break;
+    }
+    case 'cute': {
+      const heart = (z: number, c: string) => <path d={`M0 ${f2(z * 0.35)}C${f2(-z * 1.1)} ${f2(-z * 0.35)} ${f2(-z * 0.45)} ${f2(-z)} 0 ${f2(-z * 0.4)}C${f2(z * 0.45)} ${f2(-z)} ${f2(z * 1.1)} ${f2(-z * 0.35)} 0 ${f2(z * 0.35)}Z`} fill={c} />;
+      out = (
+        <>
+          <Place rho={at(0.4)}>{heart(H * 0.2, ink.i2)}</Place>
+          {[-1, 1].map((sg) => [0.45, 0.75].map((fr, j) => (
+            <Place key={`${sg}${j}`} rho={at(j ? 0.42 : 0.28)} al={MID + sg * side(fr)}>{j ? <circle r={f2(H * 0.025)} fill={ink.i3} /> : heart(H * 0.08, ink.i1)}</Place>
+          )))}
+          {title(at(0.74), H * 0.17)}
+          {sub(at(0.92), H * 0.07)}
+        </>
+      );
+      break;
+    }
   }
   return <g id="In">{out}</g>;
 }

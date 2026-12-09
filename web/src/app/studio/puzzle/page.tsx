@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, CheckCircle2, Download, FileDown, ImagePlus, Loader2, RotateCcw, Scissors } from 'lucide-react';
 import {
-  LidSvg, PZ_BLEED, PZ_FIELDS, PZ_FONTS, PZ_FONT_CSS, PZ_LAYOUTS, PZ_MATERIALS, PZ_PALETTES, PZ_SAMPLES, PZ_SIZES, PZ_TEMPLATES,
+  LidSvg, PZ_BLEED, PZ_FIELDS, PZ_FONTS, PZ_FONT_CSS, PZ_LAYOUTS, PZ_MATERIALS, PZ_PALETTES, PZ_SAMPLES, PZ_SIZES, PZ_STYLES, PZ_TEMPLATES,
   PuzzleCutSvg, PuzzleSvg, defaultPZData, lidDims, loosePieces, looseRows, pieceD, pzDims, pzDpi, pzGrid, pzPalette, pzSize,
   type PZData, type PZSpec, type PZTemplate,
 } from '@/lib/puzzle-engine';
@@ -43,7 +43,8 @@ export default function PuzzlePage() {
   const [dirty, setDirty] = useState(false);
   const [photo, setPhotoState] = useState<CVPhoto | null>(null);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [showLid, setShowLid] = useState(false);
   const refs = {
     face: useRef<HTMLDivElement | null>(null), tex: useRef<HTMLDivElement | null>(null), groove: useRef<HTMLDivElement | null>(null),
@@ -148,13 +149,19 @@ export default function PuzzlePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${PZ_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="pz-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...PZ_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {PZ_TEMPLATES.map((t) => {
+                {PZ_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const ts: PZSpec = { ...spec, ...t.spec, shape: t.spec.shape ?? 'rect', size: t.spec.size ?? '120', lines: true };
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.shape === ts.shape;
                   const p = photo.sample ? samplePhotos()[t.sample] : photo;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pz-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pz-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#E9E2D6] aspect-square grid place-items-center p-2.5">
                         <PuzzleSvg spec={ts} data={dirty ? data : PZ_SAMPLES[t.spec.layout]} photo={p} style={{ width: '100%', maxHeight: '100%', display: 'block', filter: 'drop-shadow(1px 3px 5px rgba(0,0,0,0.3))' }} />
@@ -265,9 +272,7 @@ export default function PuzzlePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.size}|${spec.shape}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.size}|${spec.shape}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="flex items-center justify-end gap-1.5 text-[11px]">
                 <label className="inline-flex items-center gap-1 mr-auto text-slate-400"><input type="checkbox" checked={spec.lines} onChange={(e) => set({ lines: e.target.checked })} data-testid="pz-lines" /> Hiện đường cắt</label>

@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, CheckCircle2, Download, FileDown, ImagePlus, Loader2, RotateCcw, Scissors, X } from 'lucide-react';
 import {
-  MP_BLEED, MP_FIELDS, MP_FONTS, MP_FONT_CSS, MP_LAYOUTS, MP_PALETTES, MP_SAMPLES, MP_SETS, MP_SIZES, MP_STITCHES, MP_TEMPLATES, MP_THICK,
+  MP_BLEED, MP_FIELDS, MP_FONTS, MP_FONT_CSS, MP_LAYOUTS, MP_PALETTES, MP_SAMPLES, MP_SETS, MP_SIZES, MP_STITCHES, MP_STYLES, MP_TEMPLATES, MP_THICK,
   MousepadSvg, defaultMPData, mpLayout, mpOrderTitle, mpPalette, mpPhotoDpi, mpSize, sizeOk, useMPFonts,
   type MPData, type MPLogo, type MPSpec, type MPTemplate,
 } from '@/lib/mousepad-engine';
@@ -45,7 +45,8 @@ export default function MousepadPage() {
   const [photo, setPhoto] = useState<CVPhoto | null>(null);
   const [logo, setLogo] = useState<MPLogo | null>(null);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
+  const [styleFilter, setStyleFilter] = useState('all');
   const [props, setProps] = useState(true);
   const texRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
@@ -142,14 +143,19 @@ export default function MousepadPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${MP_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="mp-styles">
+                {[{ id: 'all', name: 'Tất cả', layouts: [] as string[] }, ...MP_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {MP_TEMPLATES.map((t) => {
+                {MP_TEMPLATES.filter((t) => styleFilter === 'all' || (MP_STYLES.find((st) => st.id === styleFilter)?.layouts as string[] | undefined)?.includes(t.spec.layout)).map((t) => {
                   const ts: MPSpec = { ...spec, ...t.spec, set: t.spec.set || spec.set, stitch: t.spec.stitch || 'none' };
                   const tsz = mpSize(ts.size);
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.size === t.spec.size && spec.font === t.spec.font;
                   const ph = photo.sample && t.sample !== undefined ? samplePhotos()[t.sample] : photo;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="mp-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="mp-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#E9E4DB] aspect-square grid place-items-center p-2.5">
                         <div className="w-full drop-shadow-[0_4px_8px_rgba(0,0,0,0.28)]" style={{ aspectRatio: `${tsz.wMm} / ${tsz.hMm}` }}>
@@ -267,6 +273,7 @@ export default function MousepadPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
+            {tab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={spec.size} debounce={450} className="rounded-lg aspect-[4/3] w-full" />}
             {tab === '3d' && (
               <>
                 <Mockup3DView ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={spec.size} debounce={450} className="rounded-lg aspect-[4/3] w-full" />

@@ -9,7 +9,7 @@ import { PrintRequest } from '@/components/PrintRequest';
 import { downloadBlob } from '@/lib/html-export';
 import { scaleImage } from '@/lib/image-utils';
 import { toDataUrl, selfContainedSvg, svgToJpeg, svgToSizedPdf } from '@/lib/svg-export';
-import { useCCFonts, CC_FONT_CSS, CC_TEMPLATES as TEMPLATES, CC_FIELDS, defaultCCData, CupCarrierSvg, ccSizesOf, ccMediaOf, CC_HANDLES, CC_INKS, ccLowContrast, CC_FONTS, CC_LAYOUTS, CC_DRINKS, type CCSpec, type CCData, type CCLogo } from '@/lib/cupcarrier-engine';
+import { CC_STYLES, useCCFonts, CC_FONT_CSS, CC_TEMPLATES as TEMPLATES, CC_FIELDS, defaultCCData, CupCarrierSvg, ccSizesOf, ccMediaOf, CC_HANDLES, CC_INKS, ccLowContrast, CC_FONTS, CC_LAYOUTS, CC_DRINKS, type CCSpec, type CCData, type CCLogo } from '@/lib/cupcarrier-engine';
 import { logoToMask } from '@/lib/tape-engine';
 
 import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
@@ -40,8 +40,9 @@ export default function StudioPage() {
   const [selected, setSelected] = useState(TEMPLATES[0].id);
   const [logo, setLogo] = useState<CCLogo | null>(null);
   const [side, setSide] = useState<'front' | 'back'>('front');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [busy, setBusy] = useState(false);
+  const [styleFilter, setStyleFilter] = useState('all');
   const [error, setError] = useState('');
   const view = useRef<Mockup3DHandle>(null);
   const flatRef = useRef<HTMLDivElement>(null);
@@ -136,8 +137,14 @@ export default function StudioPage() {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
         <div className="min-w-0 space-y-4">
           <CollapsibleSection title="Mẫu thiết kế">
+            <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="cc-styles">
+              {[{ id: 'all', name: 'Tất cả' }, ...CC_STYLES].map((st) => (
+                <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+              ))}
+            </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="cc-tpl" data-mau={t.id} aria-pressed={selected === t.id}
+              {TEMPLATES.filter((t) => styleFilter === 'all' || CC_STYLES.find((st) => st.id === styleFilter)?.layout === t.spec.layout).map((t) => <button key={t.id} type="button" data-testid="cc-tpl" data-mau={t.id} aria-pressed={selected === t.id}
                 className={`rounded-lg border p-2 text-sm ${selected === t.id ? 'border-indigo-400 bg-indigo-500/15' : 'border-mv-hair'}`}
                 onClick={() => {
                   setData((current) => {
@@ -197,8 +204,9 @@ export default function StudioPage() {
         </div>
         <div className="glass-card space-y-3 rounded-2xl border border-indigo-500/40 p-4 lg:sticky lg:top-4">
           <div className="flex justify-between"><span className="font-bold">Xem trước</span><PreviewTabs value={tab} onChange={setTab} /></div>
+          {tab !== '3d' && <Mockup3DView hidden ref={view} build={build} rebuildKey={JSON.stringify([spec,data,logo])} refitKey={spec.size + spec.handle + spec.media} className="aspect-[4/3] rounded-lg" />}
           {tab === '3d' && <Mockup3DView ref={view} build={build} rebuildKey={JSON.stringify([spec,data,logo])} refitKey={spec.size + spec.handle + spec.media} className="aspect-[4/3] rounded-lg" />}
-          <div ref={flatRef} data-testid="cc-preview" className={tab === '3d' ? 'hidden' : 'rounded-lg bg-stone-100 p-4 [&>svg]:w-full'}>
+          <div ref={flatRef} data-testid="cc-preview" className={tab === '3d' ? 'hidden' : 'rounded-lg bg-stone-100 p-4 [&>svg]:h-auto [&>svg]:w-full'}>
             <CupCarrierSvg {...art} side={spec.faces === 2 ? side : 'front'} />
             {spec.faces === 2 && <div className="mt-2 text-slate-700">{choice('Mặt xem trước', side, [{id:'front',name:'Mặt trước'},{id:'back',name:'Mặt sau'}] as const, setSide)}</div>}
             {sheets.map(({name, art}) => <details className="mt-3 text-slate-700" key={name}><summary>Bản in {name.replaceAll('-', ' ')}</summary><div className="[&>svg]:h-auto [&>svg]:w-full">{art}</div></details>)}
@@ -212,7 +220,7 @@ export default function StudioPage() {
           <PrintRequest product="cupcarrier" title="Túi đựng ly trà sữa" design={{spec,data}} makeFiles={makeFiles} />
         </div>
       </div>
-      <div aria-hidden className="pointer-events-none fixed -left-[10000px] top-0 w-[800px]">
+      <div aria-hidden className="pointer-events-none fixed -left-[10000px] top-0 w-[800px] [&_svg]:h-auto [&_svg]:w-full">
         <div ref={texRef}>{textures}</div>
         <div ref={printRef}>{sheets.map(({name,art}) => <div key={name}>{art}</div>)}</div>
       </div>

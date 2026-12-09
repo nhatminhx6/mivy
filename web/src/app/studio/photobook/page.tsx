@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, ChevronLeft, ChevronRight, Download, FileDown, ImagePlus, Loader2, RefreshCw, Shuffle, Star, Trash2, Users } from 'lucide-react';
 import {
-  CoverSvg, PB_COVERS, PB_FIELDS, PB_FONTS, PB_FONT_CSS, PB_LAYOUTS, PB_PAGES, PB_PALETTES, PB_SIZES, PB_TEMPLATES, SpreadSvg,
+  CoverSvg, PB_COVERS, PB_FIELDS, PB_FONTS, PB_FONT_CSS, PB_LAYOUTS, PB_PAGES, PB_PALETTES, PB_SIZES, PB_STYLES, PB_TEMPLATES, SpreadSvg,
   autoSpreads, defaultPBData, parseStudents, pbCoverDims, pbLayout, pbPalette, pbPdf, pbSamples, pbSize, photoMinDpi, usePBFonts,
   type PBData, type PBLayout, type PBOverride, type PBPhoto, type PBSpec, type PBTemplate,
 } from '@/lib/photobook-engine';
@@ -48,8 +48,9 @@ export default function PhotobookPage() {
   const [coverIdx, setCoverIdx] = useState(0);
   const [ov, setOv] = useState<Record<number, PBOverride>>({});
   const [sel, setSel] = useState(0); // -1 = bìa
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [busy, setBusy] = useState('');
+  const [styleFilter, setStyleFilter] = useState('all');
   const [printAll, setPrintAll] = useState(false);
   const texRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
@@ -183,13 +184,19 @@ export default function PhotobookPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${PB_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="pb-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...PB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2.5">
-                {PB_TEMPLATES.map((t) => {
+                {PB_TEMPLATES.filter((t) => styleFilter === 'all' || PB_STYLES.find((x) => x.id === styleFilter)?.covers.includes(t.spec.cover)).map((t) => {
                   const on = tpl?.id === t.id;
                   const ts: PBSpec = { ...spec, ...t.spec };
                   const ph = usingSamples ? pbSamples(t.spec.sample)[0] : pool[coverIdx];
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pb-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#ECE7DF] aspect-square grid place-items-center p-3">
                         <div className="shadow-[3px_5px_12px_-3px_rgba(0,0,0,0.45)] rounded-[2px] overflow-hidden" style={{ aspectRatio: `${pbCoverDims(ts).bw} / ${pbCoverDims(ts).bh}`, [sz.wMm > sz.hMm ? 'width' : 'height']: '100%' }}>
@@ -333,9 +340,7 @@ export default function PhotobookPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.size}|${spec.pages}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.size}|${spec.pages}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div ref={faceRef} className={`rounded-lg bg-[#ECE7DF] p-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="pb-face">
               <div className="shadow-[3px_6px_16px_-4px_rgba(0,0,0,0.4)]" style={{ aspectRatio: cur < 0 ? coverRatio : ratio }}>
                 {cur < 0

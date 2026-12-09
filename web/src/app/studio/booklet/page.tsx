@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { ArrowDown, ArrowUp, Box, ChevronLeft, ChevronRight, Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  BK_BLEED_MM, BK_COUNTS, BK_FIELD_GROUPS, BK_FONTS, BK_FONT_CSS, BK_INDUSTRIES, BK_PAGE_TYPES, BK_PALETTES, BK_SAMPLES, BK_SIZES, BK_STYLES, BK_TEMPLATES,
+  BK_BLEED_MM, BK_COUNTS, BK_FIELD_GROUPS, BK_FONTS, BK_FONT_CSS, BK_INDUSTRIES, BK_PAGE_TYPES, BK_PALETTES, BK_SAMPLES, BK_SIZES, BK_STYLES, BK_TEMPLATES, BK_GU,
   BookletPage, BookletSpread, bkSize, bookletPdf, defaultBKData, defaultPages, imposition, pageTypeName, parseProducts, readerSpreads, resizePages, useBKFonts,
   type BKData, type BKPhotos, type BKSpec, type BKTemplate, type Industry, type PageType,
 } from '@/lib/booklet-engine';
@@ -68,8 +68,9 @@ export default function BookletStudio() {
   const [pages, setPages] = useState<PageType[]>(defaultPages(12));
   const [photos, setPhotos] = useState<BKPhotos>({});
   const [spreadIdx, setSpreadIdx] = useState(1);
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [busy, setBusy] = useState('');
+  const [gu, setGu] = useState('all');
   const [prog, setProg] = useState('');
   const spreadRef = useRef<HTMLDivElement | null>(null);
   const spread3dRef = useRef<HTMLDivElement | null>(null);
@@ -157,13 +158,19 @@ export default function BookletStudio() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,500px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${BK_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="bk-gu">
+                {[{ id: 'all', name: 'Tất cả' }, ...BK_GU].map((g) => (
+                  <button key={g.id} type="button" onClick={() => setGu(g.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${gu === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2.5">
-                {BK_TEMPLATES.map((t) => {
+                {BK_TEMPLATES.filter((t) => gu === 'all' || BK_GU.find((g) => g.id === gu)?.styles.includes(t.spec.style)).map((t) => {
                   const on = spec.industry === t.spec.industry && spec.style === t.spec.style && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   const tSpec = { ...t.spec, size: spec.size };
                   const tData = t.spec.industry === spec.industry ? data : dirty ? switchData(data, spec.industry, t.spec.industry) : BK_SAMPLES[t.spec.industry];
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="bk-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="bk-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-md overflow-hidden shadow-sm" style={{ aspectRatio: ratio }}>
                         <BookletPage spec={tSpec} data={tData} pages={pages} index={0} photos={t.spec.industry === spec.industry ? photos : {}} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -288,9 +295,7 @@ export default function BookletStudio() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, pages, pair3d, Object.keys(photos), Object.values(photos).map((v) => v.length)])} refitKey={`${spec.size}`} debounce={500} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, pages, pair3d, Object.keys(photos), Object.values(photos).map((v) => v.length)])} refitKey={`${spec.size}`} debounce={500} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : ''}>
               <div ref={spreadRef} className="rounded-md overflow-hidden shadow-[0_10px_30px_-10px_rgba(15,23,42,0.35)] bg-white/40" style={{ aspectRatio: spreadRatio }} data-testid="bk-spread">
                 <BookletSpread spec={spec} data={data} pages={pages} pair={pair} photos={photos} style={{ width: '100%', height: '100%', display: 'block' }} />

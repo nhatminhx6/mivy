@@ -7,7 +7,7 @@ import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
   CoverSvg, InnerSvg, NB_BLEED_MM, NB_FIELDS, NB_FIRST, NB_FOILS, NB_FONTS, NB_FONT_CSS, NB_KINDS, NB_LAYOUTS, NB_LEATHERS, NB_PAGES,
   NB_SAMPLES, NB_WRAP_MM, SPINE_MM, SpreadSvg, applyTemplate, defaultNBData, nbFoil, nbLeather, nbPalette, nbPdf, nbSize,
-  palettesOfKind, sizesOfKind, switchNBData, templatesOfKind, useNBFonts,
+  palettesOfKind, sizesOfKind, switchNBData, templatesOfKind, NB_STYLES, useNBFonts,
   type NBData, type NBKind, type NBLogo, type NBPdfPage, type NBRule, type NBSpec, type NBTemplate,
 } from '@/lib/notebook-engine';
 import { logoToMask } from '@/lib/tape-engine';
@@ -46,7 +46,8 @@ export default function NotebookPage() {
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [invert, setInvert] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [flat, setFlat] = useState<'cover' | 'inner'>('cover');
   const hidden = useRef<HTMLDivElement | null>(null);
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -63,7 +64,7 @@ export default function NotebookPage() {
     setSpec(next);
   };
   const setKind = (k: NBKind) => { if (k !== spec.kind) pick(templatesOfKind(k)[0]); };
-  const tpls = templatesOfKind(spec.kind);
+  const tpls = templatesOfKind(spec.kind).filter((t) => spec.kind !== 'wire' || styleFilter === 'all' || NB_STYLES.find((st) => st.id === styleFilter)?.layouts.includes(t.spec.layout));
   const slug = slugify(`so-tay-${data.brand || ''}`, 'so-tay');
 
   const el = (role: string) => hidden.current?.querySelector(`[data-role="${role}"] svg`) as SVGSVGElement | null;
@@ -160,6 +161,13 @@ export default function NotebookPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${tpls.length})`}>
+              {spec.kind === 'wire' && (
+                <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="nb-styles">
+                  {[{ id: 'all', name: 'Tất cả' }, ...NB_STYLES].map((st) => (
+                    <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                  ))}
+                </div>
+              )}
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
                 {tpls.map((t) => {
                   const ts = applyTemplate(spec, t);
@@ -286,9 +294,7 @@ export default function NotebookPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.kind}|${spec.size}|${spec.bind}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.kind}|${spec.size}|${spec.bind}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             {tab === 'flat' && (
               <div className="space-y-2" data-testid="nb-flat">
                 <div className="mv-seg !p-0.5 text-xs inline-flex">

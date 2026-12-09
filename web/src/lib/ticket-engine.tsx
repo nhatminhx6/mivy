@@ -32,11 +32,12 @@ export const TK_FONTS: TKFont[] = [
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
 ];
 export const tkFont = (id: string) => TK_FONTS.find((f) => f.id === id) || TK_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
-export const TK_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Oswald:wght@700&family=Bungee&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Great+Vibes&display=swap');`;
+export const TK_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Oswald:wght@700&family=Bungee&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Great+Vibes&family=Mansalva&display=swap');`;
 
 export function useTKFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -72,6 +73,17 @@ export const TK_PALETTES: TKPalette[] = [
   { id: 'cream', name: 'Kem cổ điển', bg: '#F3E6C8', bg2: '#E8D5A9', accent: '#C8402B', accent2: '#2E6E73', paper: '#FFFBF1', ink: '#3B2414', sub: '#7A6450', onBg: '#3B2414', stub: '#C8402B', onStub: '#FFF7E8', dark: false },
   { id: 'blue', name: 'Xanh doanh nghiệp', bg: '#FFFFFF', bg2: '#EEF3FF', accent: '#1D3B8F', accent2: '#3EC1F3', paper: '#FFFFFF', ink: '#13234D', sub: '#5A6A8F', onBg: '#13234D', stub: '#1D3B8F', onStub: '#FFFFFF', dark: false },
   { id: 'forest', name: 'Xanh rừng', bg: '#1F4D3A', bg2: '#133426', accent: '#F2B84B', accent2: '#9BD18B', paper: '#FFFFFF', ink: '#16261D', sub: '#5D6E62', onBg: '#FFFFFF', stub: '#F2B84B', onStub: '#16261D', dark: true },
+  { id: 'plum', name: 'Tím nhung', bg: '#3A1340', bg2: '#25092B', accent: '#F2C14E', accent2: '#F48FB1', paper: '#FFFFFF', ink: '#2A0E30', sub: '#6E5574', onBg: '#FFF3FA', stub: '#F2C14E', onStub: '#2A0E30', dark: true },
+  { id: 'mint', name: 'Bạc hà', bg: '#DDF3EA', bg2: '#C3E8D9', accent: '#0F6E55', accent2: '#F2795C', paper: '#FFFFFF', ink: '#0E3A2E', sub: '#557369', onBg: '#0E3A2E', stub: '#0F6E55', onStub: '#FFFFFF', dark: false },
+  { id: 'inkpaper', name: 'Mực tàu giấy dó', bg: '#F3EBDA', bg2: '#E6D9BE', accent: '#1E1A17', accent2: '#A8262B', paper: '#FFFBF2', ink: '#1E1A17', sub: '#6B5E50', onBg: '#1E1A17', stub: '#1E1A17', onStub: '#F3EBDA', dark: false },
+  { id: 'indigo', name: 'Chàm giấy dó', bg: '#EEE6D3', bg2: '#DDD0B3', accent: '#24365A', accent2: '#A8262B', paper: '#FFFBF2', ink: '#1B2740', sub: '#5E6375', onBg: '#1B2740', stub: '#A8262B', onStub: '#FFF6E6', dark: false },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F7EFDF', bg2: '#E9DDC4', accent: '#1F4E79', accent2: '#D9A441', paper: '#FFFBF2', ink: '#16324F', sub: '#5C6B7A', onBg: '#16324F', stub: '#1F4E79', onStub: '#FFF7E6', dark: false },
+  { id: 'tilered', name: 'Gạch bông đỏ', bg: '#F7EEDC', bg2: '#EAD9BC', accent: '#A8322B', accent2: '#1F6F6A', paper: '#FFFBF2', ink: '#3A1712', sub: '#7A5A50', onBg: '#3A1712', stub: '#A8322B', onStub: '#FFF7E6', dark: false },
+  { id: 'groovy', name: 'Retro 70s cam', bg: '#FFF1D6', bg2: '#2E8C83', accent: '#E8603C', accent2: '#F2B33D', paper: '#FFFFFF', ink: '#3A1F14', sub: '#7A5A44', onBg: '#3A1F14', stub: '#E8603C', onStub: '#FFF1D6', dark: false },
+  { id: 'groovyteal', name: 'Retro 70s ngọc', bg: '#F6EAD0', bg2: '#C8452F', accent: '#2E7D75', accent2: '#F2B33D', paper: '#FFFFFF', ink: '#1E3532', sub: '#5B6B66', onBg: '#1E3532', stub: '#2E7D75', onStub: '#FFF1D6', dark: false },
+  { id: 'pastel', name: 'Kẹo hồng', bg: '#FFE6EE', bg2: '#FFF6F9', accent: '#FF6F91', accent2: '#7CC6FE', paper: '#FFFFFF', ink: '#4A2338', sub: '#8A6176', onBg: '#4A2338', stub: '#FF6F91', onStub: '#FFFFFF', dark: false },
+  { id: 'cutemint', name: 'Kẹo bạc hà', bg: '#E0F5EC', bg2: '#F4FCF8', accent: '#2BAE88', accent2: '#FFB547', paper: '#FFFFFF', ink: '#173D33', sub: '#5A7A70', onBg: '#173D33', stub: '#2BAE88', onStub: '#FFFFFF', dark: false },
+  { id: 'coral', name: 'San hô', bg: '#FFE4D6', bg2: '#FFCDB4', accent: '#D6453A', accent2: '#1F5F8B', paper: '#FFFFFF', ink: '#3A1712', sub: '#7A5A50', onBg: '#3A1712', stub: '#D6453A', onStub: '#FFFFFF', dark: false },
 ];
 export const tkPalette = (id: string) => TK_PALETTES.find((p) => p.id === id) || TK_PALETTES[0];
 
@@ -154,7 +166,18 @@ export const TK_FIELDS: TKField[] = [
 export const TK_LAYOUTS: { id: string; name: string }[] = [
   { id: 'stage', name: 'Sân khấu · đèn' }, { id: 'confetti', name: 'Pháo giấy' }, { id: 'blocks', name: 'Khối hình học' },
   { id: 'deco', name: 'Art-deco sang' }, { id: 'retro', name: 'Vé cổ điển' }, { id: 'clean', name: 'Tối giản' },
+  { id: 'brush', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'groovy', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
+export const TK_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'classic', name: 'Sự kiện hiện đại', layouts: ['stage', 'confetti', 'blocks', 'deco', 'retro', 'clean'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'groovy', name: 'Retro 70s', layouts: ['groovy'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
+];
+// bố cục có hình lớn bên phải → chữ chỉ chiếm ~58% bên trái
+const NARROW = ['blocks', 'brush', 'groovy', 'cute'];
+const LIGHTSUB = ['retro', 'clean', 'brush', 'tile', 'groovy', 'cute'];
 export interface TKSpec { theme: TKTheme; layout: string; palette: string; font: string; size: string; tier: string; stubSide: 'left' | 'right'; foil: boolean }
 export interface TKTemplate { id: string; name: string; spec: Omit<TKSpec, 'size' | 'stubSide'> }
 const T = (id: string, name: string, theme: TKTheme, layout: string, palette: string, font: string, tier: string, foil = false): TKTemplate =>
@@ -184,6 +207,30 @@ export const TK_TEMPLATES: TKTemplate[] = [
   T('cinema-confetti', 'Chiếu phim · hoàng hôn', 'cinema', 'confetti', 'sunset', 'bungee', 'b'),
   T('entry-stage', 'Vé cổng · neon', 'entry', 'stage', 'neon', 'oswald', 'std'),
   T('entry-blocks', 'Vé cổng · đỏ', 'entry', 'blocks', 'red', 'baloo', 'std'),
+  T('concert-plum', 'Ca nhạc · tím nhung', 'concert', 'stage', 'plum', 'bungee', 'vvip', true),
+  T('concert-coral', 'Ca nhạc · san hô', 'concert', 'clean', 'coral', 'montserrat', 'a'),
+  T('fair-mint', 'Hội chợ · bạc hà', 'fair', 'blocks', 'mint', 'baloo', 'std'),
+  T('fair-coral', 'Hội chợ · san hô', 'fair', 'confetti', 'coral', 'baloo', 'early'),
+  T('gala-plum', 'Gala · tím nhung', 'gala', 'deco', 'plum', 'playfair', 'vip', true),
+  T('gala-retro', 'Gala · cổ điển san hô', 'gala', 'retro', 'coral', 'playfair', 'guest'),
+  T('seminar-mint', 'Hội thảo · bạc hà', 'seminar', 'clean', 'mint', 'montserrat', 'std'),
+  T('seminar-stage', 'Hội thảo · tím', 'seminar', 'stage', 'plum', 'oswald', 'vip'),
+  T('cinema-deco', 'Chiếu phim · tím vàng', 'cinema', 'deco', 'plum', 'oswald', 'a', true),
+  T('cinema-clean', 'Chiếu phim · san hô', 'cinema', 'clean', 'coral', 'bungee', 'b'),
+  T('entry-mint', 'Vé cổng · bạc hà', 'entry', 'confetti', 'mint', 'baloo', 'std'),
+  T('entry-deco', 'Vé cổng · đen vàng', 'entry', 'deco', 'gold', 'oswald', 'vip', true),
+  T('concert-brush', 'Ca nhạc · thư pháp mực tàu', 'concert', 'brush', 'inkpaper', 'brush', 'vip'),
+  T('gala-brush', 'Tất niên · thư pháp chàm', 'gala', 'brush', 'indigo', 'brush', 'guest'),
+  T('fair-tile', 'Hội chợ · gạch bông lam', 'fair', 'tile', 'tile', 'playfair', 'std'),
+  T('cinema-tile', 'Kịch · gạch bông đỏ', 'cinema', 'tile', 'tilered', 'playfair', 'a'),
+  T('concert-groovy', 'Ca nhạc · retro 70s', 'concert', 'groovy', 'groovy', 'bungee', 'a'),
+  T('entry-groovy', 'Vé cổng · retro ngọc', 'entry', 'groovy', 'groovyteal', 'bungee', 'std'),
+  T('fair-cute', 'Hội chợ · kẹo hồng', 'fair', 'cute', 'pastel', 'baloo', 'early'),
+  T('entry-cute', 'Khu vui chơi · bạc hà', 'entry', 'cute', 'cutemint', 'baloo', 'std'),
+  T('concert-tile', 'Hoà nhạc · gạch bông lam', 'concert', 'tile', 'tile', 'playfair', 'vip'),
+  T('cinema-brush', 'Chiếu phim · thư pháp chàm', 'cinema', 'brush', 'indigo', 'brush', 'a'),
+  T('gala-cute', 'Tiệc · kẹo hồng', 'gala', 'cute', 'pastel', 'baloo', 'guest'),
+  T('fair-groovy', 'Hội chợ · retro ngọc', 'fair', 'groovy', 'groovyteal', 'bungee', 'early'),
 ];
 
 // ---------- số vé · QR · ghế ----------
@@ -397,6 +444,73 @@ function Art({ layout, b, fb, P, uid }: { layout: string; b: Box; fb?: Box; P: T
       <path d={`${scallop(x0, y0, x1, y0)}${scallop(x1, y0, x1, y1).replace(/^M[^A]*/, '')}${scallop(x1, y1, x0, y1).replace(/^M[^A]*/, '')}${scallop(x0, y1, x0, y0).replace(/^M[^A]*/, '')}Z`} fill="none" stroke={P.accent} strokeWidth={s * 0.012} />
       <rect x={x0 + k * 1.4} y={y0 + k * 1.4} width={x1 - x0 - k * 2.8} height={y1 - y0 - k * 2.8} fill="none" stroke={P.ink} strokeWidth={s * 0.004} strokeDasharray={`${s * 0.012} ${s * 0.012}`} />
     </>;
+  } else if (layout === 'brush') {
+    const r = Math.min(b.h * 0.34, b.w * 0.16), cx = b.x + b.w * 0.8, cy = b.y + b.h * 0.47, C = 2 * Math.PI * r;
+    const sk = r * 0.5;
+    art = <>
+      <rect x={F.x} y={F.y} width={F.w} height={F.h} fill={P.bg} />
+      {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={b.x + rnd() * b.w} cy={b.y + rnd() * b.h} r={s * (0.003 + rnd() * 0.004)} fill={P.accent} opacity={0.07} />)}
+      <circle cx={cx} cy={cy} r={r * 0.98} fill={P.bg2} opacity={0.7} />
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={P.accent} strokeWidth={r * 0.2} strokeLinecap="round" strokeDasharray={`${C * 0.84} ${C}`} transform={`rotate(-58 ${cx} ${cy})`} />
+      <circle cx={cx} cy={cy} r={r * 1.08} fill="none" stroke={P.accent} strokeWidth={r * 0.035} strokeDasharray={`${C * 0.3} ${C}`} transform={`rotate(-40 ${cx} ${cy})`} opacity={0.6} />
+      <path d={`M${b.x} ${b.y + b.h * 0.93}C${b.x + b.w * 0.25} ${b.y + b.h * 0.88} ${b.x + b.w * 0.5} ${b.y + b.h * 0.97} ${b.x + b.w * 0.62} ${b.y + b.h * 0.9}L${b.x + b.w * 0.6} ${b.y + b.h * 0.95}C${b.x + b.w * 0.45} ${b.y + b.h * 1.01} ${b.x + b.w * 0.2} ${b.y + b.h * 0.95} ${b.x} ${b.y + b.h * 0.99}Z`} fill={P.accent} opacity={0.85} />
+      <g transform={`translate(${cx + r * 0.55} ${cy + r * 0.52})`}>
+        <rect x={0} y={0} width={sk} height={sk * 1.25} rx={sk * 0.08} fill={P.accent2} />
+        <rect x={sk * 0.1} y={sk * 0.1} width={sk * 0.8} height={sk * 1.05} rx={sk * 0.05} fill="none" stroke={P.bg} strokeWidth={sk * 0.05} />
+        <text x={sk / 2} y={sk * 0.56} fontSize={sk * 0.42} fontFamily="Mansalva" fill={P.bg} textAnchor="middle">Vé</text>
+        <text x={sk / 2} y={sk * 1.0} fontSize={sk * 0.3} fontFamily="Mansalva" fill={P.bg} textAnchor="middle">vào</text>
+      </g>
+    </>;
+  } else if (layout === 'tile') {
+    const k = b.h * 0.12;
+    const cell = (x: number, y: number, key: string) => <g key={key}>
+      <rect x={x} y={y} width={k} height={k} fill={P.accent} />
+      {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([fx, fy], j) => <circle key={j} cx={x + fx * k} cy={y + fy * k} r={k * 0.3} fill={P.bg} />)}
+      <path d={`M${x + k / 2} ${y + k * 0.22}L${x + k * 0.78} ${y + k / 2}L${x + k / 2} ${y + k * 0.78}L${x + k * 0.22} ${y + k / 2}Z`} fill={P.accent2} />
+      <circle cx={x + k / 2} cy={y + k / 2} r={k * 0.07} fill={P.bg} />
+    </g>;
+    const n = Math.ceil(F.w / k) + 1;
+    art = <>
+      <rect x={F.x} y={F.y} width={F.w} height={F.h} fill={P.bg} />
+      <rect x={F.x} y={F.y} width={F.w} height={b.y - F.y} fill={P.accent} />
+      <rect x={F.x} y={b.y + b.h} width={F.w} height={F.y + F.h - b.y - b.h} fill={P.accent} />
+      {Array.from({ length: n }, (_, i) => cell(F.x + i * k, b.y, `t${i}`))}
+      {Array.from({ length: n }, (_, i) => cell(F.x + i * k, b.y + b.h - k, `b${i}`))}
+      <rect x={F.x} y={b.y + k * 1.18} width={F.w} height={k * 0.06} fill={P.accent} />
+      <rect x={F.x} y={b.y + b.h - k * 1.24} width={F.w} height={k * 0.06} fill={P.accent} />
+    </>;
+  } else if (layout === 'groovy') {
+    const R0 = Math.min(b.h * 0.95, b.w * 0.36), ox = b.x + b.w + R0 * 0.08, oy = b.y + b.h + R0 * 0.05;
+    const st = s * 0.028;
+    art = <>
+      <rect x={F.x} y={F.y} width={F.w} height={F.h} fill={P.bg} />
+      {[P.bg2, P.accent, P.accent2, P.accent, P.bg].map((c, i) => <circle key={i} cx={ox} cy={oy} r={R0 * (1 - i * 0.19)} fill={c} />)}
+      {[P.accent, P.accent2, P.bg2].map((c, i) => <rect key={`s${i}`} x={F.x} y={i ? b.y + st * i : F.y} width={F.w} height={i ? st : st + (b.y - F.y)} fill={c} />)}
+    </>;
+  } else if (layout === 'cute') {
+    const r = Math.min(b.h * 0.27, b.w * 0.14), cx = b.x + b.w * 0.8, cy = b.y + b.h * 0.56;
+    const star = (x: number, y: number, k: number, c: string, key: string) => <path key={key} d={`M${x} ${y - k}Q${x} ${y} ${x + k} ${y}Q${x} ${y} ${x} ${y + k}Q${x} ${y} ${x - k} ${y}Q${x} ${y} ${x} ${y - k}Z`} fill={c} />;
+    const dots: ReactNode[] = [];
+    const gap = s * 0.11;
+    for (let j = 0; j * gap < b.h + gap; j++) for (let i = 0; i * gap < F.w + gap; i++) dots.push(<circle key={`${i}-${j}`} cx={F.x + i * gap + (j % 2) * gap / 2} cy={b.y + j * gap} r={s * 0.018} fill={P.bg2} />);
+    art = <>
+      <rect x={F.x} y={F.y} width={F.w} height={F.h} fill={P.bg} />
+      {dots}
+      <path d={`M${b.x + b.w * 0.6} ${b.y + b.h}C${b.x + b.w * 0.62} ${b.y + b.h * 0.82} ${b.x + b.w * 0.72} ${b.y + b.h * 0.8} ${b.x + b.w * 0.76} ${b.y + b.h * 0.86}C${b.x + b.w * 0.8} ${b.y + b.h * 0.76} ${b.x + b.w * 0.94} ${b.y + b.h * 0.78} ${b.x + b.w * 0.95} ${b.y + b.h * 0.88}C${b.x + b.w} ${b.y + b.h * 0.84} ${b.x + b.w * 1.05} ${b.y + b.h * 0.9} ${b.x + b.w * 1.05} ${b.y + b.h}Z`} fill="#FFFFFF" />
+      <path d={`M${cx - r * 0.85} ${cy - r * 0.45}L${cx - r * 0.7} ${cy - r * 1.25}L${cx - r * 0.15} ${cy - r * 0.85}Z M${cx + r * 0.85} ${cy - r * 0.45}L${cx + r * 0.7} ${cy - r * 1.25}L${cx + r * 0.15} ${cy - r * 0.85}Z`} fill={P.accent} strokeLinejoin="round" stroke={P.accent} strokeWidth={r * 0.12} />
+      <circle cx={cx} cy={cy} r={r} fill={P.accent} />
+      <ellipse cx={cx - r * 0.36} cy={cy - r * 0.05} rx={r * 0.1} ry={r * 0.14} fill={P.ink} />
+      <ellipse cx={cx + r * 0.36} cy={cy - r * 0.05} rx={r * 0.1} ry={r * 0.14} fill={P.ink} />
+      <circle cx={cx - r * 0.33} cy={cy - r * 0.1} r={r * 0.035} fill="#FFFFFF" />
+      <circle cx={cx + r * 0.39} cy={cy - r * 0.1} r={r * 0.035} fill="#FFFFFF" />
+      <ellipse cx={cx - r * 0.6} cy={cy + r * 0.25} rx={r * 0.16} ry={r * 0.1} fill="#FFFFFF" opacity={0.45} />
+      <ellipse cx={cx + r * 0.6} cy={cy + r * 0.25} rx={r * 0.16} ry={r * 0.1} fill="#FFFFFF" opacity={0.45} />
+      <path d={`M${cx - r * 0.16} ${cy + r * 0.2}Q${cx - r * 0.08} ${cy + r * 0.32} ${cx} ${cy + r * 0.2}Q${cx + r * 0.08} ${cy + r * 0.32} ${cx + r * 0.16} ${cy + r * 0.2}`} fill="none" stroke={P.ink} strokeWidth={r * 0.06} strokeLinecap="round" />
+      {star(cx - r * 1.55, cy - r * 1.05, r * 0.26, P.accent2, 's1')}
+      {star(cx + r * 1.3, cy - r * 1.3, r * 0.2, P.accent, 's2')}
+      {star(cx + r * 1.45, cy + r * 0.2, r * 0.16, P.accent2, 's3')}
+      {star(b.x + b.w * 0.55, b.y + b.h * 0.12, r * 0.14, P.accent2, 's4')}
+    </>;
   } else { // clean
     art = <>
       <rect x={F.x} y={F.y} width={F.w} height={F.h} fill={P.bg} />
@@ -442,15 +556,16 @@ function ArtArea(c: Ctx) {
   let x0 = a0, x1 = a1;
   if (g.foil) { if (g.foil[0] < (a0 + a1) / 2) x0 = g.foil[1]; else x1 = g.foil[0]; }
   const pad = 5 * U;
-  const center = spec.layout === 'deco' || spec.layout === 'retro';
+  const center = spec.layout === 'deco' || spec.layout === 'retro' || spec.layout === 'tile';
   const decoIn = spec.layout === 'deco' || spec.layout === 'retro' ? Math.min(a1 - a0, H) * 0.14 : 0;
   const tx0 = x0 + pad + decoIn * 0.6, tx1 = x1 - pad - decoIn * 0.6;
-  const maxW = spec.layout === 'blocks' ? Math.max(10 * U, a0 + (a1 - a0) * 0.58 - tx0) : tx1 - tx0;
+  const maxW = NARROW.includes(spec.layout) ? Math.max(10 * U, a0 + (a1 - a0) * (spec.layout === 'blocks' ? 0.58 : 0.6) - tx0) : tx1 - tx0;
+  const vIn = spec.layout === 'tile' ? H * 0.12 * 1.3 - pad * 0.6 : spec.layout === 'groovy' ? Math.min(a1 - a0, H) * 0.084 : 0;
   const ax = center ? (tx0 + tx1) / 2 : tx0;
   const anchor = center ? 'middle' : 'start';
   const onArt = P.dark || spec.layout === 'stage' || spec.layout === 'deco' || spec.layout === 'confetti' ? P.onBg : P.ink;
-  const titleC = spec.layout === 'deco' ? P.accent2 : spec.layout === 'retro' ? P.accent : spec.layout === 'clean' ? P.accent : onArt;
-  const subC = spec.layout === 'retro' || spec.layout === 'clean' || (spec.layout === 'blocks' && !P.dark) ? P.sub : onArt;
+  const titleC = spec.layout === 'deco' ? P.accent2 : ['retro', 'clean', 'tile', 'groovy'].includes(spec.layout) ? P.accent : onArt;
+  const subC = LIGHTSUB.includes(spec.layout) || (spec.layout === 'blocks' && !P.dark) ? P.sub : onArt;
   const hh = H / U; // mm
   const ts: TS = { fam: f.family, wt: f.weight };
   const title = fitBlock(data.event || '', maxW, hh * 0.19 * U, ts, 2);
@@ -458,18 +573,18 @@ function ArtArea(c: Ctx) {
   const venue = fitBlock(data.venue || '', maxW, hh * 0.048 * U, { fam: BODY, wt: 600 }, 2, 0.75);
   const dt = [data.date, data.time].filter(Boolean).join('  ·  ');
   const groups: Line[][] = [
-    data.eyebrow ? [{ t: (data.eyebrow || '').toUpperCase(), s: hh * 0.05 * U, fam: BODY, wt: 800, fill: spec.layout === 'stage' || spec.layout === 'deco' ? P.accent2 : spec.layout === 'clean' ? P.accent2 : subC, ls: hh * 0.012 * U, gap: 0 }] : [],
+    data.eyebrow ? [{ t: (data.eyebrow || '').toUpperCase(), s: hh * 0.05 * U, fam: BODY, wt: 800, fill: spec.layout === 'stage' || spec.layout === 'deco' || spec.layout === 'brush' ? P.accent2 : spec.layout === 'clean' ? P.accent2 : subC, ls: hh * 0.012 * U, gap: 0 }] : [],
     title.lines.map((t, i) => ({ t, s: title.size, fam: f.family, wt: f.weight, fill: titleC, gap: i ? title.size * 0.02 : hh * 0.025 * U })),
     artist.lines.map((t, i) => ({ t, s: artist.size, fam: BODY, wt: 600, fill: subC, gap: i ? 0 : hh * 0.025 * U })),
     [
       ...(dt ? [{ t: dt, s: hh * 0.068 * U, fam: BODY, wt: 800, fill: titleC === P.accent2 ? P.accent2 : onArt === P.ink ? P.ink : onArt, gap: hh * 0.04 * U }] : []),
       ...venue.lines.map((t, i) => ({ t, s: venue.size, fam: BODY, wt: 600, fill: subC, gap: i ? 0 : hh * 0.012 * U })),
     ],
-    data.price ? [{ t: data.price, s: hh * 0.085 * U, fam: f.family, wt: f.weight, fill: spec.layout === 'retro' || spec.layout === 'clean' ? P.ink : spec.layout === 'deco' ? P.accent : onArt, gap: hh * 0.03 * U }] : [],
+    data.price ? [{ t: data.price, s: hh * 0.085 * U, fam: f.family, wt: f.weight, fill: LIGHTSUB.includes(spec.layout) ? P.ink : spec.layout === 'deco' ? P.accent : onArt, gap: hh * 0.03 * U }] : [],
   ].filter((x) => x.length);
-  const top = pad * 0.85 + decoIn * 0.7, bottom = pad * 0.8 + decoIn * 0.7 + (spec.layout === 'stage' ? hh * 0.02 * U : 0);
+  const top = pad * 0.85 + decoIn * 0.7 + vIn, bottom = pad * 0.8 + decoIn * 0.7 + (spec.layout === 'stage' ? hh * 0.02 * U : 0) + (spec.layout === 'tile' ? vIn : spec.layout === 'brush' ? H * 0.1 : 0);
   const iconK = hh * 0.12 * U;
-  const showIcon = !center && spec.layout !== 'blocks';
+  const showIcon = !center && !NARROW.includes(spec.layout);
   return <g data-region="art">
     <Art layout={spec.layout} b={{ x: a0, y: 0, w: a1 - a0, h: H }} fb={box} P={P} uid={c.uid} />
     {showIcon && <g opacity={0.85}><ThemeIcon theme={spec.theme} x={tx1 - iconK} y={H - bottom - iconK} k={iconK} c={spec.layout === 'clean' ? P.accent : P.accent2} /></g>}
@@ -612,10 +727,10 @@ function CardFront(c: Ctx) {
   let x1 = g.W - pad;
   if (g.foil) x1 = g.foil[0] - 2 * U;
   const x0 = pad;
-  const maxW = spec.layout === 'blocks' ? g.W * 0.58 - x0 : x1 - x0;
+  const maxW = NARROW.includes(spec.layout) ? g.W * 0.58 - x0 : x1 - x0;
   const onArt = P.dark || spec.layout === 'stage' || spec.layout === 'deco' || spec.layout === 'confetti' ? P.onBg : P.ink;
-  const titleC = spec.layout === 'deco' ? P.accent2 : spec.layout === 'retro' || spec.layout === 'clean' ? P.accent : onArt;
-  const subC = spec.layout === 'retro' || spec.layout === 'clean' || (spec.layout === 'blocks' && !P.dark) ? P.sub : onArt;
+  const titleC = spec.layout === 'deco' ? P.accent2 : ['retro', 'clean', 'tile', 'groovy'].includes(spec.layout) ? P.accent : onArt;
+  const subC = LIGHTSUB.includes(spec.layout) || (spec.layout === 'blocks' && !P.dark) ? P.sub : onArt;
   const tier = tkTier(spec.tier);
   const title = fitBlock(data.event || '', maxW, 7.6 * U, { fam: f.family, wt: f.weight }, 2);
   const dt = [data.date, data.time].filter(Boolean).join(' · ');
@@ -624,7 +739,7 @@ function CardFront(c: Ctx) {
     title.lines.map((t, i) => ({ t, s: title.size, fam: f.family, wt: f.weight, fill: titleC, gap: i ? 0 : 1.4 * U })),
     dt ? [{ t: dt, s: 3.2 * U, fam: BODY, wt: 800, fill: onArt === P.ink ? P.ink : onArt, gap: 1.6 * U }] : [],
   ].filter((x) => x.length);
-  const deco = spec.layout === 'deco' || spec.layout === 'retro' ? 3 * U : 0;
+  const deco = spec.layout === 'deco' || spec.layout === 'retro' || spec.layout === 'groovy' ? 3 * U : spec.layout === 'tile' ? 6 * U : 0;
   return <>
     <Art layout={spec.layout} b={{ x: 0, y: 0, w: g.W, h: g.H }} fb={box} P={P} uid={c.uid} />
     <g data-region="art">{stackLines(groups, x0 + deco, pad + deco * 0.6, maxW - deco * 1.5, g.H - pad * 2 - 9 * U - deco, 'start')}</g>

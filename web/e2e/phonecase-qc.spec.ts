@@ -65,6 +65,7 @@ test('Ốp lưng: mọi mẫu × máy × kiểu ốp, chữ dài, ảnh, tải f
       await tpls.nth(i).click();
       await audit(page, `${mo} mẫu ${i}`);
       if (await page.getByTestId('pc-preview-b').count()) await audit(page, `${mo} mẫu ${i} ốp B`, 'b');
+      if (mo === 'p61' && i >= 29) await page.getByTestId('pc-preview-a').screenshot({ path: path.join(OUT, `style-${i}.png`) });
     }
   }
   await page.getByTestId('pc-preview-a').screenshot({ path: path.join(OUT, 'op-cung-p64.png') });

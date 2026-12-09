@@ -45,6 +45,7 @@ test('đặt in thiệp khi đã đăng nhập → admin báo giá → khách th
   const reg = await admin.request.post('/v1/auth/register', { data: { email: 'boss@mivy.vn', phone: '0912345678', password: 'matkhau1' }, headers: { 'X-Mivy-Client': 'fotodocs-ios' } });
   if (reg.status() !== 200) await admin.request.post('/v1/auth/login', { data: { identifier: '0912345678', password: 'matkhau1' } });
   await admin.goto('/studio/admin');
+  await admin.getByTestId('admin-tab-orders').click(); // mặc định mở tab Tổng quan
   const row = admin.getByTestId('admin-order').filter({ hasText: code });
   await expect(row).toBeVisible({ timeout: 30_000 });
   await expect(row).toContainText('0909123456');
@@ -72,6 +73,7 @@ test('đặt in sticker khi đã đăng nhập: gửi kèm file cắt SVG', asyn
   const health = await page.request.get('/v1/me').catch(() => null);
   test.skip(!health || health.status() >= 500, 'Backend :8019 chưa chạy');
   await page.goto('/login?mode=register&next=%2Fstudio%2Fsticker');
+  await page.waitForLoadState('networkidle'); // chờ hydrate, kẻo bấm submit thành form GET thường
   await page.getByLabel('Tên của bạn').fill('Shop Bánh Nhà Na');
   await page.getByTestId('auth-phone').fill('0911222333');
   await page.getByTestId('auth-password').fill('matkhau1');

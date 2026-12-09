@@ -16,11 +16,14 @@ export const WM_FONTS: WMFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Retro', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Tròn dễ thương', family: 'Baloo 2', weight: 800 },
 ];
 export const wmFont = (id: string) => WM_FONTS.find((f) => f.id === id) || WM_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Dancing Script';
-export const WM_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&display=swap');`;
+export const WM_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useWMFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -122,12 +125,16 @@ export const WM_PALETTES: WMPalette[] = [
   { id: 'sage', name: 'Xanh xô thơm', bg: '#E9EEE6', bg2: '#D7E1D2', ink: '#24372C', sub: '#5D7262', accent: '#B5703F', accent2: '#3E6B52', accent3: '#D9B45F', leaf: ['#2C5A43', '#4B7F5D', '#86AE85'], sky: ['#EEF2E8', '#E9EEE6'], ridge: ['#B8CBB4', '#8FAE8F', '#5F8669', '#3A5A46'] },
   { id: 'sunset', name: 'Hoàng hôn', bg: '#FCE8D5', bg2: '#F7D3B6', ink: '#3B2440', sub: '#7D5470', accent: '#E8693F', accent2: '#7A4A8C', accent3: '#F6B44A', leaf: ['#3F6E58', '#5E8E6B', '#A1B880'], sky: ['#F9B98A', '#FCE8D5'], ridge: ['#E79A86', '#C46C78', '#8D4E75', '#4E3258'] },
   { id: 'pastel', name: 'Pastel bé', bg: '#FFF6EC', bg2: '#FDE7D4', ink: '#3E4A6B', sub: '#7C86A3', accent: '#F28B82', accent2: '#7CC6B5', accent3: '#FFCF6B', leaf: ['#7CC6B5', '#A6D99A', '#C9E7A1'], sky: ['#DDF0FB', '#FFF6EC'], ridge: ['#BFE3D6', '#9FD3C4', '#7CC6B5', '#5BAA9A'] },
+  { id: 'sumi', name: 'Giấy dó mực tàu', bg: '#F3EBDA', bg2: '#E7DCC6', ink: '#1E1A17', sub: '#5A5048', accent: '#A8262B', accent2: '#3A332D', accent3: '#A8262B', leaf: ['#3A332D', '#5A5048', '#8A8072'], sky: ['#F3EBDA', '#F3EBDA'], ridge: ['#D9CDB6', '#BFB29A', '#8A8072', '#5A5048'] },
+  { id: 'tileblue', name: 'Gạch bông lam', bg: '#F4EEE0', bg2: '#E6DCC6', ink: '#1F4E79', sub: '#4A6A8A', accent: '#1F4E79', accent2: '#D9A441', accent3: '#C9573A', leaf: ['#1F4E79', '#4A6A8A', '#8FA7BF'], sky: ['#F4EEE0', '#F4EEE0'], ridge: ['#C9D3DC', '#8FA7BF', '#4A6A8A', '#1F4E79'] },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', bg2: '#EAD6B5', ink: '#3A2418', sub: '#6E4A36', accent: '#E8603C', accent2: '#2E8C83', accent3: '#F2B33D', leaf: ['#2E8C83', '#5FA88F', '#A9C48A'], sky: ['#F3E6CF', '#F3E6CF'], ridge: ['#F2B33D', '#E8603C', '#B8452E', '#3A2418'] },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', bg2: '#F9CFDC', ink: '#5B2340', sub: '#8A4D6A', accent: '#E2557A', accent2: '#7CC6B5', accent3: '#FFCF6B', leaf: ['#7CC6B5', '#A6D99A', '#C9E7A1'], sky: ['#FDE7EE', '#FDE7EE'], ridge: ['#F9CFDC', '#F4A9C0', '#E2557A', '#5B2340'] },
   { id: 'mono', name: 'Trắng đen', bg: '#F5F4F0', bg2: '#E6E4DE', ink: '#1C1C1C', sub: '#5C5C5C', accent: '#1C1C1C', accent2: '#8A8A8A', accent3: '#C8C8C8', leaf: ['#2A2A2A', '#555555', '#8A8A8A'], sky: ['#ECEBE6', '#F5F4F0'], ridge: ['#C9C8C3', '#9E9D98', '#6E6D69', '#3D3C39'] },
 ];
 export const wmPalette = (id: string) => WM_PALETTES.find((p) => p.id === id) || WM_PALETTES[0];
 
 // ---------- bố cục + mẫu ----------
-export type WMLayout = 'tropical' | 'streetsg' | 'streethn' | 'coffee' | 'values' | 'worldmap' | 'mountain' | 'kids' | 'brand' | 'photo';
+export type WMLayout = 'tropical' | 'streetsg' | 'streethn' | 'coffee' | 'values' | 'worldmap' | 'mountain' | 'kids' | 'brand' | 'enso' | 'tile' | 'retro' | 'cute' | 'photo';
 export const WM_LAYOUTS: { id: WMLayout; name: string; use: string }[] = [
   { id: 'tropical', name: 'Lá nhiệt đới', use: 'Quán cà phê, homestay' },
   { id: 'streetsg', name: 'Phố Sài Gòn nét vẽ', use: 'Quán cà phê, quán ăn' },
@@ -138,7 +145,14 @@ export const WM_LAYOUTS: { id: WMLayout; name: string; use: string }[] = [
   { id: 'mountain', name: 'Núi & mặt trời', use: 'Homestay, phòng ngủ' },
   { id: 'kids', name: 'Phòng bé', use: 'Phòng trẻ em, mầm non' },
   { id: 'brand', name: 'Logo lặp thương hiệu', use: 'Cửa hàng, quầy lễ tân' },
+  { id: 'enso', name: 'Thư pháp · vòng Ensō', use: 'Quán trà, phòng thiền, homestay' },
+  { id: 'tile', name: 'Gạch bông', use: 'Quán ăn, homestay, nhà phố' },
+  { id: 'retro', name: 'Retro cầu vồng', use: 'Quán cà phê, studio' },
+  { id: 'cute', name: 'Dễ thương', use: 'Phòng bé, tiệm bánh, mầm non' },
   { id: 'photo', name: 'Ảnh của anh chị', use: 'Ảnh gia đình, phong cảnh' },
+];
+export const WM_STYLES: { id: string; name: string }[] = [
+  { id: 'all', name: 'Tất cả' }, { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export const wmLayout = (id: string) => WM_LAYOUTS.find((l) => l.id === id) || WM_LAYOUTS[0];
 /** cảnh 3D: quán (bàn ghế bistro) hay văn phòng (ghế băng thấp); đồ nội thất đặt bên ít nội dung (1 = phải, -1 = trái) */
@@ -177,7 +191,64 @@ export const WM_TEMPLATES: WMTemplate[] = [
   { id: 'kids-sage', name: 'Phòng bé · xanh lá', spec: { layout: 'kids', palette: 'sage', font: 'bvp' } },
   { id: 'kids-sunset', name: 'Phòng bé · hoàng hôn', spec: { layout: 'kids', palette: 'sunset', font: 'bvp' } },
   { id: 'brand-navy', name: 'Logo lặp · navy', spec: { layout: 'brand', palette: 'navy', font: 'montserrat' } },
+  { id: 'st-enso-giay', name: 'Thư pháp · giấy dó', spec: { layout: 'enso', palette: 'sumi', font: 'brush' } },
+  { id: 'st-enso-toi', name: 'Thư pháp · nền than', spec: { layout: 'enso', palette: 'charcoal', font: 'brush' } },
+  { id: 'st-tile-lam', name: 'Gạch bông · lam', spec: { layout: 'tile', palette: 'tileblue', font: 'playfair' } },
+  { id: 'st-tile-navy', name: 'Gạch bông · navy vàng', spec: { layout: 'tile', palette: 'navy', font: 'bvp' } },
+  { id: 'st-retro-kem', name: 'Retro · cầu vồng kem', spec: { layout: 'retro', palette: 'retro70', font: 'bungee' } },
+  { id: 'st-retro-toi', name: 'Retro · nền tối', spec: { layout: 'retro', palette: 'charcoal', font: 'bungee' } },
+  { id: 'st-cute-hong', name: 'Dễ thương · kẹo hồng', spec: { layout: 'cute', palette: 'candy', font: 'baloo' } },
+  { id: 'st-cute-pastel', name: 'Dễ thương · pastel', spec: { layout: 'cute', palette: 'pastel', font: 'baloo' } },
+  { id: 'st-tile-pastel', name: 'Gạch bông · pastel', spec: { layout: 'tile', palette: 'pastel', font: 'playfair' } },
   { id: 'photo-sunset', name: 'Ảnh · khung hoàng hôn', spec: { layout: 'photo', palette: 'sunset', font: 'oswald' } },
+  { id: 'st-enso-sage', name: 'Thư pháp · xanh lá mạ', spec: { layout: 'enso', palette: 'sage', font: 'brush' } },
+  { id: 'st-tile-terra', name: 'Gạch bông · đất nung', spec: { layout: 'tile', palette: 'terracotta', font: 'playfair' } },
+  { id: 'st-retro-sunset', name: 'Retro · hoàng hôn', spec: { layout: 'retro', palette: 'sunset', font: 'bungee' } },
+  { id: 'st-cute-sage', name: 'Dễ thương · xanh lá mạ', spec: { layout: 'cute', palette: 'sage', font: 'baloo' } },
+  { id: 'st-enso-navy', name: 'Thư pháp · navy', spec: { layout: 'enso', palette: 'navy', font: 'brush' } },
+  { id: 'st-tile-sage', name: 'Gạch bông · xanh rêu', spec: { layout: 'tile', palette: 'sage', font: 'playfair' } },
+  { id: 'st-retro-navy', name: 'Retro · navy', spec: { layout: 'retro', palette: 'navy', font: 'bungee' } },
+  { id: 'st-cute-terra', name: 'Dễ thương · đất nung', spec: { layout: 'cute', palette: 'terracotta', font: 'baloo' } },
+  { id: 'm191-values-terracotta-sumi-1', name: 'Giá trị cốt lõi · giấy dó mực tàu', spec: { layout: 'values', palette: 'sumi', font: 'bvp' } },
+  { id: 'm191-coffee-terracotta-sage-2', name: 'Cà phê · xanh xô thơm', spec: { layout: 'coffee', palette: 'sage', font: 'oswald' } },
+  { id: 'm191-kids-sunset-tileblue-3', name: 'Phòng bé · gạch bông lam', spec: { layout: 'kids', palette: 'tileblue', font: 'bvp' } },
+  { id: 'm191-st-cute-terra-cream-4', name: 'Dễ thương · kem ấm', spec: { layout: 'cute', palette: 'cream', font: 'baloo' } },
+  { id: 'm191-brand-terracotta-sumi-5', name: 'Logo lặp · giấy dó mực tàu', spec: { layout: 'brand', palette: 'sumi', font: 'oswald' } },
+  { id: 'm191-st-cute-hong-sumi-6', name: 'Dễ thương · giấy dó mực tàu', spec: { layout: 'cute', palette: 'sumi', font: 'baloo' } },
+  { id: 'm191-tropical-sage-sunset-7', name: 'Lá nhiệt đới · hoàng hôn', spec: { layout: 'tropical', palette: 'sunset', font: 'playfair' } },
+  { id: 'm191-st-cute-hong-sunset-8', name: 'Dễ thương · hoàng hôn', spec: { layout: 'cute', palette: 'sunset', font: 'baloo' } },
+  { id: 'm191-st-tile-terra-mono-9', name: 'Gạch bông · trắng đen', spec: { layout: 'tile', palette: 'mono', font: 'playfair' } },
+  { id: 'm191-st-cute-hong-mono-10', name: 'Dễ thương · trắng đen', spec: { layout: 'cute', palette: 'mono', font: 'baloo' } },
+  { id: 'm191-st-retro-sunset-pastel-11', name: 'Retro · pastel bé', spec: { layout: 'retro', palette: 'pastel', font: 'bungee' } },
+  { id: 'm191-st-retro-sunset-candy-12', name: 'Retro · kẹo hồng', spec: { layout: 'retro', palette: 'candy', font: 'bungee' } },
+  { id: 'm191-photo-sunset-sumi-13', name: 'Ảnh · khung giấy dó mực tàu', spec: { layout: 'photo', palette: 'sumi', font: 'oswald' } },
+  { id: 'm191-values-terracotta-tileblue-14', name: 'Giá trị cốt lõi · gạch bông lam', spec: { layout: 'values', palette: 'tileblue', font: 'bvp' } },
+  { id: 'm191-st-tile-terra-retro70-15', name: 'Gạch bông · retro 70s', spec: { layout: 'tile', palette: 'retro70', font: 'playfair' } },
+  { id: 'm191-kids-sunset-candy-16', name: 'Phòng bé · kẹo hồng', spec: { layout: 'kids', palette: 'candy', font: 'bvp' } },
+  { id: 'm191-st-tile-terra-sumi-17', name: 'Gạch bông · giấy dó mực tàu', spec: { layout: 'tile', palette: 'sumi', font: 'playfair' } },
+  { id: 'm191-tropical-sage-tileblue-18', name: 'Lá nhiệt đới · gạch bông lam', spec: { layout: 'tropical', palette: 'tileblue', font: 'playfair' } },
+  { id: 'm191-st-retro-sunset-tileblue-19', name: 'Retro · gạch bông lam', spec: { layout: 'retro', palette: 'tileblue', font: 'bungee' } },
+  { id: 'm191-photo-sunset-mono-20', name: 'Ảnh · khung trắng đen', spec: { layout: 'photo', palette: 'mono', font: 'oswald' } },
+  { id: 'm191-st-tile-terra-sunset-21', name: 'Gạch bông · hoàng hôn', spec: { layout: 'tile', palette: 'sunset', font: 'playfair' } },
+  { id: 'm191-st-cute-terra-retro70-22', name: 'Dễ thương · retro 70s', spec: { layout: 'cute', palette: 'retro70', font: 'baloo' } },
+  { id: 'm191-brand-terracotta-mono-23', name: 'Logo lặp · trắng đen', spec: { layout: 'brand', palette: 'mono', font: 'oswald' } },
+  { id: 'm191-photo-sunset-sage-24', name: 'Ảnh · khung xanh xô thơm', spec: { layout: 'photo', palette: 'sage', font: 'oswald' } },
+  { id: 'm191-st-retro-sunset-sage-25', name: 'Retro · xanh xô thơm', spec: { layout: 'retro', palette: 'sage', font: 'bungee' } },
+  { id: 'm191-photo-sunset-retro70-26', name: 'Ảnh · khung retro 70s', spec: { layout: 'photo', palette: 'retro70', font: 'oswald' } },
+  { id: 'm191-photo-sunset-pastel-27', name: 'Ảnh · khung pastel bé', spec: { layout: 'photo', palette: 'pastel', font: 'oswald' } },
+  { id: 'm191-coffee-terracotta-candy-28', name: 'Cà phê · kẹo hồng', spec: { layout: 'coffee', palette: 'candy', font: 'oswald' } },
+  { id: 'm191-coffee-terracotta-retro70-29', name: 'Cà phê · retro 70s', spec: { layout: 'coffee', palette: 'retro70', font: 'oswald' } },
+  { id: 'm191-st-retro-sunset-mono-30', name: 'Retro · trắng đen', spec: { layout: 'retro', palette: 'mono', font: 'bungee' } },
+  { id: 'm191-tropical-sage-sumi-31', name: 'Lá nhiệt đới · giấy dó mực tàu', spec: { layout: 'tropical', palette: 'sumi', font: 'playfair' } },
+  { id: 'm191-st-retro-sunset-cream-32', name: 'Retro · kem ấm', spec: { layout: 'retro', palette: 'cream', font: 'bungee' } },
+  { id: 'm191-values-terracotta-sage-33', name: 'Giá trị cốt lõi · xanh xô thơm', spec: { layout: 'values', palette: 'sage', font: 'bvp' } },
+  { id: 'm191-brand-terracotta-tileblue-34', name: 'Logo lặp · gạch bông lam', spec: { layout: 'brand', palette: 'tileblue', font: 'oswald' } },
+  { id: 'm191-brand-terracotta-sage-35', name: 'Logo lặp · xanh xô thơm', spec: { layout: 'brand', palette: 'sage', font: 'oswald' } },
+  { id: 'm191-values-terracotta-cream-36', name: 'Giá trị cốt lõi · kem ấm', spec: { layout: 'values', palette: 'cream', font: 'bvp' } },
+  { id: 'm191-kids-sunset-sumi-37', name: 'Phòng bé · giấy dó mực tàu', spec: { layout: 'kids', palette: 'sumi', font: 'bvp' } },
+  { id: 'm191-st-retro-sunset-sumi-38', name: 'Retro · giấy dó mực tàu', spec: { layout: 'retro', palette: 'sumi', font: 'bungee' } },
+  { id: 'm191-tropical-sage-mono-39', name: 'Lá nhiệt đới · trắng đen', spec: { layout: 'tropical', palette: 'mono', font: 'playfair' } },
+  { id: 'm191-coffee-terracotta-tileblue-40', name: 'Cà phê · gạch bông lam', spec: { layout: 'coffee', palette: 'tileblue', font: 'oswald' } },
 ];
 
 export type WMData = Record<string, string>;
@@ -201,6 +272,10 @@ export const WM_SAMPLES: Record<WMLayout, WMData> = {
   mountain: { title: 'Đi để trở về', sub: 'Đà Lạt · Sa Pa · Hà Giang', small: 'Mây Homestay' },
   kids: { title: 'Thế giới của bé', sub: 'Gia Khánh' },
   brand: { title: 'AN KHANG', sub: 'Cà phê rang xay mỗi ngày', small: 'Hotline 0909 123 456 · @ankhang.coffee' },
+  enso: { title: 'Tĩnh tâm', sub: 'trà ngon · bạn hiền · lòng an', small: 'AN KHANG TRÀ QUÁN' },
+  tile: { title: 'Nhà mình', sub: 'gạch bông · nắng sớm · chuyện xưa', small: 'Gác Phố Homestay' },
+  retro: { title: 'Ngày đẹp trời', sub: 'nhạc xưa · cà phê đá · bạn bè', small: 'HẺM RETRO CAFÉ' },
+  cute: { title: 'Góc nhỏ của bé', sub: 'Bảo Ngọc', small: 'Lớp Mầm Hoa Hồng' },
   photo: { title: 'Gia đình nhỏ', sub: 'Quốc Bảo & Thu Hà · 2026', small: '' },
 };
 export const defaultWMData = (layout: WMLayout = 'tropical'): WMData => ({ eyebrow: '', title: '', sub: '', small: '', values: WM_SAMPLES.values.values, ...WM_SAMPLES[layout] });
@@ -825,6 +900,112 @@ function Photo({ W, H, p, f, data, photo, uid }: Ctx) {
 }
 
 // ---------- tranh tổng ----------
+// ---------- 4 phong cách: thư pháp ensō / gạch bông / retro cầu vồng / dễ thương ----------
+const E = WM_EXTRA;
+function Enso({ W, H, p, f, data, free }: Ctx) {
+  const wide = free.w > free.h * 1.25;
+  const R = wide ? Math.min(free.h * 0.32, free.w * 0.16) : Math.min(free.w * 0.32, free.h * 0.2);
+  const cx = wide ? free.x + free.w * 0.78 : free.x + free.w / 2, cy = wide ? free.y + free.h * 0.47 : free.y + free.h * 0.27;
+  const a0 = -1.2, a1 = a0 + 1.74 * Math.PI;
+  const pt = (a: number, r: number) => `${f1(cx + r * Math.cos(a))} ${f1(cy + r * Math.sin(a))}`;
+  const box = wide ? { x: free.x + free.w * 0.06, y: free.y + free.h * 0.16, w: free.w * 0.48, h: free.h * 0.62 } : { x: free.x + free.w * 0.08, y: free.y + free.h * 0.5, w: free.w * 0.84, h: free.h * 0.4 };
+  const sq = R * 0.26, sx = cx + R * 0.62, sy = cy + R * 0.72;
+  const s = Math.min(W, H);
+  const hills = [0, 1, 2].map((k) => {
+    const base = H * (0.86 + k * 0.05), amp = H * (0.07 - k * 0.015);
+    let d = `M${-E} ${f1(H + E)} L${-E} ${f1(base)}`;
+    for (let i = 0; i <= 12; i++) { const x = -E + ((W + 2 * E) * i) / 12; d += ` L${f1(x)} ${f1(base - amp * (0.5 + 0.5 * Math.sin(i * 1.7 + k * 2)))}`; }
+    return <path key={k} d={`${d} L${f1(W + E)} ${f1(H + E)}Z`} fill={p.ink} opacity={0.06 + k * 0.05} />;
+  });
+  return (
+    <g>
+      {hills}
+      <path d={`M${pt(a0, R)} A${f1(R)} ${f1(R)} 0 1 1 ${pt(a1, R)}`} fill="none" stroke={p.ink} strokeWidth={f1(R * 0.15)} strokeLinecap="round" />
+      <path d={`M${pt(a0 + 0.3, R * 1.06)} A${f1(R * 1.06)} ${f1(R * 1.06)} 0 1 1 ${pt(a1 - 0.25, R * 1.06)}`} fill="none" stroke={p.ink} strokeWidth={f1(R * 0.025)} strokeLinecap="round" opacity={0.45} />
+      <rect x={f1(sx)} y={f1(sy)} width={f1(sq)} height={f1(sq)} rx={f1(sq * 0.08)} fill={p.accent} />
+      <rect x={f1(sx + sq * 0.16)} y={f1(sy + sq * 0.16)} width={f1(sq * 0.68)} height={f1(sq * 0.68)} fill="none" stroke={p.bg} strokeWidth={f1(sq * 0.07)} />
+      <line x1={f1(box.x)} y1={f1(box.y - s * 0.01)} x2={f1(box.x + box.w * 0.22)} y2={f1(box.y - s * 0.01)} stroke={p.accent} strokeWidth={f1(s * 0.006)} strokeLinecap="round" />
+      <TextStack box={box} p={p} f={f} data={data} align={wide ? 'start' : 'middle'} titleMax={box.h * 0.5} ink={p.ink} subInk={p.sub} scriptSub={false} />
+    </g>
+  );
+}
+
+function Tile({ W, H, p, f, data, free, uid }: Ctx) {
+  const t = Math.min(W, H) * 0.14, h = t / 2;
+  const plate = { x: free.x + free.w * 0.17, y: free.y + free.h * 0.2, w: free.w * 0.66, h: free.h * 0.6 };
+  const bw = Math.min(plate.w, plate.h) * 0.03;
+  return (
+    <g>
+      <defs>
+        <pattern id={`${uid}-tile`} width={f1(t)} height={f1(t)} patternUnits="userSpaceOnUse" x={-E} y={-E}>
+          <rect width={f1(t)} height={f1(t)} fill={p.bg2} />
+          <path d={`M0 0H${f1(t)}V${f1(t)}H0Z M${f1(h)} ${f1(t * 0.12)} L${f1(t * 0.88)} ${f1(h)} L${f1(h)} ${f1(t * 0.88)} L${f1(t * 0.12)} ${f1(h)}Z`} fill={p.accent} fillRule="evenodd" opacity={0.9} />
+          {[[0, 0], [t, 0], [0, t], [t, t]].map(([x, y], i) => <circle key={i} cx={f1(x)} cy={f1(y)} r={f1(t * 0.2)} fill={p.accent2} />)}
+          <path d={`M${f1(h)} ${f1(t * 0.26)} L${f1(t * 0.74)} ${f1(h)} L${f1(h)} ${f1(t * 0.74)} L${f1(t * 0.26)} ${f1(h)}Z`} fill={p.accent3} />
+          <circle cx={f1(h)} cy={f1(h)} r={f1(t * 0.07)} fill={p.bg2} />
+        </pattern>
+      </defs>
+      <rect x={-E} y={-E} width={f1(W + 2 * E)} height={f1(H + 2 * E)} fill={`url(#${uid}-tile)`} />
+      <rect x={f1(plate.x - bw * 2)} y={f1(plate.y - bw * 2)} width={f1(plate.w + bw * 4)} height={f1(plate.h + bw * 4)} rx={f1(bw * 3)} fill={p.accent} />
+      <rect x={f1(plate.x)} y={f1(plate.y)} width={f1(plate.w)} height={f1(plate.h)} rx={f1(bw * 2)} fill={p.bg} />
+      <rect x={f1(plate.x + bw)} y={f1(plate.y + bw)} width={f1(plate.w - bw * 2)} height={f1(plate.h - bw * 2)} rx={f1(bw * 1.4)} fill="none" stroke={p.accent2} strokeWidth={f1(bw * 0.35)} />
+      <TextStack box={{ x: plate.x + plate.w * 0.1, y: plate.y + plate.h * 0.1, w: plate.w * 0.8, h: plate.h * 0.8 }} p={p} f={f} data={data} titleMax={plate.h * 0.32} ink={p.ink} subInk={p.accent3} />
+    </g>
+  );
+}
+
+function Retro({ W, H, p, f, data, free }: Ctx) {
+  const wide = free.w > free.h * 1.25;
+  const sh = H * 0.035;
+  const cols = [p.accent, p.accent3, p.accent2, p.ink === '#F2EDE3' ? p.sub : p.ink];
+  const R = wide ? Math.min(free.w * 0.2, (H - sh * 3) * 0.62) : Math.min(free.w * 0.4, free.h * 0.34);
+  const cx = wide ? free.x + free.w * 0.78 : free.x + free.w / 2, cy = H - sh * 3;
+  const bw = R * 0.15;
+  const arcs = cols.map((c, k) => { const r = R - k * bw * 1.05 - bw / 2; return <path key={k} d={`M${f1(cx - r)} ${f1(cy)} A${f1(r)} ${f1(r)} 0 0 1 ${f1(cx + r)} ${f1(cy)}`} fill="none" stroke={c} strokeWidth={f1(bw)} />; });
+  const box = wide ? { x: free.x + free.w * 0.06, y: free.y + free.h * 0.12, w: free.w * 0.46, h: Math.min(free.h * 0.62, cy - free.y - free.h * 0.16) } : { x: free.x + free.w * 0.08, y: free.y + free.h * 0.08, w: free.w * 0.84, h: Math.max(free.h * 0.3, cy - R - free.y - free.h * 0.14) };
+  return (
+    <g>
+      {[0, 1, 2].map((k) => <rect key={k} x={-E} y={f1(H - sh * (3 - k))} width={f1(W + 2 * E)} height={f1(k === 2 ? sh + E : sh)} fill={cols[k]} />)}
+      {arcs}
+      <circle cx={f1(cx)} cy={f1(cy)} r={f1(Math.max(0, R - 4 * bw * 1.05 - bw * 0.2))} fill={p.accent3} opacity={0.85} />
+      <TextStack box={box} p={p} f={f} data={data} align={wide ? 'start' : 'middle'} titleMax={box.h * 0.36} ink={p.ink} subInk={p.accent} scriptSub={false} upper />
+    </g>
+  );
+}
+
+function heartD(x: number, y: number, s: number) {
+  return `M${f1(x)} ${f1(y + s * 0.35)} C${f1(x - s * 1.1)} ${f1(y - s * 0.35)} ${f1(x - s * 0.45)} ${f1(y - s)} ${f1(x)} ${f1(y - s * 0.4)} C${f1(x + s * 0.45)} ${f1(y - s)} ${f1(x + s * 1.1)} ${f1(y - s * 0.35)} ${f1(x)} ${f1(y + s * 0.35)}Z`;
+}
+function Cute({ W, H, p, f, data, free }: Ctx) {
+  const r = rng(29);
+  const s = Math.min(W, H);
+  const sr = s * 0.035, yb = s * 0.03;
+  let d = `M${-E} ${-E} L${-E} ${f1(yb)}`;
+  const n = Math.ceil((W + 2 * E) / (sr * 2));
+  for (let i = 0; i < n; i++) d += ` a${f1(sr)} ${f1(sr)} 0 0 0 ${f1(sr * 2)} 0`;
+  d += ` L${f1(-E + n * sr * 2)} ${-E}Z`;
+  const plate = { x: free.x + free.w * 0.2, y: Math.max(free.y, yb + sr * 1.5) + free.h * 0.18, w: free.w * 0.6, h: free.h * 0.52 };
+  const deco: ReactNode[] = [];
+  const cell = s * 0.16;
+  for (let gy = yb + sr * 2.2; gy < H - cell * 0.3; gy += cell) for (let gx = cell * 0.4; gx < W; gx += cell) {
+    const x = gx + (r() - 0.5) * cell * 0.5, y = gy + (r() - 0.5) * cell * 0.5, z = s * (0.018 + r() * 0.02);
+    if (x > plate.x - z * 2 && x < plate.x + plate.w + z * 2 && y > plate.y - z * 2 && y < plate.y + plate.h + z * 2) continue;
+    const k = Math.floor(r() * 3), c = [p.accent, p.accent2, p.accent3][Math.floor(r() * 3)];
+    deco.push(k === 0 ? <path key={deco.length} d={heartD(x, y, z)} fill={c} /> : k === 1 ? <circle key={deco.length} cx={f1(x)} cy={f1(y)} r={f1(z * 0.45)} fill={c} /> : <path key={deco.length} d={`M${f1(x)} ${f1(y - z * 0.7)} Q${f1(x)} ${f1(y)} ${f1(x + z * 0.7)} ${f1(y)} Q${f1(x)} ${f1(y)} ${f1(x)} ${f1(y + z * 0.7)} Q${f1(x)} ${f1(y)} ${f1(x - z * 0.7)} ${f1(y)} Q${f1(x)} ${f1(y)} ${f1(x)} ${f1(y - z * 0.7)}Z`} fill={c} />);
+  }
+  const rr = Math.min(plate.w, plate.h) * 0.22;
+  return (
+    <g>
+      <path d={d} fill={p.accent} />
+      {deco}
+      <rect x={f1(plate.x + s * 0.012)} y={f1(plate.y + s * 0.014)} width={f1(plate.w)} height={f1(plate.h)} rx={f1(rr)} fill={p.accent} opacity={0.35} />
+      <rect x={f1(plate.x)} y={f1(plate.y)} width={f1(plate.w)} height={f1(plate.h)} rx={f1(rr)} fill="#FFFFFF" />
+      <path d={heartD(plate.x + plate.w / 2, plate.y, Math.min(plate.w, plate.h) * 0.07)} fill={p.accent} />
+      <TextStack box={{ x: plate.x + plate.w * 0.1, y: plate.y + plate.h * 0.14, w: plate.w * 0.8, h: plate.h * 0.76 }} p={p} f={f} data={data} titleMax={plate.h * 0.3} ink={p.ink} subInk={p.accent} scriptSub={false} />
+    </g>
+  );
+}
+
 interface Ctx { W: number; H: number; p: WMPalette; f: WMFont; data: WMData; free: Rect; photo?: WMPhoto | null; logo?: string; uid: string }
 
 export type WMMode = 'view' | 'tex' | 'thumb';
@@ -846,6 +1027,10 @@ export function MuralArt({ spec, data, photo, logo, uid }: { spec: WMSpec; data:
     case 'mountain': body = <Mountain {...ctx} />; break;
     case 'kids': body = <Kids {...ctx} />; break;
     case 'brand': body = <Brand {...ctx} />; break;
+    case 'enso': body = <Enso {...ctx} />; break;
+    case 'tile': body = <Tile {...ctx} />; break;
+    case 'retro': body = <Retro {...ctx} />; break;
+    case 'cute': body = <Cute {...ctx} />; break;
     default: body = <Photo {...ctx} />;
   }
   return (

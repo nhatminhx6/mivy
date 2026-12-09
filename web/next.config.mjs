@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  // NEXT_DIST_DIR: chạy thêm 1 dev server song song (verify) mà không đè cache .next của server chính
+  // NEXT_DIST_DIR: chạy song song nhiều dev/build server (verify, audit file in, Lighthouse) mà không đè .next của server chính
   distDir: process.env.NEXT_DIST_DIR || '.next',
   // /v1/tryon chờ AI tạo ảnh 30–60s (có khi xếp hàng) → nới thời gian chờ của proxy
   experimental: { proxyTimeout: 400_000 },
@@ -27,7 +27,7 @@ const nextConfig = {
   },
   async rewrites() {
     const destination = process.env.NODE_ENV === 'development'
-      ? 'http://127.0.0.1:8019/v1/:path*'
+      ? process.env.API_DEV_URL || 'http://127.0.0.1:8019/v1/:path*'
       : process.env.API_URL || 'http://127.0.0.1:8000/v1/:path*';
     return [
       {

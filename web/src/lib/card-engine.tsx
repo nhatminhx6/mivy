@@ -6,10 +6,12 @@ import { Fragment, useEffect, useId, useState, type ReactNode } from 'react';
 import { lunarLine } from './lunar';
 
 // ---------- loại thiệp, khổ ----------
-export type CardKind = 'wedding' | 'birthday';
+export type CardKind = 'wedding' | 'birthday' | 'baby' | 'home';
 export const CARD_KINDS: { id: CardKind; name: string }[] = [
   { id: 'wedding', name: 'Thiệp cưới' },
   { id: 'birthday', name: 'Sinh nhật' },
+  { id: 'baby', name: 'Đầy tháng · Thôi nôi' },
+  { id: 'home', name: 'Tân gia' },
 ];
 
 export interface CardSize { id: string; name: string; wMm: number; hMm: number }
@@ -105,7 +107,22 @@ export const BIRTHDAY_PALETTES: CardPalette[] = [
   { id: 'navy', name: 'Navy ánh kim', bg: '#142039', panel: '#0E182D', ink: '#F5ECDD', accent: '#E3B55A', soft: '#C4BDB0', band: '#0E182D', bandInk: '#E3B55A', dark: true, extra: ['#E3B55A', '#F5ECDD', '#6F9BD6', '#C98B9A'] },
   { id: 'noir', name: 'Đen vàng', bg: '#121212', panel: '#1C1C1C', ink: '#F3E8D2', accent: '#D4AF37', soft: '#B8AD96', band: '#1C1C1C', bandInk: '#D4AF37', dark: true, extra: ['#D4AF37', '#F3E8D2', '#8F7B4A', '#C2A15A'] },
 ];
-export const palettesFor = (k: CardKind) => (k === 'wedding' ? WEDDING_PALETTES : BIRTHDAY_PALETTES);
+export const BABY_PALETTES: CardPalette[] = [
+  { id: 'cloud', name: 'Xanh mây', bg: '#EEF5FC', panel: '#D3E6F8', ink: '#1E3557', accent: '#4F86C6', soft: '#5D7391', band: '#4F86C6', bandInk: '#FFFFFF', extra: ['#A9CBEE', '#FFD27A', '#F6B5C8'] },
+  { id: 'rose', name: 'Hồng sữa', bg: '#FFF3F5', panel: '#FBD9E0', ink: '#5A2A3A', accent: '#D9668A', soft: '#8D6672', band: '#D9668A', bandInk: '#FFFFFF', extra: ['#F7B9CB', '#FFD98A', '#BFD8F2'] },
+  { id: 'butter', name: 'Vàng bơ', bg: '#FFF9E8', panel: '#FCEBB6', ink: '#4A3410', accent: '#D99412', soft: '#7C6640', band: '#E3A21A', bandInk: '#FFFFFF', extra: ['#FFD56B', '#F7A88B', '#9CC7EE'] },
+  { id: 'lilac', name: 'Tím lilac', bg: '#F5F1FC', panel: '#E3D9F5', ink: '#33264F', accent: '#8C6CC9', soft: '#6C6283', band: '#8C6CC9', bandInk: '#FFFFFF', extra: ['#C9B6EC', '#FFD27A', '#F6B5C8'] },
+  { id: 'red', name: 'Đỏ son', bg: '#A51E24', panel: '#861419', ink: '#FFF1D2', accent: '#F0C66E', soft: '#F6D9A2', band: '#861419', bandInk: '#F0C66E', dark: true, extra: ['#D2443F', '#F0C66E', '#FBE2A8'] },
+];
+export const HOME_PALETTES: CardPalette[] = [
+  { id: 'red', name: 'Đỏ vàng', bg: '#9E1B22', panel: '#7F1218', ink: '#FFF0D0', accent: '#EBC06A', soft: '#F4D7A0', band: '#7F1218', bandInk: '#EBC06A', dark: true, extra: ['#C8343A', '#EBC06A', '#FBE2A8'] },
+  { id: 'wood', name: 'Gỗ ấm', bg: '#F7F0E6', panel: '#E8D7BF', ink: '#3A2A1C', accent: '#A0673A', soft: '#7A6450', band: '#6B4A2E', bandInk: '#F7F0E6', extra: ['#D9B48C', '#C68B59', '#EFE0C8'] },
+  { id: 'navy', name: 'Navy vàng', bg: '#1C2A44', panel: '#142036', ink: '#F3EBDD', accent: '#D2A85A', soft: '#C3BBAE', band: '#142036', bandInk: '#D2A85A', dark: true, extra: ['#34466A', '#D2A85A', '#EAD7AF'] },
+  { id: 'terra', name: 'Đất nung', bg: '#FBF2EC', panel: '#F1D6C6', ink: '#43231A', accent: '#BC5A38', soft: '#8A6152', band: '#BC5A38', bandInk: '#FFFFFF', extra: ['#E9A486', '#F2C9A0', '#D98163'] },
+  { id: 'sky', name: 'Trời trong', bg: '#F1F6FA', panel: '#D7E5F0', ink: '#1F3446', accent: '#3C78A8', soft: '#5C7184', band: '#3C78A8', bandInk: '#FFFFFF', extra: ['#A9C7E0', '#F2C46D', '#E9A48C'] },
+];
+const PALETTES_OF: Record<CardKind, CardPalette[]> = { wedding: WEDDING_PALETTES, birthday: BIRTHDAY_PALETTES, baby: BABY_PALETTES, home: HOME_PALETTES };
+export const palettesFor = (k: CardKind) => PALETTES_OF[k] || WEDDING_PALETTES;
 export const paletteFor = (k: CardKind, id: string) => palettesFor(k).find((p) => p.id === id) || palettesFor(k)[0];
 
 // ---------- bố cục + mẫu ----------
@@ -132,6 +149,8 @@ export const CARD_LAYOUTS: CardLayout[] = [
   { id: 'cute', kind: 'wedding', name: 'Tim đôi dễ thương' },
   { id: 'boho', kind: 'wedding', name: 'Boho cầu vồng' },
   { id: 'vintage', kind: 'wedding', name: 'Tem thư vintage' },
+  { id: 'lotus', kind: 'wedding', name: 'Sen vàng' },
+  { id: 'modern', kind: 'wedding', name: 'Hiện đại số lớn' },
   { id: 'balloons', kind: 'birthday', name: 'Bóng bay' },
   { id: 'confetti', kind: 'birthday', name: 'Pháo giấy' },
   { id: 'cake', kind: 'birthday', name: 'Bánh kem 3D' },
@@ -147,22 +166,31 @@ export const CARD_LAYOUTS: CardLayout[] = [
   { id: 'bdPixel', kind: 'birthday', name: 'Game 8-bit' },
   { id: 'bdGarden', kind: 'birthday', name: 'Picnic vườn hoa' },
   { id: 'bdBoho', kind: 'birthday', name: 'Boho cầu vồng' },
+  { id: 'bd-number', kind: 'birthday', name: 'Số tuổi lớn' },
+  { id: 'bb-clouds', kind: 'baby', name: 'Mây và sao' },
+  { id: 'bb-teddy', kind: 'baby', name: 'Gấu bông' },
+  { id: 'bb-red', kind: 'baby', name: 'Thôi nôi đỏ vàng' },
+  { id: 'bb-number', kind: 'baby', name: 'Số lớn hiện đại' },
+  { id: 'hm-house', kind: 'home', name: 'Mái nhà' },
+  { id: 'hm-red', kind: 'home', name: 'Đèn lồng đỏ vàng' },
+  { id: 'hm-key', kind: 'home', name: 'Chìa khoá' },
+  { id: 'hm-window', kind: 'home', name: 'Ô cửa sổ' },
 ];
 
 // phong cách thiệp cưới (lọc mẫu) — khác nhau về chất liệu, font, bố cục chứ không chỉ màu
 export const WEDDING_STYLES: { id: string; name: string; layouts: string[] }[] = [
   { id: 'codien', name: 'Cổ điển', layouts: ['frame', 'floral', 'arch', 'band', 'wreath', 'botanical', 'calendar', 'wash', 'deco'] },
-  { id: 'truyenthong', name: 'Truyền thống Việt', layouts: ['hy', 'thuphap', 'gachbong'] },
-  { id: 'hiendai', name: 'Hiện đại', layouts: ['minimal', 'editorial'] },
+  { id: 'truyenthong', name: 'Truyền thống Việt', layouts: ['hy', 'thuphap', 'gachbong', 'lotus'] },
+  { id: 'hiendai', name: 'Hiện đại', layouts: ['minimal', 'editorial', 'modern'] },
   { id: 'dethuong', name: 'Dễ thương', layouts: ['cute'] },
   { id: 'boho', name: 'Boho · vintage', layouts: ['boho', 'vintage', 'polaroid'] },
-  { id: 'anh', name: 'Có ảnh', layouts: ['photoCircle', 'photoArch', 'photoFree'] },
+  { id: 'anh', name: 'Có hình đôi', layouts: ['photoCircle', 'photoArch', 'photoFree', 'polaroid'] },
 ];
 export const BIRTHDAY_STYLES: { id: string; name: string; layouts: string[] }[] = [
   { id: 'vui', name: 'Vui nhộn', layouts: ['balloons', 'confetti', 'party', 'cake'] },
   { id: 'be', name: 'Bé yêu', layouts: ['kid', 'bdPixel'] },
   { id: 'sang', name: 'Sang trọng', layouts: ['gold', 'tho'] },
-  { id: 'hiendai', name: 'Hiện đại', layouts: ['bdMinimal', 'neon'] },
+  { id: 'hiendai', name: 'Hiện đại', layouts: ['bdMinimal', 'neon', 'bd-number'] },
   { id: 'retro', name: 'Retro · boho', layouts: ['retro', 'bdBoho', 'bdGarden'] },
   { id: 'anh', name: 'Có ảnh', layouts: ['bdPhoto', 'bdPolaroid'] },
 ];
@@ -172,7 +200,19 @@ export interface CardSpec { kind: CardKind; layout: string; palette: string; fon
 export const COUPLE_ART: { id: string; name: string }[] = [
   // gen bằng back-end/scripts/gen_couple_art.py (HF Space Z-Image) → cutout_white_bg.py → public/illustrations/couple
   { id: 'watercolor', name: 'Màu nước' }, { id: 'aodai', name: 'Áo dài' }, { id: 'lineart', name: 'Nét mảnh' },
+  { id: 'forehead', name: 'Hôn trán' }, { id: 'umbrella', name: 'Ô hoa anh đào' }, { id: 'carry', name: 'Bế cô dâu' },
+  { id: 'floral', name: 'Vòm hoa hồng' }, { id: 'chibi', name: 'Chibi' }, { id: 'silhouette', name: 'Bóng đen' },
+  { id: 'twirl', name: 'Xoay váy' }, { id: 'aodaipastel', name: 'Áo dài pastel' },
 ];
+// mỗi mẫu thiệp có ảnh mang 1 hình riêng (theo thứ tự PICKS của bố cục) — khách vẫn đổi được
+const ART_PICKS: Record<string, string[]> = {
+  photoCircle: ['forehead', 'watercolor', 'umbrella', 'carry'],
+  photoArch: ['floral', 'chibi', 'aodai', 'lineart'],
+  photoFree: ['silhouette', 'umbrella', 'aodai', 'forehead'],
+  polaroid: ['watercolor', 'chibi', 'floral', 'carry'],
+};
+/** bố cục nhiều ảnh: số ô ảnh (ô 1 = data.photo, ô 2 = photo2, ô 3 = photo3) */
+export const MULTI_PHOTO: Record<string, number> = {}; // bỏ thiệp nhét nhiều hình: mỗi thiệp 1 hình
 export const coupleArt = (id: string) => `/illustrations/couple/${id}.png`;
 export const CARD_PHOTO_LAYOUTS = new Set(['photoCircle', 'photoArch', 'photoFree', 'polaroid', 'bdPhoto', 'bdPolaroid']);
 // hình mẫu cho thiệp sinh nhật (khi khách chưa tải ảnh): hình 3D có sẵn
@@ -187,7 +227,29 @@ const photoOf = (d: CardData, k: CardKind = 'wedding') => d.photo || artSrc(k, d
 const artShadow = (id: string, u: number) => (
   <filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy={u * 0.25} stdDeviation={u * 0.7} floodColor="#3A2A28" floodOpacity="0.28" /></filter>
 );
-export interface CardTemplate { id: string; name: string; spec: Omit<CardSpec, 'size'> }
+/** ô ảnh thứ k: ảnh khách (photo, photo2, photo3) hoặc hình mẫu xoay vòng từ hình đang chọn */
+const slotSrc = (d: CardData, k: number): { href: string; own: boolean } => {
+  const own = k === 0 ? d.photo : d[`photo${k + 1}`];
+  if (own) return { href: own, own: true };
+  const L = COUPLE_ART, i0 = Math.max(0, L.findIndex((a) => a.id === d.art));
+  return { href: coupleArt(L[(i0 + k * 3) % L.length].id), own: false };
+};
+/** vẽ 1 ô ảnh trong khung (shape = hình cắt: rect bo / tròn) */
+function PhotoSlot({ c, k, x, y, w, h, shape, id }: { c: Ctx; k: number; x: number; y: number; w: number; h: number; shape: ReactNode; id: string }) {
+  const s = slotSrc(c.d, k), u = c.u;
+  return (
+    <g>
+      <defs><clipPath id={id}>{shape}</clipPath>{artShadow(`${id}-sh`, u)}</defs>
+      <g clipPath={`url(#${id})`}>
+        <rect x={x} y={y} width={w} height={h} fill={c.pal.panel} />
+        {s.own
+          ? <image href={s.href} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid slice" data-card-photo="1" />
+          : <image href={s.href} x={x + w * 0.06} y={y + h * 0.08} width={w * 0.88} height={h * 0.92} preserveAspectRatio="xMidYMax meet" filter={`url(#${id}-sh)`} data-card-photo="1" />}
+      </g>
+    </g>
+  );
+}
+export interface CardTemplate { id: string; name: string; spec: Omit<CardSpec, 'size'>; art?: string }
 
 // Mẫu gợi ý = bố cục × phối màu/font đẹp nhất. User đổi tiếp màu, font, khổ → hàng trăm biến thể.
 const PICKS: Record<string, [string, string][]> = {
@@ -228,11 +290,70 @@ const PICKS: Record<string, [string, string][]> = {
   bdBoho: [['peach', 'allura'], ['coral', 'greatvibes'], ['sun', 'alexbrush']],
   bdPolaroid: [['peach', 'dancing'], ['coral', 'lobster'], ['sky', 'dancing'], ['noir', 'greatvibes']],
 };
-export const CARD_TEMPLATES: CardTemplate[] = CARD_LAYOUTS.flatMap((l) => (PICKS[l.id] || []).map(([palette, font]) => ({
+const PICK_TEMPLATES: CardTemplate[] = CARD_LAYOUTS.flatMap((l) => (PICKS[l.id] || []).map(([palette, font], i) => ({
   id: `${l.id}-${palette}-${font}`,
-  name: `${l.name} · ${paletteFor(l.kind, palette).name}`,
+  name: ART_PICKS[l.id]?.[i] ? `${COUPLE_ART.find((a) => a.id === ART_PICKS[l.id][i])?.name} · ${l.name} · ${paletteFor(l.kind, palette).name}` : `${l.name} · ${paletteFor(l.kind, palette).name}`,
   spec: { kind: l.kind, layout: l.id, palette, font },
+  ...(ART_PICKS[l.id]?.[i] ? { art: ART_PICKS[l.id][i] } : {}),
 })));
+// mẫu đặt tên riêng cho bố cục mới (sen vàng, số lớn, thiệp em bé, tân gia)
+// mỗi loại hình cô dâu chú rể có mẫu riêng ở mọi bố cục có ảnh (mỗi thiệp CHỈ 1 hình)
+const ART_PAL: Record<string, [string, string]> = {
+  watercolor: ['blush', 'greatvibes'], aodai: ['red', 'greatvibes'], lineart: ['ivory', 'allura'], forehead: ['champagne', 'alexbrush'],
+  umbrella: ['lavender', 'greatvibes'], carry: ['dusty', 'allura'], floral: ['blush', 'alexbrush'], chibi: ['sage', 'greatvibes'], silhouette: ['champagne', 'greatvibes'],
+  twirl: ['champagne', 'allura'], aodaipastel: ['blush', 'greatvibes'],
+};
+const ART_TEMPLATES: CardTemplate[] = (['photoCircle', 'photoArch', 'photoFree', 'polaroid'] as const).flatMap((lid) => {
+  const l = CARD_LAYOUTS.find((x) => x.id === lid)!;
+  return COUPLE_ART.filter((a) => !ART_PICKS[lid].includes(a.id)).map((a) => {
+    const [palette, font] = ART_PAL[a.id];
+    return { id: `art-${lid}-${a.id}`, name: `${a.name} · ${l.name} · ${paletteFor('wedding', palette).name}`, spec: { kind: 'wedding' as CardKind, layout: lid, palette, font }, art: a.id };
+  });
+});
+export const CARD_TEMPLATES: CardTemplate[] = [
+  ...PICK_TEMPLATES,
+  ...ART_TEMPLATES,
+  { id: 'lotus-red-greatvibes', name: 'Sen vàng đỏ son', spec: { kind: 'wedding', layout: 'lotus', palette: 'red', font: 'greatvibes' } },
+  { id: 'lotus-navy-alexbrush', name: 'Sen vàng navy', spec: { kind: 'wedding', layout: 'lotus', palette: 'navy', font: 'alexbrush' } },
+  { id: 'lotus-ivory-cormorant', name: 'Sen vàng ngà vàng', spec: { kind: 'wedding', layout: 'lotus', palette: 'ivory', font: 'cormorant' } },
+  { id: 'modern-ivory-montserrat', name: 'Hiện đại số lớn ngà vàng', spec: { kind: 'wedding', layout: 'modern', palette: 'ivory', font: 'montserrat' } },
+  { id: 'modern-noir-playfair', name: 'Hiện đại số lớn đen ánh kim', spec: { kind: 'wedding', layout: 'modern', palette: 'noir', font: 'playfair' } },
+  { id: 'modern-dusty-montserrat', name: 'Hiện đại số lớn xanh khói', spec: { kind: 'wedding', layout: 'modern', palette: 'dusty', font: 'montserrat' } },
+  { id: 'bd-number-coral-montserrat', name: 'Số tuổi lớn cam san hô', spec: { kind: 'birthday', layout: 'bd-number', palette: 'coral', font: 'montserrat' } },
+  { id: 'bd-number-grape-baloo', name: 'Số tuổi lớn tím mộng', spec: { kind: 'birthday', layout: 'bd-number', palette: 'grape', font: 'baloo' } },
+  { id: 'bd-number-noir-playfair', name: 'Số tuổi lớn đen vàng', spec: { kind: 'birthday', layout: 'bd-number', palette: 'noir', font: 'playfair' } },
+  { id: 'bb-clouds-cloud-dancing', name: 'Mây và sao xanh mây', spec: { kind: 'baby', layout: 'bb-clouds', palette: 'cloud', font: 'dancing' } },
+  { id: 'bb-clouds-rose-dancing', name: 'Mây và sao hồng sữa', spec: { kind: 'baby', layout: 'bb-clouds', palette: 'rose', font: 'dancing' } },
+  { id: 'bb-clouds-lilac-baloo', name: 'Mây và sao tím lilac', spec: { kind: 'baby', layout: 'bb-clouds', palette: 'lilac', font: 'baloo' } },
+  { id: 'bb-teddy-butter-baloo', name: 'Gấu bông vàng bơ', spec: { kind: 'baby', layout: 'bb-teddy', palette: 'butter', font: 'baloo' } },
+  { id: 'bb-teddy-cloud-lobster', name: 'Gấu bông xanh mây', spec: { kind: 'baby', layout: 'bb-teddy', palette: 'cloud', font: 'lobster' } },
+  { id: 'bb-teddy-rose-baloo', name: 'Gấu bông hồng sữa', spec: { kind: 'baby', layout: 'bb-teddy', palette: 'rose', font: 'baloo' } },
+  { id: 'bb-red-red-playfair', name: 'Thôi nôi đỏ vàng', spec: { kind: 'baby', layout: 'bb-red', palette: 'red', font: 'playfair' } },
+  { id: 'bb-red-red-greatvibes', name: 'Thôi nôi đỏ vàng thư pháp', spec: { kind: 'baby', layout: 'bb-red', palette: 'red', font: 'greatvibes' } },
+  { id: 'bb-red-butter-cormorant', name: 'Thôi nôi vàng bơ cổ điển', spec: { kind: 'baby', layout: 'bb-red', palette: 'butter', font: 'cormorant' } },
+  { id: 'bb-number-cloud-montserrat', name: 'Số lớn hiện đại xanh mây', spec: { kind: 'baby', layout: 'bb-number', palette: 'cloud', font: 'montserrat' } },
+  { id: 'bb-number-rose-playfair', name: 'Số lớn hiện đại hồng sữa', spec: { kind: 'baby', layout: 'bb-number', palette: 'rose', font: 'playfair' } },
+  { id: 'bb-number-butter-baloo', name: 'Số lớn hiện đại vàng bơ', spec: { kind: 'baby', layout: 'bb-number', palette: 'butter', font: 'baloo' } },
+  { id: 'hm-house-wood-greatvibes', name: 'Mái nhà gỗ ấm', spec: { kind: 'home', layout: 'hm-house', palette: 'wood', font: 'greatvibes' } },
+  { id: 'hm-house-terra-playfair', name: 'Mái nhà đất nung', spec: { kind: 'home', layout: 'hm-house', palette: 'terra', font: 'playfair' } },
+  { id: 'hm-house-navy-alexbrush', name: 'Mái nhà navy vàng', spec: { kind: 'home', layout: 'hm-house', palette: 'navy', font: 'alexbrush' } },
+  { id: 'hm-red-red-playfair', name: 'Tân gia đèn lồng đỏ vàng', spec: { kind: 'home', layout: 'hm-red', palette: 'red', font: 'playfair' } },
+  { id: 'hm-red-red-greatvibes', name: 'Tân gia đèn lồng thư pháp', spec: { kind: 'home', layout: 'hm-red', palette: 'red', font: 'greatvibes' } },
+  { id: 'hm-red-navy-cormorant', name: 'Tân gia đèn lồng navy', spec: { kind: 'home', layout: 'hm-red', palette: 'navy', font: 'cormorant' } },
+  { id: 'hm-key-terra-montserrat', name: 'Chìa khoá đất nung', spec: { kind: 'home', layout: 'hm-key', palette: 'terra', font: 'montserrat' } },
+  { id: 'hm-key-sky-montserrat', name: 'Chìa khoá xanh trời', spec: { kind: 'home', layout: 'hm-key', palette: 'sky', font: 'montserrat' } },
+  { id: 'hm-key-wood-playfair', name: 'Chìa khoá gỗ ấm', spec: { kind: 'home', layout: 'hm-key', palette: 'wood', font: 'playfair' } },
+  { id: 'hm-window-sky-dancing', name: 'Ô cửa sổ xanh trời', spec: { kind: 'home', layout: 'hm-window', palette: 'sky', font: 'dancing' } },
+  { id: 'hm-window-wood-cormorant', name: 'Ô cửa sổ gỗ ấm', spec: { kind: 'home', layout: 'hm-window', palette: 'wood', font: 'cormorant' } },
+  { id: 'hm-window-terra-alexbrush', name: 'Ô cửa sổ đất nung', spec: { kind: 'home', layout: 'hm-window', palette: 'terra', font: 'alexbrush' } },
+];
+// mẫu mở đầu của từng loại thiệp (trang studio + ?kind=)
+export const CARD_FIRST: Record<CardKind, CardSpec> = {
+  wedding: { kind: 'wedding', layout: 'frame', palette: 'ivory', font: 'greatvibes', size: '12x17' },
+  birthday: { kind: 'birthday', layout: 'balloons', palette: 'pink', font: 'lobster', size: '10x15' },
+  baby: { kind: 'baby', layout: 'bb-clouds', palette: 'cloud', font: 'dancing', size: '10x15' },
+  home: { kind: 'home', layout: 'hm-house', palette: 'wood', font: 'greatvibes', size: '12x17' },
+};
 
 // ---------- nội dung ----------
 export type CardData = Record<string, string>;
@@ -261,6 +382,29 @@ export const CARD_FIELDS: Record<CardKind, CardField[]> = {
     { key: 'address', label: 'Địa chỉ', ph: '45 Tân Kỳ Tân Quý, Q. Tân Phú' },
     { key: 'contact', label: 'Liên hệ / xác nhận', ph: 'Xác nhận: 0909 123 456' },
   ],
+  baby: [
+    { key: 'title', label: 'Tên tiệc', ph: 'Thôi Nôi / Đầy Tháng' },
+    { key: 'sub', label: 'Dòng nhỏ (số tuổi/tháng)', ph: 'Mừng bé tròn 1 tuổi', hint: 'Số trong dòng này hiện thành số lớn ở mẫu "Số lớn"' },
+    { key: 'name', label: 'Tên bé', ph: 'Bé Gia Khánh', half: true },
+    { key: 'parents', label: 'Bố mẹ', ph: 'Bố Quốc Bảo & Mẹ Thu Hà', half: true },
+    { key: 'message', label: 'Lời mời', type: 'multiline', ph: 'Trân trọng kính mời…' },
+    { key: 'date', label: 'Ngày', type: 'date', half: true },
+    { key: 'time', label: 'Giờ', type: 'time', half: true },
+    { key: 'venue', label: 'Địa điểm', ph: 'Nhà hàng Hoa Sen' },
+    { key: 'address', label: 'Địa chỉ', ph: '45 Tân Kỳ Tân Quý, Q. Tân Phú' },
+    { key: 'contact', label: 'Liên hệ / xác nhận', ph: 'Xác nhận: 0909 123 456' },
+  ],
+  home: [
+    { key: 'invite', label: 'Dòng kính mời', ph: 'Trân trọng kính mời quý khách đến dự tiệc mừng' },
+    { key: 'title', label: 'Tên tiệc', ph: 'Tân Gia' },
+    { key: 'name', label: 'Gia chủ', ph: 'Gia đình Quốc Bảo – Thu Hà' },
+    { key: 'date', label: 'Ngày', type: 'date', half: true },
+    { key: 'time', label: 'Giờ', type: 'time', half: true },
+    { key: 'venue', label: 'Nơi tổ chức', ph: 'Tại tư gia' },
+    { key: 'address', label: 'Địa chỉ nhà mới', ph: '18 Đường số 7, KDC Him Lam, Q.7' },
+    { key: 'message', label: 'Lời nhắn', type: 'multiline', ph: 'Sự hiện diện của quý khách là niềm vinh hạnh…' },
+    { key: 'contact', label: 'Liên hệ / xác nhận', ph: 'Xác nhận: 0909 123 456' },
+  ],
 };
 export function defaultCardData(kind: CardKind): CardData {
   if (kind === 'wedding') return {
@@ -269,12 +413,29 @@ export function defaultCardData(kind: CardKind): CardData {
     address: '123 Lũy Bán Bích, P. Tân Thới Hòa, Q. Tân Phú, TP.HCM',
     groomFamily: 'Ông Nguyễn Văn An\nBà Trần Thị Bình', brideFamily: 'Ông Lê Văn Cường\nBà Phạm Thị Dung',
   };
+  if (kind === 'baby') return {
+    title: 'Thôi Nôi', sub: 'Mừng bé tròn 1 tuổi', name: 'Bé Gia Khánh', parents: 'Bố Quốc Bảo & Mẹ Thu Hà',
+    message: 'Trân trọng kính mời cô chú, anh chị đến chung vui cùng gia đình',
+    date: '2026-12-27', time: '11:00', venue: 'Nhà hàng Hoa Sen', address: '45 Tân Kỳ Tân Quý, Q. Tân Phú, TP.HCM',
+    contact: 'Xác nhận tham dự: 0909 123 456',
+  };
+  if (kind === 'home') return {
+    invite: 'Trân trọng kính mời quý khách đến dự tiệc mừng', title: 'Tân Gia', name: 'Gia đình Quốc Bảo – Thu Hà',
+    date: '2027-01-10', time: '17:30', venue: 'Tại tư gia', address: '18 Đường số 7, KDC Him Lam, P. Tân Hưng, Q.7, TP.HCM',
+    message: 'Sự hiện diện của quý khách là niềm vinh hạnh cho gia đình chúng tôi',
+    contact: 'Xác nhận tham dự: 0909 123 456',
+  };
   return {
     title: 'Happy Birthday', name: 'Bảo Anh', age: '6', message: 'Mời bạn đến chung vui tiệc sinh nhật của bé',
     date: '2026-12-12', time: '17:30', venue: 'Nhà hàng Hoa Sen', address: '45 Tân Kỳ Tân Quý, Q. Tân Phú, TP.HCM',
     contact: 'Xác nhận tham dự: 0909 123 456',
   };
 }
+
+// tên file tải về + tên hiển thị theo loại thiệp
+const SLUG_PREFIX: Record<CardKind, string> = { wedding: 'thiep-cuoi', birthday: 'thiep-sinh-nhat', baby: 'thiep-thoi-noi', home: 'thiep-tan-gia' };
+export const cardSlugBase = (kind: CardKind, d: CardData) =>
+  kind === 'wedding' ? `${SLUG_PREFIX.wedding}-${d.groom || ''}-${d.bride || ''}` : `${SLUG_PREFIX[kind]}-${d.name || ''}`;
 
 const WEEKDAYS = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
 function parseDate(iso?: string) {
@@ -513,13 +674,81 @@ function Confetti({ W, H, avoid, colors, seed, n, u }: { W: number; H: number; a
   return <g>{out}</g>;
 }
 
+function Cloud({ x, y, w, color, op = 1 }: { x: number; y: number; w: number; color: string; op?: number }) {
+  const h = w * 0.42;
+  return (
+    <g fill={color} opacity={op}>
+      <rect x={x} y={y + h * 0.45} width={w} height={h * 0.55} rx={h * 0.27} />
+      <circle cx={x + w * 0.3} cy={y + h * 0.55} r={h * 0.36} />
+      <circle cx={x + w * 0.58} cy={y + h * 0.42} r={h * 0.45} />
+      <circle cx={x + w * 0.8} cy={y + h * 0.64} r={h * 0.3} />
+    </g>
+  );
+}
+
+// mây cuộn kiểu hoạ tiết truyền thống (đặt ở góc, lật bằng sx/sy)
+function CloudCurl({ x, y, sx, sy, s, color }: { x: number; y: number; sx: number; sy: number; s: number; color: string }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${sx} ${sy})`} fill="none" stroke={color} strokeWidth={s * 0.05} strokeLinecap="round">
+      <path d={`M${s * 0.12} ${s * 0.62} C${s * 0.08} ${s * 0.22} ${s * 0.52} ${s * 0.14} ${s * 0.56} ${s * 0.42} C${s * 0.58} ${s * 0.58} ${s * 0.38} ${s * 0.62} ${s * 0.36} ${s * 0.46}`} />
+      <path d={`M${s * 0.56} ${s * 0.42} C${s * 0.64} ${s * 0.12} ${s * 1.0} ${s * 0.14} ${s * 1.0} ${s * 0.34} C${s * 1.0} ${s * 0.46} ${s * 0.86} ${s * 0.48} ${s * 0.83} ${s * 0.37}`} />
+      <path d={`M${s * 0.12} ${s * 0.62} H${s * 1.15}`} />
+    </g>
+  );
+}
+
+function Lotus({ cx, base, s, fill, stroke, sw }: { cx: number; base: number; s: number; fill: string; stroke: string; sw: number }) {
+  const petal = (rot: number, k: number) => (
+    <path key={`${rot}`} d={`M${cx} ${base} Q${cx - s * 0.34 * k} ${base - s * 0.5 * k} ${cx} ${base - s * k} Q${cx + s * 0.34 * k} ${base - s * 0.5 * k} ${cx} ${base} Z`}
+      transform={`rotate(${rot} ${cx} ${base})`} fill={fill} stroke={stroke} strokeWidth={sw} strokeLinejoin="round" />
+  );
+  const wave = (y: number, w: number) => {
+    const n = 6, step = w / n;
+    let d = `M${cx - w / 2} ${y}`;
+    for (let i = 0; i < n; i++) d += ` q${step / 4} ${-step / 5} ${step / 2} 0 t${step / 2} 0`;
+    return <path d={d} fill="none" stroke={stroke} strokeWidth={sw} strokeLinecap="round" />;
+  };
+  return (
+    <g>
+      {petal(-64, 0.6)}{petal(64, 0.6)}{petal(-33, 0.82)}{petal(33, 0.82)}{petal(0, 1)}
+      {wave(base + s * 0.1, s * 2.4)}
+      {wave(base + s * 0.22, s * 1.6)}
+    </g>
+  );
+}
+
+function Lantern({ x, top, len, r, body, accent }: { x: number; top: number; len: number; r: number; body: string; accent: string }) {
+  const y0 = top + len, cy = y0 + r * 0.22 + r * 0.95, y1 = cy + r * 0.95;
+  return (
+    <g>
+      <line x1={x} y1={top} x2={x} y2={y0} stroke={accent} strokeWidth={r * 0.06} />
+      <ellipse cx={x} cy={cy} rx={r} ry={r * 0.95} fill={body} stroke={accent} strokeWidth={r * 0.07} />
+      <ellipse cx={x} cy={cy} rx={r * 0.55} ry={r * 0.95} fill="none" stroke={accent} strokeWidth={r * 0.045} />
+      <ellipse cx={x} cy={cy} rx={r * 0.15} ry={r * 0.95} fill="none" stroke={accent} strokeWidth={r * 0.045} />
+      <rect x={x - r * 0.45} y={y0} width={r * 0.9} height={r * 0.24} rx={r * 0.06} fill={accent} />
+      <rect x={x - r * 0.45} y={y1 - r * 0.02} width={r * 0.9} height={r * 0.24} rx={r * 0.06} fill={accent} />
+      {[-0.2, 0, 0.2].map((dx) => <line key={dx} x1={x + dx * r} y1={y1 + r * 0.22} x2={x + dx * r * 1.3} y2={y1 + r * 1.05} stroke={accent} strokeWidth={r * 0.06} strokeLinecap="round" />)}
+    </g>
+  );
+}
+
+function KeyIcon({ cx, cy, s, color, sw }: { cx: number; cy: number; s: number; color: string; sw: number }) {
+  return (
+    <g fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx={cx - s * 0.55} cy={cy} r={s * 0.28} />
+      <circle cx={cx - s * 0.55} cy={cy} r={s * 0.09} />
+      <path d={`M${cx - s * 0.27} ${cy} H${cx + s * 0.78} M${cx + s * 0.58} ${cy} v${s * 0.2} M${cx + s * 0.75} ${cy} v${s * 0.14}`} />
+    </g>
+  );
+}
+
 const IMG = (n: string) => `/illustrations/fluent3d/${n}.png`;
 // nền vẽ tràn quá mép (đơn vị thiết kế) để file in có lề xén thật — xem CardSvg bleed
 const BLEED_PAD = 60;
 export const CARD_BLEED_MM = 3;
 
 // ---------- khối nội dung dùng chung ----------
-interface Ctx { W: number; H: number; u: number; pal: CardPalette; nf: CardFont; d: CardData; uid: string }
+interface Ctx { W: number; H: number; u: number; pal: CardPalette; nf: CardFont; d: CardData; uid: string; kind: CardKind }
 
 function parentsNode(c: Ctx, color: string, labelColor: string, body: CardFont): NodeItem | null {
   const gf = (c.d.groomFamily || '').split('\n').map((x) => x.trim()).filter(Boolean);
@@ -584,7 +813,7 @@ function divider(c: Ctx, color: string, gap = 4): NodeItem {
   return { t: 'node', h: c.u * 3, gap: c.u * gap, draw: (cx, top, w, s) => <Divider cx={cx} y={top + c.u * 1.5 * s} w={Math.min(w * 0.55, c.u * 44)} color={color} sw={c.u * 0.16 * s} /> };
 }
 
-interface WOpts { ink?: string; accent?: string; soft?: string; parents?: boolean; names?: 'stack' | 'upper' | 'mixed'; date?: 'trio' | 'line'; body?: CardFont; heading?: boolean; dividerTop?: boolean }
+interface WOpts { ink?: string; accent?: string; soft?: string; parents?: boolean; names?: 'stack' | 'upper' | 'mixed'; date?: 'trio' | 'line' | 'none'; body?: CardFont; heading?: boolean; dividerTop?: boolean }
 function weddingItems(c: Ctx, o: WOpts = {}): Item[] {
   const ink = o.ink ?? c.pal.ink, accent = o.accent ?? c.pal.accent, soft = o.soft ?? c.pal.soft;
   const body = o.body ?? SERIF_B;
@@ -605,7 +834,7 @@ function weddingItems(c: Ctx, o: WOpts = {}): Item[] {
     if (tt) items.push({ t: 'text', text: `Vào lúc ${tt}`, font: SANS, size: u * 2.9, color: soft, ls: 0.12, upper: true, gap: u * 1.5 });
     if (p) items.push({ t: 'text', text: `${p.d} · ${p.m} · ${p.y}`, font: PLAYFAIR, size: u * 8, color: accent, ls: 0.06, gap: u * 1.2 });
     if (p) items.push({ t: 'text', text: p.wd, font: SANS_B, size: u * 2.8, color: ink, ls: 0.3, upper: true, gap: u * 2.5 });
-  } else {
+  } else if (o.date !== 'none') {
     if (tt) items.push({ t: 'text', text: `Vào lúc ${tt}`, font: SANS, size: u * 2.9, color: soft, ls: 0.14, upper: true, gap: u * 2.2 });
     const dt = dateTrio(c, ink, accent, PLAYFAIR);
     if (dt) items.push(dt);
@@ -616,7 +845,7 @@ function weddingItems(c: Ctx, o: WOpts = {}): Item[] {
   return items;
 }
 
-interface BOpts { ink?: string; accent?: string; soft?: string; titleFont?: CardFont; body?: CardFont; bodyB?: CardFont; age?: 'solid' | 'outline' | 'badge'; titleStroke?: string }
+interface BOpts { ink?: string; accent?: string; soft?: string; titleFont?: CardFont; body?: CardFont; bodyB?: CardFont; age?: 'solid' | 'outline' | 'badge' | 'none'; titleStroke?: string }
 function birthdayItems(c: Ctx, o: BOpts = {}): Item[] {
   const ink = o.ink ?? c.pal.ink, accent = o.accent ?? c.pal.accent, soft = o.soft ?? c.pal.soft;
   const tf = o.titleFont ?? c.nf, body = o.body ?? ROUND_M, bodyB = o.bodyB ?? ROUND;
@@ -624,7 +853,7 @@ function birthdayItems(c: Ctx, o: BOpts = {}): Item[] {
   const items: Item[] = [];
   items.push({ t: 'text', text: c.d.title || '', font: tf, size: tf.script ? u * 13 : u * 10, color: accent, upper: !tf.script, lines: 2, lh: tf.script ? 1.05 : 1.1, gap: u * 2, stroke: o.titleStroke, strokeW: o.titleStroke ? 0.12 : undefined });
   const age = (c.d.age || '').trim();
-  if (age) {
+  if (age && o.age !== 'none') {
     const big = u * 26;
     items.push({
       t: 'node', h: big * 0.92, gap: u * 1.5,
@@ -729,6 +958,59 @@ function Tile({ x, y, s, pal }: { x: number; y: number; s: number; pal: CardPale
     </g>
   );
 }
+
+// ---------- đầy tháng / thôi nôi + tân gia ----------
+interface KOpts { ink?: string; accent?: string; soft?: string; titleFont?: CardFont; nameFont?: CardFont; body?: CardFont; date?: 'trio' | 'line'; part?: 'head' | 'body' | 'all' }
+const titleItem = (c: Ctx, tf: CardFont, color: string, gap: number): TextItem => ({
+  t: 'text', text: c.d.title || '', font: tf, size: tf.script ? c.u * 14 : c.u * 9.5, color, upper: !tf.script, ls: tf.script ? 0 : 0.06, lines: 2, lh: tf.script ? 1.05 : 1.1, gap,
+});
+function whenItems(c: Ctx, o: KOpts, ink: string, accent: string, soft: string): Item[] {
+  const u = c.u, out: Item[] = [];
+  const tt = timeText(c.d.time);
+  if (o.date === 'trio') {
+    if (tt) out.push({ t: 'text', text: `Vào lúc ${tt}`, font: SANS, size: u * 2.9, color: soft, ls: 0.14, upper: true, gap: u * 2.2 });
+    const dt = dateTrio(c, ink, accent, PLAYFAIR);
+    if (dt) out.push(dt);
+  } else {
+    const p = parseDate(c.d.date);
+    const when = [p ? `${p.wd} · ${p.d}.${p.m}.${p.y}` : '', c.d.time || ''].filter(Boolean).join(' · ');
+    if (when) out.push({ t: 'text', text: when, font: SANS_B, size: u * 3.4, color: accent, ls: 0.06, upper: true, gap: u * 2, lines: 2 });
+  }
+  return out;
+}
+function babyItems(c: Ctx, o: KOpts = {}): Item[] {
+  const ink = o.ink ?? c.pal.ink, accent = o.accent ?? c.pal.accent, soft = o.soft ?? c.pal.soft;
+  const u = c.u, body = o.body ?? ROUND_M, nmf = o.nameFont ?? ROUND;
+  const items: Item[] = [];
+  if (c.d.sub) items.push({ t: 'text', text: c.d.sub, font: SANS_B, size: u * 2.9, color: soft, ls: 0.2, upper: true, gap: u * 1.8, lines: 2, maxW: c.W * 0.7 });
+  items.push(titleItem(c, o.titleFont ?? c.nf, accent, u * 2));
+  if (c.d.name) items.push({ t: 'text', text: c.d.name, font: nmf, size: u * 7, color: ink, lh: 1.15, gap: u * 1, lines: 2 });
+  if (c.d.parents) items.push({ t: 'text', text: c.d.parents, font: SERIF_I, size: u * 3.8, color: soft, gap: u * 3, lines: 2 });
+  items.push(divider(c, accent, 3.5));
+  if (c.d.message) items.push({ t: 'text', text: c.d.message, font: body, size: u * 3.5, color: soft, lines: 3, lh: 1.35, gap: u * 3, maxW: c.W * 0.72 });
+  items.push(...whenItems(c, o, ink, accent, soft));
+  if (c.d.venue) items.push({ t: 'text', text: c.d.venue, font: SANS_B, size: u * 3.3, color: ink, ls: 0.08, upper: true, gap: u * 1, lines: 2 });
+  if (c.d.address) items.push({ t: 'text', text: c.d.address, font: body, size: u * 3.2, color: soft, lines: 2, lh: 1.3, gap: u * 2.5 });
+  if (c.d.contact) items.push({ t: 'text', text: c.d.contact, font: SANS, size: u * 2.8, color: soft, ls: 0.04 });
+  return items;
+}
+function homeItems(c: Ctx, o: KOpts = {}): Item[] {
+  const ink = o.ink ?? c.pal.ink, accent = o.accent ?? c.pal.accent, soft = o.soft ?? c.pal.soft;
+  const u = c.u, body = o.body ?? SERIF_B, nmf = o.nameFont ?? SERIF_B;
+  const head: Item[] = [], rest: Item[] = [];
+  if (c.d.invite) head.push({ t: 'text', text: c.d.invite, font: SANS, size: u * 2.8, color: soft, ls: 0.16, upper: true, lines: 2, lh: 1.6, gap: u * 2.5, maxW: c.W * 0.66 });
+  head.push(titleItem(c, o.titleFont ?? c.nf, accent, u * 1.5));
+  if (c.d.name) head.push({ t: 'text', text: c.d.name, font: nmf, size: u * 5.2, color: ink, lines: 2, lh: 1.2, gap: u * 3.5 });
+  if (o.part !== 'body') rest.push(divider(c, accent, 3.5));
+  rest.push(...whenItems(c, o, ink, accent, soft));
+  if (c.d.venue) rest.push({ t: 'text', text: c.d.venue, font: SANS_B, size: u * 3.1, color: ink, ls: 0.1, upper: true, gap: u * 1, lines: 2 });
+  if (c.d.address) rest.push({ t: 'text', text: c.d.address, font: body, size: u * 3.4, color: soft, lines: 2, lh: 1.3, gap: u * 3 });
+  if (c.d.message) rest.push({ t: 'text', text: c.d.message, font: SERIF_I, size: u * 3.6, color: soft, lines: 3, lh: 1.3, gap: u * 2.5, maxW: c.W * 0.72 });
+  if (c.d.contact) rest.push({ t: 'text', text: c.d.contact, font: SANS, size: u * 2.8, color: soft, ls: 0.04 });
+  return o.part === 'head' ? head : o.part === 'body' ? rest : [...head, ...rest];
+}
+// số lớn: tuổi (sinh nhật) hoặc số trong dòng "Mừng bé tròn 1 tuổi"
+const numberOf = (c: Ctx) => /\d+/.exec(c.kind === 'birthday' ? c.d.age || '' : c.d.sub || '')?.[0] || '1';
 
 // ---------- vẽ từng bố cục ----------
 type LayoutOut = { deco: ReactNode; stacks: { area: Area; items: Item[]; spread?: number }[]; front?: ReactNode };
@@ -942,6 +1224,102 @@ function renderLayout(layout: string, c: Ctx): LayoutOut {
           </g>
         ),
         stacks: [{ area: { x: u * 10, y: py + ph + u * 7, w: W - u * 20, h: H - (py + ph + u * 7) - u * 7 }, items: weddingItems(c) }],
+      };
+    }
+    case 'collage3': {
+      // 1 ảnh lớn trái + 2 ảnh nhỏ chồng bên phải, bo góc, viền mảnh
+      const sq = H / W < 1.3, hb = H * (sq ? 0.34 : 0.42), y0 = u * 7, g = u * 1.6, x0 = u * 8, tw = W - u * 16;
+      const wl = (tw - g) * 0.6, x2 = x0 + wl + g, w2 = W - u * 8 - x2, h2 = (hb - g) / 2, rr = u * 1.6;
+      const box = (k: number, x: number, y: number, w: number, h: number) => (
+        <g key={k}>
+          <PhotoSlot c={c} k={k} x={x} y={y} w={w} h={h} id={`${c.uid}-cl${k}`} shape={<rect x={x} y={y} width={w} height={h} rx={rr} />} />
+          <rect x={x} y={y} width={w} height={h} rx={rr} fill="none" stroke={pal.accent} strokeWidth={u * 0.25} />
+        </g>
+      );
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <rect x={x0 - u * 2} y={y0 - u * 2} width={tw + u * 4} height={hb + u * 4} rx={rr * 1.6} fill="none" stroke={pal.accent} strokeWidth={u * 0.12} strokeDasharray={`${u * 0.8} ${u * 0.7}`} />
+            {box(0, x0, y0, wl, hb)}{box(1, x2, y0, w2, h2)}{box(2, x2, y0 + h2 + g, w2, h2)}
+            <Spark x={W / 2} y={y0 + hb + u * 4} r={u * 1.6} color={pal.accent} />
+          </g>
+        ),
+        stacks: [{ area: { x: u * 10, y: y0 + hb + u * 8, w: W - u * 20, h: H - (y0 + hb + u * 8) - u * 7 }, items: weddingItems(c) }],
+      };
+    }
+    case 'filmstrip': {
+      // dải phim nghiêng nhẹ tràn mép, 3 khung ảnh + lỗ răng cưa
+      const sq = H / W < 1.3, hs = H * (sq ? 0.26 : 0.3), cy = u * 6 + hs / 2, x0 = -B - u * 6, sw = W + (B + u * 6) * 2;
+      const hole = hs * 0.075, fy = cy - hs / 2 + hole * 2.4, fh = hs - hole * 4.8, g = u * 1.4, fw = (W - u * 10 - g * 2) / 3, fx = u * 5;
+      const film = '#221E1C', holes: ReactNode[] = [];
+      for (let x = x0 + u * 1.2, i = 0; x < x0 + sw; x += hole * 2.2, i++) for (const y of [cy - hs / 2 + hole * 0.7, cy + hs / 2 - hole * 1.7]) holes.push(<rect key={`${i}-${y}`} x={x} y={y} width={hole * 1.1} height={hole} rx={hole * 0.2} fill={pal.bg} />);
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <g transform={`rotate(-3 ${W / 2} ${cy})`}>
+              <rect x={x0 + u} y={cy - hs / 2 + u} width={sw} height={hs} fill="#000" opacity={0.12} />
+              <rect x={x0} y={cy - hs / 2} width={sw} height={hs} fill={film} />
+              {holes}
+              {[0, 1, 2].map((k) => { const x = fx + k * (fw + g); return <PhotoSlot key={k} c={c} k={k} x={x} y={fy} w={fw} h={fh} id={`${c.uid}-fm${k}`} shape={<rect x={x} y={fy} width={fw} height={fh} />} />; })}
+            </g>
+            <Branch x={W / 2 - u * 2} y={cy + hs / 2 + u * 5} len={W * 0.14} angle={180} bend={0.15} color={pal.dark ? pal.accent : pal.soft} leaves={4} />
+            <Branch x={W / 2 + u * 2} y={cy + hs / 2 + u * 5} len={W * 0.14} angle={0} bend={-0.15} color={pal.dark ? pal.accent : pal.soft} leaves={4} />
+          </g>
+        ),
+        stacks: [{ area: { x: u * 10, y: cy + hs / 2 + u * 9, w: W - u * 20, h: H - (cy + hs / 2 + u * 9) - u * 7 }, items: weddingItems(c) }],
+      };
+    }
+    case 'polaroid3': {
+      // 3 polaroid xoè quạt, ảnh giữa nổi lên trên
+      const sq = H / W < 1.3, pw = Math.min(W * 0.36, H * (sq ? 0.2 : 0.23)), ph = pw * 1.2, pad = pw * 0.07, py = u * 9;
+      const pol = (k: number, cx: number, top: number, rot: number) => {
+        const px = cx - pw / 2, ix = px + pad, iy = top + pad, iw = pw - pad * 2;
+        return (
+          <g key={k} transform={`rotate(${rot} ${cx} ${top + ph / 2})`}>
+            <rect x={px + u * 0.5} y={top + u * 0.8} width={pw} height={ph} fill="#000" opacity={0.13} />
+            <rect x={px} y={top} width={pw} height={ph} fill="#FFFEFB" />
+            <PhotoSlot c={c} k={k} x={ix} y={iy} w={iw} h={iw} id={`${c.uid}-p3${k}`} shape={<rect x={ix} y={iy} width={iw} height={iw} />} />
+            {k === 0 && <text x={cx} y={iy + iw + (ph - pw) * 0.62 + pad} textAnchor="middle" fontFamily={`"${c.nf.script ? c.nf.family : SERIF_I.family}"`} fontWeight={c.nf.weight} fontStyle={c.nf.script ? undefined : 'italic'} fontSize={pw * 0.09} fill={pal.ink}>{`${initial(c.d.groom)} ♥ ${initial(c.d.bride)}`}</text>}
+          </g>
+        );
+      };
+      const bottom = py + ph * 1.12;
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            {pol(1, W / 2 - pw * 0.78, py + ph * 0.1, -9)}{pol(2, W / 2 + pw * 0.78, py + ph * 0.1, 8)}{pol(0, W / 2, py, -1.5)}
+            {[[-1.55, -0.05, 1.5], [1.55, 0.02, 1.2]].map(([dx, dy, rr], i) => <Spark key={i} x={W / 2 + dx * pw} y={py + dy * ph} r={u * rr} color={pal.accent} />)}
+          </g>
+        ),
+        stacks: [{ area: { x: u * 10, y: bottom + u * 6, w: W - u * 20, h: H - (bottom + u * 6) - u * 7 }, items: weddingItems(c) }],
+      };
+    }
+    case 'circles3': {
+      // 1 khung tròn lớn giữa + 2 khung tròn nhỏ 2 bên, viền đôi + nhánh lá
+      const sq = H / W < 1.3, r = Math.min(W * 0.19, H * (sq ? 0.11 : 0.125)), cy = u * 8 + r, r2 = r * 0.6, dx = r + r2 * 0.95, cy2 = cy + r * 0.38;
+      const circ = (k: number, cx: number, cyy: number, rr: number) => (
+        <g key={k}>
+          <PhotoSlot c={c} k={k} x={cx - rr} y={cyy - rr} w={rr * 2} h={rr * 2} id={`${c.uid}-c3${k}`} shape={<circle cx={cx} cy={cyy} r={rr} />} />
+          <circle cx={cx} cy={cyy} r={rr + u * 1.1} fill="none" stroke={pal.accent} strokeWidth={u * 0.3} />
+          {k === 0 && <circle cx={cx} cy={cyy} r={rr + u * 2.2} fill="none" stroke={pal.accent} strokeWidth={u * 0.12} strokeDasharray={`${u * 0.8} ${u * 0.7}`} />}
+        </g>
+      );
+      const bottom = cy + r + u * 2.2;
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <Branch x={W / 2 - dx - r2 * 0.4} y={cy2 + r2 * 1.1} len={W * 0.13} angle={200} bend={0.18} color={pal.dark ? pal.accent : pal.soft} leaves={4} />
+            <Branch x={W / 2 + dx + r2 * 0.4} y={cy2 + r2 * 1.1} len={W * 0.13} angle={-20} bend={-0.18} color={pal.dark ? pal.accent : pal.soft} leaves={4} />
+            {circ(1, W / 2 - dx, cy2, r2)}{circ(2, W / 2 + dx, cy2, r2)}{circ(0, W / 2, cy, r)}
+            <Spark x={W / 2 - dx} y={cy2 - r2 - u * 3.5} r={u * 1.4} color={pal.accent} />
+            <Spark x={W / 2 + dx} y={cy2 - r2 - u * 3.5} r={u * 1.4} color={pal.accent} />
+          </g>
+        ),
+        stacks: [{ area: { x: u * 10, y: bottom + u * 6, w: W - u * 20, h: H - (bottom + u * 6) - u * 7 }, items: weddingItems(c) }],
       };
     }
     case 'thuphap': {
@@ -1165,6 +1543,49 @@ function renderLayout(layout: string, c: Ctx): LayoutOut {
           </g>
         ),
         stacks: [{ area: { x: u * 12, y: u * 18, w: W - u * 24, h: H - u * 36 }, items: weddingItems(c) }],
+      };
+    }
+    case 'lotus': {
+      const i1 = u * 4.5, i2 = i1 + u * 1.4, s = W * 0.16, base = H - u * 12;
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <rect x={i1} y={i1} width={W - i1 * 2} height={H - i1 * 2} fill="none" stroke={pal.accent} strokeWidth={u * 0.35} />
+            <rect x={i2} y={i2} width={W - i2 * 2} height={H - i2 * 2} fill="none" stroke={pal.accent} strokeWidth={u * 0.12} />
+            <CloudCurl x={i2 + u * 1.5} y={i2 + u * 1} sx={1} sy={1} s={u * 11} color={pal.accent} />
+            <CloudCurl x={W - i2 - u * 1.5} y={i2 + u * 1} sx={-1} sy={1} s={u * 11} color={pal.accent} />
+            <Spark x={W / 2} y={i2 + u * 5} r={u * 1.8} color={pal.accent} />
+            <Lotus cx={W / 2} base={base} s={s} fill={pal.dark ? pal.panel : pal.bg} stroke={pal.accent} sw={u * 0.25} />
+          </g>
+        ),
+        stacks: [{ area: { x: u * 11, y: i2 + u * 10, w: W - u * 22, h: base - s - u * 3 - (i2 + u * 10) }, items: weddingItems(c) }],
+      };
+    }
+    case 'modern': {
+      const p = parseDate(c.d.date), tt = timeText(c.d.time);
+      const items: Item[] = [];
+      if (p) items.push({ t: 'text', text: `${p.d}.${p.m}`, font: PLAYFAIR, size: u * 20, color: pal.accent, lh: 1, gap: u * 1 });
+      const sub = [p?.wd, tt, p?.y].filter(Boolean).join('  ·  ');
+      if (sub) items.push({ t: 'text', text: sub, font: SANS_B, size: u * 2.8, color: pal.ink, ls: 0.2, upper: true, gap: u * 5 });
+      items.push(...weddingItems(c, { names: 'upper', date: 'none', parents: false }));
+      const pn = parentsNode(c, pal.ink, pal.accent, SERIF_B);
+      if (pn) {
+        const last = items[items.length - 1];
+        if (last.t === 'text') last.gap = u * 4;
+        pn.gap = 0; items.push(divider(c, pal.accent, 3), pn);
+      }
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <rect x={-B} y={-B} width={W + B * 2} height={B + u * 2.2} fill={pal.accent} />
+            <rect x={-B} y={H - u * 2.2} width={W + B * 2} height={B + u * 2.2} fill={pal.accent} />
+            <line x1={u * 7} y1={u * 8} x2={u * 7} y2={H - u * 8} stroke={pal.accent} strokeWidth={u * 0.12} />
+            <line x1={W - u * 7} y1={u * 8} x2={W - u * 7} y2={H - u * 8} stroke={pal.accent} strokeWidth={u * 0.12} />
+          </g>
+        ),
+        stacks: [{ area: { x: u * 12, y: u * 9, w: W - u * 24, h: H - u * 18 }, items, spread: 0.3 }],
       };
     }
     // ---------- sinh nhật ----------
@@ -1443,6 +1864,166 @@ function renderLayout(layout: string, c: Ctx): LayoutOut {
         stacks: [{ area: { x: m + u * 7, y: m + u * 7, w: W - (m + u * 7) * 2, h: H - (m + u * 7) * 2 - img * 0.45 }, items: birthdayItems(c, { age: 'badge' }) }],
       };
     }
+    case 'bd-number':
+    case 'bb-number': {
+      const num = numberOf(c);
+      let size = H * 0.42;
+      while (measure(num, SANS_B, size) > W * 0.82 && size > H * 0.1) size *= 0.94;
+      const base = u * 8 + size * 0.74;
+      const items = c.kind === 'birthday'
+        ? birthdayItems(c, { body: SANS, bodyB: SANS_B, age: 'none' })
+        : babyItems(c, { nameFont: SANS_B, body: SANS, date: 'line' });
+      const numText = (dx: number, fill: string, stroke?: string) => (
+        <text x={W / 2 + dx} y={base + dx} textAnchor="middle" fontFamily={`"${SANS_B.family}"`} fontWeight={SANS_B.weight} fontSize={size}
+          fill={fill} stroke={stroke} strokeWidth={stroke ? u * 0.3 : undefined}>{num}</text>
+      );
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            {numText(u * 1.4, 'none', pal.accent)}
+            {numText(0, pal.panel)}
+            <rect x={W / 2 - W * 0.12} y={H - u * 6} width={W * 0.24} height={u * 1} rx={u * 0.5} fill={pal.accent} />
+          </g>
+        ),
+        stacks: [{ area: { x: u * 10, y: base - size * 0.18, w: W - u * 20, h: H - (base - size * 0.18) - u * 9 }, items }],
+      };
+    }
+    // ---------- đầy tháng / thôi nôi ----------
+    case 'bb-clouds': {
+      const r = rng(9);
+      const bank = Array.from({ length: 7 }, (_, i) => ({ x: -u * 4 + (i * (W + u * 8)) / 6, r: u * (8 + (i % 2) * 3.5) }));
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <Cloud x={-u * 6} y={u * 5} w={u * 34} color={pal.panel} />
+            <Cloud x={W - u * 26} y={u * 15} w={u * 22} color={pal.panel} op={0.8} />
+            <circle cx={W - u * 16} cy={u * 10} r={u * 5} fill={pal.extra[1]} />
+            <circle cx={W - u * 13.6} cy={u * 8.2} r={u * 4.3} fill={pal.bg} />
+            {Array.from({ length: 9 }, (_, i) => <Spark key={i} x={u * 8 + r() * (W - u * 34)} y={u * 4 + r() * u * 18} r={u * (0.8 + r() * 1.3)} color={i % 2 ? pal.extra[1] : pal.accent} />)}
+            <rect x={-B} y={H - u * 6} width={W + B * 2} height={u * 6 + B} fill={pal.panel} />
+            {bank.map((b, i) => <circle key={i} cx={b.x} cy={H - u * 6} r={b.r} fill={pal.panel} />)}
+            {bank.map((b, i) => <circle key={`w${i}`} cx={b.x + u * 5} cy={H - u * 2} r={b.r * 0.6} fill="#fff" opacity={0.5} />)}
+          </g>
+        ),
+        stacks: [{ area: { x: u * 10, y: u * 26, w: W - u * 20, h: H - u * 26 - u * 18 }, items: babyItems(c, { date: 'line' }) }],
+      };
+    }
+    case 'bb-teddy': {
+      const r = Math.min(W, H) * 0.16, cy = u * 14 + r, sag = u * 5, n = 9;
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <path d={`M0 ${u * 3} Q${W / 2} ${u * 3 + sag * 2} ${W} ${u * 3}`} stroke={pal.soft} strokeWidth={u * 0.2} fill="none" />
+            {Array.from({ length: n }, (_, i) => {
+              const t = (i + 0.5) / n, x = t * W, y = u * 3 + 4 * sag * t * (1 - t);
+              return <path key={i} d={`M${x - u * 3} ${y} L${x + u * 3} ${y} L${x} ${y + u * 6} Z`} fill={pal.extra[i % pal.extra.length]} />;
+            })}
+            <circle cx={W / 2} cy={cy} r={r} fill={pal.panel} />
+            <circle cx={W / 2} cy={cy} r={r * 1.1} fill="none" stroke={pal.accent} strokeWidth={u * 0.3} strokeDasharray={`${u * 1.4} ${u * 1}`} />
+            <image href={IMG('teddy_bear')} x={W / 2 - r * 0.75} y={cy - r * 0.78} width={r * 1.5} height={r * 1.5} />
+          </g>
+        ),
+        stacks: [{ area: { x: u * 10, y: cy + r * 1.1 + u * 4, w: W - u * 20, h: H - (cy + r * 1.1 + u * 4) - u * 8 }, items: babyItems(c, { date: 'line' }) }],
+      };
+    }
+    case 'bb-red': {
+      const i1 = u * 4.5, i2 = i1 + u * 1.4, mr = u * 10, cy = u * 9 + mr;
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <rect x={i1} y={i1} width={W - i1 * 2} height={H - i1 * 2} fill="none" stroke={pal.accent} strokeWidth={u * 0.45} />
+            <rect x={i2} y={i2} width={W - i2 * 2} height={H - i2 * 2} fill="none" stroke={pal.accent} strokeWidth={u * 0.14} />
+            <CloudCurl x={i2 + u * 1.5} y={i2 + u * 1} sx={1} sy={1} s={u * 10} color={pal.accent} />
+            <CloudCurl x={W - i2 - u * 1.5} y={i2 + u * 1} sx={-1} sy={1} s={u * 10} color={pal.accent} />
+            <CloudCurl x={i2 + u * 1.5} y={H - i2 - u * 1} sx={1} sy={-1} s={u * 10} color={pal.accent} />
+            <CloudCurl x={W - i2 - u * 1.5} y={H - i2 - u * 1} sx={-1} sy={-1} s={u * 10} color={pal.accent} />
+            <circle cx={W / 2} cy={cy} r={mr} fill={pal.accent} />
+            <circle cx={W / 2} cy={cy} r={mr * 0.86} fill="none" stroke={pal.bg} strokeWidth={u * 0.25} />
+            <image href={IMG('crown')} x={W / 2 - mr * 0.6} y={cy - mr * 0.62} width={mr * 1.2} height={mr * 1.2} />
+          </g>
+        ),
+        stacks: [{ area: { x: u * 11, y: cy + mr + u * 4, w: W - u * 22, h: H - (cy + mr + u * 4) - u * 11 }, items: babyItems(c, { date: 'trio', nameFont: SERIF_B, body: SERIF_B, titleFont: c.nf.script ? c.nf : PLAYFAIR }) }],
+      };
+    }
+    // ---------- tân gia ----------
+    case 'hm-house': {
+      const m = u * 8, roofTop = u * 6, eave = roofTop + W * 0.3, L = m - u * 3, R = W - m + u * 3;
+      const slopeY = (x: number) => roofTop + ((x - W / 2) / (R - W / 2)) * (eave - roofTop);
+      const chx = W * 0.7, wy = roofTop + (eave - roofTop) * 0.62;
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <path d={`M${chx} ${slopeY(chx)} V${roofTop + u * 3} H${chx + u * 5} V${slopeY(chx + u * 5)}`} fill={pal.panel} stroke={pal.accent} strokeWidth={u * 0.45} strokeLinejoin="round" />
+            <path d={`M${L} ${eave} L${W / 2} ${roofTop} L${R} ${eave} Z`} fill={pal.panel} />
+            <path d={`M${L} ${eave} L${W / 2} ${roofTop} L${R} ${eave}`} fill="none" stroke={pal.accent} strokeWidth={u * 0.6} strokeLinejoin="round" strokeLinecap="round" />
+            <path d={`M${m} ${eave} V${H - m} H${W - m} V${eave}`} fill="none" stroke={pal.accent} strokeWidth={u * 0.3} />
+            <circle cx={W / 2} cy={wy} r={u * 4} fill={pal.bg} stroke={pal.accent} strokeWidth={u * 0.3} />
+            <path d={`M${W / 2 - u * 4} ${wy} H${W / 2 + u * 4} M${W / 2} ${wy - u * 4} V${wy + u * 4}`} stroke={pal.accent} strokeWidth={u * 0.2} />
+            <line x1={-B} y1={H - m} x2={W + B} y2={H - m} stroke={pal.accent} strokeWidth={u * 0.3} />
+          </g>
+        ),
+        stacks: [{ area: { x: m + u * 5, y: eave + u * 5, w: W - (m + u * 5) * 2, h: H - m - u * 5 - (eave + u * 5) }, items: homeItems(c, { date: 'trio' }) }],
+      };
+    }
+    case 'hm-red': {
+      const i1 = u * 4.5, i2 = i1 + u * 1.4, lr = u * 5;
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <rect x={i1} y={i1} width={W - i1 * 2} height={H - i1 * 2} fill="none" stroke={pal.accent} strokeWidth={u * 0.4} />
+            <rect x={i2} y={i2} width={W - i2 * 2} height={H - i2 * 2} fill="none" stroke={pal.accent} strokeWidth={u * 0.12} strokeDasharray={`${u * 1.2} ${u * 0.8}`} />
+            <Lantern x={u * 15} top={i1} len={u * 5} r={lr} body={pal.extra[0]} accent={pal.accent} />
+            <Lantern x={W - u * 15} top={i1} len={u * 8} r={lr * 0.85} body={pal.extra[0]} accent={pal.accent} />
+            <CloudCurl x={i2 + u * 1.5} y={H - i2 - u * 1} sx={1} sy={-1} s={u * 10} color={pal.accent} />
+            <CloudCurl x={W - i2 - u * 1.5} y={H - i2 - u * 1} sx={-1} sy={-1} s={u * 10} color={pal.accent} />
+            {[-1, 0, 1].map((k) => <Spark key={k} x={W / 2 + k * u * 5} y={u * 12} r={u * (k ? 1 : 1.8)} color={pal.accent} />)}
+          </g>
+        ),
+        stacks: [{ area: { x: u * 12, y: u * 27, w: W - u * 24, h: H - u * 27 - u * 13 }, items: homeItems(c, { date: 'trio', titleFont: c.nf.script ? c.nf : PLAYFAIR }) }],
+      };
+    }
+    case 'hm-key': {
+      const bh = H * 0.4;
+      const band = { ink: pal.bandInk, accent: pal.bandInk, soft: pal.bandInk };
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />
+            <path d={`M${-B} ${-B} H${W + B} V${bh - u * 5} L${-B} ${bh + u * 5} Z`} fill={pal.band} />
+            <path d={`M0 ${bh + u * 8} L${W} ${bh - u * 2}`} stroke={pal.accent} strokeWidth={u * 0.15} />
+            <KeyIcon cx={W / 2} cy={u * 12} s={u * 12} color={pal.bandInk} sw={u * 0.9} />
+          </g>
+        ),
+        stacks: [
+          { area: { x: u * 9, y: u * 19, w: W - u * 18, h: bh - u * 24 }, items: homeItems(c, { ...band, part: 'head' }), spread: 0.2 },
+          { area: { x: u * 10, y: bh + u * 11, w: W - u * 20, h: H - bh - u * 17 }, items: homeItems(c, { part: 'body', date: 'line' }) },
+        ],
+      };
+    }
+    case 'hm-window': {
+      const x0 = W * 0.3, x1 = W * 0.7, rad = (x1 - x0) / 2, top = u * 6, sill = top + rad + u * 12;
+      return {
+        deco: (
+          <g>
+            <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.panel} />
+            <path d={`M${x0} ${sill} V${top + rad} A${rad} ${rad} 0 0 1 ${x1} ${top + rad} V${sill} Z`} fill={pal.bg} />
+            <circle cx={x0 + rad * 0.55} cy={top + rad * 0.85} r={u * 3.2} fill={pal.extra[1]} />
+            <path d={`M${x0} ${sill} V${top + rad} A${rad} ${rad} 0 0 1 ${x1} ${top + rad} V${sill} Z`} fill="none" stroke={pal.accent} strokeWidth={u * 0.5} />
+            <path d={`M${W / 2} ${top} V${sill} M${x0} ${top + rad} H${x1}`} stroke={pal.accent} strokeWidth={u * 0.3} />
+            <rect x={x0 - u * 3} y={sill} width={x1 - x0 + u * 6} height={u * 2.2} rx={u * 0.6} fill={pal.accent} />
+            <image href={IMG('potted_plant')} x={x1 - u * 15} y={sill - u * 13.6} width={u * 14} height={u * 14} />
+            <rect x={u * 7} y={sill + u * 6} width={W - u * 14} height={H - sill - u * 13} rx={u * 3} fill={pal.bg} />
+          </g>
+        ),
+        stacks: [{ area: { x: u * 12, y: sill + u * 10, w: W - u * 24, h: H - sill - u * 21 }, items: homeItems(c, { date: 'line' }) }],
+      };
+    }
   }
   return { deco: <rect x={-B} y={-B} width={W + B * 2} height={H + B * 2} fill={pal.bg} />, stacks: [] };
 }
@@ -1453,7 +2034,7 @@ export function CardSvg({ spec, data, style, className, bleed }: { spec: CardSpe
   const uid = useId().replace(/:/g, '');
   const sz = cardSize(spec.size);
   const W = sz.wMm * 10, H = sz.hMm * 10;
-  const c: Ctx = { W, H, u: W / 100, pal: paletteFor(spec.kind, spec.palette), nf: nameFont(spec.font), d: data, uid };
+  const c: Ctx = { W, H, u: W / 100, pal: paletteFor(spec.kind, spec.palette), nf: nameFont(spec.font), d: data, uid, kind: spec.kind };
   const out = renderLayout(spec.layout, c);
   const b = bleed ? CARD_BLEED_MM * 10 : 0;
   return (

@@ -107,12 +107,14 @@ export const LB_FONTS: LBFont[] = [
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const lbFont = (id: string) => LB_FONTS.find((f) => f.id === id) || LB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Dancing Script';
 
-export const LB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Prata&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&display=swap');`;
+export const LB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Prata&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useLBFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -146,9 +148,16 @@ export const LB_PALETTES: LBPalette[] = [
   { id: 'sage', name: 'Xanh xô thơm', bg: '#E5EDE0', fg: '#22382A', sub: '#56715E', paper: '#FAFCF7', ink: '#22382A', accent: '#6B9A70', onAccent: '#FFFFFF' },
   { id: 'chili', name: 'Ớt đỏ', bg: '#FFF1E6', fg: '#5A1208', sub: '#A8402A', paper: '#FFFFFF', ink: '#4A0F07', accent: '#D7381F', onAccent: '#FFFFFF' },
   { id: 'blush', name: 'Hồng phấn', bg: '#F7E3DE', fg: '#5A2E2B', sub: '#9A6660', paper: '#FFFAF8', ink: '#4A2522', accent: '#C27B6E', onAccent: '#FFFFFF' },
+  { id: 'inkpaper', name: 'Mực tàu ấn son', bg: '#F3EBDA', fg: '#1E1A17', sub: '#5E544A', paper: '#FBF6EA', ink: '#1E1A17', accent: '#B22D2D', onAccent: '#FFFFFF' },
+  { id: 'tileblue', name: 'Gạch bông lam', bg: '#F4EEE0', fg: '#1F3550', sub: '#4A6E8F', paper: '#FFFFFF', ink: '#1F3550', accent: '#1F5FA8', onAccent: '#FFFFFF' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', fg: '#3A2418', sub: '#7A5238', paper: '#FBF3E4', ink: '#3A2418', accent: '#D9642B', onAccent: '#FFFFFF' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', fg: '#5B2340', sub: '#9A5677', paper: '#FFFFFF', ink: '#5B2340', accent: '#E2557A', onAccent: '#FFFFFF' },
   { id: 'navy', name: 'Navy ánh kim', bg: '#14233F', fg: '#F2E6C8', sub: '#C9B47E', paper: '#FBF7EC', ink: '#14233F', accent: '#C9A24A', onAccent: '#14233F' },
   { id: 'citrus', name: 'Cam tươi', bg: '#FF9A2E', fg: '#FFFFFF', sub: '#FFF0D9', paper: '#FFFFFF', ink: '#3E2200', accent: '#2E8B3E', onAccent: '#FFFFFF' },
   { id: 'leaf', name: 'Lá non', bg: '#2F7A3E', fg: '#FFFFFF', sub: '#D8F0C9', paper: '#FFFFFF', ink: '#173D1F', accent: '#FFC93C', onAccent: '#173D1F' },
+  { id: 'plum', name: 'Mận chín', bg: '#4A1E3A', fg: '#F8E6EE', sub: '#E3A9C4', paper: '#FFF6FA', ink: '#4A1E3A', accent: '#E08AB0', onAccent: '#3A1530' },
+  { id: 'ocean', name: 'Xanh biển', bg: '#E6F2F8', fg: '#0F2F45', sub: '#3D6A8A', paper: '#F6FBFD', ink: '#0F2F45', accent: '#1A6FA3', onAccent: '#FFFFFF' },
+  { id: 'mustard', name: 'Vàng mù tạt', bg: '#E9B949', fg: '#2B2116', sub: '#5E4A28', paper: '#FFF9EA', ink: '#2B2116', accent: '#B5121B', onAccent: '#FFF6E0' },
 ];
 export const lbPalette = (id: string) => LB_PALETTES.find((p) => p.id === id) || LB_PALETTES[0];
 
@@ -172,10 +181,20 @@ export function effInk(p: LBPalette, m: LBMaterial, white: boolean): LBInk {
 }
 
 // ---------- bố cục + mẫu ----------
-export type LBLayout = 'medallion' | 'band' | 'minimal' | 'vintage' | 'pattern';
+type LBBase = 'medallion' | 'band' | 'minimal' | 'vintage' | 'pattern';
+export type LBLayout = LBBase | 'enso' | 'tile' | 'retro' | 'cute';
+// gu = khung của 1 bố cục gốc + hoạ tiết riêng ở nền
+const LB_BASE: Record<LBLayout, LBBase> = { medallion: 'medallion', band: 'band', minimal: 'minimal', vintage: 'vintage', pattern: 'pattern', enso: 'medallion', tile: 'vintage', retro: 'band', cute: 'pattern' };
+const lbBase = (l: LBLayout): LBBase => LB_BASE[l] || 'medallion';
 export const LB_LAYOUTS: { id: LBLayout; name: string }[] = [
   { id: 'medallion', name: 'Huy hiệu tròn' }, { id: 'band', name: 'Dải màu' }, { id: 'minimal', name: 'Tối giản' },
   { id: 'vintage', name: 'Cổ điển' }, { id: 'pattern', name: 'Hoạ tiết' },
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
+];
+export const LB_GU: { id: string; name: string; layouts: LBLayout[] }[] = [
+  { id: 'enso', name: 'Thư pháp', layouts: ['enso'] }, { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] }, { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
+  { id: 'mini', name: 'Tối giản', layouts: ['minimal'] },
 ];
 
 export interface LBSpec {
@@ -217,6 +236,163 @@ export const LB_TEMPLATES: LBTemplate[] = [
   T('liquor-medal', 'Rượu · huy hiệu đỏ', 'liquor', 'medallion', 'crimson', 'cormorant', 'wine750', 'paper', 'frontback', { neck: true }),
   T('liquor-minimal', 'Rượu · tối giản đen', 'liquor', 'minimal', 'noir', 'montserrat', 'wine750', 'paper', 'frontback'),
   T('juice-minimal', 'Nước ép · tối giản cam', 'juice', 'minimal', 'citrus', 'montserrat', 'pet500', 'paper', 'wrap'),
+  T('st-enso-fish', 'Nước mắm · thư pháp', 'fishsauce', 'enso', 'inkpaper', 'brush', 'glass500', 'paper', 'frontback', { neck: true }),
+  T('st-enso-liquor', 'Rượu · thư pháp ấn son', 'liquor', 'enso', 'inkpaper', 'brush', 'wine750', 'paper', 'frontback', { neck: true }),
+  T('st-tile-spice', 'Gia vị · gạch bông', 'spice', 'tile', 'tileblue', 'playfair', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('st-tile-honey', 'Mật ong · gạch bông', 'honey', 'tile', 'tileblue', 'prata', 'jar500', 'paper', 'wrap'),
+  T('st-retro-brew', 'Cold brew · retro 70s', 'coldbrew', 'retro', 'retro70', 'bungee', 'glass250'),
+  T('st-retro-juice', 'Nước ép · retro 70s', 'juice', 'retro', 'retro70', 'bungee', 'pet500'),
+  T('st-cute-nut', 'Sữa hạt · dễ thương', 'nutmilk', 'cute', 'candy', 'baloo', 'pet500'),
+  T('st-cute-serum', 'Mỹ phẩm · dễ thương', 'cosmetic', 'cute', 'candy', 'montserrat', 'dropper30'),
+  T('st-enso-honey', 'Mật ong · thư pháp', 'honey', 'enso', 'inkpaper', 'brush', 'jar500', 'paper', 'wrap'),
+  T('st-tile-fish', 'Nước mắm · gạch bông', 'fishsauce', 'tile', 'tileblue', 'playfair', 'glass500', 'paper', 'frontback', { neck: true }),
+  T('st-retro-spice', 'Gia vị · retro 70s', 'spice', 'retro', 'retro70', 'bungee', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('st-cute-juice', 'Nước ép · dễ thương', 'juice', 'cute', 'candy', 'baloo', 'pet500', 'paper', 'wrap'),
+  T('st-enso-brew', 'Cold brew · thư pháp', 'coldbrew', 'enso', 'inkpaper', 'brush', 'glass250', 'paper', 'wrap'),
+  T('st-tile-nut', 'Sữa hạt · gạch bông', 'nutmilk', 'tile', 'tileblue', 'playfair', 'pet500', 'paper', 'wrap'),
+  T('st-cute-honey', 'Mật ong · dễ thương', 'honey', 'cute', 'candy', 'baloo', 'jar500', 'paper', 'wrap'),
+  T('liquor-tile', 'Rượu · gạch bông', 'liquor', 'tile', 'tileblue', 'playfair', 'wine750'),
+  T('liquor-plum', 'Rượu mơ · huy hiệu mận', 'liquor', 'medallion', 'plum', 'cormorant', 'wine750'),
+  T('cosmetic-retro', 'Mỹ phẩm · retro 70s', 'cosmetic', 'retro', 'retro70', 'bungee', 'dropper30'),
+  T('cosmetic-plum', 'Serum · cổ điển mận', 'cosmetic', 'vintage', 'plum', 'prata', 'dropper30'),
+  T('fish-ocean', 'Nước mắm · biển xanh', 'fishsauce', 'band', 'ocean', 'oswald', 'glass500'),
+  T('fish-retro', 'Nước mắm · retro', 'fishsauce', 'retro', 'retro70', 'bungee', 'pet500'),
+  T('brew-tile', 'Cold brew · gạch bông', 'coldbrew', 'tile', 'tileblue', 'playfair', 'glass250'),
+  T('brew-mustard', 'Cold brew · vàng mù tạt', 'coldbrew', 'medallion', 'mustard', 'oswald', 'can330'),
+  T('nut-ocean', 'Sữa hạt · biển nhạt', 'nutmilk', 'pattern', 'ocean', 'baloo', 'pet500'),
+  T('nut-enso', 'Sữa hạt · thư pháp', 'nutmilk', 'enso', 'inkpaper', 'brush', 'glass250'),
+  T('spice-cute', 'Gia vị · dễ thương', 'spice', 'cute', 'candy', 'baloo', 'jarpl'),
+  T('spice-mustard', 'Gia vị · vàng mù tạt', 'spice', 'vintage', 'mustard', 'prata', 'jarpl'),
+  T('honey-retro', 'Mật ong · retro', 'honey', 'retro', 'retro70', 'bungee', 'jar500'),
+  T('honey-pattern', 'Mật ong · hoạ tiết', 'honey', 'pattern', 'honey', 'baloo', 'jar500'),
+  T('juice-ocean', 'Nước ép · biển', 'juice', 'medallion', 'ocean', 'montserrat', 'pet500'),
+  T('juice-enso', 'Nước ép · thư pháp', 'juice', 'enso', 'inkpaper', 'brush', 'glass250'),
+  T('m60-honey-sage', 'Mật ong · xanh lá mộc', 'honey', 'band', 'sage', 'montserrat', 'jarpl', 'kraft', 'wrap', { cap: true }),
+  T('m60-honey-mustard', 'Mật ong · tem vàng', 'honey', 'minimal', 'mustard', 'oswald', 'jar500', 'paper', 'wrap', {}),
+  T('m60-fish-noir', 'Nước mắm · đen sang', 'fishsauce', 'medallion', 'noir', 'cormorant', 'glass500', 'paper', 'frontback', { neck: true }),
+  T('m60-fish-kraft', 'Nước mắm · kraft nhà làm', 'fishsauce', 'vintage', 'amber', 'prata', 'pet500', 'kraft', 'wrap', {}),
+  T('m60-brew-citrus', 'Cold brew · cam tươi', 'coldbrew', 'pattern', 'citrus', 'baloo', 'glass250', 'paper', 'wrap', {}),
+  T('m60-brew-cute', 'Cà phê sữa · dễ thương', 'coldbrew', 'cute', 'candy', 'baloo', 'pet500', 'paper', 'wrap', {}),
+  T('m60-nut-leaf', 'Sữa hạt · lá xanh', 'nutmilk', 'band', 'leaf', 'montserrat', 'glass250', 'paper', 'wrap', {}),
+  T('m60-nut-mustard', 'Sữa bắp · vàng', 'nutmilk', 'retro', 'mustard', 'bungee', 'pet500', 'paper', 'wrap', {}),
+  T('m60-spice-chili', 'Sa tế · đỏ ớt', 'spice', 'band', 'chili', 'oswald', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('m60-spice-enso', 'Muối tôm · thư pháp', 'spice', 'enso', 'inkpaper', 'brush', 'jarpl', 'kraft', 'wrap', { cap: true }),
+  T('m60-juice-leaf', 'Nước ép · lá tươi', 'juice', 'pattern', 'leaf', 'baloo', 'pet500', 'paper', 'wrap', {}),
+  T('m60-juice-tile', 'Nước sâm · gạch bông', 'juice', 'tile', 'tileblue', 'playfair', 'pet500', 'paper', 'wrap', {}),
+  T('m60-cosme-blush', 'Kem dưỡng · hồng nude', 'cosmetic', 'minimal', 'blush', 'cormorant', 'jarpl', 'milky', 'wrap', { cap: true }),
+  T('m60-cosme-sage', 'Serum · thảo mộc', 'cosmetic', 'medallion', 'sage', 'prata', 'dropper30', 'paper', 'wrap', {}),
+  T('m60-liquor-enso', 'Rượu nếp · thư pháp', 'liquor', 'enso', 'inkpaper', 'brush', 'glass500', 'kraft', 'frontback', { neck: true }),
+  T('m60-liquor-navy', 'Rượu ngâm · navy', 'liquor', 'vintage', 'navy', 'cormorant', 'wine750', 'paper', 'frontback', { neck: true }),
+  T('m76-cute-amber-1', 'Sữa hạt · Hổ phách', 'nutmilk', 'cute', 'amber', 'baloo', 'pet500'),
+  T('m76-enso-mustard-2', 'Muối tôm · Vàng mù tạt', 'spice', 'enso', 'mustard', 'brush', 'jarpl', 'kraft', 'wrap', { cap: true }),
+  T('m76-retro-blush-3', 'Sữa bắp · Hồng phấn', 'nutmilk', 'retro', 'blush', 'bungee', 'pet500', 'paper', 'wrap', {}),
+  T('m76-tile-noir-4', 'Rượu · Đen cà phê', 'liquor', 'tile', 'noir', 'playfair', 'wine750'),
+  T('m76-vintage-crimson-5', 'Cold brew · Đỏ truyền thống', 'coldbrew', 'vintage', 'crimson', 'prata', 'glass250', 'kraft', 'wrap'),
+  T('m76-pattern-leaf-6', 'Tinh dầu · Lá non', 'cosmetic', 'pattern', 'leaf', 'playfair', 'dropper30', 'milky'),
+  T('m76-band-amber-7', 'Sữa hạt · Dải băng hổ phách', 'nutmilk', 'band', 'amber', 'baloo', 'pet500', 'paper', 'wrap'),
+  T('m76-minimal-leaf-8', 'Gia vị · Lá non', 'spice', 'minimal', 'leaf', 'montserrat', 'jar500', 'kraft', 'wrap'),
+  T('m76-medallion-crimson-9', 'Serum · Đỏ truyền thống', 'cosmetic', 'medallion', 'crimson', 'playfair', 'dropper30', 'paper', 'wrap'),
+  T('m76-cute-mustard-10', 'Nước ép · Vàng mù tạt', 'juice', 'cute', 'mustard', 'baloo', 'pet500', 'paper', 'wrap'),
+  T('m76-enso-candy-11', 'Nước ép · Kẹo hồng', 'juice', 'enso', 'candy', 'brush', 'glass250'),
+  T('m76-retro-navy-12', 'Sữa bắp · Navy ánh kim', 'nutmilk', 'retro', 'navy', 'bungee', 'pet500', 'paper', 'wrap', {}),
+  T('m76-tile-ocean-13', 'Cold brew · Xanh biển', 'coldbrew', 'tile', 'ocean', 'playfair', 'glass250'),
+  T('m76-vintage-inkpaper-14', 'Rượu ngâm · Mực tàu ấn son', 'liquor', 'vintage', 'inkpaper', 'cormorant', 'wine750', 'paper', 'frontback', { neck: true }),
+  T('m76-pattern-inkpaper-15', 'Nước ép · Mực tàu ấn son', 'juice', 'pattern', 'inkpaper', 'baloo', 'pet500', 'milky'),
+  T('m76-band-leaf-16', 'Sa tế · Lá non', 'spice', 'band', 'leaf', 'oswald', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('m92-retro-candy-1', 'Nước mắm · Kẹo hồng', 'fishsauce', 'retro', 'candy', 'bungee', 'pet500'),
+  T('m92-tile-sage-2', 'Cold brew · Xanh xô thơm', 'coldbrew', 'tile', 'sage', 'playfair', 'glass250'),
+  T('m92-minimal-ocean-3', 'Mật ong · Xanh biển', 'honey', 'minimal', 'ocean', 'oswald', 'jar500', 'paper', 'wrap', {}),
+  T('m92-band-tileblue-4', 'Sữa hạt · Gạch bông lam', 'nutmilk', 'band', 'tileblue', 'montserrat', 'glass250', 'paper', 'wrap', {}),
+  T('m92-enso-navy-5', 'Muối tôm · Navy ánh kim', 'spice', 'enso', 'navy', 'brush', 'jarpl', 'kraft', 'wrap', { cap: true }),
+  T('m92-pattern-blush-6', 'Cold brew · Hồng phấn', 'coldbrew', 'pattern', 'blush', 'baloo', 'glass250', 'paper', 'wrap', {}),
+  T('m92-vintage-leaf-7', 'Rượu ngâm · Lá non', 'liquor', 'vintage', 'leaf', 'cormorant', 'wine750', 'paper', 'frontback', { neck: true }),
+  T('m92-medallion-inkpaper-8', 'Mật ong · Mực tàu ấn son', 'honey', 'medallion', 'inkpaper', 'playfair', 'jar500', 'paper', 'wrap', { cap: true }),
+  T('m92-cute-retro70-9', 'Sữa hạt · Retro 70s', 'nutmilk', 'cute', 'retro70', 'baloo', 'pet500'),
+  T('m92-retro-blush-10', 'Mỹ phẩm · Hồng phấn', 'cosmetic', 'retro', 'blush', 'bungee', 'dropper30'),
+  T('m92-tile-inkpaper-11', 'Nước sâm · Mực tàu ấn son', 'juice', 'tile', 'inkpaper', 'playfair', 'pet500', 'paper', 'wrap', {}),
+  T('m92-minimal-tileblue-12', 'Sữa hạt · Tối giản lam', 'nutmilk', 'minimal', 'tileblue', 'montserrat', 'glass250', 'clear', 'frontback', { white: true }),
+  T('m92-band-honey-13', 'Sữa hạt · Mật vàng', 'nutmilk', 'band', 'honey', 'montserrat', 'glass250', 'paper', 'wrap', {}),
+  T('m92-enso-honey-14', 'Cold brew · Mật vàng', 'coldbrew', 'enso', 'honey', 'brush', 'glass250', 'paper', 'wrap'),
+  T('m92-pattern-crimson-15', 'Cold brew · Hoạ tiết đỏ', 'coldbrew', 'pattern', 'crimson', 'baloo', 'glass250', 'paper', 'wrap', {}),
+  T('m92-vintage-navy-16', 'Cold brew · Navy ánh kim', 'coldbrew', 'vintage', 'navy', 'prata', 'glass250', 'kraft', 'wrap'),
+  T('m108-brew-citrus-noir-1', 'Cold brew · đen cà phê', 'coldbrew', 'pattern', 'noir', 'baloo', 'glass250', 'paper', 'wrap', {}),
+  T('m108-tile-inkpaper-11-navy-2', 'Nước sâm · Navy ánh kim', 'juice', 'tile', 'navy', 'playfair', 'pet500', 'paper', 'wrap', {}),
+  T('m108-tile-ocean-13-retro70-3', 'Cold brew · Retro 70s', 'coldbrew', 'tile', 'retro70', 'playfair', 'glass250'),
+  T('m108-brew-mustard-plum-4', 'Cold brew · mận chín', 'coldbrew', 'medallion', 'plum', 'oswald', 'can330'),
+  T('m108-tile-inkpaper-11-sage-5', 'Nước sâm · Xanh xô thơm', 'juice', 'tile', 'sage', 'playfair', 'pet500', 'paper', 'wrap', {}),
+  T('m108-retro-blush-3-plum-6', 'Sữa bắp · Mận chín', 'nutmilk', 'retro', 'plum', 'bungee', 'pet500', 'paper', 'wrap', {}),
+  T('m108-vintage-leaf-7-amber-7', 'Rượu ngâm · Hổ phách', 'liquor', 'vintage', 'amber', 'cormorant', 'wine750', 'paper', 'frontback', { neck: true }),
+  T('m108-retro-blush-10-tileblue-8', 'Mỹ phẩm · Gạch bông lam', 'cosmetic', 'retro', 'tileblue', 'bungee', 'dropper30'),
+  T('m108-cute-mustard-10-tileblue-9', 'Nước ép · Gạch bông lam', 'juice', 'cute', 'tileblue', 'baloo', 'pet500', 'paper', 'wrap'),
+  T('m108-st-retro-juice-honey-10', 'Nước ép · mật ong', 'juice', 'retro', 'honey', 'bungee', 'pet500'),
+  T('m108-band-amber-7-plum-11', 'Sữa hạt · Dải băng mận chín', 'nutmilk', 'band', 'plum', 'baloo', 'pet500', 'paper', 'wrap'),
+  T('m108-honey-band-tileblue-12', 'Gạch bông lam · dải vàng', 'honey', 'band', 'tileblue', 'montserrat', 'jar500', 'paper', 'wrap', { cap: true }),
+  T('m108-pattern-leaf-6-plum-13', 'Tinh dầu · Mận chín', 'cosmetic', 'pattern', 'plum', 'playfair', 'dropper30', 'milky'),
+  T('m108-cosmetic-retro-mustard-14', 'Mỹ phẩm · vàng mù tạt', 'cosmetic', 'retro', 'mustard', 'bungee', 'dropper30'),
+  T('m108-band-tileblue-4-candy-15', 'Sữa hạt · Kẹo hồng', 'nutmilk', 'band', 'candy', 'montserrat', 'glass250', 'paper', 'wrap', {}),
+  T('m108-st-retro-spice-noir-16', 'Gia vị · đen cà phê', 'spice', 'retro', 'noir', 'bungee', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('m124-cosmetic-retro-mustard-14-noir-1', 'Mỹ phẩm · đen cà phê', 'cosmetic', 'retro', 'noir', 'bungee', 'dropper30'),
+  T('m124-honey-band-tileblue-12-sage-2', 'Xanh xô thơm · dải vàng', 'honey', 'band', 'sage', 'montserrat', 'jar500', 'paper', 'wrap', { cap: true }),
+  T('m124-st-retro-spice-noir-16-amber-3', 'Gia vị · hổ phách', 'spice', 'retro', 'amber', 'bungee', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('m124-band-tileblue-4-candy-15-citrus-5', 'Sữa hạt · Cam tươi', 'nutmilk', 'band', 'citrus', 'montserrat', 'glass250', 'paper', 'wrap', {}),
+  T('m124-retro-candy-1-crimson-6', 'Nước mắm · Đỏ truyền thống', 'fishsauce', 'retro', 'crimson', 'bungee', 'pet500'),
+  T('m124-st-retro-juice-noir-7', 'Nước ép · đen cà phê', 'juice', 'retro', 'noir', 'bungee', 'pet500'),
+  T('m124-cute-mustard-10-tileblue-9-navy-8', 'Nước ép · Navy ánh kim', 'juice', 'cute', 'navy', 'baloo', 'pet500', 'paper', 'wrap'),
+  T('m124-honey-pattern-plum-9', 'Mận chín · hoạ tiết', 'honey', 'pattern', 'plum', 'baloo', 'jar500'),
+  T('m124-tile-inkpaper-11-noir-11', 'Nước sâm · Đen cà phê', 'juice', 'tile', 'noir', 'playfair', 'pet500', 'paper', 'wrap', {}),
+  T('m124-tile-noir-4-amber-12', 'Rượu · Hổ phách', 'liquor', 'tile', 'amber', 'playfair', 'wine750'),
+  T('m124-tile-inkpaper-11-navy-2-candy-13', 'Nước sâm · Kẹo hồng', 'juice', 'tile', 'candy', 'playfair', 'pet500', 'paper', 'wrap', {}),
+  T('m124-retro-blush-10-tileblue-8-sage-14', 'Mỹ phẩm · Xanh xô thơm', 'cosmetic', 'retro', 'sage', 'bungee', 'dropper30'),
+  T('m124-cute-mustard-10-tileblue-9-retro70-15', 'Nước ép · Retro 70s', 'juice', 'cute', 'retro70', 'baloo', 'pet500', 'paper', 'wrap'),
+  T('m124-st-retro-spice-tileblue-16', 'Gia vị · gạch bông lam', 'spice', 'retro', 'tileblue', 'bungee', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('m140-honey-band-tileblue-12-sage-2-noir-1', 'Đen cà phê · dải vàng', 'honey', 'band', 'noir', 'montserrat', 'jar500', 'paper', 'wrap', { cap: true }),
+  T('m140-medallion-crimson-9-honey-2', 'Serum · Mật ong', 'cosmetic', 'medallion', 'honey', 'playfair', 'dropper30', 'paper', 'wrap'),
+  T('m140-honey-band-tileblue-12-sage-2-mustard-3', 'Vàng mù tạt · dải vàng', 'honey', 'band', 'mustard', 'montserrat', 'jar500', 'paper', 'wrap', { cap: true }),
+  T('m140-retro-blush-3-plum-6-sage-4', 'Sữa bắp · Xanh xô thơm', 'nutmilk', 'retro', 'sage', 'bungee', 'pet500', 'paper', 'wrap', {}),
+  T('m140-pattern-leaf-6-plum-13-candy-5', 'Tinh dầu · Kẹo hồng', 'cosmetic', 'pattern', 'candy', 'playfair', 'dropper30', 'milky'),
+  T('m140-vintage-leaf-7-candy-6', 'Rượu ngâm · Kẹo hồng', 'liquor', 'vintage', 'candy', 'cormorant', 'wine750', 'paper', 'frontback', { neck: true }),
+  T('m140-st-retro-juice-honey-10-inkpaper-7', 'Nước ép · mực tàu ấn son', 'juice', 'retro', 'inkpaper', 'bungee', 'pet500'),
+  T('m140-st-retro-spice-candy-8', 'Gia vị · kẹo hồng', 'spice', 'retro', 'candy', 'bungee', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('m140-cute-retro70-9-plum-9', 'Sữa hạt · Mận chín', 'nutmilk', 'cute', 'plum', 'baloo', 'pet500'),
+  T('m140-brew-mustard-plum-4-ocean-10', 'Cold brew · xanh biển', 'coldbrew', 'medallion', 'ocean', 'oswald', 'can330'),
+  T('m140-honey-band-amber-11', 'Hổ phách · dải vàng', 'honey', 'band', 'amber', 'montserrat', 'jar500', 'paper', 'wrap', { cap: true }),
+  T('m140-retro-blush-10-amber-12', 'Mỹ phẩm · Hổ phách', 'cosmetic', 'retro', 'amber', 'bungee', 'dropper30'),
+  T('m140-retro-candy-1-plum-13', 'Nước mắm · Mận chín', 'fishsauce', 'retro', 'plum', 'bungee', 'pet500'),
+  T('m140-cute-mustard-10-tileblue-9-retro70-15-blush-14', 'Nước ép · Hồng phấn', 'juice', 'cute', 'blush', 'baloo', 'pet500', 'paper', 'wrap'),
+  T('m140-band-tileblue-4-candy-15-citrus-5-noir-15', 'Sữa hạt · Đen cà phê', 'nutmilk', 'band', 'noir', 'montserrat', 'glass250', 'paper', 'wrap', {}),
+  T('m140-band-amber-7-mustard-16', 'Sữa hạt · Dải băng vàng mù tạt', 'nutmilk', 'band', 'mustard', 'baloo', 'pet500', 'paper', 'wrap'),
+  T('m156-honey-band-amber-11-citrus-1', 'Cam tươi · dải vàng', 'honey', 'band', 'citrus', 'montserrat', 'jar500', 'paper', 'wrap', { cap: true }),
+  T('m156-retro-candy-1-mustard-2', 'Nước mắm · Vàng mù tạt', 'fishsauce', 'retro', 'mustard', 'bungee', 'pet500'),
+  T('m156-tile-noir-4-leaf-3', 'Rượu · Lá non', 'liquor', 'tile', 'leaf', 'playfair', 'wine750'),
+  T('m156-cosmetic-retro-mustard-14-ocean-4', 'Mỹ phẩm · xanh biển', 'cosmetic', 'retro', 'ocean', 'bungee', 'dropper30'),
+  T('m156-spice-mustard-inkpaper-5', 'Gia vị · mực tàu ấn son', 'spice', 'vintage', 'inkpaper', 'prata', 'jarpl'),
+  T('m156-tile-inkpaper-11-sage-5-chili-6', 'Nước sâm · Ớt đỏ', 'juice', 'tile', 'chili', 'playfair', 'pet500', 'paper', 'wrap', {}),
+  T('m156-tile-noir-4-amber-12-plum-7', 'Rượu · Mận chín', 'liquor', 'tile', 'plum', 'playfair', 'wine750'),
+  T('m156-tile-inkpaper-11-navy-2-crimson-8', 'Nước sâm · Đỏ truyền thống', 'juice', 'tile', 'crimson', 'playfair', 'pet500', 'paper', 'wrap', {}),
+  T('m156-medallion-crimson-9-honey-2-tileblue-9', 'Serum · Gạch bông lam', 'cosmetic', 'medallion', 'tileblue', 'playfair', 'dropper30', 'paper', 'wrap'),
+  T('m156-band-leaf-16-inkpaper-10', 'Sa tế · Mực tàu ấn son', 'spice', 'band', 'inkpaper', 'oswald', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('m156-enso-navy-5-honey-11', 'Muối tôm · Mật ong', 'spice', 'enso', 'honey', 'brush', 'jarpl', 'kraft', 'wrap', { cap: true }),
+  T('m156-tile-noir-4-amber-12-honey-12', 'Rượu · Mật ong', 'liquor', 'tile', 'honey', 'playfair', 'wine750'),
+  T('m156-medallion-crimson-9-plum-13', 'Serum · Mận chín', 'cosmetic', 'medallion', 'plum', 'playfair', 'dropper30', 'paper', 'wrap'),
+  T('m156-vintage-navy-16-noir-14', 'Cold brew · Đen cà phê', 'coldbrew', 'vintage', 'noir', 'prata', 'glass250', 'kraft', 'wrap'),
+  T('m156-honey-pattern-mustard-15', 'Vàng mù tạt · hoạ tiết', 'honey', 'pattern', 'mustard', 'baloo', 'jar500'),
+  T('m156-vintage-inkpaper-14-mustard-16', 'Rượu ngâm · Vàng mù tạt', 'liquor', 'vintage', 'mustard', 'cormorant', 'wine750', 'paper', 'frontback', { neck: true }),
+  T('m172-honey-band-amber-11-citrus-1-plum-1', 'Mận chín · dải vàng', 'honey', 'band', 'plum', 'montserrat', 'jar500', 'paper', 'wrap', { cap: true }),
+  T('m172-retro-candy-1-crimson-6-blush-2', 'Nước mắm · Hồng phấn', 'fishsauce', 'retro', 'blush', 'bungee', 'pet500'),
+  T('m172-vintage-inkpaper-14-noir-3', 'Rượu ngâm · Đen cà phê', 'liquor', 'vintage', 'noir', 'cormorant', 'wine750', 'paper', 'frontback', { neck: true }),
+  T('m172-tile-inkpaper-11-navy-2-crimson-8-plum-4', 'Nước sâm · Mận chín', 'juice', 'tile', 'plum', 'playfair', 'pet500', 'paper', 'wrap', {}),
+  T('m172-tile-noir-4-amber-12-plum-7-candy-5', 'Rượu · Kẹo hồng', 'liquor', 'tile', 'candy', 'playfair', 'wine750'),
+  T('m172-honey-band-amber-11-citrus-1-candy-6', 'Kẹo hồng · dải vàng', 'honey', 'band', 'candy', 'montserrat', 'jar500', 'paper', 'wrap', { cap: true }),
+  T('m172-honey-pattern-plum-9-navy-7', 'Navy ánh kim · hoạ tiết', 'honey', 'pattern', 'navy', 'baloo', 'jar500'),
+  T('m172-st-retro-juice-noir-7-navy-8', 'Nước ép · navy ánh kim', 'juice', 'retro', 'navy', 'bungee', 'pet500'),
+  T('m172-band-leaf-16-plum-9', 'Sa tế · Mận chín', 'spice', 'band', 'plum', 'oswald', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('m172-medallion-crimson-9-plum-13-citrus-10', 'Serum · Cam tươi', 'cosmetic', 'medallion', 'citrus', 'playfair', 'dropper30', 'paper', 'wrap'),
+  T('m172-band-leaf-16-inkpaper-10-navy-11', 'Sa tế · Navy ánh kim', 'spice', 'band', 'navy', 'oswald', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('m172-band-leaf-16-inkpaper-10-retro70-12', 'Sa tế · Retro 70s', 'spice', 'band', 'retro70', 'oswald', 'jarpl', 'paper', 'wrap', { cap: true }),
+  T('m172-pattern-leaf-6-plum-13-amber-13', 'Tinh dầu · Hổ phách', 'cosmetic', 'pattern', 'amber', 'playfair', 'dropper30', 'milky'),
+  T('m172-tile-inkpaper-11-navy-2-mustard-14', 'Nước sâm · Vàng mù tạt', 'juice', 'tile', 'mustard', 'playfair', 'pet500', 'paper', 'wrap', {}),
+  T('m172-band-tileblue-4-candy-15-citrus-5-noir-15-navy-15', 'Sữa hạt · Navy ánh kim', 'nutmilk', 'band', 'navy', 'montserrat', 'glass250', 'paper', 'wrap', {}),
+  T('m172-enso-mustard-2-noir-16', 'Muối tôm · Đen cà phê', 'spice', 'enso', 'noir', 'brush', 'jarpl', 'kraft', 'wrap', { cap: true }),
 ];
 
 // ---------- nội dung ----------
@@ -682,7 +858,7 @@ function FrontPanel({ box, c }: { box: Box; c: Ctx }) {
   const body: TS = { fam: BODY, wt: 600 };
   const script: TS = { fam: SCRIPT, wt: 700 };
   const H = box.h, W = box.w;
-  const pad = Math.max(LB_SAFE_MM + 0.6, Math.min(W, H) * 0.07, spec.layout === 'minimal' ? W * 0.1 : 0);
+  const pad = Math.max(LB_SAFE_MM + 0.6, Math.min(W, H) * 0.07, lbBase(spec.layout) === 'minimal' ? W * 0.1 : 0);
   const inner: Box = { x: box.x + pad, y: box.y + pad, w: W - pad * 2, h: H - pad * 2 };
   const unit = Math.min(H, W * 1.15);
   const artD = Math.min(inner.w * 0.5, H * 0.3);
@@ -693,7 +869,7 @@ function FrontPanel({ box, c }: { box: Box; c: Ctx }) {
   const brandItem = (color: string, scale = 1): Item => ({ k: 'text', text: (data.brand || '').toUpperCase(), ts: bodyB, size: unit * 0.065 * scale, color, maxLines: 1 });
   const nameItem = (color: string, scale = 1, maxLines = 3): Item => ({ k: 'text', text: data.name || '', ts: disp, size: unit * 0.15 * scale, color, maxLines, lh: 1.05 });
 
-  if (spec.layout === 'medallion') {
+  if (lbBase(spec.layout) === 'medallion') {
     return (
       <Stack box={inner} items={[
         { k: 'text', text: (data.since || '').toUpperCase(), ts: { fam: BODY, wt: 800, ls: 0.25 }, size: unit * 0.045, color: ink.sub, maxLines: 1 },
@@ -713,7 +889,7 @@ function FrontPanel({ box, c }: { box: Box; c: Ctx }) {
       ]} />
     );
   }
-  if (spec.layout === 'band') {
+  if (lbBase(spec.layout) === 'band') {
     const topH = H * 0.22, botH = H * 0.17;
     const topB: Box = { x: box.x + pad, y: box.y + LB_SAFE_MM + 0.4, w: W - pad * 2, h: topH - LB_SAFE_MM - 1 };
     const botB: Box = { x: box.x + pad, y: box.y + H - botH + 0.8, w: W - pad * 2, h: botH - LB_SAFE_MM - 1.2 };
@@ -734,7 +910,7 @@ function FrontPanel({ box, c }: { box: Box; c: Ctx }) {
       </g>
     );
   }
-  if (spec.layout === 'minimal') {
+  if (lbBase(spec.layout) === 'minimal') {
     const d = Math.min(inner.w * 0.3, H * 0.22);
     const stackB: Box = { x: inner.x, y: inner.y, w: inner.w, h: inner.h };
     return (
@@ -757,7 +933,7 @@ function FrontPanel({ box, c }: { box: Box; c: Ctx }) {
       </g>
     );
   }
-  if (spec.layout === 'vintage') {
+  if (lbBase(spec.layout) === 'vintage') {
     const i1 = Math.max(1.6, Math.min(W, H) * 0.045), i2 = i1 + Math.max(0.8, Math.min(W, H) * 0.02);
     const fr = (k: number) => ({ x: box.x + k, y: box.y + k, w: W - k * 2, h: H - k * 2 });
     const o = fr(i1), n2 = fr(i2);
@@ -818,13 +994,24 @@ function Background({ W, H, b, c, front }: { W: number; H: number; b: number; c:
   const all = { x: -b, y: -b, w: W + b * 2, h: H + b * 2 };
   const out: ReactNode[] = [];
   if (ink.bg) out.push(<rect key="bg" x={all.x} y={all.y} width={all.w} height={all.h} fill={ink.bg} />);
-  if (spec.layout === 'band') {
+  if (lbBase(spec.layout) === 'band') {
     const topH = (front?.h ?? H) * 0.22, botH = (front?.h ?? H) * 0.17;
     out.push(<rect key="t" x={all.x} y={-b} width={all.w} height={topH + b} fill={ink.accent} />);
     out.push(<rect key="b" x={all.x} y={H - botH} width={all.w} height={botH + b} fill={ink.accent} />);
     out.push(<rect key="t2" x={all.x} y={topH} width={all.w} height={Math.max(0.35, H * 0.008)} fill={ink.fg} opacity={0.5} />);
   }
-  if (spec.layout === 'pattern') {
+  if (spec.layout === 'cute') {
+    const s = Math.max(6, Math.min(H * 0.16, 12));
+    const cols = Math.ceil((W + 2 * b) / s) + 1, rows = Math.ceil((H + 2 * b) / s) + 1;
+    const ms: ReactNode[] = [];
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+      const x = -b + q * s + (r % 2 ? s / 2 : 0), y = -b + r * s + s / 2, h = s * 0.28;
+      ms.push((r + q) % 2
+        ? <circle key={`${r}-${q}`} cx={x} cy={y} r={s * 0.1} fill={ink.accent} />
+        : <path key={`${r}-${q}`} d={`M${x} ${y + h * 0.35}C${x - h} ${y - h * 0.3} ${x - h * 0.45} ${y - h * 0.95} ${x} ${y - h * 0.4}C${x + h * 0.45} ${y - h * 0.95} ${x + h} ${y - h * 0.3} ${x} ${y + h * 0.35}Z`} fill={ink.accent} />);
+    }
+    out.push(<g key="cute" opacity={ink.bg ? 0.3 : 0.45}>{ms}</g>);
+  } else if (lbBase(spec.layout) === 'pattern') {
     const s = Math.max(7, Math.min(H * 0.2, 16));
     const cols = Math.ceil((W + 2 * b) / s) + 1, rows = Math.ceil((H + 2 * b) / s) + 1;
     const ms: ReactNode[] = [];
@@ -834,7 +1021,27 @@ function Background({ W, H, b, c, front }: { W: number; H: number; b: number; c:
     }
     out.push(<g key="pat" opacity={ink.bg ? 0.22 : 0.35}>{ms}</g>);
   }
-  if (spec.layout === 'medallion' && front && ink.bg) {
+  if (spec.layout === 'tile') {
+    const t = Math.max(5, Math.min(H * 0.12, 9));
+    const ms: ReactNode[] = [];
+    for (let y = -b; y < H + b; y += t) for (let x = -b; x < W + b; x += t) {
+      ms.push(<path key={`${x}-${y}`} fillRule="evenodd" d={`M${x + t * 0.05} ${y + t * 0.05}h${t * 0.9}v${t * 0.9}h${-t * 0.9}Z M${x + t / 2} ${y + t * 0.18}L${x + t * 0.82} ${y + t / 2}L${x + t / 2} ${y + t * 0.82}L${x + t * 0.18} ${y + t / 2}Z`} fill={ink.accent} />);
+    }
+    out.push(<g key="tile" opacity={ink.bg ? 0.12 : 0.2}>{ms}</g>);
+  }
+  if (spec.layout === 'retro' && front) {
+    const topH = front.h * 0.22, botH = front.h * 0.17, st = Math.max(0.5, H * 0.009);
+    const cols = ['#E9B44C', '#2E6F68'];
+    cols.forEach((col, i) => {
+      out.push(<rect key={`rt${i}`} x={-b} y={topH + st * (i + 1)} width={W + 2 * b} height={st} fill={col} />);
+      out.push(<rect key={`rb${i}`} x={-b} y={H - botH - st * (i + 2)} width={W + 2 * b} height={st} fill={col} />);
+    });
+  }
+  if (spec.layout === 'enso' && front) {
+    const cx = front.x + front.w / 2, cy = front.y + front.h * 0.47, R = Math.min(front.w, front.h) * 0.47, th = R * 0.1;
+    const a0 = -1.2, a1 = a0 + 1.74 * Math.PI, ic = cx + th * 0.45, r2 = R - th;
+    out.push(<path key="enso" d={`M${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)}A${R} ${R} 0 1 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}L${ic + r2 * Math.cos(a1)} ${cy + r2 * Math.sin(a1)}A${r2} ${r2} 0 1 0 ${ic + r2 * Math.cos(a0)} ${cy + r2 * Math.sin(a0)}Z`} fill={ink.fg} opacity={0.1} />);
+  } else if (lbBase(spec.layout) === 'medallion' && front && ink.bg) {
     // vòng sáng nhẹ sau huy hiệu
     out.push(<ellipse key="glow" cx={front.x + front.w / 2} cy={front.y + front.h / 2} rx={front.w * 0.48} ry={front.h * 0.48} fill={ink.accent} opacity={0.08} />);
   }
@@ -863,7 +1070,7 @@ function LabelContent({ part, W, H, b, o }: { part: LBPart; W: number; H: number
     const gutter = Math.max(1.2, W * 0.008);
     const aB: Box = { x: S + 0.4, y: S + 0.6, w: z.A.w - S - gutter - 0.4, h: H - 2 * S - 1.2 };
     const bB: Box = { x: z.B.x + gutter, y: S + 0.6, w: z.B.w - S - gutter - 0.4, h: H - 2 * S - 1.2 };
-    const band = o.spec.layout === 'band';
+    const band = lbBase(o.spec.layout) === 'band';
     const tb = band ? H * 0.22 : 0, bb = band ? H * 0.17 : 0;
     const shrink = (bx: Box): Box => band ? { ...bx, y: tb + 1.2, h: H - tb - bb - 2.4 } : bx;
     const A = shrink(aB), Bx = shrink(bB);
@@ -886,7 +1093,7 @@ function LabelContent({ part, W, H, b, o }: { part: LBPart; W: number; H: number
     );
   }
   if (part === 'back') {
-    const band = o.spec.layout === 'band';
+    const band = lbBase(o.spec.layout) === 'band';
     const tb = band ? H * 0.12 : 0;
     const plate: Box = { x: S + 0.4, y: S + 0.4 + tb, w: W - 2 * S - 0.8, h: H - 2 * S - 0.8 - tb - (band ? H * 0.08 : 0) };
     const pp = 1.3;
@@ -913,7 +1120,7 @@ function LabelContent({ part, W, H, b, o }: { part: LBPart; W: number; H: number
     return (
       <g>
         {ink.bg && <circle cx={R} cy={R} r={R + b} fill={ink.bg} />}
-        {o.spec.layout === 'pattern' && <Background W={W} H={H} b={b} c={c} front={null} />}
+        {lbBase(o.spec.layout) === 'pattern' && <Background W={W} H={H} b={b} c={c} front={null} />}
         <circle cx={R} cy={R} r={R - Math.max(1.6, R * 0.07)} fill="none" stroke={ink.accent} strokeWidth={Math.max(0.3, R * 0.025)} />
         <circle cx={R} cy={R} r={R - Math.max(2.4, R * 0.11)} fill="none" stroke={ink.accent} strokeWidth={0.2} />
         <Stack box={{ x: R - sq / 2, y: R - sq / 2, w: sq, h: sq }} items={[

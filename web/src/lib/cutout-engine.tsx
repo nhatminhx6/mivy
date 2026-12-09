@@ -6,8 +6,8 @@ import { useId, type CSSProperties } from 'react';
 import { nameFont } from './card-engine';
 
 export type CutKind = 'sticker' | 'keychain';
-export type CutShape = 'diecut' | 'circle' | 'rounded' | 'heart';
-export type TextPos = 'below' | 'over' | 'only';
+export type CutShape = 'diecut' | 'circle' | 'rounded' | 'heart' | 'oval' | 'label' | 'arch' | 'scallop' | 'burst';
+export type TextPos = 'below' | 'above' | 'side' | 'over' | 'only';
 export type Material = 'clear' | 'white';
 
 export const CUT_SHAPES: { id: CutShape; name: string }[] = [
@@ -15,9 +15,16 @@ export const CUT_SHAPES: { id: CutShape; name: string }[] = [
   { id: 'circle', name: 'Tròn' },
   { id: 'rounded', name: 'Vuông bo góc' },
   { id: 'heart', name: 'Trái tim' },
+  { id: 'oval', name: 'Bầu dục' },
+  { id: 'label', name: 'Nhãn ngang' },
+  { id: 'arch', name: 'Vòm' },
+  { id: 'scallop', name: 'Viền sò' },
+  { id: 'burst', name: 'Nổ sao' },
 ];
 export const TEXT_POS: { id: TextPos; name: string }[] = [
   { id: 'below', name: 'Chữ dưới hình' },
+  { id: 'above', name: 'Chữ trên hình' },
+  { id: 'side', name: 'Chữ cạnh hình' },
   { id: 'over', name: 'Chữ đè lên hình' },
   { id: 'only', name: 'Chỉ chữ' },
 ];
@@ -37,43 +44,212 @@ export const ICONS_3D = [
   'bubble_tea', 'hot_beverage', 'pizza', 'hamburger', 'fire', 'rocket', 'airplane', 'video_game', 'camera', 'potted_plant',
   'house', 'trophy', 'thumbs_up', 'light_bulb', 'robot', 'dress', 'lipstick', 'high_heeled_shoe', 'handbag', 't_shirt',
   'running_shoe', 'shopping_bags', 'money_bag', 'delivery_truck', 'beach_with_umbrella', 'artist_palette', 'alarm_clock', 'laptop',
+  'package', 'megaphone', 'calendar', 'check_mark_button', 'shopping_cart', 'pill', 'brain', 'mobile_phone',
 ];
 export const icon3d = (id: string) => `/illustrations/fluent3d/${id}.png`;
 
-export interface CutPreset { id: string; kind: CutKind; name: string; icon: string | null; spec: Partial<CutSpec> }
+export interface CutPreset { id: string; kind: CutKind; niche: string; name: string; icon: string | null; spec: Partial<CutSpec> }
+// nhóm ngành để lọc mẫu (chip trong studio) — chỉ hiện nhóm có mẫu của loại đang xem
+export const CUT_NICHES: { id: string; name: string }[] = [
+  { id: 'fnb', name: 'Đồ ăn · uống' }, { id: 'beauty', name: 'Mỹ phẩm · nước hoa' }, { id: 'shop', name: 'Shop online' },
+  { id: 'party', name: 'Cưới · sinh nhật' }, { id: 'baby', name: 'Mẹ & bé' }, { id: 'school', name: 'Học sinh' },
+  { id: 'event', name: 'Sự kiện' }, { id: 'holiday', name: 'Lễ Tết' },
+  { id: 'name', name: 'Tên riêng' }, { id: 'couple', name: 'Cặp đôi' }, { id: 'fun', name: 'Sở thích' }, { id: 'brand', name: 'Quà shop · sự kiện' },
+];
 export const CUT_PRESETS: CutPreset[] = [
-  { id: 'thanks', kind: 'sticker', name: 'Tem cảm ơn', icon: 'red_heart', spec: { shape: 'circle', edge: '#FFE4EE', text: 'Cảm ơn bạn\nđã ủng hộ!', font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
-  { id: 'bday', kind: 'sticker', name: 'Sinh nhật', icon: 'birthday_cake', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Happy Birthday', font: 'lobster', textColor: '#E3437A', textStroke: '#FFFFFF', textPos: 'below' } },
-  { id: 'married', kind: 'sticker', name: 'Đám cưới', icon: 'ring', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Just Married', font: 'greatvibes', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
-  { id: 'boba', kind: 'sticker', name: 'Trà sữa', icon: 'bubble_tea', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Trà sữa nè!', font: 'baloo', textColor: '#7446D6', textStroke: '#FFFFFF', textPos: 'below' } },
-  { id: 'coffee', kind: 'sticker', name: 'Cà phê', icon: 'hot_beverage', spec: { shape: 'rounded', edge: '#FFF1C2', text: 'Cà phê\nsữa đá', font: 'baloo', textColor: '#7C3F00', textStroke: '', textPos: 'below' } },
-  { id: 'hot', kind: 'sticker', name: 'Hot', icon: 'fire', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'HOT', font: 'bungee', textColor: '#DC2626', textStroke: '#FFFFFF', textPos: 'over' } },
-  { id: 'handmade', kind: 'sticker', name: 'Handmade', icon: 'sparkles', spec: { shape: 'circle', edge: '#E9E1FF', text: 'Handmade\nwith love', font: 'dancing', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
-  { id: 'baby', kind: 'sticker', name: 'Chữ tròn', icon: null, spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Bé yêu\ncủa mẹ', font: 'lobster', textColor: '#2C78DC', textStroke: '', textPos: 'only' } },
-  { id: 'queen', kind: 'sticker', name: 'Queen', icon: 'crown', spec: { shape: 'heart', edge: '#FFE4EE', text: 'Queen', font: 'greatvibes', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
-  { id: 'ship', kind: 'sticker', name: 'Đã đóng gói', icon: 'delivery_truck', spec: { shape: 'rounded', edge: '#DDEEFF', text: 'Đóng gói\ncẩn thận', font: 'montserrat', textColor: '#2C78DC', textStroke: '', textPos: 'below' } },
+  { id: 'thanks', kind: 'sticker', niche: 'shop', name: 'Tem cảm ơn', icon: 'red_heart', spec: { shape: 'circle', edge: '#FFE4EE', text: 'Cảm ơn bạn\nđã ủng hộ!', font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'bday', kind: 'sticker', niche: 'party', name: 'Sinh nhật', icon: 'birthday_cake', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Happy Birthday', font: 'lobster', textColor: '#E3437A', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'married', kind: 'sticker', niche: 'party', name: 'Đám cưới', icon: 'ring', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Just Married', font: 'greatvibes', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
+  { id: 'boba', kind: 'sticker', niche: 'fnb', name: 'Trà sữa', icon: 'bubble_tea', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Trà sữa nè!', font: 'baloo', textColor: '#7446D6', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'coffee', kind: 'sticker', niche: 'fnb', name: 'Cà phê', icon: 'hot_beverage', spec: { shape: 'rounded', edge: '#FFF1C2', text: 'Cà phê\nsữa đá', font: 'baloo', textColor: '#7C3F00', textStroke: '', textPos: 'below' } },
+  { id: 'hot', kind: 'sticker', niche: 'shop', name: 'Hot', icon: 'fire', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'HOT', font: 'bungee', textColor: '#DC2626', textStroke: '#FFFFFF', textPos: 'over' } },
+  { id: 'handmade', kind: 'sticker', niche: 'shop', name: 'Handmade', icon: 'sparkles', spec: { shape: 'circle', edge: '#E9E1FF', text: 'Handmade\nwith love', font: 'dancing', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
+  { id: 'baby', kind: 'sticker', niche: 'baby', name: 'Chữ tròn', icon: null, spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Bé yêu\ncủa mẹ', font: 'lobster', textColor: '#2C78DC', textStroke: '', textPos: 'only' } },
+  { id: 'queen', kind: 'sticker', niche: 'beauty', name: 'Queen', icon: 'crown', spec: { shape: 'heart', edge: '#FFE4EE', text: 'Queen', font: 'greatvibes', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
+  { id: 'ship', kind: 'sticker', niche: 'shop', name: 'Đã đóng gói', icon: 'delivery_truck', spec: { shape: 'rounded', edge: '#DDEEFF', text: 'Đóng gói\ncẩn thận', font: 'montserrat', textColor: '#2C78DC', textStroke: '', textPos: 'below' } },
   // --- Tem nước hoa chiết: mỗi mẫu một bố cục (sang, tối giản, hợp chai chiết) ---
-  { id: 'perfume-script', kind: 'sticker', name: 'Nước hoa · script', icon: null, spec: { shape: 'circle', edge: '#FFF1C2', text: 'Rose Blanc\n10ml', font: 'greatvibes', textColor: '#B08D57', textStroke: '', textPos: 'only' } },
-  { id: 'perfume-bottle', kind: 'sticker', name: 'Nước hoa · chai', icon: 'lotion_bottle', spec: { shape: 'rounded', edge: '#FFFFFF', text: 'Eau de Nuit\n10ml', font: 'cormorant', textColor: '#111827', textStroke: '', textPos: 'below' } },
-  { id: 'perfume-noir', kind: 'sticker', name: 'Nước hoa · noir', icon: null, spec: { shape: 'rounded', edge: '#111827', text: 'NOIR\n50ml', font: 'playfair', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
-  { id: 'perfume-gem', kind: 'sticker', name: 'Nước hoa · đá quý', icon: 'gem_stone', spec: { shape: 'circle', edge: '#FFE4EE', text: 'Velvet\nBloom', font: 'allura', textColor: '#B4234A', textStroke: '', textPos: 'below' } },
-  { id: 'perfume-seal', kind: 'sticker', name: 'Niêm phong chiết', icon: 'glowing_star', spec: { shape: 'circle', edge: '#E9E1FF', text: 'Nước hoa\nchiết · 10ml', font: 'montserrat', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
-  { id: 'perfume-sparkle', kind: 'sticker', name: 'Nước hoa · lấp lánh', icon: 'sparkles', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Floral', font: 'dancing', textColor: '#E3437A', textStroke: '#FFFFFF', textPos: 'over' } },
+  { id: 'perfume-script', kind: 'sticker', niche: 'beauty', name: 'Nước hoa · script', icon: null, spec: { shape: 'circle', edge: '#FFF1C2', text: 'Rose Blanc\n10ml', font: 'greatvibes', textColor: '#B08D57', textStroke: '', textPos: 'only' } },
+  { id: 'perfume-bottle', kind: 'sticker', niche: 'beauty', name: 'Nước hoa · chai', icon: 'lotion_bottle', spec: { shape: 'rounded', edge: '#FFFFFF', text: 'Eau de Nuit\n10ml', font: 'cormorant', textColor: '#111827', textStroke: '', textPos: 'below' } },
+  { id: 'perfume-noir', kind: 'sticker', niche: 'beauty', name: 'Nước hoa · noir', icon: null, spec: { shape: 'rounded', edge: '#111827', text: 'NOIR\n50ml', font: 'playfair', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'perfume-gem', kind: 'sticker', niche: 'beauty', name: 'Nước hoa · đá quý', icon: 'gem_stone', spec: { shape: 'circle', edge: '#FFE4EE', text: 'Velvet\nBloom', font: 'allura', textColor: '#B4234A', textStroke: '', textPos: 'below' } },
+  { id: 'perfume-seal', kind: 'sticker', niche: 'beauty', name: 'Niêm phong chiết', icon: 'glowing_star', spec: { shape: 'circle', edge: '#E9E1FF', text: 'Nước hoa\nchiết · 10ml', font: 'montserrat', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
+  { id: 'perfume-sparkle', kind: 'sticker', niche: 'beauty', name: 'Nước hoa · lấp lánh', icon: 'sparkles', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Floral', font: 'dancing', textColor: '#E3437A', textStroke: '#FFFFFF', textPos: 'over' } },
   // --- Tem nhãn F&B (quán ăn, cà phê, tiệm bánh): dán ly, nhãn hộp, logo, niêm phong ---
-  { id: 'fnb-cup-seal', kind: 'sticker', name: 'Niêm phong ly', icon: 'glowing_star', spec: { shape: 'circle', edge: '#FFF1C2', text: 'Đã niêm phong\nan toàn', font: 'montserrat', textColor: '#B45309', textStroke: '', textPos: 'below' } },
-  { id: 'fnb-box', kind: 'sticker', name: 'Nhãn hộp cơm', icon: 'hamburger', spec: { shape: 'rounded', edge: '#DDEEFF', text: 'Cơm nhà\nngon mỗi ngày', font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'below' } },
-  { id: 'fnb-pizza', kind: 'sticker', name: 'Món nóng giòn', icon: 'pizza', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Nóng giòn', font: 'bungee', textColor: '#DC2626', textStroke: '#FFFFFF', textPos: 'over' } },
-  { id: 'fnb-bakery', kind: 'sticker', name: 'Tiệm bánh', icon: 'birthday_cake', spec: { shape: 'diecut', edge: '#FFE4EE', text: 'Fresh Bakery', font: 'dancing', textColor: '#E3437A', textStroke: '#FFFFFF', textPos: 'below' } },
-  { id: 'fnb-logo-badge', kind: 'sticker', name: 'Logo quán', icon: null, spec: { shape: 'circle', edge: '#111827', text: 'COFFEE\n& TEA', font: 'montserrat', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
-  { id: 'fnb-thanks-order', kind: 'sticker', name: 'Cảm ơn đặt món', icon: 'shopping_bags', spec: { shape: 'rounded', edge: '#E9E1FF', text: 'Cảm ơn\nđã đặt món', font: 'baloo', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
-  { id: 'k-bear', kind: 'keychain', name: 'Tên + gấu', icon: 'teddy_bear', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: 'Bảo Anh', font: 'lobster', textColor: '#E3437A', textStroke: '#FFFFFF', textPos: 'below' } },
-  { id: 'k-couple', kind: 'keychain', name: 'Cặp đôi', icon: 'red_heart', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: 'Khang & Vy', font: 'greatvibes', textColor: '#B4234A', textStroke: '#FFFFFF', textPos: 'over' } },
-  { id: 'k-boba', kind: 'keychain', name: 'Trà sữa', icon: 'bubble_tea', spec: { shape: 'diecut', material: 'white', edge: '#FFFFFF', text: 'Boba', font: 'baloo', textColor: '#7446D6', textStroke: '#FFFFFF', textPos: 'below' } },
-  { id: 'k-star', kind: 'keychain', name: 'Lucky', icon: 'glowing_star', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: 'LUCKY', font: 'bungee', textColor: '#E58F00', textStroke: '#FFFFFF', textPos: 'below' } },
-  { id: 'k-gem', kind: 'keychain', name: 'Tròn', icon: 'gem_stone', spec: { shape: 'circle', material: 'white', edge: '#DDEEFF', text: 'Ngọc', font: 'dancing', textColor: '#2C78DC', textStroke: '', textPos: 'below' } },
-  { id: 'k-heart', kind: 'keychain', name: 'Trái tim', icon: 'teddy_bear', spec: { shape: 'heart', material: 'white', edge: '#FFE4EE', text: 'Bé Na', font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
-  { id: 'k-rocket', kind: 'keychain', name: 'Tên lửa', icon: 'rocket', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: 'To the moon', font: 'montserrat', textColor: '#2C78DC', textStroke: '#FFFFFF', textPos: 'below' } },
-  { id: 'k-game', kind: 'keychain', name: 'Gamer', icon: 'video_game', spec: { shape: 'rounded', material: 'white', edge: '#111827', text: 'GAMER', font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'below' } },
+  { id: 'fnb-cup-seal', kind: 'sticker', niche: 'fnb', name: 'Niêm phong ly', icon: 'glowing_star', spec: { shape: 'circle', edge: '#FFF1C2', text: 'Đã niêm phong\nan toàn', font: 'montserrat', textColor: '#B45309', textStroke: '', textPos: 'below' } },
+  { id: 'fnb-box', kind: 'sticker', niche: 'fnb', name: 'Nhãn hộp cơm', icon: 'hamburger', spec: { shape: 'rounded', edge: '#DDEEFF', text: 'Cơm nhà\nngon mỗi ngày', font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'below' } },
+  { id: 'fnb-pizza', kind: 'sticker', niche: 'fnb', name: 'Món nóng giòn', icon: 'pizza', spec: { shape: 'diecut', edge: '#FFFFFF', text: 'Nóng giòn', font: 'bungee', textColor: '#DC2626', textStroke: '#FFFFFF', textPos: 'over' } },
+  { id: 'fnb-bakery', kind: 'sticker', niche: 'fnb', name: 'Tiệm bánh', icon: 'birthday_cake', spec: { shape: 'diecut', edge: '#FFE4EE', text: 'Fresh Bakery', font: 'dancing', textColor: '#E3437A', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'fnb-logo-badge', kind: 'sticker', niche: 'fnb', name: 'Logo quán', icon: null, spec: { shape: 'circle', edge: '#111827', text: 'COFFEE\n& TEA', font: 'montserrat', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'fnb-thanks-order', kind: 'sticker', niche: 'fnb', name: 'Cảm ơn đặt món', icon: 'shopping_bags', spec: { shape: 'rounded', edge: '#E9E1FF', text: 'Cảm ơn\nđã đặt món', font: 'baloo', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
+  { id: 'k-bear', kind: 'keychain', niche: 'name', name: 'Tên + gấu', icon: 'teddy_bear', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: 'Bảo Anh', font: 'lobster', textColor: '#E3437A', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'k-couple', kind: 'keychain', niche: 'couple', name: 'Cặp đôi', icon: 'red_heart', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: 'Khang & Vy', font: 'greatvibes', textColor: '#B4234A', textStroke: '#FFFFFF', textPos: 'over' } },
+  { id: 'k-boba', kind: 'keychain', niche: 'fun', name: 'Trà sữa', icon: 'bubble_tea', spec: { shape: 'diecut', material: 'white', edge: '#FFFFFF', text: 'Boba', font: 'baloo', textColor: '#7446D6', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'k-star', kind: 'keychain', niche: 'fun', name: 'Lucky', icon: 'glowing_star', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: 'LUCKY', font: 'bungee', textColor: '#E58F00', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'k-gem', kind: 'keychain', niche: 'name', name: 'Tròn', icon: 'gem_stone', spec: { shape: 'circle', material: 'white', edge: '#DDEEFF', text: 'Ngọc', font: 'dancing', textColor: '#2C78DC', textStroke: '', textPos: 'below' } },
+  { id: 'k-heart', kind: 'keychain', niche: 'name', name: 'Trái tim', icon: 'teddy_bear', spec: { shape: 'heart', material: 'white', edge: '#FFE4EE', text: 'Bé Na', font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'k-rocket', kind: 'keychain', niche: 'fun', name: 'Tên lửa', icon: 'rocket', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: 'To the moon', font: 'montserrat', textColor: '#2C78DC', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'k-game', kind: 'keychain', niche: 'fun', name: 'Gamer', icon: 'video_game', spec: { shape: 'rounded', material: 'white', edge: '#111827', text: 'GAMER', font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'below' } },
+  // --- Kho mở rộng (11/2026): mỗi mẫu khác bố cục — hình cắt × vị trí chữ × font ---
+  { id: 'fnb-boba-arch', kind: 'sticker', niche: 'fnb', name: "Trà sữa · vòm", icon: 'bubble_tea', spec: { shape: 'arch', edge: '#F3E8FF', text: "Trà sữa\nnhà làm", font: 'baloo', textColor: '#7446D6', textStroke: '', textPos: 'above' } },
+  { id: 'fnb-coffee-label', kind: 'sticker', niche: 'fnb', name: "Cà phê · nhãn ngang", icon: 'hot_beverage', spec: { shape: 'label', edge: '#FFF1C2', text: "Cà phê\nmuối", font: 'montserrat', textColor: '#7C3F00', textStroke: '', textPos: 'side' } },
+  { id: 'fnb-coffee-stamp', kind: 'sticker', niche: 'fnb', name: "Con dấu cà phê", icon: null, spec: { shape: 'scallop', edge: '#7C3F00', text: "BREW\nDAILY", font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'fnb-bakery-oval', kind: 'sticker', niche: 'fnb', name: "Tiệm bánh · bầu dục", icon: 'birthday_cake', spec: { shape: 'oval', edge: '#FFE4EE', text: "Tiệm bánh\nThu Hà", font: 'dancing', textColor: '#B4234A', textStroke: '', textPos: 'side' } },
+  { id: 'fnb-snack-burst', kind: 'sticker', niche: 'fnb', name: "Ăn vặt cay", icon: 'fire', spec: { shape: 'burst', edge: '#FFF1C2', text: "CAY!", font: 'bungee', textColor: '#DC2626', textStroke: '#FFFFFF', textPos: 'over' } },
+  { id: 'fnb-burger', kind: 'sticker', niche: 'fnb', name: "Ăn vặt", icon: 'hamburger', spec: { shape: 'diecut', edge: '#FFFFFF', text: "Ăn vặt", font: 'lobster', textColor: '#E58F00', textStroke: '#FFFFFF', textPos: 'above' } },
+  { id: 'fnb-pizza-circle', kind: 'sticker', niche: 'fnb', name: "Pizza lò củi", icon: 'pizza', spec: { shape: 'circle', edge: '#FFF7ED', text: "Pizza\nlò củi", font: 'playfair', textColor: '#DC2626', textStroke: '', textPos: 'below' } },
+  { id: 'fnb-hsd', kind: 'sticker', niche: 'fnb', name: "Nhãn NSX/HSD", icon: null, spec: { shape: 'label', edge: '#FFFFFF', text: "NSX: __/__/__\nHSD: __/__/__", font: 'montserrat', textColor: '#111827', textStroke: '', textPos: 'only' } },
+  { id: 'fnb-less-sugar', kind: 'sticker', niche: 'fnb', name: "Ít đường ít đá", icon: null, spec: { shape: 'rounded', edge: '#DDEEFF', text: "ÍT ĐƯỜNG\nÍT ĐÁ", font: 'bungee', textColor: '#2C78DC', textStroke: '', textPos: 'only' } },
+  { id: 'fnb-takeaway', kind: 'sticker', niche: 'fnb', name: "Mang đi", icon: 'shopping_bags', spec: { shape: 'arch', edge: '#FFFFFF', text: "Mang đi\nvui vẻ", font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'fnb-topping-heart', kind: 'sticker', niche: 'fnb', name: "Full topping", icon: 'bubble_tea', spec: { shape: 'heart', edge: '#E9E1FF', text: "Topping", font: 'baloo', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
+  { id: 'beauty-lip-arch', kind: 'sticker', niche: 'beauty', name: "Son handmade", icon: 'lipstick', spec: { shape: 'arch', edge: '#FFE4EE', text: "Son\nhandmade", font: 'cormorant', textColor: '#B4234A', textStroke: '', textPos: 'below' } },
+  { id: 'beauty-serum-label', kind: 'sticker', niche: 'beauty', name: "Serum · nhãn ngang", icon: 'lotion_bottle', spec: { shape: 'label', edge: '#F5EFE6', text: "Serum\nphục hồi", font: 'playfair', textColor: '#111827', textStroke: '', textPos: 'side' } },
+  { id: 'beauty-organic', kind: 'sticker', niche: 'beauty', name: "Organic · viền sò", icon: 'potted_plant', spec: { shape: 'scallop', edge: '#FFF7ED', text: "Organic", font: 'allura', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
+  { id: 'beauty-maison', kind: 'sticker', niche: 'beauty', name: "Maison · bầu dục", icon: null, spec: { shape: 'oval', edge: '#111827', text: "Maison\nThu Hà", font: 'greatvibes', textColor: '#E8C77E', textStroke: '', textPos: 'only' } },
+  { id: 'beauty-boutique', kind: 'sticker', niche: 'beauty', name: "Boutique", icon: 'dress', spec: { shape: 'diecut', edge: '#FFFFFF', text: "Boutique", font: 'playfair', textColor: '#111827', textStroke: '#FFFFFF', textPos: 'above' } },
+  { id: 'beauty-new-burst', kind: 'sticker', niche: 'beauty', name: "Hàng mới về", icon: 'gem_stone', spec: { shape: 'burst', edge: '#E9E1FF', text: "NEW", font: 'bungee', textColor: '#7446D6', textStroke: '#FFFFFF', textPos: 'over' } },
+  { id: 'beauty-heel', kind: 'sticker', niche: 'beauty', name: "Gu sang", icon: 'high_heeled_shoe', spec: { shape: 'circle', edge: '#FFFFFF', text: "Gu sang", font: 'alexbrush', textColor: '#B4234A', textStroke: '', textPos: 'below' } },
+  { id: 'beauty-soap', kind: 'sticker', niche: 'beauty', name: "Xà phòng thiên nhiên", icon: 'sparkles', spec: { shape: 'rounded', edge: '#FFF1C2', text: "Xà phòng\nthiên nhiên", font: 'cormorant', textColor: '#7C3F00', textStroke: '', textPos: 'above' } },
+  { id: 'perfume-oud-arch', kind: 'sticker', niche: 'beauty', name: "Nước hoa · vòm", icon: null, spec: { shape: 'arch', edge: '#3B2A1A', text: "Oud\nWood\n5ml", font: 'cormorant', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'shop-5star', kind: 'sticker', niche: 'shop', name: "Đánh giá 5 sao", icon: 'glowing_star', spec: { shape: 'burst', edge: '#FFF1C2', text: "5 sao\nnha!", font: 'baloo', textColor: '#E58F00', textStroke: '', textPos: 'below' } },
+  { id: 'shop-freeship', kind: 'sticker', niche: 'shop', name: "Freeship", icon: 'delivery_truck', spec: { shape: 'label', edge: '#FFFFFF', text: "FREESHIP", font: 'bungee', textColor: '#2C78DC', textStroke: '', textPos: 'side' } },
+  { id: 'shop-fragile', kind: 'sticker', niche: 'shop', name: "Hàng dễ vỡ", icon: null, spec: { shape: 'label', edge: '#DC2626', text: "HÀNG DỄ VỠ\nNhẹ tay giúp shop", font: 'montserrat', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'shop-thanks-oval', kind: 'sticker', niche: 'shop', name: "Thank you · bầu dục", icon: 'red_heart', spec: { shape: 'oval', edge: '#FFFFFF', text: "Thank\nyou!", font: 'lobster', textColor: '#E3437A', textStroke: '', textPos: 'side' } },
+  { id: 'shop-checked', kind: 'sticker', niche: 'shop', name: "Đã kiểm hàng", icon: 'package', spec: { shape: 'arch', edge: '#FFF1C2', text: "Đã kiểm\nhàng", font: 'montserrat', textColor: '#7C3F00', textStroke: '', textPos: 'below' } },
+  { id: 'shop-sale', kind: 'sticker', niche: 'shop', name: "Sale 50%", icon: null, spec: { shape: 'burst', edge: '#DC2626', text: "SALE\n50%", font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'shop-rebuy', kind: 'sticker', niche: 'shop', name: "Mua lần 2", icon: 'shopping_cart', spec: { shape: 'circle', edge: '#F3E8FF', text: "Mua lần 2\ngiảm 10%", font: 'baloo', textColor: '#7446D6', textStroke: '', textPos: 'above' } },
+  { id: 'shop-review', kind: 'sticker', niche: 'shop', name: "Review nhận quà", icon: 'thumbs_up', spec: { shape: 'rounded', edge: '#DDEEFF', text: "Review\nnhận quà", font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'side' } },
+  { id: 'shop-unbox', kind: 'sticker', niche: 'shop', name: "Quay video mở hàng", icon: 'wrapped_gift', spec: { shape: 'scallop', edge: '#FFE4EE', text: "Quay video\nkhi mở hàng", font: 'montserrat', textColor: '#B4234A', textStroke: '', textPos: 'below' } },
+  { id: 'shop-genuine', kind: 'sticker', niche: 'shop', name: "Chính hãng", icon: 'check_mark_button', spec: { shape: 'diecut', edge: '#FFFFFF', text: "Chính\nhãng", font: 'montserrat', textColor: '#111827', textStroke: '#FFFFFF', textPos: 'side' } },
+  { id: 'shop-love-heart', kind: 'sticker', niche: 'shop', name: "Made with love", icon: null, spec: { shape: 'heart', edge: '#E3437A', text: "Made\nwith love", font: 'dancing', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'shop-logo', kind: 'sticker', niche: 'shop', name: "Logo shop", icon: 'shopping_bags', spec: { shape: 'circle', edge: '#FFFFFF', text: "Gia Khánh\nStore", font: 'playfair', textColor: '#111827', textStroke: '', textPos: 'below' } },
+  { id: 'wed-arch', kind: 'sticker', niche: 'party', name: "Cưới · vòm tên", icon: 'ring', spec: { shape: 'arch', edge: '#FFFFFF', text: "Quốc Bảo\n& Thu Hà", font: 'greatvibes', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
+  { id: 'wed-date', kind: 'sticker', niche: 'party', name: "Save the date", icon: null, spec: { shape: 'oval', edge: '#FFF7F0', text: "Save the date\n12.12.2026", font: 'cormorant', textColor: '#B4234A', textStroke: '', textPos: 'only' } },
+  { id: 'wed-heart', kind: 'sticker', niche: 'party', name: "Tim tên cưới", icon: null, spec: { shape: 'heart', edge: '#B4234A', text: "B & H", font: 'greatvibes', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'wed-thanks', kind: 'sticker', niche: 'party', name: "Cảm ơn khách cưới", icon: 'red_heart', spec: { shape: 'scallop', edge: '#FFE4EE', text: "Thank you", font: 'alexbrush', textColor: '#B4234A', textStroke: '', textPos: 'above' } },
+  { id: 'wed-gift', kind: 'sticker', niche: 'party', name: "Quà cưới", icon: 'wrapped_gift', spec: { shape: 'label', edge: '#FFF7F0', text: "Quà cưới\nBảo & Hà", font: 'playfair', textColor: '#B4234A', textStroke: '', textPos: 'side' } },
+  { id: 'bday-burst', kind: 'sticker', niche: 'party', name: "Sinh nhật · nổ sao", icon: 'party_popper', spec: { shape: 'burst', edge: '#FFF1C2', text: "Sinh nhật\nvui vẻ!", font: 'baloo', textColor: '#E58F00', textStroke: '', textPos: 'below' } },
+  { id: 'bday-name', kind: 'sticker', niche: 'party', name: "Bé Su 3 tuổi", icon: 'birthday_cake', spec: { shape: 'diecut', edge: '#FFFFFF', text: "Bé Su\n3 tuổi", font: 'lobster', textColor: '#2C78DC', textStroke: '#FFFFFF', textPos: 'above' } },
+  { id: 'bday-oval', kind: 'sticker', niche: 'party', name: "Happy Birthday · bầu dục", icon: 'party_popper', spec: { shape: 'oval', edge: '#F3E8FF', text: "Happy\nBirthday", font: 'dancing', textColor: '#7446D6', textStroke: '', textPos: 'side' } },
+  { id: 'month-circle', kind: 'sticker', niche: 'party', name: "Đầy tháng bé", icon: 'teddy_bear', spec: { shape: 'circle', edge: '#DDEEFF', text: "Đầy tháng\nbé Bin", font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'below' } },
+  { id: 'month-scallop', kind: 'sticker', niche: 'party', name: "Mừng đầy tháng", icon: null, spec: { shape: 'scallop', edge: '#FFE4EE', text: "Mừng\nđầy tháng", font: 'lobster', textColor: '#E3437A', textStroke: '', textPos: 'only' } },
+  { id: 'bday-queen', kind: 'sticker', niche: 'party', name: "Birthday Queen", icon: 'crown', spec: { shape: 'arch', edge: '#111827', text: "Birthday\nQueen", font: 'greatvibes', textColor: '#E8C77E', textStroke: '', textPos: 'below' } },
+  { id: 'baby-bear-arch', kind: 'sticker', niche: 'baby', name: "Tên bé · vòm", icon: 'teddy_bear', spec: { shape: 'arch', edge: '#FFE4EE', text: "Bé Na", font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'baby-bottle', kind: 'sticker', niche: 'baby', name: "Nhãn bình sữa", icon: 'teddy_bear', spec: { shape: 'label', edge: '#DDEEFF', text: "Bình sữa\ncủa Bin", font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'side' } },
+  { id: 'baby-love', kind: 'sticker', niche: 'baby', name: "Con yêu", icon: null, spec: { shape: 'heart', edge: '#E3437A', text: "Con yêu", font: 'lobster', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'baby-good', kind: 'sticker', niche: 'baby', name: "Ngoan quá", icon: 'glowing_star', spec: { shape: 'scallop', edge: '#FFF1C2', text: "Ngoan\nquá!", font: 'baloo', textColor: '#E58F00', textStroke: '', textPos: 'above' } },
+  { id: 'baby-medicine', kind: 'sticker', niche: 'baby', name: "Thuốc của bé", icon: 'pill', spec: { shape: 'rounded', edge: '#FFFFFF', text: "Thuốc\ncủa bé", font: 'montserrat', textColor: '#DC2626', textStroke: '', textPos: 'side' } },
+  { id: 'baby-shop', kind: 'sticker', niche: 'baby', name: "Shop mẹ & bé", icon: 'teddy_bear', spec: { shape: 'oval', edge: '#FFFFFF', text: "Mẹ & Bé\nGia Khánh", font: 'baloo', textColor: '#7446D6', textStroke: '', textPos: 'side' } },
+  { id: 'baby-great', kind: 'sticker', niche: 'baby', name: "Giỏi lắm", icon: 'thumbs_up', spec: { shape: 'burst', edge: '#DDEEFF', text: "Giỏi\nlắm!", font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'below' } },
+  { id: 'school-name', kind: 'sticker', niche: 'school', name: "Nhãn vở chữ", icon: null, spec: { shape: 'label', edge: '#FFFFFF', text: "Lê Gia Khánh\nLớp 3A", font: 'montserrat', textColor: '#111827', textStroke: '', textPos: 'only' } },
+  { id: 'school-name-rocket', kind: 'sticker', niche: 'school', name: "Nhãn vở tên lửa", icon: 'rocket', spec: { shape: 'label', edge: '#DDEEFF', text: "Thu Hà\nLớp 5B", font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'side' } },
+  { id: 'school-subject', kind: 'sticker', niche: 'school', name: "Nhãn môn học", icon: 'light_bulb', spec: { shape: 'oval', edge: '#FFF1C2', text: "Vở\nToán", font: 'baloo', textColor: '#E58F00', textStroke: '', textPos: 'side' } },
+  { id: 'school-ten', kind: 'sticker', niche: 'school', name: "Điểm 10", icon: 'glowing_star', spec: { shape: 'burst', edge: '#FFF1C2', text: "10", font: 'bungee', textColor: '#DC2626', textStroke: '#FFFFFF', textPos: 'over' } },
+  { id: 'school-smart', kind: 'sticker', niche: 'school', name: "Học giỏi", icon: 'brain', spec: { shape: 'circle', edge: '#F3E8FF', text: "Học giỏi", font: 'baloo', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
+  { id: 'school-gamer', kind: 'sticker', niche: 'school', name: "Tên · game", icon: 'video_game', spec: { shape: 'arch', edge: '#2C78DC', text: "Quốc Bảo", font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'below' } },
+  { id: 'school-art', kind: 'sticker', niche: 'school', name: "Lớp vẽ", icon: 'artist_palette', spec: { shape: 'diecut', edge: '#FFFFFF', text: "Lớp vẽ\nThu Hà", font: 'lobster', textColor: '#E3437A', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'school-ontime', kind: 'sticker', niche: 'school', name: "Đúng giờ", icon: 'alarm_clock', spec: { shape: 'rounded', edge: '#FFFFFF', text: "Đúng giờ\nnha!", font: 'baloo', textColor: '#DC2626', textStroke: '', textPos: 'above' } },
+  { id: 'event-open', kind: 'sticker', niche: 'event', name: "Khai trương", icon: 'megaphone', spec: { shape: 'burst', edge: '#FFF1C2', text: "Khai\ntrương", font: 'bungee', textColor: '#DC2626', textStroke: '', textPos: 'below' } },
+  { id: 'event-grand', kind: 'sticker', niche: 'event', name: "Grand Opening", icon: 'party_popper', spec: { shape: 'label', edge: '#111827', text: "GRAND\nOPENING", font: 'montserrat', textColor: '#FFFFFF', textStroke: '', textPos: 'side' } },
+  { id: 'event-winner', kind: 'sticker', niche: 'event', name: "Winner", icon: 'trophy', spec: { shape: 'scallop', edge: '#FFFFFF', text: "Winner", font: 'playfair', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
+  { id: 'event-date', kind: 'sticker', niche: 'event', name: "Hẹn ngày", icon: 'calendar', spec: { shape: 'oval', edge: '#FFFFFF', text: "Hẹn bạn\n20.12", font: 'montserrat', textColor: '#2C78DC', textStroke: '', textPos: 'side' } },
+  { id: 'event-vip', kind: 'sticker', niche: 'event', name: "VIP", icon: null, spec: { shape: 'circle', edge: '#111827', text: "VIP", font: 'bungee', textColor: '#E8C77E', textStroke: '', textPos: 'only' } },
+  { id: 'event-launch', kind: 'sticker', niche: 'event', name: "Ra mắt", icon: 'rocket', spec: { shape: 'arch', edge: '#E9E1FF', text: "Ra mắt", font: 'baloo', textColor: '#7446D6', textStroke: '', textPos: 'above' } },
+  { id: 'event-gift', kind: 'sticker', niche: 'event', name: "Quà tặng", icon: 'wrapped_gift', spec: { shape: 'diecut', edge: '#FFFFFF', text: "Quà\ntặng", font: 'lobster', textColor: '#DC2626', textStroke: '#FFFFFF', textPos: 'side' } },
+  { id: 'tet-burst', kind: 'sticker', niche: 'holiday', name: "Tết an khang", icon: null, spec: { shape: 'burst', edge: '#C8102E', text: "Tết\nan khang", font: 'lobster', textColor: '#FFE08A', textStroke: '', textPos: 'only' } },
+  { id: 'tet-lixi', kind: 'sticker', niche: 'holiday', name: "Lì xì", icon: 'money_bag', spec: { shape: 'arch', edge: '#C8102E', text: "Lì xì\nmay mắn", font: 'baloo', textColor: '#FFE08A', textStroke: '', textPos: 'below' } },
+  { id: 'tet-wish', kind: 'sticker', niche: 'holiday', name: "Vạn sự như ý", icon: 'glowing_star', spec: { shape: 'scallop', edge: '#FFF1C2', text: "Vạn sự\nnhư ý", font: 'playfair', textColor: '#C8102E', textStroke: '', textPos: 'above' } },
+  { id: 'mid-autumn', kind: 'sticker', niche: 'holiday', name: "Trung Thu đoàn viên", icon: null, spec: { shape: 'circle', edge: '#1E2A5A', text: "Trung Thu\nđoàn viên", font: 'dancing', textColor: '#FFE08A', textStroke: '', textPos: 'only' } },
+  { id: 'mid-autumn-box', kind: 'sticker', niche: 'holiday', name: "Hộp bánh Trung Thu", icon: 'glowing_star', spec: { shape: 'oval', edge: '#FFF1C2', text: "Bánh\nTrung Thu", font: 'cormorant', textColor: '#7C3F00', textStroke: '', textPos: 'side' } },
+  { id: 'noel-label', kind: 'sticker', niche: 'holiday', name: "Merry Christmas", icon: 'wrapped_gift', spec: { shape: 'label', edge: '#FFFFFF', text: "Merry\nChristmas", font: 'greatvibes', textColor: '#C8102E', textStroke: '', textPos: 'side' } },
+  { id: 'noel-heart', kind: 'sticker', niche: 'holiday', name: "Noel ấm áp", icon: null, spec: { shape: 'heart', edge: '#C8102E', text: "Noel\nấm áp", font: 'lobster', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'baby-fullmonth', kind: 'sticker', niche: 'baby', name: "Đầy tháng", icon: 'teddy_bear', spec: { shape: 'circle', edge: '#FFE4EE', text: "Đầy tháng\nBé Na", font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'baby-firstbday', kind: 'sticker', niche: 'baby', name: "Thôi nôi", icon: 'birthday_cake', spec: { shape: 'scallop', edge: '#FFF1C2', text: "Mừng bé\n1 tuổi", font: 'baloo', textColor: '#E58F00', textStroke: '', textPos: 'below' } },
+  { id: 'baby-clothes', kind: 'sticker', niche: 'baby', name: "Nhãn quần áo bé", icon: null, spec: { shape: 'rounded', edge: '#FFFFFF', text: "Đồ của\nBé Bin", font: 'montserrat', textColor: '#2C78DC', textStroke: '', textPos: 'only' } },
+  { id: 'baby-thanks', kind: 'sticker', niche: 'baby', name: "Cảm ơn mẹ bỉm", icon: 'red_heart', spec: { shape: 'circle', edge: '#FFE4EE', text: "Cảm ơn\nmẹ nhé!", font: 'lobster', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'baby-sleep', kind: 'sticker', niche: 'baby', name: "Bé đang ngủ", icon: 'glowing_star', spec: { shape: 'arch', edge: '#1E2A5A', text: "Bé đang\nngủ", font: 'baloo', textColor: '#FFE08A', textStroke: '', textPos: 'below' } },
+  { id: 'baby-milk', kind: 'sticker', niche: 'baby', name: "Sữa mẹ", icon: 'calendar', spec: { shape: 'label', edge: '#DDEEFF', text: "Sữa mẹ\nNgày ___", font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'side' } },
+  { id: 'school-book', kind: 'sticker', niche: 'school', name: "Nhãn sách giáo khoa", icon: null, spec: { shape: 'label', edge: '#DDEEFF', text: "Sách Tiếng Việt\nLớp 2", font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'only' } },
+  { id: 'school-star', kind: 'sticker', niche: 'school', name: "Bé ngoan", icon: 'glowing_star', spec: { shape: 'burst', edge: '#FFE4EE', text: "Bé\nngoan", font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'school-teacher', kind: 'sticker', niche: 'school', name: "Tri ân thầy cô", icon: 'red_heart', spec: { shape: 'heart', edge: '#DC2626', text: "Tri ân\nthầy cô", font: 'lobster', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'school-reward', kind: 'sticker', niche: 'school', name: "Phần thưởng", icon: 'trophy', spec: { shape: 'scallop', edge: '#FFF1C2', text: "Phần\nthưởng", font: 'bungee', textColor: '#B45309', textStroke: '', textPos: 'below' } },
+  { id: 'school-lunch', kind: 'sticker', niche: 'school', name: "Hộp cơm", icon: 'house', spec: { shape: 'rounded', edge: '#FFFFFF', text: "Hộp cơm\nGia Khánh", font: 'baloo', textColor: '#16A34A', textStroke: '', textPos: 'side' } },
+  { id: 'school-laptop', kind: 'sticker', niche: 'school', name: "Lớp tin học", icon: 'laptop', spec: { shape: 'oval', edge: '#E9E1FF', text: "Lớp\ntin học", font: 'montserrat', textColor: '#7446D6', textStroke: '', textPos: 'side' } },
+  { id: 'event-sale', kind: 'sticker', niche: 'event', name: "Đại tiệc giảm giá", icon: 'fire', spec: { shape: 'burst', edge: '#111827', text: "SALE\nOFF", font: 'bungee', textColor: '#FDE047', textStroke: '', textPos: 'only' } },
+  { id: 'event-workshop', kind: 'sticker', niche: 'event', name: "Workshop", icon: 'light_bulb', spec: { shape: 'label', edge: '#FFFFFF', text: "WORKSHOP\n20.12", font: 'montserrat', textColor: '#111827', textStroke: '', textPos: 'side' } },
+  { id: 'event-thanks', kind: 'sticker', niche: 'event', name: "Cảm ơn đã đến", icon: 'red_heart', spec: { shape: 'circle', edge: '#FFFFFF', text: "Cảm ơn\nbạn đã đến", font: 'lobster', textColor: '#DC2626', textStroke: '', textPos: 'below' } },
+  { id: 'event-checkin', kind: 'sticker', niche: 'event', name: "Check-in", icon: 'camera', spec: { shape: 'arch', edge: '#2C78DC', text: "Check-in\nnha!", font: 'baloo', textColor: '#FFFFFF', textStroke: '', textPos: 'below' } },
+  { id: 'event-team', kind: 'sticker', niche: 'event', name: "Team building", icon: 'trophy', spec: { shape: 'rounded', edge: '#16A34A', text: "TEAM\nBUILDING", font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'event-anniv', kind: 'sticker', niche: 'event', name: "Kỷ niệm thành lập", icon: 'crown', spec: { shape: 'scallop', edge: '#111827', text: "5 năm\nđồng hành", font: 'playfair', textColor: '#E8C77E', textStroke: '', textPos: 'below' } },
+  { id: 'tet-horse', kind: 'sticker', niche: 'holiday', name: "Xuân an lành", icon: null, spec: { shape: 'circle', edge: '#C8102E', text: "Xuân\nan lành", font: 'lobster', textColor: '#FFE08A', textStroke: '', textPos: 'only' } },
+  { id: 'tet-gift', kind: 'sticker', niche: 'holiday', name: "Quà Tết", icon: 'wrapped_gift', spec: { shape: 'label', edge: '#FFF1C2', text: "Quà Tết\nAn Khang", font: 'playfair', textColor: '#C8102E', textStroke: '', textPos: 'side' } },
+  { id: 'valentine', kind: 'sticker', niche: 'holiday', name: "Valentine", icon: 'red_heart', spec: { shape: 'heart', edge: '#FFE4EE', text: "Happy\nValentine", font: 'greatvibes', textColor: '#C8102E', textStroke: '', textPos: 'only' } },
+  { id: 'women-day', kind: 'sticker', niche: 'holiday', name: "Ngày phụ nữ", icon: 'sparkles', spec: { shape: 'heart', edge: '#E3437A', text: "Mừng\n8/3", font: 'lobster', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'halloween', kind: 'sticker', niche: 'holiday', name: "Halloween", icon: 'fire', spec: { shape: 'burst', edge: '#111827', text: "HALLO\nWEEN", font: 'bungee', textColor: '#F97316', textStroke: '', textPos: 'only' } },
+  { id: 'noel-gift', kind: 'sticker', niche: 'holiday', name: "Quà Giáng Sinh", icon: null, spec: { shape: 'scallop', edge: '#14532D', text: "Merry\nXmas", font: 'lobster', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'k-name-label', kind: 'keychain', niche: 'name', name: "Tên · nhãn ngang", icon: null, spec: { shape: 'label', material: 'white', edge: '#FFE4EE', text: "Thu Hà", font: 'greatvibes', textColor: '#B4234A', textStroke: '', textPos: 'only' } },
+  { id: 'k-cake-arch', kind: 'keychain', niche: 'name', name: "Tên · vòm bánh", icon: 'birthday_cake', spec: { shape: 'arch', material: 'white', edge: '#FFFFFF', text: "Bé Su", font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'k-scallop', kind: 'keychain', niche: 'name', name: "Tên · viền sò", icon: 'glowing_star', spec: { shape: 'scallop', material: 'white', edge: '#FFF1C2', text: "Gia Khánh", font: 'baloo', textColor: '#E58F00', textStroke: '', textPos: 'below' } },
+  { id: 'k-robot', kind: 'keychain', niche: 'name', name: "Tên · robot", icon: 'robot', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: "Gia\nKhánh", font: 'baloo', textColor: '#2C78DC', textStroke: '#FFFFFF', textPos: 'side' } },
+  { id: 'k-ring', kind: 'keychain', niche: 'couple', name: "Cặp đôi · nhẫn", icon: 'ring', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: "Bảo & Hà", font: 'greatvibes', textColor: '#B08D57', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'k-couple-heart', kind: 'keychain', niche: 'couple', name: "Cặp đôi · tim chữ", icon: null, spec: { shape: 'heart', material: 'white', edge: '#E3437A', text: "B + H", font: 'lobster', textColor: '#FFFFFF', textStroke: '', textPos: 'only' } },
+  { id: 'k-love-date', kind: 'keychain', niche: 'couple', name: "Ngày yêu", icon: 'red_heart', spec: { shape: 'label', material: 'white', edge: '#FFFFFF', text: "14.02\n2026", font: 'montserrat', textColor: '#B4234A', textStroke: '', textPos: 'side' } },
+  { id: 'k-travel', kind: 'keychain', niche: 'fun', name: "Travel", icon: 'airplane', spec: { shape: 'oval', material: 'white', edge: '#DDEEFF', text: "Travel", font: 'lobster', textColor: '#2C78DC', textStroke: '', textPos: 'side' } },
+  { id: 'k-hot', kind: 'keychain', niche: 'fun', name: "Hot · nổ sao", icon: 'fire', spec: { shape: 'burst', material: 'white', edge: '#FFF1C2', text: "HOT", font: 'bungee', textColor: '#DC2626', textStroke: '#FFFFFF', textPos: 'over' } },
+  { id: 'k-camera', kind: 'keychain', niche: 'fun', name: "Máy ảnh", icon: 'camera', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: "Say cheese", font: 'dancing', textColor: '#111827', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'k-coffee', kind: 'keychain', niche: 'fun', name: "Coffee lover", icon: 'hot_beverage', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: "Coffee\nlover", font: 'lobster', textColor: '#7C3F00', textStroke: '#FFFFFF', textPos: 'above' } },
+  { id: 'k-plant', kind: 'keychain', niche: 'fun', name: "Plant mom", icon: 'potted_plant', spec: { shape: 'rounded', material: 'white', edge: '#FFF1C2', text: "Plant\nmom", font: 'dancing', textColor: '#7C3F00', textStroke: '', textPos: 'above' } },
+  { id: 'k-run', kind: 'keychain', niche: 'fun', name: "Chạy bộ", icon: 'running_shoe', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: "Run!", font: 'bungee', textColor: '#E58F00', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'k-shop', kind: 'keychain', niche: 'brand', name: "Logo shop", icon: 'shopping_bags', spec: { shape: 'circle', material: 'white', edge: '#FFFFFF', text: "Thu Hà\nShop", font: 'playfair', textColor: '#111827', textStroke: '', textPos: 'below' } },
+  { id: 'k-thanks', kind: 'keychain', niche: 'brand', name: "Tri ân khách", icon: 'wrapped_gift', spec: { shape: 'arch', material: 'white', edge: '#FFFFFF', text: "Tri ân\nkhách hàng", font: 'montserrat', textColor: '#DC2626', textStroke: '', textPos: 'below' } },
+  { id: 'k-team', kind: 'keychain', niche: 'brand', name: "Team", icon: 'trophy', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: "Team\nA1", font: 'bungee', textColor: '#B08D57', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'm198-freeship', kind: 'sticker', niche: 'shop', name: 'Freeship', icon: 'delivery_truck', spec: { shape: 'rounded', edge: '#DDEEFF', text: 'FREESHIP', font: 'bungee', textColor: '#2C78DC', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'm198-sale', kind: 'sticker', niche: 'shop', name: 'Sale nổ', icon: 'fire', spec: { shape: 'burst', edge: '#F43F5E', text: 'SALE\n50%', font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'over' } },
+  { id: 'm198-new', kind: 'sticker', niche: 'shop', name: 'Hàng mới về', icon: 'sparkles', spec: { shape: 'scallop', edge: '#FFF1C2', text: 'Hàng mới về', font: 'baloo', textColor: '#E58F00', textStroke: '', textPos: 'below' } },
+  { id: 'm198-fragile', kind: 'sticker', niche: 'shop', name: 'Hàng dễ vỡ', icon: 'package', spec: { shape: 'label', edge: '#111827', text: 'DỄ VỠ\nNhẹ tay giúp shop', font: 'montserrat', textColor: '#FFFFFF', textStroke: '', textPos: 'side' } },
+  { id: 'm198-review', kind: 'sticker', niche: 'shop', name: 'Xin đánh giá 5 sao', icon: 'glowing_star', spec: { shape: 'circle', edge: '#FFF1C2', text: 'Đánh giá 5 sao\ngiúp shop nha!', font: 'baloo', textColor: '#E58F00', textStroke: '', textPos: 'below' } },
+  { id: 'm198-gift', kind: 'sticker', niche: 'shop', name: 'Quà tặng kèm', icon: 'wrapped_gift', spec: { shape: 'heart', edge: '#FFE4EE', text: 'Quà tặng\ndành riêng bạn', font: 'dancing', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'm198-authentic', kind: 'sticker', niche: 'shop', name: 'Chính hãng', icon: 'check_mark_button', spec: { shape: 'scallop', edge: '#E9E1FF', text: 'CHÍNH HÃNG\n100%', font: 'montserrat', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
+  { id: 'm198-unbox', kind: 'sticker', niche: 'shop', name: 'Quay video khi mở hàng', icon: 'camera', spec: { shape: 'rounded', edge: '#FFFFFF', text: 'Quay video\nkhi mở hàng nhé', font: 'baloo', textColor: '#DC2626', textStroke: '', textPos: 'side' } },
+  { id: 'm198-cod', kind: 'sticker', niche: 'shop', name: 'Kiểm hàng trước', icon: 'shopping_bags', spec: { shape: 'oval', edge: '#DDEEFF', text: 'Được kiểm hàng', font: 'montserrat', textColor: '#0F766E', textStroke: '', textPos: 'below' } },
+  { id: 'm198-milktea-cute', kind: 'sticker', niche: 'fnb', name: 'Trà sữa · trân châu', icon: 'bubble_tea', spec: { shape: 'arch', edge: '#FFE4EE', text: 'Thêm trân châu\nthêm yêu đời', font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'm198-coffee-morning', kind: 'sticker', niche: 'fnb', name: 'Cà phê buổi sáng', icon: 'hot_beverage', spec: { shape: 'circle', edge: '#111827', text: 'Good morning', font: 'lobster', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
+  { id: 'm198-burger', kind: 'sticker', niche: 'fnb', name: 'Burger nóng', icon: 'hamburger', spec: { shape: 'burst', edge: '#FFF1C2', text: 'Nóng hổi\nvừa thổi vừa ăn', font: 'bungee', textColor: '#DC2626', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'm198-pizza-slice', kind: 'sticker', niche: 'fnb', name: 'Pizza · niêm hộp', icon: 'pizza', spec: { shape: 'label', edge: '#FFFFFF', text: 'Niêm phong\nđảm bảo vệ sinh', font: 'montserrat', textColor: '#DC2626', textStroke: '', textPos: 'side' } },
+  { id: 'm198-cake-bday', kind: 'sticker', niche: 'fnb', name: 'Bánh kem · nến', icon: 'birthday_cake', spec: { shape: 'scallop', edge: '#FFE4EE', text: 'Bánh nhà làm', font: 'dancing', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'm198-spicy', kind: 'sticker', niche: 'fnb', name: 'Độ cay', icon: 'fire', spec: { shape: 'circle', edge: '#F43F5E', text: 'CAY', font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'over' } },
+  { id: 'm198-veggie', kind: 'sticker', niche: 'fnb', name: 'Món chay', icon: 'potted_plant', spec: { shape: 'oval', edge: '#FFFFFF', text: 'Món chay', font: 'playfair', textColor: '#0F766E', textStroke: '', textPos: 'side' } },
+  { id: 'm198-takeaway', kind: 'sticker', niche: 'fnb', name: 'Mang đi', icon: 'shopping_bags', spec: { shape: 'rounded', edge: '#111827', text: 'TAKE AWAY', font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'below' } },
+  { id: 'm198-hotline', kind: 'sticker', niche: 'fnb', name: 'Hotline đặt món', icon: 'mobile_phone', spec: { shape: 'label', edge: '#FFF1C2', text: 'Đặt món\n0909 123 456', font: 'montserrat', textColor: '#E58F00', textStroke: '', textPos: 'side' } },
+  { id: 'm198-skincare', kind: 'sticker', niche: 'beauty', name: 'Skincare', icon: 'lotion_bottle', spec: { shape: 'arch', edge: '#E9E1FF', text: 'Glow every day', font: 'greatvibes', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
+  { id: 'm198-lipstick', kind: 'sticker', niche: 'beauty', name: 'Son môi', icon: 'lipstick', spec: { shape: 'heart', edge: '#FFE4EE', text: 'Kiss me', font: 'lobster', textColor: '#DC2626', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'm198-nail', kind: 'sticker', niche: 'beauty', name: 'Tiệm nail', icon: 'gem_stone', spec: { shape: 'scallop', edge: '#FFFFFF', text: 'Nail · Mi · Gội', font: 'cormorant', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
+  { id: 'm198-fashion', kind: 'sticker', niche: 'shop', name: 'Shop thời trang', icon: 'dress', spec: { shape: 'oval', edge: '#111827', text: 'New Collection', font: 'playfair', textColor: '#FFFFFF', textStroke: '', textPos: 'below' } },
+  { id: 'm198-shoes', kind: 'sticker', niche: 'shop', name: 'Shop giày', icon: 'running_shoe', spec: { shape: 'rounded', edge: '#DDEEFF', text: 'Bước chân\ntự tin', font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'side' } },
+  { id: 'm198-k-shop', kind: 'keychain', niche: 'brand', name: 'Móc khoá quà shop', icon: 'shopping_bags', spec: { shape: 'diecut', material: 'clear', edge: '#FFFFFF', text: 'Thank you', font: 'lobster', textColor: '#E3437A', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'm201-open', kind: 'sticker', niche: 'shop', name: 'Đang mở cửa', icon: 'house', spec: { shape: 'rounded', edge: '#0F766E', text: 'OPEN\nMở cửa 7h–22h', font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'below' } },
+  { id: 'm201-wifi', kind: 'sticker', niche: 'fnb', name: 'Wifi quán', icon: 'mobile_phone', spec: { shape: 'label', edge: '#FFFFFF', text: 'Wifi: ankhang\nPass: 12345678', font: 'montserrat', textColor: '#111827', textStroke: '', textPos: 'side' } },
+  { id: 'm201-qrpay', kind: 'sticker', niche: 'shop', name: 'Quét mã thanh toán', icon: 'money_bag', spec: { shape: 'rounded', edge: '#DDEEFF', text: 'Quét mã\nchuyển khoản', font: 'montserrat', textColor: '#2C78DC', textStroke: '', textPos: 'side' } },
+  { id: 'm201-bestseller', kind: 'sticker', niche: 'fnb', name: 'Món bán chạy', icon: 'trophy', spec: { shape: 'burst', edge: '#FFF1C2', text: 'BEST\nSELLER', font: 'bungee', textColor: '#E58F00', textStroke: '#FFFFFF', textPos: 'over' } },
+  { id: 'm201-limited', kind: 'sticker', niche: 'shop', name: 'Số lượng có hạn', icon: 'alarm_clock', spec: { shape: 'circle', edge: '#F43F5E', text: 'Số lượng\ncó hạn', font: 'baloo', textColor: '#FFFFFF', textStroke: '', textPos: 'over' } },
+  { id: 'm201-combo', kind: 'sticker', niche: 'fnb', name: 'Combo tiết kiệm', icon: 'hamburger', spec: { shape: 'scallop', edge: '#FFE4EE', text: 'COMBO\ntiết kiệm', font: 'bungee', textColor: '#DC2626', textStroke: '', textPos: 'below' } },
+  { id: 'm201-icecold', kind: 'sticker', niche: 'fnb', name: 'Uống lạnh ngon hơn', icon: 'bubble_tea', spec: { shape: 'oval', edge: '#DDEEFF', text: 'Uống lạnh\nngon hơn', font: 'baloo', textColor: '#2C78DC', textStroke: '', textPos: 'side' } },
+  { id: 'm201-shake', kind: 'sticker', niche: 'fnb', name: 'Lắc đều trước khi uống', icon: 'sparkles', spec: { shape: 'rounded', edge: '#E9E1FF', text: 'Lắc đều\ntrước khi uống', font: 'baloo', textColor: '#7446D6', textStroke: '', textPos: 'below' } },
+  { id: 'm201-expiry', kind: 'sticker', niche: 'fnb', name: 'Hạn dùng', icon: 'calendar', spec: { shape: 'label', edge: '#FFFFFF', text: 'NSX: ....../......\nHSD: ....../......', font: 'montserrat', textColor: '#111827', textStroke: '', textPos: 'only' } },
+  { id: 'm201-homemade', kind: 'sticker', niche: 'fnb', name: 'Nhà làm', icon: 'house', spec: { shape: 'scallop', edge: '#FFF1C2', text: 'Homemade\nwith love', font: 'dancing', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
+  { id: 'm201-nosugar', kind: 'sticker', niche: 'fnb', name: 'Ít đường', icon: 'check_mark_button', spec: { shape: 'circle', edge: '#FFFFFF', text: 'Ít ngọt', font: 'baloo', textColor: '#0F766E', textStroke: '', textPos: 'below' } },
+  { id: 'm201-member', kind: 'sticker', niche: 'shop', name: 'Thành viên thân thiết', icon: 'crown', spec: { shape: 'arch', edge: '#111827', text: 'VIP\nMember', font: 'playfair', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
+  { id: 'm201-follow', kind: 'sticker', niche: 'shop', name: 'Follow shop', icon: 'thumbs_up', spec: { shape: 'rounded', edge: '#FFE4EE', text: 'Follow shop\nnhận voucher', font: 'baloo', textColor: '#E3437A', textStroke: '', textPos: 'side' } },
+  { id: 'm201-voucher', kind: 'sticker', niche: 'shop', name: 'Voucher lần sau', icon: 'wrapped_gift', spec: { shape: 'label', edge: '#FFF1C2', text: 'Giảm 10%\ncho lần sau', font: 'montserrat', textColor: '#DC2626', textStroke: '', textPos: 'side' } },
+  { id: 'm201-handle', kind: 'sticker', niche: 'shop', name: 'Hàng tự tay gói', icon: 'package', spec: { shape: 'heart', edge: '#FFFFFF', text: 'Gói bằng cả\ntrái tim', font: 'dancing', textColor: '#E3437A', textStroke: '', textPos: 'below' } },
+  { id: 'm201-eco', kind: 'sticker', niche: 'shop', name: 'Bao bì xanh', icon: 'potted_plant', spec: { shape: 'circle', edge: '#FFFFFF', text: 'Bao bì\nthân thiện', font: 'montserrat', textColor: '#0F766E', textStroke: '', textPos: 'below' } },
+  { id: 'm201-perfume-mini', kind: 'sticker', niche: 'beauty', name: 'Nước hoa chiết 10ml', icon: 'lotion_bottle', spec: { shape: 'oval', edge: '#111827', text: 'Chiết 10ml', font: 'cormorant', textColor: '#FFFFFF', textStroke: '', textPos: 'below' } },
+  { id: 'm201-spa', kind: 'sticker', niche: 'beauty', name: 'Spa thư giãn', icon: 'sparkles', spec: { shape: 'arch', edge: '#FFE4EE', text: 'Relax & Glow', font: 'greatvibes', textColor: '#B08D57', textStroke: '', textPos: 'below' } },
+  { id: 'm201-organic', kind: 'sticker', niche: 'beauty', name: 'Thiên nhiên', icon: 'potted_plant', spec: { shape: 'scallop', edge: '#FFFFFF', text: 'Organic\n100% tự nhiên', font: 'playfair', textColor: '#0F766E', textStroke: '', textPos: 'below' } },
+  { id: 'm201-bakery-fresh', kind: 'sticker', niche: 'fnb', name: 'Bánh mới ra lò', icon: 'birthday_cake', spec: { shape: 'burst', edge: '#FFF1C2', text: 'Mới ra lò', font: 'lobster', textColor: '#E58F00', textStroke: '#FFFFFF', textPos: 'below' } },
+  { id: 'm201-pizza-hot', kind: 'sticker', niche: 'fnb', name: 'Giao nóng 30 phút', icon: 'delivery_truck', spec: { shape: 'rounded', edge: '#F43F5E', text: 'Giao nóng\n30 phút', font: 'bungee', textColor: '#FFFFFF', textStroke: '', textPos: 'side' } },
+  { id: 'm201-coffee-bean', kind: 'sticker', niche: 'fnb', name: 'Cà phê rang xay', icon: 'hot_beverage', spec: { shape: 'label', edge: '#111827', text: 'Rang mộc\nxay tại quán', font: 'playfair', textColor: '#B08D57', textStroke: '', textPos: 'side' } },
+  { id: 'm201-tech', kind: 'sticker', niche: 'shop', name: 'Shop điện thoại', icon: 'laptop', spec: { shape: 'rounded', edge: '#111827', text: 'Bảo hành\n12 tháng', font: 'montserrat', textColor: '#FFFFFF', textStroke: '', textPos: 'side' } },
+  { id: 'm201-k-cafe', kind: 'keychain', niche: 'brand', name: 'Móc khoá quán cà phê', icon: 'hot_beverage', spec: { shape: 'diecut', material: 'white', edge: '#FFFFFF', text: 'Coffee\nlover', font: 'lobster', textColor: '#B08D57', textStroke: '#FFFFFF', textPos: 'below' } },
 ];
 
 export function defaultCutSpec(kind: CutKind): CutSpec {
@@ -129,7 +305,25 @@ function composeArt(spec: CutSpec, img: HTMLImageElement | null, boxW: number, b
       ctx.fillStyle = spec.textColor; ctx.fillText(l, cx, y);
     });
   };
-  if (useImg) {
+  if (useImg && lines.length && spec.textPos === 'side') {
+    // hình bên trái, chữ bên phải (hợp nhãn ngang / bầu dục)
+    const iw = img!.naturalWidth || 1, ih = img!.naturalHeight || 1;
+    const sc = Math.min((boxW * 0.36) / iw, boxH / ih);
+    const dw = iw * sc, dh = ih * sc, gap = boxW * 0.04;
+    ctx.drawImage(img!, 0, (boxH - dh) / 2, dw, dh);
+    const rest = boxW - dw - gap;
+    const size = fitSize(rest, Math.min(boxH / (lines.length * LH), rest * 0.42, dh * 0.62 / Math.max(1, lines.length * 0.75)));
+    drawLines(dw + gap + rest / 2, (boxH - size * LH * lines.length) / 2, size);
+  } else if (useImg && lines.length && spec.textPos === 'above') {
+    const textH = boxH * Math.min(0.42, 0.22 + 0.1 * (lines.length - 1));
+    const size = fitSize(boxW, textH / (lines.length * LH));
+    const tH = size * LH * lines.length;
+    drawLines(boxW / 2, 0, size);
+    const iw = img!.naturalWidth || 1, ih = img!.naturalHeight || 1;
+    const sc = Math.min(boxW / iw, (boxH - tH) / ih);
+    const dw = iw * sc, dh = ih * sc;
+    ctx.drawImage(img!, (boxW - dw) / 2, tH + size * 0.06, dw, dh);
+  } else if (useImg) {
     const below = lines.length > 0 && spec.textPos === 'below';
     const textH = below ? boxH * Math.min(0.42, 0.22 + 0.1 * (lines.length - 1)) : 0;
     const iw = img!.naturalWidth || 1, ih = img!.naturalHeight || 1;
@@ -389,8 +583,9 @@ export function diecutFromArt(art: HTMLCanvasElement, o: { sizeMm: number; borde
   };
 }
 
-export function buildCut(spec: CutSpec, img: HTMLImageElement | null): CutResult {
-  const P = PXMM;
+// P = px/mm của ảnh raster bên trong. Mặc định PXMM (≈305dpi, cho file in);
+// ảnh mẫu nhỏ ở lưới "Chọn mẫu" truyền P thấp → vẽ nhanh, nhẹ hơn nhiều (toạ độ SVG không đổi).
+export function buildCut(spec: CutSpec, img: HTMLImageElement | null, P: number = PXMM): CutResult {
   const isKey = spec.kind === 'keychain';
   if (spec.shape === 'diecut') {
     const b = Math.max(1, spec.borderMm);
@@ -399,39 +594,96 @@ export function buildCut(spec: CutSpec, img: HTMLImageElement | null): CutResult
     return diecutFromArt(art, { sizeMm: spec.sizeMm, borderMm: spec.borderMm, edge: spec.edge, P, tab: isKey });
   }
 
-  // hình cố định: tròn / vuông bo / trái tim — vẽ theo đơn vị 0.1mm
+  // hình cố định — vẽ theo đơn vị 0.1mm; S = cạnh dài nhất
   const S = spec.sizeMm * 10;
-  const Hs = spec.shape === 'heart' ? S * 0.95 : S;
-  let box = spec.shape === 'circle' ? { x: S * 0.17, y: S * 0.17, w: S * 0.66, h: S * 0.66 }
-    : spec.shape === 'rounded' ? { x: S * 0.1, y: S * 0.1, w: S * 0.8, h: S * 0.8 }
-      : { x: S * 0.2, y: S * 0.25, w: S * 0.6, h: S * 0.5 };
+  const g = fixedShape(spec.shape, S);
+  let box = g.box;
   let hole: CutResult['hole'];
   if (isKey) {
-    // tim: lỗ ở đỉnh thùy trái (chỗ lõm giữa quá sâu, đặt lỗ ở đó sẽ đẩy nội dung xuống nhỏ xíu)
-    const hy = (HOLE_R + 2.6) * 10;
-    hole = { cx: spec.shape === 'heart' ? S * 0.25 : S / 2, cy: hy, r: HOLE_R * 10 };
+    // lỗ ở giữa mép trên; tim: đỉnh thùy trái (chỗ lõm giữa quá sâu). Viền sò / nổ sao: hạ lỗ cho vành mica quanh lỗ nằm trong vòng lõm.
+    let hy = (HOLE_R + 2.6) * 10;
+    if (g.inner) hy = Math.max(hy, g.H / 2 - (g.inner - (HOLE_R + 1.9) * 10));
+    hole = { cx: spec.shape === 'heart' ? S * 0.25 : g.W / 2, cy: hy, r: HOLE_R * 10 };
     const top = hy + HOLE_R * 10 + 18;
     if (box.y < top) box = { ...box, y: top, h: box.h - (top - box.y) };
   }
   const art = trimAlpha(composeArt(spec, img, (box.w / 10) * P, (box.h / 10) * P));
   const k = Math.min(box.w / art.width, box.h / art.height);
   const aw = art.width * k, ah = art.height * k;
-  const ox = MARGIN, oy = MARGIN;
+  const d = g.path(MARGIN, MARGIN);
+  return {
+    w: g.W + MARGIN * 2, h: g.H + MARGIN * 2, d, fill: spec.edge,
+    art: { href: art.toDataURL('image/png'), x: MARGIN + box.x + (box.w - aw) / 2, y: MARGIN + box.y + (box.h - ah) / 2, w: aw, h: ah },
+    hole: hole && { cx: MARGIN + hole.cx, cy: MARGIN + hole.cy, r: hole.r },
+    trimW: Math.round(g.W / 10), trimH: Math.round(g.H / 10),
+  };
+}
+
+// Hình cố định: khung W×H, ô nội dung, đường cắt (1 nét kín), bán kính vòng lõm (sò/nổ sao) để đặt lỗ khoen.
+function fixedShape(shape: CutShape, S: number) {
+  type Box = { x: number; y: number; w: number; h: number };
+  const ring = (ox: number, oy: number, n: number, fn: (i: number, cx: number, cy: number) => string, start: string) => {
+    let d = start;
+    for (let i = 0; i < n; i++) d += fn(i, ox + S / 2, oy + S / 2);
+    return d + 'Z';
+  };
+  const pol = (cx: number, cy: number, r: number, a: number) => `${f1(cx + r * Math.cos(a))} ${f1(cy + r * Math.sin(a))}`;
+  const rrect = (ox: number, oy: number, W: number, H: number, rr: number) =>
+    `M${f1(ox + rr)} ${f1(oy)}H${f1(ox + W - rr)}Q${f1(ox + W)} ${f1(oy)} ${f1(ox + W)} ${f1(oy + rr)}V${f1(oy + H - rr)}Q${f1(ox + W)} ${f1(oy + H)} ${f1(ox + W - rr)} ${f1(oy + H)}H${f1(ox + rr)}Q${f1(ox)} ${f1(oy + H)} ${f1(ox)} ${f1(oy + H - rr)}V${f1(oy + rr)}Q${f1(ox)} ${f1(oy)} ${f1(ox + rr)} ${f1(oy)}Z`;
   const R = S / 2;
-  const d = spec.shape === 'circle'
-    ? `M${ox} ${oy + R}A${R} ${R} 0 1 0 ${ox + S} ${oy + R}A${R} ${R} 0 1 0 ${ox} ${oy + R}Z`
-    : spec.shape === 'rounded'
-      ? (() => { const rr = S * 0.14; return `M${ox + rr} ${oy}H${ox + S - rr}Q${ox + S} ${oy} ${ox + S} ${oy + rr}V${oy + S - rr}Q${ox + S} ${oy + S} ${ox + S - rr} ${oy + S}H${ox + rr}Q${ox} ${oy + S} ${ox} ${oy + S - rr}V${oy + rr}Q${ox} ${oy} ${ox + rr} ${oy}Z`; })()
-      : (() => {
+  let W = S, H = S, inner = 0, box: Box, path: (ox: number, oy: number) => string;
+  switch (shape) {
+    case 'rounded':
+      box = { x: S * 0.1, y: S * 0.1, w: S * 0.8, h: S * 0.8 };
+      path = (ox, oy) => rrect(ox, oy, S, S, S * 0.14);
+      break;
+    case 'heart':
+      H = S * 0.95;
+      box = { x: S * 0.2, y: S * 0.25, w: S * 0.6, h: S * 0.5 };
+      path = (ox, oy) => {
         const X = (v: number) => f1(ox + v * S), Y = (v: number) => f1(oy + v * S);
         return `M${X(0.5)} ${Y(0.24)}C${X(0.5)} ${Y(0.1)} ${X(0.38)} ${Y(0)} ${X(0.25)} ${Y(0)}C${X(0.1)} ${Y(0)} ${X(0)} ${Y(0.12)} ${X(0)} ${Y(0.29)}C${X(0)} ${Y(0.56)} ${X(0.28)} ${Y(0.76)} ${X(0.5)} ${Y(0.95)}C${X(0.72)} ${Y(0.76)} ${X(1)} ${Y(0.56)} ${X(1)} ${Y(0.29)}C${X(1)} ${Y(0.12)} ${X(0.9)} ${Y(0)} ${X(0.75)} ${Y(0)}C${X(0.62)} ${Y(0)} ${X(0.5)} ${Y(0.1)} ${X(0.5)} ${Y(0.24)}Z`;
-      })();
-  return {
-    w: S + MARGIN * 2, h: Hs + MARGIN * 2, d, fill: spec.edge,
-    art: { href: art.toDataURL('image/png'), x: ox + box.x + (box.w - aw) / 2, y: oy + box.y + (box.h - ah) / 2, w: aw, h: ah },
-    hole: hole && { cx: ox + hole.cx, cy: oy + hole.cy, r: hole.r },
-    trimW: spec.sizeMm, trimH: Math.round(Hs / 10),
-  };
+      };
+      break;
+    case 'oval': {
+      H = S * 0.68; const ry = H / 2;
+      box = { x: S * 0.18, y: H / 2 - S * 0.23, w: S * 0.64, h: S * 0.46 };
+      path = (ox, oy) => `M${f1(ox)} ${f1(oy + ry)}A${R} ${f1(ry)} 0 1 0 ${f1(ox + S)} ${f1(oy + ry)}A${R} ${f1(ry)} 0 1 0 ${f1(ox)} ${f1(oy + ry)}Z`;
+      break;
+    }
+    case 'label':
+      H = S * 0.6;
+      box = { x: S * 0.08, y: S * 0.08, w: S * 0.84, h: H - S * 0.16 };
+      path = (ox, oy) => rrect(ox, oy, S, H, S * 0.1);
+      break;
+    case 'arch': {
+      W = S * 0.76; const r = W / 2, rb = S * 0.06;
+      box = { x: W * 0.12, y: S * 0.2, w: W * 0.76, h: S * 0.7 };
+      path = (ox, oy) => `M${f1(ox)} ${f1(oy + r)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(ox + W)} ${f1(oy + r)}V${f1(oy + S - rb)}Q${f1(ox + W)} ${f1(oy + S)} ${f1(ox + W - rb)} ${f1(oy + S)}H${f1(ox + rb)}Q${f1(ox)} ${f1(oy + S)} ${f1(ox)} ${f1(oy + S - rb)}Z`;
+      break;
+    }
+    case 'scallop': {
+      // 16 vỏ sò: cung lồi nối các điểm trên vòng rc, đỉnh cung chạm R ở 4 phía
+      const N = 16, t = Math.PI / N, rc = R / (Math.cos(t) + 0.268 * 2 * Math.sin(t));
+      const c = 2 * rc * Math.sin(t), ar = c * 0.6;
+      inner = rc;
+      box = { x: S * 0.19, y: S * 0.19, w: S * 0.62, h: S * 0.62 };
+      path = (ox, oy) => ring(ox, oy, N, (i, cx, cy) => `A${f1(ar)} ${f1(ar)} 0 0 1 ${pol(cx, cy, rc, (i + 1.5) * 2 * t)}`, `M${pol(ox + R, oy + R, rc, t)}`);
+      break;
+    }
+    case 'burst': {
+      // nổ sao 20 cánh bo tròn (bezier bậc 2) — đỉnh chạm R ở 4 phía
+      const N = 20, t = Math.PI / N, ri = R * 0.83, rq = (R - 0.5 * ri * Math.cos(t)) / 0.5;
+      inner = ri;
+      box = { x: S * 0.2, y: S * 0.2, w: S * 0.6, h: S * 0.6 };
+      path = (ox, oy) => ring(ox, oy, N, (i, cx, cy) => `Q${pol(cx, cy, rq, (i + 1) * 2 * t)} ${pol(cx, cy, ri, (i + 1) * 2 * t + t)}`, `M${pol(ox + R, oy + R, ri, t)}`);
+      break;
+    }
+    default: // circle
+      box = { x: S * 0.17, y: S * 0.17, w: S * 0.66, h: S * 0.66 };
+      path = (ox, oy) => `M${ox} ${oy + R}A${R} ${R} 0 1 0 ${ox + S} ${oy + R}A${R} ${R} 0 1 0 ${ox} ${oy + R}Z`;
+  }
+  return { W, H, box, path, inner };
 }
 
 export function loadImage(src: string): Promise<HTMLImageElement> {

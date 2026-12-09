@@ -85,10 +85,12 @@ export const PC_FONTS: PCFont[] = [
   { id: 'greatvibes', name: 'Great Vibes (chữ ký)', family: 'Great Vibes', weight: 400 },
   { id: 'dancing', name: 'Dancing (viết tay)', family: 'Dancing Script', weight: 700 },
   { id: 'lobster', name: 'Lobster (vui)', family: 'Lobster', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee (retro)', family: 'Bungee', weight: 400 },
 ];
 export const pcFont = (id: string) => PC_FONTS.find((f) => f.id === id) || PC_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const PC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Montserrat:wght@800&family=Baloo+2:wght@800&family=Great+Vibes&family=Dancing+Script:wght@700&family=Lobster&display=swap');`;
+export const PC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Montserrat:wght@800&family=Baloo+2:wght@800&family=Great+Vibes&family=Dancing+Script:wght@700&family=Lobster&family=Mansalva&family=Bungee&display=swap');`;
 
 export function usePCFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -122,6 +124,10 @@ export const PC_PALETTES: PCPalette[] = [
   { id: 'lilac', name: 'Tím lavender', bg: '#E4DBF3', ink: '#3A2B5E', accent: '#7B62B8', accent2: '#E9A6C3', soft: '#F2EDFA' },
   { id: 'sky', name: 'Xanh trời', bg: '#D6E8F5', ink: '#1E3A55', accent: '#3F7FB8', accent2: '#F2B544', soft: '#EBF4FB' },
   { id: 'red', name: 'Đỏ son', bg: '#B8242F', ink: '#FFF4E4', accent: '#F2C463', accent2: '#FFFFFF', soft: '#CF3A45' },
+  { id: 'inkpaper', name: 'Giấy dó · mực son', bg: '#F3EBDA', ink: '#1E1A17', accent: '#A8262B', accent2: '#C9A15B', soft: '#FAF5EA' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F4EDE0', ink: '#1F4E79', accent: '#1F4E79', accent2: '#D9A441', soft: '#FAF6EE' },
+  { id: 'retro', name: 'Retro 70s', bg: '#F3E6CF', ink: '#3A2A1E', accent: '#E8603C', accent2: '#2E8C83', soft: '#F9F0E0' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', ink: '#7A2443', accent: '#E2557A', accent2: '#FFB84C', soft: '#FFF3F6' },
 ];
 export const pcPalette = (id: string) => PC_PALETTES.find((p) => p.id === id) || PC_PALETTES[0];
 
@@ -132,11 +138,19 @@ const lum = (hex: string) => {
 export const darkHex = (hex: string) => lum(hex) < 128;
 
 // ---------- bố cục ----------
-export type PCLayout = 'photo' | 'signature' | 'floral' | 'checker' | 'marble' | 'couple' | 'zodiac' | 'quote';
+export type PCLayout = 'photo' | 'signature' | 'floral' | 'checker' | 'marble' | 'couple' | 'zodiac' | 'quote' | 'brush' | 'tile' | 'retro' | 'cute';
 export const PC_LAYOUTS: { id: PCLayout; name: string; photo?: boolean }[] = [
   { id: 'photo', name: 'Ảnh cá nhân', photo: true }, { id: 'signature', name: 'Tên chữ ký' },
   { id: 'floral', name: 'Hoạ tiết hoa' }, { id: 'checker', name: 'Caro' }, { id: 'marble', name: 'Vân đá' },
   { id: 'couple', name: 'Cặp đôi (2 ốp)' }, { id: 'zodiac', name: 'Chòm sao' }, { id: 'quote', name: 'Câu nói' },
+  { id: 'brush', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
+];
+export const PC_STYLES: { id: string; name: string; layouts: PCLayout[] }[] = [
+  { id: 'classic', name: 'Cá nhân', layouts: ['photo', 'signature', 'floral', 'checker', 'marble', 'couple', 'zodiac', 'quote'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export const pcLayout = (id: string) => PC_LAYOUTS.find((l) => l.id === id) || PC_LAYOUTS[0];
 
@@ -172,6 +186,25 @@ export const PC_TEMPLATES: PCTemplate[] = [
   { id: 'zodiac-black', name: 'Chòm sao · đen nhũ', spec: { layout: 'zodiac', palette: 'black', font: 'playfair' } },
   { id: 'quote-cream', name: 'Câu nói · kem', spec: { layout: 'quote', palette: 'cream', font: 'playfair' } },
   { id: 'quote-red', name: 'Câu nói · đỏ son', spec: { layout: 'quote', palette: 'red', font: 'montserrat' } },
+  { id: 'brush-paper', name: 'Thư pháp · giấy dó', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush' } },
+  { id: 'brush-black', name: 'Thư pháp · đen nhũ', spec: { layout: 'brush', palette: 'black', font: 'brush' } },
+  { id: 'tile-blue', name: 'Gạch bông · lam', spec: { layout: 'tile', palette: 'tile', font: 'playfair' } },
+  { id: 'tile-red', name: 'Gạch bông · đỏ son', spec: { layout: 'tile', palette: 'red', font: 'playfair' } },
+  { id: 'retro-cream', name: 'Retro 70s · kem', spec: { layout: 'retro', palette: 'retro', font: 'bungee' } },
+  { id: 'retro-navy', name: 'Retro 70s · navy', spec: { layout: 'retro', palette: 'navy', font: 'bungee' } },
+  { id: 'cute-candy', name: 'Dễ thương · kẹo hồng', spec: { layout: 'cute', palette: 'candy', font: 'baloo' } },
+  { id: 'cute-sky', name: 'Dễ thương · xanh trời', spec: { layout: 'cute', palette: 'sky', font: 'baloo' } },
+  { id: 'brush-blush', name: 'Thư pháp · hồng phấn', spec: { layout: 'brush', palette: 'blush', font: 'brush' } },
+  { id: 'tile-cream', name: 'Gạch bông · kem', spec: { layout: 'tile', palette: 'cream', font: 'playfair' } },
+  { id: 'cute-lilac', name: 'Dễ thương · tím', spec: { layout: 'cute', palette: 'lilac', font: 'baloo' } },
+  { id: 'brush-cream', name: 'Thư pháp · kem', spec: { layout: 'brush', palette: 'cream', font: 'brush' } },
+  { id: 'tile-navy', name: 'Gạch bông · navy', spec: { layout: 'tile', palette: 'navy', font: 'playfair' } },
+  { id: 'retro-black', name: 'Retro 70s · đen', spec: { layout: 'retro', palette: 'black', font: 'bungee' } },
+  { id: 'cute-blush', name: 'Dễ thương · hồng phấn', spec: { layout: 'cute', palette: 'blush', font: 'baloo' } },
+  { id: 'brush-sage', name: 'Thư pháp · xô thơm', spec: { layout: 'brush', palette: 'sage', font: 'brush' } },
+  { id: 'tile-sky', name: 'Gạch bông · xanh trời', spec: { layout: 'tile', palette: 'sky', font: 'playfair' } },
+  { id: 'retro-red', name: 'Retro 70s · đỏ', spec: { layout: 'retro', palette: 'red', font: 'bungee' } },
+  { id: 'cute-cream', name: 'Dễ thương · kem', spec: { layout: 'cute', palette: 'cream', font: 'baloo' } },
 ];
 
 // ---------- cung hoàng đạo (chòm sao vẽ bằng chấm + nét, toạ độ 0..1) ----------
@@ -201,6 +234,10 @@ export const PC_FIELDS: Record<PCLayout, PCField[]> = {
   marble: [{ key: 'name', label: 'Tên (tạo chữ lồng)', ph: 'Thu Hà' }, { key: 'line', label: 'Dòng nhỏ', ph: 'Est. 2001' }],
   couple: [{ key: 'name', label: 'Người 1 (ốp A)', ph: 'Thu Hà' }, { key: 'name2', label: 'Người 2 (ốp B)', ph: 'Quốc Bảo' }, { key: 'line', label: 'Ngày yêu nhau', ph: '14 · 02 · 2024' }],
   zodiac: [{ key: 'sign', label: 'Cung hoàng đạo', select: ZODIAC.map((z) => z.name) }, { key: 'name', label: 'Tên', ph: 'Bảo Ngọc' }],
+  brush: [{ key: 'name', label: 'Chữ thư pháp', ph: 'Tâm an' }, { key: 'line', label: 'Dòng nhỏ', ph: 'vạn sự an' }],
+  tile: [{ key: 'name', label: 'Tên', ph: 'Thu Hà' }, { key: 'line', label: 'Dòng nhỏ', ph: 'Sài Gòn · gạch bông' }],
+  retro: [{ key: 'name', label: 'Chữ chính', ph: 'Good vibes' }, { key: 'line', label: 'Dòng nhỏ', ph: 'Stay groovy' }],
+  cute: [{ key: 'name', label: 'Tên', ph: 'Bảo Ngọc' }, { key: 'line', label: 'Dòng nhỏ', ph: 'hôm nay vui ghê!' }],
   quote: [{ key: 'quote', label: 'Câu nói', ph: 'Hôm nay vui là được, mai tính tiếp', multiline: true }, { key: 'name', label: 'Ký tên', ph: 'Gia Khánh' }],
 };
 export const PC_SAMPLES: Record<PCLayout, PCData> = {
@@ -212,6 +249,10 @@ export const PC_SAMPLES: Record<PCLayout, PCData> = {
   couple: { name: 'Thu Hà', name2: 'Quốc Bảo', line: '14 · 02 · 2024' },
   zodiac: { sign: '4', name: 'Bảo Ngọc' },
   quote: { quote: 'Hôm nay vui là được, mai tính tiếp', name: 'Gia Khánh' },
+  brush: { name: 'Tâm an', line: 'vạn sự an' },
+  tile: { name: 'Thu Hà', line: 'Sài Gòn · gạch bông' },
+  retro: { name: 'Good vibes', line: 'Stay groovy' },
+  cute: { name: 'Bảo Ngọc', line: 'hôm nay vui ghê!' },
 };
 export const defaultPCData = (layout: PCLayout = 'photo'): PCData => ({ ...PC_SAMPLES[layout] });
 /** đổi bố cục khi khách đã sửa: giữ ô khách tự viết, ô còn chữ mẫu cũ → chữ mẫu mới */
@@ -430,6 +471,69 @@ function Art({ spec, data, art, W, H, ext, side, clear }: {
     T('z', cx, ny, s, z.name.toUpperCase());
     T('zd', cx, ny + 6.5, 3.2, z.dates, { fam: body, weight: 600, fill: p.accent });
     if (name) T('n', cx, Z.y + Z.h - 3, fitSize(name, 'Great Vibes', 400, Z.w - 8, 9, 4), name, { fam: "'Great Vibes'", weight: 400 });
+  } else if (spec.layout === 'brush') {
+    bg(p.bg);
+    const R = Z.w * 0.3, ecy = Z.y + Z.h * 0.28, C = 2 * Math.PI * R;
+    out.push(<circle key="en" cx={cx} cy={ecy} r={R} fill="none" stroke={ink} strokeWidth={R * 0.13} strokeLinecap="round" strokeDasharray={`${(C * 0.84).toFixed(2)} ${C.toFixed(2)}`} strokeDashoffset={(C * 0.16).toFixed(2)} opacity={0.9} />);
+    const ini = (name || 'A').trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+    T('ini', cx, ecy + R * 0.3, Math.min(R * 0.95, (R * 1.3 * 10) / Math.max(1, textW(ini, f.family, f.weight, 10))), ini, { deco: true });
+    const q = R * 0.36, sx = cx + R * 0.62, sy = ecy + R * 0.42;
+    out.push(<g key="seal"><rect x={sx} y={sy} width={q} height={q} fill="none" stroke={accent} strokeWidth={q * 0.12} /><path d={`M${sx + q * 0.26} ${sy + q * 0.38}h${q * 0.48}M${sx + q * 0.5} ${sy + q * 0.22}v${q * 0.56}M${sx + q * 0.26} ${sy + q * 0.64}h${q * 0.48}`} stroke={accent} strokeWidth={q * 0.09} /></g>);
+    const b = fitBlock(name || ' ', f.family, f.weight, Z.w - 6, Z.h * 0.3, 17, 6, 1.1);
+    const y0 = Z.y + Z.h * 0.56 + b.size * 0.8;
+    b.lines.forEach((l, i) => T(`n${i}`, cx, y0 + i * b.size * 1.1, b.size, l));
+    const by = y0 + (b.lines.length - 1) * b.size * 1.1 + b.size * 0.45, bw = Z.w * 0.55;
+    out.push(<path key="bs" d={`M${cx - bw / 2} ${by + 1.4} Q${cx} ${by - 0.4} ${cx + bw / 2} ${by + 0.6} L${cx + bw / 2} ${by + 1.8} Q${cx} ${by + 1.2} ${cx - bw / 2} ${by + 2.4}Z`} fill={ink} />);
+    if (data.line) T('l', cx, by + 9, fitSize(data.line, f.family, f.weight, Z.w - 8, 6, 3.4), data.line, { fill: accent });
+  } else if (spec.layout === 'tile') {
+    bg(p.bg);
+    const n = 5, cs = W / n, c1 = clear ? ink : p.accent, c2 = p.accent2;
+    const row = (y0: number, k: string) => { for (let i = 0; i < n; i++) {
+      const x0 = i * cs, mx = x0 + cs / 2, my = y0 + cs / 2;
+      out.push(<path key={`${k}d${i}`} d={`M${mx} ${y0}L${x0 + cs} ${my}L${mx} ${y0 + cs}L${x0} ${my}Z`} fill={c1} />);
+      out.push(<path key={`${k}c${i}`} d={`M${mx} ${my - cs * 0.22}L${mx + cs * 0.22} ${my}L${mx} ${my + cs * 0.22}L${mx - cs * 0.22} ${my}Z`} fill={c2} />);
+      if (i > 0) out.push(<circle key={`${k}o${i}`} cx={x0} cy={my} r={cs * 0.1} fill={c2} />);
+    } };
+    row(Z.y, 'a'); row(H - 4 - cs * 2, 'b'); row(H - 4 - cs, 'c');
+    out.push(<line key="l1" x1={4} y1={Z.y + cs + 2.5} x2={W - 4} y2={Z.y + cs + 2.5} stroke={c1} strokeWidth={0.5} />);
+    out.push(<line key="l2" x1={4} y1={H - 4 - cs * 2 - 2.5} x2={W - 4} y2={H - 4 - cs * 2 - 2.5} stroke={c1} strokeWidth={0.5} />);
+    const mid = (Z.y + cs + H - 4 - cs * 2) / 2;
+    const s = fitSize(name || ' ', f.family, f.weight, Z.w - 6, 14, 5);
+    if (name) T('n', cx, mid, s, name);
+    if (data.line) T('l', cx, mid + s * 0.5 + 6, fitSize(data.line, 'Dancing Script', 700, Z.w - 8, 6, 3.4), data.line, { fam: "'Dancing Script'", weight: 700, fill: clear ? accent : p.accent2 === p.bg ? accent : (darkHex(p.bg) ? p.accent2 : accent) });
+  } else if (spec.layout === 'retro') {
+    bg(p.bg);
+    const cols3 = [p.accent, '#F2B33D', p.accent2];
+    const R = Z.w * 0.46, by = Z.y + Z.h * 0.36, sw = R * 0.17;
+    cols3.forEach((c, i) => { const rr = R - sw / 2 - i * sw * 1.12; out.push(<path key={`rb${i}`} d={`M${cx - rr} ${by} A${rr} ${rr} 0 0 1 ${cx + rr} ${by}`} fill="none" stroke={c} strokeWidth={sw} />); });
+    out.push(<circle key="sun" cx={cx} cy={by} r={R * 0.2} fill="#F2B33D" />);
+    const b = fitBlock((name || ' ').toUpperCase(), f.family, f.weight, Z.w - 6, Z.h * 0.26, 12, 5, 1.05);
+    const y0 = by + 6 + b.size;
+    b.lines.forEach((l, i) => T(`n${i}`, cx, y0 + i * b.size * 1.05, b.size, l));
+    if (data.line) T('l', cx, y0 + (b.lines.length - 1) * b.size * 1.05 + 9, fitSize(data.line, 'Dancing Script', 700, Z.w - 8, 7, 3.4), data.line, { fam: "'Dancing Script'", weight: 700, fill: accent });
+    cols3.forEach((c, i) => out.push(<rect key={`st${i}`} x={-ext} y={H - 26 + i * 6} width={W + ext * 2} height={4.2} fill={c} />));
+  } else if (spec.layout === 'cute') {
+    bg(p.bg);
+    const e = Z.w * 0.24, ccy = Z.y + Z.h * 0.3, sw = e * 0.085, M = ink, A = p.accent;
+    out.push(<g key="cat">
+      <path d={`M${cx - e * 0.92} ${ccy - e * 0.2}L${cx - e * 0.78} ${ccy - e * 1.05}L${cx - e * 0.28} ${ccy - e * 0.72}M${cx + e * 0.92} ${ccy - e * 0.2}L${cx + e * 0.78} ${ccy - e * 1.05}L${cx + e * 0.28} ${ccy - e * 0.72}`} fill="none" stroke={M} strokeWidth={sw} strokeLinejoin="round" />
+      <ellipse cx={cx} cy={ccy} rx={e} ry={e * 0.82} fill={clear ? 'none' : p.soft} stroke={M} strokeWidth={sw} />
+      <circle cx={cx - e * 0.36} cy={ccy - e * 0.06} r={e * 0.1} fill={M} /><circle cx={cx + e * 0.36} cy={ccy - e * 0.06} r={e * 0.1} fill={M} />
+      <path d={`M${cx - e * 0.18} ${ccy + e * 0.2}q${e * 0.09} ${e * 0.13} ${e * 0.18} 0q${e * 0.09} ${e * 0.13} ${e * 0.18} 0`} stroke={M} strokeWidth={sw * 0.7} fill="none" strokeLinecap="round" />
+      <ellipse cx={cx - e * 0.58} cy={ccy + e * 0.26} rx={e * 0.15} ry={e * 0.1} fill={A} /><ellipse cx={cx + e * 0.58} cy={ccy + e * 0.26} rx={e * 0.15} ry={e * 0.1} fill={A} />
+    </g>);
+    const star = (sx: number, sy: number, r: number) => `M${sx} ${sy - r} Q${sx + r * 0.18} ${sy - r * 0.18} ${sx + r} ${sy} Q${sx + r * 0.18} ${sy + r * 0.18} ${sx} ${sy + r} Q${sx - r * 0.18} ${sy + r * 0.18} ${sx - r} ${sy} Q${sx - r * 0.18} ${sy - r * 0.18} ${sx} ${sy - r}Z`;
+    const r2 = rnd(11);
+    for (let i = 0; i < 14; i++) {
+      const x = 5 + r2() * (W - 10), y = Z.y - 4 + r2() * (H - Z.y);
+      if (Math.abs(x - cx) < e * 1.3 && Math.abs(y - ccy) < e * 1.2) continue;
+      if (y > Z.y + Z.h * 0.5 && y < Z.y + Z.h * 0.8) continue;
+      out.push(i % 2 ? <path key={`s${i}`} d={star(x, y, 1.6 + r2() * 1.6)} fill={i % 4 === 1 ? p.accent2 : A} /> : <circle key={`s${i}`} cx={x} cy={y} r={0.8 + r2() * 0.6} fill={p.accent2} />);
+    }
+    const s = fitSize(name || ' ', f.family, f.weight, Z.w - 6, 13, 5);
+    const ny = Z.y + Z.h * 0.62;
+    if (name) T('n', cx, ny, s, name);
+    if (data.line) T('l', cx, ny + 8, fitSize(data.line, f.family, f.weight, Z.w - 8, 5.5, 3.4), data.line, { fill: A });
   } else { // quote
     bg(p.bg);
     T('q', Z.x + 2, Z.y + 16, 22, '“', { anchor: 'start', fill: accent, deco: true });

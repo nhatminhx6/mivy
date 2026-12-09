@@ -42,7 +42,7 @@ async function audit(page: Page, label: string, minMm: number, maxInks?: number)
 }
 
 test('Mũ bảo hiểm in logo: mẫu, vị trí, màu lụa, logo, tải file, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(760_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

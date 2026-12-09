@@ -47,6 +47,10 @@ export const CAP_THREADS: CapThread[] = [
   { id: 'cream', name: 'Kem · cam đất', c: ['#F2E6CC', '#D9783B', '#3E2A1C'], n: ['Kem', 'Cam đất', 'Nâu cà phê'] },
   { id: 'brown', name: 'Nâu cà phê · kem', c: ['#4A2E1F', '#F2E6CC', '#B5652E'], n: ['Nâu cà phê', 'Kem', 'Nâu cam'] },
   { id: 'orange', name: 'Cam · navy', c: ['#F06A28', '#1E2B47', '#FFFFFF'], n: ['Cam', 'Xanh navy', 'Trắng'] },
+  { id: 'inkred', name: 'Đen mực · đỏ son', c: ['#16171A', '#B3262B', '#5E544A'], n: ['Đen', 'Đỏ son', 'Nâu xám'] },
+  { id: 'tileblue', name: 'Lam gạch bông · vàng', c: ['#1F4E79', '#D9A441', '#F4EEE0'], n: ['Lam', 'Vàng đất', 'Kem'] },
+  { id: 'retro', name: 'Cam · vàng · xanh ngọc', c: ['#E8603C', '#F2B33D', '#2E8C83'], n: ['Cam', 'Vàng', 'Xanh ngọc'] },
+  { id: 'candy', name: 'Hồng đậm · cam · trắng', c: ['#C2456A', '#F2A33A', '#FFFFFF'], n: ['Hồng đậm', 'Cam', 'Trắng'] },
   { id: 'pinkw', name: 'Trắng · hồng đậm', c: ['#FFFFFF', '#C2456A', '#7A2A42'], n: ['Trắng', 'Hồng đậm', 'Mận'] },
 ];
 export const capThread = (id: string) => CAP_THREADS.find((t) => t.id === id) || CAP_THREADS[0];
@@ -59,11 +63,12 @@ export const CAP_FONTS: CapFont[] = [
   { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
 ];
 export const capFont = (id: string) => CAP_FONTS.find((f) => f.id === id) || CAP_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Dancing Script';
-export const CAP_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Bungee&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&display=swap');`;
+export const CAP_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Bungee&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&family=Mansalva&display=swap');`;
 
 export function useCapFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -111,7 +116,15 @@ export const CAP_LAYOUTS: LayoutDef[] = [
   { id: 'run', name: 'Chạy bộ / sự kiện', fields: [F.brand, F.sub, F.year, F.side, F.back], sample: { brand: 'SÀI GÒN NIGHT RUN', sub: '21K', year: '2027', side: 'FINISHER', back: '#saigonnightrun' } },
   { id: 'cafe', name: 'Quán cà phê', fields: [F.brand, F.sub, F.side, F.back], sample: { brand: 'Mộc Coffee', sub: 'COFFEE & TEA', side: 'MỘC', back: 'mockcoffee.vn' } },
   { id: 'travel', name: 'Du lịch', fields: [F.brand, F.sub, F.side, F.back], sample: { brand: 'ĐÀ LẠT', sub: '1500M · 2027', side: 'VIỆT NAM', back: 'Gia đình Thu Hà' } },
+  { id: 'enso', name: 'Vòng thư pháp', fields: [F.brand, F.side, F.back], sample: { brand: 'An Nhiên', side: 'TRÀ', back: 'annhien.tea' } },
+  { id: 'tile', name: 'Gạch bông', fields: [F.brand, F.sub, F.side, F.back], sample: { brand: 'CÀ PHÊ XƯA', sub: 'SÀI GÒN · 1990', side: 'XƯA', back: 'caphexua.vn' } },
+  { id: 'retro', name: 'Hoàng hôn retro', fields: [F.brand, F.sub, F.side, F.back], sample: { brand: 'GOOD VIBES', sub: 'VŨNG TÀU · 2027', side: '70S', back: '#goodvibes' } },
+  { id: 'cute', name: 'Mèo dễ thương', fields: [F.brand, F.sub, F.side, F.back], sample: { brand: 'Mèo Mochi', sub: 'TRÀ SỮA', side: 'MEOW', back: 'meomochi.vn' } },
   { id: 'patch', name: 'Patch chữ nhật', fields: [F.brand, F.sub, F.side, F.back], sample: { brand: 'QUỐC BẢO', sub: 'GARAGE · EST 2020', side: 'QB', back: 'quocbao.vn' } },
+];
+export const CAP_STYLES: { id: string; name: string; layout: string }[] = [
+  { id: 'thuphap', name: 'Thư pháp', layout: 'enso' }, { id: 'gachbong', name: 'Gạch bông', layout: 'tile' },
+  { id: 'retro', name: 'Retro 70s', layout: 'retro' }, { id: 'cute', name: 'Dễ thương', layout: 'cute' },
 ];
 export const capLayout = (id: string) => CAP_LAYOUTS.find((l) => l.id === id) || CAP_LAYOUTS[0];
 export const defaultCapData = (layout = 'wordmark'): CapData => ({ ...capLayout(layout).sample });
@@ -145,7 +158,153 @@ export const CAP_TEMPLATES: CapTemplate[] = [
   T('travel-white', 'Du lịch biển', { kind: 'dad', layout: 'travel', crown: 'white', visor: 'white', threads: 'navy', font: 'oswald', left: true }),
   T('travel-khaki', 'Phượt Hà Giang', { kind: 'trucker', layout: 'travel', crown: 'khaki', visor: 'khaki', threads: 'brown', font: 'bungee', method: 'print', back: true }),
   T('patch-navy', 'Trucker patch navy', { kind: 'trucker', layout: 'patch', crown: 'navy', visor: 'navy', threads: 'gold', font: 'oswald', method: 'print', left: true }),
+  T('st-enso-khaki', 'Thư pháp trên be', { kind: 'dad', layout: 'enso', crown: 'khaki', visor: 'khaki', threads: 'inkred', font: 'brush', back: true }),
+  T('st-enso-white', 'Thư pháp trắng', { kind: 'dad', layout: 'enso', crown: 'white', visor: 'black', threads: 'inkred', font: 'brush', left: true }),
+  T('st-tile-white', 'Gạch bông trên trắng', { kind: 'dad', layout: 'tile', crown: 'white', visor: 'navy', threads: 'tileblue', font: 'playfair', back: true }),
+  T('st-tile-khaki', 'Gạch bông trên be', { kind: 'snap', layout: 'tile', crown: 'khaki', visor: 'navy', threads: 'tileblue', font: 'oswald', left: true }),
+  T('st-retro-white', 'Hoàng hôn retro', { kind: 'trucker', layout: 'retro', crown: 'white', visor: 'navy', threads: 'retro', font: 'bungee', method: 'print', back: true }),
+  T('st-retro-khaki', 'Retro 70s be', { kind: 'dad', layout: 'retro', crown: 'khaki', visor: 'khaki', threads: 'retro', font: 'bungee', left: true }),
+  T('st-cute-pink', 'Mèo trên hồng', { kind: 'dad', layout: 'cute', crown: 'pink', visor: 'pink', threads: 'candy', font: 'baloo', back: true }),
+  T('st-cute-white', 'Mèo trên trắng', { kind: 'dad', layout: 'cute', crown: 'white', visor: 'white', threads: 'candy', font: 'baloo', right: true }),
   T('patch-olive', 'Patch rêu', { kind: 'dad', layout: 'patch', crown: 'olive', visor: 'olive', threads: 'cream', font: 'montserrat', back: true }),
+  T('st-tile-trucker', 'Gạch bông trucker', { kind: 'trucker', layout: 'tile', crown: 'white', visor: 'navy', threads: 'tileblue', font: 'oswald', method: 'print', right: true }),
+  T('st-cute-snap', 'Mèo trên be snapback', { kind: 'snap', layout: 'cute', crown: 'khaki', visor: 'khaki', threads: 'candy', font: 'baloo', back: true }),
+  T('st-enso-snap', 'Thư pháp snapback be', { kind: 'snap', layout: 'enso', crown: 'khaki', visor: 'navy', threads: 'inkred', font: 'brush', left: true }),
+  T('st-tile-snap', 'Gạch bông snapback trắng', { kind: 'snap', layout: 'tile', crown: 'white', visor: 'white', threads: 'tileblue', font: 'playfair', back: true }),
+  T('st-retro-snap', 'Retro snapback trắng', { kind: 'snap', layout: 'retro', crown: 'white', visor: 'white', threads: 'retro', font: 'bungee', left: true }),
+  T('st-cute-trucker', 'Mèo trucker hồng', { kind: 'trucker', layout: 'cute', crown: 'white', visor: 'pink', threads: 'candy', font: 'baloo', method: 'print', right: true }),
+  T('st-enso-navy', 'Thư pháp chỉ vàng trên navy', { kind: 'dad', layout: 'enso', crown: 'navy', visor: 'navy', threads: 'gold', font: 'brush', back: true }),
+  T('st-tile-navy', 'Gạch bông kem trên navy', { kind: 'dad', layout: 'tile', crown: 'navy', visor: 'navy', threads: 'cream', font: 'playfair' }),
+  T('st-retro-trucker', 'Retro trucker be rêu', { kind: 'trucker', layout: 'retro', crown: 'khaki', visor: 'olive', threads: 'retro', font: 'bungee' }),
+  T('st-cute-dad', 'Dễ thương trắng', { kind: 'dad', layout: 'cute', crown: 'white', visor: 'blue', threads: 'candy', font: 'baloo' }),
+  T('m60-milktea-pink', 'Trà sữa mèo hồng', { kind: 'dad', layout: 'cute', crown: 'pink', visor: 'pink', threads: 'candy', font: 'baloo', back: true }),
+  T('m60-milktea-cream', 'Trà sữa mèo trắng', { kind: 'dad', layout: 'cute', crown: 'white', visor: 'white', threads: 'candy', font: 'baloo', left: true }),
+  T('m60-tea-khaki', 'Trà quán thư pháp be', { kind: 'dad', layout: 'enso', crown: 'khaki', visor: 'khaki', threads: 'inkred', font: 'brush', back: true }),
+  T('m60-tea-black', 'Trà quán thư pháp đen', { kind: 'dad', layout: 'enso', crown: 'black', visor: 'black', threads: 'cream', font: 'brush', right: true }),
+  T('m60-cafe-tile-white', 'Cà phê xưa gạch bông', { kind: 'dad', layout: 'tile', crown: 'white', visor: 'navy', threads: 'tileblue', font: 'playfair', back: true }),
+  T('m60-cafe-tile-khaki', 'Cà phê xưa be', { kind: 'snap', layout: 'tile', crown: 'khaki', visor: 'khaki', threads: 'tileblue', font: 'playfair', left: true }),
+  T('m60-food-retro', 'Quán ăn retro', { kind: 'trucker', layout: 'retro', crown: 'mustard', visor: 'olive', threads: 'retro', font: 'bungee', method: 'print', back: true }),
+  T('m60-bar-retro', 'Quán bar retro đen', { kind: 'snap', layout: 'retro', crown: 'black', visor: 'black', threads: 'retro', font: 'bungee', right: true }),
+  T('m60-grocery-olive', 'Tạp hoá chữ rêu', { kind: 'dad', layout: 'wordmark', crown: 'olive', visor: 'olive', threads: 'cream', font: 'montserrat', left: true, back: true }),
+  T('m60-delivery-red', 'Giao hàng đỏ', { kind: 'trucker', layout: 'wordmark', crown: 'red', visor: 'red', threads: 'white', font: 'oswald', method: 'print', back: true }),
+  T('m60-bakery-mustard', 'Tiệm bánh mù tạt', { kind: 'dad', layout: 'cafe', crown: 'mustard', visor: 'mustard', threads: 'brown', font: 'playfair', left: true }),
+  T('m60-garage-patch', 'Garage patch đỏ', { kind: 'trucker', layout: 'patch', crown: 'red', visor: 'black', threads: 'white', font: 'oswald', method: 'print', back: true }),
+  T('m60-pharma-white', 'Nhà thuốc logo trắng', { kind: 'dad', layout: 'logo', crown: 'white', visor: 'blue', threads: 'navy', font: 'montserrat', back: true }),
+  T('m60-spa-pink', 'Spa logo hồng', { kind: 'dad', layout: 'logo', crown: 'pink', visor: 'pink', threads: 'pinkw', font: 'playfair', left: true }),
+  T('m60-shop-grey', 'Shop chữ vòm xám', { kind: 'snap', layout: 'arc', crown: 'grey', visor: 'black', threads: 'black', font: 'bungee', back: true }),
+  T('m60-farm-badge', 'Nông trại huy hiệu be', { kind: 'trucker', layout: 'badge', crown: 'khaki', visor: 'olive', threads: 'brown', font: 'oswald', method: 'print', left: true }),
+  T('m76-bbq-black', 'Quán nướng chữ vòm đen', { kind: 'snap', layout: 'arc', crown: 'black', visor: 'black', threads: 'orange', font: 'bungee', back: true }),
+  T('m76-pho-red', 'Quán phở thư pháp đỏ', { kind: 'dad', layout: 'enso', crown: 'red', visor: 'red', threads: 'gold', font: 'brush', left: true }),
+  T('m76-cafe-navy-logo', 'Cà phê logo navy', { kind: 'dad', layout: 'logo', crown: 'navy', visor: 'navy', threads: 'white', font: 'montserrat', back: true }),
+  T('m76-bakery-white-cafe', 'Tiệm bánh trắng nâu', { kind: 'dad', layout: 'cafe', crown: 'white', visor: 'khaki', threads: 'brown', font: 'playfair', right: true }),
+  T('m76-gym-grey', 'Phòng gym xám đen', { kind: 'snap', layout: 'wordmark', crown: 'grey', visor: 'black', threads: 'black', font: 'oswald', back: true }),
+  T('m76-icecream-pink', 'Kem tươi dễ thương hồng', { kind: 'trucker', layout: 'cute', crown: 'pink', visor: 'white', threads: 'pinkw', font: 'baloo', method: 'print', left: true }),
+  T('m76-repair-blue', 'Sửa xe huy hiệu xanh', { kind: 'trucker', layout: 'badge', crown: 'blue', visor: 'navy', threads: 'white', font: 'oswald', method: 'print', back: true }),
+  T('m76-market-mustard', 'Chợ quê chữ vòm vàng', { kind: 'dad', layout: 'arc', crown: 'mustard', visor: 'mustard', threads: 'black', font: 'bungee', left: true }),
+  T('m76-coffee-olive-tile', 'Cà phê gạch bông rêu', { kind: 'dad', layout: 'tile', crown: 'olive', visor: 'olive', threads: 'cream', font: 'playfair', back: true }),
+  T('m76-snack-retro-white', 'Ăn vặt retro trắng', { kind: 'trucker', layout: 'retro', crown: 'white', visor: 'red', threads: 'retro', font: 'bungee', method: 'print', right: true }),
+  T('m76-florist-khaki', 'Tiệm hoa logo be', { kind: 'dad', layout: 'logo', crown: 'khaki', visor: 'khaki', threads: 'brown', font: 'playfair', back: true }),
+  T('m76-seafood-navy-patch', 'Hải sản patch navy', { kind: 'trucker', layout: 'patch', crown: 'navy', visor: 'navy', threads: 'orange', font: 'oswald', method: 'print', left: true }),
+  T('m76-tea-white-enso', 'Trà đạo chữ mực trắng', { kind: 'dad', layout: 'enso', crown: 'white', visor: 'white', threads: 'inkred', font: 'brush', back: true }),
+  T('m76-car-wash-blue', 'Rửa xe chữ xanh', { kind: 'snap', layout: 'wordmark', crown: 'blue', visor: 'blue', threads: 'white', font: 'montserrat', right: true }),
+  T('m76-kids-mustard-cute', 'Đồ chơi trẻ em vàng', { kind: 'dad', layout: 'cute', crown: 'mustard', visor: 'blue', threads: 'white', font: 'baloo', left: true }),
+  T('m76-beer-black-badge', 'Quán bia huy hiệu đen', { kind: 'snap', layout: 'badge', crown: 'black', visor: 'red', threads: 'gold', font: 'oswald', back: true }),
+  T('m92-st-tile-white-mustard-1', 'Gạch bông trên vàng mù tạt', { kind: 'dad', layout: 'tile', crown: 'mustard', visor: 'navy', threads: 'tileblue', font: 'playfair', back: true }),
+  T('m92-pho-red-navy-2', 'Quán phở thư pháp xanh navy', { kind: 'dad', layout: 'enso', crown: 'navy', visor: 'red', threads: 'gold', font: 'brush', left: true }),
+  T('m92-pho-red-mustard-3', 'Quán phở thư pháp vàng mù tạt', { kind: 'dad', layout: 'enso', crown: 'mustard', visor: 'red', threads: 'gold', font: 'brush', left: true }),
+  T('m92-st-tile-snap-olive-4', 'Gạch bông snapback xanh rêu', { kind: 'snap', layout: 'tile', crown: 'olive', visor: 'white', threads: 'cream', font: 'playfair', back: true }),
+  T('m92-bakery-white-cafe-pink-5', 'Tiệm bánh hồng pastel nâu', { kind: 'dad', layout: 'cafe', crown: 'pink', visor: 'khaki', threads: 'brown', font: 'playfair', right: true }),
+  T('m92-beer-black-badge-blue-6', 'Quán bia huy hiệu xanh dương', { kind: 'snap', layout: 'badge', crown: 'blue', visor: 'red', threads: 'gold', font: 'oswald', back: true }),
+  T('m92-tea-black-blue-7', 'Trà quán thư pháp xanh dương', { kind: 'dad', layout: 'enso', crown: 'blue', visor: 'black', threads: 'cream', font: 'brush', right: true }),
+  T('m92-wm-pink-black-8', 'Đen', { kind: 'dad', layout: 'cafe', crown: 'black', visor: 'pink', threads: 'pinkw', font: 'playfair', right: true }),
+  T('m92-logo-white-pink-9', 'Logo công ty hồng pastel', { kind: 'dad', layout: 'logo', crown: 'pink', visor: 'white', threads: 'navy', font: 'montserrat', back: true }),
+  T('m92-wm-pink-blue-10', 'Xanh dương', { kind: 'dad', layout: 'cafe', crown: 'blue', visor: 'pink', threads: 'pinkw', font: 'playfair', right: true }),
+  T('m92-beer-black-badge-olive-11', 'Quán bia huy hiệu xanh rêu', { kind: 'snap', layout: 'badge', crown: 'olive', visor: 'red', threads: 'gold', font: 'oswald', back: true }),
+  T('m92-bar-retro-mustard-12', 'Quán bar retro vàng mù tạt', { kind: 'snap', layout: 'retro', crown: 'mustard', visor: 'black', threads: 'retro', font: 'bungee', right: true }),
+  T('m92-logo-white-blue-13', 'Logo công ty xanh dương', { kind: 'dad', layout: 'logo', crown: 'blue', visor: 'white', threads: 'navy', font: 'montserrat', back: true }),
+  T('m92-st-cute-dad-navy-14', 'Dễ thương xanh navy', { kind: 'dad', layout: 'cute', crown: 'navy', visor: 'blue', threads: 'candy', font: 'baloo' }),
+  T('m92-arc-black-khaki-15', 'Chữ vòm be kaki cam', { kind: 'snap', layout: 'arc', crown: 'khaki', visor: 'black', threads: 'orange', font: 'bungee', back: true }),
+  T('m92-st-enso-white-black-16', 'Thư pháp đen', { kind: 'dad', layout: 'enso', crown: 'black', visor: 'black', threads: 'gold', font: 'brush', left: true }),
+  T('m108-bar-retro-mustard-12-pink-1', 'Quán bar retro hồng pastel', { kind: 'snap', layout: 'retro', crown: 'pink', visor: 'black', threads: 'retro', font: 'bungee', right: true }),
+  T('m108-logo-white-pink-9-mustard-2', 'Logo công ty vàng mù tạt', { kind: 'dad', layout: 'logo', crown: 'mustard', visor: 'white', threads: 'navy', font: 'montserrat', back: true }),
+  T('m108-wm-pink-black-8-white-3', 'Quán cà phê lưỡi hồng · trắng', { kind: 'dad', layout: 'cafe', crown: 'white', visor: 'pink', threads: 'pinkw', font: 'playfair', right: true }),
+  T('m108-bar-retro-mustard-12-blue-4', 'Quán bar retro xanh dương', { kind: 'snap', layout: 'retro', crown: 'blue', visor: 'black', threads: 'retro', font: 'bungee', right: true }),
+  T('m108-wm-pink-mustard-5', 'Quán cà phê lưỡi hồng · vàng mù tạt', { kind: 'dad', layout: 'cafe', crown: 'mustard', visor: 'pink', threads: 'pinkw', font: 'playfair', right: true }),
+  T('m108-wm-pink-black-8-olive-6', 'Quán cà phê lưỡi hồng · xanh rêu', { kind: 'dad', layout: 'cafe', crown: 'olive', visor: 'pink', threads: 'pinkw', font: 'playfair', right: true }),
+  T('m108-beer-black-badge-olive-11-grey-7', 'Quán bia huy hiệu xám', { kind: 'snap', layout: 'badge', crown: 'grey', visor: 'red', threads: 'gold', font: 'oswald', back: true }),
+  T('m108-st-tile-snap-olive-4-mustard-8', 'Gạch bông snapback vàng mù tạt', { kind: 'snap', layout: 'tile', crown: 'mustard', visor: 'white', threads: 'tileblue', font: 'playfair', back: true }),
+  T('m108-st-retro-snap-mustard-9', 'Retro snapback vàng mù tạt', { kind: 'snap', layout: 'retro', crown: 'mustard', visor: 'white', threads: 'retro', font: 'bungee', left: true }),
+  T('m108-tea-black-navy-10', 'Trà quán thư pháp xanh navy', { kind: 'dad', layout: 'enso', crown: 'navy', visor: 'black', threads: 'cream', font: 'brush', right: true }),
+  T('m108-shop-grey-pink-11', 'Shop chữ vòm hồng pastel', { kind: 'snap', layout: 'arc', crown: 'pink', visor: 'black', threads: 'black', font: 'bungee', back: true }),
+  T('m108-pharma-white-grey-12', 'Nhà thuốc logo xám', { kind: 'dad', layout: 'logo', crown: 'grey', visor: 'blue', threads: 'navy', font: 'montserrat', back: true }),
+  T('m108-st-cute-dad-grey-13', 'Dễ thương xám', { kind: 'dad', layout: 'cute', crown: 'grey', visor: 'blue', threads: 'candy', font: 'baloo' }),
+  T('m108-gym-grey-black-14', 'Phòng gym đen', { kind: 'snap', layout: 'wordmark', crown: 'black', visor: 'black', threads: 'gold', font: 'oswald', back: true }),
+  T('m108-st-enso-white-navy-15', 'Thư pháp xanh navy', { kind: 'dad', layout: 'enso', crown: 'navy', visor: 'black', threads: 'gold', font: 'brush', left: true }),
+  T('m108-badge-black-blue-16', 'Huy hiệu CLB xanh dương', { kind: 'snap', layout: 'badge', crown: 'blue', visor: 'black', threads: 'gold', font: 'oswald', left: true }),
+  T('m124-st-tile-snap-olive-4-mustard-8-navy-1', 'Gạch bông snapback xanh navy', { kind: 'snap', layout: 'tile', crown: 'navy', visor: 'white', threads: 'gold', font: 'playfair', back: true }),
+  T('m124-st-tile-white-grey-2', 'Gạch bông trên xám', { kind: 'dad', layout: 'tile', crown: 'grey', visor: 'navy', threads: 'tileblue', font: 'playfair', back: true }),
+  T('m124-st-enso-white-pink-3', 'Thư pháp hồng pastel', { kind: 'dad', layout: 'enso', crown: 'pink', visor: 'black', threads: 'inkred', font: 'brush', left: true }),
+  T('m124-st-tile-snap-olive-4-mustard-8-khaki-4', 'Gạch bông snapback be kaki', { kind: 'snap', layout: 'tile', crown: 'khaki', visor: 'white', threads: 'tileblue', font: 'playfair', back: true }),
+  T('m124-shop-grey-pink-11-blue-5', 'Shop chữ vòm xanh dương', { kind: 'snap', layout: 'arc', crown: 'blue', visor: 'black', threads: 'cream', font: 'bungee', back: true }),
+  T('m124-st-tile-snap-olive-4-mustard-8-pink-6', 'Gạch bông snapback hồng pastel', { kind: 'snap', layout: 'tile', crown: 'pink', visor: 'white', threads: 'tileblue', font: 'playfair', back: true }),
+  T('m124-tea-white-enso-grey-7', 'Trà đạo chữ mực xám', { kind: 'dad', layout: 'enso', crown: 'grey', visor: 'white', threads: 'black', font: 'brush', back: true }),
+  T('m124-beer-black-badge-olive-11-grey-7-red-8', 'Quán bia huy hiệu đỏ', { kind: 'snap', layout: 'badge', crown: 'red', visor: 'red', threads: 'gold', font: 'oswald', back: true }),
+  T('m124-tea-black-blue-7-red-9', 'Trà quán thư pháp đỏ', { kind: 'dad', layout: 'enso', crown: 'red', visor: 'black', threads: 'cream', font: 'brush', right: true }),
+  T('m124-st-cute-dad-grey-13-blue-10', 'Dễ thương xanh dương', { kind: 'dad', layout: 'cute', crown: 'blue', visor: 'blue', threads: 'cream', font: 'baloo' }),
+  T('m124-badge-black-red-11', 'Huy hiệu CLB đỏ', { kind: 'snap', layout: 'badge', crown: 'red', visor: 'black', threads: 'gold', font: 'oswald', left: true }),
+  T('m124-gym-grey-black-12', 'Phòng gym tông đen', { kind: 'snap', layout: 'wordmark', crown: 'black', visor: 'black', threads: 'gold', font: 'oswald', back: true }),
+  T('m124-shop-grey-pink-11-khaki-13', 'Shop chữ vòm be kaki', { kind: 'snap', layout: 'arc', crown: 'khaki', visor: 'black', threads: 'black', font: 'bungee', back: true }),
+  T('m124-gym-grey-black-14-white-14', 'Phòng gym trắng', { kind: 'snap', layout: 'wordmark', crown: 'white', visor: 'black', threads: 'black', font: 'oswald', back: true }),
+  T('m124-st-enso-white-navy-15-grey-15', 'Thư pháp xám', { kind: 'dad', layout: 'enso', crown: 'grey', visor: 'black', threads: 'black', font: 'brush', left: true }),
+  T('m124-st-tile-white-mustard-1-black-16', 'Gạch bông trên đen', { kind: 'dad', layout: 'tile', crown: 'black', visor: 'navy', threads: 'gold', font: 'playfair', back: true }),
+  T('m140-gym-grey-black-14-white-14-pink-1', 'Phòng gym hồng pastel', { kind: 'snap', layout: 'wordmark', crown: 'pink', visor: 'black', threads: 'black', font: 'oswald', back: true }),
+  T('m140-tea-black-blue-7-red-9-pink-2', 'Trà quán thư pháp hồng pastel', { kind: 'dad', layout: 'enso', crown: 'pink', visor: 'black', threads: 'black', font: 'brush', right: true }),
+  T('m140-tea-black-navy-10-olive-3', 'Trà quán thư pháp xanh rêu', { kind: 'dad', layout: 'enso', crown: 'olive', visor: 'black', threads: 'cream', font: 'brush', right: true }),
+  T('m140-shop-grey-pink-11-khaki-13-black-4', 'Shop chữ vòm đen', { kind: 'snap', layout: 'arc', crown: 'black', visor: 'black', threads: 'cream', font: 'bungee', back: true }),
+  T('m140-st-cute-dad-grey-13-blue-5', 'Dễ thương nón xanh dương', { kind: 'dad', layout: 'cute', crown: 'blue', visor: 'blue', threads: 'cream', font: 'baloo' }),
+  T('m140-gym-grey-black-12-grey-6', 'Phòng gym tông xám', { kind: 'snap', layout: 'wordmark', crown: 'grey', visor: 'black', threads: 'black', font: 'oswald', back: true }),
+  T('m140-st-tile-snap-olive-4-mustard-8-pink-6-red-7', 'Gạch bông snapback đỏ', { kind: 'snap', layout: 'tile', crown: 'red', visor: 'white', threads: 'gold', font: 'playfair', back: true }),
+  T('m140-pho-red-mustard-3-olive-8', 'Quán phở thư pháp xanh rêu', { kind: 'dad', layout: 'enso', crown: 'olive', visor: 'red', threads: 'gold', font: 'brush', left: true }),
+  T('m140-st-cute-dad-mustard-9', 'Dễ thương vàng mù tạt', { kind: 'dad', layout: 'cute', crown: 'mustard', visor: 'blue', threads: 'black', font: 'baloo' }),
+  T('m140-delivery-red-grey-10', 'Giao hàng xám', { kind: 'trucker', layout: 'wordmark', crown: 'grey', visor: 'red', threads: 'black', font: 'oswald', method: 'print', back: true }),
+  T('m140-st-tile-white-mustard-1-black-16-red-11', 'Gạch bông trên đỏ', { kind: 'dad', layout: 'tile', crown: 'red', visor: 'navy', threads: 'gold', font: 'playfair', back: true }),
+  T('m140-logo-white-navy-12', 'Logo công ty xanh navy', { kind: 'dad', layout: 'logo', crown: 'navy', visor: 'white', threads: 'cream', font: 'montserrat', back: true }),
+  T('m140-st-tile-white-blue-13', 'Gạch bông trên xanh dương', { kind: 'dad', layout: 'tile', crown: 'blue', visor: 'navy', threads: 'cream', font: 'playfair', back: true }),
+  T('m140-st-retro-snap-black-14', 'Retro snapback đen', { kind: 'snap', layout: 'retro', crown: 'black', visor: 'white', threads: 'retro', font: 'bungee', left: true }),
+  T('m140-gym-grey-black-14-white-14-olive-15', 'Phòng gym xanh rêu', { kind: 'snap', layout: 'wordmark', crown: 'olive', visor: 'black', threads: 'cream', font: 'oswald', back: true }),
+  T('m140-st-enso-white-blue-16', 'Thư pháp xanh dương', { kind: 'dad', layout: 'enso', crown: 'blue', visor: 'black', threads: 'cream', font: 'brush', left: true }),
+  T('m156-garage-patch-mustard-1', 'Garage patch vàng mù tạt', { kind: 'trucker', layout: 'patch', crown: 'mustard', visor: 'black', threads: 'black', font: 'oswald', method: 'print', back: true }),
+  T('m156-beer-black-badge-blue-6-khaki-2', 'Quán bia huy hiệu be kaki', { kind: 'snap', layout: 'badge', crown: 'khaki', visor: 'red', threads: 'black', font: 'oswald', back: true }),
+  T('m156-st-enso-white-navy-15-grey-15-mustard-3', 'Thư pháp vàng mù tạt', { kind: 'dad', layout: 'enso', crown: 'mustard', visor: 'black', threads: 'black', font: 'brush', left: true }),
+  T('m156-cafe-black-navy-4', 'Quán cà phê xanh navy', { kind: 'dad', layout: 'cafe', crown: 'navy', visor: 'black', threads: 'cream', font: 'playfair', back: true }),
+  T('m156-arc-black-pink-5', 'Chữ vòm hồng pastel chỉ đen', { kind: 'snap', layout: 'arc', crown: 'pink', visor: 'black', threads: 'black', font: 'bungee', back: true }),
+  T('m156-tea-black-blue-7-red-9-grey-6', 'Trà quán thư pháp xám', { kind: 'dad', layout: 'enso', crown: 'grey', visor: 'black', threads: 'black', font: 'brush', right: true }),
+  T('m156-st-tile-snap-olive-4-mustard-8-khaki-4-blue-7', 'Gạch bông snapback xanh dương', { kind: 'snap', layout: 'tile', crown: 'blue', visor: 'white', threads: 'cream', font: 'playfair', back: true }),
+  T('m156-delivery-red-grey-10-white-8', 'Giao hàng trắng', { kind: 'trucker', layout: 'wordmark', crown: 'white', visor: 'red', threads: 'black', font: 'oswald', method: 'print', back: true }),
+  T('m156-arc-black-navy-9', 'Chữ vòm xanh navy cam', { kind: 'snap', layout: 'arc', crown: 'navy', visor: 'black', threads: 'orange', font: 'bungee', back: true }),
+  T('m156-st-cute-dad-navy-14-olive-10', 'Dễ thương xanh rêu', { kind: 'dad', layout: 'cute', crown: 'olive', visor: 'blue', threads: 'cream', font: 'baloo' }),
+  T('m156-delivery-red-grey-10-black-11', 'Giao hàng đen', { kind: 'trucker', layout: 'wordmark', crown: 'black', visor: 'red', threads: 'cream', font: 'oswald', method: 'print', back: true }),
+  T('m156-gym-grey-black-14-white-14-pink-1-navy-12', 'Phòng gym xanh navy', { kind: 'snap', layout: 'wordmark', crown: 'navy', visor: 'black', threads: 'cream', font: 'oswald', back: true }),
+  T('m156-shop-grey-pink-11-khaki-13-black-4-navy-13', 'Shop chữ vòm xanh navy', { kind: 'snap', layout: 'arc', crown: 'navy', visor: 'black', threads: 'cream', font: 'bungee', back: true }),
+  T('m156-st-cute-dad-black-14', 'Dễ thương đen', { kind: 'dad', layout: 'cute', crown: 'black', visor: 'blue', threads: 'cream', font: 'baloo' }),
+  T('m156-gym-grey-black-14-white-14-khaki-15', 'Phòng gym be kaki', { kind: 'snap', layout: 'wordmark', crown: 'khaki', visor: 'black', threads: 'black', font: 'oswald', back: true }),
+  T('m156-st-cute-dad-red-16', 'Dễ thương đỏ', { kind: 'dad', layout: 'cute', crown: 'red', visor: 'blue', threads: 'gold', font: 'baloo' }),
+  T('m172-delivery-red-grey-10-black-11-blue-1', 'Giao hàng xanh dương', { kind: 'trucker', layout: 'wordmark', crown: 'blue', visor: 'red', threads: 'cream', font: 'oswald', method: 'print', back: true }),
+  T('m172-tea-white-enso-grey-7-khaki-2', 'Trà đạo chữ mực be kaki', { kind: 'dad', layout: 'enso', crown: 'khaki', visor: 'white', threads: 'black', font: 'brush', back: true }),
+  T('m172-badge-black-pink-3', 'Huy hiệu CLB hồng pastel', { kind: 'snap', layout: 'badge', crown: 'pink', visor: 'black', threads: 'black', font: 'oswald', left: true }),
+  T('m172-pharma-white-grey-12-mustard-4', 'Nhà thuốc logo vàng mù tạt', { kind: 'dad', layout: 'logo', crown: 'mustard', visor: 'blue', threads: 'navy', font: 'montserrat', back: true }),
+  T('m172-beer-black-badge-olive-11-navy-5', 'Quán bia huy hiệu xanh navy', { kind: 'snap', layout: 'badge', crown: 'navy', visor: 'red', threads: 'gold', font: 'oswald', back: true }),
+  T('m172-beer-black-badge-blue-6-khaki-2-white-6', 'Quán bia huy hiệu trắng', { kind: 'snap', layout: 'badge', crown: 'white', visor: 'red', threads: 'black', font: 'oswald', back: true }),
+  T('m172-badge-black-red-11-olive-7', 'Huy hiệu CLB xanh rêu', { kind: 'snap', layout: 'badge', crown: 'olive', visor: 'black', threads: 'gold', font: 'oswald', left: true }),
+  T('m172-delivery-red-grey-10-pink-8', 'Giao hàng hồng pastel', { kind: 'trucker', layout: 'wordmark', crown: 'pink', visor: 'red', threads: 'black', font: 'oswald', method: 'print', back: true }),
+  T('m172-st-cute-white-grey-9', 'Mèo trên xám', { kind: 'dad', layout: 'cute', crown: 'grey', visor: 'white', threads: 'black', font: 'baloo', right: true }),
+  T('m172-tea-white-enso-navy-10', 'Trà đạo chữ mực xanh navy', { kind: 'dad', layout: 'enso', crown: 'navy', visor: 'white', threads: 'cream', font: 'brush', back: true }),
+  T('m172-delivery-red-navy-11', 'Giao hàng xanh navy', { kind: 'trucker', layout: 'wordmark', crown: 'navy', visor: 'red', threads: 'white', font: 'oswald', method: 'print', back: true }),
+  T('m172-wm-pink-grey-12', 'Xám', { kind: 'dad', layout: 'cafe', crown: 'grey', visor: 'pink', threads: 'black', font: 'playfair', right: true }),
+  T('m172-wm-pink-black-8-white-3-red-13', 'Quán cà phê lưỡi hồng · đỏ', { kind: 'dad', layout: 'cafe', crown: 'red', visor: 'pink', threads: 'pinkw', font: 'playfair', right: true }),
+  T('m172-badge-black-navy-14', 'Huy hiệu CLB xanh navy', { kind: 'snap', layout: 'badge', crown: 'navy', visor: 'black', threads: 'gold', font: 'oswald', left: true }),
+  T('m172-tea-white-enso-red-15', 'Trà đạo chữ mực đỏ', { kind: 'dad', layout: 'enso', crown: 'red', visor: 'white', threads: 'gold', font: 'brush', back: true }),
+  T('m172-garage-patch-blue-16', 'Garage patch xanh dương', { kind: 'trucker', layout: 'patch', crown: 'blue', visor: 'black', threads: 'white', font: 'oswald', method: 'print', back: true }),
 ];
 
 export const capPositions = (spec: CapSpec): CapPos[] => ['front' as CapPos, ...(spec.left ? ['left' as CapPos] : []), ...(spec.right ? ['right' as CapPos] : []), ...(spec.back ? ['back' as CapPos] : [])];
@@ -376,6 +535,69 @@ const FRONT: Record<string, Draw> = {
     const bs: TS = { fam: BODY, wt: 800, ls: 0.24 };
     const sub = (data.sub || '').toUpperCase();
     const ss = fit(sub, W * 0.8, 4.8, bs);
+    if (sub) txt(ctx, sub, W / 2, baseBottom(H, ss, bs, 0.3), ss, bs, 2);
+  },
+  enso: (ctx) => {
+    const { W, H, data, d } = ctx;
+    const cx = W / 2, cy = H / 2, R = H / 2 - 2.6, a0 = -0.35, a1 = a0 + Math.PI * 1.72;
+    const P = (a: number) => `${(cx + R * Math.cos(a)).toFixed(2)} ${(cy + R * Math.sin(a)).toFixed(2)}`;
+    shape(ctx, <path d={`M${P(a0)}A${R} ${R} 0 1 1 ${P(a1)}`} fill="none" stroke={ctx.c(1)} strokeWidth={3.4} strokeLinecap="round" />, 1);
+    const b = data.brand || '';
+    const s = fitH(fit(b, R * 1.6, 15, d), R * 0.9, d);
+    txt(ctx, b, cx, cy + (s * ascOf(d.fam)) / 2, s, d, 1);
+    shape(ctx, <rect x={cx + R * 0.72} y={cy + R * 0.5} width={7} height={7} rx={0.8} fill={ctx.c(2)} />, 2);
+  },
+  tile: (ctx) => {
+    const { W, H, data, d } = ctx;
+    const t = 15, y0 = 3;
+    const tileAt = (x: number) => (<g>
+      <rect x={x} y={y0} width={t} height={t} fill={ctx.c(1)} />
+      <path d={`M${x + t / 2} ${y0 + 1.6}L${x + t - 1.6} ${y0 + t / 2}L${x + t / 2} ${y0 + t - 1.6}L${x + 1.6} ${y0 + t / 2}Z`} fill={ctx.c(3)} />
+    </g>);
+    shape(ctx, <g>{tileAt(W / 2 - t * 1.5 - 1)}{tileAt(W / 2 - t / 2)}{tileAt(W / 2 + t / 2 + 1)}</g>, 1);
+    shape(ctx, <g>{[W / 2 - t * 1.5 - 1, W / 2 - t / 2, W / 2 + t / 2 + 1].map((x, i) => <path key={i} d={`M${x + t / 2} ${y0 + 4.4}L${x + t - 4.4} ${y0 + t / 2}L${x + t / 2} ${y0 + t - 4.4}L${x + 4.4} ${y0 + t / 2}Z`} fill={ctx.c(2)} />)}</g>, 2);
+    const b = (data.brand || '').toUpperCase();
+    const s = fitH(fit(b, W * 0.92, 14, d), 17, d);
+    const yb = y0 + t + 3 + fm(d).asc * s;
+    txt(ctx, b, W / 2, yb, s, d, 1);
+    const bs: TS = { fam: BODY, wt: 800, ls: 0.24 };
+    const sub = (data.sub || '').toUpperCase();
+    const ss = fit(sub, W * 0.8, 4.6, bs);
+    if (sub) txt(ctx, sub, W / 2, baseBottom(H, ss, bs, 0.3), ss, bs, 2);
+  },
+  retro: (ctx) => {
+    const { W, H, data, d } = ctx;
+    const cx = W / 2, by = 22, sw = 3.6;
+    [1, 2, 3].forEach((k, i) => {
+      const r = 20 - i * (sw + 0.6);
+      shape(ctx, <path d={`M${cx - r} ${by}A${r} ${r} 0 0 1 ${cx + r} ${by}`} fill="none" stroke={ctx.c(k)} strokeWidth={sw} />, k);
+    });
+    shape(ctx, <line x1={W * 0.12} y1={by + 2} x2={W * 0.88} y2={by + 2} stroke={ctx.c(1)} strokeWidth={1.2} />, 1);
+    const b = (data.brand || '').toUpperCase();
+    const s = fitH(fit(b, W * 0.94, 14, d), 17, d);
+    txt(ctx, b, W / 2, by + 4.5 + fm(d).asc * s, s, d, 1);
+    const bs: TS = { fam: BODY, wt: 800, ls: 0.22 };
+    const sub = (data.sub || '').toUpperCase();
+    const ss = fit(sub, W * 0.8, 4.4, bs);
+    if (sub) txt(ctx, sub, W / 2, baseBottom(H, ss, bs, 0.3), ss, bs, 3);
+  },
+  cute: (ctx) => {
+    const { W, H, data, d } = ctx;
+    const cx = W / 2, cy = 12, r = 9;
+    shape(ctx, <g fill="none" stroke={ctx.c(1)} strokeWidth={1.4} strokeLinejoin="round" strokeLinecap="round">
+      <path d={`M${cx - r * 0.95} ${cy - r * 0.1}L${cx - r * 0.8} ${cy - r * 1.05}L${cx - r * 0.25} ${cy - r * 0.68}`} />
+      <path d={`M${cx + r * 0.95} ${cy - r * 0.1}L${cx + r * 0.8} ${cy - r * 1.05}L${cx + r * 0.25} ${cy - r * 0.68}`} />
+      <ellipse cx={cx} cy={cy + r * 0.05} rx={r} ry={r * 0.78} />
+      <path d={`M${cx - r * 0.18} ${cy + r * 0.3}q${r * 0.09} ${r * 0.14} ${r * 0.18} 0q${r * 0.09} ${r * 0.14} ${r * 0.18} 0`} />
+    </g>, 1);
+    shape(ctx, <g fill={ctx.c(1)}><circle cx={cx - r * 0.38} cy={cy} r={1.1} /><circle cx={cx + r * 0.38} cy={cy} r={1.1} /></g>, 1);
+    shape(ctx, <g>{star(cx - r * 2.2, cy - 2, 2.4, ctx.c(2))}{star(cx + r * 2.2, cy + 1, 2, ctx.c(2))}</g>, 2);
+    const b = data.brand || '';
+    const s = fitH(fit(b, W * 0.92, 15, d), 18, d);
+    txt(ctx, b, W / 2, cy + r + 3 + fm(d).asc * s, s, d, 1);
+    const bs: TS = { fam: BODY, wt: 800, ls: 0.24 };
+    const sub = (data.sub || '').toUpperCase();
+    const ss = fit(sub, W * 0.7, 4.4, bs);
     if (sub) txt(ctx, sub, W / 2, baseBottom(H, ss, bs, 0.3), ss, bs, 2);
   },
   patch: (ctx) => {

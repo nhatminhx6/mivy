@@ -51,10 +51,13 @@ export const FB_FONTS: FbFont[] = [
   { id: 'elegant', name: 'Sang trọng', script: 'Great Vibes', sw: 400, serif: 'Playfair Display', fw: 800 },
   { id: 'soft', name: 'Mềm mại', script: 'Dancing Script', sw: 700, serif: 'Prata', fw: 400 },
   { id: 'modern', name: 'Hiện đại', script: 'Dancing Script', sw: 700, serif: 'Montserrat', fw: 800 },
+  { id: 'brush', name: 'Bút lông', script: 'Mansalva', sw: 400, serif: 'Prata', fw: 400 },
+  { id: 'retro', name: 'Retro', script: 'Bungee', sw: 400, serif: 'Montserrat', fw: 800 },
+  { id: 'cute', name: 'Dễ thương', script: 'Baloo 2', sw: 800, serif: 'Baloo 2', fw: 800 },
 ];
 export const fbFont = (id: string) => FB_FONTS.find((f) => f.id === id) || FB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const FB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Cormorant+Garamond:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Prata&display=swap');`;
+export const FB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Cormorant+Garamond:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Prata&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useFbFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -95,6 +98,19 @@ export const FB_PALETTES: FbPalette[] = [
   { id: 'kraft', name: 'Kraft mộc', paper: '#C49A6C', ink: '#3B2716', accent: '#FFFFFF', soft: '#B48A5C', ribbon: '#F4EBDD', kraft: true },
   { id: 'lavender', name: 'Tím lavender', paper: '#ECE5F5', ink: '#4A3A6A', accent: '#9C86C8', soft: '#D9CDEC', ribbon: '#B7A5DB' },
   { id: 'baby', name: 'Xanh em bé', paper: '#E2EEF8', ink: '#2E4A66', accent: '#7AA5CF', soft: '#C8DCEE', ribbon: '#9CC0E2' },
+  { id: 'burgundy', name: 'Đỏ rượu', paper: '#5E1A26', ink: '#F8E9D8', accent: '#D9B26F', soft: '#74283A', ribbon: '#D9B26F', dark: true },
+  { id: 'terra', name: 'Đất nung', paper: '#F3E3D3', ink: '#6A3420', accent: '#C0643F', soft: '#E6C9B1', ribbon: '#D98E6A' },
+  { id: 'champagne', name: 'Champagne', paper: '#F4ECDF', ink: '#4D3F2F', accent: '#B9975B', soft: '#E6D8C1', ribbon: '#CDB385' },
+  { id: 'inkpaper', name: 'Giấy dó · mực tàu', paper: '#F3EBDA', ink: '#1E1A17', accent: '#A8262B', soft: '#E6D9BF', ribbon: '#A8262B' },
+  { id: 'tile', name: 'Gạch bông lam', paper: '#F7F2E6', ink: '#1F3B5C', accent: '#1F4E79', soft: '#D9A441', ribbon: '#D9A441' },
+  { id: 'tilered', name: 'Gạch bông đỏ', paper: '#FBF3E6', ink: '#5A1E18', accent: '#A8322B', soft: '#1F6F6A', ribbon: '#1F6F6A' },
+  { id: 'retro', name: 'Retro cam', paper: '#FFF3DE', ink: '#3B2A1E', accent: '#E8603C', soft: '#2E8C83', ribbon: '#F2B33D' },
+  { id: 'candy', name: 'Kẹo hồng', paper: '#FFE6EE', ink: '#5B2A3C', accent: '#E2557A', soft: '#FFB84C', ribbon: '#E2557A' },
+  { id: 'emerald', name: 'Xanh ngọc lục', paper: '#1F4A3F', ink: '#F3EEDD', accent: '#D7B46A', soft: '#2D5E51', ribbon: '#D7B46A', dark: true },
+  { id: 'mint', name: 'Bạc hà', paper: '#E6F6EF', ink: '#1F4D3F', accent: '#3FA585', soft: '#C6E8DA', ribbon: '#8FD1B8' },
+  { id: 'peach', name: 'Cam đào', paper: '#FFE9DC', ink: '#6A3420', accent: '#E9784A', soft: '#F7CDB6', ribbon: '#F2A27E' },
+  { id: 'ocean', name: 'Biển đêm', paper: '#13304A', ink: '#F3EEDD', accent: '#D7B46A', soft: '#22405E', ribbon: '#D7B46A', dark: true },
+  { id: 'butter', name: 'Vàng bơ', paper: '#FFF4CF', ink: '#5A4214', accent: '#D9A21C', soft: '#F6E2A0', ribbon: '#E9C25A' },
 ];
 export const fbPalette = (id: string) => FB_PALETTES.find((p) => p.id === id) || FB_PALETTES[0];
 
@@ -113,9 +129,17 @@ export const FB_OCCS: { id: Occ; name: string }[] = [
 ];
 export type Motif = 'wreath' | 'rings' | 'hearts' | 'sprig' | 'balloon' | 'moon' | 'mai' | 'lantern';
 export type Pattern = 'dots' | 'hearts' | 'stripes' | 'stars' | 'mai' | 'none';
-export type Layout = 'wreath' | 'monogram' | 'band' | 'arch';
+export type Layout = 'wreath' | 'monogram' | 'band' | 'arch' | 'brush' | 'tile' | 'retro' | 'cute';
 export const FB_LAYOUTS: { id: Layout; name: string }[] = [
   { id: 'wreath', name: 'Vòng lá' }, { id: 'monogram', name: 'Chữ lồng' }, { id: 'band', name: 'Dải ngang' }, { id: 'arch', name: 'Khung vòm' },
+  { id: 'brush', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
+];
+export const FB_STYLES: { id: string; name: string; layouts: Layout[] }[] = [
+  { id: 'classic', name: 'Cổ điển', layouts: ['wreath', 'monogram', 'band', 'arch'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export type FbData = Record<string, string>;
 export const FB_DATA: Record<Occ, FbData> = {
@@ -146,6 +170,166 @@ export const FB_TPLS: FbTpl[] = [
   { id: 'sinhnhat-ivory', name: 'Sinh nhật · Bóng bay', occ: 'sinhnhat', layout: 'arch', palette: 'ivory', font: 'modern', foil: 'gold', motif: 'balloon', pattern: 'stars' },
   { id: 'tet-red', name: 'Tết · Đỏ hoa mai', occ: 'tet', layout: 'monogram', palette: 'red', font: 'elegant', foil: 'gold', motif: 'mai', pattern: 'mai' },
   { id: 'tet-ivory', name: 'Tết · Ngà đèn lồng', occ: 'tet', layout: 'band', palette: 'ivory', font: 'classic', foil: 'gold', motif: 'lantern', pattern: 'mai' },
+  { id: 'cuoi-burgundy', name: 'Cưới · Đỏ rượu vòng lá', occ: 'cuoi', layout: 'wreath', palette: 'burgundy', font: 'elegant', foil: 'gold', motif: 'wreath', pattern: 'none' },
+  { id: 'cuoi-emerald', name: 'Cưới · Ngọc lục nhẫn cưới', occ: 'cuoi', layout: 'arch', palette: 'emerald', font: 'classic', foil: 'gold', motif: 'rings', pattern: 'dots' },
+  { id: 'cuoi-champagne', name: 'Cưới · Champagne chữ lồng', occ: 'cuoi', layout: 'monogram', palette: 'champagne', font: 'classic', foil: 'gold', motif: 'sprig', pattern: 'stripes' },
+  { id: 'cuoi-terra', name: 'Cưới · Đất nung boho', occ: 'cuoi', layout: 'arch', palette: 'terra', font: 'soft', foil: 'none', motif: 'sprig', pattern: 'dots' },
+  { id: 'cuoi-lavender', name: 'Cưới · Lavender trái tim', occ: 'cuoi', layout: 'wreath', palette: 'lavender', font: 'soft', foil: 'silver', motif: 'hearts', pattern: 'hearts' },
+  { id: 'cuoi-sage-band', name: 'Cưới · Sage dải ngang', occ: 'cuoi', layout: 'band', palette: 'sage', font: 'modern', foil: 'none', motif: 'wreath', pattern: 'stripes' },
+  { id: 'cuoi-navy-wreath', name: 'Cưới · Navy vòng lá', occ: 'cuoi', layout: 'wreath', palette: 'navy', font: 'classic', foil: 'gold', motif: 'wreath', pattern: 'dots' },
+  { id: 'thoinoi-champagne', name: 'Thôi nôi · Champagne trăng sao', occ: 'thoinoi', layout: 'monogram', palette: 'champagne', font: 'soft', foil: 'gold', motif: 'moon', pattern: 'stars' },
+  { id: 'thoinoi-sage', name: 'Đầy tháng · Sage dải ngang', occ: 'thoinoi', layout: 'band', palette: 'sage', font: 'modern', foil: 'none', motif: 'moon', pattern: 'dots' },
+  { id: 'sinhnhat-blush', name: 'Sinh nhật · Hồng bóng bay', occ: 'sinhnhat', layout: 'wreath', palette: 'blush', font: 'soft', foil: 'rose', motif: 'balloon', pattern: 'hearts' },
+  { id: 'sinhnhat-navy', name: 'Sinh nhật · Navy sao vàng', occ: 'sinhnhat', layout: 'monogram', palette: 'navy', font: 'elegant', foil: 'gold', motif: 'balloon', pattern: 'stars' },
+  { id: 'sinhnhat-terra', name: 'Sinh nhật · Đất nung', occ: 'sinhnhat', layout: 'arch', palette: 'terra', font: 'modern', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'tet-burgundy', name: 'Tết · Đỏ rượu đèn lồng', occ: 'tet', layout: 'arch', palette: 'burgundy', font: 'classic', foil: 'gold', motif: 'lantern', pattern: 'mai' },
+  { id: 'cuoi-brush', name: 'Cưới · Thư pháp mực tàu', occ: 'cuoi', layout: 'brush', palette: 'inkpaper', font: 'brush', foil: 'none', motif: 'sprig', pattern: 'none' },
+  { id: 'tet-brush', name: 'Tết · Thư pháp đỏ', occ: 'tet', layout: 'brush', palette: 'red', font: 'brush', foil: 'gold', motif: 'mai', pattern: 'none' },
+  { id: 'cuoi-tile', name: 'Cưới · Gạch bông lam', occ: 'cuoi', layout: 'tile', palette: 'tile', font: 'elegant', foil: 'none', motif: 'rings', pattern: 'none' },
+  { id: 'tet-tile', name: 'Tết · Gạch bông đỏ', occ: 'tet', layout: 'tile', palette: 'tilered', font: 'classic', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'sinhnhat-retro', name: 'Sinh nhật · Retro 70s', occ: 'sinhnhat', layout: 'retro', palette: 'retro', font: 'retro', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'cuoi-retro', name: 'Cưới · Retro xanh', occ: 'cuoi', layout: 'retro', palette: 'sage', font: 'retro', foil: 'none', motif: 'hearts', pattern: 'none' },
+  { id: 'thoinoi-cute', name: 'Thôi nôi · Mèo hồng', occ: 'thoinoi', layout: 'cute', palette: 'candy', font: 'cute', foil: 'none', motif: 'moon', pattern: 'stars' },
+  { id: 'sinhnhat-cute', name: 'Sinh nhật · Mèo xanh', occ: 'sinhnhat', layout: 'cute', palette: 'baby', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'hearts' },
+  { id: 'thoinoi-brush', name: 'Thôi nôi · Thư pháp', occ: 'thoinoi', layout: 'brush', palette: 'inkpaper', font: 'brush', foil: 'none', motif: 'moon', pattern: 'none' },
+  { id: 'tet-retro', name: 'Tết · Retro 70s', occ: 'tet', layout: 'retro', palette: 'retro', font: 'retro', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'tet-kraft', name: 'Tết · Kraft hoa mai', occ: 'tet', layout: 'wreath', palette: 'kraft', font: 'soft', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'thoinoi-tile', name: 'Thôi nôi · Gạch bông lam', occ: 'thoinoi', layout: 'tile', palette: 'tile', font: 'elegant', foil: 'none', motif: 'moon', pattern: 'none' },
+  { id: 'cuoi-cute', name: 'Cưới · Tim hồng', occ: 'cuoi', layout: 'cute', palette: 'candy', font: 'cute', foil: 'none', motif: 'hearts', pattern: 'hearts' },
+  { id: 'sinhnhat-brush', name: 'Sinh nhật · Thư pháp', occ: 'sinhnhat', layout: 'brush', palette: 'inkpaper', font: 'brush', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'tet-cute', name: 'Tết · Dễ thương đỏ', occ: 'tet', layout: 'cute', palette: 'red', font: 'cute', foil: 'gold', motif: 'mai', pattern: 'stars' },
+  { id: 'thoinoi-retro', name: 'Thôi nôi · Retro 70s', occ: 'thoinoi', layout: 'retro', palette: 'retro', font: 'retro', foil: 'none', motif: 'moon', pattern: 'none' },
+  { id: 'sinhnhat-tile', name: 'Sinh nhật · Gạch bông đỏ', occ: 'sinhnhat', layout: 'tile', palette: 'tilered', font: 'elegant', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'cuoi-brush-emerald', name: 'Cưới · Thư pháp ngọc', occ: 'cuoi', layout: 'brush', palette: 'emerald', font: 'brush', foil: 'gold', motif: 'rings', pattern: 'none' },
+  { id: 'tet-cute-ivory', name: 'Tết · Dễ thương kem', occ: 'tet', layout: 'cute', palette: 'ivory', font: 'cute', foil: 'none', motif: 'mai', pattern: 'stars' },
+  { id: 'm60-cuoi-wreath-mint-0', name: 'Cưới · Bạc hà vòng lá', occ: 'cuoi', layout: 'wreath', palette: 'mint', font: 'classic', foil: 'gold', motif: 'wreath', pattern: 'dots' },
+  { id: 'm60-cuoi-arch-peach-1', name: 'Cưới · Cam đào khung vòm', occ: 'cuoi', layout: 'arch', palette: 'peach', font: 'soft', foil: 'rose', motif: 'sprig', pattern: 'none' },
+  { id: 'm60-cuoi-monogram-ocean-2', name: 'Cưới · Biển đêm chữ lồng', occ: 'cuoi', layout: 'monogram', palette: 'ocean', font: 'elegant', foil: 'gold', motif: 'rings', pattern: 'none' },
+  { id: 'm60-cuoi-band-butter-3', name: 'Cưới · Vàng bơ dải ngang', occ: 'cuoi', layout: 'band', palette: 'butter', font: 'elegant', foil: 'gold', motif: 'hearts', pattern: 'stripes' },
+  { id: 'm60-cuoi-brush-ocean-4', name: 'Cưới · Biển đêm thư pháp', occ: 'cuoi', layout: 'brush', palette: 'ocean', font: 'brush', foil: 'gold', motif: 'rings', pattern: 'none' },
+  { id: 'm60-thoinoi-cute-mint-5', name: 'Thôi nôi · Bạc hà dễ thương', occ: 'thoinoi', layout: 'cute', palette: 'mint', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'stars' },
+  { id: 'm60-thoinoi-band-butter-6', name: 'Thôi nôi · Vàng bơ dải ngang', occ: 'thoinoi', layout: 'band', palette: 'butter', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm60-thoinoi-arch-peach-7', name: 'Thôi nôi · Cam đào khung vòm', occ: 'thoinoi', layout: 'arch', palette: 'peach', font: 'cute', foil: 'none', motif: 'moon', pattern: 'stars' },
+  { id: 'm60-sinhnhat-retro-peach-8', name: 'Sinh nhật · Cam đào retro', occ: 'sinhnhat', layout: 'retro', palette: 'peach', font: 'retro', foil: 'none', motif: 'balloon', pattern: 'stripes' },
+  { id: 'm60-sinhnhat-cute-butter-9', name: 'Sinh nhật · Vàng bơ dễ thương', occ: 'sinhnhat', layout: 'cute', palette: 'butter', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm60-sinhnhat-monogram-ocean-10', name: 'Sinh nhật · Biển đêm chữ lồng', occ: 'sinhnhat', layout: 'monogram', palette: 'ocean', font: 'modern', foil: 'silver', motif: 'hearts', pattern: 'stars' },
+  { id: 'm60-sinhnhat-wreath-mint-11', name: 'Sinh nhật · Bạc hà vòng lá', occ: 'sinhnhat', layout: 'wreath', palette: 'mint', font: 'soft', foil: 'none', motif: 'sprig', pattern: 'none' },
+  { id: 'm60-tet-tile-ocean-12', name: 'Tết · Biển đêm gạch bông', occ: 'tet', layout: 'tile', palette: 'ocean', font: 'classic', foil: 'gold', motif: 'mai', pattern: 'mai' },
+  { id: 'm60-tet-band-butter-13', name: 'Tết · Vàng bơ dải ngang', occ: 'tet', layout: 'band', palette: 'butter', font: 'classic', foil: 'gold', motif: 'lantern', pattern: 'mai' },
+  { id: 'm60-tet-brush-peach-14', name: 'Tết · Cam đào thư pháp', occ: 'tet', layout: 'brush', palette: 'peach', font: 'brush', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm60-cuoi-tile-mint-15', name: 'Cưới · Bạc hà gạch bông', occ: 'cuoi', layout: 'tile', palette: 'mint', font: 'classic', foil: 'gold', motif: 'wreath', pattern: 'none' },
+  { id: 'm76-tile-terra-1', name: 'Thôi nôi · Đất nung', occ: 'thoinoi', layout: 'tile', palette: 'terra', font: 'elegant', foil: 'none', motif: 'moon', pattern: 'none' },
+  { id: 'm76-wreath-retro-2', name: 'Cưới · Retro', occ: 'cuoi', layout: 'wreath', palette: 'retro', font: 'classic', foil: 'gold', motif: 'wreath', pattern: 'dots' },
+  { id: 'm76-brush-blush-3', name: 'Tết · Hồng phấn', occ: 'tet', layout: 'brush', palette: 'blush', font: 'brush', foil: 'gold', motif: 'mai', pattern: 'none' },
+  { id: 'm76-monogram-burgundy-4', name: 'Cưới · Đỏ rượu', occ: 'cuoi', layout: 'monogram', palette: 'burgundy', font: 'elegant', foil: 'gold', motif: 'rings', pattern: 'none' },
+  { id: 'm76-arch-burgundy-5', name: 'Cưới · Cổng vòm đỏ rượu', occ: 'cuoi', layout: 'arch', palette: 'burgundy', font: 'classic', foil: 'gold', motif: 'rings', pattern: 'dots' },
+  { id: 'm76-cute-ocean-6', name: 'Tết · Biển đêm', occ: 'tet', layout: 'cute', palette: 'ocean', font: 'cute', foil: 'none', motif: 'mai', pattern: 'stars' },
+  { id: 'm76-band-terra-7', name: 'Cưới · Đất nung', occ: 'cuoi', layout: 'band', palette: 'terra', font: 'elegant', foil: 'gold', motif: 'rings', pattern: 'stripes' },
+  { id: 'm76-retro-inkpaper-8', name: 'Sinh nhật · Giấy dó · mực tàu', occ: 'sinhnhat', layout: 'retro', palette: 'inkpaper', font: 'retro', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm76-tile-tilered-9', name: 'Cưới · Gạch bông đỏ', occ: 'cuoi', layout: 'tile', palette: 'tilered', font: 'classic', foil: 'gold', motif: 'wreath', pattern: 'none' },
+  { id: 'm76-wreath-terra-10', name: 'Sinh nhật · Vòng lá đất nung', occ: 'sinhnhat', layout: 'wreath', palette: 'terra', font: 'soft', foil: 'none', motif: 'sprig', pattern: 'none' },
+  { id: 'm76-brush-blush-11', name: 'Sinh nhật · Hồng phấn', occ: 'sinhnhat', layout: 'brush', palette: 'blush', font: 'brush', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm76-monogram-kraft-12', name: 'Tết · Kraft mộc', occ: 'tet', layout: 'monogram', palette: 'kraft', font: 'elegant', foil: 'gold', motif: 'mai', pattern: 'mai' },
+  { id: 'm76-arch-candy-13', name: 'Tết · Kẹo hồng', occ: 'tet', layout: 'arch', palette: 'candy', font: 'classic', foil: 'gold', motif: 'lantern', pattern: 'mai' },
+  { id: 'm76-cute-butter-14', name: 'Tết · Vàng bơ', occ: 'tet', layout: 'cute', palette: 'butter', font: 'cute', foil: 'none', motif: 'mai', pattern: 'stars' },
+  { id: 'm76-band-mint-15', name: 'Cưới · Bạc hà', occ: 'cuoi', layout: 'band', palette: 'mint', font: 'modern', foil: 'none', motif: 'wreath', pattern: 'stripes' },
+  { id: 'm76-retro-sage-16', name: 'Sinh nhật · Xanh sage', occ: 'sinhnhat', layout: 'retro', palette: 'sage', font: 'retro', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm92-tet-brush-peach-14-tilered-1', name: 'Tết · Gạch bông đỏ thư pháp', occ: 'tet', layout: 'brush', palette: 'tilered', font: 'brush', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm92-tet-band-butter-13-inkpaper-2', name: 'Tết · Giấy dó · mực tàu dải ngang', occ: 'tet', layout: 'band', palette: 'inkpaper', font: 'classic', foil: 'gold', motif: 'lantern', pattern: 'mai' },
+  { id: 'm92-sinhnhat-monogram-ocean-10-navy-3', name: 'Sinh nhật · Navy · vàng chữ lồng', occ: 'sinhnhat', layout: 'monogram', palette: 'navy', font: 'modern', foil: 'silver', motif: 'hearts', pattern: 'stars' },
+  { id: 'm92-thoinoi-cute-mint-5-baby-4', name: 'Thôi nôi · Xanh em bé dễ thương', occ: 'thoinoi', layout: 'cute', palette: 'baby', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'stars' },
+  { id: 'm92-arch-candy-13-white-5', name: 'Tết · Trắng tối giản', occ: 'tet', layout: 'arch', palette: 'white', font: 'classic', foil: 'gold', motif: 'lantern', pattern: 'mai' },
+  { id: 'm92-band-terra-7-blush-6', name: 'Cưới · Hồng phấn', occ: 'cuoi', layout: 'band', palette: 'blush', font: 'elegant', foil: 'gold', motif: 'rings', pattern: 'stripes' },
+  { id: 'm92-brush-blush-3-mint-7', name: 'Tết · Bạc hà', occ: 'tet', layout: 'brush', palette: 'mint', font: 'brush', foil: 'gold', motif: 'mai', pattern: 'none' },
+  { id: 'm92-brush-blush-11-tile-8', name: 'Sinh nhật · Gạch bông lam', occ: 'sinhnhat', layout: 'brush', palette: 'tile', font: 'brush', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm92-tet-retro-sage-9', name: 'Tết · Xanh sage 70s', occ: 'tet', layout: 'retro', palette: 'sage', font: 'retro', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm92-sinhnhat-tile-peach-10', name: 'Sinh nhật · Cam đào', occ: 'sinhnhat', layout: 'tile', palette: 'peach', font: 'elegant', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm92-thoinoi-band-butter-6-baby-11', name: 'Thôi nôi · Xanh em bé dải ngang', occ: 'thoinoi', layout: 'band', palette: 'baby', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm92-thoinoi-arch-peach-7-ivory-12', name: 'Thôi nôi · Ngà · vàng khung vòm', occ: 'thoinoi', layout: 'arch', palette: 'ivory', font: 'cute', foil: 'none', motif: 'moon', pattern: 'stars' },
+  { id: 'm92-thoinoi-tile-mint-13', name: 'Thôi nôi · Bạc hà', occ: 'thoinoi', layout: 'tile', palette: 'mint', font: 'elegant', foil: 'none', motif: 'moon', pattern: 'none' },
+  { id: 'm92-sinhnhat-retro-peach-8-tile-14', name: 'Sinh nhật · Gạch bông lam retro', occ: 'sinhnhat', layout: 'retro', palette: 'tile', font: 'retro', foil: 'none', motif: 'balloon', pattern: 'stripes' },
+  { id: 'm92-brush-blush-11-white-15', name: 'Sinh nhật · Trắng tối giản', occ: 'sinhnhat', layout: 'brush', palette: 'white', font: 'brush', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm92-cuoi-band-butter-3-tilered-16', name: 'Cưới · Gạch bông đỏ dải ngang', occ: 'cuoi', layout: 'band', palette: 'tilered', font: 'elegant', foil: 'gold', motif: 'hearts', pattern: 'stripes' },
+  { id: 'm108-tet-retro-sage-9-kraft-1', name: 'Tết · Kraft mộc 70s', occ: 'tet', layout: 'retro', palette: 'kraft', font: 'retro', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm108-cuoi-white-baby-2', name: 'Cưới · Xanh em bé', occ: 'cuoi', layout: 'monogram', palette: 'baby', font: 'modern', foil: 'silver', motif: 'rings', pattern: 'none' },
+  { id: 'm108-sinhnhat-retro-peach-8-terra-3', name: 'Sinh nhật · Đất nung retro', occ: 'sinhnhat', layout: 'retro', palette: 'terra', font: 'retro', foil: 'none', motif: 'balloon', pattern: 'stripes' },
+  { id: 'm108-thoinoi-band-butter-6-baby-11-candy-4', name: 'Thôi nôi · Kẹo hồng dải ngang', occ: 'thoinoi', layout: 'band', palette: 'candy', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm108-tet-tile-champagne-5', name: 'Tết · Champagne', occ: 'tet', layout: 'tile', palette: 'champagne', font: 'classic', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm108-brush-blush-3-peach-6', name: 'Tết · Cam đào', occ: 'tet', layout: 'brush', palette: 'peach', font: 'brush', foil: 'gold', motif: 'mai', pattern: 'none' },
+  { id: 'm108-band-terra-7-peach-7', name: 'Cưới · Cam đào', occ: 'cuoi', layout: 'band', palette: 'peach', font: 'elegant', foil: 'gold', motif: 'rings', pattern: 'stripes' },
+  { id: 'm108-tet-brush-peach-14-tilered-1-inkpaper-8', name: 'Tết · Giấy dó · mực tàu thư pháp', occ: 'tet', layout: 'brush', palette: 'inkpaper', font: 'brush', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm108-sinhnhat-cute-butter-9-champagne-9', name: 'Sinh nhật · Champagne dễ thương', occ: 'sinhnhat', layout: 'cute', palette: 'champagne', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm108-cuoi-terra-mint-10', name: 'Cưới · Bạc hà boho', occ: 'cuoi', layout: 'arch', palette: 'mint', font: 'soft', foil: 'none', motif: 'sprig', pattern: 'dots' },
+  { id: 'm108-brush-blush-11-baby-11', name: 'Sinh nhật · Xanh em bé', occ: 'sinhnhat', layout: 'brush', palette: 'baby', font: 'brush', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm108-band-terra-7-butter-12', name: 'Cưới · Vàng bơ', occ: 'cuoi', layout: 'band', palette: 'butter', font: 'elegant', foil: 'gold', motif: 'rings', pattern: 'stripes' },
+  { id: 'm108-thoinoi-tile-mint-13-kraft-13', name: 'Thôi nôi · Kraft mộc', occ: 'thoinoi', layout: 'tile', palette: 'kraft', font: 'elegant', foil: 'none', motif: 'moon', pattern: 'none' },
+  { id: 'm108-brush-blush-11-tile-8-lavender-14', name: 'Sinh nhật · Tím lavender', occ: 'sinhnhat', layout: 'brush', palette: 'lavender', font: 'brush', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm108-cuoi-kraft-sage-15', name: 'Cưới · Xanh sage', occ: 'cuoi', layout: 'wreath', palette: 'sage', font: 'classic', foil: 'none', motif: 'sprig', pattern: 'dots' },
+  { id: 'm108-thoinoi-retro-ivory-16', name: 'Thôi nôi · Ngà · vàng 70s', occ: 'thoinoi', layout: 'retro', palette: 'ivory', font: 'retro', foil: 'none', motif: 'moon', pattern: 'none' },
+  { id: 'm124-tet-brush-peach-14-tilered-1-inkpaper-8-lavender-1', name: 'Tết · Tím lavender thư pháp', occ: 'tet', layout: 'brush', palette: 'lavender', font: 'brush', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm124-cuoi-tile-champagne-2', name: 'Cưới · Champagne', occ: 'cuoi', layout: 'tile', palette: 'champagne', font: 'elegant', foil: 'none', motif: 'rings', pattern: 'none' },
+  { id: 'm124-brush-blush-11-tile-8-lavender-14-kraft-3', name: 'Sinh nhật · Kraft mộc', occ: 'sinhnhat', layout: 'brush', palette: 'kraft', font: 'brush', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm124-thoinoi-tile-mint-13-ivory-4', name: 'Thôi nôi · Ngà · vàng', occ: 'thoinoi', layout: 'tile', palette: 'ivory', font: 'elegant', foil: 'none', motif: 'moon', pattern: 'none' },
+  { id: 'm124-brush-blush-11-white-15-champagne-5', name: 'Sinh nhật · Champagne', occ: 'sinhnhat', layout: 'brush', palette: 'champagne', font: 'brush', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm124-brush-blush-3-mint-7-retro-6', name: 'Tết · Retro', occ: 'tet', layout: 'brush', palette: 'retro', font: 'brush', foil: 'gold', motif: 'mai', pattern: 'none' },
+  { id: 'm124-cuoi-wreath-mint-0-sage-7', name: 'Cưới · Xanh sage vòng lá', occ: 'cuoi', layout: 'wreath', palette: 'sage', font: 'classic', foil: 'gold', motif: 'wreath', pattern: 'dots' },
+  { id: 'm124-thoinoi-cute-mint-5-baby-4-kraft-8', name: 'Thôi nôi · Kraft mộc dễ thương', occ: 'thoinoi', layout: 'cute', palette: 'kraft', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'stars' },
+  { id: 'm124-cuoi-band-butter-3-lavender-9', name: 'Cưới · Tím lavender dải ngang', occ: 'cuoi', layout: 'band', palette: 'lavender', font: 'elegant', foil: 'gold', motif: 'hearts', pattern: 'stripes' },
+  { id: 'm124-cuoi-tile-mint-15-tile-10', name: 'Cưới · Gạch bông lam gạch bông', occ: 'cuoi', layout: 'tile', palette: 'tile', font: 'classic', foil: 'gold', motif: 'wreath', pattern: 'none' },
+  { id: 'm124-cuoi-kraft-sage-15-candy-11', name: 'Cưới · Kẹo hồng', occ: 'cuoi', layout: 'wreath', palette: 'candy', font: 'classic', foil: 'none', motif: 'sprig', pattern: 'dots' },
+  { id: 'm124-tet-brush-peach-14-tilered-1-inkpaper-8-mint-12', name: 'Tết · Bạc hà thư pháp', occ: 'tet', layout: 'brush', palette: 'mint', font: 'brush', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm124-sinhnhat-cute-butter-9-champagne-9-kraft-13', name: 'Sinh nhật · Kraft mộc dễ thương', occ: 'sinhnhat', layout: 'cute', palette: 'kraft', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm124-tet-brush-peach-14-tilered-1-baby-14', name: 'Tết · Xanh em bé thư pháp', occ: 'tet', layout: 'brush', palette: 'baby', font: 'brush', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm124-thoinoi-band-butter-6-baby-11-candy-4-white-15', name: 'Thôi nôi · Trắng tối giản dải ngang', occ: 'thoinoi', layout: 'band', palette: 'white', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm124-tet-brush-peach-14-candy-16', name: 'Tết · Kẹo hồng thư pháp', occ: 'tet', layout: 'brush', palette: 'candy', font: 'brush', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm140-sinhnhat-cute-butter-9-champagne-9-kraft-13-baby-1', name: 'Sinh nhật · Xanh em bé dễ thương', occ: 'sinhnhat', layout: 'cute', palette: 'baby', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm140-sinhnhat-retro-peach-8-tile-14-champagne-2', name: 'Sinh nhật · Champagne retro', occ: 'sinhnhat', layout: 'retro', palette: 'champagne', font: 'retro', foil: 'none', motif: 'balloon', pattern: 'stripes' },
+  { id: 'm140-brush-blush-3-mint-7-retro-6-lavender-3', name: 'Tết · Tím lavender', occ: 'tet', layout: 'brush', palette: 'lavender', font: 'brush', foil: 'gold', motif: 'mai', pattern: 'none' },
+  { id: 'm140-brush-blush-3-mint-7-retro-6-tile-4', name: 'Tết · Gạch bông lam', occ: 'tet', layout: 'brush', palette: 'tile', font: 'brush', foil: 'gold', motif: 'mai', pattern: 'none' },
+  { id: 'm140-tet-brush-peach-14-candy-16-sage-5', name: 'Tết · Xanh sage thư pháp', occ: 'tet', layout: 'brush', palette: 'sage', font: 'brush', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm140-brush-blush-11-baby-11-candy-6', name: 'Sinh nhật · Kẹo hồng', occ: 'sinhnhat', layout: 'brush', palette: 'candy', font: 'brush', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm140-thoinoi-band-butter-6-baby-11-candy-4-white-15-sage-7', name: 'Thôi nôi · Xanh sage dải ngang', occ: 'thoinoi', layout: 'band', palette: 'sage', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm140-thoinoi-tile-sage-8', name: 'Thôi nôi · Xanh sage', occ: 'thoinoi', layout: 'tile', palette: 'sage', font: 'elegant', foil: 'none', motif: 'moon', pattern: 'none' },
+  { id: 'm140-arch-burgundy-5-navy-9', name: 'Cưới · Cổng vòm navy · vàng', occ: 'cuoi', layout: 'arch', palette: 'navy', font: 'classic', foil: 'gold', motif: 'rings', pattern: 'dots' },
+  { id: 'm140-sinhnhat-retro-peach-8-tilered-10', name: 'Sinh nhật · Gạch bông đỏ retro', occ: 'sinhnhat', layout: 'retro', palette: 'tilered', font: 'retro', foil: 'none', motif: 'balloon', pattern: 'stripes' },
+  { id: 'm140-band-mint-15-lavender-11', name: 'Cưới · Tím lavender', occ: 'cuoi', layout: 'band', palette: 'lavender', font: 'modern', foil: 'none', motif: 'wreath', pattern: 'stripes' },
+  { id: 'm140-tet-retro-sage-9-mint-12', name: 'Tết · Bạc hà 70s', occ: 'tet', layout: 'retro', palette: 'mint', font: 'retro', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm140-tet-brush-peach-14-tilered-1-inkpaper-8-blush-13', name: 'Tết · Hồng phấn thư pháp', occ: 'tet', layout: 'brush', palette: 'blush', font: 'brush', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm140-brush-blush-11-white-15-champagne-5-ivory-14', name: 'Sinh nhật · Ngà · vàng', occ: 'sinhnhat', layout: 'brush', palette: 'ivory', font: 'brush', foil: 'none', motif: 'balloon', pattern: 'none' },
+  { id: 'm140-cuoi-band-butter-3-lavender-9-retro-15', name: 'Cưới · Retro dải ngang', occ: 'cuoi', layout: 'band', palette: 'retro', font: 'elegant', foil: 'gold', motif: 'hearts', pattern: 'stripes' },
+  { id: 'm140-thoinoi-cute-mint-5-white-16', name: 'Thôi nôi · Trắng tối giản dễ thương', occ: 'thoinoi', layout: 'cute', palette: 'white', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'stars' },
+  { id: 'm156-sinhnhat-wreath-mint-11-kraft-1', name: 'Sinh nhật · Kraft mộc vòng lá', occ: 'sinhnhat', layout: 'wreath', palette: 'kraft', font: 'soft', foil: 'none', motif: 'sprig', pattern: 'none' },
+  { id: 'm156-thoinoi-band-butter-6-baby-11-candy-4-white-15-mint-2', name: 'Thôi nôi · Bạc hà dải ngang', occ: 'thoinoi', layout: 'band', palette: 'mint', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm156-cuoi-band-butter-3-lavender-9-candy-3', name: 'Cưới · Kẹo hồng dải ngang', occ: 'cuoi', layout: 'band', palette: 'candy', font: 'elegant', foil: 'gold', motif: 'hearts', pattern: 'stripes' },
+  { id: 'm156-thoinoi-tile-mint-13-ivory-4-white-4', name: 'Thôi nôi · Trắng tối giản', occ: 'thoinoi', layout: 'tile', palette: 'white', font: 'elegant', foil: 'none', motif: 'moon', pattern: 'none' },
+  { id: 'm156-cute-ocean-6-red-5', name: 'Tết · Đỏ Tết', occ: 'tet', layout: 'cute', palette: 'red', font: 'cute', foil: 'none', motif: 'mai', pattern: 'stars' },
+  { id: 'm156-tet-retro-inkpaper-6', name: 'Tết · Giấy dó · mực tàu 70s', occ: 'tet', layout: 'retro', palette: 'inkpaper', font: 'retro', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm156-sinhnhat-retro-peach-8-tilered-10-blush-7', name: 'Sinh nhật · Hồng phấn retro', occ: 'sinhnhat', layout: 'retro', palette: 'blush', font: 'retro', foil: 'none', motif: 'balloon', pattern: 'stripes' },
+  { id: 'm156-sinhnhat-cute-butter-9-champagne-9-kraft-13-baby-1-mint-8', name: 'Sinh nhật · Bạc hà dễ thương', occ: 'sinhnhat', layout: 'cute', palette: 'mint', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm156-thoinoi-band-butter-6-baby-11-candy-4-white-15-ivory-9', name: 'Thôi nôi · Ngà · vàng dải ngang', occ: 'thoinoi', layout: 'band', palette: 'ivory', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm156-cuoi-band-butter-3-lavender-9-peach-10', name: 'Cưới · Cam đào dải ngang', occ: 'cuoi', layout: 'band', palette: 'peach', font: 'elegant', foil: 'gold', motif: 'hearts', pattern: 'stripes' },
+  { id: 'm156-cuoi-terra-mint-10-baby-11', name: 'Cưới · Xanh em bé boho', occ: 'cuoi', layout: 'arch', palette: 'baby', font: 'soft', foil: 'none', motif: 'sprig', pattern: 'dots' },
+  { id: 'm156-thoinoi-band-butter-6-baby-11-candy-4-white-15-sage-7-retro-12', name: 'Thôi nôi · Retro dải ngang', occ: 'thoinoi', layout: 'band', palette: 'retro', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm156-thoinoi-band-butter-6-baby-11-candy-4-white-15-sage-7-tile-13', name: 'Thôi nôi · Gạch bông lam dải ngang', occ: 'thoinoi', layout: 'band', palette: 'tile', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm156-tet-retro-sage-9-kraft-1-butter-14', name: 'Tết · Vàng bơ 70s', occ: 'tet', layout: 'retro', palette: 'butter', font: 'retro', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm156-band-terra-7-butter-12-ivory-15', name: 'Cưới · Ngà · vàng', occ: 'cuoi', layout: 'band', palette: 'ivory', font: 'elegant', foil: 'gold', motif: 'rings', pattern: 'stripes' },
+  { id: 'm156-sinhnhat-cute-butter-9-lavender-16', name: 'Sinh nhật · Tím lavender dễ thương', occ: 'sinhnhat', layout: 'cute', palette: 'lavender', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm172-cuoi-wreath-mint-0-sage-7-inkpaper-1', name: 'Cưới · Giấy dó · mực tàu vòng lá', occ: 'cuoi', layout: 'wreath', palette: 'inkpaper', font: 'classic', foil: 'gold', motif: 'wreath', pattern: 'dots' },
+  { id: 'm172-thoinoi-band-butter-6-baby-11-candy-4-white-15-sage-7-retro-12-tilered-2', name: 'Thôi nôi · Gạch bông đỏ dải ngang', occ: 'thoinoi', layout: 'band', palette: 'tilered', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm172-tet-retro-inkpaper-6-white-3', name: 'Tết · Trắng tối giản 70s', occ: 'tet', layout: 'retro', palette: 'white', font: 'retro', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm172-sinhnhat-cute-butter-9-champagne-9-kraft-13-baby-1-peach-4', name: 'Sinh nhật · Cam đào dễ thương', occ: 'sinhnhat', layout: 'cute', palette: 'peach', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm172-thoinoi-baby-tilered-5', name: 'Thôi nôi · Gạch bông đỏ', occ: 'thoinoi', layout: 'arch', palette: 'tilered', font: 'soft', foil: 'none', motif: 'moon', pattern: 'stars' },
+  { id: 'm172-thoinoi-band-butter-6-baby-11-candy-4-white-15-mint-2-terra-6', name: 'Thôi nôi · Đất nung dải ngang', occ: 'thoinoi', layout: 'band', palette: 'terra', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm172-tet-retro-sage-9-kraft-1-blush-7', name: 'Tết · Hồng phấn 70s', occ: 'tet', layout: 'retro', palette: 'blush', font: 'retro', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm172-sinhnhat-wreath-mint-11-kraft-1-white-8', name: 'Sinh nhật · Trắng tối giản vòng lá', occ: 'sinhnhat', layout: 'wreath', palette: 'white', font: 'soft', foil: 'none', motif: 'sprig', pattern: 'none' },
+  { id: 'm172-thoinoi-cute-mint-5-baby-4-tile-9', name: 'Thôi nôi · Gạch bông lam dễ thương', occ: 'thoinoi', layout: 'cute', palette: 'tile', font: 'cute', foil: 'none', motif: 'balloon', pattern: 'stars' },
+  { id: 'm172-thoinoi-band-butter-6-baby-11-kraft-10', name: 'Thôi nôi · Kraft mộc dải ngang', occ: 'thoinoi', layout: 'band', palette: 'kraft', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
+  { id: 'm172-tet-band-butter-13-inkpaper-2-blush-11', name: 'Tết · Hồng phấn dải ngang', occ: 'tet', layout: 'band', palette: 'blush', font: 'classic', foil: 'gold', motif: 'lantern', pattern: 'mai' },
+  { id: 'm172-tet-brush-peach-14-candy-16-sage-5-tile-12', name: 'Tết · Gạch bông lam thư pháp', occ: 'tet', layout: 'brush', palette: 'tile', font: 'brush', foil: 'none', motif: 'mai', pattern: 'none' },
+  { id: 'm172-brush-blush-3-mint-7-baby-13', name: 'Tết · Xanh em bé', occ: 'tet', layout: 'brush', palette: 'baby', font: 'brush', foil: 'gold', motif: 'mai', pattern: 'none' },
+  { id: 'm172-arch-candy-13-white-5-ivory-14', name: 'Tết · Ngà · vàng', occ: 'tet', layout: 'arch', palette: 'ivory', font: 'classic', foil: 'gold', motif: 'lantern', pattern: 'mai' },
+  { id: 'm172-sinhnhat-wreath-mint-11-kraft-1-retro-15', name: 'Sinh nhật · Retro vòng lá', occ: 'sinhnhat', layout: 'wreath', palette: 'retro', font: 'soft', foil: 'none', motif: 'sprig', pattern: 'none' },
+  { id: 'm172-thoinoi-band-butter-6-baby-11-candy-4-white-15-mint-2-inkpaper-16', name: 'Thôi nôi · Giấy dó · mực tàu dải ngang', occ: 'thoinoi', layout: 'band', palette: 'inkpaper', font: 'soft', foil: 'none', motif: 'balloon', pattern: 'dots' },
 ];
 export const fbTpl = (id: string) => FB_TPLS.find((t) => t.id === id) || FB_TPLS[0];
 
@@ -363,6 +547,72 @@ function mainArt(w: number, h: number, c: Ctx, safe: Box, seed: number): Art {
     items.push(...stack([mk(title, titleSize, font.script, font.sw, pal.ink, 0, { foil: false })], { x: upper.x, y: upper.y + (mh > 6 ? mh : 0), w: upper.w, h: Math.max(4, upper.h - (mh > 6 ? mh : 0)) }).items);
     const lower: Box = { x: safe.x, y: by + bandH + u * 0.04, w: safe.w, h: safe.y + safe.h - (by + bandH + u * 0.04) };
     items.push(...stack([...dateLine.map((l) => ({ ...l, gapAfter: u * 0.04 })), ...contLine], lower).items);
+    return { w, h, bg: null, items };
+  }
+  if (lay === 'brush' || lay === 'tile' || lay === 'retro' || lay === 'cute') {
+    const RY = '#F2B33D';
+    let top = safe.y, bot = safe.y + safe.h;
+    if (lay === 'tile') {
+      const cc = Math.min(safe.h * 0.13, u * 0.15, 12);
+      const row = (y0: number) => {
+        let sq = '', hole = '', dia = '';
+        for (let x = -2; x < w + 2; x += cc) {
+          sq += `M${r2(x)} ${r2(y0)}h${r2(cc)}v${r2(cc)}h${r2(-cc)}Z`;
+          for (const [dx, dy] of [[0, 0], [cc, 0], [0, cc], [cc, cc]]) hole += circ(x + dx, y0 + dy, cc * 0.3);
+          dia += `M${r2(x + cc / 2)} ${r2(y0 + cc * 0.2)}L${r2(x + cc * 0.8)} ${r2(y0 + cc / 2)}L${r2(x + cc / 2)} ${r2(y0 + cc * 0.8)}L${r2(x + cc * 0.2)} ${r2(y0 + cc / 2)}Z`;
+        }
+        items.push({ t: 'p', d: sq, fill: pal.accent }, { t: 'p', d: hole, fill: pal.paper }, { t: 'p', d: dia, fill: pal.soft });
+      };
+      row(safe.y); row(safe.y + safe.h - cc);
+      top = safe.y + cc + u * 0.05; bot = safe.y + safe.h - cc - u * 0.05;
+    }
+    // biểu tượng đầu
+    const ms = Math.min(safe.w * 0.5, (bot - top) * 0.34);
+    const mcy = top + ms / 2;
+    if (lay === 'brush') {
+      const r = ms * 0.46, a0 = -2.4, a1 = a0 + Math.PI * 2 * 0.84;
+      items.push({ t: 'p', d: `M${r2(w / 2 + r * Math.cos(a0))} ${r2(mcy + r * Math.sin(a0))}A${r2(r)} ${r2(r)} 0 1 1 ${r2(w / 2 + r * Math.cos(a1))} ${r2(mcy + r * Math.sin(a1))}`, stroke: pal.dark ? pal.ink : pal.accent, sw: r * 0.14 });
+      if (c.logo) items.push({ t: 'img', href: c.logo, x: w / 2 - r * 0.6, y: mcy - r * 0.6, w: r * 1.2, h: r * 1.2 });
+      else {
+        const m0 = mono.length > 1 ? r * 0.7 : r * 1.05, mw = textW(mono, font.script, font.sw, m0), msz = mw > r * 1.4 ? (m0 * r * 1.4) / mw : m0;
+        if (msz >= 1.8) items.push({ t: 'x', s: mono, x: w / 2, y: mcy + msz * 0.3, size: msz, family: font.script, weight: font.sw, color: pal.ink });
+      }
+      const sz = r * 0.42, sx = w / 2 + r * 0.72, sy = mcy + r * 0.45;
+      items.push({ t: 'p', d: `M${r2(sx)} ${r2(sy)}h${r2(sz)}v${r2(sz)}h${r2(-sz)}Z`, fill: pal.dark ? pal.accent : pal.accent });
+      items.push({ t: 'p', d: `M${r2(sx + sz * 0.28)} ${r2(sy + sz * 0.38)}H${r2(sx + sz * 0.72)}M${r2(sx + sz * 0.5)} ${r2(sy + sz * 0.24)}V${r2(sy + sz * 0.76)}M${r2(sx + sz * 0.28)} ${r2(sy + sz * 0.64)}H${r2(sx + sz * 0.72)}`, stroke: pal.dark ? pal.paper : '#FFFFFF', sw: sz * 0.08 });
+    } else if (lay === 'tile') {
+      const r = ms * 0.42;
+      items.push({ t: 'p', d: `M${r2(w / 2)} ${r2(mcy - r)}L${r2(w / 2 + r)} ${r2(mcy)}L${r2(w / 2)} ${r2(mcy + r)}L${r2(w / 2 - r)} ${r2(mcy)}Z`, fill: pal.accent });
+      items.push({ t: 'p', d: `M${r2(w / 2)} ${r2(mcy - r * 0.82)}L${r2(w / 2 + r * 0.82)} ${r2(mcy)}L${r2(w / 2)} ${r2(mcy + r * 0.82)}L${r2(w / 2 - r * 0.82)} ${r2(mcy)}Z`, stroke: pal.soft, sw: Math.max(0.3, r * 0.04) });
+      if (c.logo) items.push({ t: 'img', href: c.logo, x: w / 2 - r * 0.5, y: mcy - r * 0.5, w: r, h: r });
+      else {
+        const m0 = mono.length > 1 ? r * 0.55 : r * 0.8, mw = textW(mono, font.serif, font.fw, m0), msz = mw > r * 0.95 ? (m0 * r * 0.95) / mw : m0;
+        if (msz >= 1.8) items.push({ t: 'x', s: mono, x: w / 2, y: mcy + msz * 0.34, size: msz, family: font.serif, weight: font.fw, color: pal.paper });
+      }
+    } else if (lay === 'retro') {
+      const R = ms * 0.5, by = mcy + R * 0.5;
+      [pal.accent, RY, pal.soft].forEach((cl, i) => { const rr = R - i * R * 0.25; items.push({ t: 'p', d: `M${r2(w / 2 - rr)} ${r2(by)}A${r2(rr)} ${r2(rr)} 0 0 1 ${r2(w / 2 + rr)} ${r2(by)}Z`, fill: cl }); });
+      items.push({ t: 'p', d: `M${r2(w / 2 - R * 0.25)} ${r2(by)}A${r2(R * 0.25)} ${r2(R * 0.25)} 0 0 1 ${r2(w / 2 + R * 0.25)} ${r2(by)}Z`, fill: pal.paper });
+      const sh = Math.max(1, u * 0.025);
+      [pal.accent, RY, pal.soft].forEach((cl, i) => items.push({ t: 'p', d: `M-2 ${r2(bot - (3 - i) * sh * 1.4)}H${r2(w + 2)}v${r2(sh)}H-2Z`, fill: cl }));
+      bot -= sh * 4.6;
+    } else {
+      const e = ms * 0.36, cy = mcy + e * 0.15, cx = w / 2;
+      items.push({ t: 'p', d: `M${r2(cx - e * 0.92)} ${r2(cy - e * 0.2)}L${r2(cx - e * 0.78)} ${r2(cy - e * 1.05)}L${r2(cx - e * 0.28)} ${r2(cy - e * 0.72)}ZM${r2(cx + e * 0.92)} ${r2(cy - e * 0.2)}L${r2(cx + e * 0.78)} ${r2(cy - e * 1.05)}L${r2(cx + e * 0.28)} ${r2(cy - e * 0.72)}Z`, fill: pal.accent });
+      items.push({ t: 'p', d: `M${r2(cx - e)} ${r2(cy)}a${r2(e)} ${r2(e * 0.82)} 0 1 0 ${r2(2 * e)} 0a${r2(e)} ${r2(e * 0.82)} 0 1 0 ${r2(-2 * e)} 0Z`, fill: pal.accent });
+      items.push({ t: 'p', d: circ(cx - e * 0.36, cy - e * 0.08, e * 0.11) + circ(cx + e * 0.36, cy - e * 0.08, e * 0.11), fill: '#FFFFFF' });
+      items.push({ t: 'p', d: circ(cx - e * 0.58, cy + e * 0.24, e * 0.13) + circ(cx + e * 0.58, cy + e * 0.24, e * 0.13), fill: pal.soft });
+      items.push({ t: 'p', d: `M${r2(cx - e * 0.18)} ${r2(cy + e * 0.18)}q${r2(e * 0.09)} ${r2(e * 0.13)} ${r2(e * 0.18)} 0q${r2(e * 0.09)} ${r2(e * 0.13)} ${r2(e * 0.18)} 0`, stroke: '#FFFFFF', sw: e * 0.07 });
+      const st = (x: number, y: number, r: number) => `M${r2(x)} ${r2(y - r)}Q${r2(x)} ${r2(y)} ${r2(x + r)} ${r2(y)}Q${r2(x)} ${r2(y)} ${r2(x)} ${r2(y + r)}Q${r2(x)} ${r2(y)} ${r2(x - r)} ${r2(y)}Q${r2(x)} ${r2(y)} ${r2(x)} ${r2(y - r)}Z`;
+      items.push({ t: 'p', d: st(cx + e * 1.6, cy - e * 0.6, e * 0.32) + st(cx - e * 1.55, cy + e * 0.2, e * 0.22), fill: pal.soft });
+    }
+    const rest: Box = { x: safe.x, y: top + ms + u * 0.04, w: safe.w, h: bot - (top + ms + u * 0.04) };
+    const tCol = lay === 'retro' ? pal.accent : lay === 'cute' ? pal.accent : pal.ink;
+    items.push(...stack([
+      mk(title, titleSize * (lay === 'retro' ? 0.6 : 0.8), font.script, font.sw, tCol, u * 0.02),
+      ...nameLines.map((s, i) => mk(s, nameSize * 0.85, font.serif, font.fw, pal.ink, i < nameLines.length - 1 ? u * 0.015 : u * 0.035)),
+      ...dateLine.map((l) => ({ ...l, gapAfter: u * 0.03 })), ...contLine,
+    ], rest).items);
     return { w, h, bg: null, items };
   }
   if (lay === 'monogram') {

@@ -7,7 +7,7 @@ import { useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
   SF_BLEED_MM, SF_DECOS, SF_FIELDS, SF_FONTS, SF_FONT_CSS, SF_LAYOUTS, SF_OUTLINES, SF_PALETTES, SF_PURPOSES, SF_SAMPLES, SF_SCRIPTS,
-  SF_SIZES, SF_TEMPLATES, SF_WINDOWS, SelfieFrameSvg, defaultSfSpec, sfGeom, sfPalette, sfSize, useSfFonts,
+  SF_SIZES, SF_STYLES, SF_TEMPLATES, SF_WINDOWS, SelfieFrameSvg, defaultSfSpec, sfGeom, sfPalette, sfSize, useSfFonts,
   type SfData, type SfPurpose, type SfSpec,
 } from '@/lib/selfieframe-engine';
 import { selfContainedSvg, svgToJpeg, svgToPng, svgToPrintPdf } from '@/lib/svg-export';
@@ -43,7 +43,8 @@ export default function SelfieFramePage() {
   const [data, setData] = useState<SfData>({ ...SF_SAMPLES.wedding });
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const prevRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -135,12 +136,17 @@ export default function SelfieFramePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${SF_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="sf-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...SF_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {SF_TEMPLATES.map((t) => {
+                {SF_TEMPLATES.filter((t) => styleFilter === 'all' || SF_STYLES.find((st) => st.id === styleFilter)?.decos.includes(t.spec.deco)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.window === t.spec.window && spec.outline === t.spec.outline && spec.purpose === t.spec.purpose;
                   const td = t.spec.purpose === spec.purpose ? data : switchData(data, spec.purpose, t.spec.purpose);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="sf-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="sf-tpl" data-mau={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#E9ECF1] grid place-items-center p-2.5 aspect-[4/3]">
                         <SelfieFrameSvg spec={{ ...spec, ...t.spec }} data={td} logo={logo} style={{ width: '100%', height: '100%', display: 'block', filter: 'drop-shadow(0 3px 6px rgba(15,23,42,0.25))' }} />
@@ -246,9 +252,7 @@ export default function SelfieFramePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.size}|${spec.outline}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.size}|${spec.outline}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : ''}>
               <div className="rounded-lg grid place-items-center p-5 aspect-[4/3]" style={{ background: pal.dark ? '#E9ECF1' : '#D9DEE6' }} data-testid="sf-preview">
                 <SelfieFrameSvg spec={spec} data={data} logo={logo} cut style={{ width: '100%', height: '100%', display: 'block', filter: 'drop-shadow(0 6px 14px rgba(15,23,42,0.28))' }} />

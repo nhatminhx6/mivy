@@ -60,10 +60,12 @@ export const LT_FONTS: LTFont[] = [
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const ltFont = (id: string) => LT_FONTS.find((f) => f.id === id) || LT_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const LT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Lobster&display=swap');`;
+export const LT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Lobster&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useLTFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -96,6 +98,12 @@ export const LT_PALETTES: LTPalette[] = [
   { id: 'black', name: 'Đen chanh', bg: '#151515', bg2: '#262626', soft: '#303030', ink: '#FFFFFF', sub: '#A3A3A3', accent: '#C6F432', on: '#151515', deep: '#000000', caseColor: '#B7BCC4' },
   { id: 'pink', name: 'Hồng phấn', bg: '#FCE8EF', bg2: '#F6C3D4', soft: '#FAD6E2', ink: '#6B2340', sub: '#9C5A72', accent: '#E0457B', on: '#FFFFFF', deep: '#B8396A', caseColor: '#F2EEE8' },
   { id: 'forest', name: 'Rêu cát', bg: '#EFE6D2', bg2: '#D8C79F', soft: '#E4D6B6', ink: '#24412F', sub: '#5F6F52', accent: '#2F6B45', on: '#FFFFFF', deep: '#24412F', caseColor: '#2B2E33' },
+  { id: 'inkpaper', name: 'Mực tàu giấy dó', bg: '#F3EBDA', bg2: '#E6D9BE', soft: '#ECE1C9', ink: '#1E1A17', sub: '#6B5E50', accent: '#A8262B', on: '#FFFFFF', deep: '#1E1A17', caseColor: '#2B2E33' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F7EFDF', bg2: '#D9A441', soft: '#EDE2CB', ink: '#16324F', sub: '#5C6B7A', accent: '#1F4E79', on: '#FFFFFF', deep: '#16324F', caseColor: '#C9A27A' },
+  { id: 'tilered', name: 'Gạch bông đỏ', bg: '#F7EEDC', bg2: '#1F6F6A', soft: '#EBDCC2', ink: '#3A1712', sub: '#7A5A50', accent: '#A8322B', on: '#FFFFFF', deep: '#3A1712', caseColor: '#2D3A4A' },
+  { id: 'retro', name: 'Retro 70s', bg: '#FFF1D6', bg2: '#2E8C83', soft: '#F2B33D', ink: '#3A1F14', sub: '#7A5A44', accent: '#E8603C', on: '#FFFFFF', deep: '#3A1F14', caseColor: '#2E8C83' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FFE6EE', bg2: '#FFC94D', soft: '#FFF6F9', ink: '#4A2338', sub: '#8A6176', accent: '#FF6F91', on: '#FFFFFF', deep: '#4A2338', caseColor: '#7CC6FE' },
+  { id: 'cutemint', name: 'Kẹo bạc hà', bg: '#E0F5EC', bg2: '#FFB547', soft: '#F4FCF8', ink: '#173D33', sub: '#5A7A70', accent: '#2BAE88', on: '#FFFFFF', deep: '#173D33', caseColor: '#FF8FA3' },
   { id: 'red', name: 'Đỏ son', bg: '#B3202A', bg2: '#CE3A3F', soft: '#C2302F', ink: '#FFFFFF', sub: '#F6D2CF', accent: '#FFD166', on: '#7A1218', deep: '#7A1218', caseColor: '#E5E0D6' },
 ];
 export const ltPalette = (id: string) => LT_PALETTES.find((p) => p.id === id) || LT_PALETTES[0];
@@ -140,6 +148,17 @@ export const LT_LAYOUTS: { id: string; name: string }[] = [
   { id: 'suitcase', name: 'Vali retro' },
   { id: 'stamp', name: 'Con dấu hộ chiếu' },
   { id: 'minimal', name: 'Tối giản' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const LT_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'classic', name: 'Du lịch hiện đại', layouts: ['jet', 'map', 'wave', 'suitcase', 'stamp', 'minimal'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro 70s', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export type LTStrap = 'cable' | 'strap';
 export interface LTSpec {
@@ -175,6 +194,28 @@ export const LT_TEMPLATES: LTTemplate[] = [
   T('min-black', 'Tối giản · đen', 'minimal', 'black', 'montserrat'),
   T('min-teal', 'Tối giản · xanh ngọc', 'minimal', 'teal', 'lobster'),
   T('min-forest', 'Tối giản · rêu', 'minimal', 'forest', 'bvp'),
+  T('brush-ink', 'Thư pháp · mực tàu', 'brush', 'inkpaper', 'brush'),
+  T('brush-red', 'Thư pháp · giấy đỏ son', 'brush', 'tilered', 'brush'),
+  T('tile-blue', 'Gạch bông · lam', 'tile', 'tile', 'playfair'),
+  T('tile-red', 'Gạch bông · đỏ', 'tile', 'tilered', 'playfair'),
+  T('retro-orange', 'Retro 70s · cam', 'retro', 'retro', 'bungee'),
+  T('retro-navy', 'Retro 70s · navy', 'retro', 'navy', 'bungee'),
+  T('cute-pink', 'Dễ thương · kẹo hồng', 'cute', 'candy', 'baloo'),
+  T('cute-mint', 'Dễ thương · bạc hà', 'cute', 'cutemint', 'baloo'),
+  T('brush-retro', 'Thư pháp · cam đất', 'brush', 'retro', 'brush'),
+  T('cute-blue', 'Dễ thương · lam gạch bông', 'cute', 'tile', 'baloo'),
+  T('brush-navy', 'Thư pháp · navy', 'brush', 'navy', 'brush'),
+  T('tile-retro', 'Gạch bông · cam đất', 'tile', 'retro', 'playfair'),
+  T('retro-mint', 'Retro 70s · bạc hà', 'retro', 'cutemint', 'bungee'),
+  T('cute-retro', 'Dễ thương · cam', 'cute', 'retro', 'baloo'),
+  T('brush-forest', 'Thư pháp · rêu cát', 'brush', 'forest', 'brush'),
+  T('tile-navy', 'Đông Dương · navy vàng', 'tile', 'navy', 'playfair'),
+  T('retro-coral', 'Retro · hoàng hôn', 'retro', 'coral', 'bungee'),
+  T('cute-sky', 'Dễ thương · xanh trời', 'cute', 'sky', 'baloo'),
+  T('tile-teal', 'Đông Dương · xanh ngọc', 'tile', 'teal', 'playfair'),
+  T('retro-red', 'Retro 70s · đỏ son', 'retro', 'red', 'bungee'),
+  T('cute-hong-phan', 'Dễ thương · hồng phấn', 'cute', 'pink', 'baloo'),
+  T('suitcase-coral', 'Vali retro · hoàng hôn', 'suitcase', 'coral', 'lobster'),
 ];
 
 // ---------- nội dung ----------
@@ -490,6 +531,100 @@ function FrontFull({ W, H, T, P, ts, data, logo, layout, uid }: FrontCtx & { lay
         </g>
         {bN}{sN}
         {data.website && <Txt x={W / 2} y={H - H * 0.05} size={fitSize(data.website, cw, W * 0.045, body)} ts={body} fill={P.sub}>{data.website}</Txt>}
+      </g>
+    );
+  }
+  if (layout === 'brush') {
+    const cx = W / 2, cy = T + (H - T) * 0.28, r = W * 0.3, C = 2 * Math.PI * r, sk = r * 0.3;
+    const [bN, bH] = block(data.brand, { x: W / 2, y: H * 0.6, maxW: cw, size: brandSize * 1.1, ts, fill: P.ink, maxLines: 2 });
+    const [sN] = block(data.slogan, { x: W / 2, y: H * 0.6 + bH + W * 0.03, maxW: cw, size: W * 0.056, ts: body, fill: P.sub, maxLines: 2 });
+    return (
+      <g>
+        <rect x={-50} y={-50} width={W + 100} height={H + 100} fill={P.bg} />
+        <circle cx={f1(cx)} cy={f1(cy)} r={f1(r * 0.96)} fill={P.bg2} opacity={0.7} />
+        <circle cx={f1(cx)} cy={f1(cy)} r={f1(r)} fill="none" stroke={P.deep} strokeWidth={f1(r * 0.15)} strokeLinecap="round" strokeDasharray={`${f1(C * 0.84)} ${f1(C)}`} transform={`rotate(-58 ${f1(cx)} ${f1(cy)})`} />
+        <circle cx={f1(cx)} cy={f1(cy)} r={f1(r * 1.1)} fill="none" stroke={P.deep} strokeWidth={f1(r * 0.03)} strokeDasharray={`${f1(C * 0.3)} ${f1(C * 2)}`} transform={`rotate(-30 ${f1(cx)} ${f1(cy)})`} />
+        {logo ? smallLogo(cx, cy, r * 0.6) : <Plane cx={cx} cy={cy} s={r * 0.9} rot={30} fill={P.deep} />}
+        <g transform={`translate(${f1(cx + r * 0.6)} ${f1(cy + r * 0.5)})`}>
+          <rect width={f1(sk)} height={f1(sk * 1.25)} rx={f1(sk * 0.08)} fill={P.accent} />
+          <rect x={f1(sk * 0.12)} y={f1(sk * 0.12)} width={f1(sk * 0.76)} height={f1(sk * 1.01)} fill="none" stroke={P.on} strokeWidth={f1(sk * 0.05)} />
+          <path d={`M${f1(sk * 0.3)} ${f1(sk * 0.38)}H${f1(sk * 0.7)}M${f1(sk * 0.5)} ${f1(sk * 0.28)}V${f1(sk * 1.0)}M${f1(sk * 0.3)} ${f1(sk * 0.7)}H${f1(sk * 0.7)}`} stroke={P.on} strokeWidth={f1(sk * 0.08)} strokeLinecap="round" />
+        </g>
+        <path d={`M${f1(pad)} ${f1(H * 0.56)}C${f1(W * 0.35)} ${f1(H * 0.545)} ${f1(W * 0.65)} ${f1(H * 0.565)} ${f1(W - pad)} ${f1(H * 0.55)}L${f1(W - pad - 6)} ${f1(H * 0.556)}C${f1(W * 0.65)} ${f1(H * 0.573)} ${f1(W * 0.35)} ${f1(H * 0.553)} ${f1(pad)} ${f1(H * 0.567)}Z`} fill={P.deep} />
+        {bN}{sN}
+        {web && <Txt x={W / 2} y={H - H * 0.05} size={fitSize(web, cw, W * 0.045, body)} ts={body} fill={P.sub}>{web}</Txt>}
+      </g>
+    );
+  }
+  if (layout === 'tile') {
+    const k = W / 5;
+    const cell = (x: number, y: number, key: string) => (
+      <g key={key}>
+        <rect x={f1(x)} y={f1(y)} width={f1(k)} height={f1(k)} fill={P.accent} />
+        {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([fx, fy], j) => <circle key={j} cx={f1(x + fx * k)} cy={f1(y + fy * k)} r={f1(k * 0.3)} fill={P.bg} />)}
+        <path d={`M${f1(x + k / 2)} ${f1(y + k * 0.22)}L${f1(x + k * 0.78)} ${f1(y + k / 2)}L${f1(x + k / 2)} ${f1(y + k * 0.78)}L${f1(x + k * 0.22)} ${f1(y + k / 2)}Z`} fill={P.bg2} />
+      </g>
+    );
+    const ty = T + W * 0.04, by = H - k * 0.9;
+    const cy = ty + k * 1.25 + (by - ty - k * 1.25) * 0.24, mr = W * 0.13;
+    const [bN, bH] = block(data.brand, { x: W / 2, y: cy + mr + W * 0.08, maxW: cw, size: brandSize, ts, fill: P.accent, maxLines: 2 });
+    const [sN] = block(data.slogan, { x: W / 2, y: cy + mr + W * 0.08 + bH + W * 0.03, maxW: cw, size: W * 0.056, ts: body, fill: P.ink, maxLines: 2 });
+    return (
+      <g>
+        <defs><clipPath id={`${uid}-tc`}><rect x={-50} y={f1(ty)} width={W + 100} height={f1(k)} /><rect x={-50} y={f1(by)} width={W + 100} height={f1(H + 50 - by)} /></clipPath></defs>
+        <rect x={-50} y={-50} width={W + 100} height={H + 100} fill={P.bg} />
+        <g clipPath={`url(#${uid}-tc)`}>{Array.from({ length: 6 }, (_, i) => [cell(i * k - k * 0.5 + W * 0.0, ty, `t${i}`), cell(i * k - k * 0.5, by, `b${i}`), cell(i * k - k * 0.5, by + k, `c${i}`)])}</g>
+        <rect x={-50} y={f1(ty + k * 1.12)} width={W + 100} height={5} fill={P.accent} />
+        <rect x={-50} y={f1(by - k * 0.12 - 5)} width={W + 100} height={5} fill={P.accent} />
+        <g transform={`rotate(45 ${f1(W / 2)} ${f1(cy)})`}><rect x={f1(W / 2 - mr * 0.72)} y={f1(cy - mr * 0.72)} width={f1(mr * 1.44)} height={f1(mr * 1.44)} fill="none" stroke={P.accent} strokeWidth={6} /></g>
+        {logo ? smallLogo(W / 2, cy, mr * 0.7) : <Plane cx={W / 2} cy={cy} s={mr * 1.1} rot={45} fill={P.accent} />}
+        {bN}{sN}
+        {web && <Txt x={W / 2} y={by - k * 0.12 - 5 - W * 0.04} size={fitSize(web, cw, W * 0.045, body)} ts={body} fill={P.sub}>{web}</Txt>}
+      </g>
+    );
+  }
+  if (layout === 'retro') {
+    const cols = [P.accent, '#F2B33D', P.bg2 === P.bg ? P.deep : (darkHex(P.bg) ? P.soft : '#2E8C83')];
+    const cx = W / 2, ay = T + (H - T) * 0.42, ar = W * 0.4, sw = ar * 0.17;
+    const sy = H * 0.5, st = W * 0.035;
+    const [bN, bH] = block(data.brand, { x: W / 2, y: sy + st * 3 + W * 0.07, maxW: cw, size: brandSize, ts, fill: P.ink, maxLines: 2, upper: true });
+    const [sN] = block(data.slogan, { x: W / 2, y: sy + st * 3 + W * 0.07 + bH + W * 0.03, maxW: cw, size: W * 0.056, ts: body, fill: P.sub, maxLines: 2 });
+    return (
+      <g>
+        <rect x={-50} y={-50} width={W + 100} height={H + 100} fill={P.bg} />
+        {cols.map((c, i) => { const r = ar - sw / 2 - i * sw; return <path key={i} d={`M${f1(cx - r)} ${f1(ay)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(cx + r)} ${f1(ay)}`} fill="none" stroke={c} strokeWidth={f1(sw)} />; })}
+        {logo ? smallLogo(cx, ay - ar * 0.22, ar * 0.26) : <Plane cx={cx} cy={ay - ar * 0.24} s={ar * 0.42} rot={90} fill={P.ink} />}
+        {cols.map((c, i) => <rect key={`s${i}`} x={-50} y={f1(sy + i * st)} width={W + 100} height={f1(st)} fill={c} />)}
+        {bN}{sN}
+        {web && <Txt x={W / 2} y={H - H * 0.05} size={fitSize(web, cw, W * 0.045, body)} ts={body} fill={P.sub}>{web}</Txt>}
+      </g>
+    );
+  }
+  if (layout === 'cute') {
+    const cx = W / 2, r = W * 0.2, fy = T + (H - T) * 0.3;
+    const star = (x: number, y: number, q: number, c: string, key: string) => <path key={key} d={`M${f1(x)} ${f1(y - q)}Q${f1(x)} ${f1(y)} ${f1(x + q)} ${f1(y)}Q${f1(x)} ${f1(y)} ${f1(x)} ${f1(y + q)}Q${f1(x)} ${f1(y)} ${f1(x - q)} ${f1(y)}Q${f1(x)} ${f1(y)} ${f1(x)} ${f1(y - q)}Z`} fill={c} />;
+    const gap = W * 0.16;
+    const dots: ReactNode[] = [];
+    for (let j = 0, yy = -gap / 2; yy < H + gap; j++, yy += gap) for (let xx = (j % 2 ? 0 : gap / 2); xx < W + gap; xx += gap) dots.push(<circle key={`${j}-${f1(xx)}`} cx={f1(xx)} cy={f1(yy)} r={f1(W * 0.022)} fill={P.soft} />);
+    const [bN, bH] = block(data.brand, { x: W / 2, y: fy + r * 1.45, maxW: cw, size: brandSize, ts, fill: P.ink, maxLines: 2 });
+    const [sN] = block(data.slogan, { x: W / 2, y: fy + r * 1.45 + bH + W * 0.03, maxW: cw, size: W * 0.058, ts: { fam: BODY, wt: 800 }, fill: P.accent, maxLines: 2 });
+    return (
+      <g>
+        <rect x={-50} y={-50} width={W + 100} height={H + 100} fill={P.bg} />
+        {dots}
+        <path d={`M${f1(cx - r * 0.85)} ${f1(fy - r * 0.45)}L${f1(cx - r * 0.7)} ${f1(fy - r * 1.25)}L${f1(cx - r * 0.15)} ${f1(fy - r * 0.85)}Z M${f1(cx + r * 0.85)} ${f1(fy - r * 0.45)}L${f1(cx + r * 0.7)} ${f1(fy - r * 1.25)}L${f1(cx + r * 0.15)} ${f1(fy - r * 0.85)}Z`} fill={P.accent} stroke={P.accent} strokeWidth={f1(r * 0.12)} strokeLinejoin="round" />
+        <circle cx={f1(cx)} cy={f1(fy)} r={f1(r)} fill={P.accent} />
+        <ellipse cx={f1(cx - r * 0.36)} cy={f1(fy - r * 0.05)} rx={f1(r * 0.1)} ry={f1(r * 0.14)} fill={P.ink} />
+        <ellipse cx={f1(cx + r * 0.36)} cy={f1(fy - r * 0.05)} rx={f1(r * 0.1)} ry={f1(r * 0.14)} fill={P.ink} />
+        <ellipse cx={f1(cx - r * 0.6)} cy={f1(fy + r * 0.25)} rx={f1(r * 0.16)} ry={f1(r * 0.1)} fill="#FFFFFF" opacity={0.5} />
+        <ellipse cx={f1(cx + r * 0.6)} cy={f1(fy + r * 0.25)} rx={f1(r * 0.16)} ry={f1(r * 0.1)} fill="#FFFFFF" opacity={0.5} />
+        <path d={`M${f1(cx - r * 0.16)} ${f1(fy + r * 0.2)}Q${f1(cx - r * 0.08)} ${f1(fy + r * 0.32)} ${f1(cx)} ${f1(fy + r * 0.2)}Q${f1(cx + r * 0.08)} ${f1(fy + r * 0.32)} ${f1(cx + r * 0.16)} ${f1(fy + r * 0.2)}`} fill="none" stroke={P.ink} strokeWidth={f1(r * 0.06)} strokeLinecap="round" />
+        {star(cx - r * 1.6, fy - r * 0.7, r * 0.3, P.bg2, 's1')}
+        {star(cx + r * 1.5, fy - r * 1.0, r * 0.24, P.accent, 's2')}
+        {star(cx + r * 1.45, fy + r * 0.55, r * 0.18, P.bg2, 's3')}
+        {logo && smallLogo(cx, fy + r * 0.05, r * 0.5)}
+        {bN}{sN}
+        {web && <Txt x={W / 2} y={H - H * 0.05} size={fitSize(web, cw, W * 0.045, body)} ts={body} fill={P.sub}>{web}</Txt>}
       </g>
     );
   }

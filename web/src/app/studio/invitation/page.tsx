@@ -67,7 +67,7 @@ export default function InvitationPage() {
   const [occFilter, setOccFilter] = useState<IVOcc | 'all'>('all');
   const [pv, setPv] = useState(-1);
   const [pdfRcp, setPdfRcp] = useState<Recipient>(GENERIC_RECIPIENT);
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [ivStyle, setIvStyle] = useState('all');
   const [busy, setBusy] = useState('');
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -195,7 +195,7 @@ export default function InvitationPage() {
       </div>
 
       {!ready ? (
-        <div className="h-60 flex items-center justify-center gap-2 text-sm text-slate-400"><Loader2 className="w-4 h-4 animate-spin" /> Đang tải font…</div>
+        <div className="min-h-screen flex items-start pt-24 justify-center gap-2 text-sm text-slate-400"><Loader2 className="w-4 h-4 animate-spin" /> Đang tải font…</div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
@@ -212,7 +212,7 @@ export default function InvitationPage() {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.occ === t.spec.occ;
                   const tData = t.spec.occ === spec.occ ? data : { ...data, ...Object.fromEntries(IV_OCC_KEYS.filter((k) => !edited.has(k)).map((k) => [k, ivOccText(t.spec.occ)[k]])) };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="iv-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="iv-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-md overflow-hidden shadow-sm" style={{ aspectRatio: `${sz.w} / ${sz.h}` }}>
                         <InvitationFace spec={{ ...spec, ...t.spec }} data={tData} face={spec.fold ? 'cover' : 'front'} logo={logo} style={fill} />
@@ -341,6 +341,7 @@ export default function InvitationPage() {
                 </select>
               </label>
             )}
+            {tab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, pv])} refitKey={`${spec.size}|${spec.fold}|${spec.rsvpCard}`} debounce={450} className="rounded-lg aspect-square w-full" />}
             {tab === '3d' ? (
               <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, pv])} refitKey={`${spec.size}|${spec.fold}|${spec.rsvpCard}`} debounce={450} className="rounded-lg aspect-square w-full" />
             ) : (

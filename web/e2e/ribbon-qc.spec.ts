@@ -51,7 +51,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Ruy băng in logo: mọi mẫu × khổ, chữ dài, tương phản, logo, tải file, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(1321600);
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(SHOTS, { recursive: true });
   const errors: string[] = [];
@@ -127,6 +127,7 @@ test('Ruy băng in logo: mọi mẫu × khổ, chữ dài, tương phản, logo,
   await expect(page.getByRole('button', { name: /Gửi yêu cầu in|Đặt in/ })).toBeVisible();
 
   // 3D: kiểm tra canvas + chụp 3 mẫu tiêu biểu (satin nhũ vàng, grosgrain mực, organza)
+  { const t3 = page.getByTestId('tab-3d'); if (await t3.count()) await t3.first().click(); } // bản thiết kế là mặc định
   await expect(page.getByTestId('mockup-3d').locator('canvas')).toHaveCount(1, { timeout: 60_000 });
   await page.waitForFunction(() => !!(window as unknown as { __rbSnap?: unknown }).__rbSnap);
   const snap = async (name: string) => {

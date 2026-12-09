@@ -43,10 +43,13 @@ export const NB_FONTS: NBFont[] = [
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee (retro)', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Baloo (tròn)', family: 'Baloo 2', weight: 800 },
 ];
 export const nbFont = (id: string) => NB_FONTS.find((f) => f.id === id) || NB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const NB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Oswald:wght@700&family=Cormorant+Garamond:wght@700&display=swap');`;
+export const NB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Oswald:wght@700&family=Cormorant+Garamond:wght@700&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&family=Dancing+Script:wght@700&display=swap');`;
 
 export function useNBFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -62,7 +65,7 @@ export function useNBFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = [...NB_FONTS.map((f) => `${f.weight} 40px "${f.family}"`), `600 40px "${BODY}"`, `800 40px "${BODY}"`];
+    const probe = [...NB_FONTS.map((f) => `${f.weight} 40px "${f.family}"`), `600 40px "${BODY}"`, `800 40px "${BODY}"`, '700 40px "Dancing Script"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -80,6 +83,10 @@ export const NB_PALETTES: NBPalette[] = [
   { id: 'black', name: 'Đen ánh kim', bg: '#17191E', ink: '#F4F1EA', sub: '#B4B0A6', accent: '#C8A24A', accent2: '#2A2D34', onAccent: '#17191E', rule: '#6E6A60' },
   { id: 'red', name: 'Đỏ Tết', bg: '#A8201A', ink: '#FFF3D6', sub: '#F6D7A8', accent: '#F2C14E', accent2: '#C2362C', onAccent: '#7A140F', rule: '#E8A06A' },
   { id: 'sage', name: 'Xanh lá nhạt', bg: '#E6EEE3', ink: '#1F3B2D', sub: '#4E6656', accent: '#4F8A5B', accent2: '#C9A646', onAccent: '#FFFFFF', rule: '#9EBBA5' },
+  { id: 'inkpaper', name: 'Giấy dó · mực son', bg: '#F3EBDA', ink: '#1E1A17', sub: '#6B5E52', accent: '#A8262B', accent2: '#C9A15B', onAccent: '#FFFFFF', rule: '#C9B79A' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F4EDE0', ink: '#1F4E79', sub: '#4B6A8A', accent: '#1F4E79', accent2: '#D9A441', onAccent: '#FFFFFF', rule: '#B9C6D6' },
+  { id: 'retro', name: 'Retro 70s', bg: '#F3E6CF', ink: '#3A2A1E', sub: '#6E5640', accent: '#E8603C', accent2: '#2E8C83', onAccent: '#FFFFFF', rule: '#D8C3A0' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', ink: '#7A2443', sub: '#A65272', accent: '#E2557A', accent2: '#FFB84C', onAccent: '#FFFFFF', rule: '#F2B5C6' },
   { id: 'kraft-dark', name: 'Kraft · mực nâu đen', bg: '#C7A275', ink: '#2A2018', sub: '#4A3A2A', accent: '#2A2018', accent2: '#2A2018', onAccent: '#C7A275', rule: '#8A6B4A', kraft: true },
   { id: 'kraft-navy', name: 'Kraft · mực navy', bg: '#C7A275', ink: '#1F3157', sub: '#2E3F63', accent: '#1F3157', accent2: '#1F3157', onAccent: '#C7A275', rule: '#7B6B5A', kraft: true },
   { id: 'kraft-red', name: 'Kraft · mực đỏ', bg: '#C7A275', ink: '#8E2A22', sub: '#7A2E25', accent: '#8E2A22', accent2: '#8E2A22', onAccent: '#C7A275', rule: '#8A5A45', kraft: true },
@@ -114,9 +121,20 @@ export const NB_LAYOUTS: { id: string; name: string }[] = [
   { id: 'tet', name: 'Quà Tết' },
   { id: 'minimal', name: 'Logo giữa' },
   { id: 'corner', name: 'Logo góc + viền' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const NB_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'classic', name: 'Doanh nghiệp', layouts: ['corporate', 'event', 'school', 'pattern', 'tet', 'minimal', 'corner'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export const NB_LAYOUTS_OF: Record<NBKind, string[]> = {
-  wire: ['corporate', 'event', 'school', 'pattern', 'tet'],
+  wire: ['corporate', 'event', 'school', 'pattern', 'tet', 'brush', 'tile', 'retro', 'cute'],
   leather: ['minimal', 'corner', 'tet', 'event'],
   kraft: ['pattern', 'corporate', 'school', 'minimal'],
 };
@@ -153,6 +171,28 @@ export const NB_TEMPLATES: NBTemplate[] = [
   { id: 'l-event-den', name: 'Da đen · hội nghị ép bạc', spec: { kind: 'leather', layout: 'event', leather: 'den', foil: 'silver', font: 'montserrat' } },
   { id: 'k-minimal', name: 'Kraft · logo giữa', spec: { kind: 'kraft', layout: 'minimal', palette: 'kraft-dark', font: 'cormorant' } },
   { id: 'k-pattern-navy', name: 'Kraft · hoạ tiết navy', spec: { kind: 'kraft', layout: 'pattern', palette: 'kraft-navy', font: 'montserrat' } },
+  { id: 'w-brush', name: 'Thư pháp · giấy dó', spec: { kind: 'wire', layout: 'brush', palette: 'inkpaper', font: 'brush' } },
+  { id: 'w-brush-black', name: 'Thư pháp · đen ánh kim', spec: { kind: 'wire', layout: 'brush', palette: 'black', font: 'brush' } },
+  { id: 'w-tile', name: 'Gạch bông · lam', spec: { kind: 'wire', layout: 'tile', palette: 'tile', font: 'playfair' } },
+  { id: 'w-tile-red', name: 'Gạch bông · đỏ', spec: { kind: 'wire', layout: 'tile', palette: 'red', font: 'playfair' } },
+  { id: 'w-retro', name: 'Retro 70s · kem', spec: { kind: 'wire', layout: 'retro', palette: 'retro', font: 'bungee' } },
+  { id: 'w-retro-navy', name: 'Retro 70s · navy', spec: { kind: 'wire', layout: 'retro', palette: 'navy', font: 'bungee' } },
+  { id: 'w-cute', name: 'Dễ thương · kẹo hồng', spec: { kind: 'wire', layout: 'cute', palette: 'candy', font: 'baloo' } },
+  { id: 'w-cute-sky', name: 'Dễ thương · xanh', spec: { kind: 'wire', layout: 'cute', palette: 'sky', font: 'baloo' } },
+  { id: 'w-tile-sky', name: 'Gạch bông · xanh trời', spec: { kind: 'wire', layout: 'tile', palette: 'sky', font: 'bvp' } },
+  { id: 'w-retro-tile', name: 'Retro 70s · lam', spec: { kind: 'wire', layout: 'retro', palette: 'tile', font: 'bungee' } },
+  { id: 'w-brush-sage', name: 'Thư pháp · xanh lá mạ', spec: { kind: 'wire', layout: 'brush', palette: 'sage', font: 'brush' } },
+  { id: 'w-tile-navy', name: 'Gạch bông · navy', spec: { kind: 'wire', layout: 'tile', palette: 'navy', font: 'playfair' } },
+  { id: 'w-retro-candy', name: 'Retro 70s · hồng', spec: { kind: 'wire', layout: 'retro', palette: 'candy', font: 'bungee' } },
+  { id: 'w-cute-coral', name: 'Dễ thương · san hô', spec: { kind: 'wire', layout: 'cute', palette: 'coral', font: 'baloo' } },
+  { id: 'w-brush-red', name: 'Thư pháp · đỏ', spec: { kind: 'wire', layout: 'brush', palette: 'red', font: 'brush' } },
+  { id: 'w-tile-teal', name: 'Gạch bông · ngọc', spec: { kind: 'wire', layout: 'tile', palette: 'teal', font: 'playfair' } },
+  { id: 'w-retro-black', name: 'Retro 70s · đen', spec: { kind: 'wire', layout: 'retro', palette: 'black', font: 'bungee' } },
+  { id: 'w-cute-candy', name: 'Dễ thương · hồng kẹo', spec: { kind: 'wire', layout: 'cute', palette: 'candy', font: 'baloo' } },
+  { id: 'w-brush-navy', name: 'Thư pháp · navy', spec: { kind: 'wire', layout: 'brush', palette: 'navy', font: 'brush' } },
+  { id: 'w-tile-coral', name: 'Gạch bông · san hô', spec: { kind: 'wire', layout: 'tile', palette: 'coral', font: 'playfair' } },
+  { id: 'w-retro-sage', name: 'Retro 70s · xô thơm', spec: { kind: 'wire', layout: 'retro', palette: 'sage', font: 'bungee' } },
+  { id: 'w-cute-teal', name: 'Dễ thương · ngọc', spec: { kind: 'wire', layout: 'cute', palette: 'teal', font: 'baloo' } },
 ];
 export const templatesOfKind = (k: NBKind) => NB_TEMPLATES.filter((t) => t.spec.kind === k);
 const KIND_DEFAULT: Record<NBKind, Partial<NBSpec>> = {
@@ -186,6 +226,10 @@ export const NB_SAMPLES: Record<string, NBData> = {
   pattern: { brand: 'THU HÀ STUDIO', title: 'Notebook', label: 'Ý tưởng mỗi ngày', slogan: 'Ghi lại mọi ý tưởng đẹp', date: '', website: 'thuhastudio.vn', phone: '0909 123 456' },
   tet: { brand: 'AN KHANG GROUP', title: 'XUÂN ĐINH MÙI', label: '2027', slogan: 'An khang thịnh vượng', date: '', website: 'ankhang.vn', phone: '1900 6868' },
   minimal: { brand: 'QUỐC BẢO LAW FIRM', title: 'NOTEBOOK', label: 'Est. 2012', slogan: 'Tận tâm · Chính trực', date: '', website: 'quocbaolaw.vn', phone: '028 3910 6868' },
+  brush: { brand: 'TRÀ QUÁN AN NHIÊN', title: 'Tâm an', label: 'vạn sự an', slogan: 'Chậm lại một chút', date: '', website: 'annhien.vn', phone: '0909 868 686' },
+  tile: { brand: 'SÀI GÒN XƯA', title: 'Nhật ký Sài Gòn', label: 'gạch bông · cà phê · chuyện cũ', slogan: '', date: '', website: 'saigonxua.vn', phone: '0909 123 456' },
+  retro: { brand: 'GROOVY STORE', title: 'Good vibes', label: 'Stay groovy', slogan: '', date: '', website: 'groovystore.vn', phone: '0912 345 678' },
+  cute: { brand: 'MEO MEO SHOP', title: 'Sổ tay của Bảo Ngọc', label: 'hôm nay vui ghê!', slogan: '', date: '', website: 'meomeo.vn', phone: '0933 456 789' },
   corner: { brand: 'AN KHANG', title: 'JOURNAL', label: 'Since 2012', slogan: 'Crafted for thinkers', date: '', website: 'ankhang.vn', phone: '1900 6868' },
 };
 export const defaultNBData = (layout = 'corporate'): NBData => ({ ...(NB_SAMPLES[layout] || NB_SAMPLES.corporate) });
@@ -495,6 +539,60 @@ function FrontPanel(p: PanelCtx): ReactNode {
     out.push(<rect key="dv" x={sb.cx - 9 * k} y={b.last + 5 * k} width={18 * k} height={0.5 * k} fill={c.accent} />);
     out.push(<g key="s">{block({ text: data.slogan, x: sb.cx, y: b.last + 12 * k, maxW: sb.w * 0.8, size: 3.6 * k, maxLines: 1, ts: { ...body, ls: 0.6 * k }, fill: c.sub }).el}</g>);
     if (spec.kind === 'kraft') out.push(<g key="t">{block({ text: data.title, x: sb.cx, y: H - 14 * k, maxW: sb.w * 0.8, size: 3.6 * k, maxLines: 1, ts: { ...bodyB, ls: 1.6 * k }, fill: c.ink, upper: true }).el}</g>);
+  } else if (spec.layout === 'brush') {
+    const R = 26 * k, ecy = H * 0.3, C = 2 * Math.PI * R;
+    out.push(<circle key="en" cx={sb.cx} cy={ecy} r={R} fill="none" stroke={c.ink} strokeWidth={R * 0.13} strokeLinecap="round" strokeDasharray={`${(C * 0.84).toFixed(2)} ${C.toFixed(2)}`} strokeDashoffset={(C * 0.16).toFixed(2)} />);
+    const ini = initials(data.brand);
+    out.push(<text key="ini" x={sb.cx} y={ecy + R * 0.32} textAnchor="middle" fontFamily={`"${f.family}"`} fontWeight={f.weight} fontSize={Math.min(R * 0.9, (R * 1.3) / Math.max(0.1, textW(ini, 1, disp)))} fill={c.ink}>{ini}</text>);
+    const q = R * 0.38, sx = sb.cx + R * 0.62, sy = ecy + R * 0.42;
+    out.push(<g key="seal"><rect x={sx} y={sy} width={q} height={q} fill="none" stroke={c.accent} strokeWidth={q * 0.12} /><path d={`M${sx + q * 0.26} ${sy + q * 0.38}h${q * 0.48}M${sx + q * 0.5} ${sy + q * 0.22}v${q * 0.56}M${sx + q * 0.26} ${sy + q * 0.64}h${q * 0.48}`} stroke={c.accent} strokeWidth={q * 0.09} /></g>);
+    const t = block({ text: data.title, x: sb.cx, y: ecy + R + 22 * k, maxW: sb.w * 0.92, size: 17 * k, maxLines: 2, lh: 1.08, ts: disp, fill: c.ink });
+    out.push(<g key="t">{t.el}</g>);
+    const by = t.last + 6 * k, bw = sb.w * 0.5;
+    out.push(<path key="bs" d={`M${sb.cx - bw / 2} ${by + 1.4 * k} Q${sb.cx} ${by - 0.6 * k} ${sb.cx + bw / 2} ${by + 0.6 * k} L${sb.cx + bw / 2} ${by + 2 * k} Q${sb.cx} ${by + 1.2 * k} ${sb.cx - bw / 2} ${by + 2.6 * k}Z`} fill={c.ink} />);
+    out.push(<g key="lb">{block({ text: data.label, x: sb.cx, y: by + 14 * k, maxW: sb.w * 0.8, size: 8.5 * k, maxLines: 1, ts: disp, fill: c.accent }).el}</g>);
+    out.push(<g key="b">{block({ text: data.brand, x: sb.cx, y: H - 14 * k, maxW: sb.w * 0.8, size: 3.8 * k, maxLines: 1, ts: { ...bodyB, ls: 1.2 * k }, fill: c.sub, upper: true }).el}</g>);
+  } else if (spec.layout === 'tile') {
+    const cs = 18 * k, n = Math.ceil(FW / cs) + 1, c1 = c.flat ? c.ink : c.accent === c.bg ? c.ink : c.accent, c2 = c.accent2;
+    const row = (y0: number, key: string) => { for (let i = 0; i < n; i++) {
+      const x0 = X0 + i * cs, mx = x0 + cs / 2, my = y0 + cs / 2;
+      out.push(<path key={`${key}d${i}`} d={`M${mx} ${y0}L${x0 + cs} ${my}L${mx} ${y0 + cs}L${x0} ${my}Z`} fill={c1} />);
+      out.push(<path key={`${key}c${i}`} d={`M${mx} ${my - cs * 0.22}L${mx + cs * 0.22} ${my}L${mx} ${my + cs * 0.22}L${mx - cs * 0.22} ${my}Z`} fill={c2} />);
+      out.push(<circle key={`${key}o${i}`} cx={x0} cy={my} r={cs * 0.09} fill={c2} />);
+    } };
+    row(Y0, 'a'); row(Y0 + cs, 'b'); row(H + ext.b - cs, 'c');
+    out.push(<rect key="l1" x={X0} y={Y0 + cs * 2 + 2.5 * k} width={FW} height={0.8 * k} fill={c1} />);
+    out.push(<rect key="l2" x={X0} y={H + ext.b - cs - 3.3 * k} width={FW} height={0.8 * k} fill={c1} />);
+    const t = block({ text: data.title, x: sb.cx, y: H * 0.42, maxW: sb.w * 0.9, size: 14 * k, maxLines: 2, lh: 1.1, ts: disp, fill: c.ink });
+    out.push(<g key="t">{t.el}</g>);
+    out.push(<g key="lb">{block({ text: data.label, x: sb.cx, y: t.last + 13 * k, maxW: sb.w * 0.86, size: 7.5 * k, maxLines: 2, ts: { fam: 'Dancing Script', wt: 700 }, fill: c.flat ? c.ink : c.accent }).el}</g>);
+    out.push(<g key="b">{block({ text: data.brand, x: sb.cx, y: H - cs - 14 * k, maxW: sb.w * 0.8, size: 5 * k, maxLines: 1, ts: { ...disp, ls: 1.4 * k }, fill: c.ink, upper: true }).el}</g>);
+  } else if (spec.layout === 'retro') {
+    const cols3 = c.flat ? [c.ink, c.ink, c.ink] : [c.accent, '#F2B33D', c.accent2 === c.bg ? c.sub : c.accent2];
+    const R = Math.min(sb.w * 0.46, 56 * k), by = sb.y0 + R + 10 * k, sw = R * 0.16;
+    cols3.forEach((col, i) => { const rr = R - sw / 2 - i * sw * 1.12; out.push(<path key={`rb${i}`} d={`M${sb.cx - rr} ${by} A${rr} ${rr} 0 0 1 ${sb.cx + rr} ${by}`} fill="none" stroke={col} strokeWidth={sw} />); });
+    out.push(<circle key="sun" cx={sb.cx} cy={by} r={R * 0.2} fill={cols3[1]} />);
+    const t = block({ text: data.title, x: sb.cx, y: by + 22 * k, maxW: sb.w * 0.94, size: 15 * k, maxLines: 2, lh: 1.05, ts: disp, fill: c.ink, upper: true });
+    out.push(<g key="t">{t.el}</g>);
+    out.push(<g key="lb">{block({ text: data.label, x: sb.cx, y: t.last + 13 * k, maxW: sb.w * 0.8, size: 9 * k, maxLines: 1, ts: { fam: 'Dancing Script', wt: 700 }, fill: c.flat ? c.ink : c.accent }).el}</g>);
+    cols3.forEach((col, i) => out.push(<rect key={`st${i}`} x={X0} y={H - 40 * k + i * 6 * k} width={FW} height={4 * k} fill={col} />));
+    out.push(<g key="b">{block({ text: data.brand, x: sb.cx, y: H - 13 * k, maxW: sb.w * 0.8, size: 4.4 * k, maxLines: 1, ts: { ...disp, ls: 0.8 * k }, fill: c.ink, upper: true }).el}</g>);
+  } else if (spec.layout === 'cute') {
+    const e = 24 * k, ccx = sb.cx, ccy = H * 0.3, sw = e * 0.08, M = c.ink, A = c.accent;
+    out.push(<g key="cat">
+      <path d={`M${ccx - e * 0.92} ${ccy - e * 0.2}L${ccx - e * 0.78} ${ccy - e * 1.05}L${ccx - e * 0.28} ${ccy - e * 0.72}M${ccx + e * 0.92} ${ccy - e * 0.2}L${ccx + e * 0.78} ${ccy - e * 1.05}L${ccx + e * 0.28} ${ccy - e * 0.72}`} fill="none" stroke={M} strokeWidth={sw} strokeLinejoin="round" />
+      <ellipse cx={ccx} cy={ccy} rx={e} ry={e * 0.82} fill={c.flat ? 'none' : '#FFFFFF'} stroke={M} strokeWidth={sw} />
+      <circle cx={ccx - e * 0.36} cy={ccy - e * 0.06} r={e * 0.1} fill={M} /><circle cx={ccx + e * 0.36} cy={ccy - e * 0.06} r={e * 0.1} fill={M} />
+      <path d={`M${ccx - e * 0.18} ${ccy + e * 0.2}q${e * 0.09} ${e * 0.13} ${e * 0.18} 0q${e * 0.09} ${e * 0.13} ${e * 0.18} 0`} stroke={M} strokeWidth={sw * 0.7} fill="none" strokeLinecap="round" />
+      <ellipse cx={ccx - e * 0.58} cy={ccy + e * 0.26} rx={e * 0.15} ry={e * 0.1} fill={A} /><ellipse cx={ccx + e * 0.58} cy={ccy + e * 0.26} rx={e * 0.15} ry={e * 0.1} fill={A} />
+    </g>);
+    const star = (sx: number, sy: number, r: number) => `M${sx} ${sy - r} Q${sx + r * 0.18} ${sy - r * 0.18} ${sx + r} ${sy} Q${sx + r * 0.18} ${sy + r * 0.18} ${sx} ${sy + r} Q${sx - r * 0.18} ${sy + r * 0.18} ${sx - r} ${sy} Q${sx - r * 0.18} ${sy - r * 0.18} ${sx} ${sy - r}Z`;
+    [[-1.7, -0.6, 0.3], [1.7, -0.2, 0.24], [1.3, 0.8, 0.16], [-1.45, 0.75, 0.14]].forEach(([dx, dy, r], i) => out.push(<path key={`s${i}`} d={star(ccx + dx * e, ccy + dy * e, r * e)} fill={i % 2 ? c.accent2 : A} />));
+    const t = block({ text: data.title, x: sb.cx, y: ccy + e + 22 * k, maxW: sb.w * 0.9, size: 13 * k, maxLines: 2, lh: 1.08, ts: disp, fill: c.ink });
+    out.push(<g key="t">{t.el}</g>);
+    out.push(<g key="lb">{block({ text: data.label, x: sb.cx, y: t.last + 13 * k, maxW: sb.w * 0.8, size: 7.5 * k, maxLines: 1, ts: disp, fill: A }).el}</g>);
+    for (let i = 0; i < 9; i++) out.push(<circle key={`dt${i}`} cx={sb.x0 + sb.w * (0.1 + i * 0.1)} cy={H - 26 * k + (i % 2) * 3 * k} r={1.1 * k} fill={i % 2 ? c.accent2 : A} />);
+    out.push(<g key="b">{block({ text: data.brand, x: sb.cx, y: H - 13 * k, maxW: sb.w * 0.8, size: 4.2 * k, maxLines: 1, ts: { ...disp, ls: 0.6 * k }, fill: c.ink, upper: true }).el}</g>);
   } else { // corner: viền mảnh + logo góc dưới phải
     const ins = 7 * k;
     out.push(<rect key="fr" x={sb.x0 - 2 * k + ins * 0.2} y={ins} width={W - (sb.x0 - 2 * k + ins * 0.2) - ins} height={H - ins * 2} rx={1.5 * k} fill="none" stroke={c.accent} strokeWidth={0.6 * k} />);

@@ -19,6 +19,21 @@ export const COVER_TEMPLATES: { id: string; label: string }[] = [
   { id: 'neon', label: '✧ Neon tối' },
   { id: 'corner', label: '◣ Khối góc' },
   { id: 'wave', label: '〰 Sóng lượn' },
+  { id: 'kit-circles-l', label: '◐ Vòng tròn · sáng' },
+  { id: 'kit-circles-d', label: '◐ Vòng tròn · đậm' },
+  { id: 'kit-circles-c', label: '◐ Vòng tròn · giữa' },
+  { id: 'kit-grid-l', label: '⁘ Lưới chấm · sáng' },
+  { id: 'kit-grid-d', label: '⁘ Lưới chấm · đậm' },
+  { id: 'kit-grid-c', label: '⁘ Lưới chấm · giữa' },
+  { id: 'kit-arch-l', label: '◠ Cầu vồng · sáng' },
+  { id: 'kit-arch-d', label: '◠ Cầu vồng · đậm' },
+  { id: 'kit-arch-c', label: '◠ Cầu vồng · giữa' },
+  { id: 'kit-bars-l', label: '▮ Cột · sáng' },
+  { id: 'kit-bars-d', label: '▮ Cột · đậm' },
+  { id: 'kit-bars-c', label: '▮ Cột · giữa' },
+  { id: 'kit-confetti-l', label: '✺ Confetti · sáng' },
+  { id: 'kit-confetti-d', label: '✺ Confetti · đậm' },
+  { id: 'kit-confetti-c', label: '✺ Confetti · giữa' },
 ];
 
 export const AVATAR_TEMPLATES: { id: string; label: string }[] = [
@@ -29,6 +44,16 @@ export const AVATAR_TEMPLATES: { id: string; label: string }[] = [
   { id: 'stamp', label: '✺ Huy hiệu chữ' },
   { id: 'diagonal', label: '◩ Chéo 2 màu' },
   { id: 'monogram', label: 'Aa Monogram' },
+  { id: 'av-hex-l', label: '⬡ Lục giác sáng' },
+  { id: 'av-hex-d', label: '⬡ Lục giác đậm' },
+  { id: 'av-shield-l', label: '⛉ Khiên sáng' },
+  { id: 'av-shield-d', label: '⛉ Khiên đậm' },
+  { id: 'av-diamond-l', label: '◆ Thoi sáng' },
+  { id: 'av-diamond-d', label: '◆ Thoi đậm' },
+  { id: 'av-flower-l', label: '✿ Hoa sáng' },
+  { id: 'av-flower-d', label: '✿ Hoa đậm' },
+  { id: 'av-oct-l', label: '⯃ Bát giác sáng' },
+  { id: 'av-oct-d', label: '⯃ Bát giác đậm' },
 ];
 
 export const ASSET_KINDS: AssetKind[] = [
@@ -590,6 +615,110 @@ function coverWave(ctx: CanvasRenderingContext2D, o: BrandAssetOpts, W: number, 
 
 // ===================== Kiểu avatar bổ sung =====================
 // Chữ chạy theo cung tròn phía trên (canvas không có textPath)
+// ===================== Bộ mẫu bìa "kit": hoạ tiết × nền × căn chữ (vẽ 100% code) =====================
+type KitDeco = 'circles' | 'grid' | 'arch' | 'bars' | 'confetti';
+type KitBg = 'light' | 'dark' | 'accent';
+function kitDeco(ctx: CanvasRenderingContext2D, deco: KitDeco, x0: number, x1: number, H: number, c1: string, c2: string, mirror = false) {
+  const w = x1 - x0, cx = x0 + w / 2; ctx.save();
+  if (mirror) { ctx.translate(x0 + x1, 0); ctx.scale(-1, 1); }
+  if (deco === 'circles') {
+    ctx.fillStyle = c1; ctx.beginPath(); ctx.arc(x0 + w * 0.68, H * 0.42, Math.min(w * 0.42, H * 0.62), 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 0.85; ctx.fillStyle = c2; ctx.beginPath(); ctx.arc(x0 + w * 0.3, H * 0.86, Math.min(w * 0.24, H * 0.34), 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = c2; ctx.lineWidth = Math.max(3, H * 0.012); ctx.beginPath(); ctx.arc(x0 + w * 0.68, H * 0.42, Math.min(w * 0.52, H * 0.76), Math.PI * 0.6, Math.PI * 1.35); ctx.stroke();
+  } else if (deco === 'grid') {
+    const s = Math.min(w * 0.7, H * 0.72), gx = x0 + w * 0.55 - s / 2, gy = H * 0.5 - s / 2;
+    rr(ctx, gx, gy, s, s, s * 0.12); ctx.fillStyle = c1; ctx.fill();
+    ctx.fillStyle = c2; const n = 6, g = s / (n + 1);
+    for (let i = 1; i <= n; i++) for (let j = 1; j <= n; j++) { ctx.beginPath(); ctx.arc(gx + i * g, gy + j * g, Math.max(2, g * 0.12), 0, Math.PI * 2); ctx.fill(); }
+    ctx.beginPath(); ctx.arc(gx + s, gy + s * 0.05, s * 0.2, 0, Math.PI * 2); ctx.fill();
+  } else if (deco === 'arch') {
+    const R = Math.min(w * 0.5, H * 0.95), ax = x0 + w * 0.55, ay = H; const cols = [c1, c2, c1, c2];
+    for (let i = 0; i < 4; i++) { ctx.fillStyle = cols[i]; ctx.globalAlpha = i % 2 ? 0.9 : 1; ctx.beginPath(); ctx.arc(ax, ay, R * (1 - i * 0.22), Math.PI, 0); ctx.fill(); }
+  } else if (deco === 'bars') {
+    const n = 5, bw = w * 0.11, gap = w * 0.05, tot = n * bw + (n - 1) * gap; const hs = [0.42, 0.66, 0.5, 0.82, 0.6];
+    for (let i = 0; i < n; i++) { const bh = H * hs[i]; const bx = cx - tot / 2 + i * (bw + gap); rr(ctx, bx, H - bh, bw, bh + bw, bw / 2); ctx.fillStyle = i % 2 ? c2 : c1; ctx.fill(); }
+  } else {
+    // confetti cố định (không random để mẫu ổn định)
+    const pts = [[0.15, 0.2], [0.4, 0.12], [0.7, 0.18], [0.88, 0.35], [0.25, 0.48], [0.58, 0.42], [0.8, 0.62], [0.12, 0.78], [0.45, 0.72], [0.68, 0.88], [0.92, 0.85], [0.33, 0.92]];
+    const r = Math.min(w, H) * 0.045;
+    pts.forEach(([px, py], i) => {
+      const x = x0 + px * w, y = py * H; ctx.fillStyle = i % 2 ? c2 : c1; ctx.strokeStyle = ctx.fillStyle; ctx.lineWidth = r * 0.45; ctx.lineCap = 'round';
+      if (i % 3 === 0) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+      else if (i % 3 === 1) { ctx.save(); ctx.translate(x, y); ctx.rotate(i); ctx.beginPath(); ctx.moveTo(0, -r * 1.2); ctx.lineTo(r * 1.1, r * 0.8); ctx.lineTo(-r * 1.1, r * 0.8); ctx.closePath(); ctx.fill(); ctx.restore(); }
+      else { ctx.beginPath(); ctx.moveTo(x - r * 1.4, y); ctx.quadraticCurveTo(x - r * 0.7, y - r, x, y); ctx.quadraticCurveTo(x + r * 0.7, y + r, x + r * 1.4, y); ctx.stroke(); }
+    });
+  }
+  ctx.restore();
+}
+function coverKit(ctx: CanvasRenderingContext2D, o: BrandAssetOpts, W: number, H: number, HEAD: string, BODY: string, deco: KitDeco, bg: KitBg, center: boolean) {
+  const P = o.colorPrimary || '#0f172a', A = o.colorAccent || '#10b981'; const cap = capOf(W);
+  const short = H < W * 0.32; const pad = short ? H * 0.14 : H * 0.12;
+  let ink: string, sub: string, c1: string, c2: string, ctaBg: string, ctaFg: string;
+  if (bg === 'light') {
+    ctx.fillStyle = mixHex(P, '#ffffff', 0.93); ctx.fillRect(0, 0, W, H);
+    ink = lum(P) < 0.55 ? mixHex(P, '#000000', 0.15) : '#17202e'; sub = hexA(ink, 0.72); c1 = A; c2 = lum(P) < 0.55 ? P : shift(A, -25);
+    ctaBg = lum(A) > 0.8 ? ink : A; ctaFg = lum(ctaBg) > 0.6 ? '#141414' : '#ffffff';
+  } else if (bg === 'dark') {
+    const T = toneTheme(P, A, 'dark'); paintTone(ctx, W, H, T, true);
+    ink = '#ffffff'; sub = 'rgba(255,255,255,0.8)'; c1 = A; c2 = mixHex(A, '#ffffff', 0.5);
+    if (Math.abs(lum(A) - lum(T.grad[1])) < 0.3) { ctaBg = '#ffffff'; ctaFg = T.grad[1]; c1 = mixHex(A, '#ffffff', 0.22); } else { ctaBg = A; ctaFg = T.onAccent; }
+  } else {
+    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, shift(A, 6)); g.addColorStop(1, shift(A, -14)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ink = lum(A) > 0.6 ? '#141414' : '#ffffff'; sub = hexA(ink === '#ffffff' ? '#ffffff' : '#141414', 0.8);
+    c1 = hexA(ink === '#ffffff' ? '#ffffff' : '#000000', 0.16); c2 = lum(P) < 0.5 ? P : shift(A, -35); ctaBg = ink; ctaFg = shift(A, -18);
+  }
+  // hoạ tiết: lệch phải (căn trái) hoặc 2 mép (căn giữa)
+  if (center) { const ew = W * (short ? 0.16 : 0.2); ctx.save(); ctx.globalAlpha = 0.9; kitDeco(ctx, deco, W - ew, W, H, c1, c2); kitDeco(ctx, deco, 0, ew, H, c1, c2, true); ctx.restore(); }
+  else kitDeco(ctx, deco, W * 0.6, W, H, c1, c2);
+  const name = (o.brandName || 'BRAND').toUpperCase();
+  const hero = (o.badge || o.brandName || 'BRAND').toUpperCase();
+  const kicker = o.badge ? name : ((o.usps && o.usps[0]) || '').toUpperCase();
+  const maxW = center ? W * (short ? 0.6 : 0.56) : W * (short ? 0.32 : 0.5);
+  const x = center ? W / 2 : pad * 1.4; ctx.textAlign = center ? 'center' : 'left'; ctx.textBaseline = 'middle';
+  const kf = Math.min(H * (short ? 0.11 : 0.055), cap(30));
+  const hf = fitText(ctx, hero, maxW, short ? H * 0.32 : Math.min(H * 0.2, cap(120)), '900', HEAD);
+  const sf = Math.min(H * 0.05, cap(30)); const cf = Math.min(H * (short ? 0.09 : 0.045), cap(28));
+  const showSlogan = !!o.slogan && !short; const showCta = !short || !center;
+  const blocks = (kicker ? kf * 1.8 : 0) + hf * 1.1 + (showSlogan ? sf * 1.9 : 0) + (showCta && !short ? cf * 2.1 + H * 0.05 : 0);
+  let y = H / 2 - blocks / 2;
+  if (kicker) { ctx.save(); ctx.fillStyle = bg === 'light' ? c1 === A && lum(A) > 0.7 ? ink : A : sub; if (bg === 'accent') ctx.fillStyle = sub; ctx.font = `800 ${kf}px ${HEAD}`; ctx.letterSpacing = `${Math.round(kf * 0.18)}px`; ctx.fillText(kicker, x, y + kf * 0.6); ctx.restore(); y += kf * 1.8; }
+  ctx.fillStyle = ink; ctx.font = `900 ${hf}px ${HEAD}`; ctx.fillText(hero, x, y + hf * 0.55); y += hf * 1.1;
+  if (showSlogan) { ctx.fillStyle = sub; ctx.font = `500 ${fitText(ctx, o.slogan!, maxW, sf, '500', BODY)}px ${BODY}`; ctx.fillText(o.slogan!, x, y + sf * 0.95); y += sf * 1.9; }
+  if (showCta) {
+    const cta = (o.cta || 'MUA NGAY').toUpperCase(); const pw = pillW(ctx, cta, cf, HEAD);
+    if (short) { ctx.font = `900 ${hf}px ${HEAD}`; const hw = ctx.measureText(hero).width; pill(ctx, cta, x + hw + pad, H / 2 - cf * 1.05, cf, ctaBg, ctaFg, HEAD); }
+    else pill(ctx, cta, center ? W / 2 - pw / 2 : x, y + H * 0.05, cf, ctaBg, ctaFg, HEAD);
+  }
+  if (o.contact && !short) { ctx.save(); ctx.fillStyle = sub; ctx.font = `600 ${Math.min(H * 0.04, cap(24))}px ${BODY}`; ctx.textAlign = center ? 'center' : 'left'; ctx.fillText(o.contact, x, H - pad * 0.7); ctx.restore(); }
+  if (o.logoImg && !short) { const ls = H * 0.13; drawLogoOrInitial(ctx, o, center ? W / 2 - ls / 2 : x, pad * 0.5, ls, ink, HEAD); }
+}
+
+// ===================== Avatar "kit": khung hình học × nền sáng/đậm =====================
+function avatarKit(ctx: CanvasRenderingContext2D, o: BrandAssetOpts, W: number, H: number, HEAD: string, shape: string, dark: boolean) {
+  const P = o.colorPrimary || '#0f172a', A = o.colorAccent || '#10b981'; const cx = W / 2, cy = H / 2; const onA = lum(A) > 0.6 ? '#141414' : '#ffffff';
+  if (dark) { const T = toneTheme(P, A, 'dark'); paintTone(ctx, W, H, T, true); } else { ctx.fillStyle = mixHex(A, '#ffffff', 0.9); ctx.fillRect(0, 0, W, H); }
+  const R = W * 0.4; const path = () => {
+    ctx.beginPath();
+    if (shape === 'hex') { for (let i = 0; i < 6; i++) { const a = Math.PI / 3 * i - Math.PI / 2; ctx[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * R, cy + Math.sin(a) * R); } }
+    else if (shape === 'shield') { ctx.moveTo(cx - R * 0.85, cy - R * 0.8); ctx.lineTo(cx + R * 0.85, cy - R * 0.8); ctx.lineTo(cx + R * 0.85, cy); ctx.quadraticCurveTo(cx + R * 0.8, cy + R * 0.7, cx, cy + R); ctx.quadraticCurveTo(cx - R * 0.8, cy + R * 0.7, cx - R * 0.85, cy); }
+    else if (shape === 'diamond') { const r = R * 1.05; ctx.moveTo(cx, cy - r); ctx.lineTo(cx + r, cy); ctx.lineTo(cx, cy + r); ctx.lineTo(cx - r, cy); }
+    else if (shape === 'flower') { const n = 12; for (let i = 0; i <= n * 8; i++) { const a = (Math.PI * 2 * i) / (n * 8); const r = R * (0.92 + 0.08 * Math.cos(a * n)); ctx[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * r, cy + Math.sin(a) * r); } }
+    else { for (let i = 0; i < 8; i++) { const a = Math.PI / 4 * i + Math.PI / 8; ctx[i ? 'lineTo' : 'moveTo'](cx + Math.cos(a) * R, cy + Math.sin(a) * R); } }
+    ctx.closePath();
+  };
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.25)'; ctx.shadowBlur = W * 0.04; ctx.shadowOffsetY = W * 0.012; path();
+  const g = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R); g.addColorStop(0, shift(A, 12)); g.addColorStop(1, shift(A, -16)); ctx.fillStyle = g; ctx.fill(); ctx.restore();
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(0.88, 0.88); ctx.translate(-cx, -cy); path(); ctx.strokeStyle = hexA(onA, 0.55); ctx.lineWidth = W * 0.006; ctx.stroke(); ctx.restore();
+  const dy = o.badge ? -W * 0.05 : 0; const size = W * 0.42;
+  if (o.style === 'photo' && o.bgImg && !o.logoImg) maskedPhotoCircle(ctx, o.bgImg, cx, cy + dy, size / 2, 'rgba(0,0,0,0)');
+  else drawLogoOrInitial(ctx, o, cx - size / 2, cy - size / 2 + dy, size, onA, HEAD);
+  if (o.badge) {
+    ctx.save(); ctx.font = `800 ${W * 0.05}px ${HEAD}`; const bw = ctx.measureText(o.badge.toUpperCase()).width + W * 0.07; const by = H * 0.79;
+    rr(ctx, cx - bw / 2, by, bw, W * 0.09, W * 0.045); ctx.fillStyle = dark ? '#ffffff' : mixHex(P, '#000000', 0.1); ctx.fill();
+    ctx.fillStyle = dark ? shift(A, -20) : '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(o.badge.toUpperCase(), cx, by + W * 0.045 + 1); ctx.restore();
+  }
+}
+
 function arcText(ctx: CanvasRenderingContext2D, text: string, cx: number, cy: number, r: number, font: string, color: string, spacing: number) {
   ctx.save(); ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const chars = Array.from(text); const widths = chars.map((c) => ctx.measureText(c).width + spacing);
@@ -601,6 +730,7 @@ function arcText(ctx: CanvasRenderingContext2D, text: string, cx: number, cy: nu
 function drawAvatarStyle(ctx: CanvasRenderingContext2D, o: BrandAssetOpts, W: number, H: number, HEAD: string) {
   const P = o.colorPrimary || '#0f172a', A = o.colorAccent || '#10b981'; const T = toneTheme(P, A);
   const cx = W / 2, cy = H / 2; const tpl = o.avatarTemplate; const onA = lum(A) > 0.6 ? '#141414' : '#ffffff';
+  if (tpl && tpl.startsWith('av-')) { const [, sh, m] = tpl.split('-'); avatarKit(ctx, o, W, H, HEAD, sh, m === 'd'); return; }
   const dy = o.badge && tpl !== 'stamp' ? -W * 0.06 : 0;
   const logo = (size: number, ink: string) => {
     if (o.style === 'photo' && o.bgImg && !o.logoImg) { maskedPhotoCircle(ctx, o.bgImg, cx, cy + dy, size / 2, 'rgba(0,0,0,0)'); return; }
@@ -942,6 +1072,7 @@ function drawBrandAssetCore(canvas: HTMLCanvasElement, o: BrandAssetOpts) {
   if (tpl === 'neon') { coverNeon(ctx, o, W, H, HEAD, BODY); return; }
   if (tpl === 'corner') { coverCorner(ctx, o, W, H, HEAD, BODY); return; }
   if (tpl === 'wave') { coverWave(ctx, o, W, H, HEAD, BODY); return; }
+  if (tpl.startsWith('kit-')) { const [, d, b] = tpl.split('-'); coverKit(ctx, o, W, H, HEAD, BODY, d as KitDeco, b === 'l' ? 'light' : b === 'd' ? 'dark' : 'accent', b === 'c'); return; }
 
   // ===== MẪU TIA SÁNG (offer-led): nền đậm theo tông accent + glow, chữ trắng to, accent điểm nhấn =====
   if (tpl !== 'brand') {

@@ -20,6 +20,18 @@ JOBS: dict[str, str] = {
     "chibi": "cute chibi cartoon bride and groom holding hands, big heads, happy smiling faces, bride in white dress with veil, groom in black tuxedo with bow tie, a few small pink hearts around, kawaii flat illustration",
     "silhouette": "elegant solid black silhouette of a bride and groom facing each other holding hands, bride with long flowing veil and gown, groom in tuxedo, clean graphic silhouette",
     "floral": "romantic storybook illustration of a bride and groom slow dancing under a small arch of white roses and greenery, soft dreamy pastel colors, gentle shading",
+    "forehead": "soft watercolor illustration of an Asian groom tenderly kissing the bride's forehead, bride with eyes closed smiling, long lace veil, holding peonies, blush pink and cream tones, dreamy and romantic",
+    "umbrella": "romantic watercolor illustration of an Asian bride and groom sharing a clear umbrella, pink cherry blossom petals falling around them, bride leaning on groom's shoulder, soft pastel colors",
+    "carry": "joyful watercolor illustration of an Asian groom carrying the bride in his arms, both laughing, her veil and gown flowing in the wind, a few rose petals floating, warm romantic pastel tones",
+    "twirl": "elegant illustration of an Asian groom twirling the bride in a dance, her white ball gown flaring out, motion and joy, gold and champagne accents, romantic fashion illustration style",
+    "aodaipastel": "delicate watercolor illustration of a Vietnamese bride and groom in pastel pink and cream silk ao dai, bride holding white lotus flowers, groom gently holding her hand, soft romantic mood",
+    "bicycle": "charming vintage illustration of an Asian bride and groom riding a vintage bicycle with a basket of flowers, bride sitting sideways on the back holding the groom, veil flowing, soft pastel watercolor",
+    "veil": "romantic watercolor illustration of an Asian bride and groom about to kiss under her long sheer veil blowing in the wind, close embrace, blush and ivory tones, ethereal and dreamy",
+    "balloons": "sweet illustration of an Asian bride and groom holding a bunch of heart-shaped red and pink balloons, groom kissing bride's cheek, playful and romantic, soft flat watercolor style",
+    "oil": "impressionist oil painting of an Asian bride and groom in a close embrace, warm golden light, visible brush strokes, rich romantic colors, gown and dark suit",
+    "sketch": "elegant fashion sketch of an Asian bride and groom holding hands looking at each other, pencil lines with soft gold and blush watercolor wash, haute couture wedding gown, refined",
+    "bouquet": "romantic watercolor illustration of an Asian groom kneeling and offering a big bouquet of red roses to the bride in a wedding gown, she covers her mouth smiling, soft pastel tones",
+    "backhug": "soft watercolor illustration of an Asian groom hugging the bride from behind, both smiling with eyes closed, bride holding a small bouquet of baby's breath, cream and sage green tones",
 }
 SEEDS = [11]
 

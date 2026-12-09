@@ -1,11 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { AccountBox } from '@/components/AccountBox';
+import { ImageLightbox } from '@/components/ImageLightbox';
 import { AuthProvider } from '@/lib/auth';
-import { Loader2, Menu, X, Sparkles, Palette, PanelTop, ListOrdered, Wand2, Package, Flame, LayoutGrid, Signpost, Heart, Sticker, KeyRound, FileUser, FileUp, Hash, Tag, Contact, Box, GalleryVerticalEnd, CalendarDays, Mail, FileText, RectangleHorizontal, BookOpen, ShieldCheck, ShoppingBag, Briefcase, CupSoda, Disc3, Tags, Ticket, IdCard, NotebookPen, Pizza, UtensilsCrossed, QrCode, Magnet, Coffee, Shirt, BadgeCheck, Fan, Frame, Sofa, Umbrella, ReceiptText, Gift, Presentation, ShoppingBasket, SquareStack, HardHat, MailOpen, Flag, PackageOpen, Wine, CupSoda as Tumbler, PenLine, Award, BookCopy, BookImage, Triangle, AppWindow, BookOpenText, Droplets, CakeSlice, Circle, MousePointer2, Bookmark, Mailbox, TicketCheck, Lightbulb, Store, Sandwich, ScanFace, PaintRoller, Signpost as SignpostIcon, Cylinder, Ribbon, Luggage, Backpack, LayoutPanelTop, Archive, Bike, ChefHat, ShieldHalf, Coins, Puzzle, Smartphone, Spade, Clock, MailPlus, Armchair, PartyPopper, Scissors, RectangleEllipsis, Tent, Pencil, Gift as GiftBox, StickyNote, Ribbon as RibbonIcon, Shield, UserRound, PackageCheck, CupSoda as CupBag, Wheat, Triangle as ConeIcon, Car, Moon } from 'lucide-react';
+import { Search, ChevronRight, History, Loader2, Menu, X, Sparkles, Palette, PanelTop, ListOrdered, Wand2, Package, Flame, LayoutGrid, Signpost, Heart, Sticker, KeyRound, FileUser, FileUp, Hash, Tag, Contact, Box, GalleryVerticalEnd, CalendarDays, Mail, FileText, RectangleHorizontal, BookOpen, ShieldCheck, ShoppingBag, Briefcase, CupSoda, Disc3, Tags, Ticket, IdCard, NotebookPen, Pizza, UtensilsCrossed, QrCode, Magnet, Coffee, Shirt, BadgeCheck, Fan, Frame, Sofa, Umbrella, ReceiptText, Gift, Presentation, ShoppingBasket, SquareStack, HardHat, MailOpen, Flag, PackageOpen, Wine, CupSoda as Tumbler, PenLine, Award, BookCopy, BookImage, Triangle, AppWindow, BookOpenText, Droplets, CakeSlice, Circle, MousePointer2, Bookmark, Mailbox, TicketCheck, Lightbulb, Store, Sandwich, ScanFace, PaintRoller, Signpost as SignpostIcon, Cylinder, Ribbon, Luggage, Backpack, LayoutPanelTop, Archive, Bike, ChefHat, ShieldHalf, Coins, Puzzle, Smartphone, Spade, Clock, MailPlus, Armchair, PartyPopper, Scissors, RectangleEllipsis, Tent, Pencil, Gift as GiftBox, StickyNote, Ribbon as RibbonIcon, Shield, UserRound, PackageCheck, CupSoda as CupBag, Wheat, Triangle as ConeIcon, Car, Moon, Mountain } from 'lucide-react';
 
 // 3 trụ: In ấn · Thương hiệu · Quảng cáo (đã bỏ trụ Ảnh sản phẩm cho sàn). Trang trùng/lẻ đã gộp hoặc ẩn khỏi menu (route vẫn còn).
 const GROUPS = [
@@ -42,6 +43,7 @@ const GROUPS = [
       { label: 'Huy hiệu cài áo', href: '/studio/pin', icon: BadgeCheck },
       { label: 'Quạt cầm tay', href: '/studio/fan', icon: Fan },
       { label: 'Tranh canvas', href: '/studio/canvas', icon: Frame },
+      { label: 'Tranh thư pháp', href: '/studio/thuphap', icon: Mountain },
       { label: 'Gối in hình', href: '/studio/pillow', icon: Sofa },
       { label: 'Ô dù in logo', href: '/studio/umbrella', icon: Umbrella },
       { label: 'Hoá đơn · phiếu liên', href: '/studio/receiptbook', icon: ReceiptText },
@@ -135,8 +137,45 @@ const GROUPS = [
   },
 ];
 
+// Menu gom theo nhu cầu tiệm (nhóm gập/mở) — trước đây "In ấn" là 1 danh sách ~100 món, không kiếm nổi
+type NavItem = (typeof GROUPS)[number]['items'][number];
+const S = (...ids: string[]) => ids.map((i) => `/studio/${i}`);
+const CATS: { id: string; title: string; hrefs: string[] }[] = [
+  { id: 'tem', title: 'Tem · nhãn · sticker', hrefs: S('sticker', 'label', 'seal', 'shelftalker', 'hangtag', 'wovenlabel', 'namelabel', 'patch', 'ribbon') },
+  { id: 'baobi', title: 'Bao bì · hộp · túi', hrefs: S('packaging', 'pouch', 'foodbox', 'foodbag', 'cakebox', 'mooncakebox', 'rigidbox', 'favorbox', 'tube', 'carton', 'deliverybox', 'plasticbag', 'tote', 'drawstring', 'cupcarrier', 'ricebag', 'tape', 'giftwrap', 'tissuebox', 'wetwipe') },
+  { id: 'fb', title: 'Quán ăn · cà phê', hrefs: S('menubook', 'menuboard', 'pricelist', 'tabletent', 'qrstand', 'tableware', 'coaster', 'cup', 'mug', 'tumbler', 'apron') },
+  { id: 'anpham', title: 'Ấn phẩm · văn phòng', hrefs: S('cardvisit', 'flyer', 'brochure', 'voucher', 'scratchcard', 'receiptbook', 'stationery', 'notebook', 'notepad', 'pen', 'booklet', 'postcard', 'bookmark', 'certificate', 'badge', 'nametag', 'calendar', 'envelope', 'cv') },
+  { id: 'bien', title: 'Biển · bảng hiệu', hrefs: S('signage', 'aframe', 'signboard', 'lightbox', 'windowdecal', 'awning', 'doormat', 'standee', 'banner', 'flag', 'plaque', 'umbrella', 'cardecal', 'acrylicstand', 'selfieframe', 'wallmural') },
+  { id: 'qua', title: 'Đồng phục · quà tặng', hrefs: S('tshirt', 'cap', 'helmet', 'nonla', 'keychain', 'pin', 'magnet', 'fan', 'canvas', 'thuphap', 'pillow', 'clock', 'puzzle', 'phonecase', 'playingcards', 'mousepad', 'luggagetag') },
+  { id: 'tiec', title: 'Tiệc · sự kiện', hrefs: S('cards', 'invitation', 'greeting', 'seating', 'welcomesign', 'sash', 'ticket', 'hashtag', 'photobook') },
+  { id: 'brand', title: 'Logo · quảng cáo', hrefs: S('logo', 'brandpack', 'brand-assets', 'brand', 'marketing', 'templates', 'infographic') },
+];
+const ALL_ITEMS: NavItem[] = GROUPS.flatMap((g) => g.items);
+const TOP = ['/in', '/studio/print-custom']; // luôn hiện trên cùng
+const SECTIONS = (() => {
+  const by = new Map(ALL_ITEMS.map((it) => [it.href, it]));
+  const used = new Set(TOP);
+  const secs = CATS.map((c) => ({ id: c.id, title: c.title, items: c.hrefs.map((h) => by.get(h)).filter((x): x is NavItem => !!x && !used.has(x.href) && (used.add(x.href), true)) }));
+  const rest = ALL_ITEMS.filter((it) => !used.has(it.href)); // món mới chưa xếp nhóm → không bị mất
+  if (rest.length) secs.push({ id: 'khac', title: 'Khác', items: rest });
+  return secs.filter((x) => x.items.length);
+})();
+const TOP_ITEMS = TOP.map((h) => ALL_ITEMS.find((i) => i.href === h)).filter((x): x is NavItem => !!x);
+const isOn = (href: string, path: string) => href === '/studio' ? path === '/studio' : (path === href || path.startsWith(href + '/'));
+
+// tìm không dấu: "hop banh" khớp "Hộp bánh"
+// từ khoá phụ: khách hay gọi tên khác với nhãn menu
+const KW: Record<string, string> = {
+  '/studio/sticker': 'tem nhan dan decal logo', '/studio/label': 'tem nhan chai lo hu', '/studio/cards': 'thiep moi cuoi sinh nhat',
+  '/studio/cardvisit': 'danh thiep name card', '/studio/voucher': 'phieu qua the tich diem coupon', '/studio/menubook': 'thuc don',
+  '/studio/menuboard': 'thuc don bang', '/studio/pricelist': 'bang gia thuc don menu', '/studio/signage': 'bien hieu bang hieu',
+  '/studio/banner': 'bang ron phong nen', '/studio/marketing': 'poster quang cao', '/studio/packaging': 'hop giay tui giay bao bi',
+  '/studio/keychain': 'moc khoa', '/studio/seal': 'tem bao hanh niem phong', '/studio/shelftalker': 'tem ke gia',
+};
+const fold = (v: string) => v.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().trim();
+
 export default function StudioLayout({ children }: { children: React.ReactNode }) {
-  return <AuthProvider><StudioShell>{children}</StudioShell></AuthProvider>;
+  return <AuthProvider><StudioShell>{children}</StudioShell><ImageLightbox /></AuthProvider>;
 }
 
 function StudioShell({ children }: { children: React.ReactNode }) {
@@ -145,6 +184,25 @@ function StudioShell({ children }: { children: React.ReactNode }) {
   useEffect(() => setMenuOpen(false), [pathname]);
   // Đang chuyển trang: bấm menu → hiện loading ngay tới khi trang mới lên (lần đầu mở trang có thể lâu)
   const [pending, setPending] = useState<string | null>(null);
+  const router = useRouter();
+  const [q, setQ] = useState('');
+  const fq = fold(q);
+  const shown = fq ? SECTIONS.map((g) => ({ ...g, items: g.items.filter((it) => fq.split(/\s+/).every((w) => fold(`${it.label} ${g.title} ${KW[it.href] || ''}`).includes(w))) })).filter((g) => g.items.length) : SECTIONS;
+  // nhóm đang mở (nhớ qua lần sau) + tự mở nhóm chứa trang hiện tại
+  const [open, setOpen] = useState<string[]>([]);
+  const [recent, setRecent] = useState<string[]>([]);
+  useEffect(() => {
+    try { setOpen(JSON.parse(localStorage.getItem('mv-nav-open') || '[]')); setRecent(JSON.parse(localStorage.getItem('mv-nav-recent') || '[]')); } catch { /* bỏ qua */ }
+  }, []);
+  useEffect(() => {
+    const sec = SECTIONS.find((g) => g.items.some((it) => isOn(it.href, pathname)));
+    if (sec) setOpen((o) => (o.includes(sec.id) ? o : [...o, sec.id]));
+    const it = ALL_ITEMS.find((i) => i.href !== '/studio' && isOn(i.href, pathname));
+    if (it) setRecent((r) => { const n = [it.href, ...r.filter((h) => h !== it.href)].slice(0, 5); try { localStorage.setItem('mv-nav-recent', JSON.stringify(n)); } catch { /* */ } return n; });
+  }, [pathname]);
+  useEffect(() => { try { localStorage.setItem('mv-nav-open', JSON.stringify(open)); } catch { /* */ } }, [open]);
+  const toggle = (id: string) => setOpen((o) => (o.includes(id) ? o.filter((x) => x !== id) : [...o, id]));
+  const recentItems = recent.map((h) => ALL_ITEMS.find((i) => i.href === h)).filter((x): x is NavItem => !!x && !TOP.includes(x.href)).slice(0, 4);
   useEffect(() => setPending(null), [pathname]);
   useEffect(() => { if (!pending) return; const t = setTimeout(() => setPending(null), 30000); return () => clearTimeout(t); }, [pending]); // lỡ kẹt thì tự gỡ
   const go = (e: React.MouseEvent, href: string) => {
@@ -206,6 +264,7 @@ function StudioShell({ children }: { children: React.ReactNode }) {
     if (pathname.includes('/studio/pin')) return 'Huy hiệu cài áo';
     if (pathname.includes('/studio/fan')) return 'Quạt cầm tay';
     if (pathname.includes('/studio/canvas')) return 'Tranh canvas';
+    if (pathname.includes('/studio/thuphap')) return 'Tranh thư pháp';
     if (pathname.includes('/pillow')) return 'Gối in hình';
     if (pathname.includes('/umbrella')) return 'Ô dù in logo';
     if (pathname.includes('/receiptbook')) return 'Hoá đơn · phiếu liên';
@@ -278,6 +337,17 @@ function StudioShell({ children }: { children: React.ReactNode }) {
     return 'Studio';
   };
 
+  const navLink = (item: NavItem, k = '') => {
+    const Icon = item.icon;
+    return (
+      <Link key={k + item.href} href={item.href} onClick={(e) => { go(e, item.href); setQ(''); }}
+        data-active={isOn(item.href, pathname)} data-pending={pending === item.href || undefined} className="mv-nav">
+        {pending === item.href ? <Loader2 className="mv-nav-ico w-[18px] h-[18px] animate-spin" /> : <Icon className="mv-nav-ico w-[18px] h-[18px]" />}
+        <span>{item.label}</span>
+      </Link>
+    );
+  };
+
   return (
     <div className="flex h-screen overflow-hidden">
       {menuOpen && <button type="button" aria-label="Đóng menu" onClick={() => setMenuOpen(false)} className="lg:hidden fixed inset-0 z-40 bg-ink/40" />}
@@ -290,31 +360,50 @@ function StudioShell({ children }: { children: React.ReactNode }) {
           </div>
         </Link>
 
-        <nav className="flex-1 overflow-y-auto -mr-2 pr-2 space-y-4">
-          {GROUPS.map((group, gi) => (
-            <div key={gi}>
-              {group.title && <div className="px-2.5 mb-1.5 mv-label">{group.title}</div>}
-              <div className="space-y-0.5">
-                {group.items.map((item) => {
-                  const Icon = item.icon;
-                  const isActive = item.href === '/studio' ? pathname === '/studio' : (pathname === item.href || pathname.startsWith(item.href + '/'));
-                  return (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={(e) => go(e, item.href)}
-                      data-active={isActive}
-                      data-pending={pending === item.href || undefined}
-                      className="mv-nav"
-                    >
-                      {pending === item.href ? <Loader2 className="mv-nav-ico w-[18px] h-[18px] animate-spin" /> : <Icon className="mv-nav-ico w-[18px] h-[18px]" />}
-                      <span>{item.label}</span>
-                    </Link>
-                  );
-                })}
-              </div>
+        <div className="relative mb-3">
+          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-mv-muted-2 pointer-events-none" />
+          <input
+            type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm sản phẩm…"
+            data-testid="studio-nav-search" aria-label="Tìm sản phẩm trong menu"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setQ('');
+              if (e.key === 'Enter' && shown[0]?.items[0]) { const h = shown[0].items[0].href; setQ(''); if (h !== pathname) { setPending(h); router.push(h); } }
+            }}
+            className="w-full h-9 rounded-lg border border-mv-hair bg-white pl-8 pr-7 text-sm text-mv-fg placeholder:text-mv-muted-2 outline-none focus:border-mv-accent [&::-webkit-search-cancel-button]:hidden"
+          />
+          {q && <button type="button" aria-label="Xoá tìm kiếm" onClick={() => setQ('')} className="absolute right-2 top-1/2 -translate-y-1/2 text-mv-muted-2 hover:text-mv-fg"><X className="w-3.5 h-3.5" /></button>}
+        </div>
+
+        <nav className="flex-1 overflow-y-auto -mr-2 pr-2 space-y-3" data-testid="studio-nav">
+          {fq && !shown.length && <div className="px-2.5 py-6 text-sm text-mv-muted-2 text-center">Không thấy “{q}”</div>}
+          {!fq && (
+            <div className="space-y-0.5">
+              {TOP_ITEMS.map((item) => navLink(item))}
             </div>
-          ))}
+          )}
+          {!fq && recentItems.length > 0 && (
+            <div>
+              <div className="px-2.5 mb-1 mv-label flex items-center gap-1.5"><History className="w-3 h-3" />Gần đây</div>
+              <div className="space-y-0.5">{recentItems.map((item) => navLink(item, 'recent'))}</div>
+            </div>
+          )}
+          <div className="space-y-0.5">
+            {!fq && <div className="px-2.5 mb-1 mv-label">Sản phẩm</div>}
+            {shown.map((group) => {
+              const expanded = !!fq || open.includes(group.id);
+              return (
+                <div key={group.id}>
+                  <button type="button" onClick={() => toggle(group.id)} disabled={!!fq} aria-expanded={expanded} data-testid="studio-nav-group" data-group={group.id}
+                    className="w-full flex items-center gap-2 px-2.5 py-2 rounded-lg text-[13px] font-semibold text-mv-fg hover:bg-mv-hair/40 disabled:hover:bg-transparent">
+                    <ChevronRight className={`w-4 h-4 text-mv-muted-2 transition-transform ${expanded ? 'rotate-90' : ''}`} />
+                    <span className="flex-1 text-left">{group.title}</span>
+                    <span className="text-[11px] font-medium text-mv-muted-2 tabular-nums">{group.items.length}</span>
+                  </button>
+                  {expanded && <div className="space-y-0.5 pl-3 pb-1">{group.items.map((item) => navLink(item))}</div>}
+                </div>
+              );
+            })}
+          </div>
         </nav>
 
         <div className="pt-4 mt-2 border-t border-mv-hair space-y-2">

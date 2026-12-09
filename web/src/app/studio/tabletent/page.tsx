@@ -63,7 +63,7 @@ export default function TableTentPage() {
   const [logo, setLogo] = useState('');
   const [who, setWho] = useState(0);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const facesRef = useRef<HTMLDivElement | null>(null);
   const faces2Ref = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
@@ -175,7 +175,7 @@ export default function TableTentPage() {
                   const td = dirty ? data : { ...defaultTTData(), ...(t.sample || {}) };
                   const tp = t.spec.faces[0] === 'name' ? personList(td)[0] || null : null;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="tt-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="tt-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${tplOn(t) ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-ink/[0.04] flex items-center justify-center" style={{ aspectRatio: '3 / 4' }}>
                         <div className="shadow-sm" style={{ aspectRatio: `${tsz.wMm} / ${tsz.hMm}`, width: tsz.wMm > tsz.hMm ? '100%' : undefined, height: tsz.wMm > tsz.hMm ? undefined : '100%' }}>
@@ -279,9 +279,7 @@ export default function TableTentPage() {
                 </select>
               </label>
             )}
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, who, photo.length, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, who, photo.length, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'space-y-3'}>
               <div ref={facesRef} className={`grid gap-2 ${nFaces === 3 ? 'grid-cols-3' : 'grid-cols-2'}`} data-testid="tt-faces">
                 {Array.from({ length: nFaces }, (_, i) => (

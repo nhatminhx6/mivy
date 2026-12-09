@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  RB_BLEED_MM, RB_FIELDS, RB_FONTS, RB_FONT_CSS, RB_PALETTES, RB_PAPER, RB_PAPER_NAME, RB_SIZES, RB_TEMPLATES, RB_TYPES,
+  RB_BLEED_MM, RB_FIELDS, RB_FONTS, RB_FONT_CSS, RB_PALETTES, RB_PAPER, RB_PAPER_NAME, RB_SIZES, RB_STYLES, RB_TEMPLATES, RB_TYPES,
   ReceiptFormSvg, SpecNoteSvg, defaultRBData, lienLabel, rbHasTable, rbNumber, rbSize, rbType, useRBFonts,
   type RBData, type RBSpec, type RBType,
 } from '@/lib/receiptbook-engine';
@@ -41,7 +41,8 @@ export default function ReceiptBookPage() {
   const [data, setData] = useState<RBData>(defaultRBData());
   const [part, setPart] = useState(0);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const viewRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const noteRef = useRef<HTMLDivElement | null>(null);
@@ -141,14 +142,20 @@ export default function ReceiptBookPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${RB_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="rb-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...RB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2.5">
-                {RB_TEMPLATES.map((t) => {
-                  const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
+                {RB_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.style === styleFilter).map((t) => {
+                  const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && (spec.style || '') === (t.spec.style || '');
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="rb-tpl" data-mau={t.id}
+                    <button key={t.id} type="button" onClick={() => set({ style: '', ...t.spec })} data-testid="rb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-white shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>
-                        <ReceiptFormSvg {...formProps} spec={{ ...spec, ...t.spec }} part={0} style={{ width: '100%', height: '100%', display: 'block' }} />
+                        <ReceiptFormSvg {...formProps} spec={{ ...spec, style: '', ...t.spec }} part={0} style={{ width: '100%', height: '100%', display: 'block' }} />
                       </div>
                       <div className="text-[11px] font-medium text-slate-300 mt-1.5 px-0.5 truncate">{t.name}</div>
                     </button>
@@ -266,9 +273,7 @@ export default function ReceiptBookPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([type, spec, data])} refitKey={`${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([type, spec, data])} refitKey={`${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : ''}>
               {spec.parts > 1 && (
                 <div className="flex gap-1.5 mb-2" data-testid="rb-part-tabs">

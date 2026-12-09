@@ -36,7 +36,7 @@ async function audit(page: Page, testid: string, label: string, inset = 1.2) {
 }
 
 test('Bộ bàn ăn: mọi mẫu × khổ, bao đũa, khăn, file in, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1248000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

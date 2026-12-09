@@ -41,11 +41,13 @@ export const FB_FONTS: FbFont[] = [
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const fbFont = (id: string) => FB_FONTS.find((f) => f.id === id) || FB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Dancing Script';
-export const FB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@600;800&family=Lobster&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Montserrat:wght@800&family=Dancing+Script:wght@700&display=swap');`;
+export const FB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@600;800&family=Lobster&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Montserrat:wght@800&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useFbFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -79,11 +81,28 @@ export const FB_PALETTES: FbPalette[] = [
   { id: 'pastel', name: 'Hồng pastel', bg: '#FFE3EC', ink: '#5A2445', accent: '#C2559C', accent2: '#FF8FAB', onAccent: '#FFFFFF' },
   { id: 'olive', name: 'Ô liu', bg: '#F3F0E4', ink: '#28351A', accent: '#5E7F23', accent2: '#C0583A', onAccent: '#FFFFFF' },
   { id: 'navy', name: 'Navy kem', bg: '#FFF6E5', ink: '#13294B', accent: '#13294B', accent2: '#C8102E', onAccent: '#FFF6E5' },
+  { id: 'retro', name: 'Retro cam', bg: '#F4E3C1', ink: '#3B1F0E', accent: '#E0662B', accent2: '#2E6E6A', onAccent: '#FFF6EA' },
+  { id: 'matcha', name: 'Xanh matcha', bg: '#EAF1DE', ink: '#24361C', accent: '#5B7F2A', accent2: '#A8733E', onAccent: '#FFFFFF' },
+  { id: 'ocean', name: 'Xanh biển', bg: '#EEF6FA', ink: '#0F2F45', accent: '#1A6FA3', accent2: '#F2A33A', onAccent: '#FFFFFF' },
+  { id: 'black-red', name: 'Đen đỏ', bg: '#141414', ink: '#FFFFFF', accent: '#E02424', accent2: '#FFD23F', onAccent: '#FFFFFF' },
+  { id: 'cream-brown', name: 'Kem nâu', bg: '#FBF3E4', ink: '#4A2C17', accent: '#8C4A21', accent2: '#D9A441', onAccent: '#FFF8EC' },
+  { id: 'inkpaper', name: 'Giấy dó mực', bg: '#F3EBDA', ink: '#1E1A17', accent: '#A8262B', accent2: '#1E1A17', onAccent: '#F3EBDA' },
+  { id: 'tileblue', name: 'Gạch bông xanh', bg: '#F4EEE0', ink: '#1F4E79', accent: '#1F4E79', accent2: '#D9A441', onAccent: '#F4EEE0' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', ink: '#3A2418', accent: '#E8603C', accent2: '#F2B33D', onAccent: '#FFFFFF' },
+  { id: 'candy', name: 'Kẹo ngọt', bg: '#FDE7EE', ink: '#5B2340', accent: '#E2557A', accent2: '#F29E1F', onAccent: '#FFFFFF' },
+  { id: 'coral', name: 'San hô', bg: '#F27A5E', ink: '#FFF6EF', accent: '#2B2A4A', accent2: '#FFD23F', onAccent: '#FFFFFF' },
+  { id: 'choco', name: 'Socola', bg: '#4A2C21', ink: '#F6E7D2', accent: '#E3A857', accent2: '#E3A857', onAccent: '#2A1810' },
+  { id: 'lavender', name: 'Tím oải hương', bg: '#EAE3F6', ink: '#33264F', accent: '#7B5BC4', accent2: '#E2557A', onAccent: '#FFFFFF' },
+  { id: 'mustard', name: 'Vàng mù tạt', bg: '#E9B949', ink: '#2B2116', accent: '#1F3A68', accent2: '#B5121B', onAccent: '#FFFFFF' },
+];
+/** phong cách = hoạ tiết riêng (viền + huy hiệu) + font + màu */
+export const FB_STYLES: { id: string; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export const fbPalette = (id: string) => FB_PALETTES.find((p) => p.id === id) || FB_PALETTES[0];
 
 export type Motif = 'pizza' | 'bowl' | 'burger' | 'chicken' | 'banhmi' | 'salad' | 'boba' | 'cutlery';
-export type Pattern = 'check' | 'stripes' | 'dots' | 'line' | 'none';
+export type Pattern = 'check' | 'stripes' | 'dots' | 'line' | 'none' | 'enso' | 'tile' | 'retro' | 'cute';
 export type FbData = Record<string, string>;
 export interface FbLook { id: string; name: string; kinds: FbKind[]; palette: string; font: string; motif: Motif; pattern: Pattern; data: FbData }
 
@@ -100,7 +119,206 @@ export const FB_LOOKS: FbLook[] = [
   { id: 'healthy', name: 'Healthy · salad', kinds: ['meal', 'pizza', 'tray'], palette: 'olive', font: 'playfair', motif: 'salad', pattern: 'none', data: D('Green Bowl', 'Salad & cơm gạo lứt', 'Ăn lành — sống khoẻ', 'greenbowl.vn') },
   { id: 'an-vat', name: 'Trà sữa · ăn vặt', kinds: ['tray', 'meal', 'burger'], palette: 'pastel', font: 'baloo', motif: 'boba', pattern: 'dots', data: D('Tiệm Ăn Vặt Thu Hà', 'Trà sữa · bánh tráng · xiên que', 'Ăn là ghiền — ship tận nơi', 'fb.com/anvatthuha') },
   { id: 'kraft-min', name: 'Kraft tối giản', kinds: ['meal', 'pizza', 'burger', 'tray'], palette: 'kraft', font: 'montserrat', motif: 'cutlery', pattern: 'none', data: D('BẾP NHÀ GIA KHÁNH', 'Món ngon mỗi ngày', 'Cảm ơn bạn đã ủng hộ quán', 'bepnhagiakhanh.vn') },
+  { id: 'pizza-retro', name: 'Pizza retro chấm bi', kinds: ['pizza', 'tray'], palette: 'retro', font: 'baloo', motif: 'pizza', pattern: 'dots', data: D('Pizza Phố Cổ', 'Đế dày · phô mai kéo sợi', 'Ngon nóng hổi — giao tận nơi', 'pizzaphoco.vn') },
+  { id: 'pizza-fresh', name: 'Pizza rau củ tươi', kinds: ['pizza', 'meal'], palette: 'fresh', font: 'montserrat', motif: 'pizza', pattern: 'stripes', data: D('VEGGIE PIZZA', 'Rau củ tươi · đế nguyên cám', 'Ăn ngon mà vẫn nhẹ bụng', 'veggiepizza.vn') },
+  { id: 'pho', name: 'Phở gia truyền', kinds: ['meal', 'tray'], palette: 'cream-brown', font: 'playfair', motif: 'bowl', pattern: 'line', data: D('Phở Gia Truyền Bảo An', 'Nước dùng ninh 12 giờ', 'Nóng hổi từng tô — giao tận nơi', 'phobaoan.vn') },
+  { id: 'com-ga', name: 'Cơm gà Hội An', kinds: ['meal', 'tray'], palette: 'kraft-red', font: 'baloo', motif: 'chicken', pattern: 'none', data: D('Cơm Gà Thu Hà', 'Gà ta xé phay · cơm nghệ', 'Đậm vị phố Hội', 'fb.com/comgathuha') },
+  { id: 'smash-burger', name: 'Smash burger đen đỏ', kinds: ['burger', 'tray'], palette: 'black-red', font: 'oswald', motif: 'burger', pattern: 'stripes', data: D('SMASH BURGER Q.3', 'Ép giòn · sốt nhà làm', 'Mở đến 2h sáng', 'smashburger.vn') },
+  { id: 'burger-retro', name: 'Burger retro caro', kinds: ['burger', 'meal'], palette: 'retro', font: 'lobster', motif: 'burger', pattern: 'check', data: D('Burger Nhà Gia Khánh', 'Bò Úc nướng than', 'Cắn là mê — giao nóng tận nơi', 'burgergiakhanh.vn') },
+  { id: 'ga-ran-vang', name: 'Gà rán vàng nắng', kinds: ['tray', 'burger'], palette: 'sunny', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'banh-mi-kraft', name: 'Bánh mì kraft', kinds: ['tray', 'burger'], palette: 'kraft', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Cô Ba', 'Thịt nướng · pate gan', 'Giòn rụm mỗi sáng', 'fb.com/banhmicoba') },
+  { id: 'eat-clean', name: 'Eat clean xanh matcha', kinds: ['meal', 'tray'], palette: 'matcha', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'poke', name: 'Poke bowl biển xanh', kinds: ['meal', 'pizza'], palette: 'ocean', font: 'bvp', motif: 'bowl', pattern: 'stripes', data: D('Poke Biển Xanh', 'Cá hồi · cơm trộn Hawaii', 'Tươi mát mỗi ngày', 'pokebienxanh.vn') },
+  { id: 'matcha-house', name: 'Matcha · trà sữa', kinds: ['tray', 'meal'], palette: 'matcha', font: 'baloo', motif: 'boba', pattern: 'check', data: D('Matcha House', 'Trà xanh Uji · bánh ngọt', 'Thơm ngon từng ngụm', 'matchahouse.vn') },
+  { id: 'an-vat-truong', name: 'Ăn vặt cổng trường', kinds: ['tray', 'burger'], palette: 'sunny', font: 'lobster', motif: 'boba', pattern: 'stripes', data: D('Ăn Vặt Cổng Trường', 'Bánh tráng · xiên que · trà tắc', 'Ăn là ghiền — ship tận nơi', 'fb.com/anvatcongtruong') },
+  { id: 'bep-navy', name: 'Bếp nhà navy', kinds: ['meal', 'pizza'], palette: 'navy', font: 'playfair', motif: 'cutlery', pattern: 'line', data: D('Bếp Ông Bảo', 'Cơm nhà · canh nóng mỗi ngày', 'Đặt trước 10h — giao trưa', 'bepongbao.vn') },
+  { id: 'golden-spoon', name: 'Nhà hàng đen vàng', kinds: ['meal', 'tray', 'burger'], palette: 'noir', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'xoi-24h', name: 'Xôi · bánh mì 24h', kinds: ['tray', 'meal'], palette: 'crimson', font: 'oswald', motif: 'banhmi', pattern: 'check', data: D('XÔI BÁNH MÌ 24H', 'Mở cửa cả ngày lẫn đêm', 'Nóng giòn mọi lúc', 'xoibanhmi24h.vn') },
 ];
+FB_LOOKS.push(
+  { id: 'st-enso-pho', name: 'Thư pháp · phở', kinds: ['meal', 'tray', 'pizza'], palette: 'inkpaper', font: 'brush', motif: 'bowl', pattern: 'enso', data: D('Phở Gia Truyền Thu Hà', 'Nước dùng ninh xương 12 giờ', 'Một tô phở — một tấm lòng', 'phothuha.vn') },
+  { id: 'st-enso-kraft', name: 'Thư pháp · kraft', kinds: ['burger', 'tray', 'meal'], palette: 'kraft-red', font: 'brush', motif: 'cutlery', pattern: 'enso', data: D('Cơm Niêu Gia Khánh', 'Cơm niêu đất · cá kho tộ', 'Vị nhà xưa', 'comnieugiakhanh.vn') },
+  { id: 'st-tile-banhmi', name: 'Gạch bông · bánh mì', kinds: ['tray', 'burger', 'meal'], palette: 'tileblue', font: 'playfair', motif: 'banhmi', pattern: 'tile', data: D('Bánh Mì Sài Gòn Xưa', 'Pate nhà làm · bơ trứng', 'Vị xưa giữa lòng phố', 'banhmisaigonxua.vn') },
+  { id: 'st-tile-com', name: 'Gạch bông · cơm nhà', kinds: ['meal', 'pizza'], palette: 'tileblue', font: 'bvp', motif: 'bowl', pattern: 'tile', data: D('QUÁN XƯA AN KHANG', 'Cơm nhà · canh chua · cá kho', 'Như bữa cơm của má', 'quanxuaankhang.vn') },
+  { id: 'st-retro-burger', name: 'Retro · burger', kinds: ['burger', 'tray', 'meal'], palette: 'retro70', font: 'bungee', motif: 'burger', pattern: 'retro', data: D('BURGER QUỐC BẢO', 'Since 1985 · nướng lửa', 'Ngon kiểu cũ — vui kiểu mới', 'burgerquocbao.vn') },
+  { id: 'st-retro-pizza', name: 'Retro · pizza', kinds: ['pizza', 'tray'], palette: 'retro70', font: 'bungee', motif: 'pizza', pattern: 'retro', data: D('PIZZA 70S', 'Đế dày · phô mai kéo sợi', 'Groovy & nóng hổi', 'pizza70s.vn') },
+  { id: 'st-cute-boba', name: 'Dễ thương · ăn vặt', kinds: ['tray', 'meal', 'burger'], palette: 'candy', font: 'baloo', motif: 'boba', pattern: 'cute', data: D('Tiệm Ăn Vặt Bảo Ngọc', 'Bánh tráng · trà sữa · xiên que', 'Ngọt ngào mỗi ngày', 'fb.com/anvatbaongoc') },
+  { id: 'st-cute-pizza', name: 'Dễ thương · pizza', kinds: ['pizza', 'meal'], palette: 'candy', font: 'baloo', motif: 'pizza', pattern: 'cute', data: D('Pizza Bé Xinh', 'Pizza mini · nhiều vị', 'Một miếng là thương', 'pizzabexinh.vn') },
+  { id: 'st-enso-chay', name: 'Thư pháp · cơm chay', kinds: ['meal', 'tray'], palette: 'inkpaper', font: 'brush', motif: 'bowl', pattern: 'enso', data: D('Cơm Chay An Nhiên', 'Thanh tịnh · tốt lành', 'Ăn chay — an lòng', 'comchayannhien.vn') },
+  { id: 'st-retro-meal', name: 'Retro · cơm hộp', kinds: ['meal', 'tray', 'burger'], palette: 'retro70', font: 'bungee', motif: 'cutlery', pattern: 'retro', data: D('CƠM HỘP 1975', 'Cơm văn phòng · giao nhanh', 'Ngon như ngày xưa', 'comhop1975.vn') },
+  { id: 'st-tile-pizza', name: 'Gạch bông · pizza', kinds: ['pizza', 'tray'], palette: 'tileblue', font: 'playfair', motif: 'pizza', pattern: 'tile', data: D('PIZZA SÀI GÒN', 'Đế mỏng · lò củi', 'Vị Ý giữa phố Sài Gòn', 'pizzasaigon.vn') },
+  { id: 'st-enso-burger', name: 'Thư pháp · burger', kinds: ['burger', 'tray'], palette: 'inkpaper', font: 'brush', motif: 'burger', pattern: 'enso', data: D('Burger Gia Khánh', 'Bò nướng than · sốt nhà làm', 'Đậm vị — trọn tâm', 'burgergiakhanh.vn') },
+  { id: 'st-cute-meal', name: 'Dễ thương · cơm trưa', kinds: ['meal', 'tray', 'burger'], palette: 'candy', font: 'baloo', motif: 'bowl', pattern: 'cute', data: D('Cơm Trưa Bảo Ngọc', 'Cơm nhà · đủ món mỗi ngày', 'Ăn no — học giỏi', 'comtruabaongoc.vn') },
+  { id: 'st-retro-banhmi', name: 'Retro · bánh mì', kinds: ['tray', 'burger', 'meal'], palette: 'retro70', font: 'bungee', motif: 'banhmi', pattern: 'retro', data: D('BÁNH MÌ 1975', 'Pate gan · chả lụa', 'Giòn rụm như ngày xưa', 'banhmi1975.vn') },
+  { id: 'st-enso-com', name: 'Thư pháp · cơm niêu kraft', kinds: ['meal', 'tray'], palette: 'kraft-red', font: 'brush', motif: 'bowl', pattern: 'enso', data: D('Cơm Niêu Thu Hà', 'Cơm cháy · cá kho tộ', 'Hương vị bếp củi', 'comnieuthuha.vn') },
+  { id: 'st-tile-burger', name: 'Gạch bông · burger', kinds: ['burger', 'tray', 'meal'], palette: 'tileblue', font: 'oswald', motif: 'burger', pattern: 'tile', data: D('BURGER SÀI GÒN', 'Bò Úc · bánh mì nướng bơ', 'Ngon kiểu phố', 'burgersaigon.vn') },
+  { id: 'st-retro-cutlery', name: 'Retro · cơm văn phòng', kinds: ['meal', 'tray'], palette: 'retro70', font: 'bungee', motif: 'cutlery', pattern: 'retro', data: D('CƠM 9 GIỜ', 'Giao nhanh 30 phút', 'No bụng — vui việc', 'com9gio.vn') },
+  { id: 'st-cute-burger', name: 'Dễ thương · burger', kinds: ['burger', 'tray'], palette: 'candy', font: 'baloo', motif: 'burger', pattern: 'cute', data: D('Burger Bé Mèo', 'Burger mini · khoai chiên', 'Măm măm cả nhà', 'burgerbemeo.vn') },
+);
+FB_LOOKS.push(
+  { id: 'pizza-coral', name: 'Pizza san hô', kinds: ['pizza','tray'], palette: 'coral', font: 'bungee', motif: 'pizza', pattern: 'dots', data: D('PIZZA BIỂN XANH', 'Hải sản tươi · đế giòn', 'Nóng hổi trong 30 phút', 'pizzabienxanh.vn') },
+  { id: 'bun-thit-nuong', name: 'Bún thịt nướng', kinds: ['meal','tray'], palette: 'cream-brown', font: 'baloo', motif: 'bowl', pattern: 'stripes', data: D('Bún Thịt Nướng Thu Hà', 'Thịt nướng than hoa', 'Đậm đà vị Sài Gòn', 'fb.com/bunthuha') },
+  { id: 'lau-hop', name: 'Lẩu mang về đen đỏ', kinds: ['meal'], palette: 'black-red', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'sushi-box', name: 'Sushi hộp', kinds: ['tray','meal'], palette: 'inkpaper', font: 'brush', motif: 'cutlery', pattern: 'enso', data: D('Sushi Gia Khánh', 'Cá hồi tươi · cơm dấm', 'Tươi trong ngày', 'sushigiakhanh.vn') },
+  { id: 'dimsum', name: 'Dimsum đỏ vàng', kinds: ['tray','meal'], palette: 'crimson', font: 'playfair', motif: 'bowl', pattern: 'tile', data: D('DIMSUM PHỐ LỚN', 'Há cảo · xíu mại · bánh bao', 'Hấp nóng mỗi giờ', 'dimsumpholon.vn') },
+  { id: 'banh-ngot-tim', name: 'Bánh ngọt tím', kinds: ['tray','burger'], palette: 'lavender', font: 'baloo', motif: 'cutlery', pattern: 'dots', data: D('Tiệm Bánh Mây Tím', 'Bánh nướng mỗi sáng', 'Ngọt ngào trao tay', 'banhmaytim.vn') },
+  { id: 'ga-ran-socola', name: 'Gà rán socola', kinds: ['tray','burger','meal'], palette: 'choco', font: 'oswald', motif: 'chicken', pattern: 'check', data: D('GÀ NƯỚNG MẬT ONG', 'Da giòn · thịt mọng', 'Thơm lừng từng miếng', 'ganuongmatong.vn') },
+  { id: 'burger-vang', name: 'Burger vàng navy', kinds: ['burger','tray'], palette: 'mustard', font: 'bungee', motif: 'burger', pattern: 'retro', data: D('BURGER PHỐ', 'Bò Úc · bánh mì bơ', 'Cắn là mê', 'burgerpho.vn') },
+  { id: 'com-ga-xoi-mo', name: 'Cơm gà xối mỡ', kinds: ['meal','tray'], palette: 'sunny', font: 'baloo', motif: 'chicken', pattern: 'dots', data: D('CƠM GÀ XỐI MỠ 79', 'Gà giòn · cơm chiên', 'Ngon nóng giòn', 'comga79.vn') },
+  { id: 'banh-mi-coral', name: 'Bánh mì san hô', kinds: ['tray','burger'], palette: 'coral', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Bà Năm', 'Pate nhà làm từ 1990', 'Nóng giòn mỗi sáng', 'fb.com/banhmibanam') },
+  { id: 'salad-tim', name: 'Salad tím', kinds: ['meal','pizza'], palette: 'lavender', font: 'montserrat', motif: 'salad', pattern: 'line', data: D('PURPLE BOWL', 'Salad · granola · sữa chua', 'Ăn lành mỗi ngày', 'purplebowl.vn') },
+  { id: 'pizza-socola', name: 'Pizza nướng củi socola', kinds: ['pizza'], palette: 'choco', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'tra-sua-vang', name: 'Trà sữa vàng', kinds: ['tray','meal'], palette: 'mustard', font: 'baloo', motif: 'boba', pattern: 'cute', data: D('Trà Sữa Nắng', 'Trân châu nấu mỗi giờ', 'Một ngụm là nắng', 'trasuanang.vn') },
+  { id: 'com-chay-sen', name: 'Cơm chay sen', kinds: ['meal','tray'], palette: 'olive', font: 'playfair', motif: 'salad', pattern: 'enso', data: D('Cơm Chay Sen Hồng', 'Rau củ hữu cơ', 'An lành mỗi bữa', 'comchaysenhong.vn') },
+  { id: 'hai-san-bien', name: 'Hải sản biển xanh', kinds: ['meal','tray'], palette: 'ocean', font: 'oswald', motif: 'bowl', pattern: 'check', data: D('HẢI SẢN BIỂN ĐÔNG', 'Tôm cua ghẹ mỗi ngày', 'Tươi từ biển tới bàn', 'haisanbiendong.vn') },
+  { id: 'banh-cuon', name: 'Bánh cuốn gạch bông', kinds: ['tray','meal'], palette: 'tileblue', font: 'playfair', motif: 'cutlery', pattern: 'tile', data: D('Bánh Cuốn Thanh Trì', 'Tráng tay mỏng tang', 'Vị Hà Nội xưa', 'banhcuonthanhtri.vn') },
+);
+FB_LOOKS.push(
+  { id: 'm76-hu-tieu', name: 'Hủ tiếu Nam Vang', kinds: ['meal','tray'], palette: 'cream-brown', font: 'playfair', motif: 'bowl', pattern: 'line', data: D('Hủ Tiếu Nam Vang Bảo An', 'Nước lèo ngọt thanh', 'Nóng hổi mỗi sáng', 'fb.com/hutieubaoan') },
+  { id: 'm76-bun-bo', name: 'Bún bò Huế', kinds: ['meal','tray'], palette: 'crimson', font: 'oswald', motif: 'bowl', pattern: 'stripes', data: D('BÚN BÒ HUẾ THU HÀ', 'Cay nồng chuẩn vị Huế', 'Ăn là nhớ', 'fb.com/bunbothuha') },
+  { id: 'm76-com-chay', name: 'Cơm chay an lành', kinds: ['meal','tray'], palette: 'olive', font: 'playfair', motif: 'salad', pattern: 'none', data: D('Cơm Chay An Nhiên', 'Thuần chay · thanh đạm', 'Ăn lành mỗi ngày', 'comchayannhien.vn') },
+  { id: 'm76-ga-nuong', name: 'Gà nướng mật ong', kinds: ['tray','meal','burger'], palette: 'mustard', font: 'bungee', motif: 'chicken', pattern: 'check', data: D('GÀ NƯỚNG GIA KHÁNH', 'Nướng mật ong · da giòn', 'Thơm lừng cả xóm', 'ganuonggiakhanh.vn') },
+  { id: 'm76-banh-mi-heo-quay', name: 'Bánh mì heo quay', kinds: ['tray','burger'], palette: 'choco', font: 'lobster', motif: 'banhmi', pattern: 'dots', data: D('Bánh Mì Heo Quay Bảo Ngọc', 'Da giòn · nước sốt nhà làm', 'Giòn rụm mỗi ngày', 'fb.com/banhmibaongoc') },
+  { id: 'm76-xoi', name: 'Xôi mặn sáng sớm', kinds: ['tray','meal'], palette: 'sunny', font: 'baloo', motif: 'banhmi', pattern: 'stripes', data: D('XÔI MẶN CÔ BA', 'Xôi gà · xôi pate · xôi thập cẩm', 'Mở từ 5h sáng', '0909 246 135') },
+  { id: 'm76-com-ga-xoi-mo', name: 'Cơm gà xối mỡ', kinds: ['meal','tray'], palette: 'tomato', font: 'oswald', motif: 'chicken', pattern: 'line', data: D('CƠM GÀ XỐI MỠ Q.10', 'Gà giòn · cơm chiên', 'Nóng giòn tận nơi', 'fb.com/comgaq10') },
+  { id: 'm76-mi-y', name: 'Mì Ý sốt bò bằm', kinds: ['meal','pizza'], palette: 'coral', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('Mì Ý Nhà Gia Khánh', 'Sốt bò bằm nấu 6 giờ', 'Đậm đà kiểu Ý', 'miygiakhanh.vn') },
+  { id: 'm76-ga-ran-tim', name: 'Gà rán phô mai', kinds: ['tray','burger'], palette: 'lavender', font: 'baloo', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN PHÔ MAI', 'Phô mai kéo sợi', 'Giòn tan béo ngậy', 'garanphomai.vn') },
+  { id: 'm76-trasua-coral', name: 'Trà sữa · ăn vặt san hô', kinds: ['tray','meal'], palette: 'coral', font: 'baloo', motif: 'boba', pattern: 'cute', data: D('Trà Sữa Mochi', 'Trà sữa · bánh tráng trộn', 'Vui miệng mỗi ngày', 'trasuamochi.vn') },
+  { id: 'm76-com-nieu', name: 'Cơm niêu đất', kinds: ['meal','tray'], palette: 'kraft-red', font: 'brush', motif: 'bowl', pattern: 'enso', data: D('Cơm Niêu Bảo An', 'Cơm cháy niêu đất · cá kho tộ', 'Vị quê nhà', 'comnieubaoan.vn') },
+  { id: 'm76-banh-cuon', name: 'Bánh cuốn nóng', kinds: ['meal','tray'], palette: 'tileblue', font: 'playfair', motif: 'bowl', pattern: 'tile', data: D('Bánh Cuốn Thu Hà', 'Tráng tay · nhân mộc nhĩ', 'Mỏng mềm nóng hổi', 'fb.com/banhcuonthuha') },
+  { id: 'm76-pizza-mustard', name: 'Pizza vàng mù tạt', kinds: ['pizza','tray'], palette: 'mustard', font: 'oswald', motif: 'pizza', pattern: 'stripes', data: D('PIZZA QUỐC BẢO', 'Đế mỏng · phô mai Ý', 'Nóng hổi 30 phút', 'pizzaquocbao.vn') },
+  { id: 'm76-burger-choco', name: 'Burger nâu socola', kinds: ['burger','tray'], palette: 'choco', font: 'bungee', motif: 'burger', pattern: 'retro', data: D('BURGER NHÀ LÀM', 'Bò xay tay · bánh nướng tại chỗ', 'Cắn là mê', 'burgernhalam.vn') },
+  { id: 'm76-salad-ocean', name: 'Salad hải sản', kinds: ['meal','pizza'], palette: 'ocean', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('SALAD BIỂN XANH', 'Tôm · mực · rau tươi', 'Tươi mát mỗi ngày', 'saladbienxanh.vn') },
+  { id: 'm76-com-vp-navy', name: 'Cơm văn phòng navy', kinds: ['meal','tray'], palette: 'navy', font: 'bvp', motif: 'cutlery', pattern: 'check', data: D('CƠM TRƯA AN KHANG', 'Đặt trước 10h · giao tận nơi', 'Đủ chất mỗi ngày', '0938 135 246') },
+  { id: 'm92-pizza-socola-tileblue-1', name: 'Pizza nướng củi gạch bông xanh', kinds: ['pizza'], palette: 'tileblue', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm92-pizza-noir-ocean-2', name: 'Pizza xanh biển', kinds: ['pizza', 'burger', 'meal'], palette: 'ocean', font: 'oswald', motif: 'pizza', pattern: 'line', data: D('BẢO PIZZA', 'Napoli style · Since 2019', 'Nóng giòn trong 30 phút', 'baopizza.vn') },
+  { id: 'm92-pizza-coral-navy-3', name: 'Pizza navy kem', kinds: ['pizza','tray'], palette: 'navy', font: 'bungee', motif: 'pizza', pattern: 'dots', data: D('PIZZA BIỂN XANH', 'Hải sản tươi · đế giòn', 'Nóng hổi trong 30 phút', 'pizzabienxanh.vn') },
+  { id: 'm92-pizza-mustard-tileblue-4', name: 'Pizza gạch bông xanh', kinds: ['pizza','tray'], palette: 'tileblue', font: 'oswald', motif: 'pizza', pattern: 'stripes', data: D('PIZZA QUỐC BẢO', 'Đế mỏng · phô mai Ý', 'Nóng hổi 30 phút', 'pizzaquocbao.vn') },
+  { id: 'm92-ga-ran-vang-inkpaper-5', name: 'Gà rán giấy dó mực', kinds: ['tray', 'burger'], palette: 'inkpaper', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm92-ga-ran-socola-black-red-6', name: 'Gà rán đen đỏ', kinds: ['tray','burger','meal'], palette: 'black-red', font: 'oswald', motif: 'chicken', pattern: 'check', data: D('GÀ NƯỚNG MẬT ONG', 'Da giòn · thịt mọng', 'Thơm lừng từng miếng', 'ganuongmatong.vn') },
+  { id: 'm92-lau-hop-coral-7', name: 'Lẩu mang về san hô', kinds: ['meal'], palette: 'coral', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm92-pizza-coral-inkpaper-8', name: 'Pizza giấy dó mực', kinds: ['pizza','tray'], palette: 'inkpaper', font: 'bungee', motif: 'pizza', pattern: 'dots', data: D('PIZZA BIỂN XANH', 'Hải sản tươi · đế giòn', 'Nóng hổi trong 30 phút', 'pizzabienxanh.vn') },
+  { id: 'm92-lau-hop-pastel-9', name: 'Lẩu mang về hồng pastel', kinds: ['meal'], palette: 'pastel', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm92-lau-hop-candy-10', name: 'Lẩu mang về kẹo ngọt', kinds: ['meal'], palette: 'candy', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm92-eat-clean-fresh-11', name: 'Eat clean xanh tươi', kinds: ['meal', 'tray'], palette: 'fresh', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm92-pizza-noir-retro70-12', name: 'Pizza retro 70s', kinds: ['pizza', 'burger', 'meal'], palette: 'retro70', font: 'oswald', motif: 'pizza', pattern: 'line', data: D('BẢO PIZZA', 'Napoli style · Since 2019', 'Nóng giòn trong 30 phút', 'baopizza.vn') },
+  { id: 'm92-pizza-noir-black-red-13', name: 'Pizza đen đỏ', kinds: ['pizza', 'burger', 'meal'], palette: 'black-red', font: 'oswald', motif: 'pizza', pattern: 'line', data: D('BẢO PIZZA', 'Napoli style · Since 2019', 'Nóng giòn trong 30 phút', 'baopizza.vn') },
+  { id: 'm92-ga-ran-socola-matcha-14', name: 'Gà rán xanh matcha', kinds: ['tray','burger','meal'], palette: 'matcha', font: 'oswald', motif: 'chicken', pattern: 'check', data: D('GÀ NƯỚNG MẬT ONG', 'Da giòn · thịt mọng', 'Thơm lừng từng miếng', 'ganuongmatong.vn') },
+  { id: 'm92-pizza-coral-pastel-15', name: 'Pizza hồng pastel', kinds: ['pizza','tray'], palette: 'pastel', font: 'bungee', motif: 'pizza', pattern: 'dots', data: D('PIZZA BIỂN XANH', 'Hải sản tươi · đế giòn', 'Nóng hổi trong 30 phút', 'pizzabienxanh.vn') },
+  { id: 'm92-pizza-noir-kraft-red-16', name: 'Pizza kraft đỏ', kinds: ['pizza', 'burger', 'meal'], palette: 'kraft-red', font: 'oswald', motif: 'pizza', pattern: 'line', data: D('BẢO PIZZA', 'Napoli style · Since 2019', 'Nóng giòn trong 30 phút', 'baopizza.vn') },
+  { id: 'm108-lau-hop-pastel-9-kraft-red-1', name: 'Lẩu mang về kraft đỏ', kinds: ['meal'], palette: 'kraft-red', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm108-pizza-noir-black-red-13-kraft-2', name: 'Pizza kraft nâu', kinds: ['pizza', 'burger', 'meal'], palette: 'kraft', font: 'oswald', motif: 'pizza', pattern: 'line', data: D('BẢO PIZZA', 'Napoli style · Since 2019', 'Nóng giòn trong 30 phút', 'baopizza.vn') },
+  { id: 'm108-eat-clean-fresh-11-cream-brown-3', name: 'Eat clean kem nâu', kinds: ['meal', 'tray'], palette: 'cream-brown', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm108-lau-hop-coral-7-olive-4', name: 'Lẩu mang về ô liu', kinds: ['meal'], palette: 'olive', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm108-ga-ran-socola-matcha-14-crimson-5', name: 'Gà rán đỏ trắng', kinds: ['tray','burger','meal'], palette: 'crimson', font: 'oswald', motif: 'chicken', pattern: 'check', data: D('GÀ NƯỚNG MẬT ONG', 'Da giòn · thịt mọng', 'Thơm lừng từng miếng', 'ganuongmatong.vn') },
+  { id: 'm108-pizza-socola-tileblue-1-inkpaper-6', name: 'Pizza nướng củi giấy dó mực', kinds: ['pizza'], palette: 'inkpaper', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm108-banh-mi-coral-crimson-7', name: 'Bánh mì đỏ trắng', kinds: ['tray','burger'], palette: 'crimson', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Bà Năm', 'Pate nhà làm từ 1990', 'Nóng giòn mỗi sáng', 'fb.com/banhmibanam') },
+  { id: 'm108-smash-burger-matcha-8', name: 'Smash burger xanh matcha', kinds: ['burger', 'tray'], palette: 'matcha', font: 'oswald', motif: 'burger', pattern: 'stripes', data: D('SMASH BURGER Q.3', 'Ép giòn · sốt nhà làm', 'Mở đến 2h sáng', 'smashburger.vn') },
+  { id: 'm108-pizza-coral-pastel-15-choco-9', name: 'Pizza socola', kinds: ['pizza','tray'], palette: 'choco', font: 'bungee', motif: 'pizza', pattern: 'dots', data: D('PIZZA BIỂN XANH', 'Hải sản tươi · đế giòn', 'Nóng hổi trong 30 phút', 'pizzabienxanh.vn') },
+  { id: 'm108-golden-spoon-olive-10', name: 'Nhà hàng ô liu', kinds: ['meal', 'tray', 'burger'], palette: 'olive', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'm108-eat-clean-fresh-11-ocean-11', name: 'Eat clean xanh biển', kinds: ['meal', 'tray'], palette: 'ocean', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm108-pizza-coral-inkpaper-8-lavender-12', name: 'Pizza tím oải hương', kinds: ['pizza','tray'], palette: 'lavender', font: 'bungee', motif: 'pizza', pattern: 'dots', data: D('PIZZA BIỂN XANH', 'Hải sản tươi · đế giòn', 'Nóng hổi trong 30 phút', 'pizzabienxanh.vn') },
+  { id: 'm108-pizza-noir-black-red-13-candy-13', name: 'Pizza kẹo ngọt', kinds: ['pizza', 'burger', 'meal'], palette: 'candy', font: 'oswald', motif: 'pizza', pattern: 'line', data: D('BẢO PIZZA', 'Napoli style · Since 2019', 'Nóng giòn trong 30 phút', 'baopizza.vn') },
+  { id: 'm108-ga-ran-vang-inkpaper-5-lavender-14', name: 'Gà rán tím oải hương', kinds: ['tray', 'burger'], palette: 'lavender', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm108-ga-ran-vang-inkpaper-5-noir-15', name: 'Gà rán đen vàng', kinds: ['tray', 'burger'], palette: 'noir', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm108-lau-hop-noir-16', name: 'Lẩu mang về đen vàng', kinds: ['meal'], palette: 'noir', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm140-smash-burger-matcha-8-lavender-1', name: 'Smash burger tím oải hương', kinds: ['burger', 'tray'], palette: 'lavender', font: 'oswald', motif: 'burger', pattern: 'stripes', data: D('SMASH BURGER Q.3', 'Ép giòn · sốt nhà làm', 'Mở đến 2h sáng', 'smashburger.vn') },
+  { id: 'm140-ga-ran-vang-inkpaper-5-lavender-14-kraft-red-2', name: 'Gà rán kraft đỏ', kinds: ['tray', 'burger'], palette: 'kraft-red', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm140-pizza-coral-pastel-15-crimson-3', name: 'Pizza đỏ trắng', kinds: ['pizza','tray'], palette: 'crimson', font: 'bungee', motif: 'pizza', pattern: 'dots', data: D('PIZZA BIỂN XANH', 'Hải sản tươi · đế giòn', 'Nóng hổi trong 30 phút', 'pizzabienxanh.vn') },
+  { id: 'm140-banh-mi-coral-crimson-7-olive-4', name: 'Bánh mì ô liu', kinds: ['tray','burger'], palette: 'olive', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Bà Năm', 'Pate nhà làm từ 1990', 'Nóng giòn mỗi sáng', 'fb.com/banhmibanam') },
+  { id: 'm140-ga-ran-socola-black-red-6-ocean-5', name: 'Gà rán xanh biển', kinds: ['tray','burger','meal'], palette: 'ocean', font: 'oswald', motif: 'chicken', pattern: 'check', data: D('GÀ NƯỚNG MẬT ONG', 'Da giòn · thịt mọng', 'Thơm lừng từng miếng', 'ganuongmatong.vn') },
+  { id: 'm140-ga-ran-socola-black-red-6-navy-6', name: 'Gà rán navy kem', kinds: ['tray','burger','meal'], palette: 'navy', font: 'oswald', motif: 'chicken', pattern: 'check', data: D('GÀ NƯỚNG MẬT ONG', 'Da giòn · thịt mọng', 'Thơm lừng từng miếng', 'ganuongmatong.vn') },
+  { id: 'm140-ga-ran-vang-inkpaper-5-lavender-14-retro70-7', name: 'Gà rán retro 70s', kinds: ['tray', 'burger'], palette: 'retro70', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm140-ga-ran-vang-inkpaper-5-noir-15-cream-brown-8', name: 'Gà rán kem nâu', kinds: ['tray', 'burger'], palette: 'cream-brown', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm140-pizza-socola-tileblue-1-black-red-9', name: 'Pizza nướng củi đen đỏ', kinds: ['pizza'], palette: 'black-red', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm140-lau-hop-coral-7-olive-4-tileblue-10', name: 'Lẩu mang về gạch bông xanh', kinds: ['meal'], palette: 'tileblue', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm140-lau-hop-noir-16-choco-11', name: 'Lẩu mang về socola', kinds: ['meal'], palette: 'choco', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm140-pizza-mustard-tileblue-4-sunny-12', name: 'Pizza vàng nắng', kinds: ['pizza','tray'], palette: 'sunny', font: 'oswald', motif: 'pizza', pattern: 'stripes', data: D('PIZZA QUỐC BẢO', 'Đế mỏng · phô mai Ý', 'Nóng hổi 30 phút', 'pizzaquocbao.vn') },
+  { id: 'm140-eat-clean-fresh-11-ocean-11-tomato-13', name: 'Eat clean đỏ cà chua', kinds: ['meal', 'tray'], palette: 'tomato', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm140-banh-mi-coral-crimson-7-matcha-14', name: 'Bánh mì xanh matcha', kinds: ['tray','burger'], palette: 'matcha', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Bà Năm', 'Pate nhà làm từ 1990', 'Nóng giòn mỗi sáng', 'fb.com/banhmibanam') },
+  { id: 'm140-ga-ran-vang-inkpaper-5-lavender-14-fresh-15', name: 'Gà rán xanh tươi', kinds: ['tray', 'burger'], palette: 'fresh', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm140-pizza-noir-black-red-13-kraft-2-matcha-16', name: 'Pizza xanh matcha', kinds: ['pizza', 'burger', 'meal'], palette: 'matcha', font: 'oswald', motif: 'pizza', pattern: 'line', data: D('BẢO PIZZA', 'Napoli style · Since 2019', 'Nóng giòn trong 30 phút', 'baopizza.vn') },
+  { id: 'm156-lau-hop-noir-16-choco-11-matcha-1', name: 'Lẩu mang về xanh matcha', kinds: ['meal'], palette: 'matcha', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm156-smash-burger-matcha-8-tomato-2', name: 'Smash burger đỏ cà chua', kinds: ['burger', 'tray'], palette: 'tomato', font: 'oswald', motif: 'burger', pattern: 'stripes', data: D('SMASH BURGER Q.3', 'Ép giòn · sốt nhà làm', 'Mở đến 2h sáng', 'smashburger.vn') },
+  { id: 'm156-eat-clean-fresh-11-ocean-11-tileblue-3', name: 'Eat clean gạch bông xanh', kinds: ['meal', 'tray'], palette: 'tileblue', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm156-pizza-socola-tileblue-1-black-red-9-ocean-4', name: 'Pizza nướng củi xanh biển', kinds: ['pizza'], palette: 'ocean', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm156-golden-spoon-olive-10-mustard-5', name: 'Nhà hàng vàng mù tạt', kinds: ['meal', 'tray', 'burger'], palette: 'mustard', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'm156-eat-clean-fresh-11-ocean-11-tomato-13-black-red-6', name: 'Eat clean đen đỏ', kinds: ['meal', 'tray'], palette: 'black-red', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm156-pizza-mustard-tileblue-4-sunny-12-cream-brown-7', name: 'Pizza kem nâu', kinds: ['pizza','tray'], palette: 'cream-brown', font: 'oswald', motif: 'pizza', pattern: 'stripes', data: D('PIZZA QUỐC BẢO', 'Đế mỏng · phô mai Ý', 'Nóng hổi 30 phút', 'pizzaquocbao.vn') },
+  { id: 'm156-ga-ran-socola-black-red-6-navy-6-olive-8', name: 'Gà rán ô liu', kinds: ['tray','burger','meal'], palette: 'olive', font: 'oswald', motif: 'chicken', pattern: 'check', data: D('GÀ NƯỚNG MẬT ONG', 'Da giòn · thịt mọng', 'Thơm lừng từng miếng', 'ganuongmatong.vn') },
+  { id: 'm156-lau-hop-pastel-9-kraft-red-1-tomato-9', name: 'Lẩu mang về đỏ cà chua', kinds: ['meal'], palette: 'tomato', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm156-smash-burger-matcha-8-lavender-1-retro-10', name: 'Smash burger retro cam', kinds: ['burger', 'tray'], palette: 'retro', font: 'oswald', motif: 'burger', pattern: 'stripes', data: D('SMASH BURGER Q.3', 'Ép giòn · sốt nhà làm', 'Mở đến 2h sáng', 'smashburger.vn') },
+  { id: 'm156-lau-hop-coral-7-olive-4-tileblue-10-navy-11', name: 'Lẩu mang về navy kem', kinds: ['meal'], palette: 'navy', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm156-ga-ran-socola-black-red-6-ocean-5-tileblue-12', name: 'Gà rán gạch bông xanh', kinds: ['tray','burger','meal'], palette: 'tileblue', font: 'oswald', motif: 'chicken', pattern: 'check', data: D('GÀ NƯỚNG MẬT ONG', 'Da giòn · thịt mọng', 'Thơm lừng từng miếng', 'ganuongmatong.vn') },
+  { id: 'm156-banh-mi-coral-crimson-7-matcha-14-mustard-13', name: 'Bánh mì vàng mù tạt', kinds: ['tray','burger'], palette: 'mustard', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Bà Năm', 'Pate nhà làm từ 1990', 'Nóng giòn mỗi sáng', 'fb.com/banhmibanam') },
+  { id: 'm156-ga-ran-vang-inkpaper-5-lavender-14-fresh-15-pastel-14', name: 'Gà rán hồng pastel', kinds: ['tray', 'burger'], palette: 'pastel', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm156-lau-hop-noir-16-choco-11-sunny-15', name: 'Lẩu mang về vàng nắng', kinds: ['meal'], palette: 'sunny', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm156-lau-hop-pastel-9-kraft-red-1-mustard-16', name: 'Lẩu mang về vàng mù tạt', kinds: ['meal'], palette: 'mustard', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm172-pizza-socola-kraft-red-1', name: 'Pizza nướng củi kraft đỏ', kinds: ['pizza'], palette: 'kraft-red', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm172-pizza-socola-tileblue-1-black-red-9-cream-brown-2', name: 'Pizza nướng củi kem nâu', kinds: ['pizza'], palette: 'cream-brown', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm172-eat-clean-mustard-3', name: 'Eat clean vàng mù tạt', kinds: ['meal', 'tray'], palette: 'mustard', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm172-banh-mi-coral-crimson-7-olive-4-tileblue-4', name: 'Bánh mì gạch bông xanh', kinds: ['tray','burger'], palette: 'tileblue', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Bà Năm', 'Pate nhà làm từ 1990', 'Nóng giòn mỗi sáng', 'fb.com/banhmibanam') },
+  { id: 'm172-smash-burger-matcha-8-lavender-1-mustard-5', name: 'Smash burger vàng mù tạt', kinds: ['burger', 'tray'], palette: 'mustard', font: 'oswald', motif: 'burger', pattern: 'stripes', data: D('SMASH BURGER Q.3', 'Ép giòn · sốt nhà làm', 'Mở đến 2h sáng', 'smashburger.vn') },
+  { id: 'm172-banh-mi-coral-crimson-7-black-red-6', name: 'Bánh mì đen đỏ', kinds: ['tray','burger'], palette: 'black-red', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Bà Năm', 'Pate nhà làm từ 1990', 'Nóng giòn mỗi sáng', 'fb.com/banhmibanam') },
+  { id: 'm172-pizza-coral-olive-7', name: 'Pizza ô liu', kinds: ['pizza','tray'], palette: 'olive', font: 'bungee', motif: 'pizza', pattern: 'dots', data: D('PIZZA BIỂN XANH', 'Hải sản tươi · đế giòn', 'Nóng hổi trong 30 phút', 'pizzabienxanh.vn') },
+  { id: 'm172-smash-burger-matcha-8-lavender-1-retro-10-candy-8', name: 'Smash burger kẹo ngọt', kinds: ['burger', 'tray'], palette: 'candy', font: 'oswald', motif: 'burger', pattern: 'stripes', data: D('SMASH BURGER Q.3', 'Ép giòn · sốt nhà làm', 'Mở đến 2h sáng', 'smashburger.vn') },
+  { id: 'm172-ga-ran-vang-inkpaper-5-lavender-14-fresh-15-kraft-9', name: 'Gà rán kraft nâu', kinds: ['tray', 'burger'], palette: 'kraft', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm172-pizza-socola-tileblue-1-black-red-9-ocean-4-matcha-10', name: 'Pizza nướng củi xanh matcha', kinds: ['pizza'], palette: 'matcha', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm172-pizza-socola-tileblue-1-black-red-9-noir-11', name: 'Pizza nướng củi đen vàng', kinds: ['pizza'], palette: 'noir', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm172-golden-spoon-olive-10-black-red-12', name: 'Nhà hàng đen đỏ', kinds: ['meal', 'tray', 'burger'], palette: 'black-red', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'm172-banh-mi-coral-crimson-7-matcha-14-fresh-13', name: 'Bánh mì xanh tươi', kinds: ['tray','burger'], palette: 'fresh', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Bà Năm', 'Pate nhà làm từ 1990', 'Nóng giòn mỗi sáng', 'fb.com/banhmibanam') },
+  { id: 'm172-ga-ran-vang-inkpaper-5-lavender-14-kraft-red-2-coral-14', name: 'Gà rán san hô', kinds: ['tray', 'burger'], palette: 'coral', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm172-eat-clean-fresh-11-ocean-11-tomato-13-black-red-6-candy-15', name: 'Eat clean kẹo ngọt', kinds: ['meal', 'tray'], palette: 'candy', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm172-banh-mi-coral-lavender-16', name: 'Bánh mì tím oải hương', kinds: ['tray','burger'], palette: 'lavender', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Bà Năm', 'Pate nhà làm từ 1990', 'Nóng giòn mỗi sáng', 'fb.com/banhmibanam') },
+  { id: 'm189-ga-ran-vang-inkpaper-5-lavender-14-retro70-7-tomato-1', name: 'Gà rán đỏ cà chua', kinds: ['tray', 'burger'], palette: 'tomato', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm189-golden-spoon-olive-10-black-red-12-sunny-2', name: 'Nhà hàng vàng nắng', kinds: ['meal', 'tray', 'burger'], palette: 'sunny', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'm189-pizza-socola-tileblue-1-black-red-9-cream-brown-2-retro70-3', name: 'Pizza nướng củi retro 70s', kinds: ['pizza'], palette: 'retro70', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm189-smash-burger-matcha-8-lavender-1-retro-10-noir-4', name: 'Smash burger đen vàng', kinds: ['burger', 'tray'], palette: 'noir', font: 'oswald', motif: 'burger', pattern: 'stripes', data: D('SMASH BURGER Q.3', 'Ép giòn · sốt nhà làm', 'Mở đến 2h sáng', 'smashburger.vn') },
+  { id: 'm189-pizza-mustard-tileblue-4-sunny-12-cream-brown-7-fresh-5', name: 'Pizza xanh tươi', kinds: ['pizza','tray'], palette: 'fresh', font: 'oswald', motif: 'pizza', pattern: 'stripes', data: D('PIZZA QUỐC BẢO', 'Đế mỏng · phô mai Ý', 'Nóng hổi 30 phút', 'pizzaquocbao.vn') },
+  { id: 'm189-eat-clean-fresh-11-kraft-red-6', name: 'Eat clean kraft đỏ', kinds: ['meal', 'tray'], palette: 'kraft-red', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm189-pizza-socola-tileblue-1-black-red-9-ocean-4-olive-7', name: 'Pizza nướng củi ô liu', kinds: ['pizza'], palette: 'olive', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm189-golden-spoon-olive-10-black-red-12-choco-8', name: 'Nhà hàng socola', kinds: ['meal', 'tray', 'burger'], palette: 'choco', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'm189-pizza-socola-tileblue-1-black-red-9-cream-brown-2-pastel-9', name: 'Pizza nướng củi hồng pastel', kinds: ['pizza'], palette: 'pastel', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm189-golden-spoon-olive-10-matcha-10', name: 'Nhà hàng xanh matcha', kinds: ['meal', 'tray', 'burger'], palette: 'matcha', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'm189-golden-spoon-olive-10-black-red-12-navy-11', name: 'Nhà hàng navy kem', kinds: ['meal', 'tray', 'burger'], palette: 'navy', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'm189-pizza-socola-tileblue-1-black-red-9-ocean-4-matcha-10-lavender-12', name: 'Pizza nướng củi tím oải hương', kinds: ['pizza'], palette: 'lavender', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm189-golden-spoon-olive-10-inkpaper-13', name: 'Nhà hàng giấy dó mực', kinds: ['meal', 'tray', 'burger'], palette: 'inkpaper', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'm189-ga-ran-vang-inkpaper-5-lavender-14-retro70-7-mustard-14', name: 'Gà rán vàng mù tạt', kinds: ['tray', 'burger'], palette: 'mustard', font: 'bvp', motif: 'chicken', pattern: 'dots', data: D('GÀ RÁN XÓM', 'Giòn tan · sốt mắm tỏi', 'Gà nóng giòn — giao tận nơi', 'garanxom.vn') },
+  { id: 'm189-pizza-socola-tileblue-1-black-red-9-ocean-4-matcha-10-fresh-15', name: 'Pizza nướng củi xanh tươi', kinds: ['pizza'], palette: 'fresh', font: 'playfair', motif: 'pizza', pattern: 'none', data: D('Pizza Lò Củi', 'Nướng củi 400°C', 'Thơm mùi khói', 'pizzalocui.vn') },
+  { id: 'm189-golden-spoon-ocean-16', name: 'Nhà hàng xanh biển', kinds: ['meal', 'tray', 'burger'], palette: 'ocean', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'm189-eat-clean-fresh-11-ocean-11-tomato-13-black-red-6-candy-15-lavender-17', name: 'Eat clean tím oải hương', kinds: ['meal', 'tray'], palette: 'lavender', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm189-banh-mi-coral-crimson-7-olive-4-tileblue-4-inkpaper-18', name: 'Bánh mì giấy dó mực', kinds: ['tray','burger'], palette: 'inkpaper', font: 'lobster', motif: 'banhmi', pattern: 'stripes', data: D('Bánh Mì Bà Năm', 'Pate nhà làm từ 1990', 'Nóng giòn mỗi sáng', 'fb.com/banhmibanam') },
+  { id: 'm189-smash-burger-matcha-8-lavender-1-retro-10-ocean-19', name: 'Smash burger xanh biển', kinds: ['burger', 'tray'], palette: 'ocean', font: 'oswald', motif: 'burger', pattern: 'stripes', data: D('SMASH BURGER Q.3', 'Ép giòn · sốt nhà làm', 'Mở đến 2h sáng', 'smashburger.vn') },
+  { id: 'm189-lau-hop-noir-16-choco-11-sunny-15-retro70-20', name: 'Lẩu mang về retro 70s', kinds: ['meal'], palette: 'retro70', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm189-golden-spoon-olive-10-black-red-12-retro70-21', name: 'Nhà hàng retro 70s', kinds: ['meal', 'tray', 'burger'], palette: 'retro70', font: 'playfair', motif: 'cutlery', pattern: 'none', data: D('THE GOLDEN SPOON', 'Fine dining · take away', 'Cảm ơn quý khách đã tin chọn', 'goldenspoon.vn') },
+  { id: 'm189-lau-hop-coral-7-olive-4-tileblue-10-navy-11-cream-brown-22', name: 'Lẩu mang về kem nâu', kinds: ['meal'], palette: 'cream-brown', font: 'oswald', motif: 'bowl', pattern: 'line', data: D('LẨU NHÀ QUỐC BẢO', 'Lẩu mang về · đủ topping', 'Nóng sôi tận nhà', 'launhaquocbao.vn') },
+  { id: 'm189-eat-clean-fresh-11-cream-brown-3-retro-23', name: 'Eat clean retro cam', kinds: ['meal', 'tray'], palette: 'retro', font: 'montserrat', motif: 'salad', pattern: 'dots', data: D('EAT CLEAN BẢO AN', 'Ít dầu · ít đường · đủ chất', 'Ăn lành — sống khoẻ', 'eatcleanbaoan.vn') },
+  { id: 'm189-smash-burger-matcha-8-retro70-24', name: 'Smash burger retro 70s', kinds: ['burger', 'tray'], palette: 'retro70', font: 'oswald', motif: 'burger', pattern: 'stripes', data: D('SMASH BURGER Q.3', 'Ép giòn · sốt nhà làm', 'Mở đến 2h sáng', 'smashburger.vn') },
+  { id: 'm202-burger-choco-fresh', name: 'Burger · xanh tươi', kinds: ['burger','tray'], palette: 'fresh', font: 'bungee', motif: 'burger', pattern: 'retro', data: {'brand':'BURGER NHÀ LÀM','tagline':'Bò xay tay · bánh nướng tại chỗ','note':'Cắn là mê','hotline':'0909 123 456','website':'burgernhalam.vn'} },
+  { id: 'm202-banh-ngot-tim-black-red', name: 'Bánh ngọt · đen đỏ', kinds: ['tray','burger'], palette: 'black-red', font: 'baloo', motif: 'cutlery', pattern: 'dots', data: {'brand':'Tiệm Bánh Mây Tím','tagline':'Bánh nướng mỗi sáng','note':'Ngọt ngào trao tay','hotline':'0909 123 456','website':'banhmaytim.vn'} },
+  { id: 'm202-eat-clean-fresh-11-cream-brown-choco', name: 'Eat clean · socola', kinds: ['meal','tray'], palette: 'choco', font: 'montserrat', motif: 'salad', pattern: 'dots', data: {'brand':'EAT CLEAN BẢO AN','tagline':'Ít dầu · ít đường · đủ chất','note':'Ăn lành — sống khoẻ','hotline':'0909 123 456','website':'eatcleanbaoan.vn'} },
+  { id: 'm202-st-retro-meal-fresh', name: 'Retro · xanh tươi', kinds: ['meal','tray','burger'], palette: 'fresh', font: 'bungee', motif: 'cutlery', pattern: 'retro', data: {'brand':'CƠM HỘP 1975','tagline':'Cơm văn phòng · giao nhanh','note':'Ngon như ngày xưa','hotline':'0909 123 456','website':'comhop1975.vn'} },
+  { id: 'm202-ga-ran-socola-kraft-red', name: 'Gà rán socola · kraft đỏ', kinds: ['tray','burger','meal'], palette: 'kraft-red', font: 'oswald', motif: 'chicken', pattern: 'check', data: {'brand':'GÀ NƯỚNG MẬT ONG','tagline':'Da giòn · thịt mọng','note':'Thơm lừng từng miếng','hotline':'0909 123 456','website':'ganuongmatong.vn'} },
+  { id: 'm202-ga-ran-vang-inkpaper-5-lavende-olive', name: 'Gà rán · ô liu', kinds: ['tray','burger'], palette: 'olive', font: 'bvp', motif: 'chicken', pattern: 'dots', data: {'brand':'GÀ RÁN XÓM','tagline':'Giòn tan · sốt mắm tỏi','note':'Gà nóng giòn — giao tận nơi','hotline':'0909 123 456','website':'garanxom.vn'} },
+  { id: 'm202-st-retro-pizza-candy', name: 'Retro · kẹo ngọt', kinds: ['pizza','tray'], palette: 'candy', font: 'bungee', motif: 'pizza', pattern: 'retro', data: {'brand':'PIZZA 70S','tagline':'Đế dày · phô mai kéo sợi','note':'Groovy & nóng hổi','hotline':'0909 123 456','website':'pizza70s.vn'} },
+  { id: 'm202-st-retro-pizza-coral', name: 'Retro · san hô', kinds: ['pizza','tray'], palette: 'coral', font: 'bungee', motif: 'pizza', pattern: 'retro', data: {'brand':'PIZZA 70S','tagline':'Đế dày · phô mai kéo sợi','note':'Groovy & nóng hổi','hotline':'0909 123 456','website':'pizza70s.vn'} },
+  { id: 'm202-pizza-mustard-candy', name: 'Pizza · kẹo ngọt', kinds: ['pizza','tray'], palette: 'candy', font: 'oswald', motif: 'pizza', pattern: 'stripes', data: {'brand':'PIZZA QUỐC BẢO','tagline':'Đế mỏng · phô mai Ý','note':'Nóng hổi 30 phút','hotline':'0909 123 456','website':'pizzaquocbao.vn'} },
+  { id: 'm202-ga-ran-socola-matcha-14-noir', name: 'Gà rán · đen vàng', kinds: ['tray','burger','meal'], palette: 'noir', font: 'oswald', motif: 'chicken', pattern: 'check', data: {'brand':'GÀ NƯỚNG MẬT ONG','tagline':'Da giòn · thịt mọng','note':'Thơm lừng từng miếng','hotline':'0909 123 456','website':'ganuongmatong.vn'} },
+  { id: 'm202-smash-burger-matcha-8-lavender-navy', name: 'Smash burger · navy kem', kinds: ['burger','tray'], palette: 'navy', font: 'oswald', motif: 'burger', pattern: 'stripes', data: {'brand':'SMASH BURGER Q.3','tagline':'Ép giòn · sốt nhà làm','note':'Mở đến 2h sáng','hotline':'0909 123 456','website':'smashburger.vn'} },
+  { id: 'm202-ga-ran-vang-inkpaper-5-noir-15-ocean', name: 'Gà rán · xanh biển', kinds: ['tray','burger'], palette: 'ocean', font: 'bvp', motif: 'chicken', pattern: 'dots', data: {'brand':'GÀ RÁN XÓM','tagline':'Giòn tan · sốt mắm tỏi','note':'Gà nóng giòn — giao tận nơi','hotline':'0909 123 456','website':'garanxom.vn'} },
+  { id: 'm202-poke-retro70', name: 'Poke bowl biển · retro 70s', kinds: ['meal','pizza'], palette: 'retro70', font: 'bvp', motif: 'bowl', pattern: 'stripes', data: {'brand':'Poke Biển Xanh','tagline':'Cá hồi · cơm trộn Hawaii','note':'Tươi mát mỗi ngày','hotline':'0909 123 456','website':'pokebienxanh.vn'} },
+  { id: 'm202-golden-spoon-olive-10-black-re-candy', name: 'Nhà hàng socola · kẹo ngọt', kinds: ['meal','tray','burger'], palette: 'candy', font: 'playfair', motif: 'cutlery', pattern: 'none', data: {'brand':'THE GOLDEN SPOON','tagline':'Fine dining · take away','note':'Cảm ơn quý khách đã tin chọn','hotline':'0909 123 456','website':'goldenspoon.vn'} },
+  { id: 'm202-golden-spoon-olive-10-black-re-kraft', name: 'Nhà hàng · kraft nâu', kinds: ['meal','tray','burger'], palette: 'kraft', font: 'playfair', motif: 'cutlery', pattern: 'none', data: {'brand':'THE GOLDEN SPOON','tagline':'Fine dining · take away','note':'Cảm ơn quý khách đã tin chọn','hotline':'0909 123 456','website':'goldenspoon.vn'} },
+  { id: 'm202-smash-burger-matcha-8-lavender-coral', name: 'Smash burger · san hô', kinds: ['burger','tray'], palette: 'coral', font: 'oswald', motif: 'burger', pattern: 'stripes', data: {'brand':'SMASH BURGER Q.3','tagline':'Ép giòn · sốt nhà làm','note':'Mở đến 2h sáng','hotline':'0909 123 456','website':'smashburger.vn'} },
+  { id: 'm202-ga-ran-socola-matcha-14-crimso-kraft', name: 'Gà rán · kraft nâu', kinds: ['tray','burger','meal'], palette: 'kraft', font: 'oswald', motif: 'chicken', pattern: 'check', data: {'brand':'GÀ NƯỚNG MẬT ONG','tagline':'Da giòn · thịt mọng','note':'Thơm lừng từng miếng','hotline':'0909 123 456','website':'ganuongmatong.vn'} },
+  { id: 'm202-pizza-socola-kraft-red-1-mustard', name: 'Pizza nướng củi kraft · vàng mù tạt', kinds: ['pizza'], palette: 'mustard', font: 'playfair', motif: 'pizza', pattern: 'none', data: {'brand':'Pizza Lò Củi','tagline':'Nướng củi 400°C','note':'Thơm mùi khói','hotline':'0909 123 456','website':'pizzalocui.vn'} },
+  { id: 'm202-pizza-retro-candy', name: 'Pizza · kẹo ngọt', kinds: ['pizza','tray'], palette: 'candy', font: 'baloo', motif: 'pizza', pattern: 'dots', data: {'brand':'Pizza Phố Cổ','tagline':'Đế dày · phô mai kéo sợi','note':'Ngon nóng hổi — giao tận nơi','hotline':'0909 123 456','website':'pizzaphoco.vn'} },
+  { id: 'm202-pizza-mustard-tileblue-4-lavender', name: 'Pizza gạch bông · tím oải hương', kinds: ['pizza','tray'], palette: 'lavender', font: 'oswald', motif: 'pizza', pattern: 'stripes', data: {'brand':'PIZZA QUỐC BẢO','tagline':'Đế mỏng · phô mai Ý','note':'Nóng hổi 30 phút','hotline':'0909 123 456','website':'pizzaquocbao.vn'} },
+  { id: 'm202-ga-ran-vang-inkpaper-5-lavende-tileblue', name: 'Gà rán · gạch bông xanh', kinds: ['tray','burger'], palette: 'tileblue', font: 'bvp', motif: 'chicken', pattern: 'dots', data: {'brand':'GÀ RÁN XÓM','tagline':'Giòn tan · sốt mắm tỏi','note':'Gà nóng giòn — giao tận nơi','hotline':'0909 123 456','website':'garanxom.vn'} },
+  { id: 'm202-banh-mi-heo-quay-matcha', name: 'Bánh mì heo quay · xanh matcha', kinds: ['tray','burger'], palette: 'matcha', font: 'lobster', motif: 'banhmi', pattern: 'dots', data: {'brand':'Bánh Mì Heo Quay Bảo Ngọc','tagline':'Da giòn · nước sốt nhà làm','note':'Giòn rụm mỗi ngày','hotline':'0909 123 456','website':'fb.com/banhmibaongoc'} },
+  { id: 'm202-matcha-house-fresh', name: 'Matcha · xanh tươi', kinds: ['tray','meal'], palette: 'fresh', font: 'baloo', motif: 'boba', pattern: 'check', data: {'brand':'Matcha House','tagline':'Trà xanh Uji · bánh ngọt','note':'Thơm ngon từng ngụm','hotline':'0909 123 456','website':'matchahouse.vn'} },
+  { id: 'm202-st-retro-banhmi-lavender', name: 'Retro · tím oải hương', kinds: ['tray','burger','meal'], palette: 'lavender', font: 'bungee', motif: 'banhmi', pattern: 'retro', data: {'brand':'BÁNH MÌ 1975','tagline':'Pate gan · chả lụa','note':'Giòn rụm như ngày xưa','hotline':'0909 123 456','website':'banhmi1975.vn'} },
+);
 export const fbLook = (id: string) => FB_LOOKS.find((l) => l.id === id) || FB_LOOKS[0];
 export const fbLooksFor = (k: FbKind) => FB_LOOKS.filter((l) => l.kinds.includes(k)).sort((a, b) => a.kinds.indexOf(k) - b.kinds.indexOf(k));
 
@@ -269,6 +487,36 @@ function pattern(p: Pattern, w: number, h: number, pal: FbPalette, band: number,
     const g = Math.max(6, Math.min(w, h) * 0.07), r = g * 0.16; let d = '';
     for (let y = g / 2, row = 0; y < h; y += g * 0.87, row++) for (let x = (row % 2 ? g / 2 : 0) + g / 4; x < w; x += g) d += circ(x, y, r);
     it.push({ t: 'p', d, fill: pal.accent, op: 0.16 });
+  } else if (p === 'tile') {
+    // dải gạch bông: ô vuông khoét thoi + chấm vàng
+    const t = band * 0.82, n = Math.max(3, Math.round(w / (band * 1.0))), gap = (w - n * t) / n; let d = '', dd = '';
+    const row = (y: number) => { for (let i = 0; i < n; i++) { const x = gap / 2 + i * (t + gap), m2 = t / 2; d += rect(x, y, t, t) + `M${r2(x + m2)} ${r2(y + t * 0.14)}L${r2(x + t * 0.86)} ${r2(y + m2)}L${r2(x + m2)} ${r2(y + t * 0.86)}L${r2(x + t * 0.14)} ${r2(y + m2)}Z`; dd += circ(x + m2, y + m2, t * 0.13); } };
+    if (sides !== 'b') row(band * 0.09);
+    row(h - band * 0.91);
+    it.push({ t: 'p', d, fill: pal.accent, eo: true });
+    it.push({ t: 'p', d: dd, fill: pal.accent2 });
+  } else if (p === 'retro') {
+    // 3 sọc ngang 70s trên & dưới
+    const sw = band * 0.24, cols = [pal.accent, pal.accent2, pal.ink];
+    cols.forEach((col, i) => {
+      let d = '';
+      if (sides !== 'b') d += rect(0, band * 0.08 + i * sw * 1.25, w, sw);
+      d += rect(0, h - band * 0.08 - (i + 1) * sw * 1.25 + sw * 0.25, w, sw);
+      it.push({ t: 'p', d, fill: col });
+    });
+  } else if (p === 'cute') {
+    // mép vỏ sò + tim nhỏ ở góc
+    const r = band * 0.3, n = Math.max(4, Math.floor(w / (r * 2))), rr = w / n / 2; let d = '';
+    const sc = (y: number, up: boolean) => { d += `M0 ${r2(y)}`; for (let i = 0; i < n; i++) d += `a${r2(rr)} ${r2(rr)} 0 0 ${up ? 1 : 0} ${r2(rr * 2)} 0`; };
+    if (sides !== 'b') sc(band * 0.55, false);
+    sc(h - band * 0.55, true);
+    it.push({ t: 'p', d, stroke: pal.accent, sw: band * 0.09 });
+    if (sides === 'all') {
+      const hs = band * 0.95;
+      const heart = (x: number, y: number, s2: number) => `M${r2(x)} ${r2(y + s2 * 0.35)}C${r2(x - s2 * 0.9)} ${r2(y - s2 * 0.2)} ${r2(x - s2 * 0.45)} ${r2(y - s2 * 0.85)} ${r2(x)} ${r2(y - s2 * 0.35)}C${r2(x + s2 * 0.45)} ${r2(y - s2 * 0.85)} ${r2(x + s2 * 0.9)} ${r2(y - s2 * 0.2)} ${r2(x)} ${r2(y + s2 * 0.35)}Z`;
+      it.push({ t: 'p', d: heart(band * 1.2, band * 1.9, hs) + heart(w - band * 1.2, h - band * 1.9, hs), fill: pal.accent });
+      it.push({ t: 'p', d: heart(w - band * 1.3, band * 1.9, hs * 0.8) + heart(band * 1.3, h - band * 1.9, hs * 0.8), fill: pal.accent2 });
+    }
   } else if (p === 'line') {
     const i1 = band * 0.45, i2 = band * 0.75;
     if (sides === 'all') {
@@ -291,6 +539,14 @@ function badge(cx: number, cy: number, r: number, c: Ctx): Item[] {
       { t: 'p', d: circ(cx, cy, r), fill: '#FFFFFF' },
       { t: 'p', d: circ(cx, cy, r * 0.97), stroke: pal.accent, sw: r * 0.06 },
       { t: 'img', href: c.logo, x: cx - r * 0.84, y: cy - r * 0.84, w: r * 1.68, h: r * 1.68, circle: true },
+    ];
+  }
+  if (c.look.pattern === 'enso') {
+    const a0 = -1.2, a1 = a0 + Math.PI * 1.74, P = (a: number) => `${r2(cx + r * 0.92 * Math.cos(a))} ${r2(cy + r * 0.92 * Math.sin(a))}`, q = r * 0.32;
+    return [
+      { t: 'p', d: `M${P(a0)}A${r2(r * 0.92)} ${r2(r * 0.92)} 0 1 1 ${P(a1)}`, stroke: pal.ink, sw: r * 0.13 },
+      ...icon(c.look.motif, cx, cy, r * 0.95, pal.ink, pal.bg),
+      { t: 'p', d: rect(cx + r * 0.6, cy + r * 0.5, q, q), fill: pal.accent },
     ];
   }
   return [
@@ -321,7 +577,7 @@ export function heroArt(w: number, h: number, c: Ctx): Art {
   const m = Math.min(w, h), it: Item[] = [];
   const band = m * 0.075;
   it.push(...pattern(look.pattern, w, h, pal, band, 'all'));
-  const inset = look.pattern === 'check' || look.pattern === 'stripes' ? band : look.pattern === 'line' ? band * 0.8 : m * 0.04;
+  const inset = look.pattern === 'check' || look.pattern === 'stripes' || look.pattern === 'tile' || look.pattern === 'retro' ? band : look.pattern === 'cute' ? band * 0.9 : look.pattern === 'line' ? band * 0.8 : m * 0.04;
   const wide = w / h > 1.3;
   const sizeB = font.family === 'Lobster' || font.family === 'Playfair Display' ? 0.13 : 0.115;
   if (!wide) {
@@ -374,9 +630,9 @@ export function bandArt(w: number, h: number, c: Ctx, top = 0): Art {
   const { pal, font, data, look } = c;
   const it: Item[] = [];
   const band = h * 0.16;
-  const pat: Pattern = look.pattern === 'dots' ? 'none' : look.pattern;
+  const pat: Pattern = look.pattern === 'dots' || look.pattern === 'enso' ? 'none' : look.pattern;
   it.push(...pattern(pat, w, h, pal, band, 'b'));
-  const usable = h - (pat === 'check' || pat === 'stripes' ? band : 0) - top;
+  const usable = h - (pat === 'check' || pat === 'stripes' || pat === 'tile' || pat === 'retro' || pat === 'cute' ? band : 0) - top;
   const cy = top + usable / 2;
   if (w / h >= 3.2) {
     const r = usable * 0.3;
@@ -412,9 +668,9 @@ export function sideArt(w: number, h: number, c: Ctx): Art {
   const it: Item[] = [];
   const m = Math.min(w, h);
   const band = m * 0.16;
-  const pat: Pattern = look.pattern === 'dots' ? 'dots' : look.pattern === 'line' ? 'line' : look.pattern;
+  const pat: Pattern = look.pattern === 'enso' ? 'none' : look.pattern;
   it.push(...pattern(pat, w, h, pal, band, 'b'));
-  const usable = h - (pat === 'check' || pat === 'stripes' ? band : 0);
+  const usable = h - (pat === 'check' || pat === 'stripes' || pat === 'tile' || pat === 'retro' || pat === 'cute' ? band : 0);
   const iconS = usable * 0.42;
   const tall = h > w * 0.75;
   if (tall) {
@@ -439,9 +695,9 @@ export function backArt(w: number, h: number, c: Ctx): Art {
   const { pal, data, look } = c;
   const it: Item[] = [];
   const band = h * 0.16;
-  const pat: Pattern = look.pattern === 'dots' ? 'none' : look.pattern;
+  const pat: Pattern = look.pattern === 'dots' || look.pattern === 'enso' ? 'none' : look.pattern;
   it.push(...pattern(pat, w, h, pal, band, 'b'));
-  const usable = h - (pat === 'check' || pat === 'stripes' ? band : 0);
+  const usable = h - (pat === 'check' || pat === 'stripes' || pat === 'tile' || pat === 'retro' || pat === 'cute' ? band : 0);
   it.push(...T(data.note || data.tagline, w / 2, usable * 0.5, usable * 0.26, w * 0.82, SCRIPT, 700, pal.accent2 === pal.ink ? pal.accent : pal.accent2));
   it.push(...T([data.website, data.hotline].filter(Boolean).join('  ·  '), w / 2, usable * 0.8, usable * 0.13, w * 0.82, BODY, 600, pal.ink, { op: 0.8 }));
   return { w, h, bg: bgOf(pal), items: it };

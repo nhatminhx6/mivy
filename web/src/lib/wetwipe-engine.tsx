@@ -37,6 +37,14 @@ export const WW_PALETTES: WWPalette[] = [
   { id: 'rose', name: 'Hồng cưới', c1: '#A8325E', c2: '#C9A0AE', bg: '#FFF1F4' },
   { id: 'coffee', name: 'Nâu cà phê', c1: '#4A2C1A', c2: '#A8733F', bg: '#F7EEE3' },
   { id: 'purple', name: 'Tím', c1: '#4B2A7B', c2: '#A77CC4', bg: '#F5EFFB' },
+  { id: 'sumi', name: 'Mực tàu son', c1: '#1E1A17', c2: '#A8262B', bg: '#F3EBDA' },
+  { id: 'tile', name: 'Gạch bông lam', c1: '#1F4E79', c2: '#D9A441', bg: '#F4EEE0' },
+  { id: 'retro', name: 'Retro 70s', c1: '#3A2418', c2: '#E8603C', bg: '#F3E6CF' },
+  { id: 'candy', name: 'Kẹo hồng', c1: '#5B2340', c2: '#E2557A', bg: '#FDE7EE' },
+  { id: 'mint', name: 'Bạc hà', c1: '#17634F', c2: '#3FB28C', bg: '#E6F6EF' },
+  { id: 'mustard', name: 'Mù tạt', c1: '#5A3A08', c2: '#D9A21C', bg: '#FFF5D9' },
+  { id: 'ocean', name: 'Biển sâu', c1: '#0E3B5C', c2: '#E2A63B', bg: '#EAF2F8' },
+  { id: 'terra', name: 'Đất nung', c1: '#7A2E16', c2: '#D9824A', bg: '#FBEDE3' },
 ];
 export const wwPalette = (id: string) => WW_PALETTES.find((p) => p.id === id) || WW_PALETTES[0];
 
@@ -55,12 +63,14 @@ export const WW_FONTS: WWFont[] = [
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const wwFont = (id: string) => WW_FONTS.find((f) => f.id === id) || WW_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = { fam: 'Dancing Script', wt: 700 };
 
-export const WW_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Lobster&family=Dancing+Script:wght@700&display=swap');`;
+export const WW_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Lobster&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useWWFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -84,11 +94,13 @@ export function useWWFonts(): boolean {
 }
 
 // ---------- bố cục, icon, hương ----------
-export type WWLayout = 'center' | 'band' | 'badge' | 'pattern' | 'frame' | 'bold';
+export type WWLayout = 'center' | 'band' | 'badge' | 'pattern' | 'frame' | 'bold' | 'enso' | 'tile' | 'retro' | 'cute';
 export const WW_LAYOUTS: { id: WWLayout; name: string }[] = [
   { id: 'center', name: 'Giữa cân đối' }, { id: 'band', name: 'Dải màu' }, { id: 'badge', name: 'Huy hiệu trái' },
   { id: 'pattern', name: 'Hoạ tiết lặp' }, { id: 'frame', name: 'Khung cổ điển' }, { id: 'bold', name: 'Chữ to' },
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
+export const WW_STYLES = [{ id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' }];
 export type WWIcon = 'beer' | 'flame' | 'fish' | 'rings' | 'coffee' | 'bell';
 export const WW_ICONS: { id: WWIcon; name: string }[] = [
   { id: 'beer', name: 'Ly bia' }, { id: 'flame', name: 'Ngọn lửa' }, { id: 'fish', name: 'Con cá' },
@@ -130,7 +142,153 @@ export const WW_TEMPLATES: WWTemplate[] = [
   { id: 'ks-center', name: 'Khách sạn · bạc tím', use: 'ks', spec: { layout: 'center', palette: 'purple', font: 'playfair', icon: 'bell', paper: 'silver', mode: 2, repeat: false } },
   { id: 'ks-pattern', name: 'Khách sạn · hoạ tiết', use: 'ks', spec: { layout: 'pattern', palette: 'navy', font: 'montserrat', icon: 'bell', paper: 'white', mode: 2, repeat: true } },
   { id: 'nhau-frame', name: 'Quán nhậu · khung đỏ', use: 'nhau', spec: { layout: 'frame', palette: 'red', font: 'oswald', icon: 'beer', paper: 'white', mode: 2, repeat: false } },
+  { id: 'st-enso-tra', name: 'Thư pháp · trà quán', use: 'cafe', spec: { layout: 'enso', palette: 'sumi', font: 'brush', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'st-enso-bac', name: 'Thư pháp · giấy bạc', use: 'nhau', spec: { layout: 'enso', palette: 'red', font: 'brush', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'st-tile-lam', name: 'Gạch bông · lam', use: 'cafe', spec: { layout: 'tile', palette: 'tile', font: 'playfair', icon: 'coffee', paper: 'white', mode: 0, repeat: false } },
+  { id: 'st-tile-bac', name: 'Gạch bông · bạc navy', use: 'ks', spec: { layout: 'tile', palette: 'navy', font: 'playfair', icon: 'bell', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'st-retro-kem', name: 'Retro 70s · kem', use: 'nhau', spec: { layout: 'retro', palette: 'retro', font: 'bungee', icon: 'beer', paper: 'white', mode: 0, repeat: false } },
+  { id: 'st-retro-bac', name: 'Retro 70s · bạc cam', use: 'lau', spec: { layout: 'retro', palette: 'orange', font: 'bungee', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'st-cute-hong', name: 'Dễ thương · hồng', use: 'cuoi', spec: { layout: 'cute', palette: 'candy', font: 'baloo', icon: 'rings', paper: 'white', mode: 0, repeat: false } },
+  { id: 'st-cute-bien', name: 'Dễ thương · biển', use: 'haisan', spec: { layout: 'cute', palette: 'sea', font: 'baloo', icon: 'fish', paper: 'white', mode: 2, repeat: false } },
+  { id: 'st-enso-cuoi', name: 'Thư pháp · tiệc cưới', use: 'cuoi', spec: { layout: 'enso', palette: 'red', font: 'brush', icon: 'rings', paper: 'white', mode: 0, repeat: false } },
+  { id: 'st-retro-cafe', name: 'Retro 70s · cà phê', use: 'cafe', spec: { layout: 'retro', palette: 'retro', font: 'bungee', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
   { id: 'lau-badge', name: 'Lẩu nướng · huy hiệu bạc', use: 'lau', spec: { layout: 'badge', palette: 'red', font: 'montserrat', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'st-enso-hs', name: 'Thư pháp · hải sản', use: 'haisan', spec: { layout: 'enso', palette: 'sea', font: 'brush', icon: 'fish', paper: 'white', mode: 0, repeat: false } },
+  { id: 'st-tile-ks', name: 'Gạch bông · khách sạn', use: 'ks', spec: { layout: 'tile', palette: 'tile', font: 'playfair', icon: 'bell', paper: 'white', mode: 2, repeat: false } },
+  { id: 'st-retro-nhau', name: 'Retro · quán nhậu', use: 'nhau', spec: { layout: 'retro', palette: 'orange', font: 'bungee', icon: 'beer', paper: 'white', mode: 2, repeat: false } },
+  { id: 'st-cute-cafe', name: 'Dễ thương · cà phê', use: 'cafe', spec: { layout: 'cute', palette: 'rose', font: 'baloo', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'st-enso-lau', name: 'Thư pháp · quán lẩu', use: 'lau', spec: { layout: 'enso', palette: 'sumi', font: 'brush', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'st-tile-haisan', name: 'Gạch bông · hải sản', use: 'haisan', spec: { layout: 'tile', palette: 'tile', font: 'playfair', icon: 'fish', paper: 'white', mode: 2, repeat: false } },
+  { id: 'st-retro-lau', name: 'Retro · lẩu bạc', use: 'lau', spec: { layout: 'retro', palette: 'retro', font: 'bungee', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'st-cute-cuoi', name: 'Dễ thương · tiệc cưới', use: 'cuoi', spec: { layout: 'cute', palette: 'candy', font: 'baloo', icon: 'rings', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm60-nhau-badge-mustard', name: 'Quán nhậu · huy hiệu mù tạt', use: 'nhau', spec: { layout: 'badge', palette: 'mustard', font: 'oswald', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm60-nhau-retro-terra', name: 'Quán nhậu · retro đất nung', use: 'nhau', spec: { layout: 'retro', palette: 'terra', font: 'bungee', icon: 'beer', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm60-lau-tile-terra', name: 'Lẩu · gạch bông đất', use: 'lau', spec: { layout: 'tile', palette: 'terra', font: 'playfair', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm60-lau-bold-mustard', name: 'Lẩu nướng · chữ to vàng', use: 'lau', spec: { layout: 'bold', palette: 'mustard', font: 'baloo', icon: 'flame', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm60-haisan-band-ocean', name: 'Hải sản · dải biển sâu', use: 'haisan', spec: { layout: 'band', palette: 'ocean', font: 'montserrat', icon: 'fish', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm60-haisan-cute-mint', name: 'Hải sản · dễ thương bạc hà', use: 'haisan', spec: { layout: 'cute', palette: 'mint', font: 'baloo', icon: 'fish', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm60-cafe-enso-terra', name: 'Cà phê · thư pháp đất', use: 'cafe', spec: { layout: 'enso', palette: 'terra', font: 'brush', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm60-cafe-center-mint', name: 'Cà phê · bạc hà', use: 'cafe', spec: { layout: 'center', palette: 'mint', font: 'playfair', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm60-cuoi-frame-ocean', name: 'Tiệc cưới · khung xanh', use: 'cuoi', spec: { layout: 'frame', palette: 'ocean', font: 'playfair', icon: 'rings', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm60-cuoi-pattern-mint', name: 'Tiệc cưới · hoạ tiết bạc hà', use: 'cuoi', spec: { layout: 'pattern', palette: 'mint', font: 'lobster', icon: 'rings', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm60-ks-badge-ocean', name: 'Khách sạn · biển sâu', use: 'ks', spec: { layout: 'badge', palette: 'ocean', font: 'playfair', icon: 'bell', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm60-ks-tile-mint', name: 'Khách sạn · gạch bông bạc hà', use: 'ks', spec: { layout: 'tile', palette: 'mint', font: 'playfair', icon: 'bell', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm60-nhau-enso-mustard', name: 'Quán nhậu · thư pháp vàng', use: 'nhau', spec: { layout: 'enso', palette: 'mustard', font: 'brush', icon: 'beer', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm60-lau-cute-terra', name: 'Lẩu · dễ thương đất nung', use: 'lau', spec: { layout: 'cute', palette: 'terra', font: 'baloo', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm60-haisan-retro-ocean', name: 'Hải sản · retro biển', use: 'haisan', spec: { layout: 'retro', palette: 'ocean', font: 'bungee', icon: 'fish', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm60-cafe-pattern-mustard', name: 'Cà phê · hoạ tiết mù tạt', use: 'cafe', spec: { layout: 'pattern', palette: 'mustard', font: 'montserrat', icon: 'coffee', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm76-nhau-band-green-0', name: 'Quán nhậu · dải màu xanh lá', use: 'nhau', spec: { layout: 'band', palette: 'green', font: 'oswald', icon: 'beer', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm76-nhau-badge-ocean-1', name: 'Quán nhậu · huy hiệu biển sâu', use: 'nhau', spec: { layout: 'badge', palette: 'ocean', font: 'oswald', icon: 'beer', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm76-lau-bold-rose-2', name: 'Lẩu nướng · chữ đậm hồng', use: 'lau', spec: { layout: 'bold', palette: 'rose', font: 'oswald', icon: 'flame', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm76-lau-center-purple-3', name: 'Lẩu nướng · căn giữa tím', use: 'lau', spec: { layout: 'center', palette: 'purple', font: 'montserrat', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm76-haisan-cute-candy-4', name: 'Hải sản · dễ thương kẹo ngọt', use: 'haisan', spec: { layout: 'cute', palette: 'candy', font: 'baloo', icon: 'fish', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm76-haisan-enso-sumi-5', name: 'Hải sản · thư pháp mực tàu', use: 'haisan', spec: { layout: 'enso', palette: 'sumi', font: 'brush', icon: 'fish', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm76-cafe-frame-rose-6', name: 'Cà phê · khung hồng', use: 'cafe', spec: { layout: 'frame', palette: 'rose', font: 'playfair', icon: 'coffee', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm76-cafe-pattern-rose-7', name: 'Cà phê · hoạ tiết hồng', use: 'cafe', spec: { layout: 'pattern', palette: 'rose', font: 'montserrat', icon: 'coffee', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm76-ks-retro-orange-8', name: 'Khách sạn · retro cam', use: 'ks', spec: { layout: 'retro', palette: 'orange', font: 'bungee', icon: 'bell', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm76-nhau-band-rose-9', name: 'Quán nhậu · dải màu hồng', use: 'nhau', spec: { layout: 'band', palette: 'rose', font: 'oswald', icon: 'beer', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm76-nhau-badge-red-10', name: 'Quán nhậu · huy hiệu đỏ', use: 'nhau', spec: { layout: 'badge', palette: 'red', font: 'oswald', icon: 'beer', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm76-lau-bold-ocean-11', name: 'Lẩu nướng · chữ đậm biển sâu', use: 'lau', spec: { layout: 'bold', palette: 'ocean', font: 'oswald', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm76-lau-center-mustard-12', name: 'Lẩu nướng · căn giữa mù tạt', use: 'lau', spec: { layout: 'center', palette: 'mustard', font: 'montserrat', icon: 'flame', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm76-haisan-cute-rose-13', name: 'Hải sản · dễ thương hồng', use: 'haisan', spec: { layout: 'cute', palette: 'rose', font: 'baloo', icon: 'fish', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm76-cafe-frame-ocean-14', name: 'Cà phê · khung biển sâu', use: 'cafe', spec: { layout: 'frame', palette: 'ocean', font: 'playfair', icon: 'coffee', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm76-cafe-pattern-red-15', name: 'Cà phê · hoạ tiết đỏ', use: 'cafe', spec: { layout: 'pattern', palette: 'red', font: 'montserrat', icon: 'coffee', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm108-bold-terra-1', name: 'Quán nhậu chữ đậm · Đất nung', use: 'nhau', spec: { layout: 'bold', palette: 'terra', font: 'baloo', icon: 'beer', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm108-badge-navy-2', name: 'Quán nhậu · Navy ánh kim', use: 'nhau', spec: { layout: 'badge', palette: 'navy', font: 'oswald', icon: 'beer', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm108-frame-sumi-3', name: 'Cà phê · Mực tàu son', use: 'cafe', spec: { layout: 'frame', palette: 'sumi', font: 'playfair', icon: 'coffee', paper: 'white', mode: 1, repeat: false } },
+  { id: 'm108-band-terra-4', name: 'Quán nhậu dải băng · Đất nung', use: 'nhau', spec: { layout: 'band', palette: 'terra', font: 'oswald', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm108-cute-mustard-5', name: 'Hải sản dễ thương · Mù tạt', use: 'haisan', spec: { layout: 'cute', palette: 'mustard', font: 'baloo', icon: 'fish', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm108-center-rose-6', name: 'Lẩu nướng · Hồng cưới', use: 'lau', spec: { layout: 'center', palette: 'rose', font: 'bvp', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm108-tile-sumi-7', name: 'Gạch bông · Mực tàu son', use: 'haisan', spec: { layout: 'tile', palette: 'sumi', font: 'playfair', icon: 'fish', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm108-pattern-tile-8', name: 'Cà phê · Gạch bông', use: 'cafe', spec: { layout: 'pattern', palette: 'tile', font: 'montserrat', icon: 'coffee', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm108-retro-mint-9', name: 'Retro · Bạc hà', use: 'lau', spec: { layout: 'retro', palette: 'mint', font: 'bungee', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm108-enso-coffee-10', name: 'Thư pháp · Tách cà phê', use: 'nhau', spec: { layout: 'enso', palette: 'coffee', font: 'brush', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm108-bold-mint-11', name: 'Hải sản · Bạc hà', use: 'haisan', spec: { layout: 'bold', palette: 'mint', font: 'baloo', icon: 'fish', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm108-badge-mint-12', name: 'Khách sạn · Bạc hà', use: 'ks', spec: { layout: 'badge', palette: 'mint', font: 'montserrat', icon: 'bell', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm108-frame-green-13', name: 'Khách sạn · Xanh lá', use: 'ks', spec: { layout: 'frame', palette: 'green', font: 'playfair', icon: 'bell', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm108-band-tile-14', name: 'Quán nhậu · Gạch bông', use: 'nhau', spec: { layout: 'band', palette: 'tile', font: 'oswald', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm108-cute-tile-15', name: 'Hải sản · Gạch bông', use: 'haisan', spec: { layout: 'cute', palette: 'tile', font: 'baloo', icon: 'fish', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm108-center-navy-16', name: 'Lẩu nướng · Navy ánh kim', use: 'lau', spec: { layout: 'center', palette: 'navy', font: 'bvp', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm92-badge-purple-1', name: 'Quán nhậu · Tím', use: 'nhau', spec: { layout: 'badge', palette: 'purple', font: 'oswald', icon: 'beer', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm92-band-retro-2', name: 'Quán nhậu · Retro 70s', use: 'nhau', spec: { layout: 'band', palette: 'retro', font: 'oswald', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm92-tile-mustard-3', name: 'Gạch bông · Mù tạt', use: 'haisan', spec: { layout: 'tile', palette: 'mustard', font: 'playfair', icon: 'fish', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm92-bold-candy-4', name: 'Lẩu nướng · Kẹo hồng', use: 'lau', spec: { layout: 'bold', palette: 'candy', font: 'baloo', icon: 'flame', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm92-pattern-sea-5', name: 'Cà phê · Xanh biển', use: 'cafe', spec: { layout: 'pattern', palette: 'sea', font: 'montserrat', icon: 'coffee', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm92-cute-navy-6', name: 'Lẩu · Navy ánh kim', use: 'lau', spec: { layout: 'cute', palette: 'navy', font: 'baloo', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm92-center-terra-7', name: 'Lẩu nướng · Đất nung', use: 'lau', spec: { layout: 'center', palette: 'terra', font: 'bvp', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm92-retro-rose-8', name: 'Retro 70s · Hồng cưới', use: 'cafe', spec: { layout: 'retro', palette: 'rose', font: 'bungee', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm92-frame-sea-9', name: 'Khách sạn · Xanh biển', use: 'ks', spec: { layout: 'frame', palette: 'sea', font: 'playfair', icon: 'bell', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm92-enso-mint-10', name: 'Thư pháp · Bạc hà', use: 'cafe', spec: { layout: 'enso', palette: 'mint', font: 'brush', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm92-badge-sumi-11', name: 'Quán nhậu · Mực tàu son', use: 'nhau', spec: { layout: 'badge', palette: 'sumi', font: 'baloo', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm92-band-mustard-12', name: 'Hải sản · Mù tạt', use: 'haisan', spec: { layout: 'band', palette: 'mustard', font: 'oswald', icon: 'fish', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm92-tile-ocean-13', name: 'Lẩu · Biển sâu', use: 'lau', spec: { layout: 'tile', palette: 'ocean', font: 'playfair', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm92-bold-green-14', name: 'Hải sản · Xanh lá', use: 'haisan', spec: { layout: 'bold', palette: 'green', font: 'baloo', icon: 'fish', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm92-pattern-ocean-15', name: 'Cà phê · Biển sâu', use: 'cafe', spec: { layout: 'pattern', palette: 'ocean', font: 'montserrat', icon: 'coffee', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm92-cute-retro-16', name: 'Hải sản · Retro 70s', use: 'haisan', spec: { layout: 'cute', palette: 'retro', font: 'baloo', icon: 'fish', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm124-nhau-badge-ocean-1-rose-1', name: 'Quán nhậu · huy hiệu hồng', use: 'nhau', spec: { layout: 'badge', palette: 'rose', font: 'oswald', icon: 'beer', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm124-retro-mint-9-red-2', name: 'Retro · Đỏ vàng', use: 'lau', spec: { layout: 'retro', palette: 'red', font: 'bungee', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm124-lau-cute-terra-orange-3', name: 'Lẩu · dễ thương đen cam', use: 'lau', spec: { layout: 'cute', palette: 'orange', font: 'baloo', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm124-haisan-band-ocean-sumi-4', name: 'Hải sản · dải mực tàu son', use: 'haisan', spec: { layout: 'band', palette: 'sumi', font: 'montserrat', icon: 'fish', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm124-badge-sumi-11-green-5', name: 'Quán nhậu · Xanh lá', use: 'nhau', spec: { layout: 'badge', palette: 'green', font: 'baloo', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm124-retro-rose-8-tile-6', name: 'Retro 70s · Gạch bông lam', use: 'cafe', spec: { layout: 'retro', palette: 'tile', font: 'bungee', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm124-st-retro-cafe-sumi-7', name: 'Cà phê · mực tàu son', use: 'cafe', spec: { layout: 'retro', palette: 'sumi', font: 'bungee', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm124-cafe-center-mint-purple-8', name: 'Cà phê · tím', use: 'cafe', spec: { layout: 'center', palette: 'purple', font: 'playfair', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm124-nhau-badge-mustard-sumi-9', name: 'Quán nhậu · huy hiệu mực tàu son', use: 'nhau', spec: { layout: 'badge', palette: 'sumi', font: 'oswald', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm124-center-terra-7-coffee-10', name: 'Lẩu nướng · Nâu cà phê', use: 'lau', spec: { layout: 'center', palette: 'coffee', font: 'bvp', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm124-bold-green-14-tile-11', name: 'Hải sản · Gạch bông lam', use: 'haisan', spec: { layout: 'bold', palette: 'tile', font: 'baloo', icon: 'fish', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm124-cafe-pattern-mustard-green-12', name: 'Cà phê · hoạ tiết xanh lá', use: 'cafe', spec: { layout: 'pattern', palette: 'green', font: 'montserrat', icon: 'coffee', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm124-cuoi-center-navy-13', name: 'Tiệc cưới · navy ánh kim', use: 'cuoi', spec: { layout: 'center', palette: 'navy', font: 'playfair', icon: 'rings', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm124-band-terra-4-sumi-14', name: 'Quán nhậu dải băng · Mực tàu son', use: 'nhau', spec: { layout: 'band', palette: 'sumi', font: 'oswald', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm124-cuoi-pattern-mint-navy-15', name: 'Tiệc cưới · hoạ tiết navy ánh kim', use: 'cuoi', spec: { layout: 'pattern', palette: 'navy', font: 'lobster', icon: 'rings', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm124-center-rose-6-sumi-16', name: 'Lẩu nướng · Mực tàu son', use: 'lau', spec: { layout: 'center', palette: 'sumi', font: 'bvp', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm140-lau-center-purple-3-terra-1', name: 'Lẩu nướng · căn giữa đất nung', use: 'lau', spec: { layout: 'center', palette: 'terra', font: 'montserrat', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm140-bold-green-14-tile-11-rose-2', name: 'Hải sản · Hồng cưới', use: 'haisan', spec: { layout: 'bold', palette: 'rose', font: 'baloo', icon: 'fish', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm140-retro-rose-8-orange-3', name: 'Retro 70s · Đen cam', use: 'cafe', spec: { layout: 'retro', palette: 'orange', font: 'bungee', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm140-nhau-badge-mustard-sumi-9-tile-4', name: 'Quán nhậu · huy hiệu gạch bông lam', use: 'nhau', spec: { layout: 'badge', palette: 'tile', font: 'oswald', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm140-enso-mint-10-sea-5', name: 'Thư pháp · Xanh biển', use: 'cafe', spec: { layout: 'enso', palette: 'sea', font: 'brush', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm140-cuoi-pattern-mint-navy-15-sumi-6', name: 'Tiệc cưới · hoạ tiết mực tàu son', use: 'cuoi', spec: { layout: 'pattern', palette: 'sumi', font: 'lobster', icon: 'rings', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm140-ks-badge-ocean-sumi-7', name: 'Khách sạn · mực tàu son', use: 'ks', spec: { layout: 'badge', palette: 'sumi', font: 'playfair', icon: 'bell', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm140-center-rose-6-sumi-16-mustard-8', name: 'Lẩu nướng · Mù tạt', use: 'lau', spec: { layout: 'center', palette: 'mustard', font: 'bvp', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm140-bold-terra-1-candy-9', name: 'Quán nhậu chữ đậm · Kẹo hồng', use: 'nhau', spec: { layout: 'bold', palette: 'candy', font: 'baloo', icon: 'beer', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm140-band-mustard-12-candy-10', name: 'Hải sản · Kẹo hồng', use: 'haisan', spec: { layout: 'band', palette: 'candy', font: 'oswald', icon: 'fish', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm140-badge-sumi-11-green-5-tile-11', name: 'Quán nhậu · Gạch bông lam', use: 'nhau', spec: { layout: 'badge', palette: 'tile', font: 'baloo', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm140-retro-rose-8-tile-6-terra-12', name: 'Retro 70s · Đất nung', use: 'cafe', spec: { layout: 'retro', palette: 'terra', font: 'bungee', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm140-badge-sumi-11-mustard-13', name: 'Quán nhậu · Mù tạt', use: 'nhau', spec: { layout: 'badge', palette: 'mustard', font: 'baloo', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm140-band-terra-4-sumi-14-sea-14', name: 'Quán nhậu dải băng · Xanh biển', use: 'nhau', spec: { layout: 'band', palette: 'sea', font: 'oswald', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm140-frame-green-13-red-15', name: 'Khách sạn · Đỏ vàng', use: 'ks', spec: { layout: 'frame', palette: 'red', font: 'playfair', icon: 'bell', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm140-lau-center-purple-3-retro-16', name: 'Lẩu nướng · căn giữa retro 70s', use: 'lau', spec: { layout: 'center', palette: 'retro', font: 'montserrat', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm156-ks-tile-mint-red-1', name: 'Khách sạn · gạch bông đỏ vàng', use: 'ks', spec: { layout: 'tile', palette: 'red', font: 'playfair', icon: 'bell', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm156-center-rose-6-ocean-2', name: 'Lẩu nướng · Biển sâu', use: 'lau', spec: { layout: 'center', palette: 'ocean', font: 'bvp', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm156-cuoi-pattern-mint-navy-15-red-3', name: 'Tiệc cưới · hoạ tiết đỏ vàng', use: 'cuoi', spec: { layout: 'pattern', palette: 'red', font: 'lobster', icon: 'rings', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm156-lau-cute-terra-orange-3-tile-4', name: 'Lẩu · dễ thương gạch bông lam', use: 'lau', spec: { layout: 'cute', palette: 'tile', font: 'baloo', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm156-center-terra-7-coffee-10-green-5', name: 'Lẩu nướng · Xanh lá', use: 'lau', spec: { layout: 'center', palette: 'green', font: 'bvp', icon: 'flame', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm156-haisan-band-ocean-terra-6', name: 'Hải sản · dải đất nung', use: 'haisan', spec: { layout: 'band', palette: 'terra', font: 'montserrat', icon: 'fish', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm156-cute-navy-6-sumi-7', name: 'Lẩu · Mực tàu son', use: 'lau', spec: { layout: 'cute', palette: 'sumi', font: 'baloo', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm156-ks-center-green-8', name: 'Khách sạn · bạc xanh lá', use: 'ks', spec: { layout: 'center', palette: 'green', font: 'playfair', icon: 'bell', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm156-band-mustard-12-purple-9', name: 'Hải sản · Tím', use: 'haisan', spec: { layout: 'band', palette: 'purple', font: 'oswald', icon: 'fish', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm156-bold-green-14-tile-11-rose-2-coffee-10', name: 'Hải sản · Nâu cà phê', use: 'haisan', spec: { layout: 'bold', palette: 'coffee', font: 'baloo', icon: 'fish', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm156-bold-terra-1-candy-9-coffee-11', name: 'Quán nhậu chữ đậm · Nâu cà phê', use: 'nhau', spec: { layout: 'bold', palette: 'coffee', font: 'baloo', icon: 'beer', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm156-cuoi-pattern-mint-candy-12', name: 'Tiệc cưới · hoạ tiết kẹo hồng', use: 'cuoi', spec: { layout: 'pattern', palette: 'candy', font: 'lobster', icon: 'rings', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm156-lau-center-purple-3-terra-1-rose-13', name: 'Lẩu nướng · căn giữa hồng cưới', use: 'lau', spec: { layout: 'center', palette: 'rose', font: 'montserrat', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm156-band-terra-4-red-14', name: 'Quán nhậu dải băng · Đỏ vàng', use: 'nhau', spec: { layout: 'band', palette: 'red', font: 'oswald', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm156-lau-bold-ocean-11-green-15', name: 'Lẩu nướng · chữ đậm xanh lá', use: 'lau', spec: { layout: 'bold', palette: 'green', font: 'oswald', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm156-tile-mustard-3-retro-16', name: 'Gạch bông · Retro 70s', use: 'haisan', spec: { layout: 'tile', palette: 'retro', font: 'playfair', icon: 'fish', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm172-bold-terra-1-purple-1', name: 'Quán nhậu chữ đậm · Tím', use: 'nhau', spec: { layout: 'bold', palette: 'purple', font: 'baloo', icon: 'beer', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm172-bold-green-14-tile-11-sea-2', name: 'Hải sản · Xanh biển', use: 'haisan', spec: { layout: 'bold', palette: 'sea', font: 'baloo', icon: 'fish', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm172-pattern-ocean-15-navy-3', name: 'Cà phê · Navy ánh kim', use: 'cafe', spec: { layout: 'pattern', palette: 'navy', font: 'montserrat', icon: 'coffee', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm172-badge-sumi-11-mustard-13-coffee-4', name: 'Quán nhậu · Nâu cà phê', use: 'nhau', spec: { layout: 'badge', palette: 'coffee', font: 'baloo', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm172-badge-purple-1-mint-5', name: 'Quán nhậu · Bạc hà', use: 'nhau', spec: { layout: 'badge', palette: 'mint', font: 'oswald', icon: 'beer', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm172-tile-ocean-13-rose-6', name: 'Lẩu · Hồng cưới', use: 'lau', spec: { layout: 'tile', palette: 'rose', font: 'playfair', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm172-ks-badge-ocean-red-7', name: 'Khách sạn · đỏ vàng', use: 'ks', spec: { layout: 'badge', palette: 'red', font: 'playfair', icon: 'bell', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm172-band-terra-4-red-14-candy-8', name: 'Quán nhậu dải băng · Kẹo hồng', use: 'nhau', spec: { layout: 'band', palette: 'candy', font: 'oswald', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm172-lau-center-mustard-12-candy-9', name: 'Lẩu nướng · căn giữa kẹo hồng', use: 'lau', spec: { layout: 'center', palette: 'candy', font: 'montserrat', icon: 'flame', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm172-ks-tile-mint-green-10', name: 'Khách sạn · gạch bông xanh lá', use: 'ks', spec: { layout: 'tile', palette: 'green', font: 'playfair', icon: 'bell', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm172-badge-sumi-11-red-11', name: 'Quán nhậu · Đỏ vàng', use: 'nhau', spec: { layout: 'badge', palette: 'red', font: 'baloo', icon: 'beer', paper: 'silver', mode: 2, repeat: false } },
+  { id: 'm172-cuoi-pattern-mint-green-12', name: 'Tiệc cưới · hoạ tiết xanh lá', use: 'cuoi', spec: { layout: 'pattern', palette: 'green', font: 'lobster', icon: 'rings', paper: 'white', mode: 0, repeat: true } },
+  { id: 'm172-enso-mint-10-sea-5-retro-13', name: 'Thư pháp · Retro 70s', use: 'cafe', spec: { layout: 'enso', palette: 'retro', font: 'brush', icon: 'coffee', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm172-lau-bold-ocean-11-coffee-14', name: 'Lẩu nướng · chữ đậm nâu cà phê', use: 'lau', spec: { layout: 'bold', palette: 'coffee', font: 'oswald', icon: 'flame', paper: 'white', mode: 2, repeat: false } },
+  { id: 'm172-lau-center-mustard-12-sea-15', name: 'Lẩu nướng · căn giữa xanh biển', use: 'lau', spec: { layout: 'center', palette: 'sea', font: 'montserrat', icon: 'flame', paper: 'silver', mode: 1, repeat: false } },
+  { id: 'm172-tile-mustard-3-rose-16', name: 'Gạch bông · Hồng cưới', use: 'haisan', spec: { layout: 'tile', palette: 'rose', font: 'playfair', icon: 'fish', paper: 'white', mode: 2, repeat: false } },
 ];
 
 // ---------- nội dung ----------
@@ -429,6 +587,59 @@ function FrontFace({ c, L, W, E }: { c: FaceCtx; L: number; W: number; E: number
       out.push(<g key="i1"><LogoOrIcon c={c} x={x0} y={(W - isz) / 2} s={isz} fill={c2} bg={paper} /></g>);
       out.push(<g key="i2"><LogoOrIcon c={c} x={x1 - isz} y={(W - isz) / 2} s={isz} fill={c2} bg={paper} /></g>);
     }
+  } else if (spec.layout === 'enso' || spec.layout === 'tile' || spec.layout === 'retro' || spec.layout === 'cute') {
+    const lay = spec.layout;
+    let tx0 = x0, tx1 = x1, ty0 = y0, ty1 = y1;
+    if (lay === 'enso') {
+      const R = Math.min(CH * 0.42, CW * 0.16), ex = x0 + R + 0.6, ey = W / 2, a0 = -1.2, a1 = a0 + 1.74 * Math.PI;
+      out.push(<path key="en" d={`M${ex + Math.cos(a0) * R} ${ey + Math.sin(a0) * R}A${R} ${R} 0 1 1 ${ex + Math.cos(a1) * R} ${ey + Math.sin(a1) * R}`} fill="none" stroke={c1} strokeWidth={R * 0.16} strokeLinecap="round" />);
+      const isz = R * 0.95;
+      out.push(<g key="ic"><LogoOrIcon c={c} x={ex - isz / 2} y={ey - isz / 2} s={isz} fill={c1} bg={paper} /></g>);
+      out.push(<rect key="se" x={ex + R * 0.5} y={ey + R * 0.5} width={R * 0.4} height={R * 0.4} fill={c2} />);
+      tx0 = x0 + 2 * R + 4;
+    } else if (lay === 'tile') {
+      const t = Math.min(4, CH * 0.12), n = Math.max(2, Math.round((L + 20) / t));
+      let d = '', dots = '';
+      for (const yy of [0.4, W - 0.4 - t]) for (let i = 0; i < n; i++) {
+        const x = -10 + i * t;
+        d += `M${x} ${yy}h${t}v${t}h${-t}Z M${x + t / 2} ${yy + t * 0.18}L${x + t * 0.82} ${yy + t / 2}L${x + t / 2} ${yy + t * 0.82}L${x + t * 0.18} ${yy + t / 2}Z `;
+        dots += `M${x + t / 2 - t * 0.12} ${yy + t / 2}a${t * 0.12} ${t * 0.12} 0 1 0 ${t * 0.24} 0a${t * 0.12} ${t * 0.12} 0 1 0 ${-t * 0.24} 0Z `;
+      }
+      out.push(<path key="tl" d={d} fillRule="evenodd" fill={c1} />, <path key="td" d={dots} fill={c2} />);
+      ty0 = t + 1.6; ty1 = W - t - 1.6;
+      const isz = Math.min((ty1 - ty0) * 0.8, CW * 0.16);
+      out.push(<g key="ic"><LogoOrIcon c={c} x={x0} y={(W - isz) / 2} s={isz} fill={c1} bg={paper} /></g>);
+      tx0 = x0 + isz + 3;
+    } else if (lay === 'retro') {
+      const sw = Math.min(1.3, CH * 0.035);
+      [c1, c2, c1].forEach((col, i) => { out.push(<rect key={`rt${i}`} x={-10} y={0.6 + i * sw * 1.5} width={L + 20} height={sw} fill={col} />, <rect key={`rb${i}`} x={-10} y={W - 0.6 - sw - i * sw * 1.5} width={L + 20} height={sw} fill={col} />); });
+      ty0 = 0.6 + sw * 4.5 + 1; ty1 = W - ty0;
+      const R = Math.min((ty1 - ty0) * 0.5, CW * 0.14), sx = x1 - R, sy = W / 2 + R * 0.45;
+      [[1, c2], [0.72, c1], [0.44, c2]].forEach(([k, col], i) => { const r = R * (k as number); out.push(<path key={`ra${i}`} d={`M${sx - r} ${sy}A${r} ${r} 0 0 1 ${sx + r} ${sy}`} fill="none" stroke={col as string} strokeWidth={R * 0.18} />); });
+      tx1 = x1 - 2 * R - 3;
+    } else {
+      const r = Math.min(1.6, CH * 0.05), n = Math.max(2, Math.round((L + 20) / (2 * r)));
+      let top = `M-10 -1V${0.6 + r}`, bot = `M-10 ${W + 1}V${W - 0.6 - r}`;
+      for (let i = 0; i < n; i++) { top += `a${r} ${r} 0 0 0 ${2 * r} 0`; bot += `a${r} ${r} 0 0 1 ${2 * r} 0`; }
+      out.push(<path key="sct" d={`${top}V-1Z`} fill={c2} />, <path key="scb" d={`${bot}V${W + 1}Z`} fill={c2} />);
+      ty0 = 0.6 + 2 * r + 1.2; ty1 = W - ty0;
+      const hs = Math.min((ty1 - ty0) * 0.22, CW * 0.06);
+      const hrt = (hx: number, hy: number, s2: number) => `M${hx} ${hy + s2 * 0.9}C${hx - s2 * 1.3} ${hy + s2 * 0.1} ${hx - s2 * 0.9} ${hy - s2 * 0.95} ${hx} ${hy - s2 * 0.35}C${hx + s2 * 0.9} ${hy - s2 * 0.95} ${hx + s2 * 1.3} ${hy + s2 * 0.1} ${hx} ${hy + s2 * 0.9}Z`;
+      out.push(<path key="hl" d={`${hrt(x0 + hs * 1.4, W / 2 - hs * 0.4, hs)} ${hrt(x1 - hs * 1.4, W / 2 - hs * 0.4, hs)}`} fill={c2} />);
+      out.push(<path key="hl2" d={`${hrt(x0 + hs * 2.5, W / 2 + hs * 1.2, hs * 0.5)} ${hrt(x1 - hs * 2.5, W / 2 + hs * 1.2, hs * 0.5)}`} fill={c1} />);
+      tx0 = x0 + hs * 3.4; tx1 = x1 - hs * 3.4;
+    }
+    const tw = (tx1 - tx0) * (lay === 'enso' ? 0.92 : 1), tcx = (tx0 + tx1) / 2, th = ty1 - ty0; // bút lông: nét tràn khỏi hộp đo
+    const up = lay === 'retro' || lay === 'tile';
+    const bt = up ? brand.toUpperCase() : brand;
+    const [b1, b2] = measure(bt, th * 0.3, df) > tw * 1.2 ? split2(bt) : [bt, ''];
+    out.push(<g key="tx">{stackLines([
+      { t: (data.label || '').toUpperCase(), f: Math.min(labelF, th * 0.09), ts: labelTs, fill: c2 },
+      { t: b1, f: th * 0.3, ts: df, fill: c1, gap: 0.35 },
+      { t: b2, f: th * 0.3, ts: df, fill: c1, gap: 0.06 },
+      { t: data.slogan || '', f: th * 0.13, ts: lay === 'enso' ? df : body8, fill: c2, gap: 0.25 },
+      ...contactLns(data, Math.min(2.2, th * 0.07), tw, c1),
+    ], tcx, ty0 + 0.3, ty1 - 0.3, tw)}</g>);
   } else if (spec.layout === 'pattern') {
     // hoạ tiết nền luôn bật + nhãn bo tròn giữa
     const ph = CH * 0.5, pw = Math.min(CW, CW * 0.86);

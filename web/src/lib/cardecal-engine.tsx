@@ -71,11 +71,13 @@ export const CD_FONTS: CDFont[] = [
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800, upper: true },
   { id: 'archivo', name: 'Montserrat đậm', family: 'Montserrat', weight: 800, upper: true },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800, upper: false },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400, upper: false },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400, upper: true },
 ];
 export const cdFont = (id: string) => CD_FONTS.find((f) => f.id === id) || CD_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const NUM = 'Oswald';
-export const CD_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&display=swap');`;
+export const CD_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useCDFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -111,7 +113,15 @@ export const CD_PALETTES: CDPalette[] = [
   { id: 'ink', name: 'Đen · vàng', bg: '#16181C', fg: '#FFFFFF', acc: '#F2C230', onAcc: '#16181C', sub: '#C9CCD2', paint: '#1B1D21' },
   { id: 'wood', name: 'Kem · nâu gỗ', bg: '#F7F1E6', fg: '#4A2E1F', acc: '#B5793A', onAcc: '#FFFFFF', sub: '#7A5A44', paint: '#F2EEE6' },
   { id: 'teach', name: 'Trắng · đỏ', bg: '#FFFFFF', fg: '#B3261E', acc: '#B3261E', onAcc: '#FFFFFF', sub: '#5E2A26', paint: '#F4F5F6' },
+  { id: 'inkpaper', name: 'Giấy dó · mực son', bg: '#F3EBDA', fg: '#1E1A17', acc: '#A8262B', onAcc: '#FFFFFF', sub: '#5E544A', paint: '#F3EBDA' },
+  { id: 'tileblue', name: 'Kem · gạch bông lam', bg: '#F4EEE0', fg: '#1F4E79', acc: '#D9A441', onAcc: '#1F4E79', sub: '#4A6E8F', paint: '#F4EEE0' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', fg: '#3A2418', acc: '#E8603C', onAcc: '#FFFFFF', sub: '#2E8C83', paint: '#F3E6CF' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', fg: '#5B2340', acc: '#E2557A', onAcc: '#FFFFFF', sub: '#9A5677', paint: '#FDE7EE' },
   { id: 'rose', name: 'Hồng phấn · tím', bg: '#FFF1F5', fg: '#5B2A6E', acc: '#D96C9A', onAcc: '#FFFFFF', sub: '#7D5A86', paint: '#F4F5F6' },
+  { id: 'mint', name: 'Trắng · bạc hà', bg: '#FFFFFF', fg: '#0F4D3D', acc: '#17A47E', onAcc: '#FFFFFF', sub: '#3F6F61', paint: '#F4F5F6' },
+  { id: 'coral', name: 'Trắng · san hô', bg: '#FFFFFF', fg: '#5A1E12', acc: '#E8553A', onAcc: '#FFFFFF', sub: '#8A5A4C', paint: '#F4F5F6' },
+  { id: 'ocean', name: 'Biển sâu · vàng', bg: '#0E3B5C', fg: '#FFFFFF', acc: '#F2B544', onAcc: '#0E3B5C', sub: '#BFD3E3', paint: '#0E3B5C' },
+  { id: 'lavender', name: 'Trắng · tím', bg: '#FFFFFF', fg: '#3A2B5C', acc: '#7D5BB8', onAcc: '#FFFFFF', sub: '#6B5C8A', paint: '#F4F5F6' },
 ];
 export const cdPalette = (id: string) => CD_PALETTES.find((p) => p.id === id) || CD_PALETTES[0];
 
@@ -162,6 +172,14 @@ export const CD_LAYOUTS: CDLayout[] = [
   { id: 'block', name: 'Khối màu đầu xe' },
   { id: 'wave', name: 'Sóng chân' },
   { id: 'minimal', name: 'Tối giản (hợp decal cắt)' },
+  { id: 'enso', name: 'Vòng thư pháp' },
+  { id: 'tile', name: 'Viền gạch bông' },
+  { id: 'retro', name: 'Sọc retro 70s' },
+  { id: 'cute', name: 'Chấm bi dễ thương' },
+];
+export const CD_STYLES: { id: string; name: string; layout: string }[] = [
+  { id: 'thuphap', name: 'Thư pháp', layout: 'enso' }, { id: 'gachbong', name: 'Gạch bông', layout: 'tile' },
+  { id: 'retro', name: 'Retro 70s', layout: 'retro' }, { id: 'cute', name: 'Dễ thương', layout: 'cute' },
 ];
 
 export interface CDSpec { vehicle: CDVehicle; layout: string; palette: string; font: string; industry: CDIndustry; kind: CDKind; paint: string; hood: boolean }
@@ -195,7 +213,153 @@ export const CD_TEMPLATES: CDTemplate[] = [
   T('car-fresh', 'Giao hàng · sóng xanh lá', 'car', 'wave', 'fresh', 'bvp', 'food'),
   T('car-cool', 'Kỹ thuật · khối bạc', 'car', 'block', 'cool', 'archivo', 'aircon'),
   T('car-rose-cut', 'Spa · cắt chữ hồng', 'car', 'minimal', 'rose', 'baloo', 'spa', 'cut'),
+  T('st-enso-tea', 'Trà quán · thư pháp', 'van', 'enso', 'inkpaper', 'brush', 'food'),
+  T('st-enso-spa', 'Spa · thư pháp', 'car', 'enso', 'inkpaper', 'brush', 'spa'),
+  T('st-tile-furn', 'Nội thất · gạch bông', 'truck', 'tile', 'tileblue', 'oswald', 'furniture'),
+  T('st-tile-water', 'Nước uống · gạch bông', 'van', 'tile', 'tileblue', 'montserrat', 'water'),
+  T('st-retro-food', 'Thực phẩm · retro', 'truck', 'retro', 'retro70', 'bungee', 'food'),
+  T('st-retro-taxi', 'Xe dịch vụ · retro', 'car', 'retro', 'retro70', 'bungee', 'taxi'),
+  T('st-cute-spa', 'Spa · chấm bi hồng', 'van', 'cute', 'candy', 'baloo', 'spa'),
+  T('st-cute-food', 'Bánh ngọt · chấm bi', 'car', 'cute', 'candy', 'baloo', 'food'),
   T('truck-cut', 'Nội thất · cắt chữ gỗ', 'truck', 'minimal', 'wood', 'oswald', 'furniture', 'cut'),
+  T('st-enso-water', 'Nước uống · thư pháp', 'car', 'enso', 'inkpaper', 'brush', 'water'),
+  T('st-tile-spa', 'Spa · gạch bông', 'van', 'tile', 'tileblue', 'playfair', 'spa'),
+  T('st-enso-truck', 'Thực phẩm · thư pháp', 'truck', 'enso', 'inkpaper', 'brush', 'food'),
+  T('st-tile-taxi', 'Xe dịch vụ · gạch bông', 'car', 'tile', 'tileblue', 'oswald', 'taxi'),
+  T('st-retro-spa', 'Spa · retro', 'van', 'retro', 'retro70', 'bungee', 'spa'),
+  T('st-cute-water', 'Nước uống · chấm bi', 'truck', 'cute', 'candy', 'baloo', 'water'),
+  T('st-enso-aircon', 'Điện lạnh · thư pháp', 'van', 'enso', 'inkpaper', 'brush', 'aircon'),
+  T('st-tile-food', 'Đồ ăn · gạch bông', 'car', 'tile', 'tileblue', 'playfair', 'food'),
+  T('st-retro-water', 'Nước uống · retro', 'car', 'retro', 'retro70', 'bungee', 'water'),
+  T('st-cute-furn', 'Nội thất · chấm bi', 'van', 'cute', 'candy', 'baloo', 'furniture'),
+  T('m60-truck-swoosh-mint-0', 'Nước uống · vệt bạc hà', 'truck', 'swoosh', 'mint', 'montserrat', 'water'),
+  T('m60-truck-band-coral-1', 'Thực phẩm · dải san hô', 'truck', 'band', 'coral', 'oswald', 'food'),
+  T('m60-truck-block-ocean-2', 'Vận tải · khối biển sâu', 'truck', 'block', 'ocean', 'archivo', 'logistics'),
+  T('m60-truck-wave-mint-3', 'Rau sạch · sóng bạc hà', 'truck', 'wave', 'mint', 'bvp', 'food'),
+  T('m60-van-swoosh-ocean-4', 'Điện lạnh · biển sâu', 'van', 'swoosh', 'ocean', 'montserrat', 'aircon'),
+  T('m60-van-band-lavender-5', 'Spa · dải tím', 'van', 'band', 'lavender', 'baloo', 'spa'),
+  T('m60-van-wave-coral-6', 'Bánh ngọt · sóng san hô', 'van', 'wave', 'coral', 'baloo', 'food'),
+  T('m60-van-retro-ocean-7', 'Nội thất · retro biển', 'van', 'retro', 'ocean', 'bungee', 'furniture'),
+  T('m60-car-swoosh-lavender-8', 'Spa đưa đón · tím', 'car', 'swoosh', 'lavender', 'playfair', 'spa'),
+  T('m60-car-band-mint-9', 'Xe dịch vụ · bạc hà', 'car', 'band', 'mint', 'oswald', 'taxi'),
+  T('m60-car-cute-coral-10', 'Tiệm bánh · chấm bi san hô', 'car', 'cute', 'coral', 'baloo', 'spa'),
+  T('m60-car-enso-ocean-11', 'Dạy lái · thư pháp biển', 'car', 'enso', 'ocean', 'brush', 'driving'),
+  T('m60-truck-tile-coral-12', 'Nội thất · gạch bông san hô', 'truck', 'tile', 'coral', 'playfair', 'furniture'),
+  T('m60-van-cute-mint-13', 'Nước uống · dễ thương', 'van', 'cute', 'mint', 'baloo', 'water'),
+  T('m60-car-tile-lavender-14', 'Xe hoa · gạch bông tím', 'car', 'tile', 'lavender', 'playfair', 'taxi'),
+  T('m60-truck-retro-mint-15', 'Vận tải · retro bạc hà', 'truck', 'retro', 'mint', 'bungee', 'logistics'),
+  T('m76-enso-cool-1', 'Điện lạnh · Bạc · xanh lạnh', 'van', 'enso', 'cool', 'brush', 'aircon'),
+  T('m76-swoosh-wood-2', 'Xe công ty · Kem · nâu gỗ', 'car', 'swoosh', 'wood', 'montserrat', 'logistics'),
+  T('m76-minimal-retro70-3', 'Dạy lái xe · Retro 70s', 'car', 'minimal', 'retro70', 'archivo', 'driving', 'cut'),
+  T('m76-band-teach-4', 'Xe dịch vụ · Trắng · đỏ', 'car', 'band', 'teach', 'oswald', 'taxi'),
+  T('m76-wave-rose-5', 'Rau sạch · Hồng phấn · tím', 'truck', 'wave', 'rose', 'bvp', 'food'),
+  T('m76-block-fresh-6', 'Sửa chữa · Trắng · xanh lá rêu', 'van', 'block', 'fresh', 'oswald', 'aircon'),
+  T('m76-cute-deep-7', 'Spa · Xanh đậm · vàng', 'van', 'cute', 'deep', 'baloo', 'spa'),
+  T('m76-retro-cool-8', 'Nội thất · Bạc · xanh lạnh', 'van', 'retro', 'cool', 'bungee', 'furniture'),
+  T('m76-tile-retro70-9', 'Xe hoa · Retro 70s', 'car', 'tile', 'retro70', 'playfair', 'taxi'),
+  T('m76-enso-coral-10', 'Dạy lái · Trắng · san hô', 'car', 'enso', 'coral', 'brush', 'driving'),
+  T('m76-swoosh-ink-11', 'Nước uống · Đen · vàng', 'van', 'swoosh', 'ink', 'bvp', 'water'),
+  T('m76-minimal-rose-12', 'Vận tải · Hồng phấn · tím', 'van', 'minimal', 'rose', 'montserrat', 'logistics', 'cut'),
+  T('m76-band-lavender-13', 'Vận tải · Trắng · tím', 'truck', 'band', 'lavender', 'oswald', 'logistics'),
+  T('m76-wave-retro70-14', 'Thực phẩm · Retro 70s', 'van', 'wave', 'retro70', 'bvp', 'food'),
+  T('m76-block-navy-15', 'Vận tải · Xanh navy', 'truck', 'block', 'navy', 'archivo', 'logistics'),
+  T('m76-cute-ink-16', 'Spa · Đen · vàng', 'van', 'cute', 'ink', 'baloo', 'spa'),
+  T('m92-swoosh-wood-2-ocean-1', 'Xe công ty · Biển sâu · vàng', 'car', 'swoosh', 'ocean', 'montserrat', 'logistics'),
+  T('m92-swoosh-wood-2-mint-2', 'Xe công ty · Trắng · bạc hà', 'car', 'swoosh', 'mint', 'montserrat', 'logistics'),
+  T('m92-cute-ink-16-rose-3', 'Spa · Hồng phấn · tím', 'van', 'cute', 'rose', 'baloo', 'spa'),
+  T('m92-minimal-retro70-3-candy-4', 'Dạy lái xe · Kẹo hồng', 'car', 'minimal', 'candy', 'archivo', 'driving', 'cut'),
+  T('m92-cute-deep-7-water-5', 'Spa · Trắng · xanh nước', 'van', 'cute', 'water', 'baloo', 'spa'),
+  T('m92-swoosh-wood-2-lavender-6', 'Xe công ty · Trắng · tím', 'car', 'swoosh', 'lavender', 'montserrat', 'logistics'),
+  T('m92-band-teach-4-ocean-7', 'Xe dịch vụ · Biển sâu · vàng', 'car', 'band', 'ocean', 'oswald', 'taxi'),
+  T('m92-block-fresh-6-water-8', 'Sửa chữa · Trắng · xanh nước', 'van', 'block', 'water', 'oswald', 'aircon'),
+  T('m92-enso-cool-1-ink-9', 'Điện lạnh · Đen · vàng', 'van', 'enso', 'ink', 'brush', 'aircon'),
+  T('m92-wave-rose-5-candy-10', 'Rau sạch · Kẹo hồng', 'truck', 'wave', 'candy', 'bvp', 'food'),
+  T('m92-cute-deep-7-coral-11', 'Spa · Trắng · san hô', 'van', 'cute', 'coral', 'baloo', 'spa'),
+  T('m92-wave-rose-5-navy-12', 'Rau sạch · Navy · cam', 'truck', 'wave', 'navy', 'bvp', 'food'),
+  T('m92-tile-retro70-9-teach-13', 'Xe hoa · Trắng · đỏ', 'car', 'tile', 'teach', 'playfair', 'taxi'),
+  T('m92-band-teach-4-navy-14', 'Xe dịch vụ · Navy · cam', 'car', 'band', 'navy', 'oswald', 'taxi'),
+  T('m92-wave-rose-5-retro70-15', 'Rau sạch · Retro 70s', 'truck', 'wave', 'retro70', 'bvp', 'food'),
+  T('m92-swoosh-ink-11-rose-16', 'Nước uống · Hồng phấn · tím', 'van', 'swoosh', 'rose', 'bvp', 'water'),
+  T('m108-wave-rose-5-navy-12-tileblue-1', 'Rau sạch · Kem · gạch bông lam', 'truck', 'wave', 'tileblue', 'bvp', 'food'),
+  T('m108-enso-cool-1-ink-9-mint-2', 'Điện lạnh · Trắng · bạc hà', 'van', 'enso', 'mint', 'brush', 'aircon'),
+  T('m108-wave-rose-5-candy-10-teach-3', 'Rau sạch · Trắng · đỏ', 'truck', 'wave', 'teach', 'bvp', 'food'),
+  T('m108-block-fresh-6-water-8-cool-4', 'Sửa chữa · Bạc · xanh lạnh', 'van', 'block', 'cool', 'oswald', 'aircon'),
+  T('m108-wave-rose-5-navy-12-cool-5', 'Rau sạch · Bạc · xanh lạnh', 'truck', 'wave', 'cool', 'bvp', 'food'),
+  T('m108-minimal-retro70-3-cool-6', 'Dạy lái xe · Bạc · xanh lạnh', 'car', 'minimal', 'cool', 'archivo', 'driving', 'cut'),
+  T('m108-minimal-retro70-3-candy-4-mint-7', 'Dạy lái xe · Trắng · bạc hà', 'car', 'minimal', 'mint', 'archivo', 'driving', 'cut'),
+  T('m108-tile-retro70-9-tileblue-8', 'Xe hoa · Kem · gạch bông lam', 'car', 'tile', 'tileblue', 'playfair', 'taxi'),
+  T('m108-cute-deep-7-teach-9', 'Spa · Trắng · đỏ', 'van', 'cute', 'teach', 'baloo', 'spa'),
+  T('m108-minimal-retro70-3-candy-4-rose-10', 'Dạy lái xe · Hồng phấn · tím', 'car', 'minimal', 'rose', 'archivo', 'driving', 'cut'),
+  T('m108-tile-retro70-9-water-11', 'Xe hoa · Trắng · xanh nước', 'car', 'tile', 'water', 'playfair', 'taxi'),
+  T('m108-swoosh-wood-2-lavender-6-rose-12', 'Xe công ty · Hồng phấn · tím', 'car', 'swoosh', 'rose', 'montserrat', 'logistics'),
+  T('m108-swoosh-wood-2-ocean-1-burgundy-13', 'Xe công ty · Đỏ đô · kem', 'car', 'swoosh', 'burgundy', 'montserrat', 'logistics'),
+  T('m108-cute-ink-16-rose-3-cool-14', 'Spa · Bạc · xanh lạnh', 'van', 'cute', 'cool', 'baloo', 'spa'),
+  T('m108-block-fresh-6-water-8-burgundy-15', 'Sửa chữa · Đỏ đô · kem', 'van', 'block', 'burgundy', 'oswald', 'aircon'),
+  T('m108-swoosh-wood-2-lavender-6-deep-16', 'Xe công ty · Xanh đậm · vàng', 'car', 'swoosh', 'deep', 'montserrat', 'logistics'),
+  T('m124-tile-retro70-9-tileblue-8-navy-1', 'Xe hoa · Navy · cam', 'car', 'tile', 'navy', 'playfair', 'taxi'),
+  T('m124-tile-retro70-9-water-11-cool-2', 'Xe hoa · Bạc · xanh lạnh', 'car', 'tile', 'cool', 'playfair', 'taxi'),
+  T('m124-minimal-retro70-3-candy-4-mint-7-water-3', 'Dạy lái xe · Trắng · xanh nước', 'car', 'minimal', 'water', 'archivo', 'driving', 'cut'),
+  T('m124-band-teach-4-ocean-7-water-4', 'Xe dịch vụ · Trắng · xanh nước', 'car', 'band', 'water', 'oswald', 'taxi'),
+  T('m124-cute-ink-16-rose-3-cool-14-ocean-5', 'Spa · Biển sâu · vàng', 'van', 'cute', 'ocean', 'baloo', 'spa'),
+  T('m124-tile-retro70-9-tileblue-8-ocean-6', 'Xe hoa · Biển sâu · vàng', 'car', 'tile', 'ocean', 'playfair', 'taxi'),
+  T('m124-swoosh-ink-11-deep-7', 'Nước uống · Xanh đậm · vàng', 'van', 'swoosh', 'deep', 'bvp', 'water'),
+  T('m124-cute-deep-7-water-5-navy-8', 'Spa · Navy · cam', 'van', 'cute', 'navy', 'baloo', 'spa'),
+  T('m124-enso-cool-1-ink-9-mint-2-ocean-9', 'Điện lạnh · Biển sâu · vàng', 'van', 'enso', 'ocean', 'brush', 'aircon'),
+  T('m124-cute-ink-16-wood-10', 'Spa · Kem · nâu gỗ', 'van', 'cute', 'wood', 'baloo', 'spa'),
+  T('m124-tile-retro70-9-tileblue-8-candy-11', 'Xe hoa · Kẹo hồng', 'car', 'tile', 'candy', 'playfair', 'taxi'),
+  T('m124-cute-deep-7-teach-9-lavender-12', 'Spa · Trắng · tím', 'van', 'cute', 'lavender', 'baloo', 'spa'),
+  T('m124-swoosh-wood-2-ocean-1-burgundy-13-tileblue-13', 'Xe công ty · Kem · gạch bông lam', 'car', 'swoosh', 'tileblue', 'montserrat', 'logistics'),
+  T('m124-block-fresh-6-ocean-14', 'Sửa chữa · Biển sâu · vàng', 'van', 'block', 'ocean', 'oswald', 'aircon'),
+  T('m124-wave-rose-5-navy-12-ink-15', 'Rau sạch · Đen · vàng', 'truck', 'wave', 'ink', 'bvp', 'food'),
+  T('m124-enso-cool-1-ink-9-mint-2-coral-16', 'Điện lạnh · Trắng · san hô', 'van', 'enso', 'coral', 'brush', 'aircon'),
+  T('m140-enso-cool-1-ink-9-mint-2-coral-16-rose-1', 'Điện lạnh · Hồng phấn · tím', 'van', 'enso', 'rose', 'brush', 'aircon'),
+  T('m140-tile-retro70-9-tileblue-8-inkpaper-2', 'Xe hoa · Giấy dó · mực son', 'car', 'tile', 'inkpaper', 'playfair', 'taxi'),
+  T('m140-block-fresh-6-ocean-14-tileblue-3', 'Sửa chữa · Kem · gạch bông lam', 'van', 'block', 'tileblue', 'oswald', 'aircon'),
+  T('m140-enso-cool-1-ink-9-mint-2-ocean-9-tileblue-4', 'Điện lạnh · Kem · gạch bông lam', 'van', 'enso', 'tileblue', 'brush', 'aircon'),
+  T('m140-cute-ink-16-rose-3-cool-14-tileblue-5', 'Spa · Kem · gạch bông lam', 'van', 'cute', 'tileblue', 'baloo', 'spa'),
+  T('m140-band-teach-4-navy-14-fresh-6', 'Xe dịch vụ · Trắng · xanh lá rêu', 'car', 'band', 'fresh', 'oswald', 'taxi'),
+  T('m140-enso-cool-1-ink-9-mint-2-coral-16-wood-7', 'Điện lạnh · Kem · nâu gỗ', 'van', 'enso', 'wood', 'brush', 'aircon'),
+  T('m140-tile-retro70-9-water-11-deep-8', 'Xe hoa · Xanh đậm · vàng', 'car', 'tile', 'deep', 'playfair', 'taxi'),
+  T('m140-block-fresh-6-ocean-14-retro70-9', 'Sửa chữa · Retro 70s', 'van', 'block', 'retro70', 'oswald', 'aircon'),
+  T('m140-tile-retro70-9-teach-13-mint-10', 'Xe hoa · Trắng · bạc hà', 'car', 'tile', 'mint', 'playfair', 'taxi'),
+  T('m140-wave-rose-5-navy-12-ink-15-wood-11', 'Rau sạch · Kem · nâu gỗ', 'truck', 'wave', 'wood', 'bvp', 'food'),
+  T('m140-enso-cool-1-ink-9-mint-2-coral-16-teach-12', 'Điện lạnh · Trắng · đỏ', 'van', 'enso', 'teach', 'brush', 'aircon'),
+  T('m140-minimal-retro70-3-candy-4-mint-7-ocean-13', 'Dạy lái xe · Biển sâu · vàng', 'car', 'minimal', 'ocean', 'archivo', 'driving', 'cut'),
+  T('m140-cute-ink-16-rose-3-cool-14-ocean-5-burgundy-14', 'Spa · Đỏ đô · kem', 'van', 'cute', 'burgundy', 'baloo', 'spa'),
+  T('m140-enso-cool-1-ink-9-mint-2-ocean-9-water-15', 'Điện lạnh · Trắng · xanh nước', 'van', 'enso', 'water', 'brush', 'aircon'),
+  T('m140-swoosh-wood-2-ink-16', 'Xe công ty · Đen · vàng', 'car', 'swoosh', 'ink', 'montserrat', 'logistics'),
+  T('m156-wave-rose-5-navy-12-ink-15-ocean-1', 'Rau sạch · Biển sâu · vàng', 'truck', 'wave', 'ocean', 'bvp', 'food'),
+  T('m156-minimal-retro70-3-candy-4-mint-7-water-3-tileblue-2', 'Dạy lái xe · Kem · gạch bông lam', 'car', 'minimal', 'tileblue', 'archivo', 'driving', 'cut'),
+  T('m156-swoosh-ink-11-deep-7-inkpaper-3', 'Nước uống · Giấy dó · mực son', 'van', 'swoosh', 'inkpaper', 'bvp', 'water'),
+  T('m156-minimal-retro70-3-candy-4-mint-7-burgundy-4', 'Dạy lái xe · Đỏ đô · kem', 'car', 'minimal', 'burgundy', 'archivo', 'driving', 'cut'),
+  T('m156-band-teach-4-navy-14-rose-5', 'Xe dịch vụ · Hồng phấn · tím', 'car', 'band', 'rose', 'oswald', 'taxi'),
+  T('m156-tile-retro70-9-wood-6', 'Xe hoa · Kem · nâu gỗ', 'car', 'tile', 'wood', 'playfair', 'taxi'),
+  T('m156-wave-rose-5-navy-12-ink-15-lavender-7', 'Rau sạch · Trắng · tím', 'truck', 'wave', 'lavender', 'bvp', 'food'),
+  T('m156-block-fresh-6-water-8-teach-8', 'Sửa chữa · Trắng · đỏ', 'van', 'block', 'teach', 'oswald', 'aircon'),
+  T('m156-cute-ink-16-rose-3-cool-14-ocean-5-fresh-9', 'Spa · Trắng · xanh lá rêu', 'van', 'cute', 'fresh', 'baloo', 'spa'),
+  T('m156-band-teach-4-navy-14-fresh-6-candy-10', 'Xe dịch vụ · Kẹo hồng', 'car', 'band', 'candy', 'oswald', 'taxi'),
+  T('m156-wave-rose-5-navy-12-tileblue-1-coral-11', 'Rau sạch · Trắng · san hô', 'truck', 'wave', 'coral', 'bvp', 'food'),
+  T('m156-band-lavender-13-ocean-12', 'Vận tải · Biển sâu · vàng', 'truck', 'band', 'ocean', 'oswald', 'logistics'),
+  T('m156-tile-retro70-9-tileblue-8-navy-1-rose-13', 'Xe hoa · Hồng phấn · tím', 'car', 'tile', 'rose', 'playfair', 'taxi'),
+  T('m156-band-lavender-13-wood-14', 'Vận tải · Kem · nâu gỗ', 'truck', 'band', 'wood', 'oswald', 'logistics'),
+  T('m156-block-fresh-6-ocean-14-retro70-9-coral-15', 'Sửa chữa · Trắng · san hô', 'van', 'block', 'coral', 'oswald', 'aircon'),
+  T('m156-swoosh-wood-2-mint-2-candy-16', 'Xe công ty · Kẹo hồng', 'car', 'swoosh', 'candy', 'montserrat', 'logistics'),
+  T('m172-minimal-retro70-3-ink-1', 'Dạy lái xe · Đen · vàng', 'car', 'minimal', 'ink', 'archivo', 'driving', 'cut'),
+  T('m172-band-teach-4-navy-14-wood-2', 'Xe dịch vụ · Kem · nâu gỗ', 'car', 'band', 'wood', 'oswald', 'taxi'),
+  T('m172-band-lavender-13-wood-14-cool-3', 'Vận tải · Bạc · xanh lạnh', 'truck', 'band', 'cool', 'oswald', 'logistics'),
+  T('m172-tile-retro70-9-water-11-cool-2-coral-4', 'Xe hoa · Trắng · san hô', 'car', 'tile', 'coral', 'playfair', 'taxi'),
+  T('m172-swoosh-ink-11-mint-5', 'Nước uống · Trắng · bạc hà', 'van', 'swoosh', 'mint', 'bvp', 'water'),
+  T('m172-enso-cool-1-ink-9-mint-2-ocean-9-deep-6', 'Điện lạnh · Xanh đậm · vàng', 'van', 'enso', 'deep', 'brush', 'aircon'),
+  T('m172-block-fresh-6-ocean-14-tileblue-3-navy-7', 'Sửa chữa · Navy · cam', 'van', 'block', 'navy', 'oswald', 'aircon'),
+  T('m172-minimal-rose-12-candy-8', 'Vận tải · Kẹo hồng', 'van', 'minimal', 'candy', 'montserrat', 'logistics', 'cut'),
+  T('m172-cute-ink-16-rose-3-cool-14-tileblue-5-retro70-9', 'Spa · Retro 70s', 'van', 'cute', 'retro70', 'baloo', 'spa'),
+  T('m172-minimal-retro70-3-candy-4-mint-7-water-3-tileblue-2-inkpaper-10', 'Dạy lái xe · Giấy dó · mực son', 'car', 'minimal', 'inkpaper', 'archivo', 'driving', 'cut'),
+  T('m172-block-fresh-6-water-8-burgundy-15-mint-11', 'Sửa chữa · Trắng · bạc hà', 'van', 'block', 'mint', 'oswald', 'aircon'),
+  T('m172-wave-rose-5-navy-12-cool-5-burgundy-12', 'Rau sạch · Đỏ đô · kem', 'truck', 'wave', 'burgundy', 'bvp', 'food'),
+  T('m172-retro-cool-8-tileblue-13', 'Nội thất · Kem · gạch bông lam', 'van', 'retro', 'tileblue', 'bungee', 'furniture'),
+  T('m172-swoosh-ink-11-deep-7-retro70-14', 'Nước uống · Retro 70s', 'van', 'swoosh', 'retro70', 'bvp', 'water'),
+  T('m172-band-teach-4-navy-14-fresh-6-candy-10-ink-15', 'Xe dịch vụ · Đen · vàng', 'car', 'band', 'ink', 'oswald', 'taxi'),
+  T('m172-band-teach-4-navy-14-fresh-6-candy-10-inkpaper-16', 'Xe dịch vụ · Giấy dó · mực son', 'car', 'band', 'inkpaper', 'oswald', 'taxi'),
 ];
 
 // ---------- đo chữ ----------
@@ -449,6 +613,51 @@ function sideBody(c: Ctx): ReactNode {
     return out;
   }
 
+  if (spec.layout === 'enso' || spec.layout === 'tile' || spec.layout === 'retro' || spec.layout === 'cute') {
+    const L = spec.layout;
+    const tb = L === 'tile' ? Math.min(h * 0.11, 120) : 0;
+    const y0 = tb, y1 = h - (L === 'tile' ? tb : L === 'retro' ? h * 0.2 : L === 'cute' ? h * 0.12 : 0);
+    const hh = y1 - y0;
+    if (L === 'tile') {
+      const n = Math.ceil(w / tb);
+      for (const yy of [0, h - tb]) for (let i = 0; i < n; i++) {
+        const x = i * tb, cx = x + tb / 2, cy = yy + tb / 2, r = tb / 2;
+        out.push(<g key={`t${yy}-${i}`} data-role="deco"><rect x={x} y={yy} width={tb + 1} height={tb} fill={p.fg} />
+          <path d={`M${cx} ${cy - r * 0.86}L${cx + r * 0.86} ${cy}L${cx} ${cy + r * 0.86}L${cx - r * 0.86} ${cy}Z`} fill={p.bg} />
+          <path d={`M${cx} ${cy - r * 0.46}L${cx + r * 0.46} ${cy}L${cx} ${cy + r * 0.46}L${cx - r * 0.46} ${cy}Z`} fill={p.acc} /></g>);
+      }
+    } else if (L === 'retro') {
+      const sh = h * 0.05, cols = [p.acc, '#F2B33D', p.sub];
+      cols.forEach((col, i) => out.push(<rect key={`r${i}`} x={0} y={h - h * 0.18 + i * sh * 1.15} width={w} height={sh} fill={col} data-role="deco" />));
+      const R = h * 0.13, sx = dir === -1 ? pad + R * 1.6 : w - pad - R * 1.6, sy = h - h * 0.18 - h * 0.02;
+      cols.forEach((col, i) => out.push(<path key={`a${i}`} d={`M${sx - R + i * R * 0.3} ${sy}A${R - i * R * 0.3} ${R - i * R * 0.3} 0 0 1 ${sx + R - i * R * 0.3} ${sy}Z`} fill={col} data-role="deco" />));
+    } else if (L === 'cute') {
+      const g = Math.min(w, h) * 0.12, rr = g * 0.14;
+      for (let yy = g / 2, j = 0; yy < h * 0.86; yy += g, j++) for (let x = (j % 2 ? g : g / 2); x < w; x += g) out.push(<circle key={`d${j}-${x}`} cx={x} cy={yy} r={rr} fill={p.acc} opacity={0.18} data-role="deco" />);
+      const sr = h * 0.04, n = Math.ceil(w / (2 * sr));
+      let d2 = `M0 ${h + 2}L0 ${h * 0.88}`;
+      for (let i = 0; i < n; i++) d2 += `A${sr} ${sr} 0 0 1 ${(i + 1) * 2 * sr} ${h * 0.88}`;
+      d2 += `L${w} ${h + 2}Z`;
+      out.push(<path key="sc" d={d2} fill={p.acc} data-role="deco" />);
+    }
+    const ic = Math.min(hh * 0.36, w * 0.12);
+    const icx = front(ic), icy = y0 + (hh * 0.6 - ic) / 2;
+    if (L === 'enso') {
+      const R = ic * 0.52, cx = icx + ic / 2, cy = icy + ic / 2, a0 = -0.35, a1 = a0 + Math.PI * 1.72;
+      const P = (a: number) => `${cx + R * Math.cos(a)} ${cy + R * Math.sin(a)}`;
+      out.push(<path key="en" d={`M${P(a0)}A${R} ${R} 0 1 1 ${P(a1)}`} fill="none" stroke={p.fg} strokeWidth={R * 0.13} strokeLinecap="round" data-role="deco" />);
+      const sz = ic * 0.28;
+      out.push(<rect key="seal" x={cx + R * 0.62} y={cy + R * 0.62} width={sz} height={sz} rx={sz * 0.1} fill={p.acc} data-role="deco" />);
+    }
+    const icS = L === 'enso' ? ic * 0.64 : ic;
+    out.push(<g key="ic">{iconOrLogo(icx + (ic - icS) / 2, icy + (ic - icS) / 2, icS, accInk)}</g>);
+    const bx = dir === -1 ? pad + ic + gap * 2 : pad, bw2 = w - pad * 2 - ic - gap * 2;
+    out.push(<g key="b">{fitText(d.brand || '', place({ x: bx, y: y0 + pad * 0.5, w: bw2, h: hh * 0.4 }), { ...brandOpts(ink), anchor: anchorFront }).node}</g>);
+    out.push(<g key="sl">{fitText(d.slogan || '', place({ x: bx, y: y0 + pad * 0.5 + hh * 0.41, w: bw2, h: hh * 0.11 }), { fam: BODY, wt: 800, fill: accInk === p.bg ? ink : (L === 'tile' ? p.fg : accInk), anchor: anchorFront, role: 'slogan' }).node}</g>);
+    out.push(<g key="h">{hotlineBlock({ x: pad, y: y0 + hh * 0.64, w: w - pad * 2, h: hh * 0.3 }, ink, L === 'tile' ? p.fg : accInk)}</g>);
+    return out;
+  }
+
   // swoosh (mặc định)
   out.push(<Swoosh key="sw" w={w} h={h} color={p.acc} color2={p.fg} dir={dir} />);
   const ic = Math.min(h * 0.3, w * 0.12);
@@ -528,8 +737,8 @@ export function CarDecalSvg({ spec, data, panel, logo = '', mode = 'preview', st
   const showPaint = mode === 'preview' || mode === 'mock';
   const sw = Math.max(1.5, Math.min(w, h) * 0.003);
   return (
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${-b} ${-b} ${w + b * 2} ${h + b * 2}`} width={`${w + b * 2}mm`} height={`${h + b * 2}mm`}
-      style={style} data-panel={panel} data-w={w} data-h={h} data-kind={spec.kind}>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox={`${-b} ${-b} ${w + b * 2} ${h + b * 2}`} width={mode === 'preview' ? undefined : `${w + b * 2}mm`} height={mode === 'preview' ? undefined : `${h + b * 2}mm`}
+      style={mode === 'preview' ? { width: '100%', height: 'auto', ...style } : style} data-panel={panel} data-w={w} data-h={h} data-kind={spec.kind}>
       <defs>
         <clipPath id={`${id}-c`}><path d={panelD} clipRule="evenodd" /></clipPath>
         <pattern id={`${id}-hatch`} width={40} height={40} patternUnits="userSpaceOnUse" patternTransform="rotate(45)">

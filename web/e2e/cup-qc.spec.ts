@@ -26,7 +26,7 @@ function makePng(): Buffer {
 const PNG1 = makePng();
 
 test('Ly in logo: mọi ly × dung tích × mẫu, khuôn quạt đúng toán, tải file', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1388800);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { AlertTriangle, Download, FileCode2, Loader2, Scissors, Upload, LayoutGrid } from 'lucide-react';
 import {
-  CUT_PRESETS, CUT_SHAPES, CutoutSvg, EDGE_COLORS, ICONS_3D, KEYCHAIN_SIZES, SHEETS, STICKER_SIZES, STROKE_COLORS, SheetSvg, TEXT_COLORS, TEXT_POS,
+  CUT_NICHES, CUT_PRESETS, CUT_SHAPES, CutoutSvg, EDGE_COLORS, ICONS_3D, KEYCHAIN_SIZES, SHEETS, STICKER_SIZES, STROKE_COLORS, SheetSvg, TEXT_COLORS, TEXT_POS,
   buildCut, defaultCutSpec, icon3d, loadImage, sheetFit, type CutKind, type CutResult, type CutSpec,
 } from '@/lib/cutout-engine';
 import { NAME_FONTS, useCardFonts } from '@/lib/card-engine';
@@ -23,9 +23,15 @@ const COPY: Record<CutKind, { title: string; sub: string; file: string }> = {
   keychain: { title: 'Móc khoá', sub: 'Móc khoá mica in hình + tên, tự chừa tai và lỗ xỏ khoen — tải file cắt laser đúng mm gửi xưởng.', file: 'moc-khoa' },
 };
 
+// ảnh mẫu hiển thị ~100px → 6px/mm × 40mm = 240px là đủ nét (retina), nhẹ hơn ~4× so với độ phân giải in
+const THUMB_PXMM = 6;
+
 export function CutoutStudio({ kind, modeSwitch }: { kind: CutKind; modeSwitch?: ReactNode }) {
   const ready = useCardFonts();
   const presets = CUT_PRESETS.filter((p) => p.kind === kind);
+  const niches = CUT_NICHES.filter((n) => presets.some((p) => p.niche === n.id));
+  const [niche, setNiche] = useState('all');
+  const shown = niche === 'all' ? presets : presets.filter((p) => p.niche === niche);
   const first = presets[0];
   const [spec, setSpec] = useState<CutSpec>({ ...defaultCutSpec(kind), ...first.spec });
   const [presetId, setPresetId] = useState(first.id);
@@ -79,7 +85,7 @@ export function CutoutStudio({ kind, modeSwitch }: { kind: CutKind; modeSwitch?:
       const out: Record<string, CutResult> = {};
       for (const p of presets) {
         const img = p.icon ? await loadImage(icon3d(p.icon)).catch(() => null) : null;
-        out[p.id] = buildCut({ ...defaultCutSpec(kind), ...p.spec, sizeMm: 40 }, img);
+        out[p.id] = buildCut({ ...defaultCutSpec(kind), ...p.spec, sizeMm: 40 }, img, THUMB_PXMM);
         await new Promise((r) => setTimeout(r, 0));
       }
       if (on) setThumbs(out);
@@ -166,13 +172,20 @@ export function CutoutStudio({ kind, modeSwitch }: { kind: CutKind; modeSwitch?:
       <input ref={fileRef} type="file" accept="image/*" className="hidden" onChange={(e) => { onUpload(e.target.files?.[0]); e.target.value = ''; }} data-testid="cut-file" />
 
       {!ready ? (
-        <div className="h-60 flex items-center justify-center gap-2 text-sm text-slate-400"><Loader2 className="w-4 h-4 animate-spin" /> Đang tải font…</div>
+        <div className="min-h-screen flex items-start pt-24 justify-center gap-2 text-sm text-slate-400"><Loader2 className="w-4 h-4 animate-spin" /> Đang tải font…</div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${presets.length})`}>
-              <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-2.5">
-                {presets.map((p) => (
+              {niches.length > 1 && (
+                <div className="flex flex-wrap gap-1.5 mb-3" data-testid="cut-niches">
+                  {[{ id: 'all', name: `Tất cả (${presets.length})` }, ...niches.map((n) => ({ ...n, name: `${n.name} (${presets.filter((p) => p.niche === n.id).length})` }))].map((n) => (
+                    <button key={n.id} type="button" onClick={() => setNiche(n.id)} className={chip(niche === n.id)}>{n.name}</button>
+                  ))}
+                </div>
+              )}
+              <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-2.5 max-h-[620px] overflow-y-auto pr-1">
+                {shown.map((p) => (
                   <button key={p.id} type="button" onClick={() => pickPreset(p.id)} data-testid="cut-preset"
                     className={`rounded-xl border p-1.5 text-left transition-all ${presetId === p.id ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                     <div className="aspect-square rounded-lg bg-[#EEF1F6] grid place-items-center overflow-hidden">

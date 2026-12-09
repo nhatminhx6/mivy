@@ -143,7 +143,7 @@ export default function BrandAssetsPage() {
                 {COVER_TEMPLATES.map((t) => {
                   const active = coverTemplate === t.id;
                   return (
-                    <button key={t.id} onClick={() => { setCoverTemplate(t.id); setScene(''); }} data-active={!scene && active} className="mv-seg-btn flex-1 basis-[45%] text-center">{t.label}</button>
+                    <button key={t.id} onClick={() => { setCoverTemplate(t.id); setScene(''); }} data-testid="cover-tpl" data-mau={t.id} data-active={!scene && active} className="mv-seg-btn flex-1 basis-[45%] text-center">{t.label}</button>
                   );
                 })}
               </div>
@@ -154,7 +154,7 @@ export default function BrandAssetsPage() {
               <div className="mv-label mb-2.5">Mẫu avatar</div>
               <div className="mv-seg !flex flex-wrap w-full">
                 {AVATAR_TEMPLATES.map((t) => (
-                  <button key={t.id} onClick={() => { setAvatarTemplate(t.id); setScene(''); }} data-active={!scene && avatarTemplate === t.id} className="mv-seg-btn flex-1 basis-[45%] text-center">{t.label}</button>
+                  <button key={t.id} onClick={() => { setAvatarTemplate(t.id); setScene(''); }} data-testid="avatar-tpl" data-mau={t.id} data-active={!scene && avatarTemplate === t.id} className="mv-seg-btn flex-1 basis-[45%] text-center">{t.label}</button>
                 ))}
               </div>
             </div>

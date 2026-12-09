@@ -7,7 +7,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  CB_FIELDS, CB_FONTS, CB_FONT_CSS, CB_KINDS, CB_LOOKS, CB_PALETTES, CB_WINDOWS, CakeboxDieline, HeroThumb,
+  CB_FIELDS, CB_FONTS, CB_FONT_CSS, CB_KINDS, CB_LOOKS, CB_STYLES, CB_PALETTES, CB_WINDOWS, CakeboxDieline, HeroThumb,
   cbDieline, cbLook, cbSize, cbSizesFor, cbSpecFor, useCbFonts,
   type CbData, type CbKind, type CbSpec,
 } from '@/lib/cakebox-engine';
@@ -49,7 +49,8 @@ function CakeboxStudio() {
   const [touched, setTouched] = useState(false);
   const [pose, setPose] = useState<CbPose>('closed');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
+  const [styleFilter, setStyleFilter] = useState('all');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
 
@@ -126,12 +127,17 @@ function CakeboxStudio() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${CB_LOOKS.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="cb-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...CB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {CB_LOOKS.map((l) => {
+                {CB_LOOKS.filter((l) => styleFilter === 'all' || CB_STYLES.find((st) => st.id === styleFilter)?.patterns.includes(l.pattern)).map((l) => {
                   const on = spec.look === l.id;
                   const tSpec: CbSpec = { ...spec, look: l.id, palette: l.palette, font: l.font };
                   return (
-                    <button key={l.id} type="button" onClick={() => pickLook(l.id)} data-testid="cb-tpl" data-active={on}
+                    <button key={l.id} type="button" onClick={() => pickLook(l.id)} data-testid="cb-tpl" data-mau={l.id} data-active={on}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm aspect-[4/3] bg-white grid place-items-center">
                         <HeroThumb spec={tSpec} data={touched ? data : l.data} logo={logo || undefined} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -215,6 +221,7 @@ function CakeboxStudio() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
+            {tab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d(spec, data, logo, pose)} rebuildKey={JSON.stringify([spec, data, logo.length, pose])} refitKey={`${spec.kind}|${spec.size}|${pose}`} debounce={300} className="rounded-lg aspect-[4/3] w-full" />}
             {tab === '3d' ? (
               <>
                 <Mockup3DView ref={view3d} build={build3d(spec, data, logo, pose)} rebuildKey={JSON.stringify([spec, data, logo.length, pose])} refitKey={`${spec.kind}|${spec.size}|${pose}`} debounce={300} className="rounded-lg aspect-[4/3] w-full" />

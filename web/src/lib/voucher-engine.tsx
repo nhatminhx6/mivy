@@ -84,20 +84,44 @@ export const VC_PALETTES: VCPalette[] = [
   { id: 'noir', name: 'Đen sang', bg: '#151515', bg2: '#000000', paper: '#F5F3EF', ink: '#151515', sub: '#6B6B6B', gold: '#CFAE6B', onBg: '#FFFFFF' },
   { id: 'coffee', name: 'Nâu cà phê', bg: '#4A3326', bg2: '#2F1F16', paper: '#F7F0E6', ink: '#2F1F16', sub: '#7D6655', gold: '#DDA85E', onBg: '#F7F0E6' },
   { id: 'forest', name: 'Xanh rừng', bg: '#1F4D3A', bg2: '#133426', paper: '#F3F6EF', ink: '#16261D', sub: '#5D6E62', gold: '#E4B95B', onBg: '#FFFFFF' },
+  { id: 'mint', name: 'Xanh mint', bg: '#2E8B78', bg2: '#1F6657', paper: '#F2FAF7', ink: '#123B33', sub: '#5C7A73', gold: '#F2C66D', onBg: '#FFFFFF' },
+  { id: 'lavender', name: 'Tím lavender', bg: '#7B62B8', bg2: '#5A4590', paper: '#F7F4FD', ink: '#2B2050', sub: '#6E6590', gold: '#F1C27D', onBg: '#FFFFFF' },
+  { id: 'mustard', name: 'Vàng mù tạt', bg: '#D9A21B', bg2: '#A87A0C', paper: '#FFFBEF', ink: '#3A2C08', sub: '#7D6A3A', gold: '#3A2C08', onBg: '#2A1F05' },
+  { id: 'coral', name: 'San hô', bg: '#E8664F', bg2: '#C04A36', paper: '#FFF6F2', ink: '#3D1A12', sub: '#8A5E52', gold: '#FFD27A', onBg: '#FFFFFF' },
   { id: 'navy', name: 'Navy', bg: '#1C2E55', bg2: '#111D3A', paper: '#F5F7FB', ink: '#14213D', sub: '#5A6680', gold: '#D6B25E', onBg: '#FFFFFF' },
 ];
 export const vcPalette = (id: string) => VC_PALETTES.find((p) => p.id === id) || VC_PALETTES[0];
 
 // ---------- chủ đề (hoạ tiết + nội dung mẫu theo ngành) ----------
-export type VCTheme = 'spa' | 'nhahang' | 'cafe' | 'cuoi' | 'tet' | 'thoitrang';
+export type VCTheme = 'spa' | 'nhahang' | 'cafe' | 'cuoi' | 'tet' | 'thoitrang' | 'banh' | 'toc' | 'gym' | 'trasua' | 'quanan';
 export const VC_THEMES: { id: VCTheme; name: string }[] = [
   { id: 'spa', name: 'Spa · làm đẹp' }, { id: 'nhahang', name: 'Nhà hàng' }, { id: 'cafe', name: 'Cà phê · trà' },
   { id: 'cuoi', name: 'Tiệc cưới' }, { id: 'tet', name: 'Tết' }, { id: 'thoitrang', name: 'Thời trang' },
+  { id: 'banh', name: 'Tiệm bánh' }, { id: 'toc', name: 'Salon tóc · nail' }, { id: 'gym', name: 'Gym · yoga' },
+  { id: 'trasua', name: 'Trà sữa · ăn vặt' }, { id: 'quanan', name: 'Quán ăn · cơm phở' },
 ];
 
 export type VCData = Record<string, string>;
 const COMMON = { expiry: '31/03/2027', prefix: 'VC', start: '1', count: '200' };
 const THEME_DATA: Record<VCTheme, VCData> = {
+  banh: {
+    brand: 'TIỆM BÁNH THU HÀ', tagline: 'BÁNH KEM · BÁNH NGỌT', vValue: '300.000đ', vNote: 'Dùng cho bánh kem sinh nhật & bánh ngọt',
+    cValue: 'GIẢM 20%', cNote: 'Cho bánh kem đặt trước 1 ngày', reward: 'Tặng 1 hộp cookie bơ',
+    cond: 'Mỗi bánh được đóng 1 dấu\nĐặt bánh qua hotline hoặc fanpage\nKhông quy đổi thành tiền mặt',
+    hotline: '0912 345 678', address: '56 Võ Văn Tần, Q.3, TP.HCM', website: 'tiembanhthuha.vn', prefix: 'TB',
+  },
+  toc: {
+    brand: 'AN KHANG HAIR SALON', tagline: 'CẮT · UỐN · NHUỘM · NAIL', vValue: '400.000đ', vNote: 'Dùng cho mọi dịch vụ tóc & nail',
+    cValue: 'GIẢM 25%', cNote: 'Cho dịch vụ uốn, nhuộm lần đầu', reward: 'Tặng 1 lần gội dưỡng sinh',
+    cond: 'Vui lòng đặt lịch trước\nMỗi lần làm dịch vụ đóng 1 dấu\nKhông quy đổi thành tiền mặt',
+    hotline: '0909 777 321', address: '19 Nguyễn Huệ, Q.1, TP.HCM', website: 'ankhanghair.vn', prefix: 'AH',
+  },
+  gym: {
+    brand: 'GIA KHÁNH FITNESS', tagline: 'GYM · YOGA · BƠI', vValue: '1 THÁNG', vNote: 'Tập không giới hạn mọi bộ môn',
+    cValue: 'TẬP THỬ 7 NGÀY', cNote: 'Miễn phí cho hội viên mới', reward: 'Tặng 1 buổi PT 1 kèm 1',
+    cond: 'Mỗi buổi tập đóng 1 dấu\nMang theo thẻ khi tới phòng tập\nKhông quy đổi thành tiền mặt',
+    hotline: '0938 555 999', address: '210 Cách Mạng Tháng 8, Q.10, TP.HCM', website: 'giakhanhfitness.vn', prefix: 'GF',
+  },
   spa: {
     brand: 'THU HÀ SPA', tagline: 'CHĂM SÓC DA · THƯ GIÃN', vValue: '500.000đ', vNote: 'Áp dụng cho mọi liệu trình chăm sóc da',
     cValue: 'GIẢM 30%', cNote: 'Cho liệu trình đầu tiên tại spa', reward: 'Tặng 1 buổi chăm sóc da 60 phút',
@@ -133,6 +157,18 @@ const THEME_DATA: Record<VCTheme, VCData> = {
     cValue: 'SALE 25%', cNote: 'Toàn bộ bộ sưu tập Xuân Hè', reward: 'Tặng 1 voucher 200.000đ',
     cond: 'Áp dụng tại cửa hàng & online\nKhông áp dụng hàng đang giảm giá\nCòn hạn sử dụng ghi trên phiếu',
     hotline: '0987 654 321', address: '210 Nguyễn Thị Minh Khai, Q.3, TP.HCM', website: 'lunastore.vn', prefix: 'LN',
+  },
+  trasua: {
+    brand: 'TRÀ SỮA MOCHI', tagline: 'TRÀ SỮA · ĂN VẶT', vValue: '50.000đ', vNote: 'Dùng cho mọi món trong menu',
+    cValue: 'MUA 2 TẶNG 1', cNote: 'Áp dụng size M trở lên', reward: 'Tặng 1 ly trà sữa size L',
+    cond: 'Mỗi ly được đóng 1 dấu\nKhông áp dụng cùng khuyến mãi khác\nKhông quy đổi thành tiền mặt',
+    hotline: '0938 222 333', address: '12 Lê Văn Sỹ, Q.3, TP.HCM', website: 'trasuamochi.vn', prefix: 'TS',
+  },
+  quanan: {
+    brand: 'CƠM TẤM BẢO AN', tagline: 'CƠM TẤM · BÚN · PHỞ', vValue: '100.000đ', vNote: 'Dùng tại quán hoặc mang về',
+    cValue: 'GIẢM 15%', cNote: 'Cho hoá đơn từ 150.000đ', reward: 'Tặng 1 phần cơm sườn đặc biệt',
+    cond: 'Mỗi phần ăn được đóng 1 dấu\nÁp dụng cả giao hàng qua hotline\nKhông quy đổi thành tiền mặt',
+    hotline: '0909 456 789', address: '88 Nguyễn Trãi, Q.5, TP.HCM', website: 'comtambaoan.vn', prefix: 'QA',
   },
 };
 const KIND_TITLE: Record<VCKind, string> = { voucher: 'PHIẾU QUÀ TẶNG', loyalty: 'THẺ TÍCH ĐIỂM', coupon: 'COUPON' };
@@ -220,6 +256,154 @@ export const VC_TEMPLATES: VCTemplate[] = [
   T('v-cute-rose', 'Dễ thương · hồng', 'voucher', 'cute', 'spa', 'rose', 'baloo', false),
   T('v-cute-forest', 'Dễ thương · trà', 'voucher', 'cute', 'cafe', 'forest', 'baloo', false),
   T('v-cute-navy', 'Dễ thương · navy', 'voucher', 'cute', 'thoitrang', 'navy', 'baloo', false),
+  T('v-cute-cuoi', 'Dễ thương · cưới hồng', 'voucher', 'cute', 'cuoi', 'rose', 'baloo', false),
+  T('v-brush-rose', 'Thư pháp · spa hồng', 'voucher', 'brush', 'spa', 'rose', 'brush', false),
+  T('v-retro-forest', 'Retro · nhà hàng xanh', 'voucher', 'retro', 'nhahang', 'forest', 'bungee', false),
+  T('v-tile-coffee', 'Gạch bông · cà phê', 'voucher', 'tile', 'cafe', 'coffee', 'playfair', false),
+  T('v-cute-ivory', 'Dễ thương · Tết kem', 'voucher', 'cute', 'tet', 'ivory', 'baloo', false),
+  T('m60-v-banh-coral', 'Tiệm bánh · san hô', 'voucher', 'cute', 'banh', 'coral', 'baloo', false),
+  T('m60-v-banh-frame', 'Tiệm bánh · khung kem', 'voucher', 'frame', 'banh', 'ivory', 'playfair', true),
+  T('m60-l-banh-lav', 'Tiệm bánh · tích điểm tím', 'loyalty', 'center', 'banh', 'lavender', 'baloo', false),
+  T('m60-c-banh-mustard', 'Tiệm bánh · phiếu vàng', 'coupon', 'ticket', 'banh', 'mustard', 'baloo', false),
+  T('m60-v-toc-noir', 'Salon tóc · đen vàng', 'voucher', 'bold', 'toc', 'noir', 'oswald', true),
+  T('m60-v-toc-lav', 'Salon nail · tím', 'voucher', 'frame', 'toc', 'lavender', 'cormorant', true),
+  T('m60-l-toc-mint', 'Salon · tích điểm mint', 'loyalty', 'band', 'toc', 'mint', 'montserrat', false),
+  T('m60-v-toc-retro', 'Salon · retro san hô', 'voucher', 'retro', 'toc', 'coral', 'bungee', false),
+  T('m60-v-gym-mustard', 'Gym · vàng đen', 'voucher', 'bold', 'gym', 'mustard', 'oswald', false),
+  T('m60-v-gym-navy', 'Gym · navy', 'voucher', 'retro', 'gym', 'navy', 'bungee', false),
+  T('m60-l-gym-forest', 'Gym · tích điểm xanh', 'loyalty', 'band', 'gym', 'forest', 'oswald', false),
+  T('m60-c-gym-coral', 'Gym · tập thử', 'coupon', 'ticket', 'gym', 'coral', 'montserrat', false),
+  T('m60-v-spa-mint', 'Spa · mint', 'voucher', 'brush', 'spa', 'mint', 'brush', false),
+  T('m60-v-cafe-mustard', 'Cà phê · gạch vàng', 'voucher', 'tile', 'cafe', 'mustard', 'playfair', false),
+  T('m60-v-cuoi-lav', 'Tiệc cưới · lavender', 'voucher', 'cute', 'cuoi', 'lavender', 'baloo', false),
+  T('m60-c-nhahang-mint', 'Nhà hàng · phiếu mint', 'coupon', 'ticket', 'nhahang', 'mint', 'playfair', true),
+  T('m60-v-trasua-lav', 'Trà sữa · tím dễ thương', 'voucher', 'cute', 'trasua', 'lavender', 'baloo', false),
+  T('m60-v-trasua-mustard', 'Trà sữa · vàng đậm', 'voucher', 'bold', 'trasua', 'mustard', 'bungee', false),
+  T('m60-l-trasua-coral', 'Trà sữa · tích điểm san hô', 'loyalty', 'center', 'trasua', 'coral', 'baloo', false),
+  T('m60-l-trasua-mint', 'Trà sữa · tích điểm mint', 'loyalty', 'band', 'trasua', 'mint', 'montserrat', false),
+  T('m60-c-trasua-mint', 'Trà sữa · phiếu mua 2 tặng 1', 'coupon', 'ticket', 'trasua', 'mint', 'baloo', false),
+  T('m60-v-trasua-retro', 'Trà sữa · retro', 'voucher', 'retro', 'trasua', 'coffee', 'bungee', false),
+  T('m60-v-quanan-red', 'Quán ăn · đỏ đậm', 'voucher', 'bold', 'quanan', 'red', 'oswald', false),
+  T('m60-v-quanan-tile', 'Quán ăn · gạch bông', 'voucher', 'tile', 'quanan', 'navy', 'playfair', false),
+  T('m60-l-quanan-forest', 'Quán cơm · tích điểm xanh', 'loyalty', 'band', 'quanan', 'forest', 'montserrat', false),
+  T('m60-l-quanan-mustard', 'Quán phở · tích điểm vàng', 'loyalty', 'center', 'quanan', 'mustard', 'oswald', false),
+  T('m60-c-quanan-coral', 'Quán ăn · phiếu giảm giá', 'coupon', 'ticket', 'quanan', 'coral', 'montserrat', false),
+  T('m60-v-quanan-brush', 'Quán ăn · thư pháp', 'voucher', 'brush', 'quanan', 'wine', 'brush', false),
+  T('m60-c-cafe-forest', 'Cà phê · phiếu xanh rừng', 'coupon', 'ticket', 'cafe', 'forest', 'oswald', false),
+  T('m60-l-banh-coral', 'Tiệm bánh · tích điểm san hô', 'loyalty', 'band', 'banh', 'coral', 'baloo', false),
+  T('m60-l-toc-rose', 'Tiệm nail · tích điểm hồng', 'loyalty', 'center', 'toc', 'rose', 'playfair', true),
+  T('m60-c-thoitrang-navy', 'Shop thời trang · phiếu navy', 'coupon', 'ticket', 'thoitrang', 'navy', 'oswald', false),
+  T('m76-bold-lavender-1', 'Gym · Tím lavender', 'voucher', 'bold', 'gym', 'lavender', 'oswald', false),
+  T('m76-frame-ivory-2', 'Nhà hàng · Ngà cưới', 'voucher', 'frame', 'nhahang', 'ivory', 'cormorant', true),
+  T('m76-retro-noir-3', 'Salon · Đen sang', 'voucher', 'retro', 'toc', 'noir', 'bungee', false),
+  T('m76-band-mustard-4', 'Quán cơm · Vàng mù tạt', 'loyalty', 'band', 'quanan', 'mustard', 'montserrat', false),
+  T('m76-tile-forest-5', 'Quán ăn · Xanh rừng', 'voucher', 'tile', 'quanan', 'forest', 'playfair', false),
+  T('m76-cute-noir-6', 'Dễ thương · Đen sang', 'voucher', 'cute', 'thoitrang', 'noir', 'baloo', false),
+  T('m76-ticket-rose-7', 'Cà phê · Hồng nude', 'coupon', 'ticket', 'cafe', 'rose', 'baloo', false),
+  T('m76-brush-forest-8', 'Thư pháp · Xanh rừng', 'voucher', 'brush', 'tet', 'forest', 'brush', false),
+  T('m76-center-lavender-9', 'Spa · Tím lavender', 'loyalty', 'center', 'spa', 'lavender', 'playfair', true),
+  T('m76-bold-lavender-10', 'Nhà hàng · Tím lavender', 'voucher', 'bold', 'nhahang', 'lavender', 'playfair', true),
+  T('m76-frame-red-11', 'Salon nail · Đỏ Tết', 'voucher', 'frame', 'toc', 'red', 'cormorant', true),
+  T('m76-retro-mustard-12', 'Gym · Vàng mù tạt', 'voucher', 'retro', 'gym', 'mustard', 'bungee', false),
+  T('m76-band-mustard-13', 'Trà sữa · Vàng mù tạt', 'loyalty', 'band', 'trasua', 'mustard', 'montserrat', false),
+  T('m76-tile-red-14', 'Quán ăn · Đỏ Tết', 'voucher', 'tile', 'quanan', 'red', 'playfair', false),
+  T('m76-cute-forest-15', 'Trà sữa · Xanh rừng', 'voucher', 'cute', 'trasua', 'forest', 'baloo', false),
+  T('m76-ticket-coral-16', 'Cà phê · San hô', 'coupon', 'ticket', 'cafe', 'coral', 'baloo', false),
+  T('m92-c-thoitrang-navy-coral-1', 'Shop thời trang · phiếu san hô', 'coupon', 'ticket', 'thoitrang', 'coral', 'oswald', false),
+  T('m92-v-tile-forest-noir-2', 'Gạch bông · đen sang', 'voucher', 'tile', 'spa', 'noir', 'cormorant', false),
+  T('m92-c-thoitrang-navy-rose-3', 'Shop thời trang · phiếu hồng nude', 'coupon', 'ticket', 'thoitrang', 'rose', 'oswald', false),
+  T('m92-band-mustard-13-lavender-4', 'Trà sữa · Tím lavender', 'loyalty', 'band', 'trasua', 'lavender', 'montserrat', false),
+  T('m92-l-trasua-coral-coffee-5', 'Trà sữa · tích điểm nâu cà phê', 'loyalty', 'center', 'trasua', 'coffee', 'baloo', false),
+  T('m92-v-nhahang-coral-6', 'Nhà hàng · san hô', 'voucher', 'bold', 'nhahang', 'coral', 'playfair', true),
+  T('m92-frame-red-11-forest-7', 'Salon nail · Xanh rừng', 'voucher', 'frame', 'toc', 'forest', 'cormorant', true),
+  T('m92-l-cafe-navy-noir-8', 'Trà sữa · đen sang', 'loyalty', 'center', 'cafe', 'noir', 'baloo', false),
+  T('m92-ticket-rose-7-noir-9', 'Cà phê · Đen sang', 'coupon', 'ticket', 'cafe', 'noir', 'baloo', false),
+  T('m92-v-banh-coral-noir-10', 'Tiệm bánh · đen sang', 'voucher', 'cute', 'banh', 'noir', 'baloo', false),
+  T('m92-band-mustard-4-lavender-11', 'Quán cơm · Tím lavender', 'loyalty', 'band', 'quanan', 'lavender', 'montserrat', false),
+  T('m92-v-cute-navy-lavender-12', 'Dễ thương · tím lavender', 'voucher', 'cute', 'thoitrang', 'lavender', 'baloo', false),
+  T('m92-bold-lavender-1-ivory-13', 'Gym · Ngà cưới', 'voucher', 'bold', 'gym', 'ivory', 'oswald', false),
+  T('m92-c-nhahang-noir-14', 'Nhà hàng · đen sang', 'coupon', 'ticket', 'nhahang', 'noir', 'playfair', true),
+  T('m92-retro-noir-3-mustard-15', 'Salon · Vàng mù tạt', 'voucher', 'retro', 'toc', 'mustard', 'bungee', false),
+  T('m92-v-gym-navy-forest-16', 'Gym · xanh rừng', 'voucher', 'retro', 'gym', 'forest', 'bungee', false),
+  T('m108-l-cafe-navy-noir-8-mint-1', 'Trà sữa · xanh mint', 'loyalty', 'center', 'cafe', 'mint', 'baloo', false),
+  T('m108-c-cuoi-rose-2', 'Tiệc cưới · hồng nude', 'coupon', 'ticket', 'cuoi', 'rose', 'cormorant', true),
+  T('m108-c-nhahang-noir-14-lavender-3', 'Nhà hàng · tím lavender', 'coupon', 'ticket', 'nhahang', 'lavender', 'playfair', true),
+  T('m108-band-mustard-13-lavender-4-coffee-4', 'Trà sữa · Nâu cà phê', 'loyalty', 'band', 'trasua', 'coffee', 'montserrat', false),
+  T('m108-v-spa-noir-coffee-5', 'Spa · nâu cà phê', 'voucher', 'bold', 'spa', 'coffee', 'cormorant', true),
+  T('m108-v-banh-coral-mustard-6', 'Tiệm bánh · vàng mù tạt', 'voucher', 'cute', 'banh', 'mustard', 'baloo', false),
+  T('m108-c-cafe-forest-rose-7', 'Cà phê · phiếu hồng nude', 'coupon', 'ticket', 'cafe', 'rose', 'oswald', false),
+  T('m108-frame-red-11-forest-7-noir-8', 'Salon nail · Đen sang', 'voucher', 'frame', 'toc', 'noir', 'cormorant', true),
+  T('m108-bold-lavender-1-ivory-13-coral-9', 'Gym · San hô', 'voucher', 'bold', 'gym', 'coral', 'oswald', false),
+  T('m108-l-trasua-coral-navy-10', 'Trà sữa · tích điểm navy', 'loyalty', 'center', 'trasua', 'navy', 'baloo', false),
+  T('m108-c-cuoi-red-11', 'Tiệc cưới · đỏ Tết', 'coupon', 'ticket', 'cuoi', 'red', 'cormorant', true),
+  T('m108-cute-forest-15-coral-12', 'Trà sữa · San hô', 'voucher', 'cute', 'trasua', 'coral', 'baloo', false),
+  T('m108-v-toc-retro-lavender-13', 'Salon · retro tím lavender', 'voucher', 'retro', 'toc', 'lavender', 'bungee', false),
+  T('m108-band-mustard-4-lavender-11-ivory-14', 'Quán cơm · Ngà cưới', 'loyalty', 'band', 'quanan', 'ivory', 'montserrat', false),
+  T('m108-cute-noir-6-mustard-15', 'Dễ thương · Vàng mù tạt', 'voucher', 'cute', 'thoitrang', 'mustard', 'baloo', false),
+  T('m108-c-nhahang-noir-14-red-16', 'Nhà hàng · đỏ Tết', 'coupon', 'ticket', 'nhahang', 'red', 'playfair', true),
+  T('m124-c-cuoi-rose-2-lavender-1', 'Tiệc cưới · tím lavender', 'coupon', 'ticket', 'cuoi', 'lavender', 'cormorant', true),
+  T('m124-c-cuoi-red-11-mint-2', 'Tiệc cưới · xanh mint', 'coupon', 'ticket', 'cuoi', 'mint', 'cormorant', true),
+  T('m124-l-cafe-navy-noir-8-wine-3', 'Trà sữa · đỏ rượu', 'loyalty', 'center', 'cafe', 'wine', 'baloo', false),
+  T('m124-c-cafe-forest-rose-7-coral-4', 'Cà phê · phiếu san hô', 'coupon', 'ticket', 'cafe', 'coral', 'oswald', false),
+  T('m124-band-mustard-4-lavender-11-rose-5', 'Quán cơm · Hồng nude', 'loyalty', 'band', 'quanan', 'rose', 'montserrat', false),
+  T('m124-v-toc-retro-lavender-13-coffee-7', 'Salon · retro nâu cà phê', 'voucher', 'retro', 'toc', 'coffee', 'bungee', false),
+  T('m124-retro-noir-3-mustard-15-red-8', 'Salon · Đỏ Tết', 'voucher', 'retro', 'toc', 'red', 'bungee', false),
+  T('m124-v-cafe-forest-mint-9', 'Cà phê · xanh mint', 'voucher', 'bold', 'cafe', 'mint', 'baloo', false),
+  T('m124-c-thoitrang-navy-coral-1-wine-10', 'Shop thời trang · phiếu đỏ rượu', 'coupon', 'ticket', 'thoitrang', 'wine', 'oswald', false),
+  T('m124-v-banh-coral-ivory-11', 'Tiệm bánh · ngà cưới', 'voucher', 'cute', 'banh', 'ivory', 'baloo', false),
+  T('m124-l-cafe-navy-noir-8-mint-1-red-12', 'Trà sữa · đỏ Tết', 'loyalty', 'center', 'cafe', 'red', 'baloo', false),
+  T('m124-v-banh-coral-mustard-6-mint-13', 'Tiệm bánh · xanh mint', 'voucher', 'cute', 'banh', 'mint', 'baloo', false),
+  T('m124-l-trasua-coral-navy-10-mustard-14', 'Trà sữa · tích điểm vàng mù tạt', 'loyalty', 'center', 'trasua', 'mustard', 'baloo', false),
+  T('m124-v-banh-coral-mustard-6-red-15', 'Tiệm bánh · đỏ Tết', 'voucher', 'cute', 'banh', 'red', 'baloo', false),
+  T('m124-retro-noir-3-mustard-15-forest-16', 'Salon · Xanh rừng', 'voucher', 'retro', 'toc', 'forest', 'bungee', false),
+  T('m140-cute-noir-6-mustard-15-mint-1', 'Dễ thương · Xanh mint', 'voucher', 'cute', 'thoitrang', 'mint', 'baloo', false),
+  T('m140-cute-noir-6-ivory-2', 'Dễ thương · Ngà cưới', 'voucher', 'cute', 'thoitrang', 'ivory', 'baloo', false),
+  T('m140-cute-noir-6-mustard-15-rose-3', 'Dễ thương · Hồng nude', 'voucher', 'cute', 'thoitrang', 'rose', 'baloo', false),
+  T('m140-c-thoitrang-navy-mustard-4', 'Shop thời trang · phiếu vàng mù tạt', 'coupon', 'ticket', 'thoitrang', 'mustard', 'oswald', false),
+  T('m140-l-trasua-coral-navy-10-rose-5', 'Trà sữa · tích điểm hồng nude', 'loyalty', 'center', 'trasua', 'rose', 'baloo', false),
+  T('m140-l-nhahang-mint-6', 'Nhà hàng · xanh mint', 'loyalty', 'center', 'nhahang', 'mint', 'playfair', true),
+  T('m140-l-trasua-coral-ivory-7', 'Trà sữa · tích điểm ngà cưới', 'loyalty', 'center', 'trasua', 'ivory', 'baloo', false),
+  T('m140-bold-lavender-1-ivory-13-coral-9-forest-8', 'Gym · Xanh rừng', 'voucher', 'bold', 'gym', 'forest', 'oswald', false),
+  T('m140-band-mustard-13-lavender-4-coffee-4-rose-9', 'Trà sữa · Hồng nude', 'loyalty', 'band', 'trasua', 'rose', 'montserrat', false),
+  T('m140-l-cafe-navy-coral-10', 'Trà sữa · san hô', 'loyalty', 'center', 'cafe', 'coral', 'baloo', false),
+  T('m140-l-cafe-navy-noir-8-mint-1-mustard-11', 'Trà sữa · vàng mù tạt', 'loyalty', 'center', 'cafe', 'mustard', 'baloo', false),
+  T('m140-c-nhahang-coffee-12', 'Nhà hàng · nâu cà phê', 'coupon', 'ticket', 'nhahang', 'coffee', 'playfair', true),
+  T('m140-frame-red-11-forest-7-wine-13', 'Salon nail · Đỏ rượu', 'voucher', 'frame', 'toc', 'wine', 'cormorant', true),
+  T('m140-frame-red-11-mint-14', 'Salon nail · Xanh mint', 'voucher', 'frame', 'toc', 'mint', 'cormorant', true),
+  T('m140-v-tile-forest-ivory-15', 'Gạch bông · ngà cưới', 'voucher', 'tile', 'spa', 'ivory', 'cormorant', false),
+  T('m140-v-banh-coral-ivory-11-coffee-16', 'Tiệm bánh · nâu cà phê', 'voucher', 'cute', 'banh', 'coffee', 'baloo', false),
+  T('m156-c-cafe-forest-rose-7-wine-1', 'Cà phê · phiếu đỏ rượu', 'coupon', 'ticket', 'cafe', 'wine', 'oswald', false),
+  T('m156-frame-red-11-forest-7-wine-13-rose-2', 'Salon nail · Hồng nude', 'voucher', 'frame', 'toc', 'rose', 'cormorant', true),
+  T('m156-v-gym-navy-coffee-3', 'Gym · nâu cà phê', 'voucher', 'retro', 'gym', 'coffee', 'bungee', false),
+  T('m156-cute-noir-6-mustard-15-rose-3-red-4', 'Dễ thương · Đỏ Tết', 'voucher', 'cute', 'thoitrang', 'red', 'baloo', false),
+  T('m156-c-cafe-forest-rose-7-coral-4-mint-5', 'Cà phê · phiếu xanh mint', 'coupon', 'ticket', 'cafe', 'mint', 'oswald', false),
+  T('m156-brush-forest-8-navy-6', 'Thư pháp · Navy', 'voucher', 'brush', 'tet', 'navy', 'brush', false),
+  T('m156-v-tile-forest-ivory-15-coral-7', 'Gạch bông · san hô', 'voucher', 'tile', 'spa', 'coral', 'cormorant', false),
+  T('m156-c-cuoi-rose-2-lavender-1-navy-8', 'Tiệc cưới · navy', 'coupon', 'ticket', 'cuoi', 'navy', 'cormorant', true),
+  T('m156-c-cuoi-red-11-mustard-9', 'Tiệc cưới · vàng mù tạt', 'coupon', 'ticket', 'cuoi', 'mustard', 'cormorant', true),
+  T('m156-v-banh-coral-ivory-11-navy-10', 'Tiệm bánh · navy', 'voucher', 'cute', 'banh', 'navy', 'baloo', false),
+  T('m156-v-retro-navy-wine-11', 'Retro · đỏ rượu', 'voucher', 'retro', 'nhahang', 'wine', 'oswald', false),
+  T('m156-c-cuoi-rose-2-coral-12', 'Tiệc cưới · san hô', 'coupon', 'ticket', 'cuoi', 'coral', 'cormorant', true),
+  T('m156-band-mustard-13-lavender-4-wine-13', 'Trà sữa · Đỏ rượu', 'loyalty', 'band', 'trasua', 'wine', 'montserrat', false),
+  T('m156-band-mustard-13-ivory-14', 'Trà sữa · Ngà cưới', 'loyalty', 'band', 'trasua', 'ivory', 'montserrat', false),
+  T('m156-l-cafe-navy-coral-10-ivory-15', 'Trà sữa · ngà cưới', 'loyalty', 'center', 'cafe', 'ivory', 'baloo', false),
+  T('m156-retro-noir-3-mustard-15-red-8-ivory-16', 'Salon · Ngà cưới', 'voucher', 'retro', 'toc', 'ivory', 'bungee', false),
+  T('m172-retro-noir-3-mustard-15-red-8-ivory-16-navy-1', 'Salon · Navy', 'voucher', 'retro', 'toc', 'navy', 'bungee', false),
+  T('m172-v-retro-navy-wine-11-noir-2', 'Retro · đen sang', 'voucher', 'retro', 'nhahang', 'noir', 'oswald', false),
+  T('m172-tile-red-14-noir-3', 'Quán ăn · Đen sang', 'voucher', 'tile', 'quanan', 'noir', 'playfair', false),
+  T('m172-c-cafe-forest-rose-7-coral-4-mint-5-lavender-4', 'Cà phê · phiếu tím lavender', 'coupon', 'ticket', 'cafe', 'lavender', 'oswald', false),
+  T('m172-c-thoitrang-navy-rose-3-mint-5', 'Shop thời trang · phiếu xanh mint', 'coupon', 'ticket', 'thoitrang', 'mint', 'oswald', false),
+  T('m172-cute-forest-15-coral-12-red-6', 'Trà sữa · Đỏ Tết', 'voucher', 'cute', 'trasua', 'red', 'baloo', false),
+  T('m172-bold-lavender-1-ivory-13-coral-9-navy-7', 'Gym · Navy', 'voucher', 'bold', 'gym', 'navy', 'oswald', false),
+  T('m172-v-spa-noir-coffee-5-forest-8', 'Spa · xanh rừng', 'voucher', 'bold', 'spa', 'forest', 'cormorant', true),
+  T('m172-l-trasua-coral-red-9', 'Trà sữa · tích điểm đỏ Tết', 'loyalty', 'center', 'trasua', 'red', 'baloo', false),
+  T('m172-band-mustard-4-red-10', 'Quán cơm · Đỏ Tết', 'loyalty', 'band', 'quanan', 'red', 'montserrat', false),
+  T('m172-cute-noir-6-mustard-15-rose-3-coffee-11', 'Dễ thương · Nâu cà phê', 'voucher', 'cute', 'thoitrang', 'coffee', 'baloo', false),
+  T('m172-c-cafe-forest-rose-7-coral-4-noir-12', 'Cà phê · phiếu đen sang', 'coupon', 'ticket', 'cafe', 'noir', 'oswald', false),
+  T('m172-v-tile-navy-mustard-13', 'Gạch bông · vàng mù tạt', 'voucher', 'tile', 'nhahang', 'mustard', 'playfair', false),
+  T('m172-v-spa-noir-lavender-14', 'Spa · tím lavender', 'voucher', 'bold', 'spa', 'lavender', 'cormorant', true),
+  T('m172-band-mustard-13-noir-15', 'Trà sữa · Đen sang', 'loyalty', 'band', 'trasua', 'noir', 'montserrat', false),
+  T('m172-frame-red-11-forest-7-wine-13-mustard-16', 'Salon nail · Vàng mù tạt', 'voucher', 'frame', 'toc', 'mustard', 'cormorant', true),
 ];
 export const GOALS = [8, 10, 12];
 
@@ -323,6 +507,70 @@ function Motif({ theme, b, c, c2, id }: { theme: VCTheme; b: Box; c: string; c2:
       {flower(0.5, 0.5, 1.2, 1)}{flower(0.78, 0.25, 1, 2)}{flower(0.3, 0.72, 0.9, 3)}{flower(0.9, 0.62, 0.8, 4)}{flower(0.62, 0.1, 0.6, 5)}
       {coin(0.15, 0.25, 1, 6)}{coin(0.3, 0.12, 0.7, 7)}
     </>;
+  } else if (theme === 'banh') {
+    // cupcake + chấm bi rắc
+    const cup = (fx: number, fy: number, k: number, key: number) => {
+      const [x, y] = P(fx, fy); const w = s * 0.2 * k, h = s * 0.16 * k;
+      return <g key={key}>
+        <path d={`M${x - w / 2} ${y}L${x - w * 0.36} ${y + h}H${x + w * 0.36}L${x + w / 2} ${y}Z`} fill={c2} />
+        {[-0.25, 0, 0.25].map((d, i) => <line key={i} x1={x + w * d} y1={y + h * 0.08} x2={x + w * d * 0.75} y2={y + h * 0.95} stroke={c} strokeWidth={s * 0.008} />)}
+        <path d={`M${x - w * 0.56} ${y}C${x - w * 0.6} ${y - h * 0.7} ${x - w * 0.1} ${y - h * 0.6} ${x} ${y - h * 1.05}C${x + w * 0.1} ${y - h * 0.6} ${x + w * 0.6} ${y - h * 0.7} ${x + w * 0.56} ${y}Z`} fill={c} />
+        <circle cx={x} cy={y - h * 1.15} r={w * 0.1} fill={c2} />
+      </g>;
+    };
+    let sd = 5; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    art = <>{cup(0.55, 0.5, 1.4, 1)}{cup(0.85, 0.82, 0.9, 2)}{cup(0.22, 0.85, 0.8, 3)}
+      {Array.from({ length: 14 }, (_, i) => { const [x, y] = P(R(), R()); return <circle key={`d${i}`} cx={x} cy={y} r={s * (0.012 + R() * 0.012)} fill={i % 2 ? c : c2} />; })}</>;
+  } else if (theme === 'toc') {
+    // kéo + lược
+    const [x, y] = P(0.55, 0.5); const r = s * 0.1;
+    art = <g>
+      <circle cx={x - r * 1.1} cy={y + r * 2} r={r * 0.7} fill="none" stroke={c} strokeWidth={s * 0.02} />
+      <circle cx={x + r * 1.1} cy={y + r * 2} r={r * 0.7} fill="none" stroke={c} strokeWidth={s * 0.02} />
+      <path d={`M${x - r * 0.75} ${y + r * 1.45}L${x + r * 0.9} ${y - r * 2.6}`} stroke={c} strokeWidth={s * 0.03} strokeLinecap="round" />
+      <path d={`M${x + r * 0.75} ${y + r * 1.45}L${x - r * 0.9} ${y - r * 2.6}`} stroke={c} strokeWidth={s * 0.03} strokeLinecap="round" />
+      <circle cx={x} cy={y + r * 0.95} r={s * 0.015} fill={c2} />
+      <g transform={`rotate(-25 ${b.x + b.w * 0.2} ${b.y + b.h * 0.3})`}>
+        <rect x={b.x + b.w * 0.05} y={b.y + b.h * 0.24} width={s * 0.4} height={s * 0.06} rx={s * 0.015} fill={c2} />
+        {Array.from({ length: 12 }, (_, i) => <rect key={i} x={b.x + b.w * 0.05 + s * 0.015 + i * s * 0.031} y={b.y + b.h * 0.24 + s * 0.055} width={s * 0.012} height={s * 0.07} fill={c2} />)}
+      </g>
+    </g>;
+  } else if (theme === 'gym') {
+    // tạ đôi + tia sét
+    const [x, y] = P(0.55, 0.45); const L = s * 0.55;
+    art = <g transform={`rotate(-30 ${x} ${y})`}>
+      <rect x={x - L / 2} y={y - s * 0.02} width={L} height={s * 0.04} fill={c} />
+      {[-1, 1].map((d) => <g key={d}>
+        <rect x={x + d * L * 0.36 - s * 0.03} y={y - s * 0.12} width={s * 0.06} height={s * 0.24} rx={s * 0.01} fill={c} />
+        <rect x={x + d * L * 0.46 - s * 0.025} y={y - s * 0.09} width={s * 0.05} height={s * 0.18} rx={s * 0.01} fill={c2} />
+      </g>)}
+      <path d={`M${x + s * 0.05} ${y + s * 0.2}l${-s * 0.08} ${s * 0.14}h${s * 0.06}l${-s * 0.05} ${s * 0.13}l${s * 0.12} ${-s * 0.17}h${-s * 0.06}l${s * 0.05} ${-s * 0.1}z`} fill={c2} />
+    </g>;
+  } else if (theme === 'trasua') {
+    // ly trà sữa + trân châu rơi
+    const cupT = (fx: number, fy: number, k: number, key: number) => {
+      const [x, y] = P(fx, fy); const w = s * 0.24 * k, h = s * 0.34 * k;
+      return <g key={key}>
+        <path d={`M${x - w / 2} ${y - h / 2}L${x - w * 0.38} ${y + h / 2}H${x + w * 0.38}L${x + w / 2} ${y - h / 2}Z`} fill={c} />
+        <rect x={x - w * 0.56} y={y - h * 0.62} width={w * 1.12} height={h * 0.12} rx={h * 0.05} fill={c2} />
+        <line x1={x + w * 0.1} y1={y - h * 0.62} x2={x + w * 0.3} y2={y - h * 0.95} stroke={c2} strokeWidth={w * 0.09} strokeLinecap="round" />
+        {[[-0.2, 0.32], [0, 0.36], [0.2, 0.32], [-0.1, 0.2], [0.1, 0.2]].map(([dx, dy], i) => <circle key={i} cx={x + w * dx} cy={y + h * dy} r={w * 0.075} fill={c2} />)}
+      </g>;
+    };
+    let sd = 11; const R = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    art = <>{cupT(0.58, 0.5, 1.3, 1)}{cupT(0.9, 0.8, 0.7, 2)}
+      {Array.from({ length: 12 }, (_, i) => { const [x, y] = P(R(), R()); return <circle key={`b${i}`} cx={x} cy={y} r={s * (0.014 + R() * 0.012)} fill={i % 2 ? c : c2} />; })}</>;
+  } else if (theme === 'quanan') {
+    // tô + đũa + hơi nóng
+    const [x, y] = P(0.55, 0.6); const r = s * 0.26;
+    art = <g>
+      <path d={`M${x - r} ${y}A${r} ${r * 0.85} 0 0 0 ${x + r} ${y}Z`} fill={c} />
+      <rect x={x - r * 1.08} y={y - r * 0.08} width={r * 2.16} height={r * 0.12} rx={r * 0.06} fill={c2} />
+      <rect x={x - r * 0.32} y={y + r * 0.78} width={r * 0.64} height={r * 0.1} rx={r * 0.04} fill={c} />
+      <line x1={x + r * 0.2} y1={y - r * 0.15} x2={x + r * 1.2} y2={y - r * 1.25} stroke={c2} strokeWidth={s * 0.018} strokeLinecap="round" />
+      <line x1={x + r * 0.42} y1={y - r * 0.1} x2={x + r * 1.4} y2={y - r * 1.1} stroke={c2} strokeWidth={s * 0.018} strokeLinecap="round" />
+      {[-0.45, 0, 0.45].map((d, i) => <path key={i} d={`M${x + r * d} ${y - r * 0.3}c${r * 0.15} ${-r * 0.2} ${-r * 0.15} ${-r * 0.35} 0 ${-r * 0.55}s${-r * 0.15} ${-r * 0.35} 0 ${-r * 0.55}`} stroke={c} strokeWidth={s * 0.014} fill="none" strokeLinecap="round" />)}
+    </g>;
   } else {
     // thời trang: sọc chéo + vòng tròn lớn
     art = <>

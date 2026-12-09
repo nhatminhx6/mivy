@@ -5,7 +5,7 @@ import path from 'path';
 // QC Giấy khen · chứng nhận: mọi mẫu (+ chữ dài, A3, dọc/ngang, song ngữ) — chữ nằm trong khổ, không đè nhau, không quá nhỏ;
 // danh sách 30 người = 30 tấm, số hiệu chạy; tải PNG/PDF (đủ trang + khuôn ép kim) / ảnh 3D; không lỗi trang.
 const OUT = process.env.QC_OUT || path.join(__dirname, '..', 'test-results', 'certificate');
-const NAMES = ['Học sinh giỏi · cổ điển đỏ', 'Học sinh tiên tiến · xanh', 'Nhân viên xuất sắc · nguyệt quế', 'Nhân viên xuất sắc · dọc', 'Bằng khen · đỏ trang trọng', 'Bằng khen · xanh lá', 'Khoá học · hiện đại navy', 'Khoá học · nguyệt quế ngọc', 'Khoá học · tối giản', 'Sự kiện · ruy băng đỏ rượu', 'Sự kiện · tím dọc', 'Sự kiện · nâu kem', 'Học sinh giỏi · thiếu nhi', 'Bé ngoan · bạc hà dọc', 'Nhân viên xuất sắc · gạch bông', 'Sự kiện · gạch bông đỏ', 'Sự kiện · retro cầu vồng', 'Khoá học · retro dọc', 'Khoá học · thư pháp', 'Nhân viên xuất sắc · thư pháp dọc'];
+const NAMES = ['Học sinh giỏi · cổ điển đỏ', 'Học sinh tiên tiến · xanh', 'Nhân viên xuất sắc · nguyệt quế', 'Nhân viên xuất sắc · dọc', 'Bằng khen · đỏ trang trọng', 'Bằng khen · xanh lá', 'Khoá học · hiện đại navy', 'Khoá học · nguyệt quế ngọc', 'Khoá học · tối giản', 'Sự kiện · ruy băng đỏ rượu', 'Sự kiện · tím dọc', 'Sự kiện · nâu kem', 'Học sinh giỏi · thiếu nhi', 'Bé ngoan · bạc hà dọc', 'Nhân viên xuất sắc · gạch bông', 'Sự kiện · gạch bông đỏ', 'Sự kiện · retro cầu vồng', 'Khoá học · retro dọc', 'Khoá học · thư pháp', 'Nhân viên xuất sắc · thư pháp dọc', 'Sự kiện · thư pháp mực tàu', 'Học sinh giỏi · gạch bông dọc', 'Bé chăm ngoan · bạc hà'];
 
 async function pick(page: Page, name: string) {
   const tpls = page.getByTestId('ct-tpl');
@@ -47,18 +47,19 @@ async function audit(page: Page, label: string) {
 }
 
 test('Giấy khen · chứng nhận: mọi mẫu, danh sách, xuất file, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(720_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1500, height: 1100 });
   await page.goto('/studio/certificate');
   await expect(page.getByTestId('ct-tpl').first()).toBeVisible({ timeout: 90_000 });
-  await expect(page.getByTestId('ct-tpl')).toHaveCount(33);
+  await expect(page.getByTestId('ct-tpl')).toHaveCount(44);
   await page.getByTestId('tab-flat').click();
 
   // mọi mẫu A4 + A3
-  for (const [i, name] of NAMES.entries()) {
+  const ALL = await page.getByTestId('ct-tpl').evaluateAll((els) => els.map((e) => e.querySelector(':scope > div:last-child')?.textContent || ''));
+  for (const [i, name] of ALL.entries()) {
     await pick(page, name);
     await audit(page, name);
     await page.locator('[data-testid="ct-flat"]').screenshot({ path: path.join(OUT, `mau-${String(i + 1).padStart(2, '0')}.png`) });

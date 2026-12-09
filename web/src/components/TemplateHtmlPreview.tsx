@@ -57,7 +57,9 @@ export const TemplateHtmlPreview = forwardRef<TemplateHtmlPreviewHandle, {
       if ((document as any).fonts?.ready) await (document as any).fonts.ready;
       const { toPng } = await import('html-to-image');
       const embedded = await embedFontCss(template.css || '');
-      const url = await toPng(nodeRef.current!, { width: template.w, height: template.h, pixelRatio: 2, cacheBust: false, fontEmbedCSS: embedded, skipFonts: !embedded });
+      const url = await toPng(nodeRef.current!, { width: template.w, height: template.h, pixelRatio: 2, cacheBust: false, fontEmbedCSS: embedded, skipFonts: !embedded,
+        // khung xem trước đang scale() cho vừa màn hình → bỏ scale khi chụp, không thì poster chỉ chiếm 1 góc ảnh
+        style: { transform: 'none', left: '0', top: '0' } });
       const a = document.createElement('a');
       a.href = url; a.download = `mivy-${template.id}.png`; a.click();
     },

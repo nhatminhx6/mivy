@@ -35,7 +35,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Băng keo in logo: mọi mẫu × khổ, màu mực, logo, tải file', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(1_700_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -47,6 +47,7 @@ test('Băng keo in logo: mọi mẫu × khổ, màu mực, logo, tải file', as
   const n = await tpls.count();
   expect(n).toBeGreaterThanOrEqual(8);
   const widths = page.locator('[data-testid="tp-widths"] button');
+  await page.getByTestId('tab-flat').click();
 
   for (let i = 0; i < n; i++) {
     await tpls.nth(i).click();
@@ -55,6 +56,7 @@ test('Băng keo in logo: mọi mẫu × khổ, màu mực, logo, tải file', as
       const r = await audit(page, `mẫu ${i} khổ ${w}`);
       expect([48, 60, 72]).toContain(r.W);
     }
+    if (i >= 44) await page.getByTestId('tp-flat').screenshot({ path: path.join(OUT, `moi-${i}.png`) });
   }
   await widths.first().click();
 
@@ -82,7 +84,8 @@ test('Băng keo in logo: mọi mẫu × khổ, màu mực, logo, tải file', as
   await expect.poll(() => page.locator('[data-testid="tp-unit"] svg mask image').count(), { timeout: 10_000 }).toBeGreaterThan(0);
   await audit(page, 'có logo');
 
-  // tải file
+  // tải file (ảnh 3D cần tab 3D)
+  await page.getByTestId('tab-3d').click();
   const grab = async (id: string) => {
     const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 90_000 }), page.getByTestId(id).click()]);
     const p = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(p); return p;

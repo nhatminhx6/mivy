@@ -49,6 +49,8 @@ const WORDS: Record<Industry, string[]> = {
   baby: ['TÃ BÉ', 'SỮA BỘT', 'KHĂN ƯỚT', 'BÌNH SỮA', 'NƯỚC GIẶT', 'ĂN DẶM', 'SỮA TẮM', 'BÁNH BÉ'],
   beauty: ['SERUM', 'KEM DƯỠNG', 'TẨY TRANG', 'SỮA RỬA MẶT', 'CHỐNG NẮNG', 'MẶT NẠ', 'TONER', 'DẦU GỘI'],
   electronics: ['NỒI CƠM', 'ẤM ĐUN', 'MÁY SẤY', 'QUẠT', 'BÀN ỦI', 'LÒ VI SÓNG', 'MÁY XAY', 'ĐÈN LED'],
+  fruit: ['XOÀI', 'BƠ SÁP', 'CAM SÀNH', 'DƯA HẤU', 'CẢI NGỌT', 'CÀ CHUA', 'NHO XANH', 'THANH LONG'],
+  fashion: ['ÁO THUN', 'SƠ MI', 'QUẦN JEAN', 'VÁY', 'TÚI TOTE', 'MŨ', 'KHĂN', 'THẮT LƯNG'],
 };
 const COLORS = ['#2F6FDE', '#F2A33A', '#2FA36B', '#D94B5B', '#7C5CC4', '#1FA4B8', '#E3743A', '#3D4A5C'];
 function labelTex(word: string, color: string, aniso: number, tall = false, wide = false): THREE.CanvasTexture {

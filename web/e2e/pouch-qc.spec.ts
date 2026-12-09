@@ -43,7 +43,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Túi zip: mọi mẫu 2 mặt, chất liệu, cửa sổ, khổ, chữ dài, tải file', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(2648800);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

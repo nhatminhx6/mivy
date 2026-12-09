@@ -5,7 +5,7 @@
 import { useMemo, useRef, useState, type RefObject } from 'react';
 import { Box, Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  AW_CANOPY, AW_EDGES, AW_FABRICS, AW_FIELDS, AW_FONTS, AW_FONT_CSS, AW_KINDS, AW_LAYOUTS, AW_PALETTES, AW_PROJ, AW_ROLLS, AW_SAMPLES, AW_TEMPLATES,
+  AW_CANOPY, AW_EDGES, AW_FABRICS, AW_FIELDS, AW_FONTS, AW_FONT_CSS, AW_KINDS, AW_LAYOUTS, AW_PALETTES, AW_PROJ, AW_ROLLS, AW_SAMPLES, AW_STYLES, AW_TEMPLATES,
   AwningFront, AwningPiece, AwningSheet, awGeo, awPanels, awSheet, awTemplate, useAWFonts,
   type AWData, type AWKind, type AWSpec, type AWTemplate,
 } from '@/lib/awning-engine';
@@ -47,7 +47,8 @@ export default function AwningPage() {
   const [dirty, setDirty] = useState(false);
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [wInput, setWInput] = useState('4');
   const canopyRef = useRef<HTMLDivElement | null>(null);
   const valanceRef = useRef<HTMLDivElement | null>(null);
@@ -133,8 +134,13 @@ export default function AwningPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${AW_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="aw-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...AW_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 xl:grid-cols-3 gap-2.5">
-                {tpls.map((t) => {
+                {tpls.filter((t) => styleFilter === 'all' || AW_STYLES.find((st) => st.id === styleFilter)?.fabric === t.spec.fabric).map((t) => {
                   const on = tplId === t.id;
                   const ts: AWSpec = { ...spec, ...t.spec };
                   return (
@@ -262,9 +268,7 @@ export default function AwningPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={rebuild} refitKey={`${spec.kind}|${spec.widthMm}|${spec.proj}`} debounce={450} className="rounded-lg w-full aspect-[4/3]" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={rebuild} refitKey={`${spec.kind}|${spec.widthMm}|${spec.proj}`} debounce={450} className="rounded-lg w-full aspect-[4/3]" />
             <div className={tab === '3d' ? 'hidden' : 'space-y-2'}>
               <div ref={frontRef} className="rounded-lg overflow-hidden shadow-[0_10px_30px_-10px_rgba(15,23,42,0.35)]" data-testid="aw-front">
                 <AwningFront spec={spec} data={data} logo={logo || undefined} style={{ width: '100%', display: 'block' }} />

@@ -1,6 +1,7 @@
 // Bố cục poster quảng cáo CHUẨN (slot) — khoác "skin" nghệ thuật.
 // Nội dung ngành đổ vào slot; vibe (màu/font/hoa văn) lấy từ skin.
 import { AD_SKINS, AdContent, AdSkin, getSkin, getBackground } from './ad-skins';
+import { renderStickerSvg } from './sticker-engine';
 import { renderSeasonDecor, type SeasonDecorOpts } from './season-decor';
 
 export interface AdTemplateDef { id: string; title: string; group: string; w: number; h: number; css: string; html: string; }
@@ -472,7 +473,13 @@ export function renderProduct(content: AdContent, skin: AdSkin, seasonId?: strin
   </div>`;
 }
 
-export function buildAdTemplate(content: AdContent, skinId: string, seasonId?: string, seasonVariant?: string | SeasonDecorOpts, frame?: AdFrameOpts, sizeId?: string, bgId?: string): AdTemplateDef | null {
+type StickerCfg = Parameters<typeof renderStickerSvg>[0];
+// dán sticker sale phủ trên cùng poster (bọc 1 lớp relative đúng khổ)
+function withSticker(html: string, st: StickerCfg, w: number, h: number): string {
+  const svg = renderStickerSvg(st, w, h);
+  return svg ? `<div style="position:relative;width:${w}px;height:${h}px">${html}${svg}</div>` : html;
+}
+export function buildAdTemplate(content: AdContent, skinId: string, seasonId?: string, seasonVariant?: string | SeasonDecorOpts, frame?: AdFrameOpts, sizeId?: string, bgId?: string, sticker?: StickerCfg): AdTemplateDef | null {
   const base = getSkin(skinId);
   if (!base) return null;
   const size = getAdSize(sizeId);
@@ -493,7 +500,7 @@ export function buildAdTemplate(content: AdContent, skinId: string, seasonId?: s
   };
   const r = skin.layout ? byLayout[skin.layout] : undefined;
   if (r) {
-    return { id: `skin-${skin.id}`, title: skin.name, group: skin.group, w: size.w, h: size.h, css: skin.fontImport, html: r(content, skin, seasonId, seasonVariant, size) };
+    return { id: `skin-${skin.id}`, title: skin.name, group: skin.group, w: size.w, h: size.h, css: skin.fontImport, html: withSticker(r(content, skin, seasonId, seasonVariant, size), sticker, size.w, size.h) };
   }
   return {
     id: `skin-${skin.id}`,
@@ -502,7 +509,7 @@ export function buildAdTemplate(content: AdContent, skinId: string, seasonId?: s
     w: size.w,
     h: size.h,
     css: skin.fontImport,
-    html: renderAdPoster(content, skin, seasonId, seasonVariant, frame, size),
+    html: withSticker(renderAdPoster(content, skin, seasonId, seasonVariant, frame, size), sticker, size.w, size.h),
   };
 }
 

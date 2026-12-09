@@ -66,6 +66,7 @@ test('Thẻ hành lý: 3 loại × mọi mẫu, danh sách tên, file in, 3D', a
   await page.goto('/studio/luggagetag');
   const tpls = page.getByTestId('lt-tpl');
   await expect(tpls.first()).toBeVisible({ timeout: 90_000 });
+  { const t3 = page.getByTestId('tab-3d'); if (await t3.count()) await t3.first().click(); } // bản thiết kế là mặc định
   await expect(page.getByTestId('mockup-3d').locator('canvas')).toHaveCount(1, { timeout: 90_000 });
   await page.getByTestId('tab-flat').click();
 
@@ -78,6 +79,7 @@ test('Thẻ hành lý: 3 loại × mọi mẫu, danh sách tên, file in, 3D', a
       await tpls.nth(i).click();
       await page.waitForTimeout(60);
       await audit(page, kind, `${kind} mẫu ${i}`);
+      if (kind === 'pvc' && i >= 26) await page.getByTestId('lt-flat').screenshot({ path: path.join(OUT, `mau-${String(i).padStart(2, '0')}.png`) });
     }
     await page.getByTestId('lt-flat').screenshot({ path: path.join(OUT, `flat-${kind}.png`) });
   }

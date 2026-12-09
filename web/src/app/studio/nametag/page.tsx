@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  NT_BACKS, NT_FONTS, NT_FONT_CSS, NT_INDUSTRIES, NT_LAYOUTS, NT_MATERIALS, NT_PALETTES, NT_SAMPLES, NT_SHAPES, NT_SIZES, NT_TEMPLATES,
+  NT_BACKS, NT_FONTS, NT_FONT_CSS, NT_INDUSTRIES, NT_LAYOUTS, NT_MATERIALS, NT_PALETTES, NT_SAMPLES, NT_SHAPES, NT_SIZES, NT_TEMPLATES, NT_STYLES,
   NametagSheetSvg, NametagSvg, SHEET, defaultNTData, isLaser, ntMaterial, ntSize, parsePeople, sheetFit, sheetPages, useNTFonts,
   type NTData, type NTIndustry, type NTLogo, type NTSpec,
 } from '@/lib/nametag-engine';
@@ -48,7 +48,8 @@ export default function NametagPage() {
   const [inv, setInv] = useState(false);
   const [who, setWho] = useState(0);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const previewRef = useRef<HTMLDivElement | null>(null);
   const texRef = useRef<HTMLDivElement | null>(null);
   const tex2Ref = useRef<HTMLDivElement | null>(null);
@@ -173,14 +174,17 @@ export default function NametagPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${NT_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="nt-styles">
+                {NT_STYLES.map((st) => <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>)}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {NT_TEMPLATES.map((t) => {
+                {NT_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.material === t.spec.material && spec.palette === t.spec.palette && spec.shape === t.spec.shape;
                   const ts = ntSize(t.spec.size);
                   const tdata = dirty ? data : NT_SAMPLES[t.spec.industry];
                   const tp = parsePeople(tdata.people || '')[0] || cur;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="nt-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="nt-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#2A3550] flex items-center justify-center p-2" style={{ aspectRatio: '16 / 9' }}>
                         <div style={{ width: '92%', aspectRatio: `${ts.wMm} / ${ts.hMm}`, filter: 'drop-shadow(0 3px 5px rgba(0,0,0,0.45))' }}>
@@ -300,9 +304,7 @@ export default function NametagPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.size}|${spec.shape}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.size}|${spec.shape}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'rounded-lg bg-[#2A3550] p-5 flex items-center justify-center'} style={{ aspectRatio: '4 / 3' }}>
               <div ref={previewRef} style={{ width: '100%', aspectRatio: `${sz.wMm} / ${sz.hMm}`, filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.5))' }} data-testid="nt-preview">
                 <NametagSvg spec={spec} data={data} person={cur} logo={logo} style={{ width: '100%', height: '100%', display: 'block' }} />

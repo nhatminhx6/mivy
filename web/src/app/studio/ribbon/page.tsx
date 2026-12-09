@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  RB_COLORS, RB_FIELDS, RB_FOILS, RB_FONTS, RB_FONT_CSS, RB_INKS, RB_LAYOUTS, RB_MARK_MM, RB_SPACINGS, RB_TEMPLATES, RB_TYPES, RB_USES, RB_WIDTHS,
+  RB_COLORS, RB_FIELDS, RB_FOILS, RB_FONTS, RB_FONT_CSS, RB_INKS, RB_LAYOUTS, RB_MARK_MM, RB_SPACINGS, RB_STYLES, RB_TEMPLATES, RB_TYPES, RB_USES, RB_WIDTHS,
   RibbonSvg, defaultRBData, rbColor, rbFoil, rbInk, rbLowContrast, rbPrintColors, rbType, rbUnitLength, useRBFonts,
   type RBData, type RBSpec, type RBWidth,
 } from '@/lib/ribbon-engine';
@@ -33,7 +33,8 @@ export default function RibbonPage() {
   const [data, setData] = useState<RBData>(defaultRBData());
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [logoSrc, setLogoSrc] = useState('');
   const [thr, setThr] = useState(150);
   const [invert, setInvert] = useState(false);
@@ -143,13 +144,19 @@ export default function RibbonPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${RB_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="rb-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...RB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
-                {RB_TEMPLATES.map((t) => {
+                {RB_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const ts: RBSpec = { ...spec, ...t.spec };
                   const on = (['layout', 'type', 'color', 'print', 'foil', 'font'] as const).every((k) => spec[k] === t.spec[k]) && spec.inks.join() === t.spec.inks.join();
                   const td = dirty ? data : mergeData(defaultRBData(), t.data);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="rb-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="rb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden px-2 py-4" style={{ background: TABLE_BG }}>
                         <div className="shadow-[0_2px_5px_rgba(0,0,0,0.18)]">
@@ -273,9 +280,7 @@ export default function RibbonPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length, thr, invert])} refitKey={`${spec.width}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length, thr, invert])} refitKey={`${spec.width}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="rb-flat">
               <div className="rounded-lg p-4 overflow-hidden" style={{ background: TABLE_BG }}>
                 <div className="shadow-[0_3px_8px_rgba(0,0,0,0.2)]">

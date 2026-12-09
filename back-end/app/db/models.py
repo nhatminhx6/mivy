@@ -110,6 +110,8 @@ class PrintOrder(Base):
     note: Mapped[str] = mapped_column(Text, default="")
     design: Mapped[str] = mapped_column(Text, default="")  # JSON thiết kế để mở lại/sửa
     file_name: Mapped[str] = mapped_column(String(200))  # file in gửi xưởng
+    # bản PDF phụ (sticker/móc khoá: đường cắt spot "CutContour" dạng Separation) — "" nếu không có
+    alt_file_name: Mapped[str] = mapped_column(String(200), default="")
     status: Mapped[str] = mapped_column(String(20), default=OrderStatus.NEW, index=True)
     price: Mapped[int | None] = mapped_column(Integer, nullable=True)  # tổng tiền (VNĐ)
     deposit: Mapped[int | None] = mapped_column(Integer, nullable=True)  # tiền cọc (VNĐ)

@@ -6,7 +6,7 @@
 import { useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  MG_BLEED_MM, MG_FIELDS, MG_FONTS, MG_FONT_CSS, MG_MATERIALS, MG_PALETTES, MG_PURPOSES, MG_SAMPLES, MG_SHAPES, MG_TEMPLATES,
+  MG_BLEED_MM, MG_FIELDS, MG_FONTS, MG_FONT_CSS, MG_MATERIALS, MG_PALETTES, MG_PURPOSES, MG_SAMPLES, MG_SHAPES, MG_TEMPLATES, MG_GU,
   MagnetSheetSvg, MagnetSvg, defaultMgSpec, fieldsShown, mgPalette, mgShape, mgSheetFit, qrAllowed, useMgFonts,
   type MgData, type MgPurpose, type MgSpec,
 } from '@/lib/magnet-engine';
@@ -42,7 +42,8 @@ export default function MagnetPage() {
   const [data, setData] = useState<MgData>({ ...MG_SAMPLES.food });
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [gu, setGu] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const printRef = useRef<HTMLDivElement | null>(null);
   const bleedRef = useRef<HTMLDivElement | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
@@ -58,7 +59,7 @@ export default function MagnetPage() {
   const setPurpose = (pp: MgPurpose) => { if (pp === spec.purpose) return; setData((d) => switchData(d, spec.purpose, pp)); set({ purpose: pp }); };
   const pickTpl = (t: (typeof MG_TEMPLATES)[number]) => {
     if (t.spec.purpose !== spec.purpose) setData((d) => switchData(d, spec.purpose, t.spec.purpose));
-    setSpec((s) => ({ ...s, ...t.spec }));
+    setSpec((s) => ({ ...s, gu: undefined, ...t.spec }));
   };
 
   const svgOf = (r: RefObject<HTMLDivElement | null>) => r.current?.querySelector('svg') as SVGSVGElement | null;
@@ -138,17 +139,23 @@ export default function MagnetPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${MG_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="mg-gu">
+                {[{ id: 'all', name: 'Tất cả' }, ...MG_GU].map((g) => (
+                  <button key={g.id} type="button" onClick={() => setGu(g.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${gu === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {MG_TEMPLATES.map((t) => {
+                {MG_TEMPLATES.filter((t) => gu === 'all' || t.spec.gu === gu).map((t) => {
                   const on = spec.shape === t.spec.shape && spec.palette === t.spec.palette && spec.purpose === t.spec.purpose;
                   const ts = mgShape(t.spec.shape);
                   const td = t.spec.purpose === spec.purpose ? data : switchData(data, spec.purpose, t.spec.purpose);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="mg-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="mg-tpl" data-mau={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#E9ECF1] grid place-items-center p-3 aspect-square">
                         <div style={{ width: ts.wMm >= ts.hMm ? '100%' : `${(ts.wMm / ts.hMm) * 100}%`, aspectRatio: `${ts.wMm} / ${ts.hMm}` }}>
-                          <MagnetSvg spec={{ ...spec, ...t.spec }} data={td} logo={logo} style={{ width: '100%', height: '100%', display: 'block', filter: 'drop-shadow(0 3px 6px rgba(15,23,42,0.25))' }} />
+                          <MagnetSvg spec={{ ...spec, gu: undefined, ...t.spec }} data={td} logo={logo} style={{ width: '100%', height: '100%', display: 'block', filter: 'drop-shadow(0 3px 6px rgba(15,23,42,0.25))' }} />
                         </div>
                       </div>
                       <div className="text-[11px] font-medium text-slate-300 mt-1.5 px-0.5 truncate">{t.name}</div>
@@ -245,9 +252,7 @@ export default function MagnetPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.shape}|${spec.material}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.shape}|${spec.material}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="rounded-lg bg-[#E9ECF1] grid place-items-center p-6 aspect-[4/3]">
                 <div data-testid="mg-preview" style={sh.wMm / sh.hMm >= 4 / 3 ? { width: '100%', aspectRatio: aspect } : { height: '100%', aspectRatio: aspect }}>

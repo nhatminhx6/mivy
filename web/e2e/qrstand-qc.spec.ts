@@ -57,7 +57,7 @@ async function grab(page: Page, id: string) {
 }
 
 test('Kệ mica QR: mọi mẫu × 1/2 mã, nội dung QR đúng, số bàn, tải file', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1_740_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -81,7 +81,7 @@ test('Kệ mica QR: mọi mẫu × 1/2 mã, nội dung QR đúng, số bàn, t�
     expect(pl).toContain('0006970436');
     expect(pl).toContain('01101023456789');
     expect(pl.slice(-4)).toBe(crc16(pl.slice(0, -4)));
-    if (i < 6 || i >= 36) await card.screenshot({ path: path.join(OUT, `qs-${String(i).padStart(2, '0')}-1ma.png`) });
+    if (i < 6 || i >= 48) await card.screenshot({ path: path.join(OUT, `qs-${String(i).padStart(2, '0')}-1ma.png`) });
   }
 
   // 2 mã (chuyển khoản + wifi) + số bàn
@@ -93,7 +93,7 @@ test('Kệ mica QR: mọi mẫu × 1/2 mã, nội dung QR đúng, số bàn, t�
     expect(r.qrs.length).toBe(2);
     expect(r.qrs[1].text).toBe('WIFI:T:WPA;S:AnKhang_Coffee;P:cafengon2027;;');
     await expect(card.locator('text', { hasText: /01/ }).first()).toBeAttached();
-    if (i < 6 || i >= 36) await card.screenshot({ path: path.join(OUT, `qs-${String(i).padStart(2, '0')}-2ma.png`) });
+    if (i < 6 || i >= 48) await card.screenshot({ path: path.join(OUT, `qs-${String(i).padStart(2, '0')}-2ma.png`) });
   }
 
   // các mục đích khác + nội dung dài + đổi khổ

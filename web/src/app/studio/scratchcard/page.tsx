@@ -7,7 +7,7 @@ import { useMemo, useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { Dices, Download, FileDown, FileSpreadsheet, Loader2 } from 'lucide-react';
 import {
-  MAX_CARDS, SC_BLEED_MM, SC_FIELDS, SC_FONTS, SC_FONT_CSS, SC_PALETTES, SC_SHEET, SC_SIZES, SC_TEMPLATES, SC_THEMES, SC_ZONES,
+  MAX_CARDS, SC_BLEED_MM, SC_FIELDS, SC_FONTS, SC_FONT_CSS, SC_PALETTES, SC_SHEET, SC_SIZES, SC_STYLES, SC_TEMPLATES, SC_THEMES, SC_ZONES,
   ScratchSheetSvg, ScratchSvg, allocate, frontLayout, manifestCsv, newSeed, parsePrizes, prizeTotal, sampleData, scPalette,
   scSheetFit, scSheetPages, scSize, useSCFonts, zonePath, type SCData, type SCSpec, type SCTemplate,
 } from '@/lib/scratchcard-engine';
@@ -31,7 +31,8 @@ export default function ScratchcardPage() {
   const [data, setData] = useState<SCData>(() => sampleData(FIRST.theme));
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [pick, setPick] = useState(0);
   const [sheet, setSheet] = useState<{ side: 'front' | 'back'; page: number }>({ side: 'front', page: 0 });
   const coverRef = useRef<HTMLDivElement | null>(null);
@@ -186,13 +187,19 @@ export default function ScratchcardPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${SC_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="sc-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...SC_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className={`grid gap-2.5 ${sz.hMm > sz.wMm ? 'grid-cols-3 sm:grid-cols-4 xl:grid-cols-6' : 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-4'}`}>
-                {SC_TEMPLATES.map((t) => {
+                {SC_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.style === styleFilter).map((t) => {
                   const ts = specOf(t, spec);
-                  const on = spec.theme === t.spec.theme && spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.zone === t.spec.zone;
+                  const on = spec.theme === t.spec.theme && spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.zone === t.spec.zone && (spec.style || '') === (t.spec.style || '');
                   const td = dirty ? data : { ...sampleData(t.spec.theme), prizes: data.prizes, seed: data.seed, prefix: data.prefix, start: data.start };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="sc-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="sc-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="overflow-hidden shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}`, borderRadius: radius }}>
                         <ScratchSvg spec={ts} data={td} side="front" card={cards[0] || null} mode="cover" style={full} />
@@ -311,9 +318,7 @@ export default function ScratchcardPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data.brand, data.title, data.sub, data.hint, data.rules, data.redeem, data.expiry, data.hotline, data.address, data.website, hero?.serial, hero?.prize, hero?.code])} refitKey={spec.size} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data.brand, data.title, data.sub, data.hint, data.rules, data.redeem, data.expiry, data.hotline, data.address, data.website, hero?.serial, hero?.prize, hero?.code])} refitKey={spec.size} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="grid grid-cols-2 gap-2">
                 <div><div className="text-[11px] text-slate-400 mb-1">Chưa cào</div>{cardBox(coverRef, <ScratchSvg spec={spec} data={data} side="front" card={cur} mode="cover" style={full} />, 'sc-cover')}</div>

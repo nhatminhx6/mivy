@@ -41,12 +41,15 @@ export const SEAL_FONTS: SealFont[] = [
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
 ];
 export const sealFont = (id: string) => SEAL_FONTS.find((f) => f.id === id) || SEAL_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const NUM = 'Oswald';
 
-export const SEAL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&display=swap');`;
+export const SEAL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useSealFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -62,7 +65,7 @@ export function useSealFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = ['800 40px "Montserrat"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '700 40px "Oswald"'];
+    const probe = ['800 40px "Montserrat"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '700 40px "Oswald"', '400 40px "Mansalva"', '400 40px "Bungee"', '800 40px "Baloo 2"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -78,6 +81,12 @@ export const SEAL_PALETTES: SealPalette[] = [
   { id: 'orange', name: 'Cam', ink: '#E2560B', ink2: '#8A2E04' },
   { id: 'purple', name: 'Tím', ink: '#6D28D9', ink2: '#3B1380' },
   { id: 'teal', name: 'Xanh ngọc', ink: '#0F766E', ink2: '#073F3A' },
+  { id: 'pink', name: 'Hồng', ink: '#E2557A', ink2: '#5B2340' },
+  { id: 'brick', name: 'Son', ink: '#A8262B', ink2: '#1E1A17' },
+  { id: 'green', name: 'Xanh lá', ink: '#1E7A46', ink2: '#0E3D22' },
+  { id: 'gold', name: 'Vàng đồng', ink: '#A67C1A', ink2: '#5A420A' },
+  { id: 'wine', name: 'Đỏ rượu', ink: '#7A1F35', ink2: '#3D0E1A' },
+  { id: 'slate', name: 'Xám xanh', ink: '#3E5468', ink2: '#1E2A36' },
 ];
 export const sealPalette = (id: string) => SEAL_PALETTES.find((p) => p.id === id) || SEAL_PALETTES[0];
 
@@ -92,7 +101,18 @@ export const SEAL_LAYOUTS: SealLayout[] = [
   { id: 'band', kind: 'seal', name: 'Dải chữ chìm', sizes: ['s100', 's80', 's120'] },
   { id: 'stripe', kind: 'seal', name: 'Sọc cảnh báo', sizes: ['s100', 's80', 's120'] },
   { id: 'rosette', kind: 'seal', name: 'Ấn tròn', sizes: ['sr35', 'sr30'] },
+  // phong cách: mỗi phong cách có bản tem bảo hành + bản niêm phong (-s)
+  { id: 'enso', kind: 'warranty', name: 'Thư pháp', sizes: ['r25', 'r30'] },
+  { id: 'enso-s', kind: 'seal', name: 'Thư pháp', sizes: ['sr35', 'sr30'] },
+  { id: 'tile', kind: 'warranty', name: 'Gạch bông', sizes: ['q40', 'q30'] },
+  { id: 'tile-s', kind: 'seal', name: 'Gạch bông', sizes: ['s100', 's80', 's120'] },
+  { id: 'retro', kind: 'warranty', name: 'Retro 70s', sizes: ['q40', 'q30'] },
+  { id: 'retro-s', kind: 'seal', name: 'Retro 70s', sizes: ['s100', 's80', 's120'] },
+  { id: 'cute', kind: 'warranty', name: 'Dễ thương', sizes: ['r25', 'r30'] },
+  { id: 'cute-s', kind: 'seal', name: 'Dễ thương', sizes: ['sr35', 'sr30'] },
 ];
+export const SEAL_STYLES = [{ id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' }];
+export const sealStyleOf = (layout: string) => layout.replace(/-s$/, '');
 export const sealLayout = (id: string) => SEAL_LAYOUTS.find((l) => l.id === id) || SEAL_LAYOUTS[0];
 
 export interface SealSpec { kind: SealKind; layout: string; palette: string; font: string; size: string; material: SealMaterial }
@@ -111,6 +131,18 @@ export const SEAL_TEMPLATES: SealTemplate[] = [
   T('badge', 'red', 'holo'), T('badge', 'black', 'void', 'oswald'), T('void', 'navy', 'holo'), T('void', 'black', 'void'),
   T('grid', 'navy', 'void'), T('grid', 'orange', 'paper', 'oswald'), T('guilloche', 'teal', 'void', 'bvp'), T('band', 'red', 'void'),
   T('band', 'navy', 'holo', 'bvp'), T('stripe', 'black', 'void', 'oswald'), T('rosette', 'red', 'holo'),
+  ...[T('enso', 'brick', 'paper', 'brush'), T('enso-s', 'black', 'void', 'brush'), T('tile', 'navy', 'paper', 'oswald'), T('tile-s', 'teal', 'void', 'oswald'),
+    T('retro', 'orange', 'paper', 'bungee'), T('retro-s', 'navy', 'holo', 'bungee'), T('cute', 'pink', 'paper', 'baloo'), T('cute-s', 'teal', 'holo', 'baloo'),
+    T('enso', 'red', 'paper', 'brush'), T('enso-s', 'brick', 'void', 'brush'), T('tile', 'blue', 'paper', 'oswald'), T('tile-s', 'navy', 'holo', 'oswald'),
+    T('retro', 'teal', 'paper', 'bungee'), T('retro-s', 'orange', 'paper', 'bungee'), T('cute', 'purple', 'paper', 'baloo'), T('cute-s', 'pink', 'holo', 'baloo')].map((t) => ({ ...t, id: `st-${t.id}` })),
+  T('ring', 'green', 'void', 'montserrat'), T('ring', 'gold', 'holo', 'oswald'), T('punch', 'wine', 'void', 'montserrat'), T('punch', 'slate', 'paper', 'bvp'), T('badge', 'green', 'holo', 'montserrat'), T('badge', 'wine', 'void', 'oswald'), T('void', 'gold', 'void', 'oswald'), T('grid', 'slate', 'void', 'bvp'), T('guilloche', 'green', 'void', 'montserrat'), T('guilloche', 'wine', 'holo', 'montserrat'), T('band', 'gold', 'paper', 'oswald'), T('stripe', 'green', 'void', 'oswald'), T('rosette', 'gold', 'holo', 'montserrat'), T('enso', 'wine', 'paper', 'brush'), T('tile-s', 'green', 'void', 'oswald'), T('retro', 'slate', 'paper', 'bungee'),
+  ...[T('ring', 'pink', 'paper', 'baloo'), T('badge', 'pink', 'holo', 'baloo'), T('cute', 'green', 'paper', 'baloo'), T('cute-s', 'orange', 'holo', 'baloo'), T('enso', 'green', 'paper', 'brush'), T('enso-s', 'gold', 'void', 'brush'), T('tile', 'gold', 'paper', 'oswald'), T('tile-s', 'wine', 'void', 'oswald'), T('retro', 'wine', 'paper', 'bungee'), T('retro-s', 'slate', 'paper', 'bungee'), T('grid', 'green', 'void', 'bvp'), T('band', 'gold', 'holo', 'oswald'), T('stripe', 'wine', 'void', 'oswald'), T('rosette', 'slate', 'holo', 'montserrat'), T('guilloche', 'blue', 'void', 'montserrat'), T('void', 'orange', 'void', 'oswald')].map((t) => ({ ...t, id: `m76-${t.id}` })),
+  ...[T('cute-s', 'brick', 'paper', 'baloo'), T('band', 'teal', 'holo', 'montserrat'), T('grid', 'brick', 'void', 'bvp'), T('retro', 'blue', 'void', 'bungee'), T('rosette', 'wine', 'paper', 'montserrat'), T('tile-s', 'purple', 'holo', 'oswald'), T('void', 'slate', 'void', 'oswald'), T('guilloche', 'gold', 'holo', 'bvp'), T('punch', 'navy', 'void', 'montserrat'), T('enso-s', 'teal', 'void', 'brush'), T('badge', 'orange', 'holo', 'montserrat'), T('retro-s', 'black', 'void', 'bungee'), T('stripe', 'teal', 'void', 'montserrat'), T('cute', 'blue', 'paper', 'baloo'), T('enso', 'slate', 'paper', 'brush'), T('ring', 'blue', 'void', 'montserrat')].map((t) => ({ ...t, id: `m92-${t.id}` })),
+  ...[T('retro-s', 'green', 'paper', 'bungee'), T('cute', 'gold', 'void', 'baloo'), T('badge', 'gold', 'holo', 'bvp'), T('grid', 'black', 'paper', 'montserrat'), T('void', 'purple', 'void', 'oswald'), T('enso-s', 'pink', 'holo', 'brush'), T('badge', 'teal', 'paper', 'montserrat'), T('ring', 'black', 'void', 'oswald'), T('punch', 'pink', 'holo', 'bvp'), T('guilloche', 'pink', 'paper', 'montserrat'), T('void', 'wine', 'void', 'oswald'), T('grid', 'red', 'holo', 'bvp'), T('cute-s', 'navy', 'paper', 'baloo'), T('band', 'blue', 'void', 'oswald'), T('retro-s', 'purple', 'holo', 'bungee'), T('retro', 'gold', 'paper', 'bungee')].map((t) => ({ ...t, id: `m108-${t.id}` })),
+  ...[T('tile-s', 'black', 'void', 'oswald'), T('enso-s', 'navy', 'holo', 'brush'), T('cute', 'teal', 'void', 'baloo'), T('grid', 'blue', 'paper', 'bvp'), T('tile', 'green', 'paper', 'oswald'), T('tile', 'purple', 'paper', 'oswald'), T('ring', 'brick', 'holo', 'montserrat'), T('grid', 'gold', 'void', 'bvp'), T('retro-s', 'brick', 'void', 'bungee'), T('cute-s', 'purple', 'holo', 'baloo'), T('cute', 'red', 'paper', 'baloo'), T('rosette', 'black', 'void', 'montserrat'), T('tile-s', 'gold', 'holo', 'oswald'), T('cute-s', 'blue', 'holo', 'baloo'), T('ring', 'orange', 'paper', 'montserrat'), T('retro-s', 'red', 'void', 'bungee')].map((t) => ({ ...t, id: `m124-${t.id}` })),
+  ...[T('retro', 'pink', 'paper', 'bungee'), T('badge', 'brick', 'holo', 'bvp'), T('enso-s', 'green', 'void', 'brush'), T('band', 'pink', 'holo', 'oswald'), T('badge', 'purple', 'void'), T('rosette', 'green', 'holo'), T('enso-s', 'slate', 'void', 'brush'), T('retro-s', 'pink', 'paper', 'bungee'), T('tile-s', 'slate', 'holo', 'oswald'), T('stripe', 'slate', 'void', 'oswald'), T('badge', 'blue', 'holo', 'bvp'), T('tile', 'teal', 'paper', 'oswald'), T('grid', 'wine', 'paper', 'montserrat'), T('stripe', 'blue', 'void', 'oswald'), T('rosette', 'orange', 'holo', 'montserrat'), T('cute-s', 'green', 'holo', 'baloo')].map((t) => ({ ...t, id: `m140-${t.id}` })),
+  ...[T('tile-s', 'red', 'holo', 'oswald'), T('cute-s', 'slate', 'holo', 'baloo'), T('guilloche', 'purple', 'void', 'montserrat'), T('tile', 'black', 'paper', 'oswald'), T('enso', 'purple', 'paper', 'brush'), T('tile-s', 'blue', 'holo', 'oswald'), T('rosette', 'pink', 'void', 'montserrat'), T('void', 'brick', 'holo'), T('retro-s', 'wine', 'void', 'bungee'), T('rosette', 'blue', 'void', 'montserrat'), T('void', 'pink', 'void'), T('tile-s', 'pink', 'holo', 'oswald'), T('retro-s', 'blue', 'holo', 'bungee'), T('tile', 'brick', 'paper', 'oswald'), T('tile', 'orange', 'paper', 'oswald'), T('retro-s', 'gold', 'void', 'bungee')].map((t) => ({ ...t, id: `m156-${t.id}` })),
+  ...[T('band', 'brick', 'holo', 'montserrat'), T('enso', 'teal', 'paper', 'brush'), T('enso', 'blue', 'paper', 'brush'), T('enso', 'black', 'paper', 'brush'), T('ring', 'wine', 'holo', 'montserrat'), T('enso', 'gold', 'paper', 'brush'), T('badge', 'slate', 'void'), T('enso-s', 'orange', 'void', 'brush'), T('stripe', 'pink', 'void'), T('band', 'slate', 'paper', 'oswald'), T('enso', 'navy', 'paper', 'brush'), T('band', 'purple', 'holo', 'oswald'), T('retro', 'purple', 'paper', 'bungee'), T('tile', 'wine', 'paper', 'oswald'), T('punch', 'orange', 'void', 'montserrat'), T('retro', 'red', 'paper', 'bungee')].map((t) => ({ ...t, id: `m172-${t.id}` })),
 ];
 
 export type SealData = Record<string, string>;
@@ -247,6 +279,83 @@ function compose(spec: SealSpec, data: SealData, W: number, H: number, b: number
     return <text x={f1(x)} y={f1(y)} textAnchor={o.anchor || 'middle'} fontFamily={`"${fam}"`} fontWeight={wt} fontSize={f1(size)} fill={o.fill} letterSpacing={o.ls ? f1(o.ls) : undefined} opacity={o.op}>{text}</text>;
   };
   const chord = (dy: number, rr: number) => 2 * Math.sqrt(Math.max(0, rr * rr - dy * dy));
+
+  const isSeal = spec.kind === 'seal';
+  const sty = sealStyleOf(spec.layout);
+  if (sty === 'enso' || sty === 'cute') { // tròn
+    const enso = sty === 'enso';
+    const ri = enso ? r * 0.68 : r * 0.66;
+    const deco: ReactNode[] = [];
+    if (enso) {
+      const R = r * 0.8, a0 = -1.2, a1 = a0 + 1.74 * Math.PI;
+      deco.push(<path key="en" d={`M${f1(cx + Math.cos(a0) * R)} ${f1(cy + Math.sin(a0) * R)}A${f1(R)} ${f1(R)} 0 1 1 ${f1(cx + Math.cos(a1) * R)} ${f1(cy + Math.sin(a1) * R)}`} fill="none" stroke={p.ink} strokeWidth={f1(r * 0.13)} strokeLinecap="round" />);
+    } else {
+      const n = 18, rb = r * 0.74; let d = '';
+      for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI * 2; const x = cx + Math.cos(a) * rb, y = cy + Math.sin(a) * rb; const c = 2 * rb * Math.sin(Math.PI / n); d += i ? `A${f1(c / 2)} ${f1(c / 2)} 0 0 1 ${f1(x)} ${f1(y)}` : `M${f1(x)} ${f1(y)}`; }
+      deco.push(<path key="ring" d={annulus(cx, cy, r + b, r * 0.86)} fill={p.ink} fillRule="evenodd" />);
+      deco.push(<path key="sc" d={d + 'Z'} fill="none" stroke={p.ink} strokeWidth={f1(r * 0.035)} />);
+      for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2 + Math.PI / 10; const hx = cx + Math.cos(a) * r * 0.93, hy = cy + Math.sin(a) * r * 0.93, hr = r * 0.045; deco.push(<path key={`h${i}`} d={`M${f1(hx)} ${f1(hy + hr * 0.9)}C${f1(hx - hr * 1.3)} ${f1(hy + hr * 0.1)} ${f1(hx - hr * 0.9)} ${f1(hy - hr * 0.95)} ${f1(hx)} ${f1(hy - hr * 0.35)}C${f1(hx + hr * 0.9)} ${f1(hy - hr * 0.95)} ${f1(hx + hr * 1.3)} ${f1(hy + hr * 0.1)} ${f1(hx)} ${f1(hy + hr * 0.9)}Z`} fill="#FFFFFF" />); }
+    }
+    const seal = (x: number, y: number, s: number) => <g><rect x={f1(x)} y={f1(y)} width={f1(s)} height={f1(s)} rx={f1(s * 0.08)} fill={p.ink2} />{T(x + s / 2, y + s * 0.72, ((isSeal ? brand : shop) || 'A')[0], { family: 'Mansalva', weight: 400, size: s * 0.7, fill: '#FFFFFF' })}</g>;
+    const top = isSeal ? brand : shop;
+    return {
+      body: <>
+        {bg}
+        {deco}
+        {T(cx, cy - r * 0.38, top, { weight: 800, size: r * 0.1, fill: p.ink2, maxW: chord(r * 0.42, ri) * 0.86, ls: r * 0.01 })}
+        {isSeal
+          ? <>{T(cx, cy + r * 0.02, enso ? 'Niêm phong' : 'NIÊM PHONG', { family: TF, weight: TW, size: r * 0.24, fill: p.ink, maxW: chord(r * 0.1, ri) * 0.9 })}
+            {T(cx, cy + r * 0.2, data.warn || '', { size: r * 0.075, fill: p.ink2, maxW: chord(r * 0.25, ri) * 0.9 })}</>
+          : <>{T(cx, cy - r * 0.17, enso ? 'Bảo hành' : 'BẢO HÀNH', { family: TF, weight: TW, size: r * 0.17, fill: p.ink, maxW: chord(r * 0.22, ri) * 0.9 })}
+            {T(cx, cy + r * 0.22, months || '∞', { family: enso ? TF : NUM, weight: enso ? TW : 700, size: r * 0.42, fill: p.ink, maxW: r * 0.5 })}
+            {T(cx, cy + r * 0.37, 'THÁNG', { weight: 800, size: r * 0.1, fill: p.ink2, ls: r * 0.02 })}</>}
+        {enso ? seal(cx + r * 0.3, cy + (isSeal ? r * 0.27 : r * 0.02), r * (isSeal ? 0.15 : 0.17)) : isSeal ? null : <>
+          <path d={`M${f1(cx - r * 0.42)} ${f1(cy + r * 0.12)}c${f1(-r * 0.09)} ${f1(-r * 0.06)} ${f1(-r * 0.06)} ${f1(-r * 0.13)} 0 ${f1(-r * 0.09)}c${f1(r * 0.06)} ${f1(-r * 0.04)} ${f1(r * 0.09)} ${f1(r * 0.03)} 0 ${f1(r * 0.09)}Z`} fill={p.ink} />
+          <path d={`M${f1(cx + r * 0.42)} ${f1(cy + r * 0.12)}c${f1(-r * 0.09)} ${f1(-r * 0.06)} ${f1(-r * 0.06)} ${f1(-r * 0.13)} 0 ${f1(-r * 0.09)}c${f1(r * 0.06)} ${f1(-r * 0.04)} ${f1(r * 0.09)} ${f1(r * 0.03)} 0 ${f1(r * 0.09)}Z`} fill={p.ink} /></>}
+      </>,
+      slot: ser(cx, cy + r * 0.56, r * 0.1, 'middle', p.ink2, undefined, chord(r * 0.58, ri) * 0.86),
+    };
+  }
+  if (sty === 'tile' || sty === 'retro') { // chữ nhật
+    const long = W / H >= 3;
+    const title = isSeal ? 'NIÊM PHONG' : months ? `BẢO HÀNH ${months} THÁNG` : 'BẢO HÀNH';
+    const sub = isSeal ? brand : shop;
+    const small = isSeal ? data.warn || '' : data.voidText || '';
+    const deco: ReactNode[] = [];
+    const bandH = H * (long ? 0.2 : 0.2);
+    if (sty === 'tile') {
+      const t = bandH; const n = Math.ceil((W + 2 * b) / t) + 1;
+      for (const y0 of [-b + (b + 0) * 0, H - t]) for (let i = 0; i < n; i++) {
+        const x = -b + i * t, y = y0 === H - t ? H - t : 0;
+        deco.push(<path key={`${y}-${i}`} fillRule="evenodd" fill={p.ink} d={`M${f1(x)} ${f1(y === 0 ? -b : y)}h${f1(t)}v${f1(t + b)}h${f1(-t)}Z M${f1(x + t / 2)} ${f1(y + t * 0.2)}L${f1(x + t * 0.8)} ${f1(y + t / 2)}L${f1(x + t / 2)} ${f1(y + t * 0.8)}L${f1(x + t * 0.2)} ${f1(y + t / 2)}Z`} />);
+        deco.push(<circle key={`d${y}-${i}`} cx={f1(x + t / 2)} cy={f1(y + t / 2)} r={f1(t * 0.11)} fill={p.ink2} />);
+      }
+      if (long) { const s = H * 0.42, x = H * 0.35 - s / 2, y = cy - s / 2;
+        deco.push(<path key="big" fillRule="evenodd" fill={p.ink} d={`M${f1(x)} ${f1(y)}h${f1(s)}v${f1(s)}h${f1(-s)}Z M${f1(x + s / 2)} ${f1(y + s * 0.16)}L${f1(x + s * 0.84)} ${f1(y + s / 2)}L${f1(x + s / 2)} ${f1(y + s * 0.84)}L${f1(x + s * 0.16)} ${f1(y + s / 2)}Z`} />);
+        deco.push(<circle key="bigd" cx={f1(x + s / 2)} cy={f1(y + s / 2)} r={f1(s * 0.12)} fill={p.ink2} />); }
+    } else {
+      [[0, 0.07, p.ink], [0.1, 0.15, p.ink2], [0.175, 0.2, p.ink]].forEach(([a, z, c], i) => {
+        deco.push(<rect key={`t${i}`} x={-b} y={f1(i ? H * (a as number) : -b)} width={f1(W + 2 * b)} height={f1(H * ((z as number) - (a as number)) + (i ? 0 : b))} fill={c as string} />);
+        deco.push(<rect key={`b${i}`} x={-b} y={f1(H * (1 - (z as number)))} width={f1(W + 2 * b)} height={f1(H * ((z as number) - (a as number)) + (i ? 0 : b))} fill={c as string} />);
+      });
+      if (long) { const sx = W - H * 0.55, sy = H * 0.72; [0.36, 0.27, 0.18].forEach((rr, i) => deco.push(<path key={`rb${i}`} d={`M${f1(sx - H * rr)} ${f1(sy)}A${f1(H * rr)} ${f1(H * rr)} 0 0 1 ${f1(sx + H * rr)} ${f1(sy)}Z`} fill={i % 2 ? '#FFFFFF' : i ? p.ink : p.ink2} />)); }
+    }
+    const pad = H * 0.08;
+    const mw = long ? W - H * (sty === 'retro' ? 2.3 : 2) : W - pad * 2;
+    const tx = long && sty === 'retro' ? (W - H * 1.0 + H) / 2 - H * 0.05 : cx;
+    return {
+      body: <>
+        {bg}
+        {clip(deco)}
+        {T(long && sty === 'tile' ? cx + H * 0.1 : tx, H * 0.47, title, { family: TF, weight: TW, size: H * 0.2, fill: p.ink, maxW: mw, ls: H * 0.005 })}
+        {T(long && sty === 'tile' ? cx + H * 0.1 : tx, H * 0.62, sub, { weight: 800, size: H * 0.1, fill: p.ink2, maxW: mw })}
+        {long && T(long && sty === 'tile' ? cx + H * 0.1 : tx, H * 0.74, small, { size: H * 0.07, fill: p.ink2, maxW: mw })}
+      </>,
+      slot: long
+        ? (sty === 'tile' ? ser(W - pad, H * 0.55, H * 0.1, 'end', p.ink, undefined, W * 0.14) : ser(pad * 1.5, H * 0.55, H * 0.1, 'start', p.ink, undefined, H * 0.85))
+        : ser(cx, H * 0.75, H * 0.085, 'middle', p.ink2, undefined, W * 0.6),
+    };
+  }
 
   switch (spec.layout) {
     case 'ring': {

@@ -119,6 +119,9 @@ export const CAL_TEMPLATES: CalTemplate[] = [
   T('classic', 'noir', 'playfair'), T('classic', 'lotus', 'bvp'), T('classic', 'tet', 'montserrat'), T('split', 'peach', 'bvp'),
   T('brush', 'inkpaper', 'brush'), T('brush', 'tet', 'brush'), T('tile', 'tileblue', 'playfair'), T('tile', 'tet', 'playfair'),
   T('retro', 'retro', 'bungee'), T('retro', 'peach', 'bungee'), T('minimal', 'mono', 'montserrat'), T('minimal', 'inkpaper', 'playfair'),
+  T('brush', 'navy', 'brush'), T('classic', 'jade', 'playfair'), T('minimal', 'noir', 'montserrat'), T('retro', 'plum', 'bungee'),
+  T('split', 'mono', 'playfair'), T('tile', 'navy', 'playfair'), T('top', 'mono', 'bvp'), T('brush', 'plum', 'brush'),
+  T('classic', 'plum', 'playfair'), T('minimal', 'white', 'montserrat'), T('retro', 'noir', 'bungee'), T('split', 'lotus', 'playfair'),
 ];
 
 export const WALL_LAYOUTS: CalLayout[] = [

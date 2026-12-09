@@ -51,10 +51,12 @@ export const RB_FONTS: RBFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const rbFont = (id: string) => RB_FONTS.find((f) => f.id === id) || RB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const RB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Oswald:wght@700&family=Lobster&display=swap');`;
+export const RB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Oswald:wght@700&family=Lobster&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useRBFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -89,7 +91,12 @@ export const RB_PALETTES: RBPalette[] = [
   { id: 'nau', name: 'Nâu cà phê', bg: '#F5EBDD', fill: '#5A3420', ink: '#3A2014', accent: '#C8913E', light: '#FFF6E8' },
   { id: 'rung', name: 'Xanh rừng', bg: '#EEF4EA', fill: '#1F4D3A', ink: '#163527', accent: '#D97B29', light: '#FFFFFF' },
   { id: 'trang', name: 'Trắng tối giản', bg: '#FFFFFF', fill: '#2B2B2B', ink: '#1C1C1C', accent: '#C2392E', light: '#FFFFFF' },
+  { id: 'hong', name: 'Hồng kẹo', bg: '#FFF0F4', fill: '#E2557A', ink: '#5B2340', accent: '#F29E1F', light: '#FFFFFF' },
   { id: 'cam', name: 'Cam đất', bg: '#FFF2E6', fill: '#C45A1C', ink: '#5A260A', accent: '#2C6E49', light: '#FFFFFF' },
+  { id: 'sage', name: 'Xanh sage', bg: '#EEF2EA', fill: '#5B7A4E', ink: '#24392A', accent: '#C9902A', light: '#FFFFFF' },
+  { id: 'tim', name: 'Tím nếp cẩm', bg: '#F5EEF6', fill: '#5B2C6F', ink: '#3A1648', accent: '#D9A43C', light: '#FFFFFF' },
+  { id: 'bien', name: 'Xanh biển', bg: '#EAF3F8', fill: '#0E5E8C', ink: '#0B3A57', accent: '#E8A517', light: '#FFFFFF' },
+  { id: 'datnung', name: 'Đất nung', bg: '#FBEDE3', fill: '#A4482A', ink: '#5A220F', accent: '#2F7D3A', light: '#FFFFFF' },
 ];
 export const rbPalette = (id: string) => RB_PALETTES.find((p) => p.id === id) || RB_PALETTES[0];
 
@@ -106,10 +113,14 @@ export function colsOf(spec: RBSpec): Cols {
 }
 
 // ---------- bố cục + mẫu ----------
-export type RBLayout = 'field' | 'badge' | 'classic' | 'farmer' | 'minimal';
+export type RBLayout = 'field' | 'badge' | 'classic' | 'farmer' | 'minimal' | 'enso' | 'tile' | 'retro' | 'cute';
 export const RB_LAYOUTS: { id: RBLayout; name: string }[] = [
   { id: 'field', name: 'Cánh đồng' }, { id: 'badge', name: 'Huy hiệu bông lúa' }, { id: 'classic', name: 'Khung cổ điển' },
   { id: 'farmer', name: 'Nón lá nhà nông' }, { id: 'minimal', name: 'Tối giản chữ lớn' },
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
+];
+export const RB_STYLES: { id: string; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export interface RBSpec {
   kind: RBKind; size: string; layout: RBLayout; palette: string; font: string; product: RBProduct;
@@ -143,6 +154,152 @@ export const RB_TEMPLATES: RBTemplate[] = [
   { id: 'kr-field-lua', name: 'Gạo · kraft cánh đồng', spec: { kind: 'kraft', size: 'k5', layout: 'field', palette: 'lua', font: 'playfair', product: 'rice', inks: 2 } },
   { id: 'kr-classic-nau', name: 'Cà phê · kraft khung nâu', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'nau', font: 'playfair', product: 'coffee', inks: 2 } },
   { id: 'kr-farmer-rung', name: 'Đậu · kraft nón lá', spec: { kind: 'kraft', size: 'k10', layout: 'farmer', palette: 'rung', font: 'baloo', product: 'bean', inks: 2 } },
+  { id: 'st-enso-pp', name: 'Thư pháp · bao PP gạo', spec: { kind: 'pp', size: 'p10', layout: 'enso', palette: 'trang', font: 'brush', product: 'rice', inks: 2 } },
+  { id: 'st-enso-vc', name: 'Thư pháp · hút chân không', spec: { kind: 'vacuum', size: 'v2', layout: 'enso', palette: 'nau', font: 'brush', product: 'rice', inks: 3 } },
+  { id: 'st-tile-pp', name: 'Gạch bông · bao PP navy', spec: { kind: 'pp', size: 'p5', layout: 'tile', palette: 'navy', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'st-tile-vc', name: 'Gạch bông · đậu xanh', spec: { kind: 'vacuum', size: 'v1', layout: 'tile', palette: 'rung', font: 'playfair', product: 'bean', inks: 3 } },
+  { id: 'st-retro-pp', name: 'Retro 70s · bao PP cam', spec: { kind: 'pp', size: 'p10', layout: 'retro', palette: 'cam', font: 'bungee', product: 'rice', inks: 3 } },
+  { id: 'st-retro-kr', name: 'Retro 70s · cà phê kraft', spec: { kind: 'kraft', size: 'k5', layout: 'retro', palette: 'nau', font: 'bungee', product: 'coffee', inks: 2 } },
+  { id: 'st-cute-vc', name: 'Dễ thương · hạt điều', spec: { kind: 'vacuum', size: 'v1', layout: 'cute', palette: 'hong', font: 'baloo', product: 'cashew', inks: 3 } },
+  { id: 'st-cute-pp', name: 'Dễ thương · gạo bé', spec: { kind: 'pp', size: 'p5', layout: 'cute', palette: 'rom', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'st-enso-kr', name: 'Thư pháp · trà kraft', spec: { kind: 'kraft', size: 'k5', layout: 'enso', palette: 'nau', font: 'brush', product: 'coffee', inks: 2 } },
+  { id: 'st-tile-kr', name: 'Gạch bông · cà phê kraft', spec: { kind: 'kraft', size: 'k5', layout: 'tile', palette: 'navy', font: 'playfair', product: 'coffee', inks: 2 } },
+  { id: 'st-enso-pp2', name: 'Thư pháp · gạo đỏ son', spec: { kind: 'pp', size: 'p10', layout: 'enso', palette: 'do', font: 'brush', product: 'rice', inks: 2 } },
+  { id: 'st-tile-kr2', name: 'Gạch bông · hạt điều kraft', spec: { kind: 'kraft', size: 'k5', layout: 'tile', palette: 'rung', font: 'playfair', product: 'cashew', inks: 2 } },
+  { id: 'st-retro-vc', name: 'Retro · đậu hút chân không', spec: { kind: 'vacuum', size: 'v2', layout: 'retro', palette: 'cam', font: 'bungee', product: 'bean', inks: 3 } },
+  { id: 'st-cute-kr', name: 'Dễ thương · bột kraft', spec: { kind: 'kraft', size: 'k5', layout: 'cute', palette: 'hong', font: 'baloo', product: 'flour', inks: 3 } },
+  { id: 'st-enso-cashew', name: 'Thư pháp · điều hút chân không', spec: { kind: 'vacuum', size: 'v1', layout: 'enso', palette: 'nau', font: 'brush', product: 'cashew', inks: 3 } },
+  { id: 'st-tile-rice', name: 'Gạch bông · gạo navy', spec: { kind: 'pp', size: 'p10', layout: 'tile', palette: 'navy', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'st-retro-coffee', name: 'Retro · cà phê kraft', spec: { kind: 'kraft', size: 'k5', layout: 'retro', palette: 'do', font: 'bungee', product: 'coffee', inks: 3 } },
+  { id: 'st-cute-rice', name: 'Dễ thương · gạo hồng', spec: { kind: 'pp', size: 'p5', layout: 'cute', palette: 'hong', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'm60-pp-field-sage-0', name: 'Bao PP · cánh đồng sage', spec: { kind: 'pp', size: 'p10', layout: 'field', palette: 'sage', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'm60-pp-badge-tim-1', name: 'Bao PP · nếp cẩm tím', spec: { kind: 'pp', size: 'p5', layout: 'badge', palette: 'tim', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'm60-pp-classic-bien-2', name: 'Bao PP · khung xanh biển', spec: { kind: 'pp', size: 'p25', layout: 'classic', palette: 'bien', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm60-pp-farmer-datnung-3', name: 'Bao PP · nón lá đất nung', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'datnung', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'm60-pp-enso-sage-4', name: 'Bao PP · thư pháp sage', spec: { kind: 'pp', size: 'p5', layout: 'enso', palette: 'sage', font: 'brush', product: 'rice', inks: 2 } },
+  { id: 'm60-pp-tile-bien-5', name: 'Bao PP · gạch bông biển', spec: { kind: 'pp', size: 'p10', layout: 'tile', palette: 'bien', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm60-vacuum-minimal-tim-6', name: 'Hút chân không · nếp cẩm', spec: { kind: 'vacuum', size: 'v2', layout: 'minimal', palette: 'tim', font: 'montserrat', product: 'rice', inks: 3 } },
+  { id: 'm60-vacuum-cute-sage-7', name: 'Hút chân không · đậu dễ thương', spec: { kind: 'vacuum', size: 'v1', layout: 'cute', palette: 'sage', font: 'baloo', product: 'bean', inks: 3 } },
+  { id: 'm60-vacuum-retro-datnung-8', name: 'Hút chân không · điều retro', spec: { kind: 'vacuum', size: 'v2', layout: 'retro', palette: 'datnung', font: 'bungee', product: 'cashew', inks: 3 } },
+  { id: 'm60-vacuum-badge-bien-9', name: 'Hút chân không · cà phê biển', spec: { kind: 'vacuum', size: 'v1', layout: 'badge', palette: 'bien', font: 'playfair', product: 'coffee', inks: 3 } },
+  { id: 'm60-vacuum-field-tim-10', name: 'Hút chân không · ruộng tím', spec: { kind: 'vacuum', size: 'v5', layout: 'field', palette: 'tim', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'm60-kraft-enso-datnung-11', name: 'Kraft · cà phê thư pháp', spec: { kind: 'kraft', size: 'k5', layout: 'enso', palette: 'datnung', font: 'brush', product: 'coffee', inks: 2 } },
+  { id: 'm60-kraft-classic-tim-12', name: 'Kraft · bột khung tím', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'tim', font: 'playfair', product: 'flour', inks: 2 } },
+  { id: 'm60-kraft-minimal-sage-13', name: 'Kraft · gạo tối giản', spec: { kind: 'kraft', size: 'k10', layout: 'minimal', palette: 'sage', font: 'oswald', product: 'rice', inks: 1 } },
+  { id: 'm60-kraft-cute-datnung-14', name: 'Kraft · đậu dễ thương', spec: { kind: 'kraft', size: 'k5', layout: 'cute', palette: 'datnung', font: 'baloo', product: 'bean', inks: 2 } },
+  { id: 'm60-kraft-tile-bien-15', name: 'Kraft · điều gạch bông', spec: { kind: 'kraft', size: 'k5', layout: 'tile', palette: 'bien', font: 'playfair', product: 'cashew', inks: 2 } },
+  { id: 'm76-pp-badge-bien-0', name: 'Bao PP · gạo huy hiệu biển', spec: { kind: 'pp', size: 'p5', layout: 'badge', palette: 'bien', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'm76-kraft-classic-lua-1', name: 'Túi kraft · đậu cổ điển lúa', spec: { kind: 'kraft', size: 'k10', layout: 'classic', palette: 'lua', font: 'playfair', product: 'bean', inks: 2 } },
+  { id: 'm76-vacuum-cute-rung-2', name: 'Túi hút chân không · hạt điều dễ thương rừng', spec: { kind: 'vacuum', size: 'v5', layout: 'cute', palette: 'rung', font: 'baloo', product: 'cashew', inks: 2 } },
+  { id: 'm76-pp-enso-lua-3', name: 'Bao PP · gạo thư pháp lúa', spec: { kind: 'pp', size: 'p5', layout: 'enso', palette: 'lua', font: 'brush', product: 'rice', inks: 1 } },
+  { id: 'm76-kraft-farmer-rom-4', name: 'Túi kraft · bột nông dân rơm', spec: { kind: 'kraft', size: 'k5', layout: 'farmer', palette: 'rom', font: 'playfair', product: 'flour', inks: 2 } },
+  { id: 'm76-vacuum-field-navy-5', name: 'Túi hút chân không · gạo cánh đồng navy', spec: { kind: 'vacuum', size: 'v5', layout: 'field', palette: 'navy', font: 'montserrat', product: 'rice', inks: 2 } },
+  { id: 'm76-pp-minimal-bien-6', name: 'Bao PP · gạo tối giản biển', spec: { kind: 'pp', size: 'p5', layout: 'minimal', palette: 'bien', font: 'montserrat', product: 'rice', inks: 1 } },
+  { id: 'm76-kraft-retro-navy-7', name: 'Túi kraft · hạt điều retro navy', spec: { kind: 'kraft', size: 'k10', layout: 'retro', palette: 'navy', font: 'bungee', product: 'cashew', inks: 2 } },
+  { id: 'm76-vacuum-tile-cam-8', name: 'Túi hút chân không · cà phê gạch bông cam', spec: { kind: 'vacuum', size: 'v5', layout: 'tile', palette: 'cam', font: 'playfair', product: 'coffee', inks: 2 } },
+  { id: 'm76-pp-badge-trang-9', name: 'Bao PP · gạo huy hiệu trắng', spec: { kind: 'pp', size: 'p5', layout: 'badge', palette: 'trang', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'm76-kraft-classic-hong-10', name: 'Túi kraft · gạo cổ điển hồng', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'hong', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm76-vacuum-cute-do-11', name: 'Túi hút chân không · đậu dễ thương đỏ', spec: { kind: 'vacuum', size: 'v5', layout: 'cute', palette: 'do', font: 'baloo', product: 'bean', inks: 2 } },
+  { id: 'm76-pp-enso-nau-12', name: 'Bao PP · gạo thư pháp nâu', spec: { kind: 'pp', size: 'p5', layout: 'enso', palette: 'nau', font: 'brush', product: 'rice', inks: 1 } },
+  { id: 'm76-kraft-farmer-lua-13', name: 'Túi kraft · cà phê nông dân lúa', spec: { kind: 'kraft', size: 'k10', layout: 'farmer', palette: 'lua', font: 'playfair', product: 'coffee', inks: 2 } },
+  { id: 'm76-vacuum-field-nau-14', name: 'Túi hút chân không · bột cánh đồng nâu', spec: { kind: 'vacuum', size: 'v5', layout: 'field', palette: 'nau', font: 'montserrat', product: 'flour', inks: 2 } },
+  { id: 'm76-pp-minimal-rom-15', name: 'Bao PP · gạo tối giản rơm', spec: { kind: 'pp', size: 'p5', layout: 'minimal', palette: 'rom', font: 'montserrat', product: 'rice', inks: 1 } },
+  { id: 'm108-cute-navy-1', name: 'Túi hút chân không · Navy', spec: { kind: 'vacuum', size: 'v5', layout: 'cute', palette: 'navy', font: 'baloo', product: 'bean', inks: 2 } },
+  { id: 'm108-badge-tim-2', name: 'Hạt điều · Tím nếp cẩm', spec: { kind: 'vacuum', size: 'v1', layout: 'badge', palette: 'tim', font: 'baloo', product: 'cashew', inks: 3, window: true } },
+  { id: 'm108-minimal-datnung-3', name: 'Bao PP · Đất nung', spec: { kind: 'pp', size: 'p5', layout: 'minimal', palette: 'datnung', font: 'montserrat', product: 'rice', inks: 1 } },
+  { id: 'm108-classic-sage-4', name: 'Túi kraft · Xanh sage', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'sage', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm108-farmer-rung-5', name: 'Bao PP nhà nông · Xanh rừng', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'rung', font: 'lobster', product: 'rice', inks: 3 } },
+  { id: 'm108-enso-sage-6', name: 'Thư pháp · Xanh sage', spec: { kind: 'kraft', size: 'k5', layout: 'enso', palette: 'sage', font: 'brush', product: 'coffee', inks: 2 } },
+  { id: 'm108-tile-trang-7', name: 'Gạch bông · Trắng tối giản', spec: { kind: 'pp', size: 'p5', layout: 'tile', palette: 'trang', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm108-retro-rung-8', name: 'Hút chân không · Xanh rừng', spec: { kind: 'vacuum', size: 'v2', layout: 'retro', palette: 'rung', font: 'bungee', product: 'cashew', inks: 3 } },
+  { id: 'm108-field-hong-9', name: 'Túi hút chân không · Hồng kẹo', spec: { kind: 'vacuum', size: 'v5', layout: 'field', palette: 'hong', font: 'montserrat', product: 'rice', inks: 2 } },
+  { id: 'm108-cute-rung-10', name: 'Dễ thương · Xanh rừng', spec: { kind: 'pp', size: 'p5', layout: 'cute', palette: 'rung', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'm108-badge-sage-11', name: 'Hút chân không · Xanh sage', spec: { kind: 'vacuum', size: 'v1', layout: 'badge', palette: 'sage', font: 'playfair', product: 'coffee', inks: 3 } },
+  { id: 'm108-minimal-navy-12', name: 'Bột mì · Navy', spec: { kind: 'kraft', size: 'k10', layout: 'minimal', palette: 'navy', font: 'montserrat', product: 'flour', inks: 2 } },
+  { id: 'm108-classic-cam-13', name: 'Bao PP · Cam đất', spec: { kind: 'pp', size: 'p25', layout: 'classic', palette: 'cam', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm108-farmer-sage-14', name: 'Hút chân không nhà nông · Xanh sage', spec: { kind: 'vacuum', size: 'v2', layout: 'farmer', palette: 'sage', font: 'baloo', product: 'rice', inks: 3, window: true } },
+  { id: 'm108-enso-datnung-15', name: 'Thư pháp · Đất nung', spec: { kind: 'vacuum', size: 'v1', layout: 'enso', palette: 'datnung', font: 'brush', product: 'cashew', inks: 3 } },
+  { id: 'm108-tile-sage-16', name: 'Gạch bông · Xanh sage', spec: { kind: 'kraft', size: 'k5', layout: 'tile', palette: 'sage', font: 'playfair', product: 'cashew', inks: 2 } },
+  { id: 'm92-badge-hong-1', name: 'Hút chân không · Hồng kẹo', spec: { kind: 'vacuum', size: 'v1', layout: 'badge', palette: 'hong', font: 'playfair', product: 'coffee', inks: 3 } },
+  { id: 'm92-cute-lua-2', name: 'Dễ thương · Lúa xanh', spec: { kind: 'pp', size: 'p5', layout: 'cute', palette: 'lua', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'm92-classic-navy-3', name: 'Túi kraft · Navy', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'navy', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm92-tile-nau-4', name: 'Gạch bông · Nâu cà phê', spec: { kind: 'kraft', size: 'k5', layout: 'tile', palette: 'nau', font: 'playfair', product: 'coffee', inks: 2 } },
+  { id: 'm92-farmer-sage-5', name: 'Bao PP · Xanh sage', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'sage', font: 'lobster', product: 'rice', inks: 3 } },
+  { id: 'm92-retro-do-6', name: 'Hút chân không · Đỏ truyền thống', spec: { kind: 'vacuum', size: 'v2', layout: 'retro', palette: 'do', font: 'bungee', product: 'cashew', inks: 3 } },
+  { id: 'm92-enso-trang-7', name: 'Thư pháp · Trắng tối giản', spec: { kind: 'kraft', size: 'k5', layout: 'enso', palette: 'trang', font: 'brush', product: 'coffee', inks: 2 } },
+  { id: 'm92-minimal-rung-8', name: 'Bao PP · Xanh rừng', spec: { kind: 'pp', size: 'p5', layout: 'minimal', palette: 'rung', font: 'montserrat', product: 'rice', inks: 1 } },
+  { id: 'm92-field-navy-9', name: 'Bao PP · Navy', spec: { kind: 'pp', size: 'p10', layout: 'field', palette: 'navy', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'm92-badge-rom-10', name: 'Bao PP · Vàng rơm', spec: { kind: 'pp', size: 'p5', layout: 'badge', palette: 'rom', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'm92-cute-sage-11', name: 'Kraft · Xanh sage', spec: { kind: 'kraft', size: 'k5', layout: 'cute', palette: 'sage', font: 'baloo', product: 'bean', inks: 2 } },
+  { id: 'm92-classic-do-12', name: 'Kraft · Đỏ truyền thống', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'do', font: 'playfair', product: 'flour', inks: 2 } },
+  { id: 'm92-tile-rom-13', name: 'Gạch bông · Vàng rơm', spec: { kind: 'kraft', size: 'k5', layout: 'tile', palette: 'rom', font: 'playfair', product: 'cashew', inks: 2 } },
+  { id: 'm92-farmer-trang-14', name: 'Bao PP · Trắng tối giản', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'trang', font: 'lobster', product: 'rice', inks: 3 } },
+  { id: 'm92-retro-tim-15', name: 'Retro · Tím nếp cẩm', spec: { kind: 'vacuum', size: 'v2', layout: 'retro', palette: 'tim', font: 'bungee', product: 'bean', inks: 3 } },
+  { id: 'm92-enso-rung-16', name: 'Thư pháp · Xanh rừng', spec: { kind: 'kraft', size: 'k5', layout: 'enso', palette: 'rung', font: 'brush', product: 'coffee', inks: 2 } },
+  { id: 'm124-minimal-rung-8-lua-1', name: 'Bao PP · Lúa xanh', spec: { kind: 'pp', size: 'p5', layout: 'minimal', palette: 'lua', font: 'montserrat', product: 'rice', inks: 1 } },
+  { id: 'm124-farmer-trang-14-hong-2', name: 'Bao PP · Hồng kẹo', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'hong', font: 'lobster', product: 'rice', inks: 3 } },
+  { id: 'm124-pp-farmer-datnung-3-cam-3', name: 'Bao PP · nón lá cam đất', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'cam', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'm124-enso-datnung-15-do-4', name: 'Thư pháp · Đỏ truyền thống', spec: { kind: 'vacuum', size: 'v1', layout: 'enso', palette: 'do', font: 'brush', product: 'cashew', inks: 3 } },
+  { id: 'm124-pp-classic-navy-trang-5', name: 'Bao PP · khung trắng tối giản', spec: { kind: 'pp', size: 'p5', layout: 'classic', palette: 'trang', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm124-vc-classic-navy-do-6', name: 'Hút chân không · khung đỏ truyền thống', spec: { kind: 'vacuum', size: 'v5', layout: 'classic', palette: 'do', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'm124-pp-farmer-datnung-3-lua-7', name: 'Bao PP · nón lá lúa xanh', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'lua', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'm124-tile-rom-13-cam-8', name: 'Gạch bông · Cam đất', spec: { kind: 'kraft', size: 'k5', layout: 'tile', palette: 'cam', font: 'playfair', product: 'cashew', inks: 2 } },
+  { id: 'm124-vacuum-field-navy-5-rom-9', name: 'Túi hút chân không · gạo cánh đồng vàng rơm', spec: { kind: 'vacuum', size: 'v5', layout: 'field', palette: 'rom', font: 'montserrat', product: 'rice', inks: 2 } },
+  { id: 'm124-farmer-sage-14-datnung-10', name: 'Hút chân không nhà nông · Đất nung', spec: { kind: 'vacuum', size: 'v2', layout: 'farmer', palette: 'datnung', font: 'baloo', product: 'rice', inks: 3, window: true } },
+  { id: 'm124-pp-classic-navy-sage-11', name: 'Bao PP · khung xanh sage', spec: { kind: 'pp', size: 'p5', layout: 'classic', palette: 'sage', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm124-retro-tim-15-rung-12', name: 'Retro · Xanh rừng', spec: { kind: 'vacuum', size: 'v2', layout: 'retro', palette: 'rung', font: 'bungee', product: 'bean', inks: 3 } },
+  { id: 'm124-vacuum-field-navy-5-rung-13', name: 'Túi hút chân không · gạo cánh đồng xanh rừng', spec: { kind: 'vacuum', size: 'v5', layout: 'field', palette: 'rung', font: 'montserrat', product: 'rice', inks: 2 } },
+  { id: 'm124-pp-farmer-datnung-3-tim-14', name: 'Bao PP · nón lá tím nếp cẩm', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'tim', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'm124-enso-datnung-15-cam-15', name: 'Thư pháp · Cam đất', spec: { kind: 'vacuum', size: 'v1', layout: 'enso', palette: 'cam', font: 'brush', product: 'cashew', inks: 3 } },
+  { id: 'm124-retro-tim-15-datnung-16', name: 'Retro · Đất nung', spec: { kind: 'vacuum', size: 'v2', layout: 'retro', palette: 'datnung', font: 'bungee', product: 'bean', inks: 3 } },
+  { id: 'm140-pp-classic-navy-sage-11-lua-1', name: 'Bao PP · khung lúa xanh', spec: { kind: 'pp', size: 'p5', layout: 'classic', palette: 'lua', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm140-minimal-rung-8-tim-2', name: 'Bao PP · Tím nếp cẩm', spec: { kind: 'pp', size: 'p5', layout: 'minimal', palette: 'tim', font: 'montserrat', product: 'rice', inks: 1 } },
+  { id: 'm140-badge-rom-10-nau-3', name: 'Bao PP · Nâu cà phê', spec: { kind: 'pp', size: 'p5', layout: 'badge', palette: 'nau', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'm140-tile-nau-4-bien-4', name: 'Gạch bông · Xanh biển', spec: { kind: 'kraft', size: 'k5', layout: 'tile', palette: 'bien', font: 'playfair', product: 'coffee', inks: 2 } },
+  { id: 'm140-pp-badge-navy-bien-5', name: 'Bao PP · huy hiệu xanh biển', spec: { kind: 'pp', size: 'p25', layout: 'badge', palette: 'bien', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'm140-vc-classic-navy-do-6-rom-6', name: 'Hút chân không · khung vàng rơm', spec: { kind: 'vacuum', size: 'v5', layout: 'classic', palette: 'rom', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'm140-badge-hong-1-tim-7', name: 'Hút chân không · Tím nếp cẩm', spec: { kind: 'vacuum', size: 'v1', layout: 'badge', palette: 'tim', font: 'playfair', product: 'coffee', inks: 3 } },
+  { id: 'm140-pp-classic-bien-2-rom-8', name: 'Bao PP · khung vàng rơm', spec: { kind: 'pp', size: 'p25', layout: 'classic', palette: 'rom', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm140-vc-classic-navy-do-6-lua-9', name: 'Hút chân không · khung lúa xanh', spec: { kind: 'vacuum', size: 'v5', layout: 'classic', palette: 'lua', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'm140-farmer-sage-14-datnung-10-nau-10', name: 'Hút chân không nhà nông · Nâu cà phê', spec: { kind: 'vacuum', size: 'v2', layout: 'farmer', palette: 'nau', font: 'baloo', product: 'rice', inks: 3, window: true } },
+  { id: 'm140-vc-classic-navy-do-6-rung-11', name: 'Hút chân không · khung xanh rừng', spec: { kind: 'vacuum', size: 'v5', layout: 'classic', palette: 'rung', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'm140-retro-tim-15-datnung-16-rom-12', name: 'Retro · Vàng rơm', spec: { kind: 'vacuum', size: 'v2', layout: 'retro', palette: 'rom', font: 'bungee', product: 'bean', inks: 3 } },
+  { id: 'm140-badge-sage-11-datnung-13', name: 'Hút chân không · Đất nung', spec: { kind: 'vacuum', size: 'v1', layout: 'badge', palette: 'datnung', font: 'playfair', product: 'coffee', inks: 3 } },
+  { id: 'm140-pp-farmer-datnung-3-trang-14', name: 'Bao PP · nón lá trắng tối giản', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'trang', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'm140-vc-classic-navy-do-6-sage-15', name: 'Hút chân không · khung xanh sage', spec: { kind: 'vacuum', size: 'v5', layout: 'classic', palette: 'sage', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'm140-pp-classic-navy-trang-5-tim-16', name: 'Bao PP · khung tím nếp cẩm', spec: { kind: 'pp', size: 'p5', layout: 'classic', palette: 'tim', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm156-enso-datnung-15-cam-15-lua-1', name: 'Thư pháp · Lúa xanh', spec: { kind: 'vacuum', size: 'v1', layout: 'enso', palette: 'lua', font: 'brush', product: 'cashew', inks: 3 } },
+  { id: 'm156-cute-navy-1-cam-2', name: 'Túi hút chân không · Cam đất', spec: { kind: 'vacuum', size: 'v5', layout: 'cute', palette: 'cam', font: 'baloo', product: 'bean', inks: 2 } },
+  { id: 'm156-vacuum-field-navy-5-rom-9-datnung-3', name: 'Túi hút chân không · gạo cánh đồng đất nung', spec: { kind: 'vacuum', size: 'v5', layout: 'field', palette: 'datnung', font: 'montserrat', product: 'rice', inks: 2 } },
+  { id: 'm156-kr-badge-navy-hong-4', name: 'Gạo · kraft huy hiệu hồng kẹo', spec: { kind: 'kraft', size: 'k10', layout: 'badge', palette: 'hong', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'm156-farmer-sage-14-datnung-10-nau-10-rung-5', name: 'Hút chân không nhà nông · Xanh rừng', spec: { kind: 'vacuum', size: 'v2', layout: 'farmer', palette: 'rung', font: 'baloo', product: 'rice', inks: 3, window: true } },
+  { id: 'm156-enso-trang-7-tim-6', name: 'Thư pháp · Tím nếp cẩm', spec: { kind: 'kraft', size: 'k5', layout: 'enso', palette: 'tim', font: 'brush', product: 'coffee', inks: 2 } },
+  { id: 'm156-badge-sage-11-lua-7', name: 'Hút chân không · Lúa xanh', spec: { kind: 'vacuum', size: 'v1', layout: 'badge', palette: 'lua', font: 'playfair', product: 'coffee', inks: 3 } },
+  { id: 'm156-farmer-sage-14-datnung-10-nau-10-bien-8', name: 'Hút chân không nhà nông · Xanh biển', spec: { kind: 'vacuum', size: 'v2', layout: 'farmer', palette: 'bien', font: 'baloo', product: 'rice', inks: 3, window: true } },
+  { id: 'm156-enso-datnung-15-cam-15-hong-9', name: 'Thư pháp · Hồng kẹo', spec: { kind: 'vacuum', size: 'v1', layout: 'enso', palette: 'hong', font: 'brush', product: 'cashew', inks: 3 } },
+  { id: 'm156-kr-badge-navy-rom-10', name: 'Gạo · kraft huy hiệu vàng rơm', spec: { kind: 'kraft', size: 'k10', layout: 'badge', palette: 'rom', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'm156-tile-nau-4-bien-4-lua-11', name: 'Gạch bông · Lúa xanh', spec: { kind: 'kraft', size: 'k5', layout: 'tile', palette: 'lua', font: 'playfair', product: 'coffee', inks: 2 } },
+  { id: 'm156-retro-rung-8-navy-12', name: 'Hút chân không · Navy', spec: { kind: 'vacuum', size: 'v2', layout: 'retro', palette: 'navy', font: 'bungee', product: 'cashew', inks: 3 } },
+  { id: 'm156-badge-hong-1-tim-7-rom-13', name: 'Hút chân không · Vàng rơm', spec: { kind: 'vacuum', size: 'v1', layout: 'badge', palette: 'rom', font: 'playfair', product: 'coffee', inks: 3 } },
+  { id: 'm156-pp-classic-navy-trang-5-datnung-14', name: 'Bao PP · khung đất nung', spec: { kind: 'pp', size: 'p5', layout: 'classic', palette: 'datnung', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm156-pp-farmer-datnung-3-tim-14-do-15', name: 'Bao PP · nón lá đỏ truyền thống', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'do', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'm156-classic-sage-4-nau-16', name: 'Túi kraft · Nâu cà phê', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'nau', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm172-cute-navy-1-cam-2-rung-1', name: 'Túi hút chân không · Xanh rừng', spec: { kind: 'vacuum', size: 'v5', layout: 'cute', palette: 'rung', font: 'baloo', product: 'bean', inks: 2 } },
+  { id: 'm172-pp-classic-navy-trang-5-datnung-14-cam-2', name: 'Bao PP · khung cam đất', spec: { kind: 'pp', size: 'p5', layout: 'classic', palette: 'cam', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm172-vc-classic-navy-do-6-rom-6-bien-3', name: 'Hút chân không · khung xanh biển', spec: { kind: 'vacuum', size: 'v5', layout: 'classic', palette: 'bien', font: 'playfair', product: 'rice', inks: 3 } },
+  { id: 'm172-badge-hong-1-cam-4', name: 'Hút chân không · Cam đất', spec: { kind: 'vacuum', size: 'v1', layout: 'badge', palette: 'cam', font: 'playfair', product: 'coffee', inks: 3 } },
+  { id: 'm172-tile-nau-4-tim-5', name: 'Gạch bông · Tím nếp cẩm', spec: { kind: 'kraft', size: 'k5', layout: 'tile', palette: 'tim', font: 'playfair', product: 'coffee', inks: 2 } },
+  { id: 'm172-classic-cam-13-do-6', name: 'Bao PP · Đỏ truyền thống', spec: { kind: 'pp', size: 'p25', layout: 'classic', palette: 'do', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm172-badge-hong-1-tim-7-trang-7', name: 'Hút chân không · Trắng tối giản', spec: { kind: 'vacuum', size: 'v1', layout: 'badge', palette: 'trang', font: 'playfair', product: 'coffee', inks: 3 } },
+  { id: 'm172-classic-navy-3-rom-8', name: 'Túi kraft · Vàng rơm', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'rom', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm172-classic-sage-4-rung-9', name: 'Túi kraft · Xanh rừng', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'rung', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm172-pp-classic-navy-rung-10', name: 'Bao PP · khung xanh rừng', spec: { kind: 'pp', size: 'p5', layout: 'classic', palette: 'rung', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm172-cute-navy-1-cam-2-bien-11', name: 'Túi hút chân không · Xanh biển', spec: { kind: 'vacuum', size: 'v5', layout: 'cute', palette: 'bien', font: 'baloo', product: 'bean', inks: 2 } },
+  { id: 'm172-classic-sage-4-do-12', name: 'Túi kraft · Đỏ truyền thống', spec: { kind: 'kraft', size: 'k5', layout: 'classic', palette: 'do', font: 'playfair', product: 'rice', inks: 2 } },
+  { id: 'm172-cute-navy-1-cam-2-rom-13', name: 'Túi hút chân không · Vàng rơm', spec: { kind: 'vacuum', size: 'v5', layout: 'cute', palette: 'rom', font: 'baloo', product: 'bean', inks: 2 } },
+  { id: 'm172-pp-farmer-datnung-3-lua-7-navy-14', name: 'Bao PP · nón lá navy', spec: { kind: 'pp', size: 'p10', layout: 'farmer', palette: 'navy', font: 'baloo', product: 'rice', inks: 3 } },
+  { id: 'm172-pp-badge-navy-hong-15', name: 'Bao PP · huy hiệu hồng kẹo', spec: { kind: 'pp', size: 'p25', layout: 'badge', palette: 'hong', font: 'oswald', product: 'rice', inks: 2 } },
+  { id: 'm172-enso-datnung-15-cam-15-lua-1-rom-16', name: 'Thư pháp · Vàng rơm', spec: { kind: 'vacuum', size: 'v1', layout: 'enso', palette: 'rom', font: 'brush', product: 'cashew', inks: 3 } },
 ];
 
 // ---------- nội dung ----------
@@ -536,6 +693,59 @@ function Front({ spec, data, g, c, logo }: { spec: RBSpec; data: RBData; g: RBGe
       badgeRow(sy + sh - bh * 2.2, c.ink);
       originLine(sy + sh - bh, c.sub);
       logoMark(sx + U * 0.06, ay + U * 0.02, U * 0.1, c.accent);
+      break;
+    }
+    case 'enso': case 'tile': case 'retro': case 'cute': {
+      const L = spec.layout;
+      const dh = U * 0.07;
+      // dải trang trí trên
+      if (L === 'enso') out.push(<path key="d0" d={`M${sx + sw * 0.1} ${sy + dh * 0.6} Q${cx} ${sy + dh * 0.1} ${sx + sw * 0.9} ${sy + dh * 0.5}`} fill="none" stroke={c.ink} strokeWidth={dh * 0.35} strokeLinecap="round" />);
+      if (L === 'tile') {
+        const t = dh, n = Math.floor(sw / (t * 1.1)), x0 = cx - (n * t * 1.1 - t * 0.1) / 2;
+        for (let i = 0; i < n; i++) { const x = x0 + i * t * 1.1, m = t / 2; out.push(<g key={`d${i}`}><path fillRule="evenodd" d={`M${x} ${sy}h${t}v${t}h${-t}Z M${x + m} ${sy + t * 0.16}L${x + t * 0.84} ${sy + m}L${x + m} ${sy + t * 0.84}L${x + t * 0.16} ${sy + m}Z`} fill={c.ink} /><circle cx={x + m} cy={sy + m} r={t * 0.12} fill={c.accent} /></g>); }
+      }
+      if (L === 'retro') [c.fill, c.accent, c.ink].forEach((col, i) => out.push(<rect key={`d${i}`} x={0} y={sy + i * dh * 0.36} width={g.W} height={dh * 0.24} fill={col} />));
+      if (L === 'cute') {
+        const r = dh * 0.32, n = Math.floor(sw / (2 * r));
+        let d = `M${cx - n * r} ${sy + dh * 0.6}`;
+        for (let i = 0; i < n; i++) d += `a${r} ${r} 0 0 1 ${2 * r} 0`;
+        out.push(<path key="d0" d={d} fill="none" stroke={c.accent} strokeWidth={dh * 0.14} strokeLinecap="round" />);
+      }
+      const r = Math.min(sw * 0.14, sh * 0.09);
+      const bottomH = r * 2 + U * 0.16;
+      const yy = titleBlock(sy + dh + U * 0.04, sh * 0.34, c.ink, c.sub, L === 'retro' ? c.fill : c.accent);
+      const ay = yy + U * 0.05, ah = Math.max(U * 0.14, sy + sh - bottomH - ay - U * 0.03);
+      const acy = ay + ah / 2;
+      if (L === 'enso') {
+        const R = Math.min(sw * 0.3, ah * 0.46), a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+        const P = (a: number) => `${cx + R * Math.cos(a)} ${acy + R * Math.sin(a)}`;
+        out.push(<path key="ring" d={`M${P(a0)}A${R} ${R} 0 1 1 ${P(a1)}`} fill="none" stroke={c.ink} strokeWidth={R * 0.12} strokeLinecap="round" />);
+        [[-0.3, 0.1, -30], [0.05, -0.2, 15], [0.28, 0.18, 50]].forEach(([dx, dy, rt], i) => out.push(<Grain key={`g${i}`} product={spec.product} x={cx + dx * R} y={acy + dy * R} r={R * 0.2} rot={rt} color={c.accent} detail={c.light} />));
+        const q = R * 0.3;
+        out.push(<rect key="seal" x={cx + R * 0.72} y={acy + R * 0.55} width={q} height={q} fill={c.accent} />);
+      } else if (L === 'tile') {
+        const t = Math.min(sw * 0.27, ah * 0.85), x0 = cx - t * 1.6;
+        [0, 1, 2].forEach((i) => {
+          const x = x0 + i * t * 1.1, y = acy - t / 2, m = t / 2;
+          out.push(<g key={`t${i}`}><path fillRule="evenodd" d={`M${x} ${y}h${t}v${t}h${-t}Z M${x + m} ${y + t * 0.14}L${x + t * 0.86} ${y + m}L${x + m} ${y + t * 0.86}L${x + t * 0.14} ${y + m}Z`} fill={c.ink} /></g>);
+          out.push(<Grain key={`g${i}`} product={spec.product} x={x + m} y={y + m} r={t * 0.16} rot={i * 40 - 30} color={c.accent} detail={c.light} />);
+        });
+      } else if (L === 'retro') {
+        const R = Math.min(sw * 0.42, ah * 0.85), by = ay + ah * 0.92;
+        [c.fill, c.accent, c.ink, c.accent].forEach((col, i) => { const rr = R * (1 - i * 0.2); out.push(<path key={`a${i}`} d={`M${cx - rr} ${by}A${rr} ${rr} 0 0 1 ${cx + rr} ${by}`} fill="none" stroke={col} strokeWidth={R * 0.12} />); });
+        out.push(<Grain key="g" product={spec.product} x={cx} y={by - R * 0.18} r={R * 0.14} rot={-20} color={c.ink} detail={c.light} />);
+      } else {
+        const hs = Math.min(sw * 0.42, ah * 0.9);
+        const heart = (x: number, y: number, z: number, col: string, k: string) => <path key={k} d={`M${x} ${y + z * 0.35} C ${x - z * 0.9} ${y - z * 0.35} ${x - z * 0.35} ${y - z * 0.95} ${x} ${y - z * 0.4} C ${x + z * 0.35} ${y - z * 0.95} ${x + z * 0.9} ${y - z * 0.35} ${x} ${y + z * 0.35} Z`} fill={col} />;
+        out.push(heart(cx, acy + hs * 0.05, hs * 0.62, c.fill, 'h0'));
+        out.push(heart(cx - hs * 0.62, acy - hs * 0.22, hs * 0.2, c.accent, 'h1'));
+        out.push(heart(cx + hs * 0.62, acy - hs * 0.22, hs * 0.2, c.accent, 'h2'));
+        out.push(<Grain key="g" product={spec.product} x={cx} y={acy - hs * 0.08} r={hs * 0.14} rot={-15} color={c.light} detail={c.fill} />);
+      }
+      netBadge(cx, sy + sh - bottomH + r + U * 0.02, r, c.ink, c.light, c.accent);
+      badgeRow(sy + sh - U * 0.1, c.ink);
+      originLine(sy + sh - U * 0.045, c.sub);
+      logoMark(sx + U * 0.07, sy + dh + U * 0.07, U * 0.1, c.accent);
       break;
     }
     default: { // minimal

@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import { strFromU8, unzipSync } from 'fflate';
 
 test('Studio ricebag: mẫu, khổ, chữ dài, bản in và ảnh 3D', async ({page}) => {
-  test.setTimeout(240_000);
+  test.setTimeout(1108800);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/studio/ricebag');

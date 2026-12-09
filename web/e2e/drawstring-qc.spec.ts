@@ -45,7 +45,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('túi rút: mọi mẫu × khổ, số màu in lụa, film, chuyển nhiệt, logo, mặt sau, tải file, 3D', async ({ page }) => {
-  test.setTimeout(360_000);
+  test.setTimeout(1880480);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -77,7 +77,7 @@ test('túi rút: mọi mẫu × khổ, số màu in lụa, film, chuyển nhiệ
   }
 
   // số màu in lụa 1/2/3 trên mẫu 3 màu (giải chạy neon) + film tách màu
-  await tpls.nth(0).click();
+  await page.locator('[data-testid="ds-tpl"][data-mau="race-den"]').click();
   await sizes.nth(1).click();
   for (const n of [1, 2, 3]) {
     await page.getByTestId(`ds-nink-${n}`).click();
@@ -111,8 +111,8 @@ test('túi rút: mọi mẫu × khổ, số màu in lụa, film, chuyển nhiệ
     return c.toDataURL('image/png').split(',')[1];
   });
   await page.getByTestId('ds-logo').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') });
-  for (const i of [0, 4, 6, 8]) {
-    await tpls.nth(i).click();
+  for (const i of ['race-den', 'club-do', 'school-navy', 'brand-la', 'st-enso-moc', 'st-retro-moc']) {
+    await page.locator(`[data-testid="ds-tpl"][data-mau="${i}"]`).click();
     await page.waitForTimeout(150);
     const img = page.locator('[data-testid="ds-print-front"] svg image');
     await expect(img).toHaveCount(1);
@@ -124,8 +124,8 @@ test('túi rút: mọi mẫu × khổ, số màu in lụa, film, chuyển nhiệ
   await flat.screenshot({ path: path.join(OUT, 'tui-rut-logo.png') });
 
   // chữ dài ở mọi bố cục
-  for (const i of [0, 2, 4, 6, 8, 10]) {
-    await tpls.nth(i).click();
+  for (const i of ['st-enso-moc', 'st-tile-trang', 'st-retro-moc', 'st-cute-trang', 'race-den', 'event-navy', 'club-do', 'school-navy', 'brand-la', 'sport-cam']) {
+    await page.locator(`[data-testid="ds-tpl"][data-mau="${i}"]`).click();
     await page.getByTestId('ds-brand').fill('Câu lạc bộ chạy bộ cộng đồng Sài Gòn Xanh mở rộng');
     await page.getByTestId('ds-title').fill('Chạy vì một Sài Gòn xanh hơn mỗi ngày cùng nhau');
     await page.getByTestId('ds-subtitle').fill('12.04.2027 · Công viên Gia Định · TP. Hồ Chí Minh');
@@ -142,7 +142,7 @@ test('túi rút: mọi mẫu × khổ, số màu in lụa, film, chuyển nhiệ
   await expect(page.locator('[data-testid="ds-seps"] svg')).toHaveCount(4);
 
   const grab = async (id: string) => {
-    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 150_000 }), page.getByTestId(id).click()]);
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 240_000 }), page.getByTestId(id).click()]);
     const p = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(p); return p;
   };
   // PDF: mỗi mặt = xem màu + file in + 2 film → 8 trang

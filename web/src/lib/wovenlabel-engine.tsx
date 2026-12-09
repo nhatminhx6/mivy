@@ -4,7 +4,7 @@
 // 1 engine SVG đơn vị mm = KIỂU MÁC × KHỔ × KIỂU GẤP × CHẤT LIỆU × BẢNG MÀU CHỈ × FONT → render code 100%.
 // Mác dệt giới hạn ≤6 màu chỉ, cảnh báo chữ nhỏ hơn mức máy dệt ra nét; file sản xuất 1:1 có đường gấp, đường may, CutContour.
 
-import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useState, type CSSProperties, type ReactNode } from 'react';
 
 // ---------- kiểu mác, khổ, kiểu gấp, chất liệu ----------
 export type WLKind = 'main' | 'size' | 'care' | 'patch';
@@ -75,11 +75,12 @@ export const WL_FONTS: WLFont[] = [
   { id: 'prata', name: 'Prata', family: 'Prata', weight: 400 },
   { id: 'dancing', name: 'Dancing', family: 'Dancing Script', weight: 700, script: true },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400, script: true },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400, script: true },
 ];
 export const wlFont = (id: string) => WL_FONTS.find((f) => f.id === id) || WL_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 
-export const WL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Baloo+2:wght@800&family=Bungee&family=Prata&family=Dancing+Script:wght@700&family=Lobster&display=swap');`;
+export const WL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Baloo+2:wght@800&family=Bungee&family=Prata&family=Dancing+Script:wght@700&family=Lobster&family=Mansalva&display=swap');`;
 
 export function useWLFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -114,6 +115,10 @@ export const WL_PALETTES: WLPalette[] = [
   { id: 'pastel-pink', name: 'Hồng phấn', kinds: ['main', 'size'], bg: '#F6DCE2', bgName: 'Hồng phấn', ink: '#5B3A4A', inkName: 'Mận', accent: '#5E9E8E', accentName: 'Xanh bạc hà' },
   { id: 'beige-brown', name: 'Be · nâu', kinds: ['main', 'size'], bg: '#E8DCC4', bgName: 'Be', ink: '#5A3E2B', inkName: 'Nâu cà phê', accent: '#A0522D', accentName: 'Nâu đỏ' },
   { id: 'olive-cream', name: 'Rêu · kem', kinds: ['main', 'size'], bg: '#4B5233', bgName: 'Xanh rêu', ink: '#EDE6D3', inkName: 'Kem', accent: '#C9A54A', accentName: 'Vàng kim' },
+  { id: 'paper-sumi', name: 'Giấy dó · mực son', kinds: ['main', 'size'], bg: '#F3EBDA', bgName: 'Kem giấy dó', ink: '#1E1A17', inkName: 'Đen mực tàu', accent: '#A8262B', accentName: 'Đỏ son' },
+  { id: 'tile-blue', name: 'Gạch bông lam', kinds: ['main', 'size'], bg: '#F4EEE0', bgName: 'Kem', ink: '#1F4E79', inkName: 'Xanh lam', accent: '#D9A441', accentName: 'Vàng nghệ' },
+  { id: 'retro-cream', name: 'Retro 70s', kinds: ['main', 'size'], bg: '#F3E6CF', bgName: 'Kem', ink: '#3A2418', inkName: 'Nâu đất', accent: '#E8603C', accentName: 'Cam đất' },
+  { id: 'candy-pink', name: 'Kẹo hồng', kinds: ['main', 'size'], bg: '#FDE7EE', bgName: 'Hồng nhạt', ink: '#5B2340', inkName: 'Mận', accent: '#E2557A', accentName: 'Hồng đậm' },
   { id: 'care-white', name: 'Satin trắng · đen', kinds: ['care'], bg: '#FFFFFF', bgName: 'Nền trắng', ink: '#1A1A1A', inkName: 'Mực đen', accent: '#1A1A1A', accentName: 'Mực đen' },
   { id: 'care-ivory', name: 'Kem · xám than', kinds: ['care'], bg: '#F4EFE3', bgName: 'Nền kem', ink: '#3A3A3A', inkName: 'Mực xám than', accent: '#3A3A3A', accentName: 'Mực xám than' },
   { id: 'care-black', name: 'Đen · trắng', kinds: ['care'], bg: '#1A1A1A', bgName: 'Nền đen', ink: '#EDEDED', inkName: 'Mực trắng', accent: '#EDEDED', accentName: 'Mực trắng' },
@@ -121,6 +126,10 @@ export const WL_PALETTES: WLPalette[] = [
   { id: 'pu-tan', name: 'Da bò sáng', kinds: ['patch'], bg: '#B07A45', bgName: 'Da bò sáng', ink: '#3A2416', inkName: 'In nâu đậm', accent: '#3A2416', accentName: 'In nâu đậm' },
   { id: 'pu-camel', name: 'Camel', kinds: ['patch'], bg: '#C49A6C', bgName: 'Da camel', ink: '#2E1E14', inkName: 'In nâu đen', accent: '#2E1E14', accentName: 'In nâu đen' },
   { id: 'pu-black', name: 'PU đen', kinds: ['patch'], bg: '#1F1B19', bgName: 'Da đen', ink: '#E6D3A3', inkName: 'In vàng kem', accent: '#E6D3A3', accentName: 'In vàng kem' },
+  { id: 'sage-ivory', name: 'Sage · ngà', kinds: ['main', 'size'], bg: '#7E9478', bgName: 'Xanh sage', ink: '#F4EFDF', inkName: 'Trắng ngà', accent: '#3A4A36', accentName: 'Rêu đậm' },
+  { id: 'terra-cream', name: 'Đất nung · kem', kinds: ['main', 'size'], bg: '#A4482A', bgName: 'Đất nung', ink: '#FFF1E2', inkName: 'Kem', accent: '#F2C38A', accentName: 'Cam nhạt' },
+  { id: 'denim-white', name: 'Denim · trắng', kinds: ['main', 'size'], bg: '#3E5C82', bgName: 'Xanh denim', ink: '#F4F4F0', inkName: 'Trắng', accent: '#D9A441', accentName: 'Vàng đồng' },
+  { id: 'lilac-plum', name: 'Tím nhạt · mận', kinds: ['main', 'size'], bg: '#E4DAF0', bgName: 'Tím nhạt', ink: '#4A2346', inkName: 'Tím mận', accent: '#9C7BC4', accentName: 'Tím' },
 ];
 export const wlPalette = (id: string) => WL_PALETTES.find((p) => p.id === id) || WL_PALETTES[0];
 
@@ -130,7 +139,12 @@ export const WL_LAYOUTS: { id: string; name: string }[] = [
   { id: 'frame', name: 'Khung viền' },
   { id: 'script', name: 'Chữ viết tay' },
   { id: 'stack', name: 'Xếp 3 dòng' },
+  { id: 'enso', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
 ];
+export const WL_STYLES = [{ id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' }];
 export const WL_PATCH_LAYOUTS: { id: string; name: string }[] = [
   { id: 'classic', name: 'Cổ điển (EST.)' },
   { id: 'badge', name: 'Huy hiệu' },
@@ -168,7 +182,153 @@ export const WL_TEMPLATES: WLTemplate[] = [
   { id: 'care-small', name: 'Nhãn giặt nhỏ', spec: { kind: 'care', size: 'c25', fold: 'straight', material: 'cottonprint', palette: 'care-white', font: 'bvp', layout: 'center', icon: 'none', finish: 'deboss' } },
   { id: 'patch-tan', name: 'Mác da bò vàng nâu', spec: { kind: 'patch', size: 'p80', fold: 'diecut', material: 'leather', palette: 'pu-tan', font: 'playfair', layout: 'classic', icon: 'none', finish: 'deboss' } },
   { id: 'patch-camel', name: 'Mác da lạc đà huy hiệu', spec: { kind: 'patch', size: 'p70', fold: 'diecut', material: 'leather', palette: 'pu-camel', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'st-enso-giay', name: 'Thư pháp · giấy dó', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'paper-sumi', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'st-enso-den', name: 'Thư pháp · đen đỏ', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'black-red', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'st-tile-lam', name: 'Gạch bông · lam', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'tile-blue', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'st-tile-navy', name: 'Gạch bông · navy', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'navy-ivory', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'st-retro-kem', name: 'Retro 70s · kem', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'retro-cream', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'st-retro-den', name: 'Retro 70s · đen vàng', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'black-gold', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'st-cute-hong', name: 'Dễ thương · hồng', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'candy-pink', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'st-cute-phan', name: 'Dễ thương · hồng phấn', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'pastel-pink', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'st-enso-navy', name: 'Thư pháp · navy ngà', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'navy-ivory', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'st-tile-kem', name: 'Gạch bông · kem retro', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'retro-cream', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'st-enso-vang', name: 'Thư pháp · đen vàng', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'black-gold', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'st-tile-trang', name: 'Gạch bông · trắng navy', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'white-navy', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'st-retro-reu', name: 'Retro 70s · rêu kem', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'olive-cream', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'st-cute-be', name: 'Dễ thương · be nâu', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'beige-brown', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'st-enso-kem', name: 'Thư pháp · kem nâu', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'retro-cream', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'st-tile-nga', name: 'Gạch bông · ngà đen', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'ivory-black', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'st-retro-navy', name: 'Retro 70s · navy ngà', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'navy-ivory', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'st-cute-trang', name: 'Dễ thương · trắng navy', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'white-navy', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
   { id: 'patch-small', name: 'Mác PU nhỏ ép chìm', spec: { kind: 'patch', size: 'p50', fold: 'diecut', material: 'pu', palette: 'pu-brown', font: 'montserrat', layout: 'badge', icon: 'leaf', finish: 'deboss' } },
+  { id: 'm60-center-sage-ivory-0', name: 'Tối giản · sage', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'sage-ivory', font: 'montserrat', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'm60-logo-sage-ivory-1', name: 'Organic · sage lá', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'sage-ivory', font: 'playfair', layout: 'logo', icon: 'leaf', finish: 'deboss' } },
+  { id: 'm60-script-terra-cream-2', name: 'Đất nung · chữ viết', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'terra-cream', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm60-frame-terra-cream-3', name: 'Đất nung · khung', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'terra-cream', font: 'playfair', layout: 'frame', icon: 'none', finish: 'deboss' } },
+  { id: 'm60-stack-denim-white-4', name: 'Denim · streetwear', spec: { kind: 'main', size: 'm60', fold: 'straight', material: 'damask', palette: 'denim-white', font: 'bungee', layout: 'stack', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm60-center-denim-white-5', name: 'Denim · cổ điển', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'damask', palette: 'denim-white', font: 'oswald', layout: 'center', icon: 'star', finish: 'deboss' } },
+  { id: 'm60-logo-lilac-plum-6', name: 'Tím nhạt · trẻ em', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'lilac-plum', font: 'baloo', layout: 'logo', icon: 'heart', finish: 'deboss' } },
+  { id: 'm60-frame-lilac-plum-7', name: 'Tím nhạt · thanh lịch', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'lilac-plum', font: 'cormorant', layout: 'frame', icon: 'crown', finish: 'deboss' } },
+  { id: 'm60-enso-sage-ivory-8', name: 'Thư pháp · sage', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'sage-ivory', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm60-tile-terra-cream-9', name: 'Gạch bông · đất nung', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'terra-cream', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'm60-retro-denim-white-10', name: 'Retro · denim', spec: { kind: 'main', size: 'm60', fold: 'straight', material: 'damask', palette: 'denim-white', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm60-cute-lilac-plum-11', name: 'Dễ thương · tím', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'lilac-plum', font: 'baloo', layout: 'cute', icon: 'heart', finish: 'deboss' } },
+  { id: 'm60-enso-terra-cream-12', name: 'Thư pháp · đất nung', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'terra-cream', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm60-tile-denim-white-13', name: 'Gạch bông · denim', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'denim-white', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'm60-retro-sage-ivory-14', name: 'Retro · sage', spec: { kind: 'main', size: 'm60', fold: 'straight', material: 'damask', palette: 'sage-ivory', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm60-cute-terra-cream-15', name: 'Dễ thương · đất nung', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'terra-cream', font: 'baloo', layout: 'cute', icon: 'star', finish: 'deboss' } },
+  { id: 'm76-badge-navy-ivory-0', name: 'Huy hiệu · navy / ivory', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'satin', palette: 'navy-ivory', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm76-center-beige-brown-1', name: 'Căn giữa · beige / brown', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'beige-brown', font: 'montserrat', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'm76-classic-black-gold-2', name: 'Cổ điển · black / gold', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'black-gold', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm76-cute-sage-ivory-3', name: 'Dễ thương · sage / ivory', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'satin', palette: 'sage-ivory', font: 'baloo', layout: 'cute', icon: 'heart', finish: 'deboss' } },
+  { id: 'm76-enso-beige-brown-4', name: 'Thư pháp · beige / brown', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'beige-brown', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm76-frame-black-white-5', name: 'Khung · black / white', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'black-white', font: 'cormorant', layout: 'frame', icon: 'none', finish: 'deboss' } },
+  { id: 'm76-logo-black-gold-6', name: 'Logo · black / gold', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'satin', palette: 'black-gold', font: 'montserrat', layout: 'logo', icon: 'none', finish: 'deboss' } },
+  { id: 'm76-retro-terra-cream-7', name: 'Retro · terra / cream', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'terra-cream', font: 'bungee', layout: 'retro', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm76-script-lilac-plum-8', name: 'Chữ viết tay · lilac / plum', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'lilac-plum', font: 'dancing', layout: 'script', icon: 'leaf', finish: 'deboss' } },
+  { id: 'm76-stack-white-navy-9', name: 'Xếp tầng · white / navy', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'satin', palette: 'white-navy', font: 'prata', layout: 'stack', icon: 'needle', finish: 'deboss' } },
+  { id: 'm76-badge-black-white-10', name: 'Huy hiệu · black / white', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'black-white', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm76-center-black-white-11', name: 'Căn giữa · black / white', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'black-white', font: 'montserrat', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'm76-classic-navy-ivory-12', name: 'Cổ điển · navy / ivory', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'satin', palette: 'navy-ivory', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm76-enso-olive-cream-13', name: 'Thư pháp · olive / cream', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'olive-cream', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm76-frame-beige-brown-14', name: 'Khung · beige / brown', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'beige-brown', font: 'cormorant', layout: 'frame', icon: 'none', finish: 'deboss' } },
+  { id: 'm76-logo-ivory-black-15', name: 'Logo · ivory / black', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'satin', palette: 'ivory-black', font: 'montserrat', layout: 'logo', icon: 'none', finish: 'deboss' } },
+  { id: 'm92-tile-beige-brown-1', name: 'Gạch bông · be · nâu', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'beige-brown', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'm92-classic-ivory-black-2', name: 'Cổ điển · ngà · đen', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'ivory-black', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm92-script-sage-ivory-3', name: 'Chữ viết tay · sage · ngà', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'sage-ivory', font: 'lobster', layout: 'script', icon: 'none', finish: 'deboss' } },
+  { id: 'm92-retro-white-navy-4', name: 'Retro 70s · trắng · navy', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'white-navy', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm92-center-candy-pink-5', name: 'Căn giữa · kẹo hồng', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'candy-pink', font: 'montserrat', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'm92-cute-black-red-6', name: 'Dễ thương · đen · đỏ', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'black-red', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm92-logo-terra-cream-7', name: 'Trẻ em · đất nung · kem', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'terra-cream', font: 'baloo', layout: 'logo', icon: 'heart', finish: 'deboss' } },
+  { id: 'm92-badge-ivory-black-8', name: 'Huy hiệu · ngà · đen', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'satin', palette: 'ivory-black', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm92-frame-pastel-pink-9', name: 'Sang trọng · hồng phấn', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'pastel-pink', font: 'playfair', layout: 'frame', icon: 'crown', finish: 'deboss' } },
+  { id: 'm92-enso-white-navy-10', name: 'Thư pháp · trắng · navy', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'white-navy', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm92-stack-tile-blue-11', name: 'Streetwear · gạch bông lam', spec: { kind: 'main', size: 'm60', fold: 'straight', material: 'damask', palette: 'tile-blue', font: 'bungee', layout: 'stack', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm92-tile-pastel-pink-12', name: 'Gạch bông · hồng phấn', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'pastel-pink', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'm92-classic-pastel-pink-13', name: 'Cổ điển · hồng phấn', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'pastel-pink', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm92-script-paper-sumi-14', name: 'Chữ viết tay · giấy dó · mực son', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'paper-sumi', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm92-retro-tile-blue-15', name: 'Retro 70s · gạch bông lam', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'tile-blue', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm92-center-paper-sumi-16', name: 'Tối giản · giấy dó · mực son', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'paper-sumi', font: 'montserrat', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'm108-tile-olive-cream-1', name: 'Gạch bông · rêu · kem', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'olive-cream', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'm108-classic-paper-sumi-2', name: 'Cổ điển · giấy dó · mực son', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'paper-sumi', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm108-script-olive-cream-3', name: 'Chữ viết tay · rêu · kem', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'olive-cream', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm108-retro-pastel-pink-4', name: 'Retro 70s · hồng phấn', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'pastel-pink', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm108-center-tile-blue-5', name: 'Căn giữa · gạch bông lam', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'damask', palette: 'tile-blue', font: 'cormorant', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'm108-cute-black-gold-6', name: 'Dễ thương · đen · vàng kim', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'black-gold', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm108-logo-olive-cream-7', name: 'Logo · rêu · kem', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'olive-cream', font: 'baloo', layout: 'logo', icon: 'star', finish: 'deboss' } },
+  { id: 'm108-badge-pastel-pink-8', name: 'Huy hiệu · hồng phấn', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'pastel-pink', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm108-frame-black-red-9', name: 'Khung · đen · đỏ', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'black-red', font: 'playfair', layout: 'frame', icon: 'crown', finish: 'deboss' } },
+  { id: 'm108-enso-pastel-pink-10', name: 'Thư pháp · hồng phấn', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'pastel-pink', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm108-stack-terra-cream-11', name: 'Streetwear · đất nung · kem', spec: { kind: 'main', size: 'm60', fold: 'straight', material: 'damask', palette: 'terra-cream', font: 'bungee', layout: 'stack', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm108-tile-black-red-12', name: 'Gạch bông · đen · đỏ', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'black-red', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'm108-classic-olive-cream-13', name: 'Cổ điển · rêu · kem', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'olive-cream', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm108-script-candy-pink-14', name: 'Chữ viết tay · kẹo hồng', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'candy-pink', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm108-retro-lilac-plum-15', name: 'Retro 70s · tím nhạt · mận', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'lilac-plum', font: 'bungee', layout: 'retro', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm108-center-retro-cream-16', name: 'Căn giữa · retro 70s', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'retro-cream', font: 'montserrat', layout: 'center', icon: 'none', finish: 'deboss' } },
+  { id: 'm124-badge-pastel-pink-8-lilac-plum-1', name: 'Huy hiệu · tím nhạt · mận', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'lilac-plum', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm124-script-candy-pink-14-ivory-black-2', name: 'Chữ viết tay · ngà · đen', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'ivory-black', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm124-patch-black-black-gold-3', name: 'Mác Đen · vàng kim in kem', spec: { kind: 'patch', size: 'p60', fold: 'diecut', material: 'pu', palette: 'black-gold', font: 'playfair', layout: 'badge', icon: 'leaf', finish: 'ink' } },
+  { id: 'm124-patch-black-black-red-4', name: 'Mác Đen · đỏ in kem', spec: { kind: 'patch', size: 'p60', fold: 'diecut', material: 'pu', palette: 'black-red', font: 'playfair', layout: 'badge', icon: 'leaf', finish: 'ink' } },
+  { id: 'm124-classic-pastel-pink-13-denim-white-5', name: 'Cổ điển · denim · trắng', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'denim-white', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm124-retro-pastel-pink-4-beige-brown-6', name: 'Retro 70s · be · nâu', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'beige-brown', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm124-retro-tile-blue-15-care-black-7', name: 'Retro 70s · đen · trắng', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'care-black', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm124-logo-olive-cream-7-pu-brown-8', name: 'Logo · nâu bò', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'pu-brown', font: 'baloo', layout: 'logo', icon: 'star', finish: 'deboss' } },
+  { id: 'm124-logo-terra-cream-7-pu-brown-9', name: 'Trẻ em · nâu bò', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'pu-brown', font: 'baloo', layout: 'logo', icon: 'heart', finish: 'deboss' } },
+  { id: 'm124-retro-white-navy-4-ivory-black-10', name: 'Retro 70s · ngà · đen', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'ivory-black', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm124-classic-olive-cream-13-black-red-11', name: 'Cổ điển · đen · đỏ', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'black-red', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm124-cute-black-red-6-pu-black-12', name: 'Dễ thương · PU đen', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'pu-black', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm124-retro-tile-blue-15-black-red-13', name: 'Retro 70s · đen · đỏ', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'black-red', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm124-stack-terra-cream-11-care-ivory-14', name: 'Streetwear · kem · xám than', spec: { kind: 'main', size: 'm60', fold: 'straight', material: 'damask', palette: 'care-ivory', font: 'bungee', layout: 'stack', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm124-cute-black-red-6-paper-sumi-15', name: 'Dễ thương · giấy dó · mực son', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'paper-sumi', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm124-script-candy-pink-14-retro-cream-16', name: 'Chữ viết tay · retro 70s', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'retro-cream', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm140-classic-olive-cream-13-black-red-11-navy-ivory-1', name: 'Cổ điển · navy · ngà', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'navy-ivory', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm140-badge-pastel-pink-8-tile-blue-2', name: 'Huy hiệu · gạch bông lam', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'tile-blue', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm140-logo-terra-cream-7-pu-brown-9-pu-black-3', name: 'Trẻ em · pU đen', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'pu-black', font: 'baloo', layout: 'logo', icon: 'heart', finish: 'deboss' } },
+  { id: 'm140-enso-pastel-pink-10-olive-cream-4', name: 'Thư pháp · rêu · kem', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'olive-cream', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm140-script-candy-pink-14-pu-black-5', name: 'Chữ viết tay · pU đen', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'pu-black', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm140-cute-black-red-6-pu-black-12-candy-pink-6', name: 'Dễ thương · Kẹo hồng', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'candy-pink', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm140-script-paper-sumi-14-care-black-7', name: 'Chữ viết tay · đen · trắng', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'care-black', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm140-retro-lilac-plum-15-retro-cream-8', name: 'Retro 70s · retro 70s', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'retro-cream', font: 'bungee', layout: 'retro', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm140-retro-pastel-pink-4-beige-brown-6-pu-brown-9', name: 'Retro 70s · nâu bò', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'pu-brown', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm140-badge-pastel-pink-8-lilac-plum-1-pu-tan-10', name: 'Huy hiệu · da bò sáng', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'pu-tan', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm140-retro-white-navy-4-ivory-black-10-paper-sumi-11', name: 'Retro 70s · giấy dó · mực son', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'paper-sumi', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm140-retro-lilac-plum-15-candy-pink-12', name: 'Retro 70s · kẹo hồng', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'candy-pink', font: 'bungee', layout: 'retro', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm140-badge-pastel-pink-8-navy-ivory-13', name: 'Huy hiệu · navy · ngà', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'navy-ivory', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm140-script-candy-pink-14-retro-cream-16-pu-camel-14', name: 'Chữ viết tay · camel', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'pu-camel', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm140-stack-tile-blue-11-candy-pink-15', name: 'Streetwear · kẹo hồng', spec: { kind: 'main', size: 'm60', fold: 'straight', material: 'damask', palette: 'candy-pink', font: 'bungee', layout: 'stack', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm140-classic-pastel-pink-13-denim-white-5-white-navy-16', name: 'Cổ điển · trắng · navy', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'white-navy', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm156-cute-black-red-6-paper-sumi-15-navy-ivory-1', name: 'Dễ thương · navy · ngà', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'navy-ivory', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm156-cute-black-red-6-care-ivory-2', name: 'Dễ thương · kem · xám than', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'care-ivory', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm156-cute-black-red-6-paper-sumi-15-terra-cream-3', name: 'Dễ thương · đất nung · kem', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'terra-cream', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm156-retro-white-navy-4-ivory-black-10-sage-ivory-4', name: 'Retro 70s · sage · ngà', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'sage-ivory', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm156-logo-terra-cream-7-pu-brown-9-candy-pink-5', name: 'Trẻ em · kẹo hồng', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'candy-pink', font: 'baloo', layout: 'logo', icon: 'heart', finish: 'deboss' } },
+  { id: 'm156-patch-black-black-red-4-terra-cream-6', name: 'Mác Đất nung · kem in kem', spec: { kind: 'patch', size: 'p60', fold: 'diecut', material: 'pu', palette: 'terra-cream', font: 'playfair', layout: 'badge', icon: 'leaf', finish: 'ink' } },
+  { id: 'm156-badge-pastel-pink-8-lilac-plum-1-olive-cream-7', name: 'Huy hiệu · rêu · kem', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'olive-cream', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm156-logo-olive-cream-7-white-navy-8', name: 'Logo · trắng · navy', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'white-navy', font: 'baloo', layout: 'logo', icon: 'star', finish: 'deboss' } },
+  { id: 'm156-stack-tile-blue-11-navy-ivory-9', name: 'Streetwear · navy · ngà', spec: { kind: 'main', size: 'm60', fold: 'straight', material: 'damask', palette: 'navy-ivory', font: 'bungee', layout: 'stack', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm156-script-candy-pink-14-pu-tan-10', name: 'Chữ viết tay · da bò sáng', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'pu-tan', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm156-badge-pastel-pink-8-lilac-plum-1-pu-tan-10-black-gold-11', name: 'Huy hiệu · đen · vàng kim', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'black-gold', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm156-cute-black-red-6-paper-sumi-15-denim-white-12', name: 'Dễ thương · denim · trắng', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'denim-white', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm156-enso-pastel-pink-10-olive-cream-4-navy-ivory-13', name: 'Thư pháp · navy · ngà', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'navy-ivory', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm156-enso-pastel-pink-10-beige-brown-14', name: 'Thư pháp · be · nâu', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'beige-brown', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm156-script-paper-sumi-14-care-black-7-pu-brown-15', name: 'Chữ viết tay · nâu bò', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'pu-brown', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm156-classic-pastel-pink-13-denim-white-5-care-black-16', name: 'Cổ điển · đen · trắng', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'care-black', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm172-badge-pastel-pink-8-lilac-plum-1-pu-tan-10-black-gold-11-black-red-1', name: 'Huy hiệu · đen · đỏ', spec: { kind: 'main', size: 'm60', fold: 'centerfold', material: 'damask', palette: 'black-red', font: 'oswald', layout: 'badge', icon: 'star', finish: 'deboss' } },
+  { id: 'm172-cute-black-red-6-paper-sumi-15-denim-white-12-sage-ivory-2', name: 'Dễ thương · sage · ngà', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'sage-ivory', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm172-cute-black-red-6-care-ivory-2-retro-cream-3', name: 'Dễ thương · retro 70s', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'retro-cream', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm172-st-cute-phan-tile-blue-4', name: 'Dễ thương · gạch bông lam', spec: { kind: 'main', size: 'm50', fold: 'endfold', material: 'damask', palette: 'tile-blue', font: 'baloo', layout: 'cute', icon: 'none', finish: 'deboss' } },
+  { id: 'm172-enso-pastel-pink-10-beige-brown-14-care-white-5', name: 'Thư pháp · satin trắng · đen', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'care-white', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm172-tile-olive-cream-1-black-white-6', name: 'Gạch bông · đen · trắng', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'black-white', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'm172-classic-pastel-pink-13-care-white-7', name: 'Cổ điển · satin trắng · đen', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'care-white', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm172-classic-paper-sumi-2-pu-camel-8', name: 'Cổ điển · camel', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'pu-camel', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm172-script-paper-sumi-14-care-black-7-care-ivory-9', name: 'Chữ viết tay · kem · xám than', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'satin', palette: 'care-ivory', font: 'dancing', layout: 'script', icon: 'needle', finish: 'deboss' } },
+  { id: 'm172-classic-olive-cream-13-retro-cream-10', name: 'Cổ điển · retro 70s', spec: { kind: 'main', size: 'm70', fold: 'straight', material: 'damask', palette: 'retro-cream', font: 'playfair', layout: 'classic', icon: 'crown', finish: 'deboss' } },
+  { id: 'm172-tile-olive-cream-1-black-gold-11', name: 'Gạch bông · đen · vàng kim', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'black-gold', font: 'playfair', layout: 'tile', icon: 'none', finish: 'deboss' } },
+  { id: 'm172-stack-tile-blue-11-ivory-black-12', name: 'Streetwear · ngà · đen', spec: { kind: 'main', size: 'm60', fold: 'straight', material: 'damask', palette: 'ivory-black', font: 'bungee', layout: 'stack', icon: 'bolt', finish: 'deboss' } },
+  { id: 'm172-enso-pastel-pink-10-olive-cream-4-pu-brown-13', name: 'Thư pháp · nâu bò', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'pu-brown', font: 'brush', layout: 'enso', icon: 'none', finish: 'deboss' } },
+  { id: 'm172-st-retro-kem-care-ivory-14', name: 'Kem · xám than · kem', spec: { kind: 'main', size: 'm60', fold: 'endfold', material: 'damask', palette: 'care-ivory', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm172-retro-white-navy-4-care-ivory-15', name: 'Retro 70s · kem · xám than', spec: { kind: 'main', size: 'm70', fold: 'endfold', material: 'damask', palette: 'care-ivory', font: 'bungee', layout: 'retro', icon: 'none', finish: 'deboss' } },
+  { id: 'm172-logo-terra-cream-7-beige-brown-16', name: 'Trẻ em · be · nâu', spec: { kind: 'main', size: 'm50', fold: 'centerfold', material: 'satin', palette: 'beige-brown', font: 'baloo', layout: 'logo', icon: 'heart', finish: 'deboss' } },
 ];
 
 // ---------- nội dung ----------
@@ -407,7 +567,45 @@ export function buildFace(o: WLFaceOpts): WLFaceResult {
     const tag = (data.tagline || '').trim(), web = (data.website || '').trim();
     const area = { x: pad, y: pad, w: W - pad * 2, h: H - pad * 2 };
     const iconOrLogo = (s: number): Item | null => (o.logo ? { t: 'logo', s, fill: accent } : spec.icon !== 'none' ? { t: 'icon', name: spec.icon, s, fill: accent } : null);
-    if (spec.layout === 'logo') {
+    if (spec.layout === 'enso' || spec.layout === 'tile' || spec.layout === 'retro' || spec.layout === 'cute') {
+      const L = spec.layout; c.colors.add(accent); c.colors.add(ink);
+      let ta = { ...area };
+      const ac = mask ? '#000000' : accent;
+      if (L === 'enso') {
+        const R = (H - pad * 2) / 2, ex = pad + R, ey = H / 2, a0 = -1.2, a1 = a0 + 1.74 * Math.PI;
+        nodes.push(<path key="en" d={`M${f2(ex + Math.cos(a0) * R * 0.9)} ${f2(ey + Math.sin(a0) * R * 0.9)}A${f2(R * 0.9)} ${f2(R * 0.9)} 0 1 1 ${f2(ex + Math.cos(a1) * R * 0.9)} ${f2(ey + Math.sin(a1) * R * 0.9)}`} fill="none" stroke={ink} strokeWidth={f2(Math.max(0.8, R * 0.18))} strokeLinecap="round" data-deco="1" />);
+        nodes.push(<rect key="se" x={f2(ex + R * 0.35)} y={f2(ey + R * 0.35)} width={f2(R * 0.5)} height={f2(R * 0.5)} fill={ac} data-deco="1" />);
+        const tx = pad + 2 * R + Math.max(1.2, H * 0.1);
+        ta = { x: tx, y: pad, w: W - tx - pad, h: H - pad * 2 };
+      } else if (L === 'tile') {
+        const t = Math.min(H * 0.34, W * 0.12), gx = pad * 0.6;
+        for (const [k, x] of [[0, gx], [1, W - gx - t]] as const) for (let j = 0; j < 2; j++) {
+          const y = H / 2 - t + j * t;
+          nodes.push(<path key={`tl${k}${j}`} fillRule="evenodd" d={`M${f2(x)} ${f2(y)}h${f2(t)}v${f2(t)}h${f2(-t)}Z M${f2(x + t / 2)} ${f2(y + t * 0.2)}L${f2(x + t * 0.8)} ${f2(y + t / 2)}L${f2(x + t / 2)} ${f2(y + t * 0.8)}L${f2(x + t * 0.2)} ${f2(y + t / 2)}Z`} fill={ac} data-deco="1" />);
+        }
+        ta = { x: gx + t + Math.max(1, H * 0.08), y: pad, w: W - 2 * (gx + t + Math.max(1, H * 0.08)), h: H - pad * 2 };
+      } else if (L === 'retro') {
+        const sw = Math.max(0.6, H * 0.05);
+        [ac, ink, ac].forEach((col, i) => { nodes.push(<rect key={`rt${i}`} x={0} y={f2(H * 0.06 + i * sw * 1.6)} width={W} height={f2(sw)} fill={col} data-deco="1" />, <rect key={`rb${i}`} x={0} y={f2(H * 0.94 - sw - i * sw * 1.6)} width={W} height={f2(sw)} fill={col} data-deco="1" />); });
+        const top = H * 0.06 + sw * 4.2 + 0.4;
+        ta = { x: pad, y: top, w: W - pad * 2, h: H - top * 2 };
+      } else {
+        const hs = (H - pad * 2) * 0.26;
+        const hrt = (hx: number, hy: number, s2: number) => `M${f2(hx)} ${f2(hy + s2 * 0.9)}C${f2(hx - s2 * 1.3)} ${f2(hy + s2 * 0.1)} ${f2(hx - s2 * 0.9)} ${f2(hy - s2 * 0.95)} ${f2(hx)} ${f2(hy - s2 * 0.35)}C${f2(hx + s2 * 0.9)} ${f2(hy - s2 * 0.95)} ${f2(hx + s2 * 1.3)} ${f2(hy + s2 * 0.1)} ${f2(hx)} ${f2(hy + s2 * 0.9)}Z`;
+        nodes.push(<path key="h1" d={`${hrt(pad + hs * 1.2, H / 2, hs)} ${hrt(W - pad - hs * 1.2, H / 2, hs)}`} fill={ac} data-deco="1" />);
+        const r = Math.max(0.6, H * 0.045), n = Math.max(2, Math.round(W / (2 * r)));
+        let d = `M0 0V${f2(r * 0.6)}`; for (let i = 0; i < n; i++) d += `a${f2(W / n / 2)} ${f2(r)} 0 0 0 ${f2(W / n)} 0`; d += 'V0Z';
+        let d2 = `M0 ${H}V${f2(H - r * 0.6)}`; for (let i = 0; i < n; i++) d2 += `a${f2(W / n / 2)} ${f2(r)} 0 0 1 ${f2(W / n)} 0`; d2 += `V${H}Z`;
+        nodes.push(<path key="sc" d={`${d} ${d2}`} fill={ink} data-deco="1" />);
+        const tx = pad + hs * 2.6;
+        ta = { x: tx, y: pad, w: W - tx * 2, h: H - pad * 2 };
+      }
+      const up = L === 'retro' || L === 'tile';
+      nodes.push(...stack([
+        { t: 'text', text: brand, family: f.family, weight: f.weight, max: H * (tag && H >= 14 ? 0.42 : 0.55) * (L === 'retro' ? 0.85 : 1), ls: 0.06, fill: ink, role: 'brand', upper: up },
+        ...(tag && H >= 14 ? [{ t: 'gap', h: H * 0.05 } as Item, { t: 'text', text: tag, family: BODY, weight: 600, max: H * 0.13, ls: 0.16, fill: accent, upper: true } as Item] : []),
+      ], ta, c));
+    } else if (spec.layout === 'logo') {
       const s = H - pad * 2;
       const il = iconOrLogo(s) || { t: 'icon', name: 'star', s, fill: accent } as Item;
       nodes.push(...stack([il], { x: pad, y: pad, w: s, h: s }, c));
@@ -518,7 +716,7 @@ export function buildFace(o: WLFaceOpts): WLFaceResult {
     }
   }
   const colors = mask ? [] : [...c.colors];
-  return { node: <>{nodes}</>, minFont: c.minFont === Infinity ? 0 : c.minFont, colors, w: W, h: H };
+  return { node: <>{nodes.map((n, i) => <Fragment key={`${spec.layout}-${i}`}>{n}</Fragment>)}</>, minFont: c.minFont === Infinity ? 0 : c.minFont, colors, w: W, h: H };
 }
 
 // ---------- tên màu (bảng màu chỉ cho xưởng) ----------

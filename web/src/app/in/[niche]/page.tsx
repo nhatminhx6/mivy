@@ -120,9 +120,9 @@ export default function NicheLandingPage({ params }: { params: { niche: string }
               <Link href={niche.studioHref} className="mv-btn mv-btn-primary !px-7 !py-3.5 !text-[15px]">
                 <Wand2 className="w-5 h-5" /> {niche.ctaDesign} <ArrowRight className="w-4 h-4" />
               </Link>
-              {niche.slug === 'tem-nhan-fnb' && (
-                <Link href="/studio/label" className="mv-btn mv-btn-ghost !px-7 !py-3.5 !text-[15px]">
-                  Thiết kế nhãn chai / hũ
+              {niche.ctaAlt && (
+                <Link href={niche.ctaAlt.href} className="mv-btn mv-btn-ghost !px-7 !py-3.5 !text-[15px]">
+                  {niche.ctaAlt.label}
                 </Link>
               )}
               {zaloHref && (

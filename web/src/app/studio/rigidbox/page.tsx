@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  RB_FIELDS, RB_FOILS, RB_FONTS, RB_FONT_CSS, RB_KINDS, RB_PALETTES, RB_SIZES, RB_TEMPLATES, RB_TRAYS, RB_TI, RB_BLEED,
+  RB_FIELDS, RB_FOILS, RB_FONTS, RB_FONT_CSS, RB_KINDS, RB_PALETTES, RB_SIZES, RB_STYLES, RB_TEMPLATES, RB_TRAYS, RB_TI, RB_BLEED,
   RBBoardSheet, RBFaceSvg, RBPartSvg, defaultRBData, rbBoards, rbFaces, rbFoil, rbGeom, rbPalette, rbParts, rbSize, trayColor,
   useRBFonts, type RBData, type RBKind, type RBSpec,
 } from '@/lib/rigidbox-engine';
@@ -57,7 +57,8 @@ export default function RigidBoxPage() {
   const [data, setData] = useState<RBData>(defaultRBData());
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [partSel, setPartSel] = useState(0);
   const view3d = useRef<Mockup3DHandle | null>(null);
   const facesRef = useRef<HTMLDivElement | null>(null);
@@ -178,8 +179,14 @@ export default function RigidBoxPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${RB_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="rb-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...RB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {RB_TEMPLATES.map((t) => {
+                {RB_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.foil === t.spec.foil;
                   return (
                     <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="rb-tpl" data-mau={t.id}
@@ -297,9 +304,7 @@ export default function RigidBoxPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="text-[11px] text-slate-400">Mặt nắp</div>
               <div ref={topRef} className="rounded-lg overflow-hidden shadow-[0_10px_30px_-10px_rgba(15,23,42,0.35)]" style={{ aspectRatio: `${g.W} / ${g.D}` }} data-testid="rb-top">

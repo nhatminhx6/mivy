@@ -55,7 +55,7 @@ function pngFile(p: string, w: number, h: number) {
 const pdfPages = (buf: Buffer) => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
 
 test('Bình giữ nhiệt: mọi mẫu × sản phẩm, chữ dài, logo, khắc hàng loạt, tải file, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(2133600);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

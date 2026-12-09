@@ -20,7 +20,7 @@ export const NUMBER = { w: 100, h: 150 } as const;    // thẻ số bàn
 export const SHEET = { w: 210, h: 297, cols: 2, rows: 3, gap: 4 } as const; // A4, thẻ xoay 90° → 6 thẻ/tờ
 
 // ---------- font ----------
-export const SC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Playfair+Display:wght@800&family=Prata&family=Montserrat:wght@800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@600;800&display=swap');`;
+export const SC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Playfair+Display:wght@800&family=Prata&family=Montserrat:wght@800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Be+Vietnam+Pro:wght@600;800&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 interface FontRef { fam: string; wt: number; italic?: boolean }
 export interface SCFontSet { id: string; name: string; script: FontRef; head: FontRef; body: FontRef }
 export const SC_FONTS: SCFontSet[] = [
@@ -28,6 +28,9 @@ export const SC_FONTS: SCFontSet[] = [
   { id: 'garamond', name: 'Thanh lịch', script: { fam: 'Great Vibes', wt: 400 }, head: { fam: 'Cormorant Garamond', wt: 700 }, body: { fam: 'Cormorant Garamond', wt: 600 } },
   { id: 'soft', name: 'Mềm mại', script: { fam: 'Dancing Script', wt: 700 }, head: { fam: 'Prata', wt: 400 }, body: { fam: 'Be Vietnam Pro', wt: 600 } },
   { id: 'modern', name: 'Hiện đại', script: { fam: 'Great Vibes', wt: 400 }, head: { fam: 'Montserrat', wt: 800 }, body: { fam: 'Be Vietnam Pro', wt: 600 } },
+  { id: 'brush', name: 'Bút lông', script: { fam: 'Mansalva', wt: 400 }, head: { fam: 'Mansalva', wt: 400 }, body: { fam: 'Be Vietnam Pro', wt: 600 } },
+  { id: 'retro', name: 'Retro', script: { fam: 'Dancing Script', wt: 700 }, head: { fam: 'Bungee', wt: 400 }, body: { fam: 'Be Vietnam Pro', wt: 600 } },
+  { id: 'cute', name: 'Tròn xinh', script: { fam: 'Dancing Script', wt: 700 }, head: { fam: 'Baloo 2', wt: 800 }, body: { fam: 'Be Vietnam Pro', wt: 600 } },
 ];
 export const scFont = (id: string) => SC_FONTS.find((f) => f.id === id) || SC_FONTS[0];
 const NOTE: FontRef = { fam: 'Cormorant Garamond', wt: 500, italic: true };
@@ -96,6 +99,10 @@ export const SC_PALETTES: SCPalette[] = [
   { id: 'babyblue', name: 'Xanh em bé', paper: '#EEF5FB', ink: '#24425F', sub: '#5C7A96', accent: '#6E9FCC', accent2: '#FCE3A7', leaf: '#9CC5A8', card: '#FFFFFF', cardInk: '#24425F', cardSub: '#6F87A0' },
   { id: 'babypink', name: 'Hồng em bé', paper: '#FCEFF3', ink: '#5A2A3D', sub: '#94627A', accent: '#DE8FAB', accent2: '#FFE3A1', leaf: '#A9C9A4', card: '#FFFFFF', cardInk: '#5A2A3D', cardSub: '#9C7084' },
   { id: 'blackgold', name: 'Đen · vàng', paper: '#121212', ink: '#F2E4BF', sub: '#C9B98E', accent: '#D4AF37', accent2: '#2A2620', leaf: '#D4AF37', card: '#1C1A17', cardInk: '#F2E4BF', cardSub: '#B8A982', dark: true, gold: true },
+  { id: 'inkpaper', name: 'Mực tàu ấn son', paper: '#F3EBDA', ink: '#1E1A17', sub: '#5E544A', accent: '#B22D2D', accent2: '#E4D8C0', leaf: '#5E544A', card: '#FBF6EA', cardInk: '#1E1A17', cardSub: '#6E6458' },
+  { id: 'tileblue', name: 'Gạch bông lam', paper: '#F4EEE0', ink: '#1F3550', sub: '#4A6E8F', accent: '#1F5FA8', accent2: '#E9B44C', leaf: '#4A8F7A', card: '#FFFFFF', cardInk: '#1F3550', cardSub: '#5A7896' },
+  { id: 'retro70', name: 'Retro 70s', paper: '#F3E6CF', ink: '#3A2418', sub: '#7A5238', accent: '#D9642B', accent2: '#E9B44C', leaf: '#2E6F68', card: '#FBF3E4', cardInk: '#3A2418', cardSub: '#7A5238' },
+  { id: 'candy', name: 'Kẹo hồng', paper: '#FDE7EE', ink: '#5B2340', sub: '#9A5677', accent: '#E2557A', accent2: '#FFD3E0', leaf: '#8FC9A8', card: '#FFFFFF', cardInk: '#5B2340', cardSub: '#9A5677' },
 ];
 export const scPalette = (id: string) => SC_PALETTES.find((p) => p.id === id) || SC_PALETTES[0];
 
@@ -107,7 +114,13 @@ export const SC_KINDS: { id: SCKind; name: string }[] = [
 export const SC_LAYOUTS = [
   { id: 'garden', name: 'Hoa lá' }, { id: 'laurel', name: 'Nguyệt quế' }, { id: 'arch', name: 'Vòm' },
   { id: 'redgold', name: 'Khung song hỷ' }, { id: 'minimal', name: 'Tối giản' }, { id: 'baby', name: 'Bóng bay' }, { id: 'deco', name: 'Art-deco' },
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ] as const;
+export const SC_GU: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'enso', name: 'Thư pháp', layouts: ['enso'] }, { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] }, { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
+  { id: 'mini', name: 'Tối giản', layouts: ['minimal'] },
+];
 export type SCLayout = (typeof SC_LAYOUTS)[number]['id'];
 
 export interface SCSpec { kind: SCKind; layout: SCLayout; palette: string; font: string; size: string; foil: boolean; sortBy: 'given' | 'full' }
@@ -149,6 +162,14 @@ export const SC_TEMPLATES: SCTemplate[] = [
   { id: 'garden-yep', name: 'Sự kiện · vườn xô thơm', spec: { kind: 'yep', layout: 'garden', palette: 'sage', font: 'garamond' } },
   { id: 'arch-yep', name: 'Sự kiện · vòm ngà', spec: { kind: 'yep', layout: 'arch', palette: 'ivory', font: 'classic' } },
   { id: 'redgold-yep', name: 'Tất niên · đỏ vàng', spec: { kind: 'yep', layout: 'redgold', palette: 'red', font: 'modern' } },
+  { id: 'st-enso-wedding', name: 'Cưới · thư pháp ấn son', spec: { kind: 'wedding', layout: 'enso', palette: 'inkpaper', font: 'brush' } },
+  { id: 'st-enso-yep', name: 'Tất niên · thư pháp', spec: { kind: 'yep', layout: 'enso', palette: 'inkpaper', font: 'brush' } },
+  { id: 'st-tile-wedding', name: 'Cưới · gạch bông lam', spec: { kind: 'wedding', layout: 'tile', palette: 'tileblue', font: 'garamond' } },
+  { id: 'st-tile-baby', name: 'Thôi nôi · gạch bông', spec: { kind: 'baby', layout: 'tile', palette: 'tileblue', font: 'soft' } },
+  { id: 'st-retro-yep', name: 'Tất niên · retro 70s', spec: { kind: 'yep', layout: 'retro', palette: 'retro70', font: 'retro' } },
+  { id: 'st-retro-wedding', name: 'Cưới · retro 70s', spec: { kind: 'wedding', layout: 'retro', palette: 'retro70', font: 'retro' } },
+  { id: 'st-cute-baby', name: 'Thôi nôi · kẹo hồng', spec: { kind: 'baby', layout: 'cute', palette: 'candy', font: 'cute' } },
+  { id: 'st-cute-wedding', name: 'Cưới · dễ thương', spec: { kind: 'wedding', layout: 'cute', palette: 'candy', font: 'cute' } },
 ];
 
 // ---------- nội dung ----------
@@ -622,6 +643,33 @@ export function SeatingBoardSvg({ spec, data, bleed = false, fm = 'art', maxTabl
       <Balloons x={W * 0.1} y={H - cornerS * 0.55} s={cornerS * 0.45} c={c} />
       {[[0.2, 0.04], [0.68, 0.11], [0.92, 0.2], [0.07, 0.22], [0.5, 0.025]].map(([sx, sy], i) => <Star key={i} x={W * sx} y={H * sy} r={W * 0.012} fill={i % 2 ? p.accent2 : p.accent} />)}
     </g></Art>);
+  } else if (layout === 'enso' || layout === 'tile' || layout === 'retro' || layout === 'cute') {
+    const art: ReactNode[] = [];
+    if (layout === 'enso') {
+      const R = W * 0.17, th = W * 0.022, ecx = W * 0.5, ecy = top + W * 0.1;
+      const a0 = -1.2, a1 = a0 + 1.74 * Math.PI, ic = ecx + th * 0.45, r2 = R - th;
+      art.push(<path key="en" d={`M${ecx + R * Math.cos(a0)} ${ecy + R * Math.sin(a0)}A${R} ${R} 0 1 1 ${ecx + R * Math.cos(a1)} ${ecy + R * Math.sin(a1)}L${ic + r2 * Math.cos(a1)} ${ecy + r2 * Math.sin(a1)}A${r2} ${r2} 0 1 0 ${ic + r2 * Math.cos(a0)} ${ecy + r2 * Math.sin(a0)}Z`} fill={p.ink} opacity={0.08} />);
+      const ss = W * 0.04, sx = W - frameIn - ss - W * 0.012, sy = H - frameIn - ss - W * 0.012;
+      art.push(<g key="seal"><rect x={sx} y={sy} width={ss} height={ss} rx={ss * 0.08} fill={p.accent} /><rect x={sx + ss * 0.16} y={sy + ss * 0.16} width={ss * 0.68} height={ss * 0.68} fill="none" stroke={p.paper} strokeWidth={ss * 0.06} /><path d={`M${sx + ss / 2} ${sy + ss * 0.28}V${sy + ss * 0.72}M${sx + ss * 0.3} ${sy + ss / 2}H${sx + ss * 0.7}`} stroke={p.paper} strokeWidth={ss * 0.07} /></g>);
+      art.push(<rect key="fr" x={frameIn} y={frameIn} width={W - 2 * frameIn} height={H - 2 * frameIn} fill="none" stroke={p.ink} strokeWidth={W * 0.0015} opacity={0.6} />);
+    } else if (layout === 'tile') {
+      const t = W * 0.032;
+      const cell = (x: number, y: number, k: string) => <g key={k}><path fillRule="evenodd" d={`M${x + t * 0.06} ${y + t * 0.06}h${t * 0.88}v${t * 0.88}h${-t * 0.88}Z M${x + t / 2} ${y + t * 0.2}L${x + t * 0.8} ${y + t / 2}L${x + t / 2} ${y + t * 0.8}L${x + t * 0.2} ${y + t / 2}Z`} fill={p.accent} /><circle cx={x + t / 2} cy={y + t / 2} r={t * 0.09} fill={p.accent2} /></g>;
+      const nx = Math.ceil(W / t), ny = Math.ceil(H / t);
+      for (let i = 0; i < nx; i++) art.push(cell(i * t, 0, `t${i}`), cell(i * t, H - t, `b${i}`));
+      for (let j = 1; j < ny - 1; j++) art.push(cell(0, j * t, `l${j}`), cell(W - t, j * t, `r${j}`));
+    } else if (layout === 'retro') {
+      const st = W * 0.011;
+      [p.leaf, p.accent2, p.accent].forEach((col, i) => art.push(<rect key={`s${i}`} x={-b} y={i ? i * st : -b} width={W + 2 * b} height={i ? st : st + b} fill={col} />));
+      [p.accent, p.accent2, p.leaf].forEach((col, i) => { const r = W * (0.16 - i * 0.04); art.push(<path key={`a${i}`} d={`M${-b} ${H + b - r}A${r} ${r} 0 0 1 ${r - b} ${H + b}H${-b}Z`} fill={col} opacity={0.5} />, <path key={`z${i}`} d={`M${W + b} ${H + b - r}A${r} ${r} 0 0 0 ${W + b - r} ${H + b}H${W + b}Z`} fill={col} opacity={0.5} />); });
+    } else {
+      const heart = (x: number, y: number, s2: number, fill: string, k: string) => <path key={k} d={`M${x} ${y + s2 * 0.35}C${x - s2} ${y - s2 * 0.3} ${x - s2 * 0.45} ${y - s2 * 0.95} ${x} ${y - s2 * 0.4}C${x + s2 * 0.45} ${y - s2 * 0.95} ${x + s2} ${y - s2 * 0.3} ${x} ${y + s2 * 0.35}Z`} fill={fill} />;
+      art.push(heart(W * 0.09, H * 0.06, W * 0.035, p.accent, 'h1'), heart(W * 0.15, H * 0.035, W * 0.018, p.accent2, 'h2'), heart(W * 0.91, H * 0.06, W * 0.035, p.accent, 'h3'), heart(W * 0.85, H * 0.035, W * 0.018, p.accent2, 'h4'));
+      [[0.05, 0.14], [0.95, 0.14], [0.2, 0.08], [0.8, 0.09]].forEach(([dx, dy], i) => art.push(<Star key={`st${i}`} x={W * dx} y={H * dy} r={W * 0.008} fill={p.leaf} />));
+      const rr = W * 0.018, n = Math.ceil((W + 2 * b) / (rr * 2)) + 1;
+      art.push(<path key="sc" d={Array.from({ length: n }, (_, i) => `M${-b + i * rr * 2} ${H + b}A${rr} ${rr * 0.9} 0 0 1 ${-b + (i + 1) * rr * 2} ${H + b}Z`).join('')} fill={p.accent2} />);
+    }
+    deco.push(<Art key="gu" c={c}><g>{art}</g></Art>);
   } else if (layout === 'deco') {
     deco.push(<DecoFan key="d1" x={frameIn} y={frameIn} s={W * 0.17} flip={false} c={c} />, <DecoFan key="d2" x={W - frameIn} y={frameIn} s={W * 0.17} flip c={c} />);
     deco.push(<Gold key="d3" c={c}><g fill="none" stroke={goldStroke} strokeWidth={W * 0.0018}>

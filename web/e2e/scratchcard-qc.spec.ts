@@ -69,7 +69,7 @@ const csvRows = (txt: string) => txt.replace(/^﻿/, '').trim().split('\n').slic
 });
 
 test('Thẻ cào: mọi mẫu × khổ, phân bổ giải đúng, file in đủ lớp', async ({ page }) => {
-  test.setTimeout(600_000);
+  test.setTimeout(2948960);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

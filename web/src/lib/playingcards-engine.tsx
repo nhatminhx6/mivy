@@ -10,7 +10,10 @@ export const PC_W = 63, PC_H = 88, PC_R = 3.5, PC_BLEED = 2;
 const CX = PC_W / 2, CY = PC_H / 2;
 
 // ---------- font ----------
-export const PC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Cormorant+Garamond:wght@700&display=swap');`;
+export const PC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Cormorant+Garamond:wght@700&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
+const F_BRUSH = "'Mansalva'", F_BUNGEE = "'Bungee'", F_ROUND = "'Baloo 2'";
+/** font tên thương hiệu theo phong cách mặt lưng */
+const brandFont = (back: string): [string, number] => back === 'enso' ? [F_BRUSH, 400] : back === 'retro' ? [F_BUNGEE, 400] : back === 'cute' ? [F_ROUND, 800] : [F_SERIF, 800];
 const F_SERIF = "'Playfair Display'", F_SANS = "'Montserrat'", F_BODY = "'Be Vietnam Pro'", F_CLASSIC = "'Cormorant Garamond'";
 
 export function usePCFonts(): boolean {
@@ -27,7 +30,7 @@ export function usePCFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = ['800 40px "Playfair Display"', '800 40px "Montserrat"', '600 30px "Be Vietnam Pro"', '800 30px "Be Vietnam Pro"', '700 30px "Cormorant Garamond"'];
+    const probe = ['800 40px "Playfair Display"', '800 40px "Montserrat"', '600 30px "Be Vietnam Pro"', '800 30px "Be Vietnam Pro"', '700 30px "Cormorant Garamond"', '400 30px "Mansalva"', '400 30px "Bungee"', '800 30px "Baloo 2"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ AKQJ 10')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -110,6 +113,13 @@ export const PC_PALETTES: PCPalette[] = [
   { id: 'forest', name: 'Xanh rêu', bg: '#1F4132', fg: '#8DBE98', accent: '#E8C468', ink: '#EFF7F0', dark: true },
   { id: 'orange', name: 'Cam đất', bg: '#C2531C', fg: '#FFD5AA', accent: '#FFF0DA', ink: '#FFF7EE', dark: true },
   { id: 'blush', name: 'Hồng pastel', bg: '#F3D5D1', fg: '#C46A6C', accent: '#9C3D47', ink: '#6A2630', dark: false },
+  { id: 'wine', name: 'Đỏ rượu · vàng', bg: '#5E1626', fg: '#C99B4A', accent: '#EBC76C', ink: '#FBEFE0', dark: true },
+  { id: 'ivory', name: 'Ngà · đỏ son', bg: '#F4ECDC', fg: '#B08D57', accent: '#8E1F2C', ink: '#3A2A1A', dark: false },
+  { id: 'sky', name: 'Xanh trời nhạt', bg: '#DCEBF7', fg: '#5A8BC0', accent: '#1F4E8C', ink: '#1B2F4A', dark: false },
+  { id: 'inkpaper', name: 'Giấy dó · mực tàu', bg: '#F3EBDA', fg: '#1E1A17', accent: '#A8262B', ink: '#1E1A17', dark: false },
+  { id: 'tileblue', name: 'Gạch bông · lam', bg: '#F4EEE0', fg: '#1F4E79', accent: '#D9A441', ink: '#1F4E79', dark: false },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', fg: '#E8603C', accent: '#2E8C83', ink: '#3A2418', dark: false },
+  { id: 'candy', name: 'Kẹo ngọt', bg: '#FDE7EE', fg: '#E2557A', accent: '#F29E1F', ink: '#5B2340', dark: false },
 ];
 export const pcPalette = (id: string) => PC_PALETTES.find((p) => p.id === id) || PC_PALETTES[0];
 
@@ -123,6 +133,13 @@ export const PC_BACKS: PCBackLayout[] = [
   { id: 'lotus', name: 'Hoa sen' },
   { id: 'mai', name: 'Hoa mai Tết' },
   { id: 'stripes', name: 'Sọc chéo' },
+  { id: 'enso', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const PC_STYLES: { id: string; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export interface PCFaceStyle { id: string; name: string; note: string }
 export const PC_FACES: PCFaceStyle[] = [
@@ -158,6 +175,30 @@ export const PC_TEMPLATES: PCTemplate[] = [
   { id: 'mai-navy', name: 'Hoa mai Tết · Navy', spec: { back: 'mai', palette: 'navy', face: 'aodai' } },
   { id: 'stripes-navy', name: 'Sọc chéo · Navy', spec: { back: 'stripes', palette: 'navy', face: 'modern' } },
   { id: 'stripes-blush', name: 'Sọc chéo · Hồng', spec: { back: 'stripes', palette: 'blush', face: 'modern' } },
+  { id: 'lattice-wine', name: 'Mắt lưới · Đỏ rượu', spec: { back: 'lattice', palette: 'wine', face: 'classic' } },
+  { id: 'frame-wine', name: 'Khung cổ điển · Đỏ rượu', spec: { back: 'frame', palette: 'wine', face: 'aodai' } },
+  { id: 'mai-wine', name: 'Hoa mai Tết · Đỏ rượu', spec: { back: 'mai', palette: 'wine', face: 'aodai' } },
+  { id: 'frame-ivory', name: 'Khung cổ điển · Ngà', spec: { back: 'frame', palette: 'ivory', face: 'classic' } },
+  { id: 'lotus-ivory', name: 'Hoa sen · Ngà', spec: { back: 'lotus', palette: 'ivory', face: 'aodai' } },
+  { id: 'mai-ivory', name: 'Hoa mai Tết · Ngà', spec: { back: 'mai', palette: 'ivory', face: 'aodai' } },
+  { id: 'dots-sky', name: 'Chấm bi · Xanh trời', spec: { back: 'dots', palette: 'sky', face: 'modern' } },
+  { id: 'waves-sky', name: 'Vảy sóng · Xanh trời', spec: { back: 'waves', palette: 'sky', face: 'classic' } },
+  { id: 'stripes-sky', name: 'Sọc chéo · Xanh trời', spec: { back: 'stripes', palette: 'sky', face: 'modern' } },
+  { id: 'rays-forest', name: 'Hào quang · Rêu', spec: { back: 'rays', palette: 'forest', face: 'modern' } },
+  { id: 'waves-orange', name: 'Vảy sóng · Cam', spec: { back: 'waves', palette: 'orange', face: 'aodai' } },
+  { id: 'lattice-teal', name: 'Mắt lưới · Ngọc', spec: { back: 'lattice', palette: 'teal', face: 'classic' } },
+  { id: 'st-enso-paper', name: 'Thư pháp · Giấy dó', spec: { back: 'enso', palette: 'inkpaper', face: 'aodai' } },
+  { id: 'st-enso-red', name: 'Thư pháp · Đỏ Tết', spec: { back: 'enso', palette: 'red', face: 'aodai' } },
+  { id: 'st-tile-blue', name: 'Gạch bông · Lam', spec: { back: 'tile', palette: 'tileblue', face: 'classic' } },
+  { id: 'st-tile-teal', name: 'Gạch bông · Ngọc', spec: { back: 'tile', palette: 'teal', face: 'classic' } },
+  { id: 'st-retro-70', name: 'Retro 70s · Kem cam', spec: { back: 'retro', palette: 'retro70', face: 'modern' } },
+  { id: 'st-retro-navy', name: 'Retro 70s · Navy', spec: { back: 'retro', palette: 'navy', face: 'modern' } },
+  { id: 'st-cute-candy', name: 'Dễ thương · Kẹo ngọt', spec: { back: 'cute', palette: 'candy', face: 'modern' } },
+  { id: 'st-cute-sky', name: 'Dễ thương · Xanh trời', spec: { back: 'cute', palette: 'sky', face: 'modern' } },
+  { id: 'st-enso-wine', name: 'Thư pháp · Đỏ rượu', spec: { back: 'enso', palette: 'wine', face: 'aodai' } },
+  { id: 'st-tile-forest', name: 'Gạch bông · Xanh rừng', spec: { back: 'tile', palette: 'forest', face: 'classic' } },
+  { id: 'st-retro-orange', name: 'Retro 70s · Cam', spec: { back: 'retro', palette: 'orange', face: 'modern' } },
+  { id: 'st-cute-blush', name: 'Dễ thương · Hồng phấn', spec: { back: 'cute', palette: 'blush', face: 'modern' } },
 ];
 
 export interface PCData { brand: string; slogan: string; web: string; logo?: string }
@@ -276,6 +317,46 @@ function backHalf(spec: PCSpec, data: PCData, pal: PCPalette, b: number, uid: st
     const pts: [number, number, number][] = [[10, 12, 2.6], [22, 7, 2.0], [52, 14, 2.4], [40, 9, 1.6], [7, 29, 1.8], [56, 30, 2.2], [17, 38, 1.5], [47, 40, 1.7], [31, 18, 1.4]];
     parts.push(<path key="br1" d={`M-3 22 C 6 18 12 14 22 7 M8 17 C 10 13 9 9 10 6 M66 26 C 58 22 52 18 40 9`} fill="none" stroke={stroke} strokeWidth={0.7} strokeLinecap="round" opacity={0.85} />);
     pts.forEach(([x, y, r], i) => parts.push(<Blossom key={`m${i}`} x={x} y={y} r={r} fill={pal.accent} center={pal.bg} />));
+  } else if (L === 'enso') {
+    // vòng ensō bút lông ôm huy hiệu + nét lông ngang + ấn son góc
+    const r = 7.2, cx0 = CX, cy0 = 13.2, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+    const P = (a: number) => `${f(cx0 + r * Math.cos(a))} ${f(cy0 + r * Math.sin(a))}`;
+    parts.push(<path key="enso" d={`M${P(a0)}A${r} ${r} 0 1 1 ${P(a1)}`} fill="none" stroke={stroke} strokeWidth={1.5} strokeLinecap="round" />);
+    for (const [x0, x1, y, w] of [[7, 22, 36.5, 1.1], [41, 56, 36.5, 1.1], [10, 19, 39.2, 0.6], [44, 53, 39.2, 0.6]] as const) {
+      parts.push(<path key={`bs${x0}${y}`} d={`M${x0} ${y} Q${(x0 + x1) / 2} ${y - 0.9} ${x1} ${y}`} fill="none" stroke={stroke} strokeWidth={w} strokeLinecap="round" opacity={0.85} />);
+    }
+    parts.push(<rect key="seal" x={PC_W - 12.5} y={7} width={4.4} height={4.4} fill={pal.accent} />);
+    parts.push(<rect key="seal2" x={PC_W - 11.6} y={7.9} width={2.6} height={2.6} fill="none" stroke={pal.bg} strokeWidth={0.35} />);
+  } else if (L === 'tile') {
+    // gạch bông: ô vuông khoét thoi + chấm, lưới canh tâm lá bài → xoay 180° trùng khít
+    const t = PC_W / 10;
+    for (let i = -1; i <= 10; i++) for (let j = 1; j <= 9; j++) {
+      const x = i * t, y = CY - j * t, m = t / 2, g = t * 0.06;
+      parts.push(<g key={`t${i}_${j}`}>
+        <path fillRule="evenodd" d={`M${f(x + g)} ${f(y + g)}h${f(t - 2 * g)}v${f(t - 2 * g)}h${f(-t + 2 * g)}Z M${f(x + m)} ${f(y + t * 0.16)}L${f(x + t * 0.84)} ${f(y + m)}L${f(x + m)} ${f(y + t * 0.84)}L${f(x + t * 0.16)} ${f(y + m)}Z`} fill={stroke} opacity={0.85} />
+        <circle cx={f(x + m)} cy={f(y + m)} r={f(t * 0.12)} fill={pal.accent} />
+      </g>);
+    }
+  } else if (L === 'retro') {
+    // cầu vồng 70s quanh huy hiệu giữa + 3 sọc ngang phía trên
+    const cols = [stroke, pal.accent, stroke, pal.accent];
+    cols.forEach((c, i) => parts.push(<path key={`rb${i}`} d={`M${f(CX - (9.8 + i * 1.2))} ${CY}A${f(9.8 + i * 1.2)} ${f(9.8 + i * 1.2)} 0 0 1 ${f(CX + 9.8 + i * 1.2)} ${CY}`} fill="none" stroke={c} strokeWidth={0.95} />));
+    [0, 1, 2].forEach((i) => parts.push(<rect key={`rs${i}`} x={-b} y={4.6 + i * 1.5} width={PC_W + 2 * b} height={0.9} fill={i === 1 ? pal.accent : stroke} />));
+    [0, 1, 2].forEach((i) => parts.push(<rect key={`rs2${i}`} x={-b} y={35 + i * 1.5} width={PC_W / 2 - 15 + b} height={0.9} fill={i === 1 ? pal.accent : stroke} />));
+    [0, 1, 2].forEach((i) => parts.push(<rect key={`rs3${i}`} x={PC_W / 2 + 15} y={35 + i * 1.5} width={PC_W / 2 - 15 + b} height={0.9} fill={i === 1 ? pal.accent : stroke} />));
+  } else if (L === 'cute') {
+    // tim nhỏ rải lưới so le + mép vỏ sò trên
+    const sp = 7;
+    const heart = (x: number, y: number, s: number, c: string, k: string) => <path key={k} d={`M${f(x)} ${f(y + s * 0.35)} C ${f(x - s * 0.9)} ${f(y - s * 0.35)} ${f(x - s * 0.35)} ${f(y - s * 0.95)} ${f(x)} ${f(y - s * 0.4)} C ${f(x + s * 0.35)} ${f(y - s * 0.95)} ${f(x + s * 0.9)} ${f(y - s * 0.35)} ${f(x)} ${f(y + s * 0.35)} Z`} fill={c} />;
+    for (let i = -1; i <= 9; i++) for (let j = 1; j <= 6; j++) {
+      const x = i * sp + (j % 2 ? sp / 2 : 0) + (PC_W - 9 * sp) / 2, y = CY - j * sp * 0.9;
+      parts.push(heart(x, y, 1.5, (i + j) % 3 ? stroke : pal.accent, `h${i}_${j}`));
+    }
+    const r = 1.6, n = Math.ceil((PC_W + 2 * b) / (2 * r)) + 1;
+    let d = `M${-b} ${-b}V6.2`;
+    for (let i = 0; i < n; i++) d += `a${r} ${r} 0 0 0 ${2 * r} 0`;
+    d += `V${-b}Z`;
+    parts.push(<path key="scallop" d={d} fill={pal.accent} />);
   } else { // stripes
     for (let k = -20; k <= 20; k++) {
       const o = k * 6;
@@ -286,10 +367,11 @@ function backHalf(spec: PCSpec, data: PCData, pal: PCPalette, b: number, uid: st
 
   // logo + tên ở 1/4 trên (bản xoay sẽ hiện ở 1/4 dưới)
   const name = (data.brand || '').trim();
-  const bl = brandLines(name, F_SERIF, 800, 4.6, PC_W - 24, 0.3);
+  const [BF, BW] = brandFont(L);
+  const bl = brandLines(name, BF, BW, 4.6, PC_W - 24, 0.3);
   const nSize = bl.size, two = bl.lines.length > 1;
   const lineH = nSize * 1.12;
-  const plateW = Math.max(...bl.lines.map((ln) => textW(ln, F_SERIF, 800, nSize, 0.3))) + 6.4;
+  const plateW = Math.max(...bl.lines.map((ln) => textW(ln, BF, BW, nSize, 0.3))) + 6.4;
   const baseY = two ? 21.2 : 22.6;
   const hasText = !!name;
   const showSlogan = !!data.slogan && L !== 'rays';
@@ -301,10 +383,11 @@ function backHalf(spec: PCSpec, data: PCData, pal: PCPalette, b: number, uid: st
       {hasText && (
         <g>
           <rect x={CX - plateW / 2} y={baseY - nSize * 0.95} width={plateW} height={nSize * 1.45 + (two ? lineH : 0)} rx={nSize * 0.3} fill={pal.bg} stroke={pal.accent} strokeWidth={0.3} />
-          {bl.lines.map((ln, i) => <text key={i} x={CX} y={f(baseY + i * lineH)} textAnchor="middle" fontFamily={F_SERIF} fontWeight={800} fontSize={f(nSize)} letterSpacing={0.3} fill={pal.ink} data-pc-text="1">{ln}</text>)}
+          {bl.lines.map((ln, i) => <text key={i} x={CX} y={f(baseY + i * lineH)} textAnchor="middle" fontFamily={BF} fontWeight={BW} fontSize={f(nSize)} letterSpacing={0.3} fill={pal.ink} data-pc-text="1">{ln}</text>)}
         </g>
       )}
       <LogoBadge x={CX} y={13.2} r={4.2} data={data} pal={pal} />
+      {showSlogan && L === 'tile' && (() => { const fs = fitSize(data.slogan, F_BODY, 600, 2.1, PC_W - 24, 1.4); const w = textW(data.slogan, F_BODY, 600, fs) + 3; return <rect x={CX - w / 2} y={(two ? 29.4 : 27.8) - fs * 1.05} width={w} height={fs * 1.5} rx={fs * 0.3} fill={pal.bg} />; })()}
       {showSlogan && <text x={CX} y={two ? 29.4 : 27.8} textAnchor="middle" fontFamily={F_BODY} fontWeight={600} fontSize={f(fitSize(data.slogan, F_BODY, 600, 2.1, PC_W - 24, 1.4))} fill={pal.ink} opacity={0.9} data-pc-text="1">{data.slogan}</text>}
     </g>
   );

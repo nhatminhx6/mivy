@@ -22,10 +22,12 @@ export const AS_FONTS: AsFont[] = [
   { id: 'playfair', name: 'Playfair (sang)', family: 'Playfair Display', weight: 800 },
   { id: 'vibes', name: 'Great Vibes (viết tay)', family: 'Great Vibes', weight: 400, script: true },
   { id: 'dancing', name: 'Dancing Script', family: 'Dancing Script', weight: 700, script: true },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400, script: true },
+  { id: 'bungee', name: 'Bungee (retro)', family: 'Bungee', weight: 400 },
 ];
 export const asFont = (id: string) => AS_FONTS.find((f) => f.id === id) || AS_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const AS_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap');`;
+export const AS_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Mansalva&family=Bungee&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap');`;
 
 export function useAsFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -41,7 +43,7 @@ export function useAsFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = ['800 40px "Baloo 2"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '800 40px "Playfair Display"', '400 40px "Great Vibes"', '700 40px "Dancing Script"'];
+    const probe = ['800 40px "Baloo 2"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '800 40px "Playfair Display"', '400 40px "Great Vibes"', '700 40px "Dancing Script"', '400 40px "Mansalva"', '400 40px "Bungee"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123 &')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -59,15 +61,28 @@ export const AS_PALETTES: AsPalette[] = [
   { id: 'purple', name: 'Tím', ink: '#5B2D9E', accent: '#A779F2' },
   { id: 'coral', name: 'Cam san hô', ink: '#B4431F', accent: '#F28A5B' },
   { id: 'sky', name: 'Xanh trời', ink: '#1F6FB2', accent: '#6CB8F0' },
+  { id: 'berry', name: 'Đỏ mận', ink: '#8E1F3F', accent: '#E0607E' },
+  { id: 'forest', name: 'Xanh rừng', ink: '#245A3A', accent: '#7CC08A' },
+  { id: 'inkred', name: 'Mực tàu ấn son', ink: '#1E1A17', accent: '#A8262B' },
+  { id: 'tile', name: 'Lam gạch bông', ink: '#1F4E79', accent: '#D9A441' },
+  { id: 'retro', name: 'Retro 70s', ink: '#3A2418', accent: '#E8603C' },
+  { id: 'candy', name: 'Kẹo hồng', ink: '#B3365B', accent: '#FFB84C' },
 ];
 export const asPalette = (id: string) => AS_PALETTES.find((p) => p.id === id) || AS_PALETTES[0];
 
 // ---------- nhân vật vẽ bằng code (linh vật chung) ----------
-export type AsChar = 'cat' | 'corgi' | 'bear' | 'bunny' | 'bride' | 'groom' | 'idol' | 'astro' | 'dino' | 'grad' | 'mascot' | 'angelcat';
+export type AsChar = 'cat' | 'corgi' | 'bear' | 'bunny' | 'bride' | 'groom' | 'idol' | 'astro' | 'dino' | 'grad' | 'mascot' | 'angelcat' | 'enso' | 'tile' | 'retro' | 'boba';
 export const AS_CHARS: { id: AsChar; name: string }[] = [
   { id: 'cat', name: 'Mèo cam' }, { id: 'corgi', name: 'Cún corgi' }, { id: 'bear', name: 'Gấu nâu' }, { id: 'bunny', name: 'Thỏ hồng' },
   { id: 'bride', name: 'Cô dâu' }, { id: 'groom', name: 'Chú rể' }, { id: 'idol', name: 'Ca sĩ (idol)' }, { id: 'astro', name: 'Phi hành gia' },
   { id: 'dino', name: 'Khủng long' }, { id: 'grad', name: 'Tân cử nhân' }, { id: 'mascot', name: 'Linh vật cầm biển' }, { id: 'angelcat', name: 'Mèo thiên thần' },
+  { id: 'enso', name: 'Vòng thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Cầu vồng retro' }, { id: 'boba', name: 'Trà sữa dễ thương' },
+];
+export const AS_STYLES: { id: string; name: string; chars: AsChar[] }[] = [
+  { id: 'thuphap', name: 'Thư pháp', chars: ['enso'] },
+  { id: 'gachbong', name: 'Gạch bông', chars: ['tile'] },
+  { id: 'retro', name: 'Retro 70s', chars: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', chars: ['boba', 'cat', 'bunny', 'bear'] },
 ];
 
 const OL = 'stroke="#3B2A20" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"';
@@ -185,6 +200,38 @@ function charBody(id: AsChar): string {
         <path d="M48 96 C46 56 154 56 152 96 C140 78 122 70 100 74 C80 70 60 76 48 96 Z" fill="#3B2A20"/>
         <path d="M30 52 L100 26 L170 52 L100 78 Z" fill="#1E2A44" ${OL}/><rect x="70" y="58" width="60" height="22" rx="4" fill="#1E2A44" ${OL}/>
         <path d="M158 56 v30" stroke="#F2C230" stroke-width="4"/><circle cx="158" cy="90" r="6" fill="#F2C230"/>`;
+    case 'enso':
+      return `<circle cx="100" cy="132" r="96" fill="#F3EBDA" stroke="#1E1A17" stroke-width="3"/>
+        <circle cx="100" cy="132" r="72" fill="none" stroke="#1E1A17" stroke-width="20" stroke-linecap="round" stroke-dasharray="411.7 490.1" stroke-dashoffset="78.4"/>
+        <path d="M58 176 C76 150 92 128 128 98 M96 132 C104 122 116 118 126 120 M84 148 C80 136 82 126 88 118" fill="none" stroke="#3B2A20" stroke-width="4" stroke-linecap="round"/>
+        <g fill="#C0392B"><circle cx="128" cy="98" r="7"/><circle cx="126" cy="120" r="6"/><circle cx="88" cy="118" r="5.5"/><circle cx="108" cy="114" r="4.5"/></g>
+        <g fill="#FFE3E0"><circle cx="128" cy="98" r="2.4"/><circle cx="126" cy="120" r="2"/><circle cx="88" cy="118" r="1.8"/></g>
+        <rect x="136" y="186" width="34" height="34" rx="3" fill="#A8262B"/><path d="M144 196 h18 M153 191 v24 M144 210 h18" stroke="#F3EBDA" stroke-width="3" stroke-linecap="round"/>`;
+    case 'tile':
+      return `<rect x="10" y="42" width="180" height="180" rx="6" fill="#1F4E79" ${OL}/>
+        <path d="M100 52 L180 132 L100 212 L20 132 Z" fill="#F4EEE0"/>
+        <path d="M100 78 L154 132 L100 186 L46 132 Z" fill="#D9A441"/>
+        <path d="M100 100 L132 132 L100 164 L68 132 Z" fill="#1F4E79"/>
+        <circle cx="100" cy="132" r="12" fill="#F4EEE0"/><circle cx="100" cy="132" r="5" fill="#D9A441"/>
+        <g fill="#D9A441"><path d="M10 72 A30 30 0 0 0 40 42 L10 42 Z"/><path d="M190 72 A30 30 0 0 1 160 42 L190 42 Z"/><path d="M10 192 A30 30 0 0 1 40 222 L10 222 Z"/><path d="M190 192 A30 30 0 0 0 160 222 L190 222 Z"/></g>
+        <g fill="#1F4E79"><circle cx="100" cy="66" r="4"/><circle cx="100" cy="198" r="4"/><circle cx="34" cy="132" r="4"/><circle cx="166" cy="132" r="4"/></g>`;
+    case 'retro':
+      return `<circle cx="100" cy="80" r="34" fill="#F2B33D" ${OL}/>
+        <path d="M14 214 A86 86 0 0 1 186 214" fill="none" stroke="#E8603C" stroke-width="24"/>
+        <path d="M38 214 A62 62 0 0 1 162 214" fill="none" stroke="#F2B33D" stroke-width="24"/>
+        <path d="M62 214 A38 38 0 0 1 138 214" fill="none" stroke="#2E8C83" stroke-width="24"/>
+        <path d="M2 214 A98 98 0 0 1 198 214 L174 214 A74 74 0 0 0 26 214 Z" fill="none" stroke="#3B2A20" stroke-width="3"/>
+        <g fill="#FFFFFF" ${OL}><path d="M2 236 q0 -22 22 -20 q8 -16 26 -6 q18 0 16 26 Z"/><path d="M134 236 q-2 -26 16 -26 q18 -10 26 6 q22 -2 22 20 Z"/></g>
+        <path d="M100 30 v-14 M64 44 l-10 -10 M136 44 l10 -10" stroke="#E8603C" stroke-width="6" stroke-linecap="round"/>`;
+    case 'boba':
+      return `<path d="M120 4 L104 70" stroke="#E2557A" stroke-width="14" stroke-linecap="round"/><path d="M120 4 L104 70" stroke="#3B2A20" stroke-width="2" fill="none"/>
+        <path d="M42 70 C42 40 158 40 158 70 Z" fill="#FFFFFF" ${OL}/>
+        <rect x="34" y="66" width="132" height="16" rx="8" fill="#FDE7EE" ${OL}/>
+        <path d="M44 82 L58 246 Q100 258 142 246 L156 82 Z" fill="#F7D9B8" ${OL}/>
+        <path d="M50 150 L150 150 L142 246 Q100 258 58 246 Z" fill="#E9B98C"/>
+        ${eyes(124, 22)}${blush(140, 36)}${smile(142)}
+        <g fill="#3B2A20"><circle cx="72" cy="226" r="9"/><circle cx="96" cy="234" r="9"/><circle cx="120" cy="228" r="9"/><circle cx="84" cy="208" r="9"/><circle cx="110" cy="210" r="9"/><circle cx="132" cy="212" r="8"/></g>
+        <g fill="#FFFFFF" opacity=".5"><circle cx="69" cy="223" r="2.5"/><circle cx="93" cy="231" r="2.5"/><circle cx="117" cy="225" r="2.5"/></g>`;
     case 'mascot':
       return `<rect x="28" y="30" width="144" height="72" rx="12" fill="#FFFFFF" ${OL}/><rect x="36" y="38" width="128" height="56" rx="8" fill="#FFF3C4"/>
         <rect x="58" y="100" width="8" height="40" fill="#B07A45" ${OL}/><rect x="134" y="100" width="8" height="40" fill="#B07A45" ${OL}/>
@@ -251,6 +298,27 @@ export const AS_TEMPLATES: AsTemplate[] = [
   T('cam-on-thay', 'Tri ân thầy cô', 'Kỷ niệm', { kind: 'text', chars: [], base: 'rect', palette: 'navy', font: 'playfair', height: 100 }, { name: 'Cô Thu Hà', sub: 'Lớp 12A1 · 20/11/2026', topText: 'Thank you', sign: '' }),
   T('bang-ten-ban', 'Bảng tên bàn làm việc', 'Doanh nghiệp', { kind: 'text', chars: [], base: 'rect', palette: 'ink', font: 'bvp', height: 80 }, { name: 'Trưởng phòng Kinh doanh', sub: 'Phòng 302 · Ext 18', topText: 'Gia Khánh', sign: '' }),
   T('best-mom', 'Best Mom', 'Quà tặng', { kind: 'text', chars: [], base: 'oval', palette: 'coral', font: 'dancing', height: 80 }, { name: 'Yêu mẹ nhiều nhất', sub: 'Con Bảo Anh', topText: 'Best Mom', sign: '' }),
+  // ---- thêm đợt 36 mẫu
+  T('meo-tot-nghiep', 'Mèo & tân cử nhân', 'Kỷ niệm', { kind: 'couple', chars: ['grad', 'cat'], base: 'name', palette: 'forest', height: 120 }, { name: 'Bảo Ngọc', sub: 'Tốt nghiệp 2027 · cùng Mochi', topText: '', sign: '' }),
+  T('cuoi-tho', 'Cô dâu chú rể thỏ', 'Cưới', { kind: 'couple', chars: ['bunny', 'bunny'], base: 'oval', palette: 'rose', font: 'vibes', height: 100 }, { name: 'Gia Khánh & Bảo Ngọc', sub: 'Just married · 2027', topText: '', sign: '' }),
+  T('cuoi-gau', 'Đôi gấu kỷ niệm', 'Cưới', { kind: 'couple', chars: ['bear', 'bear'], base: 'name', palette: 'berry', font: 'dancing', height: 100 }, { name: 'Thu Hà & Quốc Bảo', sub: '5 năm yêu nhau', topText: '', sign: '' }),
+  T('co-dau-don', 'Cô dâu', 'Cưới', { chars: ['bride'], base: 'oval', palette: 'gold', font: 'vibes', height: 120 }, { name: 'Bảo Ngọc', sub: 'Bride to be', topText: '', sign: '' }),
+  T('chu-re-don', 'Chú rể', 'Cưới', { chars: ['groom'], base: 'oval', palette: 'navy', font: 'playfair', height: 120 }, { name: 'Gia Khánh', sub: 'Groom · 06.02.2027', topText: '', sign: '' }),
+  T('phi-hanh-gia-sn', 'Phi hành gia sinh nhật', 'Trẻ em', { chars: ['astro'], base: 'name', palette: 'purple', height: 100 }, { name: 'Bé Na', sub: 'Tròn 5 tuổi', topText: '', sign: '' }),
+  T('khung-long-sn', 'Khủng long sinh nhật', 'Trẻ em', { chars: ['dino'], base: 'name', palette: 'forest', height: 100, font: 'baloo' }, { name: 'Bé Bin', sub: 'Happy 4th birthday', topText: '', sign: '' }),
+  T('tuong-niem-cun', 'Tưởng niệm cún', 'Thú cưng', { chars: ['corgi'], base: 'oval', palette: 'sky', font: 'dancing', height: 100 }, { name: 'Mãi nhớ Lu Lu', sub: '2015 – 2026', topText: '', sign: '' }),
+  T('mascot-cam-on', 'Linh vật cảm ơn', 'Doanh nghiệp', { chars: ['mascot'], base: 'oval', palette: 'mint', height: 120, font: 'bvp' }, { name: 'CẢM ƠN QUÝ KHÁCH', sub: 'Hẹn gặp lại', topText: '', sign: '' }),
+  T('idol-duo', 'Idol song ca', 'Fan merch', { kind: 'couple', chars: ['idol', 'idol'], base: 'rect', palette: 'berry', height: 150 }, { name: 'AN & NHIÊN', sub: 'Concert 2027', topText: '', sign: '' }),
+  // ---- phong cách: thư pháp / gạch bông / retro / dễ thương
+  T('st-enso-tet', 'Thư pháp · Tết an khang', 'Thư pháp', { chars: ['enso'], base: 'rect', palette: 'inkred', font: 'brush', height: 120 }, { name: 'An Khang Thịnh Vượng', sub: 'Xuân Đinh Mùi 2027', topText: '', sign: '' }),
+  T('st-enso-tra', 'Thư pháp · quán trà', 'Thư pháp', { chars: ['enso'], base: 'name', palette: 'inkred', font: 'brush', height: 100 }, { name: 'Trà Quán An Nhiên', sub: 'Tĩnh tâm · thưởng trà', topText: '', sign: '' }),
+  T('st-tile-cafe', 'Gạch bông · cà phê xưa', 'Gạch bông', { chars: ['tile'], base: 'rect', palette: 'tile', font: 'playfair', height: 100 }, { name: 'Cà Phê Gạch Xưa', sub: 'Since 1990 · Sài Gòn', topText: '', sign: '' }),
+  T('st-tile-home', 'Gạch bông · tân gia', 'Gạch bông', { chars: ['tile'], base: 'oval', palette: 'tile', font: 'playfair', height: 80 }, { name: 'Nhà Quốc Bảo', sub: 'Tân gia 2027', topText: '', sign: '' }),
+  T('st-retro-bd', 'Retro · sinh nhật 70s', 'Retro', { chars: ['retro'], base: 'name', palette: 'retro', font: 'bungee', height: 100 }, { name: 'HAPPY 30TH', sub: 'Thu Hà · 1997', topText: '', sign: '' }),
+  T('st-retro-shop', 'Retro · tiệm vintage', 'Retro', { chars: ['retro'], base: 'rect', palette: 'retro', font: 'bungee', height: 120 }, { name: 'GOOD VIBES', sub: 'Vintage Store · Q.3', topText: '', sign: '' }),
+  T('st-boba-shop', 'Dễ thương · trà sữa', 'Dễ thương', { chars: ['boba'], base: 'rect', palette: 'candy', font: 'baloo', height: 120 }, { name: 'Trà Sữa Bé Na', sub: 'Ngọt ngào mỗi ngày', topText: '', sign: '' }),
+  T('st-boba-duo', 'Dễ thương · đôi trà sữa', 'Dễ thương', { kind: 'couple', chars: ['boba', 'cat'], base: 'oval', palette: 'candy', font: 'baloo', height: 100 }, { name: 'Bảo Ngọc & Mochi', sub: 'Hội nghiện trà sữa', topText: '', sign: '' }),
+  T('topper-tot-nghiep', 'Topper tốt nghiệp', 'Kỷ niệm', { kind: 'text', chars: [], base: 'rect', palette: 'forest', font: 'playfair', height: 80 }, { name: 'Congrats Grad', sub: 'Thu Hà · 2027', topText: '', sign: '' }),
 ];
 export const defaultAs = () => ({ spec: { ...AS_TEMPLATES[0].spec, tpl: AS_TEMPLATES[0].id } as AsSpec, data: { ...AS_TEMPLATES[0].data } });
 

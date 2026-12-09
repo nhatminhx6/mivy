@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { Box, Download, FileDown, Loader2 } from 'lucide-react';
 import {
-  NUMBER, PER_SHEET, PLACE, SC_BLEED_MM, SC_FIELDS, SC_FONTS, SC_FONT_CSS, SC_KINDS, SC_LAYOUTS, SC_PALETTES, SC_SIZES, SC_TEMPLATES,
+  NUMBER, PER_SHEET, PLACE, SC_BLEED_MM, SC_FIELDS, SC_FONTS, SC_FONT_CSS, SC_KINDS, SC_LAYOUTS, SC_PALETTES, SC_SIZES, SC_TEMPLATES, SC_GU,
   PlaceFaceSvg, PlaceFlatSvg, PlaceSheetSvg, SeatingBoardSvg, TableNumberSvg,
   allGuests, defaultSCData, foilAllowed, parseGuests, sampleGuests, scPalette, scSize, useSCFonts,
   type SCData, type SCKind, type SCSpec, type SCTemplate,
@@ -45,7 +45,8 @@ export default function SeatingPage() {
   const [data, setData] = useState<SCData>(() => defaultSCData('wedding'));
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [gu, setGu] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [flat, setFlat] = useState<'board' | 'place' | 'number'>('board');
   const texRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
@@ -146,12 +147,18 @@ export default function SeatingPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${SC_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="sc-gu">
+                {[{ id: 'all', name: 'Tất cả' }, ...SC_GU].map((g) => (
+                  <button key={g.id} type="button" onClick={() => setGu(g.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${gu === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-2.5">
-                {SC_TEMPLATES.map((t) => {
+                {SC_TEMPLATES.filter((t) => gu === 'all' || SC_GU.find((g) => g.id === gu)?.layouts.includes(t.spec.layout)).map((t) => {
                   const ts: SCSpec = { ...spec, ...t.spec, foil: false };
                   const td = dirty ? data : defaultSCData(t.spec.kind);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="sc-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="sc-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${tplOn(t) ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>
                         <SeatingBoardSvg spec={ts} data={td} maxTables={9} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -237,9 +244,7 @@ export default function SeatingPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.size}`} debounce={600} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.size}`} debounce={600} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'space-y-2'}>
               <div className="flex flex-wrap gap-1.5">
                 {([['board', 'Sơ đồ'], ['place', 'Thẻ tên'], ['number', 'Số bàn']] as const).map(([k, n]) => <button key={k} type="button" onClick={() => setFlat(k)} className={chip(flat === k)} data-testid={`sc-flat-${k}`}>{n}</button>)}

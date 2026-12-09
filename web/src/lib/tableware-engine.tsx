@@ -30,12 +30,14 @@ export const TW_FONTS: TWFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const twFont = (id: string) => TW_FONTS.find((f) => f.id === id) || TW_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Dancing Script';
 
-export const TW_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Prata&family=Baloo+2:wght@800&family=Oswald:wght@700&family=Montserrat:wght@800&family=Lobster&family=Dancing+Script:wght@700&display=swap');`;
+export const TW_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Mansalva&family=Bungee&family=Playfair+Display:wght@800&family=Prata&family=Baloo+2:wght@800&family=Oswald:wght@700&family=Montserrat:wght@800&family=Lobster&family=Dancing+Script:wght@700&display=swap');`;
 
 export function useTWFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -76,11 +78,39 @@ export const TW_PALETTES: TWPalette[] = [
   { id: 'asia-red', name: 'Đỏ tửu lầu', paper: '#FFF5E3', ink: '#2A0F0C', sub: '#6F443A', accent: '#9E1219', accent2: '#E2AE34', onAccent: '#FFF3D9' },
   { id: 'ff-red', name: 'Đỏ cà chua', paper: '#FFF8EC', ink: '#231815', sub: '#6B5A50', accent: '#DE2F1E', accent2: '#FFC21A', onAccent: '#FFFFFF' },
   { id: 'ff-yellow', name: 'Vàng mù tạt', paper: '#FFFAE6', ink: '#1F1A14', sub: '#5F5444', accent: '#F5A90F', accent2: '#D62E1F', onAccent: '#1F1A14' },
+  { id: 'pho-terra', name: 'Đất nung', paper: '#FBF3E8', ink: '#2E1B12', sub: '#6E5444', accent: '#B4532A', accent2: '#2F5D3A', onAccent: '#FFF6EA' },
+  { id: 'tam-blue', name: 'Xanh men', paper: '#F6F8FA', ink: '#162233', sub: '#526072', accent: '#2A5C9A', accent2: '#E08A2A', onAccent: '#FFFFFF' },
+  { id: 'lau-wine', name: 'Đỏ rượu', paper: '#2A1517', ink: '#F7E9E2', sub: '#C7ABA3', accent: '#B8322A', accent2: '#E9B04A', onAccent: '#FFF3EC' },
+  { id: 'cafe-ink', name: 'Mực đen', paper: '#1D1C1A', ink: '#F1E8DA', sub: '#B3A898', accent: '#C08A4A', accent2: '#7FA88C', onAccent: '#1D1C1A' },
+  { id: 'asia-jade', name: 'Ngọc bích', paper: '#F3F6F1', ink: '#1A2A24', sub: '#55665E', accent: '#2C6A55', accent2: '#B8322A', onAccent: '#F6F4EA' },
+  { id: 'ff-green', name: 'Xanh chanh', paper: '#FBFBF2', ink: '#1E2614', sub: '#5C6450', accent: '#3F8A2E', accent2: '#F2B21C', onAccent: '#FFFFFF' },
+  { id: 'zen-indigo', name: 'Chàm tối', paper: '#ECEEF2', ink: '#18203A', sub: '#525A70', accent: '#2C3A66', accent2: '#B23A2D', onAccent: '#F2F0E6' },
+  { id: 'tile-mustard', name: 'Gạch vàng', paper: '#FBF6EA', ink: '#2A2418', sub: '#6B6350', accent: '#B07A16', accent2: '#2A5C9A', onAccent: '#FFFFFF' },
+  { id: 'retro-berry', name: 'Dâu retro', paper: '#FBEDE6', ink: '#3E1B24', sub: '#82616A', accent: '#C23A5A', accent2: '#F2A93B', onAccent: '#FFF4F0' },
+  { id: 'sweet-peach', name: 'Đào kem', paper: '#FFF5EE', ink: '#4A2E22', sub: '#8A6A5A', accent: '#E8835A', accent2: '#7CC6A8', onAccent: '#FFFFFF' },
+  { id: 'pho-indigo', name: 'Chàm sứ', paper: '#F7F6F1', ink: '#16203A', sub: '#525B72', accent: '#25407A', accent2: '#C99A3A', onAccent: '#F7F3E8' },
+  { id: 'tam-olive', name: 'Lá chuối', paper: '#F6F4E6', ink: '#1F2614', sub: '#5D6447', accent: '#4D6B23', accent2: '#D9862A', onAccent: '#FAF7E8' },
+  { id: 'lau-amber', name: 'Hổ phách', paper: '#FFF7E8', ink: '#2B1A0B', sub: '#6E5136', accent: '#B5520F', accent2: '#7A1F12', onAccent: '#FFF6E6' },
+  { id: 'cafe-cream', name: 'Kem sữa', paper: '#FBF4E6', ink: '#3A2A1E', sub: '#7A6656', accent: '#A86B3C', accent2: '#4E3222', onAccent: '#FFF8EC' },
+  { id: 'asia-black', name: 'Mực tàu', paper: '#F4F0E6', ink: '#161412', sub: '#5A544C', accent: '#1E1C1A', accent2: '#B8302A', onAccent: '#F4ECDA' },
+  { id: 'zen-paper', name: 'Giấy dó son', paper: '#F6F0E3', ink: '#1E1B18', sub: '#5E574D', accent: '#1E1B18', accent2: '#B22D2D', onAccent: '#F6F0E3' },
+  { id: 'zen-ink', name: 'Mực đen', paper: '#F3EEE4', ink: '#151412', sub: '#57524A', accent: '#2B2A27', accent2: '#A88A4E', onAccent: '#F3EEE4' },
+  { id: 'zen-sage', name: 'Trà xanh', paper: '#F2F2E6', ink: '#1F2A1E', sub: '#56604F', accent: '#3E5A3A', accent2: '#B22D2D', onAccent: '#F4F2E4' },
+  { id: 'tile-blue', name: 'Gạch lam', paper: '#F6F3EA', ink: '#1A2B48', sub: '#56627A', accent: '#1F4E8C', accent2: '#D9A441', onAccent: '#F8F4EA' },
+  { id: 'tile-terra', name: 'Gạch đất nung', paper: '#FBF4EA', ink: '#3A1F14', sub: '#7A5A48', accent: '#B5532F', accent2: '#2E6B6A', onAccent: '#FFF6EC' },
+  { id: 'tile-green', name: 'Gạch xanh ngọc', paper: '#F4F7F1', ink: '#16302A', sub: '#4E6A61', accent: '#1F6B5C', accent2: '#E0A13A', onAccent: '#F4F8F2' },
+  { id: 'retro-orange', name: 'Cam 70s', paper: '#FFF3DE', ink: '#3A1E0E', sub: '#7A5634', accent: '#E0622B', accent2: '#2C7A78', onAccent: '#FFF6E8' },
+  { id: 'retro-teal', name: 'Xanh két retro', paper: '#F3F1E2', ink: '#16302E', sub: '#4E6664', accent: '#1F7A74', accent2: '#F2A33A', onAccent: '#F6F4E6' },
+  { id: 'retro-cream', name: 'Kem nâu retro', paper: '#F7EBD3', ink: '#4A2614', sub: '#8E6A52', accent: '#8E3B1E', accent2: '#E7A33C', onAccent: '#FFF4E0' },
+  { id: 'sweet-pink', name: 'Hồng kẹo', paper: '#FFF5F8', ink: '#6B3352', sub: '#A57890', accent: '#E86A9A', accent2: '#7CC3B5', onAccent: '#FFFFFF' },
+  { id: 'sweet-mint', name: 'Bạc hà kem', paper: '#F2FBF7', ink: '#1F4A3F', sub: '#5E8579', accent: '#3FA88A', accent2: '#F29AB0', onAccent: '#FFFFFF' },
+  { id: 'sweet-lilac', name: 'Tím khoai môn', paper: '#F8F4FD', ink: '#3D2E5C', sub: '#7D7196', accent: '#8C6BC8', accent2: '#F4B6C2', onAccent: '#FFFFFF' },
+  { id: 'ff-blue', name: 'Xanh soda', paper: '#F3F8FF', ink: '#14213D', sub: '#55627A', accent: '#1D5BD8', accent2: '#FFB81C', onAccent: '#FFFFFF' },
 ];
 export const twPalette = (id: string) => TW_PALETTES.find((p) => p.id === id) || TW_PALETTES[0];
 
 // ---------- phong cách quán ----------
-export type TWPattern = 'cloud' | 'diamond' | 'flame' | 'beans' | 'seigaiha' | 'meander' | 'checker';
+export type TWPattern = 'cloud' | 'diamond' | 'flame' | 'beans' | 'seigaiha' | 'meander' | 'checker' | 'enso' | 'tile' | 'rainbow' | 'heart';
 export type TWIcon = 'bowl' | 'plate' | 'hotpot' | 'cup' | 'lantern' | 'burger';
 export interface TWStyle { id: string; name: string; pattern: TWPattern; icon: TWIcon; palettes: [string, string]; fonts: [string, string] }
 export const TW_STYLES: TWStyle[] = [
@@ -90,6 +120,14 @@ export const TW_STYLES: TWStyle[] = [
   { id: 'cafe', name: 'Cà phê · trà', pattern: 'beans', icon: 'cup', palettes: ['cafe-brown', 'cafe-mint'], fonts: ['playfair', 'lobster'] },
   { id: 'asia', name: 'Nhà hàng Á (Hoa · Hàn · Nhật)', pattern: 'seigaiha', icon: 'lantern', palettes: ['asia-navy', 'asia-red'], fonts: ['prata', 'oswald'] },
   { id: 'fastfood', name: 'Fast food', pattern: 'checker', icon: 'burger', palettes: ['ff-red', 'ff-yellow'], fonts: ['lobster', 'baloo'] },
+  { id: 'tra', name: 'Trà quán · thư pháp', pattern: 'enso', icon: 'cup', palettes: ['zen-paper', 'zen-ink'], fonts: ['brush', 'prata'] },
+  { id: 'saigon', name: 'Sài Gòn xưa · gạch bông', pattern: 'tile', icon: 'plate', palettes: ['tile-blue', 'tile-terra'], fonts: ['playfair', 'montserrat'] },
+  { id: 'diner', name: 'Retro diner 70s', pattern: 'rainbow', icon: 'burger', palettes: ['retro-orange', 'retro-teal'], fonts: ['bungee', 'oswald'] },
+  { id: 'dessert', name: 'Tiệm chè · bánh ngọt dễ thương', pattern: 'heart', icon: 'bowl', palettes: ['sweet-pink', 'sweet-mint'], fonts: ['baloo', 'lobster'] },
+];
+export const TW_GU: { id: string; name: string; styles: string[] }[] = [
+  { id: 'enso', name: 'Thư pháp', styles: ['tra'] }, { id: 'tile', name: 'Gạch bông', styles: ['saigon'] },
+  { id: 'retro', name: 'Retro', styles: ['diner'] }, { id: 'cute', name: 'Dễ thương', styles: ['dessert'] },
 ];
 export const twStyle = (id: string) => TW_STYLES.find((s) => s.id === id) || TW_STYLES[0];
 
@@ -108,7 +146,48 @@ const TW_ALT: TWTemplate[] = TW_STYLES.flatMap((s) => s.palettes.map((pal, i) =>
   name: `${s.name.split(' (')[0]} · ${twPalette(pal).name} · ${i === 0 ? 'khung' : 'dải màu'}`,
   spec: { style: s.id, palette: pal, font: s.fonts[1 - i], layout: (i === 0 ? 'frame' : 'band') as TWLayout },
 })));
-export const TW_TEMPLATES: TWTemplate[] = TW_STYLES.flatMap((st) => [...TW_BASE, ...TW_ALT].filter((t) => t.spec.style === st.id));
+// màu thứ 3 cho mỗi kiểu quán: dải màu + khung → mỗi kiểu quán đủ 6 mẫu
+const TW_THIRD: Record<string, string> = { pho: 'pho-indigo', comtam: 'tam-olive', lau: 'lau-amber', cafe: 'cafe-cream', asia: 'asia-black', fastfood: 'ff-blue', tra: 'zen-sage', saigon: 'tile-green', diner: 'retro-cream', dessert: 'sweet-lilac' };
+const TW_EXTRA: TWTemplate[] = TW_STYLES.flatMap((s) => (['band', 'frame'] as TWLayout[]).map((layout, i) => ({
+  id: `${s.id}-${TW_THIRD[s.id]}-${layout}`,
+  name: `${s.name.split(' (')[0]} · ${twPalette(TW_THIRD[s.id]).name}${i ? ' · khung' : ''}`,
+  spec: { style: s.id, palette: TW_THIRD[s.id], font: s.fonts[i], layout },
+})));
+// màu thứ 4 cho mỗi kiểu quán: dải màu + khung → mỗi kiểu quán đủ 8 mẫu
+const TW_FOURTH: Record<string, string> = { pho: 'pho-terra', comtam: 'tam-blue', lau: 'lau-wine', cafe: 'cafe-ink', asia: 'asia-jade', fastfood: 'ff-green', tra: 'zen-indigo', saigon: 'tile-mustard', diner: 'retro-berry', dessert: 'sweet-peach' };
+const TW_MORE: TWTemplate[] = TW_STYLES.flatMap((s) => (['band', 'frame'] as TWLayout[]).map((layout, i) => ({
+  id: `${s.id}-${TW_FOURTH[s.id]}-${layout}`,
+  name: `${s.name.split(' (')[0]} · ${twPalette(TW_FOURTH[s.id]).name}${i ? ' · khung' : ''}`,
+  spec: { style: s.id, palette: TW_FOURTH[s.id], font: s.fonts[1 - i], layout },
+})));
+// màu mượn kiểu quán hợp tông (m172): mỗi kiểu quán +2 màu × 2 bố cục → 12 mẫu
+const TW_BORROW: Record<string, [string, string]> = { pho: ['asia-red', 'lau-wine'], comtam: ['ff-yellow', 'cafe-cream'], lau: ['asia-black', 'retro-berry'], cafe: ['zen-paper', 'tile-terra'], asia: ['zen-ink', 'lau-dark'], fastfood: ['retro-orange', 'sweet-pink'], tra: ['cafe-brown', 'tam-kraft'], saigon: ['asia-navy', 'cafe-mint'], diner: ['ff-red', 'tile-mustard'], dessert: ['retro-cream', 'tam-orange'] };
+const TW_M172: TWTemplate[] = TW_STYLES.flatMap((s) => (TW_BORROW[s.id] || []).flatMap((pal) => (['band', 'frame'] as TWLayout[]).map((layout, i) => ({
+  id: `m172-${s.id}-${pal}-${layout}`,
+  name: `${s.name.split(' (')[0]} · ${twPalette(pal).name}${i ? ' · khung' : ''}`,
+  spec: { style: s.id, palette: pal, font: s.fonts[i], layout },
+}))));
+// m190: mỗi kiểu quán mượn thêm 2 màu chưa dùng (lấy màu gốc của 2 kiểu quán kế bên) × 2 bố cục
+const TW_M190: TWTemplate[] = TW_STYLES.flatMap((s, si) => {
+  const used = new Set([...TW_BASE, ...TW_ALT, ...TW_EXTRA, ...TW_MORE, ...TW_M172].filter((t) => t.spec.style === s.id).map((t) => t.spec.palette));
+  const pool = [1, 2, 3, 4, 5].flatMap((d) => TW_STYLES[(si + d) % TW_STYLES.length].palettes).filter((p) => !used.has(p));
+  return [...new Set(pool)].slice(0, 2).flatMap((pal) => (['band', 'frame'] as TWLayout[]).map((layout, i) => ({
+    id: `m190-${s.id}-${pal}-${layout}`,
+    name: `${s.name.split(' (')[0]} · ${twPalette(pal).name}${i ? ' · khung' : ''}`,
+    spec: { style: s.id, palette: pal, font: s.fonts[1 - i], layout },
+  })));
+});
+// m200: thêm 2 màu mượn nữa (chưa dùng ở cả m190), đổi font chéo so với m190
+const TW_M200: TWTemplate[] = TW_STYLES.flatMap((s, si) => {
+  const used = new Set([...TW_BASE, ...TW_ALT, ...TW_EXTRA, ...TW_MORE, ...TW_M172, ...TW_M190].filter((t) => t.spec.style === s.id).map((t) => t.spec.palette));
+  const pool = [1, 2, 3, 4, 5].flatMap((d) => TW_STYLES[(si + d) % TW_STYLES.length].palettes).filter((p) => !used.has(p));
+  return [...new Set(pool)].slice(0, 2).flatMap((pal) => (['band', 'frame'] as TWLayout[]).map((layout, i) => ({
+    id: `m200-${s.id}-${pal}-${layout}`,
+    name: `${s.name.split(' (')[0]} · ${twPalette(pal).name}${i ? ' · khung' : ''}`,
+    spec: { style: s.id, palette: pal, font: s.fonts[i], layout },
+  })));
+});
+export const TW_TEMPLATES: TWTemplate[] = TW_STYLES.flatMap((st) => [...TW_BASE, ...TW_ALT, ...TW_EXTRA, ...TW_MORE, ...TW_M172, ...TW_M190, ...TW_M200].filter((t) => t.spec.style === st.id));
 export const patternOf = (spec: Pick<TWSpec, 'style' | 'palette'>): TWPattern => (spec.palette === 'asia-red' ? 'meander' : twStyle(spec.style).pattern);
 
 // ---------- nội dung ----------
@@ -180,6 +259,34 @@ export const TW_SAMPLES: Record<string, TWData> = {
     menu: 'Burger bò phô mai | 59.000\nBurger gà giòn | 49.000\nCombo 2 người | 149.000\nGà rán (3 miếng) | 79.000\nKhoai tây chiên | 25.000\nPepsi tươi | 15.000',
     qr: 'burgerbaongoc.vn', qrLabel: 'Quét đặt giao tận nơi', wifi: 'BurgerBaoNgoc_Free', wifiPass: 'burger123', social: 'TikTok @burgerbaongoc · ShopeeFood',
     address: '301 Cách Mạng Tháng Tám, Phường Hoà Hưng, TP.HCM', hours: '9:00 – 23:00',
+  },
+  tra: {
+    ...BASE, brand: 'Trà Thất An Khang', slogan: 'Một chén trà · một khoảng lặng', tagline: 'Mời quý khách dùng trà', hotline: '0909 246 135',
+    storyTitle: 'Chuyện chén trà', menuTitle: 'Trà & bánh',
+    story: 'Trà Thái Nguyên hái sớm, sao tay trên chảo gang; nước suối đun than hoa. Mỗi ấm trà là một lần chậm lại giữa phố đông.',
+    menu: 'Trà Thái Nguyên | 45.000\nTrà sen Tây Hồ | 65.000\nTrà ô long | 55.000\nBánh đậu xanh | 25.000\nChè lam | 20.000\nMứt gừng | 20.000',
+    qr: 'trathatankhang.vn/menu', wifi: 'TraThat_AnKhang', wifiPass: 'tramoi123', social: 'fb.com/trathatankhang', address: '18 Phan Kế Bính, Phường Đa Kao, TP.HCM',
+  },
+  saigon: {
+    ...BASE, brand: 'Cơm Nhà Thu Hà', slogan: 'Vị Sài Gòn xưa', tagline: 'Ăn cơm nhà, nhớ mẹ', hotline: '0909 357 246',
+    storyTitle: 'Gian bếp gạch bông', menuTitle: 'Mâm cơm hôm nay',
+    story: 'Nền gạch bông, bộ chén kiểu, nồi cá kho tộ của má — tụi mình giữ nguyên hương vị cơm nhà Sài Gòn những năm 80.',
+    menu: 'Cá kho tộ | 69.000\nThịt kho trứng | 59.000\nCanh chua cá lóc | 79.000\nRau muống xào tỏi | 35.000\nCơm trắng | 10.000\nTrà đá | 3.000',
+    qr: 'comnhathuha.vn', wifi: 'ComNha_ThuHa', wifiPass: 'comnha123', social: 'fb.com/comnhathuha', address: '45 Lý Tự Trọng, Phường Bến Nghé, TP.HCM',
+  },
+  diner: {
+    ...BASE, brand: 'Quốc Bảo Diner', slogan: 'Burger · khoai · milkshake', tagline: 'Have a groovy day!', hotline: '1900 7070',
+    storyTitle: 'Quán kiểu 70s', menuTitle: 'Combo cầu vồng',
+    story: 'Ghế da đỏ, máy hát đĩa than và milkshake đặc sánh — một góc Mỹ thập niên 70 giữa lòng Sài Gòn.',
+    menu: 'Burger bò khói | 79.000\nHotdog phô mai | 49.000\nKhoai tây lốc xoáy | 35.000\nMilkshake dâu | 45.000\nMilkshake socola | 45.000\nSoda chanh | 25.000',
+    qr: 'quocbaodiner.vn', qrLabel: 'Quét gọi món', wifi: 'QuocBao_Diner', wifiPass: 'groovy70', social: 'IG @quocbaodiner', address: '72 Hai Bà Trưng, Phường Bến Nghé, TP.HCM', hours: '10:00 – 23:00',
+  },
+  dessert: {
+    ...BASE, brand: 'Chè Bảo Ngọc', slogan: 'Ngọt ngào mỗi ngày', tagline: 'Thương bạn nhiều nhiều!', hotline: '0909 468 135',
+    storyTitle: 'Tiệm chè nhỏ xinh', menuTitle: 'Món ngọt hot',
+    story: 'Đậu nấu mềm, nước cốt dừa béo thơm, trân châu làm tay mỗi sáng — ăn một chén là vui cả ngày.',
+    menu: 'Chè khúc bạch | 35.000\nChè Thái sầu riêng | 39.000\nTàu hũ trân châu | 25.000\nBánh flan | 15.000\nSữa chua nếp cẩm | 25.000\nTrà đào | 29.000',
+    qr: 'chebaongoc.vn', wifi: 'Che_BaoNgoc', wifiPass: 'chengon123', social: 'TikTok @chebaongoc', address: '12 Võ Văn Tần, Phường Võ Thị Sáu, TP.HCM',
   },
 };
 export const defaultTWData = (style = 'pho'): TWData => ({ ...(TW_SAMPLES[style] || TW_SAMPLES.pho) });
@@ -305,6 +412,30 @@ function PatternDef({ id, kind, p, color }: { id: string; kind: TWPattern; p: nu
     case 'checker':
       body = <><rect width={p / 2} height={p / 2} fill={color} /><rect x={p / 2} y={p / 2} width={p / 2} height={p / 2} fill={color} /></>;
       break;
+    case 'enso': { // vòng ensō bút lông + chấm son
+      const en = (cx: number, cy: number, a0: number) => {
+        const R = p * 0.2, th = R * 0.18, a1 = a0 + Math.PI * 1.72;
+        const P = (r: number, a: number, ox = 0) => `${(cx + ox + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+        return <path key={`${cx}`} d={`M${P(R, a0)}A${R} ${R} 0 1 1 ${P(R, a1)}L${P(R - th, a1, th * 0.45)}A${R - th} ${R - th} 0 1 0 ${P(R - th, a0, th * 0.45)}Z`} fill={color} />;
+      };
+      body = <>{en(p * 0.27, p * 0.28, -1.2)}{en(p * 0.77, p * 0.78, 0.6)}</>;
+      break;
+    }
+    case 'tile': { // gạch bông: ô vuông khoét hình thoi
+      const k = p * 0.3;
+      body = <path fillRule="evenodd" fill={color} d={`M${p * 0.04} ${p * 0.04}H${p * 0.96}V${p * 0.96}H${p * 0.04}Z M${p / 2} ${p / 2 - k}L${p / 2 + k} ${p / 2}L${p / 2} ${p / 2 + k}L${p / 2 - k} ${p / 2}Z M${p / 2} ${p / 2 - k * 0.35}L${p / 2 + k * 0.35} ${p / 2}L${p / 2} ${p / 2 + k * 0.35}L${p / 2 - k * 0.35} ${p / 2}Z`} />;
+      break;
+    }
+    case 'rainbow': { // cầu vồng retro 3 dải
+      const rb = (cx: number, cy: number) => [0.3, 0.22, 0.14].map((k) => <path key={`${cx}-${k}`} d={`M${cx - p * k} ${cy}A${p * k} ${p * k} 0 0 1 ${cx + p * k} ${cy}`} fill="none" stroke={color} strokeWidth={p * 0.05} />);
+      body = <>{rb(p * 0.3, p * 0.42)}{rb(p * 0.8, p * 0.92)}</>;
+      break;
+    }
+    case 'heart': { // tim + chấm
+      const h = (x: number, y: number, s2: number) => <path key={`${x}`} transform={`translate(${x} ${y})`} fill={color} d={`M0 ${0.3 * s2}C${-0.9 * s2} ${-0.35 * s2} ${-0.45 * s2} ${-0.95 * s2} 0 ${-0.45 * s2}C${0.45 * s2} ${-0.95 * s2} ${0.9 * s2} ${-0.35 * s2} 0 ${0.3 * s2}Z`} />;
+      body = <>{h(p * 0.25, p * 0.32, p * 0.2)}{h(p * 0.75, p * 0.82, p * 0.15)}<circle cx={p * 0.75} cy={p * 0.25} r={p * 0.04} fill={color} /><circle cx={p * 0.25} cy={p * 0.78} r={p * 0.03} fill={color} /></>;
+      break;
+    }
   }
   return <pattern id={id} patternUnits="userSpaceOnUse" width={p} height={p}>{body}</pattern>;
 }

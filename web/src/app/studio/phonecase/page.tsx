@@ -6,7 +6,7 @@
 import { useRef, useState, type RefObject } from 'react';
 import { AlertTriangle, Box, Download, FileDown, ImagePlus, Loader2, Scissors, X } from 'lucide-react';
 import {
-  PC_CASES, PC_FIELDS, PC_FONTS, PC_FONT_CSS, PC_LAYOUTS, PC_MODELS, PC_PALETTES, PC_SAMPLES, PC_TEMPLATES, PC_BLEED, PHONE_COLORS, RIM_COLORS,
+  PC_CASES, PC_FIELDS, PC_FONTS, PC_FONT_CSS, PC_LAYOUTS, PC_MODELS, PC_PALETTES, PC_SAMPLES, PC_TEMPLATES, PC_STYLES, PC_BLEED, PHONE_COLORS, RIM_COLORS,
   PhoneCaseSvg, defaultPCData, pcDims, pcLayout, pcModel, pcPalette, pcPhotoDpi, pcTrim, phoneColor, rimColor, switchPCData, usePCFonts,
   type PCData, type PCSpec,
 } from '@/lib/phonecase-engine';
@@ -39,7 +39,8 @@ export default function PhoneCasePage() {
   const [dirty, setDirty] = useState(false);
   const [photo, setPhoto] = useState<CVPhoto | null>(null);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const prevA = useRef<HTMLDivElement | null>(null);
   const prevB = useRef<HTMLDivElement | null>(null);
   const texA = useRef<HTMLDivElement | null>(null);
@@ -164,11 +165,16 @@ export default function PhoneCasePage() {
             </CollapsibleSection>
 
             <CollapsibleSection title={`2 · Chọn mẫu (${PC_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="pc-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...PC_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-2.5">
-                {PC_TEMPLATES.map((t) => {
+                {PC_TEMPLATES.filter((t) => styleFilter === 'all' || PC_STYLES.find((st) => st.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pc-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pc-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div style={{ aspectRatio: aspect }}>
                         <PhoneCaseSvg spec={{ ...spec, ...t.spec }} data={tplData(t.spec.layout)} art={art} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -255,9 +261,7 @@ export default function PhoneCasePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, photo && [photo.src.length, photo.zoom, photo.px, photo.py]])} refitKey={`${spec.model}|${spec.caseType}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, photo && [photo.src.length, photo.zoom, photo.px, photo.py]])} refitKey={`${spec.model}|${spec.caseType}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'flex justify-center gap-3'}>
               <div ref={prevA} className="w-[46%] max-w-[200px]" style={{ aspectRatio: aspect }} data-testid="pc-preview-a">
                 <PhoneCaseSvg spec={spec} data={data} art={art} style={{ width: '100%', height: '100%', display: 'block' }} />

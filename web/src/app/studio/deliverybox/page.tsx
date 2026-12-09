@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  DB_BLEED_MM, DB_BOX_COLORS, DB_FACES, DB_FIELDS, DB_FONTS, DB_FONT_CSS, DB_INDUSTRIES, DB_LAYOUTS, DB_LID, DB_PALETTES, DB_SIZES, DB_TEMPLATES,
+  DB_BLEED_MM, DB_BOX_COLORS, DB_FACES, DB_FIELDS, DB_FONTS, DB_FONT_CSS, DB_INDUSTRIES, DB_LAYOUTS, DB_LID, DB_PALETTES, DB_SIZES, DB_STYLES, DB_TEMPLATES,
   DeliveryDecalSvg, dbPalette, dbSize, decalDims, sampleData, useDBFonts,
   type DBData, type DBFace, type DBIndustry, type DBSpec, type DBTemplate,
 } from '@/lib/deliverybox-engine';
@@ -45,7 +45,8 @@ export default function DeliveryBoxPage() {
   const [dirty, setDirty] = useState(false);
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const tex = useRef<Partial<Record<DBFace, HTMLDivElement | null>>>({});
   const cut = useRef<Partial<Record<DBFace, HTMLDivElement | null>>>({});
   const previewRef = useRef<HTMLDivElement | null>(null);
@@ -159,12 +160,18 @@ export default function DeliveryBoxPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${DB_TEMPLATES.length})`}>
+              <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="db-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...DB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {DB_TEMPLATES.map((t) => {
+                {DB_TEMPLATES.filter((t) => styleFilter === 'all' || DB_STYLES.find((st) => st.id === styleFilter)?.layout === t.spec.layout).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.industry === t.spec.industry;
                   const td = dirty ? data : sampleData(t.spec.industry);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="db-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="db-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg flex items-center justify-center p-2" style={{ aspectRatio: '4 / 3', background: DB_BOX_COLORS.find((b) => b.id === spec.box)?.color ?? dbPalette(t.spec.palette).box }}>
                         <DeliveryDecalSvg spec={{ ...t.spec, size: spec.size }} data={td} face="back" logo={logo} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -259,9 +266,7 @@ export default function DeliveryBoxPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.size}|${spec.scooter}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.size}|${spec.scooter}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'rounded-lg p-3 space-y-2'} style={{ background: boxColor }}>
               <div ref={previewRef} data-testid="db-preview">
                 <DeliveryDecalSvg spec={spec} data={data} face="back" logo={logo} style={{ width: '100%', display: 'block' }} />

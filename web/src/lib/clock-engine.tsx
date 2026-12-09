@@ -47,11 +47,14 @@ export const CLOCK_FONTS: ClockFont[] = [
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700 },
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
 ];
 export const clockFont = (id: string) => CLOCK_FONTS.find((f) => f.id === id) || CLOCK_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
-export const CLOCK_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Oswald:wght@700&family=Great+Vibes&display=swap');`;
+export const CLOCK_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Oswald:wght@700&family=Great+Vibes&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useClockFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -67,7 +70,7 @@ export function useClockFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = ['800 40px "Montserrat"', '800 40px "Playfair Display"', '700 40px "Cormorant Garamond"', '700 40px "Oswald"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '400 40px "Great Vibes"'];
+    const probe = ['800 40px "Montserrat"', '800 40px "Playfair Display"', '700 40px "Cormorant Garamond"', '700 40px "Oswald"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '400 40px "Great Vibes"', '400 40px "Mansalva"', '400 40px "Bungee"', '800 40px "Baloo 2"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123 XIV')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -86,12 +89,16 @@ export const CLOCK_PALETTES: ClockPalette[] = [
   { id: 'pastel', name: 'Hồng pastel', bg: '#FCE9E6', bg2: '#F4CFC9', ink: '#5A3E5D', sub: '#86698A', accent: '#E58FA0', hand: '#5A3E5D', second: '#E58FA0' },
   { id: 'cafe', name: 'Cà phê sữa', bg: '#F3E3CB', bg2: '#E3C59C', ink: '#3B2416', sub: '#7A5236', accent: '#C8612B', hand: '#3B2416', second: '#C8612B' },
   { id: 'walnut', name: 'Nâu gỗ', bg: '#3B2A20', bg2: '#5A4030', ink: '#F1E4CC', sub: '#CDB898', accent: '#D4A55A', hand: '#F1E4CC', second: '#D4A55A' },
+  { id: 'inkpaper', name: 'Giấy dó · mực son', bg: '#F3EBDA', bg2: '#EADFC8', ink: '#1E1A17', sub: '#5E544A', accent: '#A8262B', hand: '#1E1A17', second: '#A8262B' },
+  { id: 'tileblue', name: 'Gạch bông lam', bg: '#F4EEE0', bg2: '#ECE3CF', ink: '#1F4E79', sub: '#4A6E8F', accent: '#D9A441', hand: '#1F4E79', second: '#D9A441' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', bg2: '#EBD9B8', ink: '#3A2418', sub: '#7A5236', accent: '#E8603C', hand: '#3A2418', second: '#2E8C83' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', bg2: '#F9D3E0', ink: '#5B2340', sub: '#9A5677', accent: '#E2557A', hand: '#5B2340', second: '#F29E1F' },
   { id: 'forest', name: 'Xanh rêu', bg: '#E8EFE6', bg2: '#CFDDCA', ink: '#1F3A2B', sub: '#4F6B57', accent: '#2F6B47', hand: '#1F3A2B', second: '#C8612B' },
 ];
 export const clockPalette = (id: string) => CLOCK_PALETTES.find((p) => p.id === id) || CLOCK_PALETTES[0];
 
 // ---------- bố cục ----------
-export type ClockLayoutId = 'classic' | 'roman' | 'ticks' | 'quarter' | 'photo' | 'tet' | 'zodiac' | 'brandbig';
+export type ClockLayoutId = 'classic' | 'roman' | 'ticks' | 'quarter' | 'photo' | 'tet' | 'zodiac' | 'brandbig' | 'enso' | 'tile' | 'retro' | 'cute';
 export type ClockData = Record<string, string>;
 export interface ClockField { key: string; label: string; ph?: string }
 export interface ClockLayout { id: ClockLayoutId; name: string; fields: ClockField[]; photo?: boolean; logo?: boolean }
@@ -112,6 +119,14 @@ export const CLOCK_LAYOUTS: ClockLayout[] = [
   { id: 'tet', name: 'Quà Tết', fields: [F.brand, F.year, F.slogan], logo: true },
   { id: 'zodiac', name: 'Phong thuỷ 12 con giáp', fields: [F.brand, F.slogan], logo: true },
   { id: 'brandbig', name: 'Logo lớn giữa', fields: [F.brand, F.slogan], logo: true },
+  { id: 'enso', name: 'Vòng thư pháp', fields: [F.brand, F.slogan], logo: true },
+  { id: 'tile', name: 'Viền gạch bông', fields: [F.brand, F.slogan], logo: true },
+  { id: 'retro', name: 'Vòng retro 70s', fields: [F.brand, F.slogan], logo: true },
+  { id: 'cute', name: 'Viền mây chấm bi', fields: [F.brand, F.slogan], logo: true },
+];
+export const CLOCK_STYLES: { id: string; name: string; layout: ClockLayoutId }[] = [
+  { id: 'thuphap', name: 'Thư pháp', layout: 'enso' }, { id: 'gachbong', name: 'Gạch bông', layout: 'tile' },
+  { id: 'retro', name: 'Retro 70s', layout: 'retro' }, { id: 'cute', name: 'Dễ thương', layout: 'cute' },
 ];
 export const clockLayout = (id: string) => CLOCK_LAYOUTS.find((l) => l.id === id) || CLOCK_LAYOUTS[0];
 
@@ -124,6 +139,10 @@ export const CLOCK_SAMPLES: Record<ClockLayoutId, ClockData> = {
   tet: { brand: 'AN KHANG GROUP', year: 'Xuân Đinh Mùi 2027', slogan: 'An khang thịnh vượng' },
   zodiac: { brand: 'BẢO NGỌC JEWELRY', slogan: 'Vạn sự như ý' },
   brandbig: { brand: 'GIA KHÁNH COFFEE', slogan: 'Since 2020 · Rang xay mỗi ngày' },
+  enso: { brand: 'Trà quán An Nhiên', slogan: 'Tĩnh tại từng phút giây' },
+  tile: { brand: 'NHÀ HÀNG THU HÀ', slogan: 'Hương vị Sài Gòn xưa' },
+  retro: { brand: 'GIA KHÁNH RECORDS', slogan: 'Good vibes since 1975' },
+  cute: { brand: 'Mầm non Bảo Ngọc', slogan: 'Bé vui mỗi ngày' },
 };
 
 export interface ClockSpec { layout: ClockLayoutId; palette: string; font: string; size: string; frame: ClockFrame; hands: ClockHands }
@@ -164,7 +183,63 @@ export const CLOCK_TEMPLATES: ClockTemplate[] = [
   { id: 'photo-ivory', name: 'Ảnh kỷ niệm kem', spec: { layout: 'photo', palette: 'ivory', font: 'playfair', frame: 'gold', hands: 'classic' } },
   { id: 'tet-ivory', name: 'Quà Tết kem đỏ', spec: { layout: 'tet', palette: 'ivory', font: 'cormorant', frame: 'gold', hands: 'classic' } },
   { id: 'zodiac-black', name: 'Phong thuỷ đen vàng', spec: { layout: 'zodiac', palette: 'black', font: 'playfair', frame: 'gold', hands: 'classic' } },
+  { id: 'st-enso-tea', name: 'Thư pháp · trà quán', spec: { layout: 'enso', palette: 'inkpaper', font: 'brush', frame: 'wood', hands: 'classic' } },
+  { id: 'st-enso-ivory', name: 'Thư pháp · ngà', spec: { layout: 'enso', palette: 'ivory', font: 'brush', frame: 'black', hands: 'sweep' } },
+  { id: 'st-tile-blue', name: 'Gạch bông lam', spec: { layout: 'tile', palette: 'tileblue', font: 'oswald', frame: 'white', hands: 'modern' } },
+  { id: 'st-tile-cafe', name: 'Gạch bông cà phê', spec: { layout: 'tile', palette: 'cafe', font: 'playfair', frame: 'walnut', hands: 'classic' } },
+  { id: 'st-retro-70', name: 'Retro 70s kem', spec: { layout: 'retro', palette: 'retro70', font: 'bungee', frame: 'wood', hands: 'modern' } },
+  { id: 'st-retro-navy', name: 'Retro navy', spec: { layout: 'retro', palette: 'navy', font: 'bungee', frame: 'gold', hands: 'sweep' } },
+  { id: 'st-cute-candy', name: 'Dễ thương kẹo hồng', spec: { layout: 'cute', palette: 'candy', font: 'baloo', frame: 'white', hands: 'modern' } },
+  { id: 'st-cute-pastel', name: 'Dễ thương pastel', spec: { layout: 'cute', palette: 'pastel', font: 'baloo', frame: 'white', hands: 'sweep' } },
   { id: 'brand-red', name: 'Logo lớn đỏ', spec: { layout: 'brandbig', palette: 'red', font: 'oswald', frame: 'white', hands: 'modern' } },
+  { id: 'st-enso-walnut', name: 'Thư pháp gỗ nâu', spec: { layout: 'enso', palette: 'walnut', font: 'brush', frame: 'walnut', hands: 'classic' } },
+  { id: 'st-tile-ivory', name: 'Gạch bông ngà', spec: { layout: 'tile', palette: 'ivory', font: 'playfair', frame: 'gold', hands: 'classic' } },
+  { id: 'st-retro-teal', name: 'Retro ngọc', spec: { layout: 'retro', palette: 'teal', font: 'bungee', frame: 'white', hands: 'modern' } },
+  { id: 'st-cute-forest', name: 'Dễ thương rêu', spec: { layout: 'cute', palette: 'forest', font: 'baloo', frame: 'wood', hands: 'modern' } },
+  { id: 'm76-roman-pastel-1', name: 'Đồng hồ số La Mã tông phấn hồng', spec: { layout: 'roman', palette: 'pastel', font: 'playfair', frame: 'gold', hands: 'classic' } },
+  { id: 'm76-enso-pastel-2', name: 'Đồng hồ thư pháp tông phấn hồng', spec: { layout: 'enso', palette: 'pastel', font: 'brush', frame: 'wood', hands: 'classic' } },
+  { id: 'm76-retro-inkpaper-3', name: 'Đồng hồ retro tông giấy mực', spec: { layout: 'retro', palette: 'inkpaper', font: 'bungee', frame: 'gold', hands: 'sweep' } },
+  { id: 'm76-cute-inkpaper-4', name: 'Đồng hồ dễ thương tông giấy mực', spec: { layout: 'cute', palette: 'inkpaper', font: 'baloo', frame: 'white', hands: 'modern' } },
+  { id: 'm76-photo-tileblue-5', name: 'Đồng hồ in ảnh tông lam gạch', spec: { layout: 'photo', palette: 'tileblue', font: 'cormorant', frame: 'wood', hands: 'classic' } },
+  { id: 'm76-classic-pastel-6', name: 'Đồng hồ cổ điển tông phấn hồng', spec: { layout: 'classic', palette: 'pastel', font: 'montserrat', frame: 'silver', hands: 'modern' } },
+  { id: 'm76-tile-forest-7', name: 'Đồng hồ gạch bông tông rêu rừng', spec: { layout: 'tile', palette: 'forest', font: 'playfair', frame: 'walnut', hands: 'classic' } },
+  { id: 'm76-zodiac-tileblue-8', name: 'Đồng hồ phong thuỷ tông lam gạch', spec: { layout: 'zodiac', palette: 'tileblue', font: 'playfair', frame: 'gold', hands: 'classic' } },
+  { id: 'm76-brandbig-ivory-9', name: 'Đồng hồ logo to tông ngà', spec: { layout: 'brandbig', palette: 'ivory', font: 'oswald', frame: 'white', hands: 'modern' } },
+  { id: 'm76-ticks-ivory-10', name: 'Đồng hồ vạch phút tông ngà', spec: { layout: 'ticks', palette: 'ivory', font: 'oswald', frame: 'walnut', hands: 'modern' } },
+  { id: 'm76-tet-retro70-11', name: 'Đồng hồ chúc Tết tông thập niên 70', spec: { layout: 'tet', palette: 'retro70', font: 'cormorant', frame: 'gold', hands: 'classic' } },
+  { id: 'm76-quarter-forest-12', name: 'Đồng hồ 4 mốc tông rêu rừng', spec: { layout: 'quarter', palette: 'forest', font: 'playfair', frame: 'walnut', hands: 'classic' } },
+  { id: 'm76-roman-inkpaper-13', name: 'Đồng hồ số La Mã tông giấy mực', spec: { layout: 'roman', palette: 'inkpaper', font: 'playfair', frame: 'walnut', hands: 'classic' } },
+  { id: 'm76-enso-tileblue-14', name: 'Đồng hồ thư pháp tông lam gạch', spec: { layout: 'enso', palette: 'tileblue', font: 'brush', frame: 'black', hands: 'sweep' } },
+  { id: 'm76-retro-tileblue-15', name: 'Đồng hồ retro tông lam gạch', spec: { layout: 'retro', palette: 'tileblue', font: 'bungee', frame: 'gold', hands: 'sweep' } },
+  { id: 'm76-cute-white-16', name: 'Đồng hồ dễ thương tông trắng', spec: { layout: 'cute', palette: 'white', font: 'baloo', frame: 'white', hands: 'modern' } },
+  { id: 'm92-roman-cafe-1', name: 'Đồng hồ số la mã + chữ vòng · cà phê sữa', spec: { layout: 'roman', palette: 'cafe', font: 'cormorant', frame: 'gold', hands: 'classic' } },
+  { id: 'm92-enso-white-2', name: 'Đồng hồ vòng thư pháp · trắng tối giản', spec: { layout: 'enso', palette: 'white', font: 'brush', frame: 'black', hands: 'sweep' } },
+  { id: 'm92-brandbig-white-3', name: 'Đồng hồ logo lớn giữa · trắng tối giản', spec: { layout: 'brandbig', palette: 'white', font: 'oswald', frame: 'white', hands: 'modern' } },
+  { id: 'm92-tet-teal-4', name: 'Đồng hồ quà tết · xanh ngọc', spec: { layout: 'tet', palette: 'teal', font: 'cormorant', frame: 'gold', hands: 'classic' } },
+  { id: 'm92-quarter-black-5', name: 'Đồng hồ 12 · 3 · 6 · 9 · đen vàng', spec: { layout: 'quarter', palette: 'black', font: 'montserrat', frame: 'silver', hands: 'modern' } },
+  { id: 'm92-tile-teal-6', name: 'Đồng hồ viền gạch bông · xanh ngọc', spec: { layout: 'tile', palette: 'teal', font: 'playfair', frame: 'gold', hands: 'classic' } },
+  { id: 'm92-photo-retro70-7', name: 'Đồng hồ ảnh kỷ niệm · retro 70s', spec: { layout: 'photo', palette: 'retro70', font: 'cormorant', frame: 'wood', hands: 'classic' } },
+  { id: 'm92-cute-walnut-8', name: 'Đồng hồ dễ thương · nâu gỗ', spec: { layout: 'cute', palette: 'walnut', font: 'baloo', frame: 'white', hands: 'modern' } },
+  { id: 'm92-retro-red-9', name: 'Đồng hồ retro 70s · đỏ tết', spec: { layout: 'retro', palette: 'red', font: 'bungee', frame: 'wood', hands: 'modern' } },
+  { id: 'm92-classic-walnut-10', name: 'Đồng hồ số ả rập + logo · nâu gỗ', spec: { layout: 'classic', palette: 'walnut', font: 'montserrat', frame: 'gold', hands: 'classic' } },
+  { id: 'm92-zodiac-cafe-11', name: 'Đồng hồ phong thuỷ 12 con giáp · cà phê sữa', spec: { layout: 'zodiac', palette: 'cafe', font: 'cormorant', frame: 'wood', hands: 'classic' } },
+  { id: 'm92-ticks-tileblue-12', name: 'Đồng hồ chỉ vạch tối giản · gạch bông lam', spec: { layout: 'ticks', palette: 'tileblue', font: 'oswald', frame: 'wood', hands: 'modern' } },
+  { id: 'm108-ticks-navy-1', name: 'Đồng hồ chỉ vạch tối giản · navy vàng', spec: { layout: 'ticks', palette: 'navy', font: 'oswald', frame: 'silver', hands: 'sweep' } },
+  { id: 'm108-brandbig-pastel-2', name: 'Đồng hồ logo lớn giữa · xanh rêu', spec: { layout: 'brandbig', palette: 'forest', font: 'oswald', frame: 'white', hands: 'modern' } },
+  { id: 'm108-classic-ivory-3', name: 'Đồng hồ số ả rập + logo · ngà cổ điển', spec: { layout: 'classic', palette: 'ivory', font: 'montserrat', frame: 'gold', hands: 'classic' } },
+  { id: 'm108-quarter-retro70-4', name: 'Đồng hồ số 12 lớn · retro 70s', spec: { layout: 'quarter', palette: 'retro70', font: 'montserrat', frame: 'silver', hands: 'modern' } },
+  { id: 'm108-photo-black-5', name: 'Đồng hồ ảnh kỷ niệm · đen vàng', spec: { layout: 'photo', palette: 'black', font: 'playfair', frame: 'gold', hands: 'classic' } },
+  { id: 'm108-zodiac-forest-6', name: 'Đồng hồ phong thuỷ 12 con giáp · xanh rêu', spec: { layout: 'zodiac', palette: 'forest', font: 'cormorant', frame: 'gold', hands: 'classic' } },
+  { id: 'm108-tet-forest-7', name: 'Đồng hồ quà tết · xanh rêu', spec: { layout: 'tet', palette: 'forest', font: 'cormorant', frame: 'gold', hands: 'classic' } },
+  { id: 'm108-enso-cafe-8', name: 'Đồng hồ vòng thư pháp · cà phê sữa', spec: { layout: 'enso', palette: 'cafe', font: 'brush', frame: 'black', hands: 'sweep' } },
+  { id: 'm108-cute-red-9', name: 'Đồng hồ dễ thương · đỏ tết', spec: { layout: 'cute', palette: 'red', font: 'baloo', frame: 'white', hands: 'sweep' } },
+  { id: 'm108-tile-pastel-10', name: 'Đồng hồ viền gạch bông · hồng pastel', spec: { layout: 'tile', palette: 'pastel', font: 'playfair', frame: 'gold', hands: 'classic' } },
+  { id: 'm108-retro-black-11', name: 'Đồng hồ retro 70s · đen vàng', spec: { layout: 'retro', palette: 'black', font: 'bungee', frame: 'wood', hands: 'modern' } },
+  { id: 'm108-roman-tileblue-12', name: 'Đồng hồ số la mã + chữ vòng · gạch bông lam', spec: { layout: 'roman', palette: 'tileblue', font: 'cormorant', frame: 'gold', hands: 'classic' } },
+  { id: 'm108-ticks-pastel-13', name: 'Đồng hồ chỉ vạch tối giản · đen vàng', spec: { layout: 'ticks', palette: 'black', font: 'bvp', frame: 'black', hands: 'sweep' } },
+  { id: 'm108-brandbig-walnut-14', name: 'Đồng hồ logo lớn giữa · nâu gỗ', spec: { layout: 'brandbig', palette: 'walnut', font: 'oswald', frame: 'white', hands: 'modern' } },
+  { id: 'm108-classic-candy-15', name: 'Đồng hồ số ả rập + logo · kẹo hồng', spec: { layout: 'classic', palette: 'candy', font: 'montserrat', frame: 'silver', hands: 'modern' } },
+  { id: 'm108-quarter-inkpaper-16', name: 'Đồng hồ số 12 lớn · giấy dó · mực son', spec: { layout: 'quarter', palette: 'inkpaper', font: 'playfair', frame: 'walnut', hands: 'classic' } },
 ];
 export const defaultClockSpec: ClockSpec = { ...CLOCK_TEMPLATES[0].spec, size: 'r30' };
 
@@ -487,6 +562,53 @@ export function ClockSvg({ spec, data, photo, logo, mode = 'preview', style }: {
         <Logo cx={0} cy={-R * 0.27} r={R * 0.085} />
         <Line text={data.brand} y={R * 0.18} o={head(R * 0.058, pal.ink, chord(R * 0.48, R * 0.18, R * 0.06) * 0.92)} />
         <Line text={data.slogan} y={R * 0.33} o={{ family: SCRIPT, weight: 400, size: R * 0.085, fill: pal.accent, maxW: chord(R * 0.48, R * 0.33, R * 0.085) * 0.9, min: minT }} />
+      </>
+    );
+  } else if (spec.layout === 'enso' || spec.layout === 'tile' || spec.layout === 'retro' || spec.layout === 'cute') {
+    const LY = spec.layout;
+    const q4 = arabic.map((t, i) => (i % 3 === 0 ? t : null));
+    const deco: ReactNode[] = [];
+    let numR = R * 0.64, numFam = font.family, numWt = font.weight, numFill = pal.ink;
+    if (LY === 'enso') {
+      const Rr = R * 0.82, a0 = -1.25, a1 = a0 + Math.PI * 1.76;
+      const P = (a: number) => `${f2(Rr * Math.cos(a))} ${f2(Rr * Math.sin(a))}`;
+      deco.push(<path key="en" d={`M${P(a0)}A${f2(Rr)} ${f2(Rr)} 0 1 1 ${P(a1)}`} fill="none" stroke={pal.ink} strokeWidth={f2(R * 0.075)} strokeLinecap="round" data-ck="deco" />);
+      const sz = R * 0.1;
+      deco.push(<rect key="seal" x={f2(R * 0.36)} y={f2(-R * 0.62)} width={f2(sz)} height={f2(sz)} rx={f2(sz * 0.12)} fill={pal.accent} data-ck="deco" />);
+      numR = R * 0.62; numFam = 'Mansalva'; numWt = 400;
+    } else if (LY === 'tile') {
+      const r0 = R * 0.8, rm = (r0 + bgR) / 2;
+      deco.push(<circle key="band" r={f2(rm)} fill="none" stroke={pal.ink} strokeWidth={f2(bgR - r0)} data-ck="deco" />);
+      for (let i = 0; i < 24; i++) {
+        const a = (i * 15 * Math.PI) / 180, x = Math.sin(a) * R * 0.9, y = -Math.cos(a) * R * 0.9, d = R * 0.075;
+        deco.push(<g key={`t${i}`} transform={`translate(${f2(x)} ${f2(y)}) rotate(${i * 15})`} data-ck="deco">
+          <path d={`M0 ${f2(-d)}L${f2(d)} 0L0 ${f2(d)}L${f2(-d)} 0Z`} fill={pal.bg} />
+          <circle r={f2(d * 0.38)} fill={pal.accent} /></g>);
+      }
+      deco.push(<circle key="in" r={f2(r0 - R * 0.025)} fill="none" stroke={pal.accent} strokeWidth={f2(R * 0.012)} data-ck="deco" />);
+      numR = R * 0.62;
+    } else if (LY === 'retro') {
+      ['' + pal.accent, '#F2B33D', '#2E8C83'].forEach((c, i) => deco.push(<circle key={`r${i}`} r={f2(R * (0.93 - i * 0.075))} fill="none" stroke={c} strokeWidth={f2(R * 0.065)} data-ck="deco" />));
+      numR = R * 0.6; numFam = 'Bungee'; numWt = 400;
+    } else {
+      const g = R * 0.16;
+      for (let y = -R; y <= R; y += g) for (let x = -R + ((Math.round((y + R) / g) % 2) ? g / 2 : 0); x <= R; x += g) deco.push(<circle key={`d${f2(x)}-${f2(y)}`} cx={f2(x)} cy={f2(y)} r={f2(R * 0.018)} fill={pal.accent} opacity={0.22} data-ck="deco" />);
+      for (let i = 0; i < 28; i++) { const a = (i * (360 / 28) * Math.PI) / 180; deco.push(<circle key={`s${i}`} cx={f2(Math.sin(a) * R * 0.95)} cy={f2(-Math.cos(a) * R * 0.95)} r={f2(R * 0.11)} fill={pal.accent} data-ck="deco" />); }
+      deco.push(<circle key="sw" r={f2(R * 0.86)} fill="none" stroke="#FFFFFF" strokeWidth={f2(R * 0.02)} strokeDasharray={`${f2(R * 0.05)} ${f2(R * 0.04)}`} data-ck="deco" />);
+      for (let i = 0; i < 12; i++) {
+        if (i % 3 === 0) continue;
+        const a = (i * 30 * Math.PI) / 180, s2 = R * 0.06, cx = Math.sin(a) * R * 0.66, cy = -Math.cos(a) * R * 0.66;
+        deco.push(<path key={`h${i}`} d={`M${f2(cx)} ${f2(cy + s2 * 0.35)}C${f2(cx - s2 * 0.9)} ${f2(cy - s2 * 0.2)} ${f2(cx - s2 * 0.45)} ${f2(cy - s2 * 0.85)} ${f2(cx)} ${f2(cy - s2 * 0.35)}C${f2(cx + s2 * 0.45)} ${f2(cy - s2 * 0.85)} ${f2(cx + s2 * 0.9)} ${f2(cy - s2 * 0.2)} ${f2(cx)} ${f2(cy + s2 * 0.35)}Z`} fill={pal.accent} data-ck="deco" />);
+      }
+      numR = R * 0.66; numFill = pal.ink;
+    }
+    content = (
+      <>
+        {deco}
+        {numerals(q4, numR, R * 0.15, numFill, numFam, numWt)}
+        <Logo cx={0} cy={-R * 0.3} r={R * 0.085} />
+        <Line text={data.brand} y={R * 0.24} o={head(R * 0.11, pal.ink, chord(R * 0.5, R * 0.24, R * 0.11) * 0.92)} />
+        <Line text={data.slogan} y={R * 0.36} o={body(R * 0.05, LY === 'enso' ? pal.accent : pal.sub, chord(R * 0.5, R * 0.36, R * 0.05) * 0.9)} />
       </>
     );
   } else { // brandbig

@@ -85,7 +85,15 @@ export const DM_PALETTES: DmPalette[] = [
   { id: 'cream', name: 'Kem nâu', bg: '#EFE4D0', ink: '#3B2618', accent: '#9A5B2E', soft: '#E2D2B6' },
   { id: 'grey', name: 'Xám cam', bg: '#3A3D44', ink: '#F5F5F2', accent: '#F28C38', soft: '#464A52' },
   { id: 'blush', name: 'Hồng pastel', bg: '#F4DCD6', ink: '#5A2E2E', accent: '#C2606A', soft: '#EBC9C1' },
+  { id: 'inkpaper', name: 'Giấy dó · mực son', bg: '#F3EBDA', ink: '#1E1A17', accent: '#A8262B', soft: '#EADFC8' },
+  { id: 'tileblue', name: 'Gạch bông lam', bg: '#F4EEE0', ink: '#1F4E79', accent: '#D9A441', soft: '#ECE3CF' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', ink: '#3A2418', accent: '#E8603C', soft: '#EBD9B8' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', ink: '#5B2340', accent: '#E2557A', soft: '#F9D3E0' },
   { id: 'teal', name: 'Xanh ngọc', bg: '#0F5C59', ink: '#F2FAF7', accent: '#F2C35B', soft: '#156B67' },
+  { id: 'coral', name: 'San hô', bg: '#C9472F', ink: '#FFF4EC', accent: '#FFD27A', soft: '#B23C26' },
+  { id: 'ocean', name: 'Biển sâu', bg: '#0E3B5C', ink: '#FFFFFF', accent: '#F2B544', soft: '#164A70' },
+  { id: 'mustard', name: 'Mù tạt', bg: '#D99A1C', ink: '#2B1B05', accent: '#FFF4D6', soft: '#C98A12' },
+  { id: 'sage', name: 'Xanh sage', bg: '#5B7A4E', ink: '#F4EFDF', accent: '#E3C27E', soft: '#4F6B44' },
 ];
 export const dmPalette = (id: string) => DM_PALETTES.find((p) => p.id === id) || DM_PALETTES[0];
 
@@ -97,11 +105,13 @@ export const DM_FONTS: DmFont[] = [
   { id: 'playfair', name: 'Playfair (sang)', family: 'Playfair Display', weight: 800 },
   { id: 'baloo', name: 'Baloo (tròn)', family: 'Baloo 2', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const dmFont = (id: string) => DM_FONTS.find((f) => f.id === id) || DM_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
-export const DM_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Great+Vibes&display=swap');`;
+export const DM_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Great+Vibes&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useDmFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -117,7 +127,7 @@ export function useDmFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = ['800 40px "Montserrat"', '700 40px "Oswald"', '800 40px "Playfair Display"', '800 40px "Baloo 2"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '400 40px "Great Vibes"'];
+    const probe = ['800 40px "Montserrat"', '700 40px "Oswald"', '800 40px "Playfair Display"', '800 40px "Baloo 2"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '400 40px "Great Vibes"', '400 40px "Mansalva"', '400 40px "Bungee"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Ầ Ộ Aa 0123 ·–')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -125,7 +135,7 @@ export function useDmFonts(): boolean {
 }
 
 // ---------- spec + mẫu ----------
-export type DmLayout = 'classic' | 'logo' | 'stripe' | 'pattern' | 'home' | 'notice';
+export type DmLayout = 'classic' | 'logo' | 'stripe' | 'pattern' | 'home' | 'notice' | 'enso' | 'tile' | 'retro' | 'cute';
 export const DM_LAYOUTS: { id: DmLayout; name: string }[] = [
   { id: 'classic', name: 'Khung cổ điển' },
   { id: 'logo', name: 'Logo + chữ' },
@@ -133,6 +143,14 @@ export const DM_LAYOUTS: { id: DmLayout; name: string }[] = [
   { id: 'pattern', name: 'Hoạ tiết + nhãn' },
   { id: 'home', name: 'Chữ viết tay (nhà riêng)' },
   { id: 'notice', name: 'Lời nhắn + biểu tượng' },
+  { id: 'enso', name: 'Vòng thư pháp' },
+  { id: 'tile', name: 'Viền gạch bông' },
+  { id: 'retro', name: 'Sọc retro 70s' },
+  { id: 'cute', name: 'Viền mây chấm bi' },
+];
+export const DM_STYLES: { id: string; name: string; layout: DmLayout }[] = [
+  { id: 'thuphap', name: 'Thư pháp', layout: 'enso' }, { id: 'gachbong', name: 'Gạch bông', layout: 'tile' },
+  { id: 'retro', name: 'Retro 70s', layout: 'retro' }, { id: 'cute', name: 'Dễ thương', layout: 'cute' },
 ];
 export type DmPattern = 'dots' | 'diag' | 'check' | 'leaf';
 export interface DmSpec {
@@ -142,6 +160,16 @@ export interface DmSpec {
 }
 export interface DmTemplate { id: string; name: string; spec: Partial<DmSpec> & { layout: DmLayout; purpose: DmPurpose } }
 export const DM_TEMPLATES: DmTemplate[] = [
+  { id: 'st-enso-spa', name: 'Spa · thư pháp', spec: { material: 'felt', layout: 'enso', palette: 'inkpaper', font: 'brush', purpose: 'spa' } },
+  { id: 'st-enso-home', name: 'Nhà riêng · thư pháp', spec: { material: 'felt', layout: 'enso', palette: 'inkpaper', font: 'brush', purpose: 'home' } },
+  { id: 'st-tile-rest', name: 'Nhà hàng · gạch bông', spec: { material: 'felt', layout: 'tile', palette: 'tileblue', font: 'oswald', purpose: 'restaurant' } },
+  { id: 'st-tile-hotel', name: 'Homestay · gạch bông', spec: { material: 'felt', layout: 'tile', palette: 'tileblue', font: 'playfair', purpose: 'hotel' } },
+  { id: 'st-retro-shop', name: 'Cửa hàng · retro', spec: { material: 'felt', layout: 'retro', palette: 'retro70', font: 'bungee', purpose: 'shop' } },
+  { id: 'st-retro-rest', name: 'Quán ăn · retro', spec: { material: 'felt', layout: 'retro', palette: 'retro70', font: 'bungee', purpose: 'restaurant' } },
+  { id: 'st-cute-home', name: 'Nhà riêng · chấm bi', spec: { material: 'felt', layout: 'cute', palette: 'candy', font: 'baloo', purpose: 'home' } },
+  { id: 'st-cute-shop', name: 'Tiệm nhỏ · chấm bi', spec: { material: 'felt', layout: 'cute', palette: 'candy', font: 'baloo', purpose: 'shop' } },
+  { id: 'st-enso-hotel', name: 'Homestay · thư pháp', spec: { material: 'felt', layout: 'enso', palette: 'inkpaper', font: 'brush', purpose: 'hotel' } },
+  { id: 'st-cute-spa', name: 'Spa · chấm bi', spec: { material: 'felt', layout: 'cute', palette: 'candy', font: 'baloo', purpose: 'spa' } },
   { id: 'shop-classic', name: 'Cửa hàng · khung vàng', spec: { material: 'felt', layout: 'classic', palette: 'noir', font: 'playfair', purpose: 'shop' } },
   { id: 'shop-logo', name: 'Cửa hàng · logo', spec: { material: 'felt', layout: 'logo', palette: 'navy', font: 'montserrat', purpose: 'shop' } },
   { id: 'office-stripe', name: 'Văn phòng · dải màu', spec: { material: 'felt', layout: 'stripe', palette: 'navy', font: 'bvp', purpose: 'office' } },
@@ -168,6 +196,164 @@ export const DM_TEMPLATES: DmTemplate[] = [
   { id: 'rubber-notice', name: 'Cao su đúc · lau chân', spec: { material: 'rubber', layout: 'notice', palette: 'noir', font: 'bvp', purpose: 'office', rubberBase: 'brown', rubberInk: 'white' } },
   { id: 'coir-classic', name: 'Xơ dừa · WELCOME', spec: { material: 'coir', layout: 'classic', palette: 'cream', font: 'oswald', purpose: 'shop', coirInk: 'black' } },
   { id: 'coir-notice', name: 'Xơ dừa · spa đỏ đô', spec: { material: 'coir', layout: 'notice', palette: 'cream', font: 'playfair', purpose: 'spa', coirInk: 'wine' } },
+  { id: 'st-tile-shop', name: 'Cửa hàng · gạch bông', spec: { material: 'felt', layout: 'tile', palette: 'tileblue', font: 'playfair', purpose: 'shop' } },
+  { id: 'st-retro-home', name: 'Nhà riêng · retro', spec: { material: 'felt', layout: 'retro', palette: 'retro70', font: 'bungee', purpose: 'home' } },
+  { id: 'st-enso-rest', name: 'Nhà hàng · thư pháp', spec: { material: 'felt', layout: 'enso', palette: 'inkpaper', font: 'brush', purpose: 'restaurant' } },
+  { id: 'st-cute-hotel', name: 'Homestay · chấm bi', spec: { material: 'felt', layout: 'cute', palette: 'candy', font: 'baloo', purpose: 'hotel' } },
+  { id: 'st-enso-office', name: 'Văn phòng · thư pháp', spec: { material: 'felt', layout: 'enso', palette: 'inkpaper', font: 'brush', purpose: 'office' } },
+  { id: 'st-tile-spa', name: 'Spa · gạch bông', spec: { material: 'felt', layout: 'tile', palette: 'tileblue', font: 'playfair', purpose: 'spa' } },
+  { id: 'st-retro-office', name: 'Văn phòng · retro', spec: { material: 'felt', layout: 'retro', palette: 'retro70', font: 'bungee', purpose: 'office' } },
+  { id: 'st-cute-rest', name: 'Nhà hàng · chấm bi', spec: { material: 'felt', layout: 'cute', palette: 'candy', font: 'baloo', purpose: 'restaurant' } },
+  { id: 'm60-shop-classic-coral', name: 'Cửa hàng · san hô', spec: { material: 'felt', layout: 'classic', palette: 'coral', font: 'montserrat', purpose: 'shop' } },
+  { id: 'm60-shop-stripe-ocean', name: 'Cửa hàng · sọc biển', spec: { material: 'felt', layout: 'stripe', palette: 'ocean', font: 'oswald', purpose: 'shop' } },
+  { id: 'm60-office-logo-ocean', name: 'Văn phòng · logo biển', spec: { material: 'felt', layout: 'logo', palette: 'ocean', font: 'montserrat', purpose: 'office' } },
+  { id: 'm60-office-classic-sage', name: 'Văn phòng · sage', spec: { material: 'felt', layout: 'classic', palette: 'sage', font: 'playfair', purpose: 'office' } },
+  { id: 'm60-hotel-pattern-ocean', name: 'Khách sạn · hoa văn biển', spec: { material: 'felt', layout: 'pattern', palette: 'ocean', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm60-hotel-logo-mustard', name: 'Khách sạn · mù tạt', spec: { material: 'felt', layout: 'logo', palette: 'mustard', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm60-restaurant-stripe-mustard', name: 'Nhà hàng · sọc mù tạt', spec: { material: 'felt', layout: 'stripe', palette: 'mustard', font: 'oswald', purpose: 'restaurant' } },
+  { id: 'm60-restaurant-tile-coral', name: 'Nhà hàng · gạch bông san hô', spec: { material: 'felt', layout: 'tile', palette: 'coral', font: 'playfair', purpose: 'restaurant' } },
+  { id: 'm60-spa-enso-sage', name: 'Spa · thư pháp sage', spec: { material: 'felt', layout: 'enso', palette: 'sage', font: 'brush', purpose: 'spa' } },
+  { id: 'm60-spa-pattern-coral', name: 'Spa · hoa văn san hô', spec: { material: 'felt', layout: 'pattern', palette: 'coral', font: 'playfair', purpose: 'spa' } },
+  { id: 'm60-home-home-sage', name: 'Nhà riêng · sage', spec: { material: 'felt', layout: 'home', palette: 'sage', font: 'playfair', purpose: 'home' } },
+  { id: 'm60-home-cute-mustard', name: 'Nhà riêng · dễ thương', spec: { material: 'felt', layout: 'cute', palette: 'mustard', font: 'baloo', purpose: 'home' } },
+  { id: 'm60-shop-retro-mustard', name: 'Cửa hàng · retro mù tạt', spec: { material: 'felt', layout: 'retro', palette: 'mustard', font: 'bungee', purpose: 'shop' } },
+  { id: 'm60-home-notice-ocean', name: 'Nhà riêng · nhắc nhở biển', spec: { material: 'felt', layout: 'notice', palette: 'ocean', font: 'montserrat', purpose: 'home' } },
+  { id: 'm60-restaurant-enso-coral', name: 'Quán ăn · thư pháp san hô', spec: { material: 'felt', layout: 'enso', palette: 'coral', font: 'brush', purpose: 'restaurant' } },
+  { id: 'm60-hotel-tile-sage', name: 'Homestay · gạch bông sage', spec: { material: 'felt', layout: 'tile', palette: 'sage', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm76-shop-classic-wine-0', name: 'Shop · cổ điển đỏ rượu', spec: { material: 'coir', layout: 'classic', palette: 'wine', font: 'playfair', purpose: 'shop' } },
+  { id: 'm76-restaurant-cute-blush-1', name: 'Quán ăn · dễ thương hồng phấn', spec: { material: 'felt', layout: 'cute', palette: 'blush', font: 'baloo', purpose: 'restaurant' } },
+  { id: 'm76-spa-enso-moss-2', name: 'Spa · thư pháp rêu', spec: { material: 'rubber', layout: 'enso', palette: 'moss', font: 'brush', purpose: 'spa' } },
+  { id: 'm76-hotel-home-retro70-3', name: 'Homestay · tổ ấm retro', spec: { material: 'coir', layout: 'home', palette: 'retro70', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm76-office-logo-coral-4', name: 'Văn phòng · logo san hô', spec: { material: 'felt', layout: 'logo', palette: 'coral', font: 'montserrat', purpose: 'office' } },
+  { id: 'm76-shop-notice-coral-5', name: 'Shop · lời nhắn san hô', spec: { material: 'rubber', layout: 'notice', palette: 'coral', font: 'bvp', purpose: 'shop' } },
+  { id: 'm76-restaurant-pattern-ocean-6', name: 'Quán ăn · hoạ tiết biển', spec: { material: 'coir', layout: 'pattern', palette: 'ocean', font: 'montserrat', purpose: 'restaurant' } },
+  { id: 'm76-spa-retro-coral-7', name: 'Spa · retro san hô', spec: { material: 'felt', layout: 'retro', palette: 'coral', font: 'bungee', purpose: 'spa' } },
+  { id: 'm76-shop-stripe-wine-8', name: 'Shop · sọc đỏ rượu', spec: { material: 'rubber', layout: 'stripe', palette: 'wine', font: 'oswald', purpose: 'shop' } },
+  { id: 'm76-restaurant-tile-wine-9', name: 'Quán ăn · gạch bông đỏ rượu', spec: { material: 'coir', layout: 'tile', palette: 'wine', font: 'playfair', purpose: 'restaurant' } },
+  { id: 'm76-spa-classic-ocean-10', name: 'Spa · cổ điển biển', spec: { material: 'felt', layout: 'classic', palette: 'ocean', font: 'playfair', purpose: 'spa' } },
+  { id: 'm76-hotel-cute-blush-11', name: 'Homestay · dễ thương hồng phấn', spec: { material: 'rubber', layout: 'cute', palette: 'blush', font: 'baloo', purpose: 'hotel' } },
+  { id: 'm76-office-enso-noir-12', name: 'Văn phòng · thư pháp đen', spec: { material: 'coir', layout: 'enso', palette: 'noir', font: 'brush', purpose: 'office' } },
+  { id: 'm76-shop-home-wine-13', name: 'Shop · tổ ấm đỏ rượu', spec: { material: 'felt', layout: 'home', palette: 'wine', font: 'playfair', purpose: 'shop' } },
+  { id: 'm76-restaurant-logo-wine-14', name: 'Quán ăn · logo đỏ rượu', spec: { material: 'rubber', layout: 'logo', palette: 'wine', font: 'montserrat', purpose: 'restaurant' } },
+  { id: 'm76-spa-notice-tileblue-15', name: 'Spa · lời nhắn gạch xanh', spec: { material: 'coir', layout: 'notice', palette: 'tileblue', font: 'bvp', purpose: 'spa' } },
+  { id: 'm108-enso-retro70-1', name: 'Văn phòng · Retro 70s', spec: { material: 'coir', layout: 'enso', palette: 'retro70', font: 'brush', purpose: 'office' } },
+  { id: 'm108-classic-blush-2', name: 'Xơ dừa · Hồng pastel', spec: { material: 'coir', layout: 'classic', palette: 'blush', font: 'oswald', purpose: 'shop', coirInk: 'black' } },
+  { id: 'm108-pattern-tileblue-3', name: 'Quán ăn · Gạch bông lam', spec: { material: 'coir', layout: 'pattern', palette: 'tileblue', font: 'montserrat', purpose: 'restaurant' } },
+  { id: 'm108-cute-mustard-4', name: 'Spa · Mù tạt', spec: { material: 'felt', layout: 'cute', palette: 'mustard', font: 'baloo', purpose: 'spa' } },
+  { id: 'm108-logo-blush-5', name: 'Văn phòng · Hồng pastel', spec: { material: 'felt', layout: 'logo', palette: 'blush', font: 'montserrat', purpose: 'office' } },
+  { id: 'm108-home-tileblue-6', name: 'Nhà riêng · Gạch bông lam', spec: { material: 'felt', layout: 'home', palette: 'tileblue', font: 'playfair', purpose: 'home' } },
+  { id: 'm108-tile-sage-7', name: 'Cửa hàng · Xanh sage', spec: { material: 'felt', layout: 'tile', palette: 'sage', font: 'playfair', purpose: 'shop' } },
+  { id: 'm108-retro-inkpaper-8', name: 'Cửa hàng · Giấy dó · mực son', spec: { material: 'felt', layout: 'retro', palette: 'inkpaper', font: 'bungee', purpose: 'shop' } },
+  { id: 'm108-stripe-candy-9', name: 'Cửa hàng · Kẹo hồng', spec: { material: 'felt', layout: 'stripe', palette: 'candy', font: 'oswald', purpose: 'shop' } },
+  { id: 'm108-notice-sage-10', name: 'Shop · Xanh sage', spec: { material: 'rubber', layout: 'notice', palette: 'sage', font: 'bvp', purpose: 'shop' } },
+  { id: 'm108-enso-wine-11', name: 'Quán ăn · Đỏ đô', spec: { material: 'felt', layout: 'enso', palette: 'wine', font: 'brush', purpose: 'restaurant' } },
+  { id: 'm108-classic-cream-12', name: 'Spa · Kem nâu', spec: { material: 'felt', layout: 'classic', palette: 'cream', font: 'playfair', purpose: 'spa' } },
+  { id: 'm108-pattern-sage-13', name: 'Quán ăn · Xanh sage', spec: { material: 'coir', layout: 'pattern', palette: 'sage', font: 'montserrat', purpose: 'restaurant' } },
+  { id: 'm108-cute-mustard-14', name: 'Tiệm nhỏ · Mù tạt', spec: { material: 'felt', layout: 'cute', palette: 'mustard', font: 'baloo', purpose: 'shop' } },
+  { id: 'm108-logo-inkpaper-15', name: 'Văn phòng · Giấy dó · mực son', spec: { material: 'felt', layout: 'logo', palette: 'inkpaper', font: 'montserrat', purpose: 'office' } },
+  { id: 'm108-home-sage-16', name: 'Nhà riêng · Xanh sage', spec: { material: 'felt', layout: 'home', palette: 'sage', font: 'playfair', purpose: 'home' } },
+  { id: 'm92-hotel-cute-mustard', name: 'Khách sạn · mù tạt (viền mây chấm bi)', spec: { material: 'rubber', layout: 'cute', palette: 'mustard', font: 'baloo', purpose: 'hotel' } },
+  { id: 'm92-office-notice-grey', name: 'Văn phòng · xám cam', spec: { material: 'felt', layout: 'notice', palette: 'grey', font: 'bvp', purpose: 'office' } },
+  { id: 'm92-spa-pattern-sage', name: 'Spa · salon · xanh sage', spec: { material: 'coir', layout: 'pattern', palette: 'sage', font: 'montserrat', purpose: 'spa' } },
+  { id: 'm92-restaurant-classic-teal', name: 'Nhà hàng · xanh ngọc', spec: { material: 'coir', layout: 'classic', palette: 'teal', font: 'playfair', purpose: 'restaurant' } },
+  { id: 'm92-office-tile-sage', name: 'Văn phòng · xanh sage', spec: { material: 'coir', layout: 'tile', palette: 'sage', font: 'playfair', purpose: 'office' } },
+  { id: 'm92-spa-logo-moss', name: 'Spa · salon · xanh rêu', spec: { material: 'felt', layout: 'logo', palette: 'moss', font: 'montserrat', purpose: 'spa' } },
+  { id: 'm92-hotel-retro-coral', name: 'Khách sạn · san hô', spec: { material: 'felt', layout: 'retro', palette: 'coral', font: 'bungee', purpose: 'hotel' } },
+  { id: 'm92-restaurant-enso-sage', name: 'Nhà hàng · xanh sage', spec: { material: 'felt', layout: 'enso', palette: 'sage', font: 'brush', purpose: 'restaurant' } },
+  { id: 'm92-home-stripe-moss', name: 'Nhà riêng · xanh rêu', spec: { material: 'felt', layout: 'stripe', palette: 'moss', font: 'oswald', purpose: 'home' } },
+  { id: 'm92-home-home-mustard', name: 'Nhà riêng · mù tạt', spec: { material: 'felt', layout: 'home', palette: 'mustard', font: 'playfair', purpose: 'home' } },
+  { id: 'm92-office-cute-candy', name: 'Văn phòng · kẹo hồng', spec: { material: 'rubber', layout: 'cute', palette: 'candy', font: 'baloo', purpose: 'office' } },
+  { id: 'm92-office-notice-ocean', name: 'Văn phòng · biển sâu', spec: { material: 'coir', layout: 'notice', palette: 'ocean', font: 'playfair', purpose: 'office', coirInk: 'wine' } },
+  { id: 'm92-home-pattern-ocean', name: 'Nhà riêng · biển sâu', spec: { material: 'felt', layout: 'pattern', palette: 'ocean', font: 'playfair', purpose: 'home' } },
+  { id: 'm92-spa-classic-moss', name: 'Spa · salon · xanh rêu (khung cổ điển)', spec: { material: 'felt', layout: 'classic', palette: 'moss', font: 'playfair', purpose: 'spa' } },
+  { id: 'm92-hotel-tile-wine', name: 'Khách sạn · đỏ đô (viền gạch bông)', spec: { material: 'felt', layout: 'tile', palette: 'wine', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm92-hotel-logo-teal', name: 'Khách sạn · xanh ngọc', spec: { material: 'felt', layout: 'logo', palette: 'teal', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm124-hotel-stripe-noir-1', name: 'Resort · đen ánh vàng', spec: { material: 'felt', layout: 'stripe', palette: 'noir', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm124-restaurant-enso-sage-ocean-2', name: 'Nhà hàng · biển sâu', spec: { material: 'felt', layout: 'enso', palette: 'ocean', font: 'brush', purpose: 'restaurant' } },
+  { id: 'm124-hotel-stripe-inkpaper-3', name: 'Resort · giấy dó · mực son', spec: { material: 'felt', layout: 'stripe', palette: 'inkpaper', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm124-stripe-candy-9-noir-4', name: 'Cửa hàng · Đen ánh vàng', spec: { material: 'felt', layout: 'stripe', palette: 'noir', font: 'oswald', purpose: 'shop' } },
+  { id: 'm124-notice-sage-10-tileblue-5', name: 'Shop · Gạch bông lam', spec: { material: 'rubber', layout: 'notice', palette: 'tileblue', font: 'bvp', purpose: 'shop' } },
+  { id: 'm124-office-cute-candy-coral-7', name: 'Văn phòng · san hô', spec: { material: 'rubber', layout: 'cute', palette: 'coral', font: 'baloo', purpose: 'office' } },
+  { id: 'm124-restaurant-tile-coral-navy-8', name: 'Nhà hàng · gạch bông navy', spec: { material: 'felt', layout: 'tile', palette: 'navy', font: 'playfair', purpose: 'restaurant' } },
+  { id: 'm124-restaurant-classic-teal-blush-9', name: 'Nhà hàng · hồng pastel', spec: { material: 'coir', layout: 'classic', palette: 'blush', font: 'playfair', purpose: 'restaurant' } },
+  { id: 'm124-hotel-classic-candy-10', name: 'Khách sạn · kẹo hồng', spec: { material: 'felt', layout: 'classic', palette: 'candy', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm124-shop-classic-coral-teal-11', name: 'Cửa hàng · xanh ngọc', spec: { material: 'felt', layout: 'classic', palette: 'teal', font: 'montserrat', purpose: 'shop' } },
+  { id: 'm124-spa-classic-moss-wine-12', name: 'Spa · salon · đỏ đô (khung cổ điển)', spec: { material: 'felt', layout: 'classic', palette: 'wine', font: 'playfair', purpose: 'spa' } },
+  { id: 'm124-cute-mustard-4-teal-14', name: 'Spa · Xanh ngọc', spec: { material: 'felt', layout: 'cute', palette: 'teal', font: 'baloo', purpose: 'spa' } },
+  { id: 'm124-spa-pattern-coral-inkpaper-15', name: 'Spa · hoa văn giấy dó · mực son', spec: { material: 'felt', layout: 'pattern', palette: 'inkpaper', font: 'playfair', purpose: 'spa' } },
+  { id: 'm124-shop-notice-coral-5-moss-16', name: 'Shop · lời nhắn xanh rêu', spec: { material: 'rubber', layout: 'notice', palette: 'moss', font: 'bvp', purpose: 'shop' } },
+  { id: 'm140-retro-inkpaper-8-coral-1', name: 'Cửa hàng · San hô', spec: { material: 'felt', layout: 'retro', palette: 'coral', font: 'bungee', purpose: 'shop' } },
+  { id: 'm140-spa-classic-moss-wine-12-retro70-2', name: 'Spa · salon · retro 70s (khung cổ điển)', spec: { material: 'felt', layout: 'classic', palette: 'retro70', font: 'playfair', purpose: 'spa' } },
+  { id: 'm140-restaurant-enso-sage-mustard-3', name: 'Nhà hàng · mù tạt', spec: { material: 'felt', layout: 'enso', palette: 'mustard', font: 'brush', purpose: 'restaurant' } },
+  { id: 'm140-shop-notice-coral-5-moss-16-wine-4', name: 'Shop · lời nhắn đỏ đô', spec: { material: 'rubber', layout: 'notice', palette: 'wine', font: 'bvp', purpose: 'shop' } },
+  { id: 'm140-shop-classic-coral-noir-5', name: 'Cửa hàng · đen ánh vàng', spec: { material: 'felt', layout: 'classic', palette: 'noir', font: 'montserrat', purpose: 'shop' } },
+  { id: 'm140-cute-mustard-4-teal-14-grey-6', name: 'Spa · Xám than', spec: { material: 'felt', layout: 'cute', palette: 'grey', font: 'baloo', purpose: 'spa' } },
+  { id: 'm140-cute-mustard-14-inkpaper-7', name: 'Tiệm nhỏ · Giấy dó · mực son', spec: { material: 'felt', layout: 'cute', palette: 'inkpaper', font: 'baloo', purpose: 'shop' } },
+  { id: 'm140-office-cute-candy-coral-7-retro70-8', name: 'Văn phòng · retro 70s', spec: { material: 'rubber', layout: 'cute', palette: 'retro70', font: 'baloo', purpose: 'office' } },
+  { id: 'm140-restaurant-enso-sage-retro70-9', name: 'Nhà hàng · retro 70s', spec: { material: 'felt', layout: 'enso', palette: 'retro70', font: 'brush', purpose: 'restaurant' } },
+  { id: 'm140-hotel-tile-wine-coral-10', name: 'Khách sạn · san hô (viền gạch bông)', spec: { material: 'felt', layout: 'tile', palette: 'coral', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm140-office-notice-ocean-blush-11', name: 'Văn phòng · hồng pastel', spec: { material: 'coir', layout: 'notice', palette: 'blush', font: 'playfair', purpose: 'office', coirInk: 'wine' } },
+  { id: 'm140-hotel-stripe-coral-12', name: 'Resort · san hô', spec: { material: 'felt', layout: 'stripe', palette: 'coral', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm140-office-cute-candy-coral-7-tileblue-13', name: 'Văn phòng · gạch bông lam', spec: { material: 'rubber', layout: 'cute', palette: 'tileblue', font: 'baloo', purpose: 'office' } },
+  { id: 'm140-office-cute-candy-grey-14', name: 'Văn phòng · xám than', spec: { material: 'rubber', layout: 'cute', palette: 'grey', font: 'baloo', purpose: 'office' } },
+  { id: 'm140-pattern-sage-13-noir-15', name: 'Quán ăn · Đen ánh vàng', spec: { material: 'coir', layout: 'pattern', palette: 'noir', font: 'montserrat', purpose: 'restaurant' } },
+  { id: 'm140-shop-notice-coral-5-moss-16-retro70-16', name: 'Shop · lời nhắn retro 70s', spec: { material: 'rubber', layout: 'notice', palette: 'retro70', font: 'bvp', purpose: 'shop' } },
+  { id: 'm156-home-tileblue-6-moss-1', name: 'Nhà riêng · Xanh rêu', spec: { material: 'felt', layout: 'home', palette: 'moss', font: 'playfair', purpose: 'home' } },
+  { id: 'm156-hotel-stripe-inkpaper-3-wine-2', name: 'Resort · đỏ đô', spec: { material: 'felt', layout: 'stripe', palette: 'wine', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm156-restaurant-classic-teal-coral-3', name: 'Nhà hàng · san hô', spec: { material: 'coir', layout: 'classic', palette: 'coral', font: 'playfair', purpose: 'restaurant' } },
+  { id: 'm156-restaurant-tile-coral-navy-8-mustard-4', name: 'Nhà hàng · gạch bông mù tạt', spec: { material: 'felt', layout: 'tile', palette: 'mustard', font: 'playfair', purpose: 'restaurant' } },
+  { id: 'm156-spa-logo-moss-teal-5', name: 'Spa · salon · xanh ngọc', spec: { material: 'felt', layout: 'logo', palette: 'teal', font: 'montserrat', purpose: 'spa' } },
+  { id: 'm156-shop-stripe-coral-6', name: 'Cửa hàng · dải san hô', spec: { material: 'felt', layout: 'stripe', palette: 'coral', font: 'oswald', purpose: 'shop' } },
+  { id: 'm156-office-notice-ocean-navy-7', name: 'Văn phòng · navy', spec: { material: 'coir', layout: 'notice', palette: 'navy', font: 'playfair', purpose: 'office', coirInk: 'wine' } },
+  { id: 'm156-shop-notice-coral-5-moss-16-wine-4-candy-8', name: 'Shop · lời nhắn kẹo hồng', spec: { material: 'rubber', layout: 'notice', palette: 'candy', font: 'bvp', purpose: 'shop' } },
+  { id: 'm156-spa-classic-moss-grey-9', name: 'Spa · salon · xám than (khung cổ điển)', spec: { material: 'felt', layout: 'classic', palette: 'grey', font: 'playfair', purpose: 'spa' } },
+  { id: 'm156-spa-pattern-coral-blush-10', name: 'Spa · hoa văn hồng pastel', spec: { material: 'felt', layout: 'pattern', palette: 'blush', font: 'playfair', purpose: 'spa' } },
+  { id: 'm156-cute-mustard-4-noir-11', name: 'Spa · Đen ánh vàng', spec: { material: 'felt', layout: 'cute', palette: 'noir', font: 'baloo', purpose: 'spa' } },
+  { id: 'm156-spa-pattern-sage-ocean-12', name: 'Spa · salon · biển sâu', spec: { material: 'coir', layout: 'pattern', palette: 'ocean', font: 'montserrat', purpose: 'spa' } },
+  { id: 'm156-cute-mustard-4-teal-14-coral-13', name: 'Spa · San hô', spec: { material: 'felt', layout: 'cute', palette: 'coral', font: 'baloo', purpose: 'spa' } },
+  { id: 'm156-restaurant-enso-sage-mustard-3-tileblue-14', name: 'Nhà hàng · gạch bông lam', spec: { material: 'felt', layout: 'enso', palette: 'tileblue', font: 'brush', purpose: 'restaurant' } },
+  { id: 'm156-spa-classic-moss-wine-12-sage-15', name: 'Spa · salon · xanh sage (khung cổ điển)', spec: { material: 'felt', layout: 'classic', palette: 'sage', font: 'playfair', purpose: 'spa' } },
+  { id: 'm156-restaurant-enso-sage-ocean-2-cream-16', name: 'Nhà hàng · kem nâu', spec: { material: 'felt', layout: 'enso', palette: 'cream', font: 'brush', purpose: 'restaurant' } },
+  { id: 'm172-restaurant-tile-coral-navy-8-mustard-4-noir-1', name: 'Nhà hàng · gạch bông đen ánh vàng', spec: { material: 'felt', layout: 'tile', palette: 'noir', font: 'playfair', purpose: 'restaurant' } },
+  { id: 'm172-enso-retro70-1-navy-2', name: 'Văn phòng · Navy', spec: { material: 'coir', layout: 'enso', palette: 'navy', font: 'brush', purpose: 'office' } },
+  { id: 'm172-hotel-tile-wine-inkpaper-3', name: 'Khách sạn · giấy dó · mực son (viền gạch bông)', spec: { material: 'felt', layout: 'tile', palette: 'inkpaper', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm172-pattern-sage-13-noir-15-candy-4', name: 'Quán ăn · Kẹo hồng', spec: { material: 'coir', layout: 'pattern', palette: 'candy', font: 'montserrat', purpose: 'restaurant' } },
+  { id: 'm172-hotel-cute-mustard-cream-5', name: 'Khách sạn · kem nâu (viền mây chấm bi)', spec: { material: 'rubber', layout: 'cute', palette: 'cream', font: 'baloo', purpose: 'hotel', rubberBase: 'black', rubberInk: 'white' } },
+  { id: 'm172-restaurant-tile-coral-navy-8-mustard-4-moss-6', name: 'Nhà hàng · gạch bông xanh rêu', spec: { material: 'felt', layout: 'tile', palette: 'moss', font: 'playfair', purpose: 'restaurant' } },
+  { id: 'm172-restaurant-enso-sage-retro70-9-moss-7', name: 'Nhà hàng · xanh rêu', spec: { material: 'felt', layout: 'enso', palette: 'moss', font: 'brush', purpose: 'restaurant' } },
+  { id: 'm172-home-tileblue-6-teal-8', name: 'Nhà riêng · Xanh ngọc', spec: { material: 'felt', layout: 'home', palette: 'teal', font: 'playfair', purpose: 'home' } },
+  { id: 'm172-home-pattern-ocean-retro70-9', name: 'Nhà riêng · retro 70s', spec: { material: 'felt', layout: 'pattern', palette: 'retro70', font: 'playfair', purpose: 'home' } },
+  { id: 'm172-spa-pattern-sage-grey-10', name: 'Spa · salon · xám than', spec: { material: 'coir', layout: 'pattern', palette: 'grey', font: 'montserrat', purpose: 'spa' } },
+  { id: 'm172-classic-blush-2-candy-11', name: 'Xơ dừa · Kẹo hồng', spec: { material: 'coir', layout: 'classic', palette: 'candy', font: 'oswald', purpose: 'shop', coirInk: 'black' } },
+  { id: 'm172-hotel-classic-candy-10-grey-12', name: 'Khách sạn · xám than', spec: { material: 'felt', layout: 'classic', palette: 'grey', font: 'playfair', purpose: 'hotel' } },
+  { id: 'm172-office-cute-candy-noir-13', name: 'Văn phòng · đen ánh vàng', spec: { material: 'rubber', layout: 'cute', palette: 'noir', font: 'baloo', purpose: 'office', rubberBase: 'black', rubberInk: 'yellow' } },
+  { id: 'm172-cute-mustard-14-inkpaper-7-ocean-14', name: 'Tiệm nhỏ · Biển sâu', spec: { material: 'felt', layout: 'cute', palette: 'ocean', font: 'baloo', purpose: 'shop' } },
+  { id: 'm172-shop-classic-coral-noir-5-ocean-15', name: 'Cửa hàng · biển sâu', spec: { material: 'felt', layout: 'classic', palette: 'ocean', font: 'montserrat', purpose: 'shop' } },
+  { id: 'm172-spa-pattern-sage-retro70-16', name: 'Spa · salon · retro 70s', spec: { material: 'coir', layout: 'pattern', palette: 'retro70', font: 'montserrat', purpose: 'spa' } },
+  { 'id':'m194-shop-stripe-ocean-pegreyoswaldshop','name':'Cửa hàng · xám cam','spec':{'material':'felt','layout':'stripe','palette':'grey','font':'oswald','purpose':'shop'} },
+  { 'id':'m194-hotel-cute-mustard-etro70baloohotel','name':'Khách sạn · retro 70s','spec':{'material':'rubber','layout':'cute','palette':'retro70','font':'baloo','purpose':'hotel'} },
+  { 'id':'m194-office-stripe-ipewinebvpoffice','name':'Văn phòng · đỏ đô','spec':{'material':'felt','layout':'stripe','palette':'wine','font':'bvp','purpose':'office'} },
+  { 'id':'m194-spa-home-emossplayfairspa','name':'Spa · xanh rêu','spec':{'material':'felt','layout':'home','palette':'moss','font':'playfair','purpose':'spa'} },
+  { 'id':'m194-st-cute-shop-utegreybalooshop','name':'Tiệm nhỏ · xám cam','spec':{'material':'felt','layout':'cute','palette':'grey','font':'baloo','purpose':'shop'} },
+  { 'id':'m194-restaurant-tile-coral-ayfairrestaurant','name':'Nhà hàng · retro 70s','spec':{'material':'felt','layout':'tile','palette':'retro70','font':'playfair','purpose':'restaurant'} },
+  { 'id':'m194-enso-retro70-1-coralbrushoffice','name':'Văn phòng · san hô','spec':{'material':'coir','layout':'enso','palette':'coral','font':'brush','purpose':'office'} },
+  { 'id':'m194-hotel-cute-mustard-cream-5-ohotelblackwhite','name':'Khách sạn · retro 70s','spec':{'material':'rubber','layout':'cute','palette':'retro70','font':'baloo','purpose':'hotel','rubberBase':'black','rubberInk':'white'} },
+  { 'id':'m194-hotel-classic-lueplayfairhotel','name':'Khách sạn · gạch bông lam','spec':{'material':'felt','layout':'classic','palette':'tileblue','font':'playfair','purpose':'hotel'} },
+  { 'id':'m194-shop-home-wine-13-tardplayfairshop','name':'Shop · mù tạt','spec':{'material':'felt','layout':'home','palette':'mustard','font':'playfair','purpose':'shop'} },
+  { 'id':'m194-office-cute-candy-oceanbaloooffice','name':'Văn phòng · biển sâu','spec':{'material':'rubber','layout':'cute','palette':'ocean','font':'baloo','purpose':'office'} },
+  { 'id':'m194-spa-pattern-sage-ocean-12-ralmontserratspa','name':'Spa · san hô','spec':{'material':'coir','layout':'pattern','palette':'coral','font':'montserrat','purpose':'spa'} },
+  { 'id':'m194-cute-mustard-4-noir-11-cutemossbaloospa','name':'Spa · xanh rêu','spec':{'material':'felt','layout':'cute','palette':'moss','font':'baloo','purpose':'spa'} },
+  { 'id':'m194-hotel-cute-blush-11-eoceanbaloohotel','name':'Homestay · biển sâu','spec':{'material':'rubber','layout':'cute','palette':'ocean','font':'baloo','purpose':'hotel'} },
+  { 'id':'m194-shop-retro-mustard-ronoirbungeeshop','name':'Cửa hàng · đen ánh vàng','spec':{'material':'felt','layout':'retro','palette':'noir','font':'bungee','purpose':'shop'} },
+  { 'id':'m194-office-enso-noir-12-paperbrushoffice','name':'Văn phòng · giấy dó · mực son','spec':{'material':'coir','layout':'enso','palette':'inkpaper','font':'brush','purpose':'office'} },
+  { 'id':'m194-office-notice-ocean-ayfairofficewine','name':'Văn phòng · kẹo hồng','spec':{'material':'coir','layout':'notice','palette':'candy','font':'playfair','purpose':'office','coirInk':'wine'} },
+  { 'id':'m194-office-tile-sage-ssplayfairoffice','name':'Văn phòng · xanh rêu','spec':{'material':'coir','layout':'tile','palette':'moss','font':'playfair','purpose':'office'} },
+  { 'id':'m194-shop-classic-coral-noir-5-ocea-ssmontserratshop','name':'Cửa hàng · xanh rêu','spec':{'material':'felt','layout':'classic','palette':'moss','font':'montserrat','purpose':'shop'} },
+  { 'id':'m194-coir-pattern-ratshopbrownleaf','name':'Xơ dừa · san hô','spec':{'material':'coir','layout':'pattern','palette':'coral','font':'montserrat','purpose':'shop','coirInk':'brown','pattern':'leaf'} },
+  { 'id':'m194-shop-logo-rdmontserratshop','name':'Cửa hàng · mù tạt','spec':{'material':'felt','layout':'logo','palette':'mustard','font':'montserrat','purpose':'shop'} },
+  { 'id':'m194-st-cute-spa-eretro70baloospa','name':'Spa · retro 70s','spec':{'material':'felt','layout':'cute','palette':'retro70','font':'baloo','purpose':'spa'} },
+  { 'id':'m194-hotel-stripe-noir-1-reyplayfairhotel','name':'Resort · xám cam','spec':{'material':'felt','layout':'stripe','palette':'grey','font':'playfair','purpose':'hotel'} },
+  { 'id':'m194-shop-logo-almontserratshop','name':'Cửa hàng · xanh ngọc','spec':{'material':'felt','layout':'logo','palette':'teal','font':'montserrat','purpose':'shop'} },
 ];
 export const defaultDmSpec = (): DmSpec => ({
   size: '60x90', wCm: 80, hCm: 50, material: 'felt', layout: 'classic', palette: 'noir', font: 'playfair', purpose: 'shop',
@@ -497,6 +683,56 @@ function Content({ spec, data, logo, logoMask, mode, pW, pH }: {
           { text: D.tagline || '', family: BODY, weight: 600, maxS: minS * 1.4, minS, fill: c.ink, role: 'tagline', ls: 0.1 },
           { text: D.note || '', family: BODY, weight: 600, maxS: minS * 1.25, minS, fill: c.accent, role: 'note' },
         ]} gapK={0.42} />
+      </>
+    );
+  } else if (spec.layout === 'enso' || spec.layout === 'tile' || spec.layout === 'retro' || spec.layout === 'cute') {
+    const L = spec.layout;
+    const c2 = c.one ? c.accent : '#F2B33D', c3 = c.one ? c.ink : '#2E8C83';
+    const deco: ReactNode[] = [];
+    let box = { x: pad, y: pad, w: iW, h: iH };
+    const lines: LineIn[] = [
+      { text: D.welcome || '', family: BODY, weight: 800, maxS: big * 0.26, fill: c.accent, role: 'welcome', ls: 0.14, upper: true },
+      { text: D.brand || '', family: f.family, weight: f.weight, maxS: big * 0.62, fill: c.ink, role: 'brand', wrap: true },
+      small('tagline'),
+      { text: info || D.note || '', family: BODY, weight: 600, maxS: minS * 1.3, minS, fill: c.ink, role: 'info' },
+    ];
+    let align: 'start' | undefined;
+    if (L === 'enso') {
+      const D2 = Math.min(iH * 0.86, iW * 0.36), R = D2 * 0.44, cx = pad + D2 / 2, cy = pH / 2, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+      const Pt = (a: number) => `${f1(cx + R * Math.cos(a))} ${f1(cy + R * Math.sin(a))}`;
+      deco.push(<path key="en" d={`M${Pt(a0)}A${f1(R)} ${f1(R)} 0 1 1 ${Pt(a1)}`} fill="none" stroke={c.ink} strokeWidth={f1(R * 0.13)} strokeLinecap="round" data-role="deco" />);
+      deco.push(<g key="em">{emblem(cx, cy, R * 1.05)}</g>);
+      deco.push(<rect key="seal" x={f1(cx + R * 0.6)} y={f1(cy + R * 0.55)} width={f1(R * 0.3)} height={f1(R * 0.3)} rx={f1(R * 0.04)} fill={c.accent} data-role="deco" />);
+      const tx = pad + D2 + pad * 0.6;
+      box = { x: tx, y: pad, w: pW - tx - pad, h: iH }; align = 'start';
+      lines[0] = { ...lines[0], fill: c.accent };
+    } else if (L === 'tile') {
+      const t = Math.min(pH * 0.13, pW / 9), n = Math.ceil(pW / t);
+      for (const yy of [0, pH - t]) for (let i = 0; i < n; i++) {
+        const x = i * t, mx = x + t / 2, my = yy + t / 2, r = t * 0.38;
+        deco.push(<g key={`t${yy}-${i}`} data-role="deco"><path fillRule="evenodd" d={`M${f1(x)} ${f1(yy)}h${f1(t + 0.5)}v${f1(t)}h${f1(-(t + 0.5))}Z M${f1(mx)} ${f1(my - r)}L${f1(mx + r)} ${f1(my)}L${f1(mx)} ${f1(my + r)}L${f1(mx - r)} ${f1(my)}Z`} fill={c.ink} /><circle cx={f1(mx)} cy={f1(my)} r={f1(t * 0.12)} fill={c.accent} /></g>);
+      }
+      box = { x: pad, y: t + pad * 0.5, w: iW, h: pH - t * 2 - pad };
+    } else if (L === 'retro') {
+      const sh = pH * 0.045;
+      [c.accent, c2, c3].forEach((col, i) => deco.push(<rect key={`r${i}`} x={0} y={f1(pH - pad * 0.6 - (3 - i) * sh * 1.35)} width={pW} height={f1(sh)} fill={col} data-role="deco" />));
+      const R = Math.min(pH * 0.3, pW * 0.14), sx = pW - pad - R, base = pH - pad * 0.6 - 3 * sh * 1.35 - sh * 0.3;
+      [c.accent, c2, c3].forEach((col, i) => { const r = R * (1 - i * 0.3); deco.push(<path key={`a${i}`} d={`M${f1(sx - r)} ${f1(base)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(sx + r)} ${f1(base)}Z`} fill={col} data-role="deco" />); });
+      box = { x: pad, y: pad, w: iW - R * 2 - pad * 0.5, h: base - pad * 1.3 }; align = 'start';
+    } else {
+      const g = Math.min(pW, pH) * 0.11;
+      for (let yy = g / 2, j = 0; yy < pH; yy += g, j++) for (let x = j % 2 ? g : g / 2; x < pW; x += g) deco.push(<circle key={`d${j}-${Math.round(x)}`} cx={f1(x)} cy={f1(yy)} r={f1(g * 0.1)} fill={c.one ? c.ink : c.soft} data-role="deco" />);
+      const sr = pH * 0.06, n = Math.ceil(pW / (2 * sr)), yb = pH - sr * 1.4;
+      let d2 = `M0 ${f1(pH + 10)}L0 ${f1(yb)}`;
+      for (let i = 0; i < n; i++) d2 += `A${f1(sr)} ${f1(sr)} 0 0 1 ${f1((i + 1) * 2 * sr)} ${f1(yb)}`;
+      d2 += `L${f1(pW + 10)} ${f1(pH + 10)}Z`;
+      deco.push(<path key="sc" d={d2} fill={c.accent} data-role="deco" />);
+      box = { x: pad, y: pad, w: iW, h: yb - sr - pad * 1.2 };
+    }
+    body = (
+      <>
+        {deco}
+        <Stack x={box.x} y={box.y} w={box.w} h={box.h} align={align} lines={lines} gapK={0.48} />
       </>
     );
   } else { // notice

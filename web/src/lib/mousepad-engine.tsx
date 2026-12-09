@@ -32,10 +32,11 @@ export const MP_FONTS: MPFont[] = [
   { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
   { id: 'dancing', name: 'Dancing Script', family: 'Dancing Script', weight: 700 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
 ];
 export const mpFont = (id: string) => MP_FONTS.find((f) => f.id === id) || MP_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const MP_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Baloo+2:wght@600;800&family=Oswald:wght@700&family=Bungee&family=Dancing+Script:wght@700&family=Playfair+Display:wght@800&display=swap');`;
+export const MP_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Baloo+2:wght@600;800&family=Oswald:wght@700&family=Bungee&family=Dancing+Script:wght@700&family=Playfair+Display:wght@800&family=Mansalva&display=swap');`;
 
 export function useMPFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -113,6 +114,11 @@ export const MP_PALETTES: MPPalette[] = [
   { id: 'photoshop', name: 'Xanh Photoshop', bg: '#001E36', bg2: '#0A2C4A', ink: '#E8F4FF', sub: '#8DB3D6', accent: '#31A8FF', accent2: '#7FD0FF' },
   { id: 'pink', name: 'Hồng pastel', bg: '#FCE7EE', bg2: '#F8D3E0', ink: '#5B2A3C', sub: '#9A5E74', accent: '#EC6F9A', accent2: '#8FD3C8' },
   { id: 'mint', name: 'Bạc hà', bg: '#E3F6EF', bg2: '#C9EDDF', ink: '#1F4B43', sub: '#4F7F74', accent: '#F28C8C', accent2: '#F6C76B' },
+  { id: 'inkpaper', name: 'Giấy dó · mực tàu', bg: '#F3EBDA', bg2: '#E6D9BF', ink: '#1E1A17', sub: '#6B5E50', accent: '#A8262B', accent2: '#1E1A17' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F7F2E6', bg2: '#E9E0CB', ink: '#1F4E79', sub: '#4F6B88', accent: '#D9A441', accent2: '#1F4E79' },
+  { id: 'tilered', name: 'Gạch bông đỏ', bg: '#FBF3E6', bg2: '#F0E2CC', ink: '#A8322B', sub: '#7A4B3F', accent: '#1F6F6A', accent2: '#A8322B' },
+  { id: 'retro', name: 'Retro cam', bg: '#FFF3DE', bg2: '#F8E2BE', ink: '#3B2A1E', sub: '#7A5A40', accent: '#E8603C', accent2: '#2E8C83' },
+  { id: 'retroteal', name: 'Retro xanh ngọc', bg: '#EAF4EF', bg2: '#D3E9DF', ink: '#1F3B36', sub: '#4F6E66', accent: '#2E8C83', accent2: '#E8603C' },
   { id: 'lavender', name: 'Tím lavender', bg: '#EDE7FA', bg2: '#DCD2F4', ink: '#3A2C63', sub: '#6F61A0', accent: '#F59FC1', accent2: '#8BD3E6' },
 ];
 export const mpPalette = (id: string) => MP_PALETTES.find((p) => p.id === id) || MP_PALETTES[0];
@@ -163,7 +169,7 @@ export const MP_SETS: { id: MPSet; name: string; title: string; items: [string, 
 export const mpSet = (id: string) => MP_SETS.find((s) => s.id === id) || MP_SETS[0];
 
 // ---------- bố cục + mẫu ----------
-export type MPLayout = 'photo' | 'polaroid' | 'logo' | 'gaming' | 'calendar' | 'shortcuts' | 'pastel' | 'quote';
+export type MPLayout = 'photo' | 'polaroid' | 'logo' | 'gaming' | 'calendar' | 'shortcuts' | 'pastel' | 'quote' | 'brush' | 'tile' | 'retro';
 export const MP_LAYOUTS: { id: MPLayout; name: string; photo?: boolean; noRound?: boolean }[] = [
   { id: 'photo', name: 'Ảnh tràn', photo: true },
   { id: 'polaroid', name: 'Polaroid', photo: true },
@@ -173,6 +179,16 @@ export const MP_LAYOUTS: { id: MPLayout; name: string; photo?: boolean; noRound?
   { id: 'shortcuts', name: 'Phím tắt', noRound: true },
   { id: 'pastel', name: 'Pastel dễ thương' },
   { id: 'quote', name: 'Câu nói' },
+  { id: 'brush', name: 'Thư pháp', noRound: true },
+  { id: 'tile', name: 'Gạch bông', noRound: true },
+  { id: 'retro', name: 'Retro 70s', noRound: true },
+];
+export const MP_STYLES: { id: string; name: string; layouts: MPLayout[] }[] = [
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['pastel', 'polaroid'] },
+  { id: 'modern', name: 'Hiện đại', layouts: ['photo', 'logo', 'gaming', 'calendar', 'shortcuts', 'quote'] },
 ];
 export const mpLayout = (id: string) => MP_LAYOUTS.find((l) => l.id === id) || MP_LAYOUTS[0];
 export const sizeOk = (layout: string, size: string) => !(mpLayout(layout).noRound && mpSize(size).round);
@@ -208,7 +224,26 @@ export const MP_TEMPLATES: MPTemplate[] = [
   { id: 'sc-macos', name: 'Phím tắt macOS', spec: { layout: 'shortcuts', palette: 'white', font: 'bvp', size: '80x30', set: 'macos', stitch: 'black' } },
   { id: 'pastel-pink', name: 'Pastel hồng', spec: { layout: 'pastel', palette: 'pink', font: 'baloo', size: '24x20' } },
   { id: 'quote-cream', name: 'Câu nói · kem', spec: { layout: 'quote', palette: 'cream', font: 'playfair', size: '24x20' } },
+  { id: 'brush-ink', name: 'Thư pháp · mực tàu', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush', size: '24x20' } },
+  { id: 'brush-desk', name: 'Thư pháp · desk mat', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush', size: '80x30', stitch: 'black' } },
+  { id: 'tile-blue', name: 'Gạch bông lam', spec: { layout: 'tile', palette: 'tile', font: 'playfair', size: '24x20' } },
+  { id: 'tile-red-desk', name: 'Gạch bông đỏ · desk mat', spec: { layout: 'tile', palette: 'tilered', font: 'playfair', size: '90x40', stitch: 'black' } },
+  { id: 'retro-orange', name: 'Retro 70s · cam', spec: { layout: 'retro', palette: 'retro', font: 'bungee', size: '24x20' } },
+  { id: 'retro-teal-desk', name: 'Retro 70s · desk mat xanh', spec: { layout: 'retro', palette: 'retroteal', font: 'bungee', size: '80x30', stitch: 'black' } },
+  { id: 'pastel-cream', name: 'Dễ thương · kem', spec: { layout: 'pastel', palette: 'cream', font: 'baloo', size: '24x20' } },
+  { id: 'pastel-pink-desk', name: 'Dễ thương · desk mat hồng', spec: { layout: 'pastel', palette: 'pink', font: 'baloo', size: '80x30', stitch: 'white' } },
   { id: 'quote-navy-desk', name: 'Câu nói · desk mat navy', spec: { layout: 'quote', palette: 'navy', font: 'montserrat', size: '80x30', stitch: 'accent' } },
+  { id: 'brush-cream', name: 'Thư pháp · kem', spec: { layout: 'brush', palette: 'cream', font: 'brush', size: '24x20' } },
+  { id: 'tile-navy-desk', name: 'Gạch bông · desk mat navy', spec: { layout: 'tile', palette: 'navy', font: 'playfair', size: '80x30', stitch: 'accent' } },
+  { id: 'retro-cream', name: 'Retro 70s · kem', spec: { layout: 'retro', palette: 'cream', font: 'bungee', size: '24x20' } },
+  { id: 'brush-navy', name: 'Thư pháp · navy', spec: { layout: 'brush', palette: 'navy', font: 'brush', size: '24x20' } },
+  { id: 'tile-cream-desk', name: 'Gạch bông · desk mat kem', spec: { layout: 'tile', palette: 'cream', font: 'playfair', size: '90x40', stitch: 'accent' } },
+  { id: 'retro-navy', name: 'Retro 70s · navy', spec: { layout: 'retro', palette: 'navy', font: 'bungee', size: '24x20' } },
+  { id: 'quote-lav', name: 'Câu nói · tím lavender', spec: { layout: 'quote', palette: 'lavender', font: 'baloo', size: '24x20' } },
+  { id: 'brush-black', name: 'Thư pháp · đen', spec: { layout: 'brush', palette: 'black', font: 'brush', size: '24x20' } },
+  { id: 'tile-mint-desk', name: 'Gạch bông · bạc hà (lót bàn)', spec: { layout: 'tile', palette: 'mint', font: 'playfair', size: '80x30', stitch: 'accent' } },
+  { id: 'retro-pink', name: 'Retro 70s · hồng', spec: { layout: 'retro', palette: 'pink', font: 'bungee', size: '24x20' } },
+  { id: 'retro-lavender-desk', name: 'Retro 70s · oải hương (lót bàn)', spec: { layout: 'retro', palette: 'lavender', font: 'bungee', size: '80x30', stitch: 'black' } },
 ];
 
 export type MPData = Record<string, string>;
@@ -219,8 +254,8 @@ export const MP_FIELDS: MPField[] = [
   { key: 'brand', label: 'Tên công ty / thương hiệu', layouts: ['logo', 'calendar', 'shortcuts'] },
   { key: 'slogan', label: 'Slogan / lời chúc', layouts: ['logo', 'calendar'] },
   { key: 'contact', label: 'Website · hotline', layouts: ['logo', 'calendar'] },
-  { key: 'quote', label: 'Câu nói', multiline: true, layouts: ['quote'] },
-  { key: 'author', label: 'Tác giả', layouts: ['quote'] },
+  { key: 'quote', label: 'Câu nói', multiline: true, layouts: ['quote', 'brush', 'tile', 'retro'] },
+  { key: 'author', label: 'Tác giả', layouts: ['quote', 'brush', 'tile', 'retro'] },
 ];
 export const MP_SAMPLES: Record<MPLayout, MPData> = {
   photo: { title: 'Gia đình nhỏ', sub: 'Đà Lạt · mùa hoa 2026' },
@@ -230,6 +265,9 @@ export const MP_SAMPLES: Record<MPLayout, MPData> = {
   calendar: { brand: 'AN KHANG', slogan: 'Chúc mừng năm mới 2027', contact: 'ankhang.vn · 1900 6868' },
   shortcuts: { brand: 'Gia Khánh Academy' },
   pastel: { title: 'Hôm nay thật vui', sub: 'Học chăm, chơi khoẻ nha!' },
+  brush: { quote: 'Tâm an thì việc thành', author: 'Châm ngôn' },
+  tile: { quote: 'Nhà là nơi để thương, để về', author: 'Thu Hà' },
+  retro: { quote: 'Cứ vui đi, việc gì rồi cũng xong!', author: 'Quốc Bảo' },
   quote: { quote: 'Làm việc chăm chỉ trong im lặng, để thành công lên tiếng.', author: 'Khuyết danh' },
 };
 export const defaultMPData = (): MPData => Object.assign({}, ...Object.values(MP_SAMPLES).reverse());
@@ -686,6 +724,57 @@ export function MousepadSvg({ spec, data, photo, logo, mode = 'face', cut = fals
         <Cat x={catX} y={catY} s={catS} p={p} />
         {bt.lines.map((ln, i) => <T key={i} x={tx} y={y0 + i * bt.size * 1.08 + bt.size * 0.35} s={bt.size} fam={f.family} wt={f.weight} fill={p.ink} anchor={anchor}>{ln}</T>)}
         {sub && <T x={tx} y={sy + bt.size * 0.35} s={ss} fam="Baloo 2" wt={600} fill={p.sub} anchor={anchor}>{sub}</T>}
+      </>
+    );
+  } else if (L === 'brush' || L === 'tile' || L === 'retro') {
+    const q = data.quote || '', au = data.author || '';
+    const band = L === 'tile' ? H * (desk ? 0.16 : 0.13) : 0;
+    const yT = L === 'tile' ? band + H * 0.06 : L === 'retro' ? s + H * 0.05 : s + H * 0.06;
+    const yB = L === 'tile' ? H - band - H * 0.06 : L === 'retro' ? H * (desk ? 0.7 : 0.72) : H - s - H * 0.08;
+    const qx = desk && L === 'brush' ? W * 0.56 : cx;
+    const qw = desk ? W * (L === 'brush' ? 0.5 : 0.62) : W - s * 2 - W * 0.12;
+    const bt = wrapFit(q, f.family, f.weight, qw, (yB - yT) * 0.72, L === 'brush' ? (desk ? H * 0.15 : H * 0.13) : desk ? H * 0.12 : H * 0.09, 4, 1.25);
+    const lh = bt.size * 1.25;
+    const tot = (bt.lines.length - 1) * lh + (au ? bt.size * 1.5 : 0);
+    const y0 = (yT + yB) / 2 - tot / 2 + bt.size * 0.3;
+    const yEnd = y0 + (bt.lines.length - 1) * lh;
+    const ay = yEnd + bt.size * 1.5;
+    const as = fit(au ? `— ${au}` : '', BODY, 600, qw, Math.max(bt.size * 0.42, desk ? 9 : 6), 0.08);
+    const deco: ReactNode[] = [];
+    if (L === 'brush') {
+      const ex = desk ? W * 0.17 : cx, ey = desk ? H * 0.5 : H * 0.47, er = desk ? H * 0.3 : Math.min(W, H) * 0.36, C = 2 * Math.PI * er;
+      deco.push(<circle key="en" cx={ex} cy={ey} r={er} fill="none" stroke={desk ? p.ink : p.accent} strokeOpacity={desk ? 1 : 0.35} strokeWidth={er * 0.13} strokeLinecap="round" strokeDasharray={`${f2(C * 0.84)} ${f2(C)}`} transform={`rotate(-58 ${f2(ex)} ${f2(ey)})`} />);
+      if (desk) deco.push(<path key="mt" d={`M${f2(ex - er * 0.62)} ${f2(ey + er * 0.42)} L${f2(ex - er * 0.2)} ${f2(ey - er * 0.3)} L${f2(ex + er * 0.05)} ${f2(ey + er * 0.05)} L${f2(ex + er * 0.25)} ${f2(ey - er * 0.15)} L${f2(ex + er * 0.62)} ${f2(ey + er * 0.42)} Z`} fill={p.sub} opacity={0.55} />);
+      const sz = desk ? H * 0.11 : H * 0.09, sx = W - s - sz - W * 0.02, sy = H - s - sz - H * 0.02;
+      deco.push(<g key="seal"><rect x={sx} y={sy} width={sz} height={sz} rx={sz * 0.08} fill={p.accent} />
+        <rect x={sx + sz * 0.12} y={sy + sz * 0.12} width={sz * 0.76} height={sz * 0.76} fill="none" stroke="#FFFFFF" strokeWidth={sz * 0.05} />
+        <path d={`M${f2(sx + sz * 0.28)} ${f2(sy + sz * 0.38)}H${f2(sx + sz * 0.72)}M${f2(sx + sz * 0.5)} ${f2(sy + sz * 0.24)}V${f2(sy + sz * 0.76)}M${f2(sx + sz * 0.28)} ${f2(sy + sz * 0.64)}H${f2(sx + sz * 0.72)}`} stroke="#FFFFFF" strokeWidth={sz * 0.07} /></g>);
+    } else if (L === 'tile') {
+      const c = band + MP_BLEED;
+      const n = Math.ceil((W + MP_BLEED * 2) / c) + 1;
+      for (const top of [true, false]) for (let i = 0; i < n; i++) {
+        const x = -MP_BLEED + i * c, y = top ? -MP_BLEED : H - band;
+        deco.push(<g key={`t${top ? 1 : 0}${i}`}><rect x={f2(x)} y={f2(y)} width={f2(c)} height={f2(c)} fill={p.ink} />
+          {[[0, 0], [c, 0], [0, c], [c, c]].map(([dx, dy], j) => <circle key={j} cx={f2(x + dx)} cy={f2(y + dy)} r={f2(c * 0.3)} fill={p.bg} />)}
+          <path d={`M${f2(x + c / 2)} ${f2(y + c * 0.2)}L${f2(x + c * 0.8)} ${f2(y + c / 2)}L${f2(x + c / 2)} ${f2(y + c * 0.8)}L${f2(x + c * 0.2)} ${f2(y + c / 2)}Z`} fill={p.accent} /></g>);
+      }
+      deco.push(<rect key="l1" x={-MP_BLEED} y={band + H * 0.012} width={W + MP_BLEED * 2} height={H * 0.006} fill={p.ink} />);
+      deco.push(<rect key="l2" x={-MP_BLEED} y={H - band - H * 0.018} width={W + MP_BLEED * 2} height={H * 0.006} fill={p.ink} />);
+    } else {
+      const sh = H * 0.045, by = H * (desk ? 0.8 : 0.82);
+      [p.accent, '#F2B33D', p.accent2].forEach((cl, i) => deco.push(<rect key={`st${i}`} x={-MP_BLEED} y={f2(by + i * sh * 1.25)} width={W + MP_BLEED * 2} height={f2(sh)} fill={cl} />));
+      const R = desk ? H * 0.2 : H * 0.13, rx = W - s - R - W * 0.04;
+      [p.accent, '#F2B33D', p.accent2].forEach((cl, i) => { const r = R - i * R * 0.26; deco.push(<path key={`rb${i}`} d={`M${f2(rx - r)} ${f2(by)}A${f2(r)} ${f2(r)} 0 0 1 ${f2(rx + r)} ${f2(by)}Z`} fill={cl} />); });
+      deco.push(<path key="rbc" d={`M${f2(rx - R * 0.22)} ${f2(by)}A${f2(R * 0.22)} ${f2(R * 0.22)} 0 0 1 ${f2(rx + R * 0.22)} ${f2(by)}Z`} fill={p.bg} />);
+      if (!desk) deco.push(...[0, 1, 2].map((i) => <rect key={`tp${i}`} x={-MP_BLEED} y={f2(-MP_BLEED + i * sh * 0.7)} width={W + MP_BLEED * 2} height={f2(sh * 0.45)} fill={[p.accent, '#F2B33D', p.accent2][i]} />));
+    }
+    body = (
+      <>
+        {bg}
+        {deco}
+        {bt.lines.map((ln, i) => <T key={i} x={qx} y={y0 + i * lh} s={bt.size} fam={f.family} wt={f.weight} fill={p.ink}>{ln}</T>)}
+        {au && <line x1={qx - qw * 0.06} y1={yEnd + bt.size * 0.6} x2={qx + qw * 0.06} y2={yEnd + bt.size * 0.6} stroke={p.accent} strokeWidth={desk ? 1.2 : 0.6} />}
+        {au && <T x={qx} y={ay} s={as} fam={BODY} wt={600} fill={p.sub} ls={0.08}>{`— ${au}`}</T>}
       </>
     );
   } else { // quote

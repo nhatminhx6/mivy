@@ -36,6 +36,10 @@ export const TS_COLORS: TSColor[] = [
   { id: 'xam', name: 'Xám melange', color: '#B3B6BA', melange: true },
   { id: 'duong', name: 'Xanh dương', color: '#2B5BA8', dark: true },
   { id: 'kem', name: 'Kem', color: '#EFE6D2' },
+  { id: 'reu', name: 'Xanh rêu', color: '#4B5A3A', dark: true },
+  { id: 'hong', name: 'Hồng phấn', color: '#F2C6CF' },
+  { id: 'cam', name: 'Cam đất', color: '#C8642F', dark: true },
+  { id: 'nau', name: 'Nâu cà phê', color: '#4A3326', dark: true },
 ];
 export const tsColor = (id: string) => TS_COLORS.find((c) => c.id === id) || TS_COLORS[0];
 
@@ -50,6 +54,9 @@ export const TS_INKS: TSInks[] = [
   { id: 'teal', name: 'Ngọc cam', c: ['#0F7B73', '#F28C28', '#1C1C1C', '#F2C434'] },
   { id: 'royal', name: 'Xanh dương vàng', c: ['#2B5BA8', '#F2B62E', '#D7263D', '#1C1C1C'] },
   { id: 'berry', name: 'Nâu hồng', c: ['#5A2E28', '#E07A8F', '#5F9E8F', '#E9A23B'] },
+  { id: 'sumi', name: 'Mực tàu son', c: ['#1E1A17', '#A8262B', '#6B6259', '#C8A24A'] },
+  { id: 'retro70', name: 'Retro 70s', c: ['#3A2418', '#E8603C', '#F2B33D', '#2E8C83'] },
+  { id: 'candy', name: 'Kẹo hồng', c: ['#5B2340', '#E2557A', '#F29E1F', '#7FC8B8'] },
 ];
 export const tsInks = (id: string) => TS_INKS.find((i) => i.id === id) || TS_INKS[0];
 
@@ -61,11 +68,12 @@ export const TS_FONTS: TSFont[] = [
   { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
 ];
 export const tsFont = (id: string) => TS_FONTS.find((f) => f.id === id) || TS_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT: TS = { fam: 'Dancing Script', wt: 700 };
-export const TS_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Bungee&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&display=swap');`;
+export const TS_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Bungee&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&family=Mansalva&display=swap');`;
 
 export function useTSFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -159,7 +167,28 @@ export const TS_LAYOUTS: LayoutDef[] = [
     fields: [F('brand', 'Tên công ty'), F('small', 'Dòng nhỏ dưới logo', 'EST. 2015')],
     sample: { brand: 'Thu Hà Clinic', small: 'EST. 2015' },
   },
+  {
+    id: 'enso', name: 'Thư pháp (vòng ensō)', positions: ['front', 'back'],
+    fields: [F('brand', 'Tên quán / nhóm'), F('slogan', 'Câu chữ'), F('small', 'Dòng nhỏ')],
+    sample: { brand: 'Trà Quán An Nhiên', slogan: 'Tĩnh tâm · Thưởng trà', small: 'EST. 2027' },
+  },
+  {
+    id: 'tile', name: 'Gạch bông', positions: ['front', 'back'],
+    fields: [F('brand', 'Tên quán / nhóm'), F('slogan', 'Slogan'), F('small', 'Dòng nhỏ')],
+    sample: { brand: 'Cà Phê Gạch Bông', slogan: 'Sài Gòn xưa', small: 'SINCE 2019' },
+  },
+  {
+    id: 'retro', name: 'Retro 70s', positions: ['front', 'back'],
+    fields: [F('brand', 'Tên quán / nhóm'), F('slogan', 'Slogan'), F('small', 'Dòng nhỏ')],
+    sample: { brand: 'Quốc Bảo Garage', slogan: 'Keep it groovy', small: 'SÀI GÒN · 1979' },
+  },
+  {
+    id: 'cute', name: 'Dễ thương', positions: ['front', 'back'],
+    fields: [F('brand', 'Tên tiệm / nhóm'), F('slogan', 'Lời nhắn'), F('small', 'Dòng nhỏ')],
+    sample: { brand: 'Tiệm Bánh Thu Hà', slogan: 'Ngọt ngào mỗi ngày', small: 'BÁNH · TRÀ · YÊU THƯƠNG' },
+  },
 ];
+export const TS_STYLES = [{ id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' }];
 export const tsLayout = (id: string) => TS_LAYOUTS.find((l) => l.id === id) || TS_LAYOUTS[0];
 export const defaultTSData = (layout = 'company'): TSData => ({ name: 'Quốc Bảo', num: '10', ...(tsLayout(layout).sample) });
 /** vị trí in đang dùng (tay áo tuỳ chọn) */
@@ -197,6 +226,148 @@ export const TS_TEMPLATES: TSTemplate[] = [
   T('family-cream', 'Gia đình · kem', 'tee', 'family', 'kem', 'teal', 'baloo', 4, 'dtf'),
   T('minimal-black', 'Tối giản · đen', 'tee', 'minimal', 'den', 'white', 'playfair', 1),
   T('minimal-cream', 'Tối giản · kem', 'tee', 'minimal', 'kem', 'black', 'bvp', 1),
+  T('st-enso-trang', 'Thư pháp · trắng', 'tee', 'enso', 'trang', 'sumi', 'brush', 2),
+  T('st-enso-den', 'Thư pháp · đen', 'tee', 'enso', 'den', 'cream', 'brush', 2),
+  T('st-tile-kem', 'Gạch bông · kem', 'tee', 'tile', 'kem', 'navygold', 'playfair', 2),
+  T('st-tile-navy', 'Gạch bông · navy', 'tee', 'tile', 'navy', 'cream', 'playfair', 2),
+  T('st-retro-kem', 'Retro 70s · kem', 'tee', 'retro', 'kem', 'retro70', 'bungee', 3),
+  T('st-retro-den', 'Retro 70s · đen', 'tee', 'retro', 'den', 'cream', 'bungee', 3),
+  T('st-cute-trang', 'Dễ thương · trắng', 'tee', 'cute', 'trang', 'candy', 'baloo', 2),
+  T('st-cute-vang', 'Dễ thương · vàng', 'tee', 'cute', 'vang', 'berry', 'baloo', 2),
+  T('st-enso-kem', 'Thư pháp · kem', 'tee', 'enso', 'kem', 'sumi', 'brush', 1),
+  T('st-tile-trang', 'Gạch bông · trắng', 'tee', 'tile', 'trang', 'navygold', 'playfair', 2),
+  T('st-retro-navy', 'Retro 70s · navy', 'tee', 'retro', 'navy', 'cream', 'bungee', 3),
+  T('st-cute-kem', 'Dễ thương · kem', 'tee', 'cute', 'kem', 'candy', 'baloo', 2),
+  T('st-enso-do', 'Thư pháp · đỏ', 'tee', 'enso', 'do', 'cream', 'brush', 2),
+  T('st-tile-ngoc', 'Gạch bông · ngọc', 'tee', 'tile', 'ngoc', 'cream', 'playfair', 2),
+  T('st-retro-xam', 'Retro 70s · xám', 'tee', 'retro', 'xam', 'retro70', 'bungee', 3),
+  T('st-cute-duong', 'Dễ thương · xanh dương', 'tee', 'cute', 'duong', 'cream', 'baloo', 2),
+  T('m60-cafe-nau', 'Quán cà phê · nâu', 'tee', 'minimal', 'nau', 'cream', 'playfair', 1),
+  T('m60-cafe-crest', 'Polo cà phê · nâu', 'polo', 'crest', 'nau', 'cream', 'playfair', 2, 'screen', true),
+  T('m60-shop-reu', 'Nhân viên shop · rêu', 'tee', 'company', 'reu', 'cream', 'montserrat', 2),
+  T('m60-farm-reu', 'Nông sản · rêu', 'tee', 'enso', 'reu', 'cream', 'brush', 1),
+  T('m60-bakery-hong', 'Tiệm bánh · hồng', 'tee', 'cute', 'hong', 'candy', 'baloo', 3),
+  T('m60-nail-hong', 'Tiệm nail · hồng', 'tee', 'minimal', 'hong', 'berry', 'playfair', 1),
+  T('m60-food-cam', 'Quán ăn · cam đất', 'tee', 'retro', 'cam', 'cream', 'bungee', 3),
+  T('m60-bbq-cam', 'Quán nướng · cam', 'tee', 'company', 'cam', 'white', 'oswald', 2),
+  T('m60-store-polo-reu', 'Polo cửa hàng · rêu', 'polo', 'crest', 'reu', 'cream', 'playfair', 2, 'screen', true),
+  T('m60-tea-kem', 'Trà quán · kem', 'tee', 'enso', 'kem', 'sumi', 'brush', 2),
+  T('m60-milktea-vang', 'Trà sữa · vàng', 'tee', 'cute', 'vang', 'candy', 'baloo', 3),
+  T('m60-grocery-ngoc', 'Tạp hoá · ngọc', 'tee', 'company', 'ngoc', 'white', 'bvp', 1),
+  T('m60-pharma-trang', 'Nhà thuốc · trắng', 'polo', 'crest', 'trang', 'teal', 'montserrat', 2, 'screen', true),
+  T('m60-spa-hong', 'Spa · tile hồng', 'tee', 'tile', 'hong', 'navygold', 'playfair', 2),
+  T('m60-delivery-do', 'Giao hàng · đỏ', 'tee', 'team', 'do', 'white', 'oswald', 2),
+  T('m60-bar-den', 'Quán bar · đen retro', 'tee', 'retro', 'den', 'retro70', 'bungee', 3),
+  T('m76-run-reu-1', 'Chạy bộ · Xanh rêu', 'tee', 'run', 'reu', 'white', 'oswald', 2),
+  T('m76-team-trang-2', 'Team building · Trắng', 'tee', 'team', 'trang', 'black', 'montserrat', 2),
+  T('m76-company-do-3', 'Nhân viên shop · Đỏ', 'tee', 'company', 'do', 'cream', 'montserrat', 2),
+  T('m76-jersey-kem-4', 'Áo đội · Kem', 'tee', 'jersey', 'kem', 'black', 'oswald', 1),
+  T('m76-tile-cam-5', 'Gạch bông · Cam đất', 'tee', 'tile', 'cam', 'cream', 'playfair', 2),
+  T('m76-class-xam-6', 'Áo lớp · Xám melange', 'tee', 'class', 'xam', 'black', 'baloo', 2),
+  T('m76-cute-cam-7', 'Dễ thương · Cam đất', 'tee', 'cute', 'cam', 'candy', 'baloo', 2),
+  T('m76-crest-duong-8', 'Polo cà phê · Xanh dương', 'polo', 'crest', 'duong', 'cream', 'playfair', 2, 'screen', true),
+  T('m76-family-nau-9', 'Gia đình · Nâu cà phê', 'tee', 'family', 'nau', 'berry', 'baloo', 4, 'dtf'),
+  T('m76-retro-nau-10', 'Quán bar · Nâu cà phê', 'tee', 'retro', 'nau', 'retro70', 'bungee', 3),
+  T('m76-enso-ngoc-11', 'Thư pháp · Xanh ngọc', 'tee', 'enso', 'ngoc', 'cream', 'brush', 2),
+  T('m76-minimal-reu-12', 'Tối giản · Xanh rêu', 'tee', 'minimal', 'reu', 'cream', 'bvp', 1),
+  T('m76-run-do-13', 'Chạy bộ · Đỏ', 'tee', 'run', 'do', 'white', 'oswald', 2),
+  T('m76-team-nau-14', 'Team building · Nâu cà phê', 'tee', 'team', 'nau', 'white', 'montserrat', 2),
+  T('m76-company-nau-15', 'Nhân viên shop · Nâu cà phê', 'tee', 'company', 'nau', 'cream', 'montserrat', 2),
+  T('m76-jersey-trang-16', 'Áo đội · Trắng', 'tee', 'jersey', 'trang', 'black', 'oswald', 2),
+  T('m92-minimal-cream-hong-1', 'Tối giản · hồng phấn', 'tee', 'minimal', 'hong', 'black', 'bvp', 1),
+  T('m92-team-trang-2-kem-2', 'Team building · Kem', 'tee', 'team', 'kem', 'black', 'montserrat', 2),
+  T('m92-st-enso-do-duong-3', 'Thư pháp · xanh dương', 'tee', 'enso', 'duong', 'cream', 'brush', 2),
+  T('m92-run-black-cam-4', 'Chạy bộ · cam đất', 'tee', 'run', 'cam', 'white', 'oswald', 3),
+  T('m92-company-white-xam-5', 'Công ty · xám melange', 'tee', 'company', 'xam', 'navygold', 'montserrat', 2),
+  T('m92-company-do-3-den-6', 'Nhân viên shop · Đen', 'tee', 'company', 'den', 'cream', 'montserrat', 2),
+  T('m92-cute-cam-7-reu-7', 'Dễ thương · Xanh rêu', 'tee', 'cute', 'reu', 'white', 'baloo', 2),
+  T('m92-jersey-red-cam-8', 'Áo đội · cam đất', 'tee', 'jersey', 'cam', 'white', 'oswald', 2),
+  T('m92-minimal-black-cam-9', 'Tối giản · cam đất', 'tee', 'minimal', 'cam', 'white', 'playfair', 1),
+  T('m92-team-trang-2-hong-10', 'Team building · Hồng phấn', 'tee', 'team', 'hong', 'black', 'montserrat', 2),
+  T('m92-delivery-do-navy-11', 'Giao hàng · xanh navy', 'tee', 'team', 'navy', 'white', 'oswald', 2),
+  T('m92-st-cute-duong-do-12', 'Dễ thương · đỏ', 'tee', 'cute', 'do', 'cream', 'baloo', 2),
+  T('m92-run-reu-1-duong-13', 'Chạy bộ · Xanh dương', 'tee', 'run', 'duong', 'white', 'oswald', 2),
+  T('m92-st-cute-vang-hong-14', 'Dễ thương · hồng phấn', 'tee', 'cute', 'hong', 'berry', 'baloo', 2),
+  T('m92-company-nau-15-duong-15', 'Nhân viên shop · Xanh dương', 'tee', 'company', 'duong', 'cream', 'montserrat', 2),
+  T('m92-crest-polo-black-cam-16', 'Polo thêu · cam đất', 'polo', 'crest', 'cam', 'cream', 'playfair', 3, 'screen', true),
+  T('m108-st-cute-duong-do-12-navy-1', 'Dễ thương · xanh navy', 'tee', 'cute', 'navy', 'cream', 'baloo', 2),
+  T('m108-st-cute-duong-do-12-den-2', 'Dễ thương · đen', 'tee', 'cute', 'den', 'cream', 'baloo', 2),
+  T('m108-jersey-red-cam-8-nau-3', 'Áo đội · nâu cà phê', 'tee', 'jersey', 'nau', 'white', 'oswald', 2),
+  T('m108-st-enso-trang-vang-4', 'Thư pháp · vàng', 'tee', 'enso', 'vang', 'sumi', 'brush', 2),
+  T('m108-run-black-cam-4-nau-5', 'Chạy bộ · nâu cà phê', 'tee', 'run', 'nau', 'white', 'oswald', 3),
+  T('m108-st-enso-do-duong-3-nau-6', 'Thư pháp · nâu cà phê', 'tee', 'enso', 'nau', 'cream', 'brush', 2),
+  T('m108-family-nau-9-ngoc-7', 'Gia đình · Xanh ngọc', 'tee', 'family', 'ngoc', 'white', 'baloo', 4, 'dtf'),
+  T('m108-run-white-xam-8', 'Chạy bộ · xám melange', 'tee', 'run', 'xam', 'royal', 'oswald', 3),
+  T('m108-minimal-cream-xam-9', 'Tối giản · xám melange', 'tee', 'minimal', 'xam', 'black', 'bvp', 1),
+  T('m108-company-white-kem-10', 'Công ty · kem', 'tee', 'company', 'kem', 'navygold', 'montserrat', 2),
+  T('m108-company-white-vang-11', 'Công ty · vàng', 'tee', 'company', 'vang', 'navygold', 'montserrat', 2),
+  T('m108-cute-cam-7-den-12', 'Dễ thương · áo đen', 'tee', 'cute', 'den', 'white', 'baloo', 2),
+  T('m108-jersey-red-reu-13', 'Áo đội · xanh rêu', 'tee', 'jersey', 'reu', 'white', 'oswald', 2),
+  T('m108-crest-polo-black-nau-14', 'Polo thêu · nâu cà phê', 'polo', 'crest', 'nau', 'white', 'playfair', 3, 'screen', true),
+  T('m108-tile-cam-5-reu-15', 'Gạch bông · Xanh rêu', 'tee', 'tile', 'reu', 'cream', 'playfair', 2),
+  T('m108-crest-polo-white-hong-16', 'Polo thêu · hồng phấn', 'polo', 'crest', 'hong', 'royal', 'playfair', 3, 'screen', true),
+  T('m124-run-white-xam-8-kem-1', 'Chạy bộ · kem', 'tee', 'run', 'kem', 'royal', 'oswald', 3),
+  T('m124-run-black-cam-4-nau-5-navy-2', 'Chạy bộ · xanh navy', 'tee', 'run', 'navy', 'white', 'oswald', 3),
+  T('m124-company-do-3-cam-3', 'Nhân viên shop · Cam đất', 'tee', 'company', 'cam', 'white', 'montserrat', 2),
+  T('m124-crest-polo-white-xam-4', 'Polo thêu · xám melange', 'polo', 'crest', 'xam', 'royal', 'playfair', 3, 'screen', true),
+  T('m124-crest-polo-black-nau-14-navy-5', 'Polo thêu · xanh navy', 'polo', 'crest', 'navy', 'white', 'playfair', 3, 'screen', true),
+  T('m124-family-nau-9-navy-6', 'Gia đình · Xanh navy', 'tee', 'family', 'navy', 'white', 'baloo', 4, 'dtf'),
+  T('m124-bar-den-reu-7', 'Quán bar · xanh rêu retro', 'tee', 'retro', 'reu', 'white', 'bungee', 3),
+  T('m124-crest-polo-black-nau-14-reu-8', 'Polo thêu · xanh rêu', 'polo', 'crest', 'reu', 'white', 'playfair', 3, 'screen', true),
+  T('m124-tile-cam-5-reu-15-do-9', 'Gạch bông · Đỏ', 'tee', 'tile', 'do', 'cream', 'playfair', 2),
+  T('m124-class-black-ngoc-11', 'Áo lớp · xanh ngọc', 'tee', 'class', 'ngoc', 'white', 'bungee', 3, 'dtf'),
+  T('m124-delivery-do-cam-12', 'Giao hàng · cam đất', 'tee', 'team', 'cam', 'white', 'oswald', 2),
+  T('m124-st-tile-trang-vang-13', 'Gạch bông · vàng', 'tee', 'tile', 'vang', 'navygold', 'playfair', 2),
+  T('m124-minimal-cream-xam-9-vang-15', 'Tối giản · vàng', 'tee', 'minimal', 'vang', 'black', 'bvp', 1),
+  T('m124-jersey-red-reu-13-navy-16', 'Áo đội · xanh navy', 'tee', 'jersey', 'navy', 'white', 'oswald', 2),
+  T('m140-run-white-xam-8-vang-1', 'Chạy bộ · vàng', 'tee', 'run', 'vang', 'royal', 'oswald', 3),
+  T('m140-class-black-ngoc-11-nau-2', 'Áo lớp · nâu cà phê', 'tee', 'class', 'nau', 'white', 'bungee', 3, 'dtf'),
+  T('m140-family-nau-9-navy-6-reu-3', 'Gia đình · Xanh rêu', 'tee', 'family', 'reu', 'white', 'baloo', 4, 'dtf'),
+  T('m140-enso-ngoc-11-cam-4', 'Thư pháp · Cam đất', 'tee', 'enso', 'cam', 'white', 'brush', 2),
+  T('m140-minimal-cream-xam-9-vang-15-trang-5', 'Tối giản · trắng', 'tee', 'minimal', 'trang', 'black', 'bvp', 1),
+  T('m140-cute-cam-7-den-6', 'Dễ thương · Đen', 'tee', 'cute', 'den', 'candy', 'baloo', 2),
+  T('m140-st-cute-duong-cam-7', 'Dễ thương · cam đất', 'tee', 'cute', 'cam', 'white', 'baloo', 2),
+  T('m140-st-cute-duong-do-12-navy-1-nau-8', 'Dễ thương · nâu cà phê', 'tee', 'cute', 'nau', 'white', 'baloo', 2),
+  T('m140-crest-polo-black-nau-14-navy-5-duong-9', 'Polo thêu · xanh dương', 'polo', 'crest', 'duong', 'white', 'playfair', 3, 'screen', true),
+  T('m140-minimal-reu-12-duong-10', 'Tối giản · Xanh dương', 'tee', 'minimal', 'duong', 'white', 'bvp', 1),
+  T('m140-jersey-black-duong-11', 'Áo đội · xanh dương', 'tee', 'jersey', 'duong', 'white', 'oswald', 2),
+  T('m140-delivery-do-navy-11-ngoc-12', 'Giao hàng · xanh ngọc', 'tee', 'team', 'ngoc', 'white', 'oswald', 2),
+  T('m140-cute-cam-7-reu-7-ngoc-13', 'Dễ thương · Xanh ngọc', 'tee', 'cute', 'ngoc', 'white', 'baloo', 2),
+  T('m140-crest-duong-8-do-14', 'Polo cà phê · Đỏ', 'polo', 'crest', 'do', 'white', 'playfair', 2, 'screen', true),
+  T('m140-st-enso-trang-vang-4-xam-15', 'Thư pháp · xám melange', 'tee', 'enso', 'xam', 'sumi', 'brush', 2),
+  T('m140-class-xam-6-trang-16', 'Áo lớp · Trắng', 'tee', 'class', 'trang', 'black', 'baloo', 2),
+  T('m156-team-royal-cam-1', 'Team building · cam đất', 'tee', 'team', 'cam', 'white', 'montserrat', 1),
+  T('m156-enso-ngoc-11-cam-4-den-2', 'Thư pháp · Đen', 'tee', 'enso', 'den', 'white', 'brush', 2),
+  T('m156-delivery-do-navy-11-ngoc-12-reu-3', 'Giao hàng · xanh rêu', 'tee', 'team', 'reu', 'white', 'oswald', 2),
+  T('m156-run-white-xam-8-vang-1-hong-4', 'Chạy bộ · hồng phấn', 'tee', 'run', 'hong', 'royal', 'oswald', 3),
+  T('m156-team-red-ngoc-5', 'Team building · xanh ngọc', 'tee', 'team', 'ngoc', 'white', 'bungee', 2),
+  T('m156-crest-polo-black-nau-14-navy-5-duong-9-ngoc-6', 'Polo thêu · xanh ngọc', 'polo', 'crest', 'ngoc', 'white', 'playfair', 3, 'screen', true),
+  T('m156-st-cute-duong-ngoc-7', 'Dễ thương · xanh ngọc', 'tee', 'cute', 'ngoc', 'white', 'baloo', 2),
+  T('m156-st-retro-den-nau-8', 'Retro 70s · nâu cà phê', 'tee', 'retro', 'nau', 'white', 'bungee', 3),
+  T('m156-st-enso-do-duong-3-cam-9', 'Thư pháp · cam đất', 'tee', 'enso', 'cam', 'white', 'brush', 2),
+  T('m156-bar-den-reu-7-navy-10', 'Quán bar · xanh navy retro', 'tee', 'retro', 'navy', 'white', 'bungee', 3),
+  T('m156-company-white-xam-5-hong-11', 'Công ty · hồng phấn', 'tee', 'company', 'hong', 'navygold', 'montserrat', 2),
+  T('m156-team-trang-2-xam-12', 'Team building · Xám melange', 'tee', 'team', 'xam', 'black', 'montserrat', 2),
+  T('m156-bar-den-reu-7-nau-13', 'Quán bar · nâu cà phê retro', 'tee', 'retro', 'nau', 'white', 'bungee', 3),
+  T('m156-bar-den-do-14', 'Quán bar · đỏ retro', 'tee', 'retro', 'do', 'retro70', 'bungee', 3),
+  T('m156-cute-cam-7-reu-7-ngoc-13-do-15', 'Dễ thương · Đỏ', 'tee', 'cute', 'do', 'white', 'baloo', 2),
+  T('m156-class-yellow-hong-16', 'Áo lớp · hồng phấn', 'tee', 'class', 'hong', 'black', 'baloo', 2),
+  T('m172-bar-den-reu-7-nau-13-ngoc-1', 'Quán bar · xanh ngọc retro', 'tee', 'retro', 'ngoc', 'white', 'bungee', 3),
+  T('m172-team-royal-cam-1-reu-2', 'Team building · xanh rêu', 'tee', 'team', 'reu', 'white', 'montserrat', 1),
+  T('m172-jersey-trang-16-hong-3', 'Áo đội · Hồng phấn', 'tee', 'jersey', 'hong', 'black', 'oswald', 2),
+  T('m172-company-royal-navy-4', 'Công ty · xanh navy', 'tee', 'company', 'navy', 'white', 'bvp', 1),
+  T('m172-food-cam-duong-5', 'Quán ăn · xanh dương', 'tee', 'retro', 'duong', 'white', 'bungee', 3),
+  T('m172-company-nau-15-duong-15-ngoc-6', 'Nhân viên shop · Xanh ngọc', 'tee', 'company', 'ngoc', 'white', 'montserrat', 2),
+  T('m172-class-black-do-7', 'Áo lớp · đỏ', 'tee', 'class', 'do', 'white', 'bungee', 3, 'dtf'),
+  T('m172-st-tile-trang-vang-13-xam-8', 'Gạch bông · xám melange', 'tee', 'tile', 'xam', 'navygold', 'playfair', 2),
+  T('m172-team-nau-14-navy-9', 'Team building · Xanh navy', 'tee', 'team', 'navy', 'white', 'montserrat', 2),
+  T('m172-cute-cam-7-reu-7-ngoc-13-do-15-navy-10', 'Dễ thương · Xanh navy', 'tee', 'cute', 'navy', 'white', 'baloo', 2),
+  T('m172-family-nau-9-navy-6-duong-11', 'Gia đình · Xanh dương', 'tee', 'family', 'duong', 'white', 'baloo', 4, 'dtf'),
+  T('m172-team-red-ngoc-5-nau-12', 'Team building · nâu cà phê', 'tee', 'team', 'nau', 'white', 'bungee', 2),
+  T('m172-jersey-trang-16-vang-13', 'Áo đội · Vàng', 'tee', 'jersey', 'vang', 'black', 'oswald', 2),
+  T('m172-company-do-3-navy-14', 'Nhân viên shop · Xanh navy', 'tee', 'company', 'navy', 'white', 'montserrat', 2),
+  T('m172-family-cream-xam-15', 'Gia đình · xám melange', 'tee', 'family', 'xam', 'teal', 'baloo', 4, 'dtf'),
+  T('m172-cute-cam-7-duong-16', 'Dễ thương · Xanh dương', 'tee', 'cute', 'duong', 'candy', 'baloo', 2),
 ];
 
 // ---------- màu ----------
@@ -391,7 +562,110 @@ const sleeveDefault: Draw = (x) => {
   ];
 };
 
+const ensoD = (cx: number, cy: number, R: number) => { const a0 = -1.2, a1 = a0 + 1.74 * Math.PI; return `M${(cx + Math.cos(a0) * R).toFixed(2)} ${(cy + Math.sin(a0) * R).toFixed(2)}A${R} ${R} 0 1 1 ${(cx + Math.cos(a1) * R).toFixed(2)} ${(cy + Math.sin(a1) * R).toFixed(2)}`; };
+const tileItems = (c: (k: number) => string, x0: number, y0: number, t: number, nx: number, ny: number, key: string): Item[] => {
+  let d = '', dots = '';
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+    const x = x0 + i * t, y = y0 + j * t, g = t * 0.06;
+    d += `M${x + g} ${y + g}h${t - 2 * g}v${t - 2 * g}h${-(t - 2 * g)}Z M${x + t / 2} ${y + t * 0.2}L${x + t * 0.8} ${y + t / 2}L${x + t / 2} ${y + t * 0.8}L${x + t * 0.2} ${y + t / 2}Z `;
+    const r = t * 0.1; dots += `M${x + t / 2 - r} ${y + t / 2}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z `;
+  }
+  return [{ k: 1, n: <path key={`${key}t`} d={d} fillRule="evenodd" fill={c(1)} /> }, { k: 2, n: <path key={`${key}d`} d={dots} fill={c(2)} /> }];
+};
+const BODYB = (ls = 0.8): TS => ({ fam: BODY, wt: 800, ls });
+const STYLE_DRAW: Record<string, Partial<Record<TSPos, Draw>>> = {
+  enso: {
+    front: (x) => {
+      const { W, H, c, data, disp } = x; const cx = W / 2, cy = H * 0.4, R = W * 0.36;
+      return [
+        { k: 1, n: <path key="en" d={ensoD(cx, cy, R)} fill="none" stroke={c(1)} strokeWidth={W * 0.06} strokeLinecap="round" /> },
+        { k: 2, n: <rect key="se" x={cx + R * 0.55} y={cy + R * 0.5} width={W * 0.1} height={W * 0.1} fill={c(2)} /> },
+        { k: 1, n: textBlock(data.brand, disp, { x: cx, top: cy - R * 0.5, bottom: cy + R * 0.32, maxW: R * 1.35 }, { size: H * 0.12, maxLines: 2, lh: 1.05, fill: c(1), key: 'b' }) },
+        { k: 2, n: textBlock(data.slogan, disp, { x: cx, top: H * 0.78, bottom: H * 0.88, maxW: W * 0.94 }, { size: H * 0.075, fill: c(2), key: 's' }) },
+        { k: 1, n: textBlock(data.small, BODYB(1.2), { x: cx, top: H * 0.9, bottom: H * 0.97, maxW: W * 0.7 }, { size: H * 0.045, upper: true, fill: c(1), key: 'w' }) },
+      ];
+    },
+    back: (x) => {
+      const { W, H, c, data, disp } = x; const cx = W / 2;
+      return [
+        { k: 1, n: textBlock(data.brand, disp, { x: cx, top: H * 0.04, bottom: H * 0.24, maxW: W * 0.94 }, { size: H * 0.1, maxLines: 2, lh: 1.05, fill: c(1), key: 'b' }) },
+        { k: 1, n: <path key="en" d={ensoD(cx, H * 0.34, H * 0.065)} fill="none" stroke={c(1)} strokeWidth={H * 0.014} strokeLinecap="round" /> },
+        { k: 2, n: <rect key="se" x={cx + H * 0.035} y={H * 0.365} width={H * 0.028} height={H * 0.028} fill={c(2)} /> },
+        { k: 2, n: textBlock(data.slogan, disp, { x: cx, top: H * 0.43, bottom: H * 0.51, maxW: W * 0.9 }, { size: H * 0.055, fill: c(2), key: 's' }) },
+        { k: 1, n: textBlock(data.small, BODYB(1.2), { x: cx, top: H * 0.53, bottom: H * 0.57, maxW: W * 0.7 }, { size: H * 0.03, upper: true, fill: c(1), key: 'w' }) },
+      ];
+    },
+  },
+  tile: {
+    front: (x) => {
+      const { W, H, c, data, disp } = x; const cx = W / 2, t = W * 0.16;
+      return [
+        ...tileItems(c, cx - t * 1.5, H * 0.04, t, 3, 3, 'g'),
+        { k: 1, n: textBlock(data.brand, disp, { x: cx, top: H * 0.5, bottom: H * 0.72, maxW: W * 0.95 }, { size: H * 0.11, maxLines: 2, lh: 1.05, upper: true, fill: c(1), key: 'b' }) },
+        { k: 2, n: <line key="l" x1={W * 0.3} y1={H * 0.75} x2={W * 0.7} y2={H * 0.75} stroke={c(2)} strokeWidth={1.4} /> },
+        { k: 2, n: textBlock(data.slogan, disp, { x: cx, top: H * 0.77, bottom: H * 0.87, maxW: W * 0.9 }, { size: H * 0.06, fill: c(2), key: 's' }) },
+        { k: 1, n: textBlock(data.small, BODYB(1.2), { x: cx, top: H * 0.89, bottom: H * 0.96, maxW: W * 0.7 }, { size: H * 0.045, upper: true, fill: c(1), key: 'w' }) },
+      ];
+    },
+    back: (x) => {
+      const { W, H, c, data, disp } = x; const cx = W / 2, t = W * 0.12;
+      return [
+        ...tileItems(c, cx - t * 2.5, H * 0.03, t, 5, 1, 'g'),
+        { k: 1, n: textBlock(data.brand, disp, { x: cx, top: H * 0.16, bottom: H * 0.32, maxW: W * 0.94 }, { size: H * 0.08, maxLines: 2, lh: 1.05, upper: true, fill: c(1), key: 'b' }) },
+        { k: 2, n: textBlock(data.slogan, disp, { x: cx, top: H * 0.34, bottom: H * 0.42, maxW: W * 0.9 }, { size: H * 0.05, fill: c(2), key: 's' }) },
+        { k: 1, n: textBlock(data.small, BODYB(1.2), { x: cx, top: H * 0.44, bottom: H * 0.49, maxW: W * 0.7 }, { size: H * 0.03, upper: true, fill: c(1), key: 'w' }) },
+      ];
+    },
+  },
+  retro: {
+    front: (x) => {
+      const { W, H, c, data, disp } = x; const cx = W / 2, by = H * 0.46, sw = W * 0.07;
+      const ks: (2 | 3 | 4)[] = [2, 3, 4];
+      return [
+        ...ks.map((k, i) => { const r = W * (0.42 - i * 0.085); return { k, n: <path key={`rb${i}`} d={`M${cx - r} ${by}A${r} ${r} 0 0 1 ${cx + r} ${by}`} fill="none" stroke={c(k)} strokeWidth={sw} /> } as Item; }),
+        { k: 3, n: <path key="sun" d={`M${cx - W * 0.13} ${by}A${W * 0.13} ${W * 0.13} 0 0 1 ${cx + W * 0.13} ${by}Z`} fill={c(3)} /> },
+        { k: 1, n: textBlock(data.brand, disp, { x: cx, top: H * 0.52, bottom: H * 0.74, maxW: W * 0.96 }, { size: H * 0.1, maxLines: 2, lh: 1.05, upper: true, fill: c(1), key: 'b' }) },
+        { k: 2, n: textBlock(data.slogan, BODYB(0.4), { x: cx, top: H * 0.77, bottom: H * 0.86, maxW: W * 0.9 }, { size: H * 0.06, fill: c(2), key: 's' }) },
+        { k: 1, n: textBlock(data.small, BODYB(1.2), { x: cx, top: H * 0.89, bottom: H * 0.96, maxW: W * 0.7 }, { size: H * 0.045, upper: true, fill: c(1), key: 'w' }) },
+      ];
+    },
+    back: (x) => {
+      const { W, H, c, data, disp } = x; const cx = W / 2;
+      const ks: (2 | 3 | 4)[] = [2, 3, 4];
+      return [
+        { k: 1, n: textBlock(data.brand, disp, { x: cx, top: H * 0.04, bottom: H * 0.2, maxW: W * 0.94 }, { size: H * 0.08, maxLines: 2, lh: 1.05, upper: true, fill: c(1), key: 'b' }) },
+        ...ks.map((k, i) => ({ k, n: <rect key={`st${i}`} x={W * 0.1} y={H * (0.225 + i * 0.03)} width={W * 0.8} height={H * 0.018} fill={c(k)} /> } as Item)),
+        { k: 2, n: textBlock(data.slogan, BODYB(0.4), { x: cx, top: H * 0.33, bottom: H * 0.4, maxW: W * 0.9 }, { size: H * 0.045, fill: c(2), key: 's' }) },
+        { k: 1, n: textBlock(data.small, BODYB(1.2), { x: cx, top: H * 0.42, bottom: H * 0.47, maxW: W * 0.7 }, { size: H * 0.03, upper: true, fill: c(1), key: 'w' }) },
+      ];
+    },
+  },
+  cute: {
+    front: (x) => {
+      const { W, H, c, data, disp } = x; const cx = W / 2;
+      const small = [[-0.32, 0.16, 0.035], [0.32, 0.16, 0.035], [-0.26, 0.38, 0.025], [0.26, 0.38, 0.025]];
+      return [
+        { k: 2, n: <path key="hb" d={heart(cx, H * 0.27, W * 0.16)} fill={c(2)} /> },
+        { k: 1, n: <path key="hs" d={small.map(([dx, y, s]) => heart(cx + dx * W, H * y, W * s)).join(' ')} fill={c(1)} /> },
+        { k: 1, n: textBlock(data.brand, disp, { x: cx, top: H * 0.5, bottom: H * 0.72, maxW: W * 0.95 }, { size: H * 0.11, maxLines: 2, lh: 1.02, fill: c(1), key: 'b' }) },
+        { k: 2, n: textBlock(data.slogan, disp, { x: cx, top: H * 0.75, bottom: H * 0.86, maxW: W * 0.9 }, { size: H * 0.065, fill: c(2), key: 's' }) },
+        { k: 1, n: textBlock(data.small, BODYB(1), { x: cx, top: H * 0.89, bottom: H * 0.96, maxW: W * 0.8 }, { size: H * 0.04, upper: true, fill: c(1), key: 'w' }) },
+      ];
+    },
+    back: (x) => {
+      const { W, H, c, data, disp } = x; const cx = W / 2;
+      return [
+        { k: 1, n: textBlock(data.brand, disp, { x: cx, top: H * 0.04, bottom: H * 0.2, maxW: W * 0.94 }, { size: H * 0.08, maxLines: 2, lh: 1.02, fill: c(1), key: 'b' }) },
+        { k: 2, n: <path key="hr" d={[-1, 0, 1].map((i) => heart(cx + i * W * 0.1, H * 0.25, W * (i ? 0.025 : 0.035))).join(' ')} fill={c(2)} /> },
+        { k: 2, n: textBlock(data.slogan, disp, { x: cx, top: H * 0.3, bottom: H * 0.38, maxW: W * 0.9 }, { size: H * 0.05, fill: c(2), key: 's' }) },
+        { k: 1, n: textBlock(data.small, BODYB(1), { x: cx, top: H * 0.4, bottom: H * 0.45, maxW: W * 0.8 }, { size: H * 0.028, upper: true, fill: c(1), key: 'w' }) },
+      ];
+    },
+  },
+};
+
 const DRAW: Record<string, Partial<Record<TSPos, Draw>>> = {
+  ...STYLE_DRAW,
   company: {
     chest: (x) => {
       const { W, H, c, data } = x;

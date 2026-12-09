@@ -26,11 +26,13 @@ export const FL_FONTS: FLFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const flFont = (id: string) => FL_FONTS.find((f) => f.id === id) || FL_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 
-export const FL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Mansalva&display=swap');`;
+export const FL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useFLFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -69,6 +71,14 @@ export const FL_PALETTES: FLPalette[] = [
   { id: 'orange', name: 'Cam năng động', paper: '#FFFAF3', ink: '#231A0F', sub: '#6E5B45', accent: '#E8590C', accent2: '#1D3557', onAccent: '#FFFFFF', deep: '#A8400A', on2: '#FFFFFF' },
   { id: 'indigo', name: 'Indigo', paper: '#F6F6FF', ink: '#1E1B38', sub: '#5A5781', accent: '#4F46E5', accent2: '#F59E0B', onAccent: '#FFFFFF', deep: '#3730A3', on2: '#1E1B38' },
   { id: 'dark', name: 'Đen vàng', paper: '#16181D', ink: '#F4F2EC', sub: '#AEB2BC', accent: '#C8A24A', accent2: '#E9D8A6', onAccent: '#16181D', deep: '#0C0D10', on2: '#16181D' },
+  { id: 'inkpaper', name: 'Mực tàu ấn son', paper: '#F3EBDA', ink: '#1E1A17', sub: '#5E544A', accent: '#1E1A17', accent2: '#C8343A', onAccent: '#F3EBDA', deep: '#000000', on2: '#FFFFFF' },
+  { id: 'tileblue', name: 'Gạch bông lam', paper: '#F4EEE0', ink: '#1F3550', sub: '#4A6E8F', accent: '#1F4E79', accent2: '#D9A441', onAccent: '#FFFFFF', deep: '#143452', on2: '#1F3550' },
+  { id: 'retro70', name: 'Retro 70s', paper: '#F3E6CF', ink: '#3A2418', sub: '#7A5238', accent: '#2E6F68', accent2: '#F2B33D', onAccent: '#FFF4E2', deep: '#E8603C', on2: '#3A2418' },
+  { id: 'mint', name: 'Bạc hà', paper: '#F1FAF6', ink: '#123B33', sub: '#55776E', accent: '#2E8B78', accent2: '#FFC857', onAccent: '#FFFFFF', deep: '#1F6657', on2: '#123B33' },
+  { id: 'mustard', name: 'Vàng mù tạt', paper: '#FFFBEE', ink: '#2E2408', sub: '#6E6038', accent: '#C98F0E', accent2: '#2E4A3A', onAccent: '#FFFFFF', deep: '#94680A', on2: '#FFFFFF' },
+  { id: 'lavender', name: 'Lavender', paper: '#F8F5FE', ink: '#2B2050', sub: '#6E6590', accent: '#7B62B8', accent2: '#F2B8CD', onAccent: '#FFFFFF', deep: '#5A4590', on2: '#2B2050' },
+  { id: 'coral', name: 'San hô', paper: '#FFF6F2', ink: '#3D1A12', sub: '#8A5E52', accent: '#E8664F', accent2: '#FFD27A', onAccent: '#FFFFFF', deep: '#C04A36', on2: '#3D1A12' },
+  { id: 'candy', name: 'Kẹo hồng', paper: '#FDE7EE', ink: '#5B2340', sub: '#9A5677', accent: '#E2557A', accent2: '#F29E1F', onAccent: '#FFFFFF', deep: '#C23B63', on2: '#5B2340' },
 ];
 export const flPalette = (id: string) => FL_PALETTES.find((p) => p.id === id) || FL_PALETTES[0];
 
@@ -89,19 +99,67 @@ export const FL_LAYOUTS: FLLayout[] = [
 export interface FLSpec { layout: string; palette: string; font: string; size: string; sides: 1 | 2 }
 export interface FLTemplate { id: string; name: string; spec: Pick<FLSpec, 'layout' | 'palette' | 'font'> }
 const PICKS: Record<string, [string, string][]> = {
-  grand: [['red', 'montserrat'], ['navy', 'montserrat'], ['dark', 'playfair'], ['purple', 'oswald'], ['clay', 'baloo']],
-  sale: [['red', 'oswald'], ['purple', 'oswald'], ['orange', 'montserrat'], ['indigo', 'oswald'], ['dark', 'oswald']],
-  service: [['rose', 'playfair'], ['dark', 'playfair'], ['teal', 'bvp'], ['navy', 'playfair'], ['purple', 'bvp']],
-  menu: [['forest', 'baloo'], ['clay', 'baloo'], ['red', 'oswald'], ['dark', 'playfair'], ['orange', 'baloo']],
-  hiring: [['orange', 'montserrat'], ['navy', 'oswald'], ['indigo', 'montserrat'], ['teal', 'bvp'], ['red', 'oswald']],
-  swiss: [['red', 'montserrat'], ['navy', 'bvp'], ['dark', 'montserrat']],
-  retro: [['clay', 'baloo'], ['orange', 'playfair'], ['teal', 'baloo']],
-  brutal: [['purple', 'oswald'], ['indigo', 'montserrat'], ['forest', 'oswald']],
-  course: [['indigo', 'bvp'], ['teal', 'montserrat'], ['orange', 'baloo'], ['navy', 'playfair'], ['purple', 'montserrat']],
+  grand: [['red', 'montserrat'], ['navy', 'montserrat'], ['dark', 'playfair'], ['purple', 'oswald'], ['clay', 'baloo'], ['teal', 'playfair'], ['candy', 'baloo'], ['mustard', 'oswald'], ['forest', 'playfair'], ['coral', 'baloo'], ['mint', 'montserrat'], ['rose', 'montserrat'], ['orange', 'montserrat'], ['indigo', 'montserrat'], ['lavender', 'montserrat']],
+  sale: [['red', 'oswald'], ['purple', 'oswald'], ['orange', 'montserrat'], ['indigo', 'oswald'], ['dark', 'oswald'], ['candy', 'baloo'], ['mustard', 'oswald'], ['coral', 'montserrat'], ['teal', 'oswald'], ['forest', 'oswald'], ['navy', 'montserrat'], ['lavender', 'baloo'], ['clay', 'oswald'], ['rose', 'oswald'], ['mint', 'montserrat']],
+  service: [['rose', 'playfair'], ['dark', 'playfair'], ['teal', 'bvp'], ['navy', 'playfair'], ['purple', 'bvp'], ['lavender', 'playfair'], ['mint', 'bvp'], ['coral', 'playfair'], ['forest', 'bvp'], ['clay', 'playfair'], ['mustard', 'playfair'], ['red', 'playfair'], ['orange', 'playfair'], ['indigo', 'playfair'], ['candy', 'playfair']],
+  menu: [['forest', 'baloo'], ['clay', 'baloo'], ['red', 'oswald'], ['dark', 'playfair'], ['orange', 'baloo'], ['mustard', 'baloo'], ['coral', 'oswald'], ['navy', 'playfair'], ['teal', 'baloo'], ['candy', 'baloo'], ['lavender', 'baloo'], ['indigo', 'baloo'], ['purple', 'baloo'], ['rose', 'baloo'], ['mint', 'baloo']],
+  hiring: [['orange', 'montserrat'], ['navy', 'oswald'], ['indigo', 'montserrat'], ['teal', 'bvp'], ['red', 'oswald'], ['mint', 'montserrat'], ['coral', 'oswald'], ['dark', 'montserrat'], ['candy', 'montserrat'], ['purple', 'montserrat'], ['rose', 'montserrat'], ['forest', 'montserrat'], ['clay', 'montserrat'], ['inkpaper', 'montserrat'], ['mustard', 'montserrat'], ['lavender', 'montserrat']],
+  swiss: [['red', 'montserrat'], ['navy', 'bvp'], ['dark', 'montserrat'], ['teal', 'bvp'], ['purple', 'montserrat'], ['coral', 'montserrat'], ['clay', 'montserrat'], ['mint', 'montserrat'], ['rose', 'montserrat'], ['forest', 'montserrat'], ['orange', 'montserrat'], ['indigo', 'montserrat'], ['inkpaper', 'montserrat'], ['tileblue', 'montserrat'], ['lavender', 'montserrat'], ['mustard', 'bvp'], ['candy', 'montserrat']],
+  retro: [['clay', 'baloo'], ['orange', 'playfair'], ['teal', 'baloo'], ['red', 'baloo'], ['navy', 'playfair'], ['mustard', 'baloo'], ['coral', 'baloo'], ['forest', 'playfair'], ['candy', 'baloo'], ['lavender', 'baloo'], ['mint', 'baloo'], ['purple', 'baloo'], ['rose', 'baloo'], ['indigo', 'baloo'], ['dark', 'baloo']],
+  brutal: [['purple', 'oswald'], ['indigo', 'montserrat'], ['forest', 'oswald'], ['orange', 'oswald'], ['coral', 'oswald'], ['dark', 'oswald'], ['clay', 'oswald'], ['red', 'oswald'], ['navy', 'oswald'], ['rose', 'oswald'], ['teal', 'oswald'], ['inkpaper', 'oswald'], ['tileblue', 'oswald'], ['retro70', 'oswald'], ['mustard', 'oswald'], ['candy', 'oswald'], ['lavender', 'oswald'], ['mint', 'oswald']],
+  course: [['indigo', 'bvp'], ['teal', 'montserrat'], ['orange', 'baloo'], ['navy', 'playfair'], ['purple', 'montserrat'], ['lavender', 'baloo'], ['mustard', 'montserrat'], ['red', 'montserrat'], ['coral', 'montserrat'], ['rose', 'montserrat'], ['forest', 'montserrat'], ['clay', 'montserrat'], ['dark', 'montserrat'], ['inkpaper', 'montserrat'], ['mint', 'baloo'], ['candy', 'bvp']],
 };
 export const FL_TEMPLATES: FLTemplate[] = FL_LAYOUTS.flatMap((l) =>
-  (PICKS[l.id] || []).map(([palette, font]) => ({ id: `${l.id}-${palette}`, name: `${l.name} · ${flPalette(palette).name}`, spec: { layout: l.id, palette, font } })),
-);
+  (PICKS[l.id] || []).map(([palette, font]) => ({ id: `${l.id}-${palette}`, name: `${l.name} · ${flPalette(palette).name}`, spec: { layout: l.id, palette, font } })),).concat([
+  { id: 'course-forest-playfair', name: 'Lớp học · Rừng · chữ Playfair', spec: { layout: 'course', palette: 'forest', font: 'playfair' } },
+  { id: 'hiring-purple-bvp', name: 'Tuyển dụng · Tím · chữ Be Vietnam', spec: { layout: 'hiring', palette: 'purple', font: 'bvp' } },
+  { id: 'service-candy-oswald', name: 'Dịch vụ · Kẹo hồng · chữ Oswald', spec: { layout: 'service', palette: 'candy', font: 'oswald' } },
+  { id: 'brutal-navy-playfair', name: 'Khối đậm (brutal) · Navy · chữ Playfair', spec: { layout: 'brutal', palette: 'navy', font: 'playfair' } },
+  { id: 'hiring-lavender-playfair', name: 'Tuyển dụng · Lavender · chữ Playfair', spec: { layout: 'hiring', palette: 'lavender', font: 'playfair' } },
+  { id: 'course-red-playfair', name: 'Lớp học · Đỏ may mắn · chữ Playfair', spec: { layout: 'course', palette: 'red', font: 'playfair' } },
+  { id: 'brutal-clay-bvp', name: 'Khối đậm (brutal) · Đất nung · chữ Be Vietnam', spec: { layout: 'brutal', palette: 'clay', font: 'bvp' } },
+  { id: 'swiss-dark-playfair', name: 'Tối giản Thuỵ Sĩ · Đen vàng · chữ Playfair', spec: { layout: 'swiss', palette: 'dark', font: 'playfair' } },
+  { id: 'course-clay-bvp', name: 'Lớp học · Đất nung · chữ Be Vietnam', spec: { layout: 'course', palette: 'clay', font: 'bvp' } },
+  { id: 'sale-mint-oswald', name: 'Khuyến mãi · Bạc hà · chữ Oswald', spec: { layout: 'sale', palette: 'mint', font: 'oswald' } },
+  { id: 'service-purple-playfair', name: 'Dịch vụ · Tím · chữ Playfair', spec: { layout: 'service', palette: 'purple', font: 'playfair' } },
+  { id: 'brutal-retro70-bvp', name: 'Khối đậm (brutal) · Retro 70s · chữ Be Vietnam', spec: { layout: 'brutal', palette: 'retro70', font: 'bvp' } },
+  { id: 'swiss-tileblue-playfair', name: 'Tối giản Thuỵ Sĩ · Gạch bông lam · chữ Playfair', spec: { layout: 'swiss', palette: 'tileblue', font: 'playfair' } },
+  { id: 'service-coral-baloo', name: 'Dịch vụ · San hô · chữ Baloo', spec: { layout: 'service', palette: 'coral', font: 'baloo' } },
+  { id: 'grand-red-bvp', name: 'Khai trương · Đỏ may mắn · chữ Be Vietnam', spec: { layout: 'grand', palette: 'red', font: 'bvp' } },
+  { id: 'grand-coral-montserrat', name: 'Khai trương · San hô · chữ Montserrat', spec: { layout: 'grand', palette: 'coral', font: 'montserrat' } },
+  { id: 'swiss-candy-oswald', name: 'Tối giản Thuỵ Sĩ · Kẹo hồng · chữ Oswald', spec: { layout: 'swiss', palette: 'candy', font: 'oswald' } },
+  { id: 'grand-rose-oswald', name: 'Khai trương · Hồng nude · chữ Oswald', spec: { layout: 'grand', palette: 'rose', font: 'oswald' } },
+  { id: 'sale-dark-playfair', name: 'Khuyến mãi · Đen vàng · chữ Playfair', spec: { layout: 'sale', palette: 'dark', font: 'playfair' } },
+  { id: 'grand-purple-playfair', name: 'Khai trương · Tím · chữ Playfair', spec: { layout: 'grand', palette: 'purple', font: 'playfair' } },
+  { id: 'sale-orange-playfair', name: 'Khuyến mãi · Cam năng động · chữ Playfair', spec: { layout: 'sale', palette: 'orange', font: 'playfair' } },
+  { id: 'service-teal-montserrat', name: 'Dịch vụ · Xanh ngọc · chữ Montserrat', spec: { layout: 'service', palette: 'teal', font: 'montserrat' } },
+  { id: 'menu-mustard-playfair', name: 'Menu quán · Vàng mù tạt · chữ Playfair', spec: { layout: 'menu', palette: 'mustard', font: 'playfair' } },
+  { id: 'swiss-clay-playfair', name: 'Tối giản Thuỵ Sĩ · Đất nung · chữ Playfair', spec: { layout: 'swiss', palette: 'clay', font: 'playfair' } },
+  { id: 'grand-dark-montserrat', name: 'Khai trương · Đen vàng · chữ Montserrat', spec: { layout: 'grand', palette: 'dark', font: 'montserrat' } },
+  { id: 'course-dark-playfair', name: 'Lớp học · Đen vàng · chữ Playfair', spec: { layout: 'course', palette: 'dark', font: 'playfair' } },
+  { id: 'grand-lavender-baloo', name: 'Khai trương · Lavender · chữ Baloo', spec: { layout: 'grand', palette: 'lavender', font: 'baloo' } },
+  { id: 'swiss-clay-bvp', name: 'Tối giản Thuỵ Sĩ · Đất nung · chữ Be Vietnam', spec: { layout: 'swiss', palette: 'clay', font: 'bvp' } },
+  { id: 'grand-red-playfair', name: 'Khai trương · Đỏ may mắn · chữ Playfair', spec: { layout: 'grand', palette: 'red', font: 'playfair' } },
+  { id: 'menu-orange-bvp', name: 'Menu quán · Cam năng động · chữ Be Vietnam', spec: { layout: 'menu', palette: 'orange', font: 'bvp' } },
+  { id: 'brutal-retro70-baloo', name: 'Khối đậm (brutal) · Retro 70s · chữ Baloo', spec: { layout: 'brutal', palette: 'retro70', font: 'baloo' } },
+  { id: 'menu-lavender-playfair', name: 'Menu quán · Lavender · chữ Playfair', spec: { layout: 'menu', palette: 'lavender', font: 'playfair' } },
+  { id: 'swiss-lavender-bvp', name: 'Tối giản Thuỵ Sĩ · Lavender · chữ Be Vietnam', spec: { layout: 'swiss', palette: 'lavender', font: 'bvp' } },
+  { id: 'menu-clay-playfair', name: 'Menu quán · Đất nung · chữ Playfair', spec: { layout: 'menu', palette: 'clay', font: 'playfair' } },
+  { id: 'grand-orange-baloo', name: 'Khai trương · Cam năng động · chữ Baloo', spec: { layout: 'grand', palette: 'orange', font: 'baloo' } },
+  { id: 'grand-candy-bvp', name: 'Khai trương · Kẹo hồng · chữ Be Vietnam', spec: { layout: 'grand', palette: 'candy', font: 'bvp' } },
+  { id: 'hiring-purple-playfair', name: 'Tuyển dụng · Tím · chữ Playfair', spec: { layout: 'hiring', palette: 'purple', font: 'playfair' } },
+  { id: 'course-candy-playfair', name: 'Lớp học · Kẹo hồng · chữ Playfair', spec: { layout: 'course', palette: 'candy', font: 'playfair' } },
+  { id: 'grand-teal-bvp', name: 'Khai trương · Xanh ngọc · chữ Be Vietnam', spec: { layout: 'grand', palette: 'teal', font: 'bvp' } },
+  { id: 'menu-mustard-montserrat', name: 'Menu quán · Vàng mù tạt · chữ Montserrat', spec: { layout: 'menu', palette: 'mustard', font: 'montserrat' } },
+  { id: 'menu-red-playfair', name: 'Menu quán · Đỏ may mắn · chữ Playfair', spec: { layout: 'menu', palette: 'red', font: 'playfair' } },
+  { id: 'course-clay-oswald', name: 'Lớp học · Đất nung · chữ Oswald', spec: { layout: 'course', palette: 'clay', font: 'oswald' } },
+  { id: 'hiring-candy-bvp', name: 'Tuyển dụng · Kẹo hồng · chữ Be Vietnam', spec: { layout: 'hiring', palette: 'candy', font: 'bvp' } },
+  { id: 'sale-clay-baloo', name: 'Khuyến mãi · Đất nung · chữ Baloo', spec: { layout: 'sale', palette: 'clay', font: 'baloo' } },
+  { id: 'course-mustard-playfair', name: 'Lớp học · Vàng mù tạt · chữ Playfair', spec: { layout: 'course', palette: 'mustard', font: 'playfair' } },
+  { id: 'grand-clay-oswald', name: 'Khai trương · Đất nung · chữ Oswald', spec: { layout: 'grand', palette: 'clay', font: 'oswald' } },
+  { id: 'swiss-tileblue-baloo', name: 'Tối giản Thuỵ Sĩ · Gạch bông lam · chữ Baloo', spec: { layout: 'swiss', palette: 'tileblue', font: 'baloo' } },
+  { id: 'retro-indigo-playfair', name: 'Retro tia nắng · Indigo · chữ Playfair', spec: { layout: 'retro', palette: 'indigo', font: 'playfair' } },
+]);
 
 // ---------- nội dung ----------
 export type FLData = Record<string, string>;

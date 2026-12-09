@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 import { strFromU8, unzipSync } from 'fflate';
 
 test('Studio cardecal: mẫu, khổ, chữ dài, bản in và ảnh 3D', async ({page}) => {
-  test.setTimeout(240_000);
+  test.setTimeout(1108800);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('/studio/cardecal');
@@ -17,6 +17,8 @@ test('Studio cardecal: mẫu, khổ, chữ dài, bản in và ảnh 3D', async (
 
   for (const template of await templates.all()) {
     await template.click();
+    const mau = await template.getAttribute('data-mau');
+    if (mau?.startsWith('st-')) { await page.waitForTimeout(1500); const el = page.getByTestId('cd-preview').locator(':scope > svg'); await el.scrollIntoViewIfNeeded(); const bb = (await el.boundingBox())!; await page.screenshot({ clip: bb, path: path.resolve(process.env.QC_OUT ?? '../output/cardecal/qc', `style-${mau}.png`) }); }
     const options = await sizes.locator('option').evaluateAll((items) =>
       items.map((item) => (item as HTMLOptionElement).value));
     for (const option of options) {

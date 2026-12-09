@@ -15,11 +15,22 @@ export const AW_KINDS: { id: AWKind; name: string; sub: string }[] = [
 export const AW_PROJ: Record<AWKind, number[]> = { retract: [1500, 2000, 2500, 3000], dome: [800, 1000, 1200], french: [800, 1000, 1200] };
 const PITCH: Record<AWKind, number> = { retract: 15, dome: 0, french: 35 };
 
-export type AWFabric = 'stripe' | 'solid' | 'print';
+export type AWFabric = 'stripe' | 'solid' | 'print' | 'ink' | 'tile' | 'rainbow' | 'dots';
+export const awIsPrint = (f: AWFabric) => f !== 'stripe' && f !== 'solid';
 export const AW_FABRICS: { id: AWFabric; name: string }[] = [
   { id: 'stripe', name: 'Sọc màu cổ điển' },
   { id: 'solid', name: 'Bạt trơn 1 màu' },
   { id: 'print', name: 'Bạt in kỹ thuật số' },
+  { id: 'ink', name: 'In vòng thư pháp' },
+  { id: 'tile', name: 'In gạch bông' },
+  { id: 'rainbow', name: 'In sọc cầu vồng retro' },
+  { id: 'dots', name: 'In chấm bi dễ thương' },
+];
+export const AW_STYLES: { id: string; name: string; fabric: AWFabric }[] = [
+  { id: 'thuphap', name: 'Thư pháp', fabric: 'ink' },
+  { id: 'gachbong', name: 'Gạch bông', fabric: 'tile' },
+  { id: 'retro', name: 'Retro 70s', fabric: 'rainbow' },
+  { id: 'cute', name: 'Dễ thương', fabric: 'dots' },
 ];
 export type AWEdge = 'scallop' | 'wave' | 'straight';
 export const AW_EDGES: { id: AWEdge; name: string }[] = [
@@ -46,10 +57,12 @@ export const AW_FONTS: AWFont[] = [
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400 },
   { id: 'dancing', name: 'Dancing', family: 'Dancing Script', weight: 700 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const awFont = (id: string) => AW_FONTS.find((f) => f.id === id) || AW_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const AW_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Lobster&family=Dancing+Script:wght@700&display=swap');`;
+export const AW_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Lobster&family=Mansalva&family=Bungee&family=Dancing+Script:wght@700&display=swap');`;
 
 const mcache = new Map<string, { w: number; a: number; d: number }>();
 let mctx: CanvasRenderingContext2D | null = null;
@@ -100,7 +113,7 @@ export function useAWFonts(): boolean {
 }
 
 // ---------- bảng màu ----------
-export interface AWPalette { id: string; name: string; a: string; b: string; val: string; ink: string }
+export interface AWPalette { id: string; name: string; a: string; b: string; val: string; ink: string; x?: string; x2?: string }
 export const AW_PALETTES: AWPalette[] = [
   { id: 'coffee', name: 'Nâu cà phê', a: '#6B4226', b: '#F3E6D0', val: '#5A3620', ink: '#F6EAD5' },
   { id: 'redwhite', name: 'Đỏ trắng', a: '#C8102E', b: '#FFFFFF', val: '#B30E28', ink: '#FFFFFF' },
@@ -111,7 +124,15 @@ export const AW_PALETTES: AWPalette[] = [
   { id: 'teal', name: 'Xanh ngọc', a: '#127C7A', b: '#FFFFFF', val: '#0F6B69', ink: '#FFFFFF' },
   { id: 'yellow', name: 'Vàng đen', a: '#F2C230', b: '#232323', val: '#1F1F1F', ink: '#F2C230' },
   { id: 'terra', name: 'Đất nung', a: '#C0603C', b: '#F6E7D8', val: '#A84F2F', ink: '#FBEFE3' },
+  { id: 'inkpaper', name: 'Giấy dó mực tàu', a: '#1E1A17', b: '#F3EBDA', val: '#1E1A17', ink: '#F3EBDA', x: '#A8262B' },
+  { id: 'tileblue', name: 'Gạch bông lam', a: '#1F4E79', b: '#F4EEE0', val: '#1F4E79', ink: '#F4EEE0', x: '#D9A441' },
+  { id: 'retro70', name: 'Retro 70s', a: '#E8603C', b: '#F3E6CF', val: '#3A2418', ink: '#F2B33D', x: '#F2B33D', x2: '#2E8C83' },
+  { id: 'candy', name: 'Kẹo hồng', a: '#E2557A', b: '#FDE7EE', val: '#C23B63', ink: '#FFFFFF', x: '#FFB84C' },
   { id: 'lavender', name: 'Tím lavender', a: '#8A79B5', b: '#F5F1FA', val: '#75649F', ink: '#FFFFFF' },
+  { id: 'mint', name: 'Bạc hà', a: '#2E9C7C', b: '#F1FAF6', val: '#17634F', ink: '#FFFFFF', x: '#FFC857' },
+  { id: 'ocean', name: 'Xanh biển', a: '#0E4C75', b: '#F2F6FA', val: '#0B3A57', ink: '#FFFFFF', x: '#F2B544' },
+  { id: 'mustard', name: 'Vàng mù tạt', a: '#D99A1C', b: '#FFF6DE', val: '#3A2A08', ink: '#FFE7A8', x: '#7A2E16' },
+  { id: 'coral', name: 'San hô', a: '#E8553A', b: '#FFF4EF', val: '#B23A22', ink: '#FFFFFF', x: '#FFC857' },
 ];
 export const awPalette = (id: string) => AW_PALETTES.find((p) => p.id === id) || AW_PALETTES[0];
 
@@ -151,7 +172,183 @@ export const AW_TEMPLATES: AWTemplate[] = [
   T('food-blackgold', 'Quán ăn đen vàng lặp tên', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'blackgold', font: 'oswald', layout: 'repeat', canopy: 'brand' }),
   T('grocery-green', 'Tạp hoá xanh rêu', 'grocery', { kind: 'french', proj: 1200, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'green', font: 'montserrat', layout: 'split', canopy: 'logo' }),
   T('spa-teal', 'Spa xanh ngọc vòm', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'scallop', fabric: 'solid', stripeMm: 200, palette: 'teal', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('st-ink-tea', 'Trà quán thư pháp', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'straight', fabric: 'ink', stripeMm: 200, palette: 'inkpaper', font: 'brush', layout: 'center', canopy: 'none' }),
+  T('st-ink-food', 'Quán phở thư pháp', 'food', { kind: 'french', proj: 1000, valH: 300, edge: 'wave', fabric: 'ink', stripeMm: 200, palette: 'inkpaper', font: 'brush', layout: 'split', canopy: 'none' }),
+  T('st-tile-cafe', 'Cà phê gạch bông', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'tileblue', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('st-tile-bakery', 'Tiệm bánh vòm gạch bông', 'bakery', { kind: 'dome', proj: 1000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'tileblue', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('st-retro-shop', 'Shop sọc retro 70s', 'shop', { kind: 'retract', proj: 1500, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'retro70', font: 'bungee', layout: 'stack', canopy: 'none' }),
+  T('st-retro-food', 'Quán ăn retro', 'food', { kind: 'french', proj: 1200, valH: 300, edge: 'straight', fabric: 'rainbow', stripeMm: 150, palette: 'retro70', font: 'bungee', layout: 'center', canopy: 'none' }),
+  T('st-dots-bakery', 'Tiệm bánh chấm bi hồng', 'bakery', { kind: 'dome', proj: 1000, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'candy', font: 'baloo', layout: 'center', canopy: 'logo' }),
+  T('st-dots-spa', 'Nail chấm bi kẹo hồng', 'spa', { kind: 'retract', proj: 1500, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'candy', font: 'baloo', layout: 'center', canopy: 'none' }),
   T('shop-lavender', 'Shop sọc lavender', 'shop', { kind: 'retract', proj: 1500, valH: 250, edge: 'wave', fabric: 'stripe', stripeMm: 150, palette: 'lavender', font: 'montserrat', layout: 'repeat', canopy: 'none' }),
+  T('st-ink-spa', 'Spa thư pháp', 'spa', { kind: 'retract', proj: 1500, valH: 300, edge: 'straight', fabric: 'ink', stripeMm: 200, palette: 'inkpaper', font: 'brush', layout: 'center', canopy: 'none' }),
+  T('st-tile-food', 'Quán cơm gạch bông', 'food', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'tileblue', font: 'playfair', layout: 'stack', canopy: 'none' }),
+  T('st-retro-cafe', 'Cà phê sọc retro 70s', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'retro70', font: 'bungee', layout: 'center', canopy: 'none' }),
+  T('st-dots-shop', 'Shop chấm bi hồng', 'shop', { kind: 'dome', proj: 1000, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'blush', font: 'baloo', layout: 'center', canopy: 'logo' }),
+  T('st-ink-bakery', 'Tiệm bánh thư pháp', 'bakery', { kind: 'retract', proj: 2000, valH: 400, edge: 'straight', fabric: 'ink', stripeMm: 200, palette: 'inkpaper', font: 'brush', layout: 'center', canopy: 'none' }),
+  T('st-tile-spa', 'Spa gạch bông', 'spa', { kind: 'dome', proj: 1000, valH: 300, edge: 'straight', fabric: 'tile', stripeMm: 200, palette: 'tileblue', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('st-retro-bakery', 'Tiệm bánh sọc retro', 'bakery', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'retro70', font: 'bungee', layout: 'center', canopy: 'none' }),
+  T('st-dots-cafe', 'Cà phê chấm bi', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'lavender', font: 'baloo', layout: 'center', canopy: 'none' }),
+  T('m60-cafe-stripe-mint-0', 'Cà phê sọc bạc hà', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 200, palette: 'mint', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m60-cafe-solid-ocean-1', 'Cà phê vòm xanh biển', 'cafe', { kind: 'dome', proj: 1000, valH: 300, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'ocean', font: 'lobster', layout: 'center', canopy: 'logo' }),
+  T('m60-bakery-stripe-coral-2', 'Tiệm bánh sọc san hô', 'bakery', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'stripe', stripeMm: 200, palette: 'coral', font: 'dancing', layout: 'stack', canopy: 'none' }),
+  T('m60-bakery-dots-mustard-3', 'Tiệm bánh chấm bi vàng', 'bakery', { kind: 'french', proj: 1000, valH: 250, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'mustard', font: 'baloo', layout: 'center', canopy: 'none' }),
+  T('m60-food-stripe-mustard-4', 'Quán ăn sọc mù tạt', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'mustard', font: 'oswald', layout: 'repeat', canopy: 'none' }),
+  T('m60-food-tile-ocean-5', 'Cơm nhà · gạch bông biển', 'food', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'ocean', font: 'playfair', layout: 'stack', canopy: 'none' }),
+  T('m60-grocery-solid-mint-6', 'Tạp hoá bạc hà', 'grocery', { kind: 'retract', proj: 2000, valH: 300, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'mint', font: 'montserrat', layout: 'split', canopy: 'brand' }),
+  T('m60-grocery-stripe-coral-7', 'Tạp hoá sọc san hô', 'grocery', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'coral', font: 'oswald', layout: 'split', canopy: 'none' }),
+  T('m60-spa-dots-mint-8', 'Spa chấm bi bạc hà', 'spa', { kind: 'dome', proj: 1000, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'mint', font: 'dancing', layout: 'center', canopy: 'logo' }),
+  T('m60-spa-ink-ocean-9', 'Spa · thư pháp biển xanh', 'spa', { kind: 'retract', proj: 1500, valH: 300, edge: 'straight', fabric: 'ink', stripeMm: 200, palette: 'ocean', font: 'brush', layout: 'center', canopy: 'none' }),
+  T('m60-shop-solid-coral-10', 'Shop vòm san hô', 'shop', { kind: 'dome', proj: 1000, valH: 300, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'coral', font: 'montserrat', layout: 'center', canopy: 'logo' }),
+  T('m60-shop-rainbow-mustard-11', 'Shop retro mù tạt', 'shop', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'mustard', font: 'bungee', layout: 'center', canopy: 'none' }),
+  T('m60-cafe-rainbow-ocean-12', 'Cà phê retro biển', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'ocean', font: 'bungee', layout: 'center', canopy: 'none' }),
+  T('m60-food-print-coral-13', 'Quán ăn in tên san hô', 'food', { kind: 'french', proj: 1200, valH: 300, edge: 'straight', fabric: 'print', stripeMm: 200, palette: 'coral', font: 'baloo', layout: 'stack', canopy: 'brand' }),
+  T('m60-bakery-tile-mint-14', 'Tiệm bánh gạch bông bạc hà', 'bakery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'mint', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m60-shop-ink-mustard-15', 'Shop thư pháp vàng', 'shop', { kind: 'retract', proj: 2000, valH: 400, edge: 'straight', fabric: 'ink', stripeMm: 200, palette: 'mustard', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m76-grocery-stripe-green-0', 'Tạp hoá sọc xanh lá', 'grocery', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 250, palette: 'green', font: 'oswald', layout: 'repeat', canopy: 'none' }),
+  T('m76-grocery-solid-navy-1', 'Tạp hoá navy in tên mái', 'grocery', { kind: 'retract', proj: 2000, valH: 300, edge: 'straight', fabric: 'print', stripeMm: 200, palette: 'navy', font: 'montserrat', layout: 'stack', canopy: 'brand' }),
+  T('m76-grocery-tile-terra-2', 'Tạp hoá gạch bông đất nung', 'grocery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'terra', font: 'playfair', layout: 'split', canopy: 'none' }),
+  T('m76-food-stripe-yellow-3', 'Quán bún sọc vàng', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'wave', fabric: 'stripe', stripeMm: 200, palette: 'yellow', font: 'baloo', layout: 'center', canopy: 'none' }),
+  T('m76-food-ink-inkpaper-4', 'Mực tàu giấy dó · quán phở', 'food', { kind: 'retract', proj: 2000, valH: 400, edge: 'straight', fabric: 'ink', stripeMm: 200, palette: 'inkpaper', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m76-food-dots-candy-5', 'Quán ăn vặt chấm bi', 'food', { kind: 'french', proj: 1200, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'candy', font: 'baloo', layout: 'center', canopy: 'none' }),
+  T('m76-cafe-tile-tileblue-6', 'Gạch bông Sài Gòn · quán cà phê', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'tileblue', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m76-cafe-solid-blackgold-7', 'Cà phê vòm đen kim', 'cafe', { kind: 'dome', proj: 1200, valH: 300, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'blackgold', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('m76-cafe-stripe-teal-8', 'Trà sữa sọc xanh ngọc', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'stripe', stripeMm: 200, palette: 'teal', font: 'lobster', layout: 'stack', canopy: 'none' }),
+  T('m76-bakery-print-blush-9', 'Tiệm bánh in tên hồng', 'bakery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'print', stripeMm: 200, palette: 'blush', font: 'dancing', layout: 'stack', canopy: 'brand' }),
+  T('m76-bakery-rainbow-terra-10', 'Tiệm bánh retro đất nung', 'bakery', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'terra', font: 'bungee', layout: 'center', canopy: 'none' }),
+  T('m76-spa-solid-lavender-11', 'Tiệm nail oải hương', 'spa', { kind: 'dome', proj: 1000, valH: 300, edge: 'scallop', fabric: 'solid', stripeMm: 200, palette: 'lavender', font: 'dancing', layout: 'center', canopy: 'logo' }),
+  T('m76-spa-stripe-blush-12', 'Tiệm tóc sọc hồng', 'spa', { kind: 'retract', proj: 1500, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 150, palette: 'blush', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m76-shop-stripe-navy-13', 'Shop quần áo sọc navy', 'shop', { kind: 'retract', proj: 2000, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'navy', font: 'montserrat', layout: 'split', canopy: 'none' }),
+  T('m76-shop-dots-teal-14', 'Shop phụ kiện chấm bi', 'shop', { kind: 'french', proj: 1000, valH: 250, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'teal', font: 'baloo', layout: 'center', canopy: 'none' }),
+  T('m76-shop-ink-coffee-15', 'Tiệm trà mực nâu', 'shop', { kind: 'retract', proj: 2000, valH: 400, edge: 'straight', fabric: 'ink', stripeMm: 200, palette: 'coffee', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m92-split-mustard-1', 'Quán phở thư pháp · Vàng mù tạt', 'food', { kind: 'french', proj: 1000, valH: 300, edge: 'wave', fabric: 'ink', stripeMm: 200, palette: 'mustard', font: 'brush', layout: 'split', canopy: 'none' }),
+  T('m92-center-redwhite-2', 'Cà phê chấm bi · Đỏ trắng', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'redwhite', font: 'baloo', layout: 'center', canopy: 'none' }),
+  T('m92-repeat-teal-3', 'Quán ăn sọc xanh ngọc', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 250, palette: 'teal', font: 'baloo', layout: 'repeat', canopy: 'none' }),
+  T('m92-stack-navy-4', 'Spa vòm lavender · Navy trắng', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'navy', font: 'dancing', layout: 'stack', canopy: 'logo' }),
+  T('m92-split-tileblue-5', 'Cà phê đen vàng · Gạch bông lam', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'tileblue', font: 'oswald', layout: 'split', canopy: 'brand' }),
+  T('m92-center-teal-6', 'Cà phê navy sọc · Xanh ngọc', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 200, palette: 'teal', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('m92-repeat-terra-7', 'Quán ăn sọc mù tạt · Đất nung', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'terra', font: 'oswald', layout: 'repeat', canopy: 'none' }),
+  T('m92-stack-inkpaper-8', 'Trà sữa sọc xanh ngọc · Giấy dó mực tàu', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'stripe', stripeMm: 200, palette: 'inkpaper', font: 'lobster', layout: 'stack', canopy: 'none' }),
+  T('m92-split-tileblue-9', 'Tiệm bánh kiểu Pháp · Gạch bông lam', 'bakery', { kind: 'french', proj: 1000, valH: 250, edge: 'wave', fabric: 'stripe', stripeMm: 250, palette: 'tileblue', font: 'playfair', layout: 'split', canopy: 'none' }),
+  T('m92-center-coral-10', 'Tiệm bánh gạch bông bạc hà · San hô', 'bakery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'coral', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m92-repeat-candy-11', 'Quán ăn sọc mù tạt · Kẹo hồng', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'candy', font: 'oswald', layout: 'repeat', canopy: 'none' }),
+  T('m92-stack-teal-12', 'Spa vòm lavender · Xanh ngọc', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'teal', font: 'dancing', layout: 'stack', canopy: 'logo' }),
+  T('m92-split-ocean-13', 'Tạp hoá gạch bông đất nung · Xanh biển', 'grocery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'ocean', font: 'playfair', layout: 'split', canopy: 'none' }),
+  T('m92-center-retro70-14', 'Tiệm bánh chấm bi hồng · Retro 70s', 'bakery', { kind: 'dome', proj: 1000, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'retro70', font: 'baloo', layout: 'center', canopy: 'logo' }),
+  T('m92-repeat-ocean-15', 'Quán ăn sọc mù tạt · Xanh biển', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'ocean', font: 'oswald', layout: 'repeat', canopy: 'none' }),
+  T('m92-stack-mint-16', 'Shop sọc retro 70s · Bạc hà', 'shop', { kind: 'retract', proj: 1500, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'mint', font: 'bungee', layout: 'stack', canopy: 'none' }),
+  T('m140-stack-teal-12-terra-1', 'Spa vòm lavender · Đất nung', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'terra', font: 'dancing', layout: 'stack', canopy: 'logo' }),
+  T('m140-split-tileblue-9-mustard-2', 'Tiệm bánh kiểu Pháp · Vàng mù tạt', 'bakery', { kind: 'french', proj: 1000, valH: 250, edge: 'wave', fabric: 'stripe', stripeMm: 250, palette: 'mustard', font: 'playfair', layout: 'split', canopy: 'none' }),
+  T('m140-center-coral-10-teal-3', 'Tiệm bánh gạch bông bạc hà · Xanh ngọc', 'bakery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'teal', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m140-stack-inkpaper-8-candy-4', 'Trà sữa sọc xanh ngọc · Kẹo hồng', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'stripe', stripeMm: 200, palette: 'candy', font: 'lobster', layout: 'stack', canopy: 'none' }),
+  T('m140-food-print-coral-13-lavender-5', 'Quán ăn in tên tím lavender', 'food', { kind: 'french', proj: 1200, valH: 300, edge: 'straight', fabric: 'print', stripeMm: 200, palette: 'lavender', font: 'baloo', layout: 'stack', canopy: 'brand' }),
+  T('m140-grocery-redwhite-candy-6', 'Tạp hoá kẹo hồng', 'grocery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 250, palette: 'candy', font: 'baloo', layout: 'repeat', canopy: 'none' }),
+  T('m140-stack-teal-12-candy-7', 'Spa vòm lavender · Kẹo hồng', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'candy', font: 'dancing', layout: 'stack', canopy: 'logo' }),
+  T('m140-food-repeat-blackgold-8', 'Quán ăn đen ánh vàng', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 250, palette: 'blackgold', font: 'baloo', layout: 'repeat', canopy: 'none' }),
+  T('m140-grocery-tile-terra-2-candy-9', 'Tạp hoá gạch bông kẹo hồng', 'grocery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'candy', font: 'playfair', layout: 'split', canopy: 'none' }),
+  T('m140-grocery-stripe-coral-7-mint-10', 'Tạp hoá sọc bạc hà', 'grocery', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'mint', font: 'oswald', layout: 'split', canopy: 'none' }),
+  T('m140-grocery-tile-terra-2-blush-11', 'Tạp hoá gạch bông hồng phấn', 'grocery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'blush', font: 'playfair', layout: 'split', canopy: 'none' }),
+  T('m140-spa-dots-mint-8-coral-12', 'Spa chấm bi san hô', 'spa', { kind: 'dome', proj: 1000, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'coral', font: 'dancing', layout: 'center', canopy: 'logo' }),
+  T('m140-st-retro-shop-inkpaper-13', 'Shop sọc giấy dó mực tàu', 'shop', { kind: 'retract', proj: 1500, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'inkpaper', font: 'bungee', layout: 'stack', canopy: 'none' }),
+  T('m140-cafe-stripe-mint-0-yellow-14', 'Cà phê sọc vàng đen', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 200, palette: 'yellow', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m140-stack-navy-4-mustard-15', 'Spa vòm lavender · Vàng mù tạt', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'mustard', font: 'dancing', layout: 'stack', canopy: 'logo' }),
+  T('m140-cafe-stripe-teal-8-terra-16', 'Trà sữa sọc đất nung', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'stripe', stripeMm: 200, palette: 'terra', font: 'lobster', layout: 'stack', canopy: 'none' }),
+  T('m188-food-repeat-blackgold-8-navy-1', 'Quán ăn navy trắng', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 250, palette: 'navy', font: 'baloo', layout: 'repeat', canopy: 'none' }),
+  T('m188-spa-teal-terra-2', 'Spa đất nung vòm', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'scallop', fabric: 'solid', stripeMm: 200, palette: 'terra', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('m188-food-repeat-blackgold-8-terra-3', 'Quán ăn đất nung', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 250, palette: 'terra', font: 'baloo', layout: 'repeat', canopy: 'none' }),
+  T('m188-st-dots-spa-tileblue-4', 'Nail chấm bi gạch bông lam', 'spa', { kind: 'retract', proj: 1500, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'tileblue', font: 'baloo', layout: 'center', canopy: 'none' }),
+  T('m188-stack-inkpaper-8-candy-4-blackgold-5', 'Trà sữa sọc xanh ngọc · Đen ánh vàng', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'stripe', stripeMm: 200, palette: 'blackgold', font: 'lobster', layout: 'stack', canopy: 'none' }),
+  T('m188-stack-teal-12-candy-7-tileblue-6', 'Spa vòm lavender · Gạch bông lam', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'tileblue', font: 'dancing', layout: 'stack', canopy: 'logo' }),
+  T('m188-repeat-terra-7-tileblue-7', 'Quán ăn sọc mù tạt · Gạch bông lam', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'tileblue', font: 'oswald', layout: 'repeat', canopy: 'none' }),
+  T('m188-grocery-tile-terra-2-teal-8', 'Tạp hoá gạch bông xanh ngọc', 'grocery', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'tile', stripeMm: 200, palette: 'teal', font: 'playfair', layout: 'split', canopy: 'none' }),
+  T('m188-food-teal-green-9', 'Quán ăn xanh rêu kem', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 250, palette: 'green', font: 'baloo', layout: 'split', canopy: 'none' }),
+  T('m188-spa-teal-lavender-10', 'Spa tím lavender vòm', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'scallop', fabric: 'solid', stripeMm: 200, palette: 'lavender', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('m188-stack-navy-4-retro70-11', 'Spa vòm lavender · Retro 70s', 'spa', { kind: 'dome', proj: 1000, valH: 250, edge: 'straight', fabric: 'solid', stripeMm: 200, palette: 'retro70', font: 'dancing', layout: 'stack', canopy: 'logo' }),
+  T('m188-cafe-terra-tileblue-12', 'Cà phê sọc gạch bông lam', 'cafe', { kind: 'french', proj: 1000, valH: 250, edge: 'scallop', fabric: 'stripe', stripeMm: 250, palette: 'tileblue', font: 'lobster', layout: 'stack', canopy: 'none' }),
+  T('m188-repeat-teal-3-retro70-13', 'Quán ăn sọc retro 70s', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 250, palette: 'retro70', font: 'baloo', layout: 'repeat', canopy: 'none' }),
+  T('m188-cafe-stripe-teal-8-tileblue-14', 'Trà sữa sọc gạch bông lam', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'stripe', stripeMm: 200, palette: 'tileblue', font: 'lobster', layout: 'stack', canopy: 'none' }),
+  T('m188-st-retro-shop-ocean-15', 'Shop sọc xanh biển', 'shop', { kind: 'retract', proj: 1500, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'ocean', font: 'bungee', layout: 'stack', canopy: 'none' }),
+  T('m188-bakery-rainbow-terra-10-inkpaper-16', 'Tiệm bánh retro giấy dó mực tàu', 'bakery', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'inkpaper', font: 'bungee', layout: 'center', canopy: 'none' }),
+  T('m188-center-teal-6-retro70-17', 'Cà phê navy sọc · Retro 70s', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 200, palette: 'retro70', font: 'playfair', layout: 'center', canopy: 'logo' }),
+  T('m188-cafe-stripe-mint-0-yellow-14-ocean-18', 'Cà phê sọc xanh biển', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'scallop', fabric: 'stripe', stripeMm: 200, palette: 'ocean', font: 'playfair', layout: 'center', canopy: 'none' }),
+  T('m188-food-repeat-blackgold-8-ocean-19', 'Quán ăn xanh biển', 'food', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 250, palette: 'ocean', font: 'baloo', layout: 'repeat', canopy: 'none' }),
+  T('m188-bakery-rainbow-terra-10-coral-20', 'Tiệm bánh retro san hô', 'bakery', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'coral', font: 'bungee', layout: 'center', canopy: 'none' }),
+  T('m188-split-mustard-1-blackgold-21', 'Quán phở thư pháp · Đen ánh vàng', 'food', { kind: 'french', proj: 1000, valH: 300, edge: 'wave', fabric: 'ink', stripeMm: 200, palette: 'blackgold', font: 'brush', layout: 'split', canopy: 'none' }),
+  T('m188-spa-dots-mint-8-coral-12-blackgold-22', 'Spa chấm bi đen ánh vàng', 'spa', { kind: 'dome', proj: 1000, valH: 300, edge: 'scallop', fabric: 'dots', stripeMm: 200, palette: 'blackgold', font: 'dancing', layout: 'center', canopy: 'logo' }),
+  T('m188-st-retro-cafe-blush-23', 'Cà phê sọc hồng phấn', 'cafe', { kind: 'retract', proj: 2000, valH: 300, edge: 'wave', fabric: 'rainbow', stripeMm: 200, palette: 'blush', font: 'bungee', layout: 'center', canopy: 'none' }),
+  T('m188-grocery-stripe-coral-7-mustard-24', 'Tạp hoá sọc vàng mù tạt', 'grocery', { kind: 'retract', proj: 2500, valH: 300, edge: 'straight', fabric: 'stripe', stripeMm: 200, palette: 'mustard', font: 'oswald', layout: 'split', canopy: 'none' }),
+  T('m193-shop-ink-mustard-15-terra', 'Đất nung · in vòng thư pháp tên giữa', 'shop', {'kind':'retract','proj':2000,'valH':400,'edge':'straight','fabric':'ink','stripeMm':200,'palette':'terra','font':'playfair','layout':'center','canopy':'none'}),
+  T('m193-st-dots-cafe-navy', 'Navy trắng · in chấm bi dễ thương tên giữa', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'dots','stripeMm':200,'palette':'navy','font':'baloo','layout':'center','canopy':'none'}),
+  T('m193-spa-teal-lavender-10-yellow', 'Vàng đen · bạt trơn 1 màu tên giữa', 'spa', {'kind':'dome','proj':1000,'valH':250,'edge':'scallop','fabric':'solid','stripeMm':200,'palette':'yellow','font':'playfair','layout':'center','canopy':'logo'}),
+  T('m193-cafe-stripe-mint-0-tileblue', 'Gạch bông lam · sọc màu cổ điển tên giữa', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':200,'palette':'tileblue','font':'playfair','layout':'center','canopy':'none'}),
+  T('m193-grocery-tile-terra-2-blush-11-mustard', 'Vàng mù tạt · in gạch bông tên | hotline', 'grocery', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'tile','stripeMm':200,'palette':'mustard','font':'playfair','layout':'split','canopy':'none'}),
+  T('m193-food-tile-ocean-5-coffee', 'Nâu cà phê · in gạch bông tên + slogan', 'food', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'tile','stripeMm':200,'palette':'coffee','font':'playfair','layout':'stack','canopy':'none'}),
+  T('m193-stack-teal-12-blush', 'Hồng phấn · bạt trơn 1 màu tên + slogan', 'spa', {'kind':'dome','proj':1000,'valH':250,'edge':'straight','fabric':'solid','stripeMm':200,'palette':'blush','font':'dancing','layout':'stack','canopy':'logo'}),
+  T('m193-shop-stripe-navy-13-terra', 'Đất nung · sọc màu cổ điển tên | hotline', 'shop', {'kind':'retract','proj':2000,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':200,'palette':'terra','font':'montserrat','layout':'split','canopy':'none'}),
+  T('m193-center-teal-6-terra', 'Đất nung · sọc màu cổ điển tên giữa', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':200,'palette':'terra','font':'playfair','layout':'center','canopy':'logo'}),
+  T('m193-grocery-stripe-green-0-candy', 'Kẹo hồng · sọc màu cổ điển lặp tên', 'grocery', {'kind':'retract','proj':2500,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':250,'palette':'candy','font':'oswald','layout':'repeat','canopy':'none'}),
+  T('m193-split-mustard-1-blackgold-21-coral', 'San hô · in vòng thư pháp tên | hotline', 'food', {'kind':'french','proj':1000,'valH':300,'edge':'wave','fabric':'ink','stripeMm':200,'palette':'coral','font':'brush','layout':'split','canopy':'none'}),
+  T('m193-food-repeat-blackgold-8-terra-3-coral', 'San hô · sọc màu cổ điển lặp tên', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':250,'palette':'coral','font':'baloo','layout':'repeat','canopy':'none'}),
+  T('m193-grocery-redwhite-blackgold', 'Đen ánh vàng · sọc màu cổ điển lặp tên', 'grocery', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':250,'palette':'blackgold','font':'baloo','layout':'repeat','canopy':'none'}),
+  T('m193-grocery-tile-terra-2-coffee', 'Nâu cà phê · in gạch bông tên | hotline', 'grocery', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'tile','stripeMm':200,'palette':'coffee','font':'playfair','layout':'split','canopy':'none'}),
+  T('m193-st-tile-spa-yellow', 'Vàng đen · in gạch bông tên giữa', 'spa', {'kind':'dome','proj':1000,'valH':300,'edge':'straight','fabric':'tile','stripeMm':200,'palette':'yellow','font':'playfair','layout':'center','canopy':'logo'}),
+  T('m193-repeat-terra-7-tileblue-7-navy', 'Navy trắng · sọc màu cổ điển lặp tên', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':200,'palette':'navy','font':'oswald','layout':'repeat','canopy':'none'}),
+  T('m193-st-retro-shop-inkpaper-13-blush', 'Hồng phấn · in sọc cầu vồng retro tên + slogan', 'shop', {'kind':'retract','proj':1500,'valH':300,'edge':'wave','fabric':'rainbow','stripeMm':200,'palette':'blush','font':'bungee','layout':'stack','canopy':'none'}),
+  T('m193-center-coral-10-teal-3-inkpaper', 'Giấy dó mực tàu · in gạch bông tên giữa', 'bakery', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'tile','stripeMm':200,'palette':'inkpaper','font':'playfair','layout':'center','canopy':'none'}),
+  T('m193-spa-blush-ocean', 'Xanh biển · sọc màu cổ điển tên giữa', 'spa', {'kind':'french','proj':1000,'valH':250,'edge':'wave','fabric':'stripe','stripeMm':150,'palette':'ocean','font':'playfair','layout':'center','canopy':'none'}),
+  T('m193-grocery-stripe-green-0-blush', 'Hồng phấn · sọc màu cổ điển lặp tên', 'grocery', {'kind':'retract','proj':2500,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':250,'palette':'blush','font':'oswald','layout':'repeat','canopy':'none'}),
+  T('m193-food-teal-mint', 'Bạc hà · sọc màu cổ điển tên | hotline', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':250,'palette':'mint','font':'baloo','layout':'split','canopy':'none'}),
+  T('m193-grocery-stripe-coral-7-mint-10-inkpaper', 'Giấy dó mực tàu · sọc màu cổ điển tên | hotline', 'grocery', {'kind':'retract','proj':2500,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':200,'palette':'inkpaper','font':'oswald','layout':'split','canopy':'none'}),
+  T('m193-shop-green-yellow', 'Vàng đen · sọc màu cổ điển tên | hotline', 'shop', {'kind':'french','proj':1200,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':150,'palette':'yellow','font':'playfair','layout':'split','canopy':'none'}),
+  T('m193-st-ink-spa-green', 'Xanh rêu kem · in vòng thư pháp tên giữa', 'spa', {'kind':'retract','proj':1500,'valH':300,'edge':'straight','fabric':'ink','stripeMm':200,'palette':'green','font':'brush','layout':'center','canopy':'none'}),
+  T('m197-bakery-lavender-candy', 'Kẹo hồng · sọc màu cổ điển tên + slogan', 'bakery', {'kind':'retract','proj':1500,'valH':250,'edge':'wave','fabric':'stripe','stripeMm':200,'palette':'candy','font':'dancing','layout':'stack','canopy':'none'}),
+  T('m197-repeat-terra-7-yellow', 'Vàng đen · sọc màu cổ điển lặp tên', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':200,'palette':'yellow','font':'oswald','layout':'repeat','canopy':'none'}),
+  T('m197-st-tile-spa-yellow-ocean', 'Xanh biển · in gạch bông tên giữa', 'spa', {'kind':'dome','proj':1000,'valH':300,'edge':'straight','fabric':'tile','stripeMm':200,'palette':'ocean','font':'playfair','layout':'center','canopy':'logo'}),
+  T('m197-center-coral-10-teal-3-blush', 'Hồng phấn · in gạch bông tên giữa', 'bakery', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'tile','stripeMm':200,'palette':'blush','font':'playfair','layout':'center','canopy':'none'}),
+  T('m197-food-stripe-yellow-3-candy', 'Kẹo hồng · sọc màu cổ điển tên giữa', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'wave','fabric':'stripe','stripeMm':200,'palette':'candy','font':'baloo','layout':'center','canopy':'none'}),
+  T('m197-st-tile-food-blush', 'Hồng phấn · in gạch bông tên + slogan', 'food', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'tile','stripeMm':200,'palette':'blush','font':'playfair','layout':'stack','canopy':'none'}),
+  T('m197-food-teal-green-9-retro70', 'Retro 70s · sọc màu cổ điển tên | hotline', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':250,'palette':'retro70','font':'baloo','layout':'split','canopy':'none'}),
+  T('m197-center-redwhite-2-coffee', 'Nâu cà phê · in chấm bi dễ thương tên giữa', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'dots','stripeMm':200,'palette':'coffee','font':'baloo','layout':'center','canopy':'none'}),
+  T('m197-spa-dots-mint-8-tileblue', 'Gạch bông lam · in chấm bi dễ thương tên giữa', 'spa', {'kind':'dome','proj':1000,'valH':300,'edge':'scallop','fabric':'dots','stripeMm':200,'palette':'tileblue','font':'dancing','layout':'center','canopy':'logo'}),
+  T('m197-grocery-redwhite-blackgold-navy', 'Navy trắng · sọc màu cổ điển lặp tên', 'grocery', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':250,'palette':'navy','font':'baloo','layout':'repeat','canopy':'none'}),
+  T('m197-grocery-redwhite-candy-6-mustard', 'Vàng mù tạt · sọc màu cổ điển lặp tên', 'grocery', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':250,'palette':'mustard','font':'baloo','layout':'repeat','canopy':'none'}),
+  T('m197-cafe-stripe-mint-0-yellow-14-candy', 'Kẹo hồng · sọc màu cổ điển tên giữa', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':200,'palette':'candy','font':'playfair','layout':'center','canopy':'none'}),
+  T('m197-shop-black-redwhite', 'Đỏ trắng · sọc màu cổ điển tên giữa', 'shop', {'kind':'french','proj':1200,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':120,'palette':'redwhite','font':'montserrat','layout':'center','canopy':'none'}),
+  T('m197-cafe-stripe-teal-8-tileblue-14-blush', 'Hồng phấn · sọc màu cổ điển tên + slogan', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'wave','fabric':'stripe','stripeMm':200,'palette':'blush','font':'lobster','layout':'stack','canopy':'none'}),
+  T('m197-stack-teal-12-terra-1-yellow', 'Vàng đen · bạt trơn 1 màu tên + slogan', 'spa', {'kind':'dome','proj':1000,'valH':250,'edge':'straight','fabric':'solid','stripeMm':200,'palette':'yellow','font':'dancing','layout':'stack','canopy':'logo'}),
+  T('m197-split-mustard-1-blackgold-21-coral-terra', 'Đất nung · in vòng thư pháp tên | hotline', 'food', {'kind':'french','proj':1000,'valH':300,'edge':'wave','fabric':'ink','stripeMm':200,'palette':'terra','font':'brush','layout':'split','canopy':'none'}),
+  T('m197-cafe-solid-blackgold-7-blush', 'Hồng phấn · bạt trơn 1 màu tên giữa', 'cafe', {'kind':'dome','proj':1200,'valH':300,'edge':'straight','fabric':'solid','stripeMm':200,'palette':'blush','font':'playfair','layout':'center','canopy':'logo'}),
+  T('m197-grocery-solid-navy-1-blackgold', 'Đen ánh vàng · bạt in kỹ thuật số tên + slogan', 'grocery', {'kind':'retract','proj':2000,'valH':300,'edge':'straight','fabric':'print','stripeMm':200,'palette':'blackgold','font':'montserrat','layout':'stack','canopy':'brand'}),
+  T('m197-shop-dots-teal-14-terra', 'Đất nung · in chấm bi dễ thương tên giữa', 'shop', {'kind':'french','proj':1000,'valH':250,'edge':'scallop','fabric':'dots','stripeMm':200,'palette':'terra','font':'baloo','layout':'center','canopy':'none'}),
+  T('m197-st-ink-spa-green-lavender', 'Tím lavender · in vòng thư pháp tên giữa', 'spa', {'kind':'retract','proj':1500,'valH':300,'edge':'straight','fabric':'ink','stripeMm':200,'palette':'lavender','font':'brush','layout':'center','canopy':'none'}),
+  T('m197-st-dots-cafe-navy-blackgold', 'Đen ánh vàng · in chấm bi dễ thương tên giữa', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'dots','stripeMm':200,'palette':'blackgold','font':'baloo','layout':'center','canopy':'none'}),
+  T('m197-bakery-tile-mint-14-yellow', 'Vàng đen · in gạch bông tên giữa', 'bakery', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'tile','stripeMm':200,'palette':'yellow','font':'playfair','layout':'center','canopy':'none'}),
+  T('m197-cafe-terra-tileblue-12-redwhite', 'Đỏ trắng · sọc màu cổ điển tên + slogan', 'cafe', {'kind':'french','proj':1000,'valH':250,'edge':'scallop','fabric':'stripe','stripeMm':250,'palette':'redwhite','font':'lobster','layout':'stack','canopy':'none'}),
+  T('m197-cafe-navy-green', 'Xanh rêu kem · sọc màu cổ điển tên giữa', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':200,'palette':'green','font':'playfair','layout':'center','canopy':'logo'}),
+  T('m199-bakery-tile-mint-14-yellow-coffee', 'Nâu cà phê · in gạch bông tên giữa', 'bakery', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'tile','stripeMm':200,'palette':'coffee','font':'playfair','layout':'center','canopy':'none'}),
+  T('m199-bakery-dots-mustard-3-blackgold', 'Đen ánh vàng · in chấm bi dễ thương tên giữa', 'bakery', {'kind':'french','proj':1000,'valH':250,'edge':'scallop','fabric':'dots','stripeMm':200,'palette':'blackgold','font':'baloo','layout':'center','canopy':'none'}),
+  T('m199-bakery-coffee-green', 'Xanh rêu kem · bạt trơn 1 màu tên giữa', 'bakery', {'kind':'dome','proj':1000,'valH':300,'edge':'scallop','fabric':'solid','stripeMm':200,'palette':'green','font':'playfair','layout':'center','canopy':'logo'}),
+  T('m199-spa-solid-lavender-11-blackgold', 'Đen ánh vàng · bạt trơn 1 màu tên giữa', 'spa', {'kind':'dome','proj':1000,'valH':300,'edge':'scallop','fabric':'solid','stripeMm':200,'palette':'blackgold','font':'dancing','layout':'center','canopy':'logo'}),
+  T('m199-st-retro-cafe-blush-23-candy', 'Kẹo hồng · in sọc cầu vồng retro tên giữa', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'wave','fabric':'rainbow','stripeMm':200,'palette':'candy','font':'bungee','layout':'center','canopy':'none'}),
+  T('m199-food-teal-green-9-ocean', 'Xanh biển · sọc màu cổ điển tên | hotline', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':250,'palette':'ocean','font':'baloo','layout':'split','canopy':'none'}),
+  T('m199-st-tile-spa-yellow-terra', 'Đất nung · in gạch bông tên giữa', 'spa', {'kind':'dome','proj':1000,'valH':300,'edge':'straight','fabric':'tile','stripeMm':200,'palette':'terra','font':'playfair','layout':'center','canopy':'logo'}),
+  T('m199-st-retro-food-green', 'Xanh rêu kem · in sọc cầu vồng retro tên giữa', 'food', {'kind':'french','proj':1200,'valH':300,'edge':'straight','fabric':'rainbow','stripeMm':150,'palette':'green','font':'bungee','layout':'center','canopy':'none'}),
+  T('m199-bakery-dots-mustard-3-green', 'Xanh rêu kem · in chấm bi dễ thương tên giữa', 'bakery', {'kind':'french','proj':1000,'valH':250,'edge':'scallop','fabric':'dots','stripeMm':200,'palette':'green','font':'baloo','layout':'center','canopy':'none'}),
+  T('m199-spa-dots-mint-8-tileblue-inkpaper', 'Giấy dó mực tàu · in chấm bi dễ thương tên giữa', 'spa', {'kind':'dome','proj':1000,'valH':300,'edge':'scallop','fabric':'dots','stripeMm':200,'palette':'inkpaper','font':'dancing','layout':'center','canopy':'logo'}),
+  T('m199-stack-teal-12-terra-1-yellow-inkpaper', 'Giấy dó mực tàu · bạt trơn 1 màu tên + slogan', 'spa', {'kind':'dome','proj':1000,'valH':250,'edge':'straight','fabric':'solid','stripeMm':200,'palette':'inkpaper','font':'dancing','layout':'stack','canopy':'logo'}),
+  T('m199-food-teal-green-9-retro70-redwhite', 'Đỏ trắng · sọc màu cổ điển tên | hotline', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':250,'palette':'redwhite','font':'baloo','layout':'split','canopy':'none'}),
+  T('m199-food-repeat-blackgold-8-coffee', 'Nâu cà phê · sọc màu cổ điển lặp tên', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':250,'palette':'coffee','font':'baloo','layout':'repeat','canopy':'none'}),
+  T('m199-cafe-print-coffee', 'Nâu cà phê · bạt in kỹ thuật số tên + slogan', 'cafe', {'kind':'retract','proj':2500,'valH':300,'edge':'straight','fabric':'print','stripeMm':200,'palette':'coffee','font':'lobster','layout':'stack','canopy':'brand'}),
+  T('m199-grocery-solid-navy-1-lavender', 'Tím lavender · bạt in kỹ thuật số tên + slogan', 'grocery', {'kind':'retract','proj':2000,'valH':300,'edge':'straight','fabric':'print','stripeMm':200,'palette':'lavender','font':'montserrat','layout':'stack','canopy':'brand'}),
+  T('m199-repeat-terra-7-redwhite', 'Đỏ trắng · sọc màu cổ điển lặp tên', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':200,'palette':'redwhite','font':'oswald','layout':'repeat','canopy':'none'}),
+  T('m199-stack-teal-12-candy-7-tileblue-6-green', 'Xanh rêu kem · bạt trơn 1 màu tên + slogan', 'spa', {'kind':'dome','proj':1000,'valH':250,'edge':'straight','fabric':'solid','stripeMm':200,'palette':'green','font':'dancing','layout':'stack','canopy':'logo'}),
+  T('m199-st-retro-shop-inkpaper-13-blush-yellow', 'Vàng đen · in sọc cầu vồng retro tên + slogan', 'shop', {'kind':'retract','proj':1500,'valH':300,'edge':'wave','fabric':'rainbow','stripeMm':200,'palette':'yellow','font':'bungee','layout':'stack','canopy':'none'}),
+  T('m199-food-repeat-blackgold-8-navy-1-yellow', 'Vàng đen · sọc màu cổ điển lặp tên', 'food', {'kind':'retract','proj':2500,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':250,'palette':'yellow','font':'baloo','layout':'repeat','canopy':'none'}),
+  T('m199-st-ink-bakery-mint', 'Bạc hà · in vòng thư pháp tên giữa', 'bakery', {'kind':'retract','proj':2000,'valH':400,'edge':'straight','fabric':'ink','stripeMm':200,'palette':'mint','font':'brush','layout':'center','canopy':'none'}),
+  T('m199-st-ink-bakery-teal', 'Xanh ngọc · in vòng thư pháp tên giữa', 'bakery', {'kind':'retract','proj':2000,'valH':400,'edge':'straight','fabric':'ink','stripeMm':200,'palette':'teal','font':'brush','layout':'center','canopy':'none'}),
+  T('m199-cafe-black-coffee', 'Nâu cà phê · bạt trơn 1 màu tên | hotline', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'straight','fabric':'solid','stripeMm':200,'palette':'coffee','font':'oswald','layout':'split','canopy':'brand'}),
+  T('m199-cafe-stripe-mint-0-yellow-14-retro70', 'Retro 70s · sọc màu cổ điển tên giữa', 'cafe', {'kind':'retract','proj':2000,'valH':300,'edge':'scallop','fabric':'stripe','stripeMm':200,'palette':'retro70','font':'playfair','layout':'center','canopy':'none'}),
+  T('m199-grocery-green-terra', 'Đất nung · sọc màu cổ điển tên | hotline', 'grocery', {'kind':'french','proj':1200,'valH':300,'edge':'straight','fabric':'stripe','stripeMm':200,'palette':'terra','font':'montserrat','layout':'split','canopy':'logo'}),
 ];
 
 export type AWData = Record<string, string>;
@@ -224,7 +421,7 @@ function fit(text: string, fam: string, wt: number, box: Box, ls = 0, maxSize = 
   const m = metric(t, fam, wt);
   const wUnit = m.w + ls * Math.max(0, t.length - 1);
   // chừa 7% chiều cao: getBBox của trình duyệt đôi khi cao hơn số đo canvas vài %
-  const size = Math.min(maxSize, box.h / ((m.a + m.d) * 1.07), box.w / Math.max(0.01, wUnit));
+  const size = Math.min(maxSize, box.h / ((m.a + m.d) * (fam === 'Mansalva' ? 1.3 : 1.07)), box.w / Math.max(0.01, wUnit));
   return { t, size, w: wUnit * size, a: m.a * size, d: m.d * size };
 }
 function Txt({ text, fam, wt, box, fill, anchor = 'middle', ls = 0, maxSize, role }: {
@@ -264,6 +461,46 @@ const phoneIcon = (x: number, y: number, s: number, fill: string) => (
 // ---------- vải: nền sọc / trơn / in ----------
 function fabricBg(c: Ctx, x: number, y: number, w: number, h: number, vertical = true): ReactNode {
   const { p, s } = c;
+  if (s.fabric === 'ink') {
+    const R = Math.min(300, h * 0.2), step = Math.max(R * 3.4, 700), out: ReactNode[] = [<rect key="bg" x={x} y={y} width={w} height={h} fill={p.b} />];
+    for (let i = 0; i * step < w + step; i++) {
+      const cx = x + step * 0.5 + i * step, cy = y + h * (i % 2 ? 0.56 : 0.46);
+      const a0 = -0.35, a1 = a0 + Math.PI * 1.7, P = (a: number) => `${cx + R * Math.cos(a)} ${cy + R * Math.sin(a)}`;
+      out.push(<path key={`e${i}`} d={`M${P(a0)}A${R} ${R} 0 1 1 ${P(a1)}`} fill="none" stroke={p.a} strokeOpacity={0.85} strokeWidth={R * 0.2} strokeLinecap="round" />);
+      out.push(<rect key={`s${i}`} x={cx + R * 0.62} y={cy + R * 0.45} width={R * 0.36} height={R * 0.36} rx={12} fill={p.x || p.a} />);
+    }
+    return <g>{out}</g>;
+  }
+  if (s.fabric === 'tile') {
+    const t = 300, out: ReactNode[] = [<rect key="bg" x={x} y={y} width={w} height={h} fill={p.a} />];
+    for (let i = 0; i * t < w; i++) for (let j = 0; j * t < h; j++) {
+      const cx = x + i * t + t / 2, cy = y + j * t + t / 2, k = `${i}-${j}`, hh = t / 2;
+      out.push(<path key={`a${k}`} d={`M${cx} ${cy - hh * 0.9}L${cx + hh * 0.9} ${cy}L${cx} ${cy + hh * 0.9}L${cx - hh * 0.9} ${cy}Z`} fill={p.b} />);
+      out.push(<path key={`b${k}`} d={`M${cx} ${cy - hh * 0.52}L${cx + hh * 0.52} ${cy}L${cx} ${cy + hh * 0.52}L${cx - hh * 0.52} ${cy}Z`} fill={p.x || p.a} />);
+      out.push(<circle key={`c${k}`} cx={cx} cy={cy} r={hh * 0.16} fill={p.a} />);
+    }
+    return <g>{out}</g>;
+  }
+  if (s.fabric === 'rainbow') {
+    const cols = [p.a, p.x || p.b, p.x2 || p.a], sw = s.stripeMm, out: ReactNode[] = [<rect key="bg" x={x} y={y} width={w} height={h} fill={p.b} />];
+    const len = vertical ? w : h, o = vertical ? x : y;
+    for (let k = 0, q = 0; k * sw < len; k += 1) {
+      if (k % 4 === 3) continue; // chừa 1 sọc kem giữa mỗi bộ 3 màu
+      const s0 = o + k * sw, col = cols[q++ % 3];
+      out.push(vertical ? <rect key={k} x={s0} y={y} width={sw} height={h} fill={col} /> : <rect key={k} x={x} y={s0} width={w} height={sw} fill={col} />);
+    }
+    return <g>{out}</g>;
+  }
+  if (s.fabric === 'dots') {
+    const g = 220, out: ReactNode[] = [<rect key="bg" x={x} y={y} width={w} height={h} fill={p.a} />];
+    for (let j = 0; j * g < h + g; j++) for (let i = 0; i * g < w + g; i++) {
+      const cx = x + i * g + (j % 2) * g / 2, cy = y + j * g;
+      out.push((i + j) % 5 === 0
+        ? <path key={`${i}-${j}`} d={`M${cx} ${cy + 46}C${cx - 60} ${cy + 8} ${cx - 34} ${cy - 40} ${cx} ${cy - 10}C${cx + 34} ${cy - 40} ${cx + 60} ${cy + 8} ${cx} ${cy + 46}Z`} fill={p.x || p.b} />
+        : <circle key={`${i}-${j}`} cx={cx} cy={cy} r={36} fill={p.b} />);
+    }
+    return <g>{out}</g>;
+  }
   if (s.fabric !== 'stripe') {
     return (
       <g>
@@ -331,9 +568,9 @@ export function valanceNode(c: Ctx, b = 0): ReactNode {
   const top = 34;                                 // dải viền trên (che ống/thanh trước)
   const bandTop = top + 10, bandBot = H - g.scD - 10;
   const band: Box = { x: 70, y: bandTop, w: W - 140, h: Math.max(40, bandBot - bandTop) };
-  const bg = s.fabric === 'stripe' || s.fabric === 'print' ? p.val : p.a;
+  const bg = s.fabric === 'stripe' || awIsPrint(s.fabric) ? p.val : p.a;
   const fg = p.ink;
-  const ls = f.id === 'lobster' || f.id === 'dancing' ? 0 : 0.04;
+  const ls = f.id === 'lobster' || f.id === 'dancing' || f.id === 'brush' ? 0 : 0.04;
   let text: ReactNode = null;
   if (s.layout === 'center') {
     // tên giữa (+ huy hiệu logo bên trái nếu có logo)

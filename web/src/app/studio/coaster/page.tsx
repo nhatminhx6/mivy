@@ -6,7 +6,7 @@
 import { useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  CO_BLEED_MM, CO_FIELDS, CO_FONTS, CO_FONT_CSS, CO_LAYOUTS, CO_MATERIALS, CO_PALETTES, CO_PURPOSES, CO_SAMPLES, CO_SHAPES, CO_SHEET, CO_TEMPLATES,
+  CO_BLEED_MM, CO_FIELDS, CO_FONTS, CO_FONT_CSS, CO_LAYOUTS, CO_MATERIALS, CO_PALETTES, CO_PURPOSES, CO_SAMPLES, CO_SHAPES, CO_SHEET, CO_TEMPLATES, CO_STYLES,
   CoasterSheetSvg, CoasterSvg, coAccent, coBaseColor, coMaterial, coShape, coSheetFit, defaultCoSpec, useCoFonts,
   type CoData, type CoPurpose, type CoSpec,
 } from '@/lib/coaster-engine';
@@ -47,7 +47,8 @@ export default function CoasterPage() {
   const [data, setData] = useState<CoData>({ ...CO_SAMPLES.cafe });
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
+  const [styleFilter, setStyleFilter] = useState('all');
   const frontRef = useRef<HTMLDivElement | null>(null);
   const backRef = useRef<HTMLDivElement | null>(null);
   const frontBleed = useRef<HTMLDivElement | null>(null);
@@ -165,13 +166,17 @@ export default function CoasterPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${CO_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="co-styles">
+                <button type="button" className={chip(styleFilter === 'all')} onClick={() => setStyleFilter('all')}>Mọi phong cách</button>
+                {CO_STYLES.map((x) => <button key={x.id} type="button" className={chip(styleFilter === x.id)} onClick={() => setStyleFilter(x.id)}>{x.name}</button>)}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {CO_TEMPLATES.map((t) => {
+                {CO_TEMPLATES.filter((t) => styleFilter === 'all' || CO_STYLES.find((x) => x.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.shape === t.spec.shape && spec.palette === t.spec.palette && spec.layout === t.spec.layout && spec.purpose === t.spec.purpose;
                   const ts = coShape(t.spec.shape);
                   const td = t.spec.purpose === spec.purpose ? data : switchData(data, spec.purpose, t.spec.purpose);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="co-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="co-tpl" data-mau={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg grid place-items-center p-3 aspect-square" style={{ background: thumbBg }}>
                         <div style={{ width: ts.wMm >= ts.hMm ? '100%' : `${(ts.wMm / ts.hMm) * 100}%`, aspectRatio: `${ts.wMm} / ${ts.hMm}` }}>
@@ -264,9 +269,7 @@ export default function CoasterPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.shape}|${spec.material}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.shape}|${spec.material}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="rounded-lg grid grid-cols-2 gap-4 p-5" style={{ background: thumbBg }}>
                 {(['front', 'back'] as const).map((side) => (

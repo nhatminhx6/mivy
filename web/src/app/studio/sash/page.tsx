@@ -25,7 +25,7 @@ export default function SashPage() {
   const [dirty, setDirty] = useState(false);
   const [sel, setSel] = useState(0);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [style, setStyle] = useState('all');
   const shown = style === 'all' ? SH_TEMPLATES : SH_TEMPLATES.filter((t) => SH_STYLES.find((s) => s.id === style)!.layouts.includes(t.spec.layout));
   const frontRef = useRef<HTMLDivElement | null>(null);
@@ -114,7 +114,7 @@ export default function SashPage() {
                   const on = spec.layout === t.spec.layout && spec.satin === t.spec.satin && spec.font === t.spec.font && spec.ink === t.spec.ink;
                   const d = dirty ? data : { ...t.data };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="sh-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="sh-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-colors ${on ? 'border-indigo-400 ring-1 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-md overflow-hidden bg-slate-100">
                         <SashSvg spec={{ ...t.spec, size: spec.size }} data={d} mode="front" style={{ width: '100%', display: 'block' }} />
@@ -205,9 +205,7 @@ export default function SashPage() {
               <span className="text-sm font-bold text-mv-fg truncate">Xem trước{curName ? ` · ${curName}` : ''}</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data.title, data.sub, data.back, curName])} refitKey={spec.size} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data.title, data.sub, data.back, curName])} refitKey={spec.size} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`}>
               <div>
                 <div className="text-[11px] text-slate-400 mb-1">Đoạn trước (từ vai xuống hông)</div>

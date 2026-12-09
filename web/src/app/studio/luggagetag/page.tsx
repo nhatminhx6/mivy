@@ -5,7 +5,7 @@
 import { useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  LT_BLEED_MM, LT_FIELDS, LT_FOILS, LT_FONTS, LT_FONT_CSS, LT_KINDS, LT_LEATHERS, LT_PALETTES, LT_RUBBERS, LT_TEMPLATES,
+  LT_BLEED_MM, LT_FIELDS, LT_FOILS, LT_FONTS, LT_FONT_CSS, LT_KINDS, LT_LEATHERS, LT_PALETTES, LT_RUBBERS, LT_TEMPLATES, LT_STYLES,
   LuggageInsertSvg, LuggageTagSvg, defaultLTData, ltKind, ltPeople, useLTFonts, type LTData, type LTKind, type LTSpec,
 } from '@/lib/luggagetag-engine';
 import { selfContainedSvg, svgFileBlob, svgToCanvas, svgToPng } from '@/lib/svg-export';
@@ -62,7 +62,8 @@ export default function LuggageTagPage() {
   const [logo, setLogo] = useState('');
   const [who, setWho] = useState(0);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const fileRef = useRef<HTMLInputElement | null>(null);
   const frontRef = useRef<HTMLDivElement | null>(null);
   const backRef = useRef<HTMLDivElement | null>(null);
@@ -161,8 +162,12 @@ export default function LuggageTagPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${LT_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="lt-styles">
+                <button type="button" className={chip(styleFilter === 'all')} onClick={() => setStyleFilter('all')}>Mọi phong cách</button>
+                {LT_STYLES.map((x) => <button key={x.id} type="button" className={chip(styleFilter === x.id)} onClick={() => setStyleFilter(x.id)}>{x.name}</button>)}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2.5">
-                {LT_TEMPLATES.map((t) => {
+                {LT_TEMPLATES.filter((t) => styleFilter === 'all' || LT_STYLES.find((x) => x.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
                     <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="lt-tpl" data-mau={t.id}
@@ -291,9 +296,7 @@ export default function LuggageTagPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={spec.kind} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={spec.kind} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`grid grid-cols-2 gap-3 rounded-lg bg-ink/[0.04] p-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="lt-flat">
               {(['front', 'back'] as const).map((side) => (
                 <div key={side}>

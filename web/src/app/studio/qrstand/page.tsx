@@ -39,7 +39,7 @@ export default function QrStandPage() {
   const [inviteTouched, setInviteTouched] = useState(false);
   const [bankImg, setBankImg] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [style, setStyle] = useState('all');
   const shown = style === 'all' ? QS_TEMPLATES : QS_TEMPLATES.filter((t) => QS_STYLES.find((s) => s.id === style)!.layouts.includes(t.spec.layout));
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -138,7 +138,7 @@ export default function QrStandPage() {
                 {shown.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="qs-tpl"
+                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="qs-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-ink/[0.04] shadow-sm" style={{ aspectRatio: ratio }}>
                         <QrCardSvg spec={{ ...spec, ...t.spec }} data={data} table={tables[0]} bankImg={bankImg} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -255,9 +255,7 @@ export default function QrStandPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, bankImg.length])} refitKey={`${spec.size}|${spec.stand}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, bankImg.length])} refitKey={`${spec.size}|${spec.stand}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : ''}>
               <div ref={cardRef} className="mx-auto max-w-[300px] rounded-md overflow-hidden shadow-[0_10px_30px_-10px_rgba(15,23,42,0.35)]" style={{ aspectRatio: ratio }} data-testid="qs-card">
                 <QrCardSvg spec={spec} data={data} table={tables[0]} bankImg={bankImg} style={{ width: '100%', height: '100%', display: 'block' }} />

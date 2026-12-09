@@ -171,9 +171,11 @@ async def test_legacy_print_order_owner_migration(tmp_path: Path) -> None:
         assert any(row[1] == "user_id" and row[3] for row in con.execute("PRAGMA table_info(print_orders)"))
         con.execute("CREATE INDEX ix_print_orders_user_id ON print_orders (user_id)")
         con.execute("""
-            INSERT INTO print_orders VALUES
+            INSERT INTO print_orders (id, user_id, product, title, quantity, material, contact_name, phone,
+                address, need_by, note, design, file_name, alt_file_name, status, price, deposit, admin_note,
+                created_at, updated_at) VALUES
             (42, 7, 'card', 'Thiệp', 100, '', 'Hà', '0909123456', '', '', '',
-             '', 'card.pdf', 'new', NULL, NULL, '', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
+             '', 'card.pdf', '', 'new', NULL, NULL, '', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)
         """)
 
     db = Database(f"sqlite+aiosqlite:///{path}")
@@ -186,3 +188,108 @@ async def test_legacy_print_order_owner_migration(tmp_path: Path) -> None:
         assert con.execute("SELECT id, user_id, file_name FROM print_orders").fetchone() == (42, 7, "card.pdf")
         con.execute("UPDATE print_orders SET user_id = NULL WHERE id = 42")
         assert any(row[1] == "ix_print_orders_user_id" for row in con.execute("PRAGMA index_list(print_orders)"))
+
+
+SVG = b'<svg xmlns="http://www.w3.org/2000/svg"><g id="CutContour"/></svg>'
+CUT_PDF = b"%PDF-1.4\n/Separation /CutContour\n" + b"0" * 512
+
+
+def test_sticker_order_with_cutcontour_pdf(client: TestClient) -> None:
+    """Sticker: file chính SVG + bản PDF CutContour đi kèm → khách & admin tải được cả 2."""
+    client.post("/v1/auth/register", json={"name": "Shop Nhà Na", "phone": "0911222333",
+                                           "password": "matkhau1", "password_confirmation": "matkhau1"})
+    r = send_order(client, data={"product": "sticker", "title": "Sticker 50mm"}, files={
+        "file": ("tem-50x50mm-file-cat.svg", SVG, "image/svg+xml"),
+        "preview": ("p.jpg", JPG, "image/jpeg"),
+        "alt_file": ("tem-50x50mm-file-cat-cutcontour.pdf", CUT_PDF, "application/pdf"),
+    })
+    assert r.status_code == 200, r.text
+    o = r.json()
+    assert o["file_name"].endswith(".svg") and o["alt_file_name"] == "tem-50x50mm-file-cat-cutcontour.pdf"
+    assert client.get(f"/v1/print-orders/{o['id']}/file").content == SVG
+    alt = client.get(f"/v1/print-orders/{o['id']}/file/alt")
+    assert alt.status_code == 200 and alt.content == CUT_PDF
+    assert "IN00001-tem-50x50mm-file-cat-cutcontour.pdf" in alt.headers["content-disposition"]
+    assert client.get("/v1/me/print-orders").json()[0]["alt_file_name"].endswith(".pdf")
+    client.post("/v1/auth/logout")
+    register(client, "boss@mivy.vn")
+    row = client.get("/v1/admin/print-orders").json()[0]
+    assert row["alt_file_name"].endswith(".pdf")
+    assert client.get(f"/v1/print-orders/{o['id']}/file/alt").content == CUT_PDF
+
+
+def test_alt_file_must_be_pdf(client: TestClient) -> None:
+    register(client, "a@gmail.com")
+    r = send_order(client, data={"product": "sticker"}, files={
+        "file": ("x-file-cat.svg", SVG, "image/svg+xml"),
+        "alt_file": ("fake.pdf", b"<html>not a pdf</html>", "application/pdf"),
+    })
+    assert r.status_code == 200 and r.json()["alt_file_name"] == ""
+    assert client.get(f"/v1/print-orders/{r.json()['id']}/file/alt").status_code == 404
+    other = send_order(client)  # đơn thường không có file phụ
+    assert other.json()["alt_file_name"] == ""
+
+
+async def test_telegram_notify_new_order(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog) -> None:
+    """Có token → gửi ảnh xem trước kèm caption tóm tắt đơn; thiếu token → log cảnh báo, không gửi."""
+    import httpx
+
+    from app.db.database import Database
+    from app.services.print_order_service import PrintOrderService
+
+    sent: list[tuple[str, dict]] = []
+
+    class FakeClient:
+        def __init__(self, *a, **k) -> None: ...
+        async def __aenter__(self): return self
+        async def __aexit__(self, *a) -> None: ...
+        async def post(self, url: str, data=None, files=None):
+            sent.append((url, {"data": data, "files": files}))
+            return httpx.Response(200, json={"ok": True})
+
+    monkeypatch.setattr(httpx, "AsyncClient", FakeClient)
+    db = Database(f"sqlite+aiosqlite:///{tmp_path / 'tg.db'}")
+    await db.create_tables()
+    try:
+        svc = PrintOrderService(db.sessions, tmp_path / "print", "123:abc", "-1009", "https://mivy.vn")
+        o = await svc.create(None, product="sticker", title="Sticker 50mm", quantity=200, material="Decal giấy",
+                             contact_name="Thu Hà", phone="0909123456", address="Q.1", need_by="", note="",
+                             design="", file_name="a-file-cat.svg", file_bytes=SVG, preview=JPG)
+        await svc.notify_new(o, "")
+        assert len(sent) == 1
+        url, body = sent[0]
+        assert url == "https://api.telegram.org/bot123:abc/sendPhoto"
+        cap = body["data"]["caption"]
+        assert body["data"]["chat_id"] == "-1009" and "IN00001" in cap and "200 cái" in cap and "0909123456" in cap
+        assert "https://mivy.vn/studio/admin" in cap
+
+        quiet = PrintOrderService(db.sessions, tmp_path / "print", "", "", "")
+        with caplog.at_level("WARNING"):
+            await quiet.notify_new(o, "")
+        assert len(sent) == 1 and "Telegram chưa cấu hình" in caplog.text
+    finally:
+        await db.close()
+
+
+def test_make_admin_script(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Đăng ký web chỉ có SĐT → script cấp quyền admin theo SĐT."""
+    import asyncio
+    import importlib.util
+
+
+    db_url = f"sqlite+aiosqlite:///{tmp_path / 'test.db'}"
+    settings = Settings(database_url=db_url, upload_dir=tmp_path / "u", output_dir=tmp_path / "o",
+                        print_dir=tmp_path / "p", generation_engine="mock")
+    with TestClient(create_app(settings)) as c:
+        c.post("/v1/auth/register", json={"name": "Quốc Bảo", "phone": "0987000111",
+                                          "password": "matkhau1", "password_confirmation": "matkhau1"})
+        assert c.get("/v1/admin/print-orders").status_code == 403
+    spec = importlib.util.spec_from_file_location("make_admin", Path(__file__).parents[1] / "scripts" / "make_admin.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    monkeypatch.setattr(mod, "get_settings", lambda: settings)
+    assert asyncio.run(mod.main("+84 987 000 111", True)) == 0
+    assert asyncio.run(mod.main("0900000999", True)) == 1
+    with TestClient(create_app(settings)) as c:
+        c.post("/v1/auth/login", json={"identifier": "0987000111", "password": "matkhau1"})
+        assert c.get("/v1/admin/print-orders").status_code == 200

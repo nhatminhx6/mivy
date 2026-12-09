@@ -48,7 +48,7 @@ const grab = async (page: Page, id: string) => {
 };
 
 test('Biển báo · chỉ dẫn: mẫu, bộ biển, khổ, vật liệu, file in, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1786176);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

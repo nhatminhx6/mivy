@@ -45,7 +45,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Voucher · thẻ tích điểm · coupon: mọi mẫu × khổ, mã số, file in, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(2385600);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

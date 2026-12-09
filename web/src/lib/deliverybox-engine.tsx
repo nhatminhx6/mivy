@@ -41,12 +41,14 @@ export const DB_FONTS: DBFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700, upper: true },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800, upper: false },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400, upper: false },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400, upper: false },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400, upper: true },
 ];
 export const dbFont = (id: string) => DB_FONTS.find((f) => f.id === id) || DB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const NUM = 'Oswald';
 // chỉ font có TTF ở /public/fonts → file in outline chữ được
-export const DB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Lobster&display=swap');`;
+export const DB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Lobster&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useDBFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -82,6 +84,15 @@ export const DB_PALETTES: DBPalette[] = [
   { id: 'water', name: 'Trắng · xanh nước', bg: '#FFFFFF', fg: '#0E3B6B', acc: '#1565C0', onAcc: '#FFFFFF', sub: '#3D5A80', box: '#0E3B6B' },
   { id: 'pharma', name: 'Trắng · xanh dược', bg: '#FFFFFF', fg: '#0B5E45', acc: '#0B6E4F', onAcc: '#FFFFFF', sub: '#33544A', box: '#F2F2F2' },
   { id: 'ink', name: 'Đen · mù tạt', bg: '#151515', fg: '#FFFFFF', acc: '#E9B949', onAcc: '#151515', sub: '#D8D8D8', box: '#1C1C1C' },
+  { id: 'tomato', name: 'Đỏ cà chua · vàng', bg: '#D7262F', fg: '#FFFFFF', acc: '#FFD23F', onAcc: '#7A0F14', sub: '#FFE1DC', box: '#A3202B' },
+  { id: 'teal', name: 'Xanh cổ vịt · vàng', bg: '#0F5C63', fg: '#FFFFFF', acc: '#F7C548', onAcc: '#0F5C63', sub: '#CDE7E8', box: '#0B464C' },
+  { id: 'inkpaper', name: 'Giấy dó · mực son', bg: '#F3EBDA', fg: '#1E1A17', acc: '#A8262B', onAcc: '#FFFFFF', sub: '#5E544A', box: '#2A2522' },
+  { id: 'tileblue', name: 'Kem · gạch bông lam', bg: '#F4EEE0', fg: '#1F4E79', acc: '#D9A441', onAcc: '#1F4E79', sub: '#4A6E8F', box: '#1F4E79' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', fg: '#3A2418', acc: '#E8603C', onAcc: '#FFFFFF', sub: '#2E8C83', box: '#3A2418' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', fg: '#5B2340', acc: '#E2557A', onAcc: '#FFFFFF', sub: '#9A5677', box: '#E2557A' },
+  { id: 'sunny', name: 'Vàng nắng · nâu', bg: '#FFC93C', fg: '#2B1A0B', acc: '#2B1A0B', onAcc: '#FFC93C', sub: '#5A3A17', box: '#2B1A0B' },
+  { id: 'lavender', name: 'Tím oải hương · hồng', bg: '#5B4A8B', fg: '#FFFFFF', acc: '#F7A8C4', onAcc: '#3A2D5C', sub: '#E3DAF3', box: '#463870' },
+  { id: 'coral', name: 'San hô · navy', bg: '#E9654B', fg: '#FFFFFF', acc: '#1F2A4A', onAcc: '#FFFFFF', sub: '#FFE1D8', box: '#C9503A' },
 ];
 export const dbPalette = (id: string) => DB_PALETTES.find((p) => p.id === id) || DB_PALETTES[0];
 
@@ -94,10 +105,11 @@ export const DB_BOX_COLORS: { id: string; name: string; color: string | null }[]
   { id: 'gray', name: 'Xám', color: '#7B8088' },
 ];
 
-export type DBIndustry = 'com' | 'pho' | 'taphoa' | 'thuoc' | 'hoa' | 'gas' | 'giatui';
+export type DBIndustry = 'com' | 'pho' | 'taphoa' | 'thuoc' | 'hoa' | 'gas' | 'giatui' | 'banh' | 'traicay';
 export const DB_INDUSTRIES: { id: DBIndustry; name: string }[] = [
   { id: 'com', name: 'Quán cơm' }, { id: 'pho', name: 'Phở · bún' }, { id: 'taphoa', name: 'Tạp hoá · nước' }, { id: 'thuoc', name: 'Nhà thuốc' },
   { id: 'hoa', name: 'Hoa tươi' }, { id: 'gas', name: 'Gas · nước bình' }, { id: 'giatui', name: 'Giặt ủi' },
+  { id: 'banh', name: 'Tiệm bánh' }, { id: 'traicay', name: 'Trái cây' },
 ];
 
 export type DBData = Record<string, string>;
@@ -108,6 +120,8 @@ const SAMPLES: Record<DBIndustry, DBData> = {
   thuoc: { brand: 'Nhà thuốc Thu Hà', service: 'Giao thuốc tận nơi', items: 'Dược sĩ tư vấn miễn phí', hotline: '028 3822 1234', qr: 'https://nhathuocthuha.vn', qrLabel: 'Quét để đặt thuốc' },
   hoa: { brand: 'Hoa tươi Thu Hà', service: 'Giao hoa tận tay', items: 'Bó hoa · Lẵng khai trương · Hoa cưới', hotline: '0977 456 123', qr: 'https://zalo.me/0977456123', qrLabel: 'Quét Zalo đặt hoa' },
   gas: { brand: 'Gas Quốc Bảo', service: 'Giao gas · nước bình', items: 'Gas · Nước bình 20L · Lắp bếp', hotline: '0912 456 789', qr: 'https://zalo.me/0912456789', qrLabel: 'Quét Zalo gọi gas' },
+  banh: { brand: 'Tiệm bánh Mây', service: 'Giao bánh tận nơi', items: 'Bánh kem · Bông lan · Su kem', hotline: '0905 111 222', qr: 'https://zalo.me/0905111222', qrLabel: 'Quét Zalo đặt bánh' },
+  traicay: { brand: 'Trái cây Quốc Bảo', service: 'Giao trái cây tươi', items: 'Xoài · Sầu riêng · Giỏ quà trái cây', hotline: '0918 345 678', qr: 'https://zalo.me/0918345678', qrLabel: 'Quét Zalo đặt hàng' },
   giatui: { brand: 'Giặt ủi Gia Khánh', service: 'Nhận & giao tận nhà', items: 'Giặt sấy · Ủi · Giặt chăn mền', hotline: '0905 321 654', qr: 'https://zalo.me/0905321654', qrLabel: 'Quét Zalo hẹn lấy đồ' },
 };
 export const sampleData = (ind: DBIndustry): DBData => ({ ...SAMPLES[ind] });
@@ -128,6 +142,14 @@ export const DB_LAYOUTS: DBLayout[] = [
   { id: 'split', name: 'Cột màu trái' },
   { id: 'speed', name: 'Vệt tốc độ' },
   { id: 'badge', name: 'Huy hiệu' },
+  { id: 'enso', name: 'Vòng thư pháp' },
+  { id: 'tile', name: 'Viền gạch bông' },
+  { id: 'retro', name: 'Sọc retro 70s' },
+  { id: 'cute', name: 'Chấm bi dễ thương' },
+];
+export const DB_STYLES: { id: string; name: string; layout: string }[] = [
+  { id: 'thuphap', name: 'Thư pháp', layout: 'enso' }, { id: 'gachbong', name: 'Gạch bông', layout: 'tile' },
+  { id: 'retro', name: 'Retro 70s', layout: 'retro' }, { id: 'cute', name: 'Dễ thương', layout: 'cute' },
 ];
 
 export interface DBSpec { layout: string; palette: string; font: string; industry: DBIndustry; size: string; box: string; scooter: boolean }
@@ -136,6 +158,14 @@ const T = (id: string, name: string, layout: string, palette: string, font: stri
   id, name, spec: { layout, palette, font, industry, size: '42', box: 'auto', scooter: true },
 });
 export const DB_TEMPLATES: DBTemplate[] = [
+  T('st-enso-pho', 'Phở · thư pháp', 'enso', 'inkpaper', 'brush', 'pho'),
+  T('st-enso-hoa', 'Hoa tươi · thư pháp', 'enso', 'inkpaper', 'brush', 'hoa'),
+  T('st-tile-com', 'Cơm nhà · gạch bông', 'tile', 'tileblue', 'oswald', 'com'),
+  T('st-tile-taphoa', 'Tạp hoá · gạch bông', 'tile', 'tileblue', 'montserrat', 'taphoa'),
+  T('st-retro-com', 'Cơm tấm · retro', 'retro', 'retro70', 'bungee', 'com'),
+  T('st-retro-gas', 'Gas · retro', 'retro', 'retro70', 'bungee', 'gas'),
+  T('st-cute-hoa', 'Tiệm hoa · chấm bi', 'cute', 'candy', 'baloo', 'hoa'),
+  T('st-cute-giatui', 'Giặt ủi · chấm bi', 'cute', 'candy', 'baloo', 'giatui'),
   T('com-band', 'Quán cơm · dải vàng', 'band', 'burgundy', 'bvp', 'com'),
   T('pho-badge', 'Phở · huy hiệu', 'badge', 'cream', 'baloo', 'pho'),
   T('com-speed', 'Cơm văn phòng · tốc độ', 'speed', 'navy', 'montserrat', 'com'),
@@ -160,6 +190,146 @@ export const DB_TEMPLATES: DBTemplate[] = [
   T('gas-band', 'Gas · dải đen', 'band', 'ink', 'oswald', 'gas'),
   T('giatui-band', 'Giặt ủi · dải xanh nước', 'band', 'water', 'montserrat', 'giatui'),
   T('giatui-speed', 'Giặt ủi · tốc độ', 'speed', 'navy', 'montserrat', 'giatui'),
+  T('com-tomato-band', 'Cơm gà · dải đỏ tươi', 'band', 'tomato', 'baloo', 'com'),
+  T('pho-teal-badge', 'Bún bò · huy hiệu cổ vịt', 'badge', 'teal', 'bvp', 'pho'),
+  T('taphoa-sunny-speed', 'Tạp hoá · tốc độ vàng', 'speed', 'sunny', 'montserrat', 'taphoa'),
+  T('thuoc-teal-split', 'Nhà thuốc · cột cổ vịt', 'split', 'teal', 'bvp', 'thuoc'),
+  T('hoa-tomato-badge', 'Hoa tươi · huy hiệu đỏ', 'badge', 'tomato', 'lobster', 'hoa'),
+  T('gas-tomato-speed', 'Gas · tốc độ đỏ', 'speed', 'tomato', 'oswald', 'gas'),
+  T('giatui-teal-band', 'Giặt ủi · dải cổ vịt', 'band', 'teal', 'montserrat', 'giatui'),
+  T('com-sunny-badge', 'Cơm tấm · huy hiệu vàng', 'badge', 'sunny', 'baloo', 'com'),
+  T('pho-cream-split', 'Phở gia truyền · cột kem', 'split', 'cream', 'bvp', 'pho'),
+  T('taphoa-ink-band', 'Nước đá · dải đen', 'band', 'ink', 'oswald', 'taphoa'),
+  T('hoa-forest-speed', 'Hoa tươi · tốc độ rêu', 'speed', 'forest', 'lobster', 'hoa'),
+  T('giatui-sunny-split', 'Giặt ủi · cột vàng', 'split', 'sunny', 'baloo', 'giatui'),
+  T('banh-cute', 'Tiệm bánh · chấm bi', 'cute', 'candy', 'baloo', 'banh'),
+  T('banh-badge-lav', 'Tiệm bánh · huy hiệu tím', 'badge', 'lavender', 'lobster', 'banh'),
+  T('banh-band-cocoa', 'Tiệm bánh · dải nâu', 'band', 'cocoa', 'bvp', 'banh'),
+  T('banh-retro', 'Tiệm bánh · retro', 'retro', 'retro70', 'bungee', 'banh'),
+  T('traicay-band', 'Trái cây · dải đỏ', 'band', 'tomato', 'baloo', 'traicay'),
+  T('traicay-speed', 'Trái cây · vệt san hô', 'speed', 'coral', 'montserrat', 'traicay'),
+  T('traicay-tile', 'Trái cây · gạch bông', 'tile', 'tileblue', 'oswald', 'traicay'),
+  T('traicay-cute', 'Trái cây · chấm bi', 'cute', 'sunny', 'baloo', 'traicay'),
+  T('thuoc-speed', 'Nhà thuốc · vệt xanh', 'speed', 'teal', 'montserrat', 'thuoc'),
+  T('thuoc-enso', 'Nhà thuốc · thư pháp', 'enso', 'inkpaper', 'brush', 'thuoc'),
+  T('gas-badge', 'Gas · huy hiệu navy', 'badge', 'navy', 'oswald', 'gas'),
+  T('giatui-retro', 'Giặt ủi · retro', 'retro', 'retro70', 'bungee', 'giatui'),
+  T('pho-tile', 'Phở · gạch bông', 'tile', 'tileblue', 'oswald', 'pho'),
+  T('hoa-band-lav', 'Hoa tươi · dải tím', 'band', 'lavender', 'lobster', 'hoa'),
+  T('com-enso', 'Quán cơm · thư pháp', 'enso', 'inkpaper', 'brush', 'com'),
+  T('taphoa-cute', 'Tạp hoá · chấm bi san hô', 'cute', 'coral', 'baloo', 'taphoa'),
+  T('m76-banh-speed-coral', 'Tiệm bánh · vệt san hô', 'speed', 'coral', 'baloo', 'banh'),
+  T('m76-banh-tile', 'Tiệm bánh · gạch bông', 'tile', 'tileblue', 'lobster', 'banh'),
+  T('m76-banh-enso', 'Bánh truyền thống · thư pháp', 'enso', 'inkpaper', 'brush', 'banh'),
+  T('m76-traicay-badge-forest', 'Trái cây · huy hiệu rêu', 'badge', 'forest', 'baloo', 'traicay'),
+  T('m76-traicay-enso', 'Trái cây · thư pháp', 'enso', 'inkpaper', 'brush', 'traicay'),
+  T('m76-traicay-split-sunny', 'Trái cây · cột vàng', 'split', 'sunny', 'montserrat', 'traicay'),
+  T('m76-com-cute-coral', 'Cơm nhà · chấm bi san hô', 'cute', 'coral', 'baloo', 'com'),
+  T('m76-com-speed-burgundy', 'Cơm tấm · vệt đỏ đô', 'speed', 'burgundy', 'oswald', 'com'),
+  T('m76-pho-retro', 'Bún phở · retro', 'retro', 'retro70', 'bungee', 'pho'),
+  T('m76-pho-split-ink', 'Phở · cột đen', 'split', 'ink', 'oswald', 'pho'),
+  T('m76-taphoa-band-forest', 'Tạp hoá · dải rêu', 'band', 'forest', 'montserrat', 'taphoa'),
+  T('m76-taphoa-enso', 'Tạp hoá · thư pháp', 'enso', 'inkpaper', 'brush', 'taphoa'),
+  T('m76-thuoc-cute', 'Nhà thuốc · chấm bi', 'cute', 'water', 'baloo', 'thuoc'),
+  T('m76-hoa-retro', 'Hoa tươi · retro', 'retro', 'retro70', 'bungee', 'hoa'),
+  T('m76-giatui-tile', 'Giặt ủi · gạch bông', 'tile', 'tileblue', 'montserrat', 'giatui'),
+  T('m76-gas-cute', 'Nước bình · chấm bi', 'cute', 'sunny', 'baloo', 'gas'),
+  T('m92-band-cocoa-1', 'Hoa tươi · Nâu · cam đất', 'band', 'cocoa', 'lobster', 'hoa'),
+  T('m92-enso-tomato-2', 'Hoa tươi · Đỏ cà chua · vàng', 'enso', 'tomato', 'brush', 'hoa'),
+  T('m92-tile-ink-3', 'Cơm nhà · Đen · mù tạt', 'tile', 'ink', 'oswald', 'com'),
+  T('m92-cute-tomato-4', 'Tiệm hoa · Đỏ cà chua · vàng', 'cute', 'tomato', 'baloo', 'hoa'),
+  T('m92-badge-teal-5', 'Nhà thuốc · Xanh cổ vịt · vàng', 'badge', 'teal', 'bvp', 'thuoc'),
+  T('m92-split-plum-6', 'Gas · Tím than · hồng', 'split', 'plum', 'oswald', 'gas'),
+  T('m92-retro-forest-7', 'Hoa tươi · Rêu · kem', 'retro', 'forest', 'bungee', 'hoa'),
+  T('m92-speed-plum-8', 'Cơm văn phòng · Tím than · hồng', 'speed', 'plum', 'montserrat', 'com'),
+  T('m92-band-burgundy-9', 'Nước đá · Đỏ đô · vàng', 'band', 'burgundy', 'oswald', 'taphoa'),
+  T('m92-enso-ink-10', 'Quán cơm · Đen · mù tạt', 'enso', 'ink', 'brush', 'com'),
+  T('m92-tile-pharma-11', 'Tạp hoá · Trắng · xanh dược', 'tile', 'pharma', 'montserrat', 'taphoa'),
+  T('m92-cute-teal-12', 'Nhà thuốc dễ thương · Xanh cổ vịt', 'cute', 'teal', 'baloo', 'thuoc'),
+  T('m92-badge-burgundy-13', 'Hoa tươi · Đỏ đô · vàng', 'badge', 'burgundy', 'lobster', 'hoa'),
+  T('m92-split-cream-14', 'Cơm nhà · Kem · đỏ', 'split', 'cream', 'bvp', 'com'),
+  T('m92-retro-inkpaper-15', 'Gas · Giấy dó · mực son', 'retro', 'inkpaper', 'bungee', 'gas'),
+  T('m92-speed-tomato-16', 'Cơm tấm · Đỏ cà chua · vàng', 'speed', 'tomato', 'oswald', 'com'),
+  T('m108-band-burgundy-9-navy-1', 'Nước đá · Navy · mù tạt', 'band', 'navy', 'oswald', 'taphoa'),
+  T('m108-enso-ink-10-teal-2', 'Quán cơm · Xanh cổ vịt · vàng', 'enso', 'teal', 'brush', 'com'),
+  T('m108-speed-plum-8-cocoa-3', 'Cơm văn phòng · Nâu · cam đất', 'speed', 'cocoa', 'montserrat', 'com'),
+  T('m108-cute-tomato-4-navy-4', 'Tiệm hoa · Navy · mù tạt', 'cute', 'navy', 'baloo', 'hoa'),
+  T('m108-cute-tomato-4-sunny-5', 'Tiệm hoa · Vàng nắng · nâu', 'cute', 'sunny', 'baloo', 'hoa'),
+  T('m108-tile-ink-3-sunny-6', 'Cơm nhà · Vàng nắng · nâu', 'tile', 'sunny', 'oswald', 'com'),
+  T('m108-retro-inkpaper-15-cocoa-7', 'Gas · Nâu · cam đất', 'retro', 'cocoa', 'bungee', 'gas'),
+  T('m108-split-plum-6-sunny-8', 'Gas · Vàng nắng · nâu', 'split', 'sunny', 'oswald', 'gas'),
+  T('m108-enso-tomato-2-plum-9', 'Hoa tươi · Tím than · hồng', 'enso', 'plum', 'brush', 'hoa'),
+  T('m108-tile-pharma-11-cream-10', 'Tạp hoá · Kem · đỏ', 'tile', 'cream', 'montserrat', 'taphoa'),
+  T('m108-tile-ink-3-cocoa-11', 'Cơm nhà · Nâu · cam đất', 'tile', 'cocoa', 'oswald', 'com'),
+  T('m108-speed-plum-8-burgundy-12', 'Cơm văn phòng · Đỏ đô · vàng', 'speed', 'burgundy', 'montserrat', 'com'),
+  T('m108-split-plum-6-cream-13', 'Gas · Kem · đỏ', 'split', 'cream', 'oswald', 'gas'),
+  T('m108-band-burgundy-9-plum-14', 'Nước đá · Tím than · hồng', 'band', 'plum', 'oswald', 'taphoa'),
+  T('m108-tile-pharma-11-ink-15', 'Tạp hoá · Đen · mù tạt', 'tile', 'ink', 'montserrat', 'taphoa'),
+  T('m108-tile-ink-3-navy-16', 'Cơm nhà · Navy · mù tạt', 'tile', 'navy', 'oswald', 'com'),
+  T('m124-split-plum-6-sunny-8-pharma-1', 'Gas · Trắng · xanh dược', 'split', 'pharma', 'oswald', 'gas'),
+  T('m124-split-plum-6-sunny-8-tileblue-2', 'Gas · Kem · gạch bông lam', 'split', 'tileblue', 'oswald', 'gas'),
+  T('m124-cute-tomato-4-navy-4-burgundy-3', 'Tiệm hoa · Đỏ đô · vàng', 'cute', 'burgundy', 'baloo', 'hoa'),
+  T('m124-retro-inkpaper-15-cocoa-7-tomato-4', 'Gas · Đỏ cà chua · vàng', 'retro', 'tomato', 'bungee', 'gas'),
+  T('m124-band-burgundy-9-navy-1-cocoa-5', 'Nước đá · Nâu · cam đất', 'band', 'cocoa', 'oswald', 'taphoa'),
+  T('m124-tile-pharma-11-ink-15-cocoa-6', 'Tạp hoá · Nâu · cam đất', 'tile', 'cocoa', 'montserrat', 'taphoa'),
+  T('m124-enso-ink-10-teal-2-plum-7', 'Quán cơm · Tím than · hồng', 'enso', 'plum', 'brush', 'com'),
+  T('m124-band-burgundy-9-navy-1-retro70-8', 'Nước đá · Retro 70s', 'band', 'retro70', 'oswald', 'taphoa'),
+  T('m124-split-plum-6-cream-13-lavender-9', 'Gas · Tím oải hương · hồng', 'split', 'lavender', 'oswald', 'gas'),
+  T('m124-split-plum-6-sunny-8-candy-10', 'Gas · Kẹo hồng', 'split', 'candy', 'oswald', 'gas'),
+  T('m124-enso-tomato-2-plum-9-coral-11', 'Hoa tươi · San hô · navy', 'enso', 'coral', 'brush', 'hoa'),
+  T('m124-enso-tomato-2-plum-9-lavender-12', 'Hoa tươi · Tím oải hương · hồng', 'enso', 'lavender', 'brush', 'hoa'),
+  T('m124-badge-teal-5-plum-13', 'Nhà thuốc · Tím than · hồng', 'badge', 'plum', 'bvp', 'thuoc'),
+  T('m124-enso-ink-10-teal-2-coral-14', 'Quán cơm · San hô · navy', 'enso', 'coral', 'brush', 'com'),
+  T('m124-split-plum-6-sunny-8-navy-15', 'Gas · Navy · mù tạt', 'split', 'navy', 'oswald', 'gas'),
+  T('m124-tile-ink-3-tomato-16', 'Cơm nhà · Đỏ cà chua · vàng', 'tile', 'tomato', 'oswald', 'com'),
+  T('m140-enso-ink-10-teal-2-coral-14-tileblue-1', 'Quán cơm · Kem · gạch bông lam', 'enso', 'tileblue', 'brush', 'com'),
+  T('m140-tile-pharma-11-cream-10-retro70-2', 'Tạp hoá · Retro 70s', 'tile', 'retro70', 'montserrat', 'taphoa'),
+  T('m140-badge-teal-5-plum-13-burgundy-3', 'Nhà thuốc · Đỏ đô · vàng', 'badge', 'burgundy', 'bvp', 'thuoc'),
+  T('m140-band-burgundy-9-plum-14-tileblue-4', 'Nước đá · Kem · gạch bông lam', 'band', 'tileblue', 'oswald', 'taphoa'),
+  T('m140-enso-tomato-2-plum-9-lavender-12-cream-5', 'Hoa tươi · Kem · đỏ', 'enso', 'cream', 'brush', 'hoa'),
+  T('m140-split-cream-14-forest-6', 'Cơm nhà · Rêu · kem', 'split', 'forest', 'bvp', 'com'),
+  T('m140-tile-pharma-11-ink-15-cocoa-6-plum-7', 'Tạp hoá · Tím than · hồng', 'tile', 'plum', 'montserrat', 'taphoa'),
+  T('m140-tile-ink-3-tomato-16-water-8', 'Cơm nhà · Trắng · xanh nước', 'tile', 'water', 'oswald', 'com'),
+  T('m140-tile-pharma-11-ink-15-cocoa-6-teal-9', 'Tạp hoá · Xanh cổ vịt · vàng', 'tile', 'teal', 'montserrat', 'taphoa'),
+  T('m140-enso-ink-10-teal-2-coral-14-retro70-10', 'Quán cơm · Retro 70s', 'enso', 'retro70', 'brush', 'com'),
+  T('m140-badge-burgundy-13-navy-11', 'Hoa tươi · Navy · mù tạt', 'badge', 'navy', 'lobster', 'hoa'),
+  T('m140-split-plum-6-sunny-8-navy-15-water-12', 'Gas · Trắng · xanh nước', 'split', 'water', 'oswald', 'gas'),
+  T('m140-tile-ink-3-tomato-16-teal-13', 'Cơm nhà · Xanh cổ vịt · vàng', 'tile', 'teal', 'oswald', 'com'),
+  T('m140-enso-tomato-2-plum-9-coral-11-pharma-14', 'Hoa tươi · Trắng · xanh dược', 'enso', 'pharma', 'brush', 'hoa'),
+  T('m140-band-burgundy-9-navy-1-cocoa-5-lavender-15', 'Nước đá · Tím oải hương · hồng', 'band', 'lavender', 'oswald', 'taphoa'),
+  T('m140-band-burgundy-9-navy-1-cocoa-5-inkpaper-16', 'Nước đá · Giấy dó · mực son', 'band', 'inkpaper', 'oswald', 'taphoa'),
+  T('m156-cute-tomato-4-navy-4-burgundy-3-tileblue-1', 'Tiệm hoa · Kem · gạch bông lam', 'cute', 'tileblue', 'baloo', 'hoa'),
+  T('m156-cute-tomato-4-navy-4-cocoa-2', 'Tiệm hoa · Nâu · cam đất', 'cute', 'cocoa', 'baloo', 'hoa'),
+  T('m156-split-plum-6-sunny-8-pharma-1-retro70-3', 'Gas · Retro 70s', 'split', 'retro70', 'oswald', 'gas'),
+  T('m156-retro-inkpaper-15-cocoa-7-burgundy-4', 'Gas · Đỏ đô · vàng', 'retro', 'burgundy', 'bungee', 'gas'),
+  T('m156-enso-ink-10-teal-2-coral-14-retro70-10-candy-5', 'Quán cơm · Kẹo hồng', 'enso', 'candy', 'brush', 'com'),
+  T('m156-speed-plum-8-teal-6', 'Cơm văn phòng · Xanh cổ vịt · vàng', 'speed', 'teal', 'montserrat', 'com'),
+  T('m156-split-plum-6-cream-13-lavender-9-teal-7', 'Gas · Xanh cổ vịt · vàng', 'split', 'teal', 'oswald', 'gas'),
+  T('m156-tile-pharma-11-cream-10-burgundy-8', 'Tạp hoá · Đỏ đô · vàng', 'tile', 'burgundy', 'montserrat', 'taphoa'),
+  T('m156-tile-pharma-11-ink-15-cocoa-6-plum-7-tomato-9', 'Tạp hoá · Đỏ cà chua · vàng', 'tile', 'tomato', 'montserrat', 'taphoa'),
+  T('m156-band-burgundy-9-navy-1-cocoa-5-forest-10', 'Nước đá · Rêu · kem', 'band', 'forest', 'oswald', 'taphoa'),
+  T('m156-split-cream-14-forest-6-candy-11', 'Cơm nhà · Kẹo hồng', 'split', 'candy', 'bvp', 'com'),
+  T('m156-band-burgundy-9-navy-1-coral-12', 'Nước đá · San hô · navy', 'band', 'coral', 'oswald', 'taphoa'),
+  T('m156-speed-plum-8-burgundy-12-lavender-13', 'Cơm văn phòng · Tím oải hương · hồng', 'speed', 'lavender', 'montserrat', 'com'),
+  T('m156-band-burgundy-9-navy-1-candy-14', 'Nước đá · Kẹo hồng', 'band', 'candy', 'oswald', 'taphoa'),
+  T('m156-tile-pharma-11-ink-15-cocoa-6-teal-9-coral-15', 'Tạp hoá · San hô · navy', 'tile', 'coral', 'montserrat', 'taphoa'),
+  T('m156-enso-tomato-2-candy-16', 'Hoa tươi · Kẹo hồng', 'enso', 'candy', 'brush', 'hoa'),
+  T('m172-band-burgundy-9-navy-1-coral-12-sunny-1', 'Nước đá · Vàng nắng · nâu', 'band', 'sunny', 'oswald', 'taphoa'),
+  T('m172-tile-pharma-11-cream-10-retro70-2-candy-2', 'Tạp hoá · Kẹo hồng', 'tile', 'candy', 'montserrat', 'taphoa'),
+  T('m172-band-burgundy-9-plum-14-cream-3', 'Nước đá · Kem · đỏ', 'band', 'cream', 'oswald', 'taphoa'),
+  T('m172-enso-tomato-2-plum-9-coral-11-retro70-4', 'Hoa tươi · Retro 70s', 'enso', 'retro70', 'brush', 'hoa'),
+  T('m172-split-plum-6-sunny-8-tileblue-2-coral-5', 'Gas · San hô · navy', 'split', 'coral', 'oswald', 'gas'),
+  T('m172-tile-pharma-11-ink-15-cocoa-6-plum-7-sunny-6', 'Tạp hoá · Vàng nắng · nâu', 'tile', 'sunny', 'montserrat', 'taphoa'),
+  T('m172-tile-pharma-11-ink-15-forest-7', 'Tạp hoá · Rêu · kem', 'tile', 'forest', 'montserrat', 'taphoa'),
+  T('m172-badge-burgundy-13-inkpaper-8', 'Hoa tươi · Giấy dó · mực son', 'badge', 'inkpaper', 'lobster', 'hoa'),
+  T('m172-enso-ink-10-teal-2-water-9', 'Quán cơm · Trắng · xanh nước', 'enso', 'water', 'brush', 'com'),
+  T('m172-speed-plum-8-cocoa-3-water-10', 'Cơm văn phòng · Trắng · xanh nước', 'speed', 'water', 'montserrat', 'com'),
+  T('m172-enso-tomato-2-plum-9-coral-11-pharma-14-teal-11', 'Hoa tươi · Xanh cổ vịt · vàng', 'enso', 'teal', 'brush', 'hoa'),
+  T('m172-cute-tomato-4-navy-4-cocoa-2-inkpaper-12', 'Tiệm hoa · Giấy dó · mực son', 'cute', 'inkpaper', 'baloo', 'hoa'),
+  T('m172-tile-pharma-11-ink-15-navy-13', 'Tạp hoá · Navy · mù tạt', 'tile', 'navy', 'montserrat', 'taphoa'),
+  T('m172-band-burgundy-9-navy-1-cocoa-5-forest-10-pharma-14', 'Nước đá · Trắng · xanh dược', 'band', 'pharma', 'oswald', 'taphoa'),
+  T('m172-tile-pharma-11-cream-10-inkpaper-15', 'Tạp hoá · Giấy dó · mực son', 'tile', 'inkpaper', 'montserrat', 'taphoa'),
+  T('m172-cute-tomato-4-navy-4-burgundy-3-tileblue-1-water-16', 'Tiệm hoa · Trắng · xanh nước', 'cute', 'water', 'baloo', 'hoa'),
 ];
 
 // ---------- đo chữ ----------
@@ -464,6 +634,52 @@ function backFace(c: FaceCtx): ReactNode {
         {service({ x: pad, y: pad + r * 2 + h * 0.225, w: w - pad * 2, h: h * 0.075 }, p.acc)}
         <rect x={0} y={bandY} width={w} height={h - bandY} fill={p.acc} />
         <Hotline num={d.hotline || ''} b={{ x: pad, y: bandY + (h - bandY) * 0.12, w: w - pad * 2, h: (h - bandY) * 0.76 }} fill={p.onAcc} iconColor={p.onAcc} anchor="middle" />
+      </>
+    );
+  }
+
+  if (spec.layout === 'enso' || spec.layout === 'tile' || spec.layout === 'retro' || spec.layout === 'cute') {
+    const L = spec.layout;
+    const tb = L === 'tile' ? h * 0.075 : 0;
+    const y0 = tb ? tb + h * 0.01 : 0;
+    const deco: ReactNode[] = [];
+    if (L === 'tile') {
+      const n = Math.ceil(w / tb);
+      for (const yy of [0, h - tb]) for (let i = 0; i < n; i++) {
+        const x = i * tb, mx = x + tb / 2, my = yy + tb / 2, r = tb * 0.38;
+        deco.push(<g key={`t${yy}-${i}`}><path fillRule="evenodd" d={`M${x} ${yy}h${tb + 0.2}v${tb}h${-(tb + 0.2)}Z M${mx} ${my - r}L${mx + r} ${my}L${mx} ${my + r}L${mx - r} ${my}Z`} fill={p.fg} /><circle cx={mx} cy={my} r={tb * 0.12} fill={p.acc} /></g>);
+      }
+    } else if (L === 'cute') {
+      const g = Math.min(w, h) * 0.09;
+      for (let yy = g / 2, j = 0; yy < h; yy += g, j++) for (let x = j % 2 ? g : g / 2; x < w; x += g) deco.push(<circle key={`d${j}-${Math.round(x)}`} cx={x} cy={yy} r={g * 0.11} fill={p.acc} opacity={0.16} />);
+    }
+    const ic = h * 0.2;
+    const icx = pad + (L === 'enso' ? ic * 0.15 : 0), icy = y0 + pad * 0.8 + (L === 'enso' ? ic * 0.12 : 0);
+    if (L === 'enso') {
+      const R = ic * 0.66, cx = icx + ic / 2, cy = icy + ic / 2, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+      const Pt = (a: number) => `${cx + R * Math.cos(a)} ${cy + R * Math.sin(a)}`;
+      deco.push(<path key="en" d={`M${Pt(a0)}A${R} ${R} 0 1 1 ${Pt(a1)}`} fill="none" stroke={p.fg} strokeWidth={R * 0.14} strokeLinecap="round" />);
+      deco.push(<rect key="seal" x={cx + R * 0.5} y={cy + R * 0.5} width={R * 0.32} height={R * 0.32} rx={R * 0.04} fill={p.acc} />);
+    }
+    const bx = icx + ic + pad * (L === 'enso' ? 1.2 : 0.7), bw = w - bx - pad;
+    const sy = y0 + h * (L === 'tile' ? 0.27 : 0.34), sh = h * (L === 'tile' ? 0.1 : 0.11);
+    if (L === 'retro') {
+      ['' + p.acc, '#F2B33D', p.sub].forEach((col, i) => deco.push(<rect key={`r${i}`} x={0} y={sy + sh + h * 0.015 + i * h * 0.03} width={w} height={h * 0.022} fill={col} />));
+      const R = h * 0.09, sx = w - pad - R;
+      ['' + p.acc, '#F2B33D', p.sub].forEach((col, i) => deco.push(<path key={`a${i}`} d={`M${sx - R + i * R * 0.32} ${sy + sh + h * 0.012}A${R - i * R * 0.32} ${R - i * R * 0.32} 0 0 1 ${sx + R - i * R * 0.32} ${sy + sh + h * 0.012}Z`} fill={col} />));
+    }
+    if (L === 'cute') deco.push(<rect key="pill" x={pad} y={sy} width={w - pad * 2} height={sh} rx={sh / 2} fill={p.acc} />);
+    const itemsY = sy + sh + (L === 'retro' ? h * 0.115 : h * 0.025);
+    const hotH = h * (L === 'tile' ? 0.22 : 0.24), hotY = h - tb - pad * 0.8 - hotH;
+    return (
+      <>
+        {deco}
+        {icon(icx, icy, ic, L === 'enso' ? p.fg : p.acc)}
+        {fitText(d.brand || '', { x: bx, y: y0 + pad * 0.6, w: bw, h: L === 'tile' ? h * 0.23 : h * 0.29 }, { ...brandOpts, anchor: 'start' }).node}
+        {service(L === 'cute' ? { x: pad * 2, y: sy, w: w - pad * 4, h: sh } : { x: pad, y: sy, w: w - pad * 2 - (L === 'retro' ? h * 0.2 : 0), h: sh }, L === 'cute' ? p.onAcc : p.acc)}
+        {items({ x: pad, y: itemsY, w: w - pad * 2 - (hasQr ? qrW + pad : 0), h: h * 0.07 }, p.sub, hasQr ? 'start' : 'middle')}
+        <Hotline num={d.hotline || ''} label="Gọi đặt hàng" labelFill={p.sub} b={{ x: pad, y: hotY, w: w - pad * 2 - (hasQr ? qrW + pad * 0.6 : 0), h: hotH }} fill={p.fg} iconColor={p.acc} anchor={hasQr ? 'start' : 'middle'} />
+        {hasQr && <QrCard text={d.qr} label={d.qrLabel || ''} x={w - pad - qrW} y={h - tb - pad * 0.8 - qrH} w={qrW} ink={p.fg} />}
       </>
     );
   }

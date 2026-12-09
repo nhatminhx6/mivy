@@ -32,7 +32,7 @@ async function auditStamp(page: Page, label: string) {
 }
 
 test('Tem bảo hành + niêm phong: mọi mẫu × khổ, tờ seri, file in, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(1310400);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -40,6 +40,7 @@ test('Tem bảo hành + niêm phong: mọi mẫu × khổ, tờ seri, file in, 3
   await page.goto('/studio/seal');
   const tpls = page.getByTestId('seal-tpl');
   await expect(tpls.first()).toBeVisible({ timeout: 60_000 });
+  { const t3 = page.getByTestId('tab-3d'); if (await t3.count()) await t3.first().click(); } // bản thiết kế là mặc định
   await expect(page.locator('[data-testid="mockup-3d"] canvas')).toHaveCount(1, { timeout: 30_000 });
   await page.getByTestId('tab-flat').click();
 
@@ -63,8 +64,9 @@ test('Tem bảo hành + niêm phong: mọi mẫu × khổ, tờ seri, file in, 3
   expect(total).toBeGreaterThanOrEqual(10);
 
   // chất liệu đổi được (bạc 7 màu có nền hologram ở bản xem)
+  await tpls.first().click(); await page.waitForTimeout(300);
   await page.getByTestId('seal-materials').locator('button').nth(1).click();
-  await expect(page.locator('[data-testid="seal-preview"] svg [fill^="url(#"]').first()).toBeAttached();
+  await expect(page.locator('[data-testid="seal-preview"] svg [fill^="url(#"]').first()).toBeAttached({ timeout: 15_000 });
 
   // tờ in: seri duy nhất, liên tục, đủ đường bế
   await page.getByTestId('seal-kind-warranty').click();
@@ -115,6 +117,7 @@ test('Tem bảo hành + niêm phong: mọi mẫu × khổ, tờ seri, file in, 3
   await page.goto('/studio/seal?kind=seal');
   await expect(tpls.first()).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId('seal-kind-seal')).toHaveAttribute('data-active', 'true');
+  { const t3 = page.getByTestId('tab-3d'); if (await t3.count()) await t3.first().click(); } // bản thiết kế là mặc định
   await expect(page.locator('[data-testid="mockup-3d"] canvas')).toHaveCount(1, { timeout: 30_000 });
   await page.waitForTimeout(2500);
   await expect(page.locator('[data-testid="mockup-3d"]')).not.toContainText('chưa hỗ trợ');

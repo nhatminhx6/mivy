@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  TP_BASES, TP_FIELDS, TP_FONTS, TP_FONT_CSS, TP_INKS, TP_LAYOUTS, TP_MARK_MM, TP_REPEATS, TP_TEMPLATES, TP_WIDTHS,
+  TP_BASES, TP_FIELDS, TP_FONTS, TP_FONT_CSS, TP_INKS, TP_LAYOUTS, TP_MARK_MM, TP_REPEATS, TP_STYLES, TP_TEMPLATES, TP_WIDTHS,
   TapeSvg, defaultTPData, logoToMask, lowContrast, tpBase, tpInk, tpLayout, useTPFonts,
   type TPData, type TPLogo, type TPSpec, type TPWidth,
 } from '@/lib/tape-engine';
@@ -27,7 +27,8 @@ export default function TapePage() {
   const [spec, setSpec] = useState<TPSpec>(FIRST);
   const [data, setData] = useState<TPData>(defaultTPData());
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [logoSrc, setLogoSrc] = useState('');
   const [thr, setThr] = useState(150);
   const [invert, setInvert] = useState(false);
@@ -122,8 +123,14 @@ export default function TapePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${TP_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="tp-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...TP_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
-                {TP_TEMPLATES.map((t) => {
+                {TP_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.base === t.spec.base && spec.font === t.spec.font && spec.inks.join() === t.spec.inks.join();
                   const ts: TPSpec = { ...spec, ...t.spec };
                   return (
@@ -234,9 +241,7 @@ export default function TapePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length, thr, invert])} refitKey={`${spec.width}|${spec.rep}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length, thr, invert])} refitKey={`${spec.width}|${spec.rep}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="tp-flat">
               <div className="rounded-lg p-4 overflow-hidden" style={{ background: KRAFT_BG }}>
                 <div className="relative overflow-hidden shadow-[0_3px_8px_rgba(0,0,0,0.28)]" style={{ aspectRatio: `${spec.rep * 1.6} / ${spec.width}` }}>

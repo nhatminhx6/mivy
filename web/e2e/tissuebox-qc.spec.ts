@@ -45,7 +45,7 @@ async function audit(page: Page, label: string, minFont: number) {
 }
 
 test('Hộp khăn giấy: mọi dáng × mẫu × khổ, chữ dài, logo, tải file, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(1241856);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });

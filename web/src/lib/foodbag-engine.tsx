@@ -62,6 +62,8 @@ export const FBG_FONTS: FBGFont[] = [
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'dancing', name: 'Dancing Script', family: 'Dancing Script', weight: 700 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const fbgFont = (id: string) => FBG_FONTS.find((f) => f.id === id) || FBG_FONTS[0];
 const BODY = 'Be Vietnam Pro';
@@ -75,6 +77,14 @@ export const FBG_LAYOUTS: FBGLayout[] = [
   { id: 'coffee', name: 'Cà phê hạt', inks: 2 },
   { id: 'dried', name: 'Trái cây sấy · hạt', inks: 2 },
   { id: 'chicken', name: 'Gà rán', inks: 2 },
+  { id: 'enso', name: 'Thư pháp', inks: 2 },
+  { id: 'tile', name: 'Gạch bông', inks: 2 },
+  { id: 'retro', name: 'Retro 70s', inks: 2 },
+  { id: 'cute', name: 'Dễ thương', inks: 2 },
+];
+/** phong cách = bố cục riêng (hình + font + chất liệu), không chỉ đổi màu */
+export const FBG_STYLES: { id: string; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export const fbgLayout = (id: string) => FBG_LAYOUTS.find((l) => l.id === id) || FBG_LAYOUTS[0];
 
@@ -107,7 +117,175 @@ export const FBG_TEMPLATES: FBGTemplate[] = [
   { id: 'chicken-grease', name: 'Gà rán · chống dầu', spec: { kind: 'sos', paper: 'grease', inks: ['red'], font: 'oswald', layout: 'chicken', pattern: true }, data: { brand: 'GÀ GIÒN THU HÀ', tag: 'GÀ RÁN · KHOAI TÂY' } },
   { id: 'chicken-black', name: 'Gà rán · kraft đen', spec: { kind: 'sos', paper: 'black', inks: ['red', 'yellow'], font: 'baloo', layout: 'chicken', pattern: false }, data: { brand: 'GÀ RÁN AN KHANG', tag: 'CAY · GIÒN · NGON' } },
   { id: 'bakery-handle', name: 'Tiệm bánh · quai dẹt', spec: { kind: 'handle', paper: 'white', inks: ['pink', 'brown'], font: 'dancing', layout: 'bakery', pattern: true }, data: { brand: 'Gia Khánh Bakery', tag: 'BÁNH KEM · BÁNH NGỌT' } },
+  { id: 'st-enso-kraft', name: 'Thư pháp · trà kraft', spec: { kind: 'sos', paper: 'kraft', inks: ['black', 'red'], font: 'brush', layout: 'enso', pattern: false } },
+  { id: 'st-enso-white', name: 'Thư pháp · bánh trắng', spec: { kind: 'window', paper: 'white', inks: ['black', 'red'], font: 'brush', layout: 'enso', pattern: true }, data: { brand: 'Bánh Cổ Truyền Thu Hà', tag: 'BÁNH IN · BÁNH PHU THÊ', slogan: 'Vị xưa — lòng thành' } },
+  { id: 'st-tile-white', name: 'Gạch bông · bánh mì', spec: { kind: 'banhmi', paper: 'white', inks: ['navy', 'yellow'], font: 'playfair', layout: 'tile', pattern: false } },
+  { id: 'st-tile-kraft', name: 'Gạch bông · quai kraft', spec: { kind: 'handle', paper: 'kraft', inks: ['navy', 'red'], font: 'playfair', layout: 'tile', pattern: true }, data: { brand: 'Quán Xưa Gia Khánh', tag: 'CƠM NHÀ · CANH CHUA', slogan: 'Hương vị Sài Gòn xưa' } },
+  { id: 'st-retro-white', name: 'Retro · gà rán', spec: { kind: 'sos', paper: 'white', inks: ['red', 'yellow'], font: 'bungee', layout: 'retro', pattern: false } },
+  { id: 'st-retro-kraft', name: 'Retro · burger kraft', spec: { kind: 'handle', paper: 'kraft', inks: ['brown', 'red'], font: 'bungee', layout: 'retro', pattern: true }, data: { brand: 'BURGER AN KHANG', tag: 'SINCE 1975 · MANG ĐI', slogan: 'Nướng lửa — đậm vị' } },
+  { id: 'st-cute-white', name: 'Dễ thương · tiệm bánh', spec: { kind: 'window', paper: 'white', inks: ['pink', 'brown'], font: 'baloo', layout: 'cute', pattern: false } },
+  { id: 'st-cute-kraft', name: 'Dễ thương · trà sữa', spec: { kind: 'sos', paper: 'kraft', inks: ['brown', 'red'], font: 'baloo', layout: 'cute', pattern: true }, data: { brand: 'Trà Sữa Bảo Ngọc', tag: 'TRÀ SỮA · TOPPING', slogan: 'Ngọt ngào mỗi ngày' } },
+  { id: 'st-tile-sos-kraft', name: 'Gạch bông · cơm tấm kraft', spec: { kind: 'sos', paper: 'kraft', inks: ['navy', 'yellow'], font: 'oswald', layout: 'tile', pattern: true }, data: { brand: 'CƠM TẤM GẠCH BÔNG', tag: 'CƠM TẤM · SƯỜN NƯỚNG', slogan: 'Vị Sài Gòn xưa' } },
+  { id: 'st-retro-window', name: 'Retro · tiệm bánh', spec: { kind: 'window', paper: 'white', inks: ['red', 'brown'], font: 'bungee', layout: 'retro', pattern: false } },
+  { id: 'st-enso-banhmi', name: 'Thư pháp · bánh mì', spec: { kind: 'banhmi', paper: 'white', inks: ['black', 'red'], font: 'brush', layout: 'enso', pattern: false } },
+  { id: 'st-tile-handle', name: 'Gạch bông · túi quai', spec: { kind: 'handle', paper: 'white', inks: ['navy', 'yellow'], font: 'playfair', layout: 'tile', pattern: true }, data: { brand: 'BÁNH NGỌT SÀI GÒN XƯA', tag: 'BÁNH NGỌT · QUÀ BIẾU', slogan: 'Ngọt vị xưa' } },
+  { id: 'st-retro-banhmi', name: 'Retro · bánh mì kraft', spec: { kind: 'banhmi', paper: 'kraft', inks: ['red', 'brown'], font: 'bungee', layout: 'retro', pattern: false } },
+  { id: 'st-cute-handle', name: 'Dễ thương · túi quai hồng', spec: { kind: 'handle', paper: 'white', inks: ['pink', 'brown'], font: 'baloo', layout: 'cute', pattern: true }, data: { brand: 'Tiệm Bánh Thu Hà', tag: 'BÁNH KEM · CUPCAKE', slogan: 'Ngọt ngào mỗi ngày' } },
+  { id: 'st-enso-handle', name: 'Thư pháp · túi quai kraft', spec: { kind: 'handle', paper: 'kraft', inks: ['black', 'red'], font: 'brush', layout: 'enso', pattern: false }, data: { brand: 'Trà Quán An Nhiên', tag: 'TRÀ · QUÀ BIẾU', slogan: 'Gói trọn chữ tâm' } },
+  { id: 'st-tile-sos', name: 'Gạch bông · túi đáy vuông', spec: { kind: 'sos', paper: 'white', inks: ['navy', 'red'], font: 'oswald', layout: 'tile', pattern: false }, data: { brand: 'XÔI GẠCH BÔNG', tag: 'XÔI · BÁNH BAO', slogan: 'Sáng nào cũng ngon' } },
+  { id: 'st-retro-handle', name: 'Retro · túi quai trắng', spec: { kind: 'handle', paper: 'white', inks: ['red', 'yellow'], font: 'bungee', layout: 'retro', pattern: true }, data: { brand: 'DONUT 1980', tag: 'DONUT · CÀ PHÊ', slogan: 'Tròn vị tuổi thơ' } },
+  { id: 'st-cute-banhmi', name: 'Dễ thương · bánh mì', spec: { kind: 'banhmi', paper: 'white', inks: ['pink', 'brown'], font: 'baloo', layout: 'cute', pattern: false } },
   { id: 'dried-handle', name: 'Đặc sản · quai kraft', spec: { kind: 'handle', paper: 'kraft', inks: ['red', 'black'], font: 'montserrat', layout: 'dried', pattern: false }, data: { brand: 'ĐẶC SẢN AN KHANG', tag: 'QUÀ QUÊ · ĐẶC SẢN VÙNG MIỀN' } },
+  { id: 'm60-banhmi-grease-retro', name: 'Retro 70s · túi bánh mì chống dầu', spec: { kind: 'banhmi', paper: 'grease', inks: ['red', 'yellow'], font: 'bungee', layout: 'retro', pattern: false } },
+  { id: 'm60-banhmi-kraft-tile', name: 'Gạch bông · túi bánh mì kraft nâu', spec: { kind: 'banhmi', paper: 'kraft', inks: ['navy', 'red'], font: 'oswald', layout: 'tile', pattern: true } },
+  { id: 'm60-banhmi-black-cute', name: 'Dễ thương · túi bánh mì kraft đen', spec: { kind: 'banhmi', paper: 'black', inks: ['pink', 'white'], font: 'baloo', layout: 'cute', pattern: false } },
+  { id: 'm60-sos-black-retro', name: 'Retro 70s · túi đáy vuông kraft đen', spec: { kind: 'sos', paper: 'black', inks: ['yellow', 'white'], font: 'bungee', layout: 'retro', pattern: false } },
+  { id: 'm60-sos-grease-bakery', name: 'Tiệm bánh · túi đáy vuông chống dầu', spec: { kind: 'sos', paper: 'grease', inks: ['pink', 'brown'], font: 'playfair', layout: 'bakery', pattern: false } },
+  { id: 'm60-sos-white-dried', name: 'Trái cây sấy · túi đáy vuông kraft trắng', spec: { kind: 'sos', paper: 'white', inks: ['brown', 'red'], font: 'montserrat', layout: 'dried', pattern: true } },
+  { id: 'm60-sos-kraft-bakery', name: 'Tiệm bánh · túi đáy vuông kraft nâu', spec: { kind: 'sos', paper: 'kraft', inks: ['brown', 'red'], font: 'playfair', layout: 'bakery', pattern: false } },
+  { id: 'm60-window-kraft-tile', name: 'Gạch bông · túi cửa sổ kraft nâu', spec: { kind: 'window', paper: 'kraft', inks: ['navy', 'yellow'], font: 'oswald', layout: 'tile', pattern: false } },
+  { id: 'm60-window-kraft-cute', name: 'Dễ thương · túi cửa sổ kraft nâu', spec: { kind: 'window', paper: 'kraft', inks: ['brown', 'red'], font: 'baloo', layout: 'cute', pattern: true } },
+  { id: 'm60-window-white-chicken', name: 'Gà rán · túi cửa sổ kraft trắng', spec: { kind: 'window', paper: 'white', inks: ['red', 'yellow'], font: 'baloo', layout: 'chicken', pattern: false } },
+  { id: 'm60-window-black-enso', name: 'Thư pháp · túi cửa sổ kraft đen', spec: { kind: 'window', paper: 'black', inks: ['white', 'yellow'], font: 'brush', layout: 'enso', pattern: false } },
+  { id: 'm60-handle-black-coffee', name: 'Cà phê hạt · túi quai dẹt kraft đen', spec: { kind: 'handle', paper: 'black', inks: ['white', 'yellow'], font: 'oswald', layout: 'coffee', pattern: false } },
+  { id: 'm60-handle-black-retro', name: 'Retro 70s · túi quai dẹt kraft đen', spec: { kind: 'handle', paper: 'black', inks: ['yellow', 'white'], font: 'bungee', layout: 'retro', pattern: true } },
+  { id: 'm60-handle-white-enso', name: 'Thư pháp · túi quai dẹt kraft trắng', spec: { kind: 'handle', paper: 'white', inks: ['black', 'red'], font: 'brush', layout: 'enso', pattern: true } },
+  { id: 'm60-handle-kraft-cute', name: 'Dễ thương · túi quai dẹt kraft nâu', spec: { kind: 'handle', paper: 'kraft', inks: ['pink', 'brown'], font: 'baloo', layout: 'cute', pattern: false } },
+  { id: 'm60-banhmi-grease-enso', name: 'Thư pháp · túi bánh mì chống dầu', spec: { kind: 'banhmi', paper: 'grease', inks: ['black', 'red'], font: 'brush', layout: 'enso', pattern: true } },
+  { id: 'm76-banhmi-kraft-chicken', name: 'Gà rán · túi bánh mì kraft nâu', spec: { kind: 'banhmi', paper: 'kraft', inks: ['red', 'black'], font: 'baloo', layout: 'chicken', pattern: false }, data: { brand: 'GÀ RÁN CÔ BA', tag: 'GÀ GIÒN · KHOAI CHIÊN', slogan: 'Giòn rụm từng miếng' } },
+  { id: 'm76-banhmi-white-banhmi', name: 'Bánh mì · kraft trắng xanh', spec: { kind: 'banhmi', paper: 'white', inks: ['teal', 'red'], font: 'oswald', layout: 'banhmi', pattern: true }, data: { brand: 'BÁNH MÌ AN KHANG', tag: 'PATE · CHẢ LỤA · XÍU MẠI', slogan: 'Nóng giòn mỗi sáng' } },
+  { id: 'm76-banhmi-black-banhmi', name: 'Bánh mì · kraft đen vàng', spec: { kind: 'banhmi', paper: 'black', inks: ['yellow', 'white'], font: 'bungee', layout: 'banhmi', pattern: false }, data: { brand: 'BÁNH MÌ ĐÊM', tag: 'MỞ TỚI 2H SÁNG', slogan: 'Đói là có' } },
+  { id: 'm76-sos-grease-takeaway', name: 'Cơm tấm · chống dầu đỏ', spec: { kind: 'sos', paper: 'grease', inks: ['red', 'teal'], font: 'baloo', layout: 'takeaway', pattern: true }, data: { brand: 'CƠM TẤM THU HÀ', tag: 'SƯỜN · BÌ · CHẢ', slogan: 'Ngon như cơm nhà' } },
+  { id: 'm76-sos-kraft-tile', name: 'Gạch bông · túi đáy vuông kraft', spec: { kind: 'sos', paper: 'kraft', inks: ['navy', 'red'], font: 'playfair', layout: 'tile', pattern: false }, data: { brand: 'Bánh Bò Bảo Ngọc', tag: 'BÁNH BÒ · BÁNH DA LỢN', slogan: 'Vị bánh xưa Sài Gòn' } },
+  { id: 'm76-sos-white-cute', name: 'Dễ thương · túi đáy vuông trắng', spec: { kind: 'sos', paper: 'white', inks: ['pink', 'brown'], font: 'baloo', layout: 'cute', pattern: true }, data: { brand: 'Bánh Tráng Bé Na', tag: 'BÁNH TRÁNG TRỘN · CUỐN', slogan: 'Ăn là ghiền' } },
+  { id: 'm76-sos-black-chicken', name: 'Gà rán · túi đáy vuông đen', spec: { kind: 'sos', paper: 'black', inks: ['red', 'white'], font: 'oswald', layout: 'chicken', pattern: false }, data: { brand: 'GÀ NƯỚNG GIA KHÁNH', tag: 'GÀ NƯỚNG · GÀ RÁN', slogan: 'Thơm lừng cả xóm' } },
+  { id: 'm76-window-grease-bakery', name: 'Tiệm bánh · cửa sổ chống dầu', spec: { kind: 'window', paper: 'grease', inks: ['brown', 'red'], font: 'dancing', layout: 'bakery', pattern: true }, data: { brand: 'Tiệm Bánh Thu Hà', tag: 'BÁNH BÔNG LAN · BÁNH SU', slogan: 'Ngọt ngào mỗi ngày' } },
+  { id: 'm76-window-white-retro', name: 'Retro · túi cửa sổ trắng', spec: { kind: 'window', paper: 'white', inks: ['red', 'navy'], font: 'bungee', layout: 'retro', pattern: false }, data: { brand: 'KẸO DỪA 1985', tag: 'KẸO DỪA · MỨT GỪNG', slogan: 'Vị xưa — vui mới' } },
+  { id: 'm76-window-kraft-dried', name: 'Trái cây sấy · cửa sổ kraft', spec: { kind: 'window', paper: 'kraft', inks: ['brown', 'red'], font: 'montserrat', layout: 'dried', pattern: true }, data: { brand: 'HẠT NHÀ AN', tag: 'HẠT ĐIỀU · MÍT SẤY', slogan: 'Giòn ngon tự nhiên' } },
+  { id: 'm76-window-black-coffee', name: 'Cà phê hạt · cửa sổ đen', spec: { kind: 'window', paper: 'black', inks: ['white', 'red'], font: 'oswald', layout: 'coffee', pattern: false }, data: { brand: 'QUỐC BẢO COFFEE', tag: 'CÀ PHÊ RANG XAY', slogan: 'Đậm vị Ban Mê' } },
+  { id: 'm76-handle-white-takeaway', name: 'Cơm văn phòng · quai dẹt trắng', spec: { kind: 'handle', paper: 'white', inks: ['navy', 'red'], font: 'bvp', layout: 'takeaway', pattern: false }, data: { brand: 'BẾP CƠM AN KHANG', tag: 'CƠM PHẦN · GIAO VĂN PHÒNG', slogan: 'Đủ chất mỗi ngày' } },
+  { id: 'm76-handle-kraft-tile', name: 'Gạch bông · quai dẹt kraft', spec: { kind: 'handle', paper: 'kraft', inks: ['navy', 'white'], font: 'oswald', layout: 'tile', pattern: true }, data: { brand: 'ĐẶC SẢN ĐÀ LẠT', tag: 'MỨT · TRÀ · ATISO', slogan: 'Quà quê thơm thảo' } },
+  { id: 'm76-handle-grease-chicken', name: 'Gà rán · quai dẹt chống dầu', spec: { kind: 'handle', paper: 'grease', inks: ['red', 'yellow'], font: 'bungee', layout: 'chicken', pattern: true }, data: { brand: 'GÀ RÁN GIÒN TAN', tag: 'GÀ RÁN · KHOAI TÂY', slogan: 'Combo gia đình' } },
+  { id: 'm76-handle-white-dried', name: 'Trái cây sấy · quai dẹt trắng', spec: { kind: 'handle', paper: 'white', inks: ['teal', 'brown'], font: 'playfair', layout: 'dried', pattern: false }, data: { brand: 'Trái Cây Sấy Bảo Ngọc', tag: 'XOÀI · DỨA · CHUỐI SẤY', slogan: 'Ngọt tự nhiên' } },
+  { id: 'm76-banhmi-grease-cute', name: 'Dễ thương · túi bánh mì chống dầu', spec: { kind: 'banhmi', paper: 'grease', inks: ['pink', 'brown'], font: 'baloo', layout: 'cute', pattern: true }, data: { brand: 'Bánh Mì Bé Heo', tag: 'BÁNH MÌ · SỮA ĐẬU', slogan: 'Ăn sáng vui vẻ' } },
+  { id: 'm92-banhmi-white-banhmi-kraft-1', name: 'Bánh mì · kraft nâu xanh', spec: { kind: 'banhmi', paper: 'kraft', inks: ['teal', 'red'], font: 'oswald', layout: 'banhmi', pattern: true }, data: { brand: 'BÁNH MÌ AN KHANG', tag: 'PATE · CHẢ LỤA · XÍU MẠI', slogan: 'Nóng giòn mỗi sáng' } },
+  { id: 'm92-handle-white-enso-grease-2', name: 'Thư pháp · túi quai dẹt giấy chống dầu trắng', spec: { kind: 'handle', paper: 'grease', inks: ['black', 'red'], font: 'brush', layout: 'enso', pattern: true } },
+  { id: 'm92-window-kraft-cute-grease-3', name: 'Dễ thương · túi cửa sổ giấy chống dầu trắng', spec: { kind: 'window', paper: 'grease', inks: ['brown', 'red'], font: 'baloo', layout: 'cute', pattern: true } },
+  { id: 'm92-window-white-chicken-grease-4', name: 'Gà rán · túi cửa sổ giấy chống dầu trắng', spec: { kind: 'window', paper: 'grease', inks: ['red', 'yellow'], font: 'baloo', layout: 'chicken', pattern: false } },
+  { id: 'm92-bakery-kraft-grease-5', name: 'Tiệm bánh · giấy chống dầu trắng', spec: { kind: 'window', paper: 'grease', inks: ['brown'], font: 'playfair', layout: 'bakery', pattern: true }, data: { brand: 'Quốc Bảo Bakery', tag: 'BÁNH NƯỚNG THỦ CÔNG', slogan: 'Bánh ngon mỗi ngày' } },
+  { id: 'm92-handle-kraft-cute-grease-6', name: 'Dễ thương · túi quai dẹt giấy chống dầu trắng', spec: { kind: 'handle', paper: 'grease', inks: ['pink', 'brown'], font: 'baloo', layout: 'cute', pattern: false } },
+  { id: 'm92-bakery-kraft-white-7', name: 'Tiệm bánh · kraft trắng', spec: { kind: 'window', paper: 'white', inks: ['brown'], font: 'playfair', layout: 'bakery', pattern: true }, data: { brand: 'Quốc Bảo Bakery', tag: 'BÁNH NƯỚNG THỦ CÔNG', slogan: 'Bánh ngon mỗi ngày' } },
+  { id: 'm92-window-white-chicken-kraft-8', name: 'Gà rán · túi cửa sổ kraft nâu', spec: { kind: 'window', paper: 'kraft', inks: ['red', 'yellow'], font: 'baloo', layout: 'chicken', pattern: false } },
+  { id: 'm92-sos-kraft-bakery-grease-9', name: 'Tiệm bánh · túi đáy vuông giấy chống dầu trắng', spec: { kind: 'sos', paper: 'grease', inks: ['brown', 'red'], font: 'playfair', layout: 'bakery', pattern: false } },
+  { id: 'm92-handle-white-enso-kraft-10', name: 'Thư pháp · túi quai dẹt kraft nâu', spec: { kind: 'handle', paper: 'kraft', inks: ['black', 'red'], font: 'brush', layout: 'enso', pattern: true } },
+  { id: 'm92-banhmi-kraft-tile-white-11', name: 'Gạch bông · túi bánh mì kraft trắng', spec: { kind: 'banhmi', paper: 'white', inks: ['navy', 'red'], font: 'oswald', layout: 'tile', pattern: true } },
+  { id: 'm92-banhmi-kraft-tile-grease-12', name: 'Gạch bông · túi bánh mì giấy chống dầu trắng', spec: { kind: 'banhmi', paper: 'grease', inks: ['navy', 'red'], font: 'oswald', layout: 'tile', pattern: true } },
+  { id: 'm92-window-kraft-tile-grease-13', name: 'Gạch bông · túi cửa sổ giấy chống dầu trắng', spec: { kind: 'window', paper: 'grease', inks: ['navy', 'yellow'], font: 'oswald', layout: 'tile', pattern: false } },
+  { id: 'm92-sos-white-dried-kraft-14', name: 'Trái cây sấy · túi đáy vuông kraft nâu', spec: { kind: 'sos', paper: 'kraft', inks: ['brown', 'red'], font: 'montserrat', layout: 'dried', pattern: true } },
+  { id: 'm92-handle-kraft-cute-white-15', name: 'Dễ thương · túi quai dẹt kraft trắng', spec: { kind: 'handle', paper: 'white', inks: ['pink', 'brown'], font: 'baloo', layout: 'cute', pattern: false } },
+  { id: 'm92-banhmi-kraft-chicken-white-16', name: 'Gà rán · túi bánh mì kraft trắng', spec: { kind: 'banhmi', paper: 'white', inks: ['red', 'black'], font: 'baloo', layout: 'chicken', pattern: false }, data: { brand: 'GÀ RÁN CÔ BA', tag: 'GÀ GIÒN · KHOAI CHIÊN', slogan: 'Giòn rụm từng miếng' } },
+  { id: 'm108-sos-kraft-bakery-grease-9-white-1', name: 'Tiệm bánh · túi đáy vuông kraft trắng', spec: { kind: 'sos', paper: 'white', inks: ['brown', 'red'], font: 'playfair', layout: 'bakery', pattern: false } },
+  { id: 'm108-window-kraft-cute-grease-3-white-2', name: 'Dễ thương · túi cửa sổ kraft trắng', spec: { kind: 'window', paper: 'white', inks: ['brown', 'red'], font: 'baloo', layout: 'cute', pattern: true } },
+  { id: 'm108-window-kraft-tile-grease-13-white-3', name: 'Gạch bông · túi cửa sổ kraft trắng', spec: { kind: 'window', paper: 'white', inks: ['navy', 'yellow'], font: 'oswald', layout: 'tile', pattern: false } },
+  { id: 'm108-banhmi-kraft-chicken-white-16-grease-4', name: 'Gà rán · túi bánh mì giấy chống dầu trắng', spec: { kind: 'banhmi', paper: 'grease', inks: ['red', 'black'], font: 'baloo', layout: 'chicken', pattern: false }, data: { brand: 'GÀ RÁN CÔ BA', tag: 'GÀ GIÒN · KHOAI CHIÊN', slogan: 'Giòn rụm từng miếng' } },
+  { id: 'm108-sos-white-dried-kraft-14-grease-5', name: 'Trái cây sấy · túi đáy vuông giấy chống dầu trắng', spec: { kind: 'sos', paper: 'grease', inks: ['brown', 'red'], font: 'montserrat', layout: 'dried', pattern: true } },
+  { id: 'm108-banhmi-white-banhmi-grease-6', name: 'Bánh mì · giấy chống dầu trắng xanh', spec: { kind: 'banhmi', paper: 'grease', inks: ['teal', 'red'], font: 'oswald', layout: 'banhmi', pattern: true }, data: { brand: 'BÁNH MÌ AN KHANG', tag: 'PATE · CHẢ LỤA · XÍU MẠI', slogan: 'Nóng giòn mỗi sáng' } },
+  { id: 'm188-handle-black-retro-kraft-1', name: 'Retro 70s · kraft nâu · mực xanh ngọc + hồng', spec: { kind: 'handle', paper: 'kraft', inks: ['teal', 'pink'], font: 'bungee', layout: 'retro', pattern: true } },
+  { id: 'm188-banhmi-white-kraft-2', name: 'Bánh mì · kraft nâu · mực đen + xanh ngọc', spec: { kind: 'banhmi', paper: 'kraft', inks: ['black', 'teal'], font: 'montserrat', layout: 'banhmi', pattern: true }, data: { brand: 'BÁNH MÌ AN KHANG', tag: 'BÁNH MÌ · XÔI · CÀ PHÊ' } },
+  { id: 'm188-window-kraft-cute-grease-3-white-3', name: 'Dễ thương · kraft trắng · mực xanh ngọc + navy', spec: { kind: 'window', paper: 'white', inks: ['teal', 'navy'], font: 'baloo', layout: 'cute', pattern: true } },
+  { id: 'm188-banhmi-kraft-chicken-white-16-black-4', name: 'Gà rán · kraft đen · mực vàng + hồng', spec: { kind: 'banhmi', paper: 'black', inks: ['yellow', 'pink'], font: 'baloo', layout: 'chicken', pattern: false }, data: { brand: 'GÀ RÁN CÔ BA', tag: 'GÀ GIÒN · KHOAI CHIÊN', slogan: 'Giòn rụm từng miếng' } },
+  { id: 'm188-banhmi-black-black-5', name: 'Bánh mì · kraft đen · mực trắng + vàng', spec: { kind: 'banhmi', paper: 'black', inks: ['white', 'yellow'], font: 'oswald', layout: 'banhmi', pattern: false }, data: { brand: 'BÁNH MÌ QUỐC BẢO', tag: 'NƯỚNG LÒ THAN' } },
+  { id: 'm188-coffee-black-grease-6', name: 'Cà phê · giấy chống dầu · mực đỏ + nâu', spec: { kind: 'window', paper: 'grease', inks: ['red', 'brown'], font: 'oswald', layout: 'coffee', pattern: false } },
+  { id: 'm188-window-white-chicken-grease-4-grease-7', name: 'Gà rán · giấy chống dầu · mực đỏ + đen', spec: { kind: 'window', paper: 'grease', inks: ['red', 'black'], font: 'baloo', layout: 'chicken', pattern: false } },
+  { id: 'm188-handle-white-takeaway-grease-8', name: 'Cơm văn phòng · giấy chống dầu · mực navy + đỏ', spec: { kind: 'handle', paper: 'grease', inks: ['navy', 'red'], font: 'bvp', layout: 'takeaway', pattern: false }, data: { brand: 'BẾP CƠM AN KHANG', tag: 'CƠM PHẦN · GIAO VĂN PHÒNG', slogan: 'Đủ chất mỗi ngày' } },
+  { id: 'm188-st-tile-sos-kraft-black-9', name: 'Gạch bông · kraft đen · mực hồng + trắng', spec: { kind: 'sos', paper: 'black', inks: ['pink', 'white'], font: 'oswald', layout: 'tile', pattern: true }, data: { brand: 'CƠM TẤM GẠCH BÔNG', tag: 'CƠM TẤM · SƯỜN NƯỚNG', slogan: 'Vị Sài Gòn xưa' } },
+  { id: 'm188-sos-kraft-bakery-grease-9-white-10', name: 'Tiệm bánh · kraft trắng · mực xanh dương + nâu', spec: { kind: 'sos', paper: 'white', inks: ['blue', 'brown'], font: 'playfair', layout: 'bakery', pattern: false } },
+  { id: 'm188-sos-grease-bakery-white-11', name: 'Tiệm bánh · kraft trắng · mực hồng + nâu', spec: { kind: 'sos', paper: 'white', inks: ['pink', 'brown'], font: 'playfair', layout: 'bakery', pattern: false } },
+  { id: 'm188-takeaway-white-kraft-12', name: 'Cơm văn phòng · kraft nâu · mực nâu + navy', spec: { kind: 'sos', paper: 'kraft', inks: ['brown', 'navy'], font: 'montserrat', layout: 'takeaway', pattern: true }, data: { brand: 'BẾP NHÀ THU HÀ', tag: 'CƠM VĂN PHÒNG · GIAO TẬN NƠI', slogan: 'Cơm nhà nấu — sạch & ấm bụng' } },
+  { id: 'm188-bakery-black-kraft-13', name: 'Tiệm bánh · kraft nâu · mực đỏ', spec: { kind: 'window', paper: 'kraft', inks: ['red'], font: 'dancing', layout: 'bakery', pattern: false }, data: { brand: 'Bảo Ngọc Patisserie', tag: 'BÁNH NGỌT PHÁP' } },
+  { id: 'm188-takeaway-handle-kraft-14', name: 'Mang đi · kraft nâu · mực nâu + navy', spec: { kind: 'handle', paper: 'kraft', inks: ['brown', 'navy'], font: 'montserrat', layout: 'takeaway', pattern: false }, data: { brand: 'AN KHANG KITCHEN', tag: 'ĐỒ ĂN MANG ĐI', slogan: 'Ngon như ăn tại quán' } },
+  { id: 'm188-sos-white-dried-kraft-14-black-15', name: 'Trái cây sấy · kraft đen · mực vàng + hồng', spec: { kind: 'sos', paper: 'black', inks: ['yellow', 'pink'], font: 'montserrat', layout: 'dried', pattern: true } },
+  { id: 'm188-banhmi-kraft-black-16', name: 'Bánh mì · kraft đen · mực trắng', spec: { kind: 'banhmi', paper: 'black', inks: ['white'], font: 'oswald', layout: 'banhmi', pattern: true }, data: { brand: 'BÁNH MÌ GIA KHÁNH', tag: 'NƯỚNG CỦI MỖI SÁNG', slogan: 'Giòn rụm — nóng hổi — đậm vị' } },
+  { id: 'm188-st-retro-banhmi-grease-17', name: 'Retro · giấy chống dầu · mực hồng + nâu', spec: { kind: 'banhmi', paper: 'grease', inks: ['pink', 'brown'], font: 'bungee', layout: 'retro', pattern: false } },
+  { id: 'm188-st-cute-kraft-black-18', name: 'Dễ thương · kraft đen · mực hồng + trắng', spec: { kind: 'sos', paper: 'black', inks: ['pink', 'white'], font: 'baloo', layout: 'cute', pattern: true }, data: { brand: 'Trà Sữa Bảo Ngọc', tag: 'TRÀ SỮA · TOPPING', slogan: 'Ngọt ngào mỗi ngày' } },
+  { id: 'm188-st-retro-handle-grease-19', name: 'Retro · giấy chống dầu · mực nâu + hồng', spec: { kind: 'handle', paper: 'grease', inks: ['brown', 'pink'], font: 'bungee', layout: 'retro', pattern: true }, data: { brand: 'DONUT 1980', tag: 'DONUT · CÀ PHÊ', slogan: 'Tròn vị tuổi thơ' } },
+  { id: 'm188-sos-white-dried-kraft-14-kraft-20', name: 'Trái cây sấy · kraft nâu · mực đỏ + xanh ngọc', spec: { kind: 'sos', paper: 'kraft', inks: ['red', 'teal'], font: 'montserrat', layout: 'dried', pattern: true } },
+  { id: 'm188-banhmi-black-cute-black-21', name: 'Dễ thương · kraft đen · mực hồng + vàng', spec: { kind: 'banhmi', paper: 'black', inks: ['pink', 'yellow'], font: 'baloo', layout: 'cute', pattern: false } },
+  { id: 'm188-window-black-coffee-grease-22', name: 'Cà phê hạt · giấy chống dầu · mực đỏ + đen', spec: { kind: 'window', paper: 'grease', inks: ['red', 'black'], font: 'oswald', layout: 'coffee', pattern: false }, data: { brand: 'QUỐC BẢO COFFEE', tag: 'CÀ PHÊ RANG XAY', slogan: 'Đậm vị Ban Mê' } },
+  { id: 'm188-st-tile-sos-black-23', name: 'Gạch bông · kraft đen · mực hồng + vàng', spec: { kind: 'sos', paper: 'black', inks: ['pink', 'yellow'], font: 'oswald', layout: 'tile', pattern: false }, data: { brand: 'XÔI GẠCH BÔNG', tag: 'XÔI · BÁNH BAO', slogan: 'Sáng nào cũng ngon' } },
+  { id: 'm188-takeaway-grease-grease-24', name: 'Bún · giấy chống dầu · mực xanh dương', spec: { kind: 'sos', paper: 'grease', inks: ['blue'], font: 'bvp', layout: 'takeaway', pattern: true }, data: { brand: 'BÚN BÒ THU HÀ', tag: 'BÚN · PHỞ · HỦ TIẾU' } },
+  { 'id':'m192-window-black-enso-black-redwhite','name':'Thư pháp · giấy kraft đen · mực đỏ + trắng','spec':{'kind':'window','paper':'black','inks':['red','white'],'font':'brush','layout':'enso','pattern':false} },
+  { 'id':'m192-chicken-grease-white-navyyellow','name':'Gà rán · giấy kraft trắng · mực xanh navy + vàng','spec':{'kind':'sos','paper':'white','inks':['navy','yellow'],'font':'oswald','layout':'chicken','pattern':true},'data':{'brand':'GÀ GIÒN THU HÀ','tag':'GÀ RÁN · KHOAI TÂY'} },
+  { 'id':'m192-window-white-chicken-grease-4-grease-7-kraft-redblack','name':'Gà rán · giấy kraft nâu · mực đỏ + đen','spec':{'kind':'window','paper':'kraft','inks':['red','black'],'font':'baloo','layout':'chicken','pattern':false} },
+  { 'id':'m192-sos-white-dried-kraft-14-white-navyyellow','name':'Trái cây sấy · giấy kraft trắng · mực xanh navy + vàng','spec':{'kind':'sos','paper':'white','inks':['navy','yellow'],'font':'montserrat','layout':'dried','pattern':true} },
+  { 'id':'m192-banhmi-grease-enso-black-yellowwhite','name':'Thư pháp · giấy kraft đen · mực vàng + trắng','spec':{'kind':'banhmi','paper':'black','inks':['yellow','white'],'font':'brush','layout':'enso','pattern':true} },
+  { 'id':'m192-takeaway-white-kraft-12-white-brownred','name':'Cơm văn phòng · giấy kraft trắng · mực nâu + đỏ','spec':{'kind':'sos','paper':'white','inks':['brown','red'],'font':'montserrat','layout':'takeaway','pattern':true},'data':{'brand':'BẾP NHÀ THU HÀ','tag':'CƠM VĂN PHÒNG · GIAO TẬN NƠI','slogan':'Cơm nhà nấu — sạch & ấm bụng'} },
+  { 'id':'m192-handle-kraft-cute-white-15-grease-redyellow','name':'Dễ thương · giấy chống dầu trắng · mực đỏ + vàng','spec':{'kind':'handle','paper':'grease','inks':['red','yellow'],'font':'baloo','layout':'cute','pattern':false} },
+  { 'id':'m192-sos-white-dried-grease-pinkbrown','name':'Trái cây sấy · giấy chống dầu trắng · mực hồng + nâu','spec':{'kind':'sos','paper':'grease','inks':['pink','brown'],'font':'montserrat','layout':'dried','pattern':true} },
+  { 'id':'m192-takeaway-grease-grease-tealred','name':'Bún · giấy chống dầu trắng · mực xanh ngọc + đỏ','spec':{'kind':'sos','paper':'grease','inks':['teal','red'],'font':'bvp','layout':'takeaway','pattern':true},'data':{'brand':'BÚN BÒ THU HÀ','tag':'BÚN · PHỞ · HỦ TIẾU'} },
+  { 'id':'m192-st-retro-handle-grease-19-grease-redteal','name':'Retro · giấy chống dầu trắng · mực đỏ + xanh ngọc','spec':{'kind':'handle','paper':'grease','inks':['red','teal'],'font':'bungee','layout':'retro','pattern':true},'data':{'brand':'DONUT 1980','tag':'DONUT · CÀ PHÊ','slogan':'Tròn vị tuổi thơ'} },
+  { 'id':'m192-window-black-coffee-grease-22-white-bluebrown','name':'Cà phê hạt · giấy kraft trắng · mực xanh dương + nâu','spec':{'kind':'window','paper':'white','inks':['blue','brown'],'font':'oswald','layout':'coffee','pattern':false},'data':{'brand':'QUỐC BẢO COFFEE','tag':'CÀ PHÊ RANG XAY','slogan':'Đậm vị Ban Mê'} },
+  { 'id':'m192-chicken-black-grease-brownpink','name':'Gà rán · giấy chống dầu trắng · mực nâu + hồng','spec':{'kind':'sos','paper':'grease','inks':['brown','pink'],'font':'baloo','layout':'chicken','pattern':false},'data':{'brand':'GÀ RÁN AN KHANG','tag':'CAY · GIÒN · NGON'} },
+  { 'id':'m192-st-cute-handle-grease-blue','name':'Dễ thương · giấy chống dầu trắng · mực xanh dương','spec':{'kind':'handle','paper':'grease','inks':['blue'],'font':'baloo','layout':'cute','pattern':true},'data':{'brand':'Tiệm Bánh Thu Hà','tag':'BÁNH KEM · CUPCAKE','slogan':'Ngọt ngào mỗi ngày'} },
+  { 'id':'m192-st-retro-kraft-white-bluebrown','name':'Retro · giấy kraft trắng · mực xanh dương + nâu','spec':{'kind':'handle','paper':'white','inks':['blue','brown'],'font':'bungee','layout':'retro','pattern':true},'data':{'brand':'BURGER AN KHANG','tag':'SINCE 1975 · MANG ĐI','slogan':'Nướng lửa — đậm vị'} },
+  { 'id':'m192-window-white-chicken-grease-navyyellow','name':'Gà rán · giấy chống dầu trắng · mực xanh navy + vàng','spec':{'kind':'window','paper':'grease','inks':['navy','yellow'],'font':'baloo','layout':'chicken','pattern':false} },
+  { 'id':'m192-banhmi-black-cute-grease-blackred','name':'Dễ thương · giấy chống dầu trắng · mực đen + đỏ','spec':{'kind':'banhmi','paper':'grease','inks':['black','red'],'font':'baloo','layout':'cute','pattern':false} },
+  { 'id':'m192-banhmi-grease-cute-kraft-blackteal','name':'Dễ thương · giấy kraft nâu · mực đen + xanh ngọc','spec':{'kind':'banhmi','paper':'kraft','inks':['black','teal'],'font':'baloo','layout':'cute','pattern':true},'data':{'brand':'Bánh Mì Bé Heo','tag':'BÁNH MÌ · SỮA ĐẬU','slogan':'Ăn sáng vui vẻ'} },
+  { 'id':'m192-window-kraft-cute-grease-3-white-2-black-pinkwhite','name':'Dễ thương · giấy kraft đen · mực hồng + trắng','spec':{'kind':'window','paper':'black','inks':['pink','white'],'font':'baloo','layout':'cute','pattern':true} },
+  { 'id':'m192-banhmi-black-white-tealbrown','name':'Bánh mì · giấy kraft trắng · mực xanh ngọc + nâu','spec':{'kind':'banhmi','paper':'white','inks':['teal','brown'],'font':'oswald','layout':'banhmi','pattern':false},'data':{'brand':'BÁNH MÌ QUỐC BẢO','tag':'NƯỚNG LÒ THAN'} },
+  { 'id':'m192-coffee-black-white-redyellow','name':'Cà phê · giấy kraft trắng · mực đỏ + vàng','spec':{'kind':'window','paper':'white','inks':['red','yellow'],'font':'oswald','layout':'coffee','pattern':false} },
+  { 'id':'m192-banhmi-black-kraft-redteal','name':'Bánh mì · giấy kraft nâu · mực đỏ + xanh ngọc','spec':{'kind':'banhmi','paper':'kraft','inks':['red','teal'],'font':'oswald','layout':'banhmi','pattern':false},'data':{'brand':'BÁNH MÌ QUỐC BẢO','tag':'NƯỚNG LÒ THAN'} },
+  { 'id':'m192-st-retro-window-white-pinkbrown','name':'Retro · giấy kraft trắng · mực hồng + nâu','spec':{'kind':'window','paper':'white','inks':['pink','brown'],'font':'bungee','layout':'retro','pattern':false} },
+  { 'id':'m192-bakery-pink-grease-pinkbrown','name':'Tiệm bánh · giấy chống dầu trắng · mực hồng + nâu','spec':{'kind':'window','paper':'grease','inks':['pink','brown'],'font':'dancing','layout':'bakery','pattern':false} },
+  { 'id':'m192-sos-kraft-bakery-kraft-navywhite','name':'Tiệm bánh · giấy kraft nâu · mực xanh navy + trắng','spec':{'kind':'sos','paper':'kraft','inks':['navy','white'],'font':'playfair','layout':'bakery','pattern':false} },
+  { 'id':'m195-chicken-black-grease-brownpink-white-pinkbrown','name':'Gà rán · giấy kraft trắng · mực hồng + nâu','spec':{'kind':'sos','paper':'white','inks':['pink','brown'],'font':'baloo','layout':'chicken','pattern':false},'data':{'brand':'GÀ RÁN AN KHANG','tag':'CAY · GIÒN · NGON'} },
+  { 'id':'m195-chicken-grease-white-navyyellow-grease-brown','name':'Gà rán · giấy chống dầu trắng · mực nâu','spec':{'kind':'sos','paper':'grease','inks':['brown'],'font':'oswald','layout':'chicken','pattern':true},'data':{'brand':'GÀ GIÒN THU HÀ','tag':'GÀ RÁN · KHOAI TÂY'} },
+  { 'id':'m195-chicken-handle-kraft-redteal','name':'Gà rán · giấy kraft nâu · mực đỏ + xanh ngọc','spec':{'kind':'handle','paper':'kraft','inks':['red','teal'],'font':'oswald','layout':'chicken','pattern':true},'data':{'brand':'GÀ RÁN QUỐC BẢO','tag':'GIÒN RỤM · ĐẬM VỊ','slogan':'Combo gia đình — giao nhanh 30 phút'} },
+  { 'id':'m195-bakery-pink-kraft-redteal','name':'Tiệm bánh · giấy kraft nâu · mực đỏ + xanh ngọc','spec':{'kind':'window','paper':'kraft','inks':['red','teal'],'font':'dancing','layout':'bakery','pattern':false} },
+  { 'id':'m195-bakery-kraft-white-7-kraft-brownred','name':'Tiệm bánh · giấy kraft nâu · mực nâu + đỏ','spec':{'kind':'window','paper':'kraft','inks':['brown','red'],'font':'playfair','layout':'bakery','pattern':true},'data':{'brand':'Quốc Bảo Bakery','tag':'BÁNH NƯỚNG THỦ CÔNG','slogan':'Bánh ngon mỗi ngày'} },
+  { 'id':'m195-takeaway-grease-grease-tealred-white-pinkbrown','name':'Bún · giấy kraft trắng · mực hồng + nâu','spec':{'kind':'sos','paper':'white','inks':['pink','brown'],'font':'bvp','layout':'takeaway','pattern':true},'data':{'brand':'BÚN BÒ THU HÀ','tag':'BÚN · PHỞ · HỦ TIẾU'} },
+  { 'id':'m195-bakery-handle-kraft-redblack','name':'Tiệm bánh · giấy kraft nâu · mực đỏ + đen','spec':{'kind':'handle','paper':'kraft','inks':['red','black'],'font':'dancing','layout':'bakery','pattern':true},'data':{'brand':'Gia Khánh Bakery','tag':'BÁNH KEM · BÁNH NGỌT'} },
+  { 'id':'m195-st-retro-kraft-white-blackred','name':'Retro · giấy kraft trắng · mực đen + đỏ','spec':{'kind':'handle','paper':'white','inks':['black','red'],'font':'bungee','layout':'retro','pattern':true},'data':{'brand':'BURGER AN KHANG','tag':'SINCE 1975 · MANG ĐI','slogan':'Nướng lửa — đậm vị'} },
+  { 'id':'m195-st-tile-sos-black-23-black-pinkwhite','name':'Gạch bông · giấy kraft đen · mực hồng + trắng','spec':{'kind':'sos','paper':'black','inks':['pink','white'],'font':'oswald','layout':'tile','pattern':false},'data':{'brand':'XÔI GẠCH BÔNG','tag':'XÔI · BÁNH BAO','slogan':'Sáng nào cũng ngon'} },
+  { 'id':'m195-banhmi-grease-cute-kraft-blackteal-white-navyyellow','name':'Dễ thương · giấy kraft trắng · mực xanh navy + vàng','spec':{'kind':'banhmi','paper':'white','inks':['navy','yellow'],'font':'baloo','layout':'cute','pattern':true},'data':{'brand':'Bánh Mì Bé Heo','tag':'BÁNH MÌ · SỮA ĐẬU','slogan':'Ăn sáng vui vẻ'} },
+  { 'id':'m195-bakery-white-kraft-blackred','name':'Tiệm bánh · giấy kraft nâu · mực đen + đỏ','spec':{'kind':'window','paper':'kraft','inks':['black','red'],'font':'playfair','layout':'bakery','pattern':true},'data':{'brand':'Thu Hà Bakery','tag':'BÁNH MÌ NGỌT · CROISSANT'} },
+  { 'id':'m195-sos-white-dried-kraft-14-kraft-20-grease-blue','name':'Trái cây sấy · giấy chống dầu trắng · mực xanh dương','spec':{'kind':'sos','paper':'grease','inks':['blue'],'font':'montserrat','layout':'dried','pattern':true} },
+  { 'id':'m195-st-retro-window-black-redwhite','name':'Retro · giấy kraft đen · mực đỏ + trắng','spec':{'kind':'window','paper':'black','inks':['red','white'],'font':'bungee','layout':'retro','pattern':false} },
+  { 'id':'m195-banhmi-white-grease-redbrown','name':'Bánh mì · giấy chống dầu trắng · mực đỏ + nâu','spec':{'kind':'banhmi','paper':'grease','inks':['red','brown'],'font':'montserrat','layout':'banhmi','pattern':true},'data':{'brand':'BÁNH MÌ AN KHANG','tag':'BÁNH MÌ · XÔI · CÀ PHÊ'} },
+  { 'id':'m195-st-retro-window-grease-navyred','name':'Retro · giấy chống dầu trắng · mực xanh navy + đỏ','spec':{'kind':'window','paper':'grease','inks':['navy','red'],'font':'bungee','layout':'retro','pattern':false} },
+  { 'id':'m195-sos-grease-takeaway-grease-blackred','name':'Cơm tấm · giấy chống dầu trắng · mực đen + đỏ','spec':{'kind':'sos','paper':'grease','inks':['black','red'],'font':'baloo','layout':'takeaway','pattern':true},'data':{'brand':'CƠM TẤM THU HÀ','tag':'SƯỜN · BÌ · CHẢ','slogan':'Ngon như cơm nhà'} },
+  { 'id':'m195-st-retro-window-white-pinkbrown-kraft-brownnavy','name':'Retro · giấy kraft nâu · mực nâu + xanh navy','spec':{'kind':'window','paper':'kraft','inks':['brown','navy'],'font':'bungee','layout':'retro','pattern':false} },
+  { 'id':'m195-banhmi-black-black-5-white-brownred','name':'Bánh mì · giấy kraft trắng · mực nâu + đỏ','spec':{'kind':'banhmi','paper':'white','inks':['brown','red'],'font':'oswald','layout':'banhmi','pattern':false},'data':{'brand':'BÁNH MÌ QUỐC BẢO','tag':'NƯỚNG LÒ THAN'} },
+  { 'id':'m195-sos-white-dried-kraft-14-kraft-20-grease-redblack','name':'Trái cây sấy · giấy chống dầu trắng · mực đỏ + đen','spec':{'kind':'sos','paper':'grease','inks':['red','black'],'font':'montserrat','layout':'dried','pattern':true} },
+  { 'id':'m195-banhmi-white-banhmi-grease-6-black-yellowpink','name':'Bánh mì · giấy kraft đen · mực vàng + hồng','spec':{'kind':'banhmi','paper':'black','inks':['yellow','pink'],'font':'oswald','layout':'banhmi','pattern':true},'data':{'brand':'BÁNH MÌ AN KHANG','tag':'PATE · CHẢ LỤA · XÍU MẠI','slogan':'Nóng giòn mỗi sáng'} },
+  { 'id':'m195-takeaway-white-kraft-navywhite','name':'Cơm văn phòng · giấy kraft nâu · mực xanh navy + trắng','spec':{'kind':'sos','paper':'kraft','inks':['navy','white'],'font':'montserrat','layout':'takeaway','pattern':true},'data':{'brand':'BẾP NHÀ THU HÀ','tag':'CƠM VĂN PHÒNG · GIAO TẬN NƠI','slogan':'Cơm nhà nấu — sạch & ấm bụng'} },
+  { 'id':'m195-handle-white-takeaway-kraft-redblack','name':'Cơm văn phòng · giấy kraft nâu · mực đỏ + đen','spec':{'kind':'handle','paper':'kraft','inks':['red','black'],'font':'bvp','layout':'takeaway','pattern':false},'data':{'brand':'BẾP CƠM AN KHANG','tag':'CƠM PHẦN · GIAO VĂN PHÒNG','slogan':'Đủ chất mỗi ngày'} },
+  { 'id':'m195-handle-black-coffee-kraft-redblack','name':'Cà phê hạt · giấy kraft nâu · mực đỏ + đen','spec':{'kind':'handle','paper':'kraft','inks':['red','black'],'font':'oswald','layout':'coffee','pattern':false} },
+  { 'id':'m195-st-tile-sos-black-23-kraft-brownred','name':'Gạch bông · giấy kraft nâu · mực nâu + đỏ','spec':{'kind':'sos','paper':'kraft','inks':['brown','red'],'font':'oswald','layout':'tile','pattern':false},'data':{'brand':'XÔI GẠCH BÔNG','tag':'XÔI · BÁNH BAO','slogan':'Sáng nào cũng ngon'} },
+  { 'id':'m199-sos-white-dried-kraft-14-grease-5-kraft-redbrown','name':'Trái cây sấy · giấy kraft nâu · mực đỏ + nâu','spec':{'kind':'sos','paper':'kraft','inks':['red','brown'],'font':'montserrat','layout':'dried','pattern':true} },
+  { 'id':'m199-handle-white-takeaway-kraft-redblack-black-whitered','name':'Cơm văn phòng · giấy kraft đen · mực trắng + đỏ','spec':{'kind':'handle','paper':'black','inks':['white','red'],'font':'bvp','layout':'takeaway','pattern':false},'data':{'brand':'BẾP CƠM AN KHANG','tag':'CƠM PHẦN · GIAO VĂN PHÒNG','slogan':'Đủ chất mỗi ngày'} },
+  { 'id':'m199-handle-kraft-cute-black-whiteyellow','name':'Dễ thương · giấy kraft đen · mực trắng + vàng','spec':{'kind':'handle','paper':'black','inks':['white','yellow'],'font':'baloo','layout':'cute','pattern':false} },
+  { 'id':'m199-banhmi-black-black-5-white-bluebrown','name':'Bánh mì · giấy kraft trắng · mực xanh dương + nâu','spec':{'kind':'banhmi','paper':'white','inks':['blue','brown'],'font':'oswald','layout':'banhmi','pattern':false},'data':{'brand':'BÁNH MÌ QUỐC BẢO','tag':'NƯỚNG LÒ THAN'} },
+  { 'id':'m199-window-black-enso-grease-brown','name':'Thư pháp · giấy chống dầu trắng · mực nâu','spec':{'kind':'window','paper':'grease','inks':['brown'],'font':'brush','layout':'enso','pattern':false} },
+  { 'id':'m199-st-retro-window-black-yellowpink','name':'Retro · giấy kraft đen · mực vàng + hồng','spec':{'kind':'window','paper':'black','inks':['yellow','pink'],'font':'bungee','layout':'retro','pattern':false} },
+  { 'id':'m199-banhmi-white-banhmi-grease-6-black-yellowpink-kraft-brownre','name':'Bánh mì · giấy kraft nâu · mực nâu + đỏ','spec':{'kind':'banhmi','paper':'kraft','inks':['brown','red'],'font':'oswald','layout':'banhmi','pattern':true},'data':{'brand':'BÁNH MÌ AN KHANG','tag':'PATE · CHẢ LỤA · XÍU MẠI','slogan':'Nóng giòn mỗi sáng'} },
+  { 'id':'m199-window-kraft-cute-kraft-brownblack','name':'Dễ thương · giấy kraft nâu · mực nâu + đen','spec':{'kind':'window','paper':'kraft','inks':['brown','black'],'font':'baloo','layout':'cute','pattern':true} },
+  { 'id':'m199-st-retro-handle-black-pinkyellow','name':'Retro · giấy kraft đen · mực hồng + vàng','spec':{'kind':'handle','paper':'black','inks':['pink','yellow'],'font':'bungee','layout':'retro','pattern':true},'data':{'brand':'DONUT 1980','tag':'DONUT · CÀ PHÊ','slogan':'Tròn vị tuổi thơ'} },
+  { 'id':'m199-handle-white-takeaway-grease-8-kraft-brownred','name':'Cơm văn phòng · giấy kraft nâu · mực nâu + đỏ','spec':{'kind':'handle','paper':'kraft','inks':['brown','red'],'font':'bvp','layout':'takeaway','pattern':false},'data':{'brand':'BẾP CƠM AN KHANG','tag':'CƠM PHẦN · GIAO VĂN PHÒNG','slogan':'Đủ chất mỗi ngày'} },
+  { 'id':'m199-takeaway-grease-grease-tealred-white-pinkbrown-grease-redye','name':'Bún · giấy chống dầu trắng · mực đỏ + vàng','spec':{'kind':'sos','paper':'grease','inks':['red','yellow'],'font':'bvp','layout':'takeaway','pattern':true},'data':{'brand':'BÚN BÒ THU HÀ','tag':'BÚN · PHỞ · HỦ TIẾU'} },
+  { 'id':'m199-handle-white-takeaway-kraft-blackred','name':'Cơm văn phòng · giấy kraft nâu · mực đen + đỏ','spec':{'kind':'handle','paper':'kraft','inks':['black','red'],'font':'bvp','layout':'takeaway','pattern':false},'data':{'brand':'BẾP CƠM AN KHANG','tag':'CƠM PHẦN · GIAO VĂN PHÒNG','slogan':'Đủ chất mỗi ngày'} },
+  { 'id':'m199-coffee-black-grease-navyyellow','name':'Cà phê · giấy chống dầu trắng · mực xanh navy + vàng','spec':{'kind':'window','paper':'grease','inks':['navy','yellow'],'font':'oswald','layout':'coffee','pattern':false} },
+  { 'id':'m199-banhmi-kraft-black-16-black-yellowwhite','name':'Bánh mì · giấy kraft đen · mực vàng + trắng','spec':{'kind':'banhmi','paper':'black','inks':['yellow','white'],'font':'oswald','layout':'banhmi','pattern':true},'data':{'brand':'BÁNH MÌ GIA KHÁNH','tag':'NƯỚNG CỦI MỖI SÁNG','slogan':'Giòn rụm — nóng hổi — đậm vị'} },
+  { 'id':'m199-banhmi-black-white-tealbrown-grease-brownred','name':'Bánh mì · giấy chống dầu trắng · mực nâu + đỏ','spec':{'kind':'banhmi','paper':'grease','inks':['brown','red'],'font':'oswald','layout':'banhmi','pattern':false},'data':{'brand':'BÁNH MÌ QUỐC BẢO','tag':'NƯỚNG LÒ THAN'} },
+  { 'id':'m199-window-white-chicken-grease-4-kraft-brownnavy','name':'Gà rán · giấy kraft nâu · mực nâu + xanh navy','spec':{'kind':'window','paper':'kraft','inks':['brown','navy'],'font':'baloo','layout':'chicken','pattern':false} },
+  { 'id':'m199-dried-kraft-white-redyellow','name':'Trái cây sấy · giấy kraft trắng · mực đỏ + vàng','spec':{'kind':'window','paper':'white','inks':['red','yellow'],'font':'baloo','layout':'dried','pattern':true},'data':{'brand':'NÔNG SẢN GIA KHÁNH','tag':'XOÀI SẤY · MÍT SẤY'} },
+  { 'id':'m199-bakery-handle-kraft-redblack-white-navyyellow','name':'Tiệm bánh · giấy kraft trắng · mực xanh navy + vàng','spec':{'kind':'handle','paper':'white','inks':['navy','yellow'],'font':'dancing','layout':'bakery','pattern':true},'data':{'brand':'Gia Khánh Bakery','tag':'BÁNH KEM · BÁNH NGỌT'} },
+  { 'id':'m199-banhmi-kraft-tile-grease-12-black-yellow','name':'Gạch bông · giấy kraft đen · mực vàng','spec':{'kind':'banhmi','paper':'black','inks':['yellow'],'font':'oswald','layout':'tile','pattern':true} },
+  { 'id':'m199-banhmi-grease-cute-kraft-blackteal-grease-redyellow','name':'Dễ thương · giấy chống dầu trắng · mực đỏ + vàng','spec':{'kind':'banhmi','paper':'grease','inks':['red','yellow'],'font':'baloo','layout':'cute','pattern':true},'data':{'brand':'Bánh Mì Bé Heo','tag':'BÁNH MÌ · SỮA ĐẬU','slogan':'Ăn sáng vui vẻ'} },
+  { 'id':'m199-bakery-pink-grease-pinkbrown-kraft-tealred','name':'Tiệm bánh · giấy kraft nâu · mực xanh ngọc + đỏ','spec':{'kind':'window','paper':'kraft','inks':['teal','red'],'font':'dancing','layout':'bakery','pattern':false} },
+  { 'id':'m199-banhmi-white-white-navyyellow','name':'Bánh mì · giấy kraft trắng · mực xanh navy + vàng','spec':{'kind':'banhmi','paper':'white','inks':['navy','yellow'],'font':'montserrat','layout':'banhmi','pattern':true},'data':{'brand':'BÁNH MÌ AN KHANG','tag':'BÁNH MÌ · XÔI · CÀ PHÊ'} },
+  { 'id':'m199-banhmi-grease-cute-kraft-blackteal-kraft-navyred','name':'Dễ thương · giấy kraft nâu · mực xanh navy + đỏ','spec':{'kind':'banhmi','paper':'kraft','inks':['navy','red'],'font':'baloo','layout':'cute','pattern':true},'data':{'brand':'Bánh Mì Bé Heo','tag':'BÁNH MÌ · SỮA ĐẬU','slogan':'Ăn sáng vui vẻ'} },
+  { 'id':'m199-coffee-black-grease-pinkbrown','name':'Cà phê · giấy chống dầu trắng · mực hồng + nâu','spec':{'kind':'window','paper':'grease','inks':['pink','brown'],'font':'oswald','layout':'coffee','pattern':false} },
 ];
 
 /** chữ mẫu theo bố cục (khách chưa sửa chữ thì nạp theo mẫu) */
@@ -118,6 +296,10 @@ const SAMPLE: Record<string, FBGData> = {
   coffee: { brand: 'MỘC SƠN COFFEE', tag: 'CÀ PHÊ HẠT RANG MỘC', slogan: 'Rang mới mỗi tuần', net: 'NET 250g' },
   dried: { brand: 'NÔNG SẢN GIA KHÁNH', tag: 'TRÁI CÂY SẤY DẺO', slogan: 'Không đường — không chất bảo quản', net: 'NET 200g' },
   chicken: { brand: 'GÀ RÁN AN KHANG', tag: 'GIÒN RỤM · NÓNG HỔI', slogan: 'Ăn là ghiền — gọi là giao', net: '' },
+  enso: { brand: 'Trà Quán Gia Khánh', tag: 'TRÀ SEN · TRÀ ƯỚP HOA', slogan: 'Một chén trà — một chút tĩnh', net: '' },
+  tile: { brand: 'Bánh Mì Sài Gòn Xưa', tag: 'BÁNH MÌ · XÔI · CÀ PHÊ', slogan: 'Vị xưa giữa lòng phố', net: '' },
+  retro: { brand: 'GÀ RÁN QUỐC BẢO', tag: 'GIÒN RỤM · SINCE 1985', slogan: 'Ngon kiểu cũ — vui kiểu mới', net: '' },
+  cute: { brand: 'Tiệm Bánh Thu Hà', tag: 'BÁNH BÔNG LAN · COOKIE', slogan: 'Ngọt ngào cho ngày vui', net: '' },
 };
 export interface FBGField { key: string; label: string; ph?: string; half?: boolean }
 export const FBG_FIELDS: FBGField[] = [
@@ -429,6 +611,7 @@ const icStar: Icon = (x, y, s, fill) => {
 const PATTERN_ICONS: Record<string, Icon[]> = {
   banhmi: [icBaguette, icStar], takeaway: [icBowl, icLeaf], bakery: [icCroissant, icHeart, icCupcake],
   coffee: [icBean, icLeaf], dried: [icLeaf, icStar], chicken: [icDrumstick, icStar],
+  enso: [icLeaf], tile: [icStar], retro: [icStar], cute: [icHeart, icStar],
 };
 
 // ---------- logo khách (mask 1 màu) ----------
@@ -540,6 +723,7 @@ function frontArt(c: Ctx): ReactNode {
   const bandNode = withBand ? column([...phone(Math.min(big * 0.4, f.band!.h * 0.32)), ...web(Math.min(big * 0.28, f.band!.h * 0.22))], f.band!) : null;
 
   let items: (Item | null)[] = [];
+  const logoOnly = c.logo ? logoItem(c.logo, big * 1.3, ink(0), () => null, `${c.uid}-lg`, W * 0.6) : null;
   if (layout === 'banhmi') {
     items = [
       hero(c, big * 1.5), spacer(big * 0.35),
@@ -587,6 +771,105 @@ function frontArt(c: Ctx): ReactNode {
       ...netBox(c, big * 0.34, W), spacer(big * 0.25),
       textItem(data.slogan || '', big * 0.3, body, ink(0), W, 'sl'),
       ...tail([spacer(big * 0.4), ...phone(big * 0.4), ...web(big * 0.26)]),
+    ];
+  } else if (layout === 'enso') {
+    // vòng ensō bút lông + ấn son, tên thương hiệu chữ lông
+    const R = big * 1.1;
+    const ensoArt = shape(R * 2.3, (cx, top, k) => {
+      const r = R * k, cy = top + r * 1.12, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+      const P = (a: number) => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+      const q = r * 0.34;
+      return (<g>
+        <path d={`M${P(a0)}A${r} ${r} 0 1 1 ${P(a1)}`} fill="none" stroke={ink(0)} strokeWidth={r * 0.13} strokeLinecap="round" />
+        {logoItem(c.logo, r * 0.95, ink(0), (x, y, ss) => icLeaf(x + ss * 0.1, y + ss * 0.1, ss * 0.8, ink(0)), `${c.uid}-el`, r * 1.2).draw(cx, cy - r * 0.475, 1)}
+        <rect x={cx + r * 0.62} y={cy + r * 0.5} width={q} height={q} fill="none" stroke={ink(1)} strokeWidth={q * 0.1} />
+        <rect x={cx + r * 0.62 + q * 0.22} y={cy + r * 0.5 + q * 0.22} width={q * 0.56} height={q * 0.56} fill={ink(1)} />
+      </g>);
+    });
+    items = [
+      ensoArt, spacer(big * 0.3),
+      ...brandItems(data.brand || '', big * 1.05, disp, ink(0), W * 0.86),
+      spacer(big * 0.12),
+      textItem((data.tag || '').toUpperCase(), big * 0.26, { ...body, ls: 0.3 }, ink(1), W, 'tg'),
+      spacer(big * 0.3),
+      textItem(data.slogan || '', big * 0.42, disp, ink(0), W * 0.86, 'sl'),
+      ...tail([spacer(big * 0.45), ...phone(big * 0.4, ink(0)), ...web(big * 0.27), ...addr(big * 0.25)]),
+    ];
+  } else if (layout === 'tile') {
+    // dải gạch bông (ô vuông khoét thoi + chấm) trên & dưới
+    const tileRow = (key: string) => shape(big * 0.62, (cx, top, k) => {
+      const t = big * 0.55 * k, n = Math.max(3, Math.floor((W * 0.92) / (t * 1.08))), x0 = cx - (n * t * 1.08 - t * 0.08) / 2;
+      return (<g key={key}>{Array.from({ length: n }, (_, i) => {
+        const x = x0 + i * t * 1.08, y = top + big * 0.035 * k, m = t / 2;
+        return (<g key={i}>
+          <path fillRule="evenodd" d={`M${x} ${y}h${t}v${t}h${-t}Z M${x + m} ${y + t * 0.12}L${x + t * 0.88} ${y + m}L${x + m} ${y + t * 0.88}L${x + t * 0.12} ${y + m}Z`} fill={ink(0)} />
+          <circle cx={x + m} cy={y + m} r={t * 0.13} fill={ink(1)} />
+        </g>);
+      })}</g>);
+    });
+    items = [
+      tileRow('t1'), spacer(big * 0.45), ...(logoOnly ? [logoOnly, spacer(big * 0.3)] : []),
+      textItem((data.tag || '').toUpperCase(), big * 0.28, { ...bodyB, ls: 0.22 }, ink(1), W, 'tg'), spacer(big * 0.15),
+      ...brandItems(data.brand || '', big * 1.05, disp, ink(0), W),
+      spacer(big * 0.2), rule(W * 0.25), spacer(big * 0.25),
+      textItem(data.slogan || '', big * 0.34, body, ink(0), W, 'sl'),
+      spacer(big * 0.45), tileRow('t2'),
+      ...tail([spacer(big * 0.4), ...phone(big * 0.42), ...web(big * 0.27), ...addr(big * 0.25)]),
+    ];
+  } else if (layout === 'retro') {
+    // mặt trời lặn sọc 70s + chữ Bungee
+    const sun = shape(big * 1.35, (cx, top, k) => {
+      const r = big * 1.2 * k, by = top + big * 1.3 * k, n = 4;
+      return (<g>
+        {Array.from({ length: n }, (_, i) => {
+          const rr = r - i * r * 0.2;
+          return <path key={i} d={`M${cx - rr} ${by}A${rr} ${rr} 0 0 1 ${cx + rr} ${by}`} fill="none" stroke={ink(i % 2)} strokeWidth={r * 0.12} />;
+        })}
+        <path d={`M${cx - r * 0.3} ${by}A${r * 0.3} ${r * 0.3} 0 0 1 ${cx + r * 0.3} ${by}Z`} fill={ink(1)} />
+      </g>);
+    });
+    const stripes = shape(big * 0.42, (cx, top, k) => (<g>{[0, 1, 2].map((i) => <rect key={i} x={cx - W * 0.42} y={top + i * big * 0.14 * k} width={W * 0.84} height={big * 0.08 * k} fill={ink(i % 2)} />)}</g>));
+    items = [
+      logoOnly ?? sun, spacer(big * 0.15), stripes, spacer(big * 0.35),
+      ...brandItems(data.brand || '', big * 0.95, disp, ink(0), W),
+      spacer(big * 0.1),
+      textItem((data.tag || '').toUpperCase(), big * 0.3, { ...bodyB, ls: 0.16 }, ink(1), W, 'tg'),
+      spacer(big * 0.3),
+      textItem(data.slogan || '', big * 0.34, body, ink(0), W, 'sl'),
+      ...tail([spacer(big * 0.45), ...phone(big * 0.44), ...web(big * 0.27), ...addr(big * 0.25)]),
+    ];
+  } else if (layout === 'cute') {
+    // tim + mép vỏ sò + chữ tròn
+    const hearts = shape(big * 1.25, (cx, top, k) => {
+      const s2 = big * 0.6 * k;
+      return (<g>
+        {icHeart(cx - s2 * 2.3, top + s2 * 0.6, s2 * 0.9, ink(1))}
+        {icHeart(cx - s2 * 0.6, top, s2 * 1.2, ink(0))}
+        {icHeart(cx + s2 * 1.4, top + s2 * 0.6, s2 * 0.9, ink(1))}
+      </g>);
+    });
+    const scallop = (key: string, up: boolean) => shape(big * 0.3, (cx, top, k) => {
+      const r = big * 0.13 * k, n = Math.max(4, Math.floor((W * 0.8) / (r * 2))), x0 = cx - n * r;
+      const y = up ? top + big * 0.28 * k : top + big * 0.02 * k;
+      let d = `M${x0} ${y}`;
+      for (let i = 0; i < n; i++) d += `a${r} ${r} 0 0 ${up ? 1 : 0} ${r * 2} 0`;
+      return <path key={key} d={d} fill="none" stroke={ink(1)} strokeWidth={big * 0.05 * k} strokeLinecap="round" />;
+    });
+    const bubble = (data.tag || '').trim() ? shape(big * 0.6, (cx, top, k) => {
+      const ts = { ...bodyB, ls: 0.1 }, t = (data.tag || '').toUpperCase(), fs = fitSize(t, big * 0.26, ts, W * 0.74);
+      const w = measure(t, fs, ts) + fs * 2.2, h = big * 0.52, m = vm(ts);
+      return (<g>
+        <rect x={cx - (w * k) / 2} y={top} width={w * k} height={h * k} rx={h * k / 2} fill="none" stroke={ink(1)} strokeWidth={big * 0.045 * k} />
+        <text x={cx} y={top + (h * k) / 2 + fs * k * (m.a - (m.a + m.d) / 2)} textAnchor="middle" fontFamily={`"${ts.fam}"`} fontWeight={ts.wt} fontSize={fs * k} letterSpacing={0.1 * fs * k} fill={ink(1)} data-fbt="1">{t}</text>
+      </g>);
+    }) : null;
+    items = [
+      logoOnly ?? hearts, spacer(big * 0.3), scallop('s1', true), spacer(big * 0.25),
+      ...brandItems(data.brand || '', big * 1.05, disp, ink(0), W),
+      spacer(big * 0.2), bubble, spacer(big * 0.3),
+      textItem(data.slogan || '', big * 0.34, body, ink(0), W, 'sl'),
+      spacer(big * 0.25), scallop('s2', false),
+      ...tail([spacer(big * 0.35), ...phone(big * 0.42, ink(0)), ...web(big * 0.27), ...addr(big * 0.25)]),
     ];
   } else {
     items = [

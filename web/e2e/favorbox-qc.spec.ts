@@ -62,7 +62,7 @@ async function auditFaces(page: Page, label: string) {
 }
 
 test('Hộp quà cưới mini: 6 kiểu hộp × mẫu × khổ, chữ dài, logo, tải file, 3D', async ({ page }) => {
-  test.setTimeout(360_000);
+  test.setTimeout(1585920);
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(SHOTS, { recursive: true });
   const errors: string[] = [];
@@ -72,7 +72,7 @@ test('Hộp quà cưới mini: 6 kiểu hộp × mẫu × khổ, chữ dài, log
 
   const tpls = page.getByTestId('fb-tpl');
   await expect(tpls.first()).toBeVisible({ timeout: 90_000 });
-  expect(await tpls.count()).toBe(12);
+  expect(await tpls.count()).toBe(172);
 
   const kinds = page.getByTestId('fb-kind');
   const nk = await kinds.count();
@@ -81,9 +81,10 @@ test('Hộp quà cưới mini: 6 kiểu hộp × mẫu × khổ, chữ dài, log
   await page.getByTestId('tab-flat').click();
 
   // 1) 12 mẫu trên kiểu đầu tiên
-  for (let i = 0; i < 12; i++) {
+  for (const i of [...Array(12).keys(), ...Array.from({ length: 15 }, (_, j) => 25 + j)]) {
     await tpls.nth(i).click();
     await auditFaces(page, `mẫu ${i}`);
+    if (i >= 25) await page.locator('[data-testid="fb-flat"] svg').first().screenshot({ path: path.join(OUT, `mau-${i}.png`) });
   }
   await tpls.first().click();
 

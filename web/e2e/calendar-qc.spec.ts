@@ -7,7 +7,7 @@ import path from 'path';
 const OUT = process.env.QC_OUT || path.join(__dirname, '..', 'test-results', 'calendar');
 
 test('Lịch Tết: mọi mẫu, âm lịch, PDF 13 trang', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(700_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -74,7 +74,7 @@ test('Lịch Tết: mọi mẫu, âm lịch, PDF 13 trang', async ({ page }) => 
 
 // QC Lịch treo tường (?kind=wall): mọi mẫu × 13 tờ/7 tờ, âm lịch đúng, chữ không tràn, PDF đủ tờ, 3D treo tường lên hình
 test('Lịch treo tường: mọi mẫu, 7/13 tờ, PDF, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(700_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -174,7 +174,7 @@ test('Lịch treo tường: mọi mẫu, 7/13 tờ, PDF, 3D', async ({ page }) =
 // Lịch bloc: bảng treo + tờ ngày. Âm lịch/can chi đúng (6/2/2027 = mùng 1 Tết, ngày Bính Thìn, tháng Nhâm Dần, năm Đinh Mùi;
 // 1/1/2027 = 24/11 Bính Ngọ, ngày Canh Thìn, tháng Canh Tý), CN tô đỏ, chữ không tràn, PDF bảng 1 trang, PDF bloc tháng 1 = 31 trang.
 test('Lịch bloc: âm lịch + can chi, mọi mẫu, PDF bảng + bloc, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(700_000);
   const OUTB = path.join(OUT, 'bloc');
   fs.mkdirSync(OUTB, { recursive: true });
   const errors: string[] = [];

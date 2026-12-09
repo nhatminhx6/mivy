@@ -47,7 +47,7 @@ async function audit(page: Page, label: string) {
 const usedColors = async (page: Page) => ((await page.getByTestId('ap-used').innerText()).match(/#[0-9A-F]{6}/gi) || []).map((c) => c.toLowerCase());
 
 test('tạp dề: mọi mẫu × kiểu × túi, in lụa / thêu / chuyển nhiệt, film, tên nhân viên, logo, tải file, 3D', async ({ page }) => {
-  test.setTimeout(480_000);
+  test.setTimeout(2133600);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

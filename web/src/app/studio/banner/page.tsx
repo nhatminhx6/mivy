@@ -5,7 +5,7 @@
 import { useRef, useState, type RefObject } from 'react';
 import { Box, Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  BN_BLEED_MM, BN_FIELDS, BN_FONTS, BN_FONT_CSS, BN_KINDS, BN_LAYOUTS, BN_PALETTES, BN_TEMPLATES, BN_DEFAULTS,
+  BN_BLEED_MM, BN_FIELDS, BN_FONTS, BN_FONT_CSS, BN_KINDS, BN_LAYOUTS, BN_PALETTES, BN_TEMPLATES, BN_DEFAULTS, BN_STYLES,
   BannerSvg, bnDpi, bnSize, bnSizesFor, dataForLayout, grommetPoints, useBNFonts, type BNData, type BNKind, type BNSpec,
 } from '@/lib/banner-engine';
 import { svgFileBlob, svgToPng, svgToPrintPdf } from '@/lib/svg-export';
@@ -40,8 +40,9 @@ export default function BannerPage() {
   const [spec, setSpec] = useState<BNSpec>(FIRST);
   const [data, setData] = useState<BNData>({ ...BN_DEFAULTS.grand });
   const [photo, setPhoto] = useState('');
+  const [styleFilter, setStyleFilter] = useState('all');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const previewRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -107,12 +108,18 @@ export default function BannerPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${BN_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="bn-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...BN_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className={`grid ${tplCols} gap-2.5`}>
-                {BN_TEMPLATES.map((t) => {
-                  const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
+                {BN_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.motif === styleFilter).map((t) => {
+                  const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && (spec.motif || 'none') === t.spec.motif;
                   const d = t.spec.layout === spec.layout ? data : dataForLayout(t.spec.layout, spec.layout, data);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="bn-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="bn-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-ink/[0.04] shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>
                         <BannerSvg spec={{ ...t.spec, size: spec.size }} data={d} photo={t.spec.layout === spec.layout ? photo : undefined} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -197,9 +204,7 @@ export default function BannerPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec.layout, spec.palette, spec.font, spec.pattern, data, photo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className={`rounded-lg w-full ${box3d}`} />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec.layout, spec.palette, spec.font, spec.pattern, data, photo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className={`rounded-lg w-full ${box3d}`} />
             <div ref={previewRef} className={`mx-auto rounded-lg overflow-hidden shadow-[0_10px_30px_-10px_rgba(15,23,42,0.35)] ${tab === '3d' ? 'hidden' : ''}`} style={{ maxHeight: '58vh', aspectRatio: `${sz.wMm} / ${sz.hMm}` }} data-testid="bn-preview">
               <BannerSvg spec={spec} data={data} photo={photo || undefined} style={{ width: '100%', height: '100%', display: 'block' }} />
             </div>

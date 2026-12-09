@@ -8,9 +8,11 @@
     "start": "next start -p 3009",
     "lint": "next lint",
     "test:qc": "playwright test",
+    "test:qc:rieng": "QC_BASE=http://localhost:3011 playwright test --workers=1",
     "qc:options": "node e2e/qc-options.js",
     "gen:mau": "node scripts/gen-template-index.mjs",
-    "prebuild": "node scripts/gen-template-index.mjs"
+    "prebuild": "node scripts/gen-template-index.mjs",
+    "qc:print": "NEXT_DIST_DIR=.next-audit QC_BASE=${QC_BASE:-http://localhost:3039} playwright test e2e/print-audit.spec.ts --workers=${AUDIT_WORKERS:-3} --reporter=line"
   },
   "dependencies": {
     "@imgly/background-removal": "^1.7.0",

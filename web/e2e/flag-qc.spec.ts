@@ -51,7 +51,7 @@ async function audit(page: Page, root: string, minFs: number, label: string) {
 }
 
 test('Cờ phướn · cờ dây · cờ cầm tay: mọi mẫu, file in, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1_080_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

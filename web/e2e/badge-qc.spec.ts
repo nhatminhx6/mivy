@@ -40,7 +40,7 @@ const LONG_STAFF = 'Nguyễn Hoàng Thiên Phúc Quốc Bảo | Phó Giám đố
 const LONG_EVENT = 'Tôn Nữ Hoàng Thị Bảo Ngọc Thu Hà | Tổng Giám đốc Tập đoàn Đầu tư Phát triển Sao Mai Toàn Cầu | Diễn giả';
 
 test('Thẻ đeo: mọi mẫu, tên dài, in hàng loạt 30 người, tải file', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(850_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

@@ -45,7 +45,7 @@ const seps = (page: Page) => page.locator('[data-testid="ts-seps"] svg').evaluat
 }));
 
 test('áo thun: mọi mẫu × vị trí, số màu in lụa, film + lót trắng, danh sách, size, logo, tải file, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1767360);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

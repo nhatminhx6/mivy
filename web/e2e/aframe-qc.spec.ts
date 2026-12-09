@@ -40,7 +40,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Bảng chữ A: mọi mẫu × khổ × 2 mặt, mặt sau, nội dung dài, ảnh, tải file, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(2385600);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -72,6 +72,11 @@ test('Bảng chữ A: mọi mẫu × khổ × 2 mặt, mặt sau, nội dung dà
   // ảnh flat 2 mặt để soi
   await page.getByTestId('tab-flat').click();
   await page.getByTestId('af-flat').screenshot({ path: path.join(OUT, 'af-flat.png') });
+  for (let i = n - 9; i < n - 1; i++) {
+    await tpls.nth(i).click(); await page.waitForTimeout(300);
+    await page.getByTestId('af-flat').screenshot({ path: path.join(OUT, `style-${i}.png`) });
+  }
+  await tpls.first().click();
 
   // nội dung rất dài trên mọi bố cục mặt trước
   await page.getByTestId('af-brand').fill('NHÀ HÀNG HẢI SẢN TƯƠI SỐNG BIỂN XANH QUỐC BẢO VÀ THU HÀ');

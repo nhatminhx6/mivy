@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  GW_DENSITY, GW_FIELDS, GW_FONTS, GW_FONT_CSS, GW_INKS, GW_KINDS, GW_PALETTES, GW_STYLES, GW_TEMPLATES,
+  GW_DENSITY, GW_FIELDS, GW_FONTS, GW_FONT_CSS, GW_INKS, GW_KINDS, GW_GU, GW_PALETTES, GW_STYLES, GW_TEMPLATES,
   GiftwrapSvg, colorLogo, defaultGWData, gwInk, gwKind, gwLook, gwPalette, gwPaper, gwStyle, initialsOf, inkTooClose, papersFor, tintMask, useGWFonts,
   type GWData, type GWKind, type GWLogo, type GWSpec,
 } from '@/lib/giftwrap-engine';
@@ -29,7 +29,8 @@ export default function GiftwrapPage() {
   const [spec, setSpec] = useState<GWSpec>(FIRST);
   const [data, setData] = useState<GWData>(defaultGWData());
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [gu, setGu] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [logoSrc, setLogoSrc] = useState('');
   const [thr, setThr] = useState(150);
   const [logo, setLogo] = useState<GWLogo | null>(null);
@@ -127,8 +128,14 @@ export default function GiftwrapPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${GW_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="gw-gu">
+                {[{ id: 'all', name: 'Tất cả' }, ...GW_GU].map((g) => (
+                  <button key={g.id} type="button" onClick={() => setGu(g.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${gu === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {GW_TEMPLATES.map((t) => {
+                {GW_TEMPLATES.filter((t) => gu === 'all' || GW_GU.find((g) => g.id === gu)?.styles.includes(t.spec.style)).map((t) => {
                   const s = t.spec;
                   const on = spec.style === s.style && spec.kind === s.kind && spec.palette === s.palette && spec.paper === s.paper && spec.ink === s.ink && spec.font === s.font;
                   return (
@@ -266,9 +273,7 @@ export default function GiftwrapPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length])} refitKey={spec.kind === 'pelure' ? 'p' : 'b'} debounce={350} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length])} refitKey={spec.kind === 'pelure' ? 'p' : 'b'} debounce={350} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="gw-flat">
               <div className="rounded-lg overflow-hidden aspect-[4/3] shadow-inner">
                 <GiftwrapSvg spec={spec} data={data} logo={logo} mode="swatch" box={[spec.tileMm * 3.2, spec.tileMm * 2.4]} style={{ width: '100%', height: '100%', display: 'block' }} />

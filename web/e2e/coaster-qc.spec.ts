@@ -48,7 +48,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Lót ly: mọi mẫu × hình × 2 mặt, chất liệu, chữ dài, tải file, 3D', async ({ page }) => {
-  test.setTimeout(480_000);
+  test.setTimeout(2151968);
   fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(SHOTS, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -61,7 +61,8 @@ test('Lót ly: mọi mẫu × hình × 2 mặt, chất liệu, chữ dài, tải
   const nShapes = await shapes.count();
   expect(nShapes).toBe(7);
 
-  for (let i = 0; i < 12; i++) {
+  const nT = await tpls.count();
+  for (const i of [...Array(12).keys(), ...Array.from({ length: Math.max(0, nT - 36) }, (_, k) => 36 + k)]) {
     await tpls.nth(i).click();
     await page.waitForTimeout(60);
     await audit(page, `mẫu ${i}`);

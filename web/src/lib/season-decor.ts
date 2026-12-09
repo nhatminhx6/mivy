@@ -55,8 +55,9 @@ function motifInner(seasonId: string, col: string): string {
   }
 }
 /** Hình mặc định của dịp (khớp các case trong motifInner). */
-export const seasonMotifOf = (seasonId?: string) =>
-  ['tet', 'trungthu', '8thang3', 'noel'].includes(seasonId || '') ? seasonId! : ['blackfriday', '1111', '1212'].includes(seasonId || '') ? '1111' : 'star';
+const motifByOcc = (id: string) =>
+  ['tet', 'trungthu', '8thang3', 'noel'].includes(id) ? id : ['blackfriday', '1111', '1212', 'flashsale'].includes(id) ? '1111' : ['valentine', '2010'].includes(id) ? '8thang3' : 'star';
+export const seasonMotifOf = (seasonId?: string) => motifByOcc(getSeason(seasonId)?.motif || seasonId || '');
 /** Icon SVG của 1 hình hoạ tiết (cho nút chọn). */
 export const motifIconSvg = (motif: string, col: string) =>
   `<svg viewBox="-54 -54 108 108" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${motifInner(motif, col)}</svg>`;

@@ -1,61 +1,93 @@
 'use client';
-// Xem lớn ảnh (render PNG theo yêu cầu): ←/→ chuyển, Esc / bấm nền để đóng, nút tải ảnh đang xem.
-// Vị trí đích ghi NGAY khi bấm nên bấm mũi tên nhanh không mất lượt; kết quả render cũ bị bỏ.
-
+// Bấm vào bất kỳ hình xem trước nào (svg / ảnh / canvas lớn, không nằm trong nút) → mở xem to toàn màn hình.
+// Gắn 1 lần ở layout studio, không phải sửa từng trang.
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Download, X } from 'lucide-react';
-import { AsyncButton } from '@/components/AsyncButton';
+import { X, ZoomIn, ZoomOut } from 'lucide-react';
 
-export function useLightbox(items: { label: string }[], render: (i: number) => Promise<Blob>, onDownload: (i: number) => unknown) {
-  const [view, setView] = useState<{ idx: number; url: string } | null>(null);
-  const [loading, setLoading] = useState<number | null>(null);
-  const idxRef = useRef(0);
-  const reqRef = useRef(0);
-  const n = items.length;
+const MIN = 140; // nhỏ hơn = icon, bỏ qua
+const SKIP = 'button, a, label, [role="button"], [role="dialog"], .cursor-pointer, input, select, textarea, nav, header, [role="tablist"], [data-no-zoom], [data-testid="mockup-3d"], [data-testid="image-lightbox"]';
 
-  const open = async (i: number) => {
-    const idx = ((i % n) + n) % n;
-    idxRef.current = idx;
-    const req = ++reqRef.current;
-    setLoading(idx);
-    try {
-      const url = URL.createObjectURL(await render(idx));
-      if (req !== reqRef.current) { URL.revokeObjectURL(url); return; }
-      setView((v) => { if (v) URL.revokeObjectURL(v.url); return { idx, url }; });
-    } finally { if (req === reqRef.current) setLoading(null); }
-  };
-  const close = () => { reqRef.current++; setLoading(null); setView((v) => { if (v) URL.revokeObjectURL(v.url); return null; }); };
+function pick(t: EventTarget | null): Element | null {
+  if (!(t instanceof Element)) return null;
+  if (t.closest(SKIP)) return null;
+  // lấy hình ngoài cùng (svg lồng svg → svg gốc)
+  let el: Element | null = t.closest('svg, img, canvas');
+  if (!el) return null;
+  for (let p = el.parentElement?.closest('svg'); p; p = p.parentElement?.closest('svg')) el = p;
+  if (el.closest(SKIP)) return null;
+  const r = el.getBoundingClientRect();
+  return r.width >= MIN && r.height >= MIN ? el : null;
+}
+
+export function ImageLightbox() {
+  const [node, setNode] = useState<{ el: HTMLElement | SVGElement; ratio: number } | null>(null);
+  const [zoom, setZoom] = useState(false);
+  const holder = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!view) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') close();
-      if (e.key === 'ArrowRight') open(idxRef.current + 1);
-      if (e.key === 'ArrowLeft') open(idxRef.current - 1);
+    let last: Element | null = null;
+    const over = (e: MouseEvent) => {
+      const el = pick(e.target);
+      if (last && last !== el) (last as HTMLElement).style.cursor = '';
+      if (el) (el as HTMLElement).style.cursor = 'zoom-in';
+      last = el;
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view]);
+    const click = (e: MouseEvent) => {
+      const el = pick(e.target);
+      if (!el) return;
+      e.preventDefault(); e.stopPropagation();
+      const r = el.getBoundingClientRect();
+      let clone: HTMLElement | SVGElement;
+      if (el instanceof HTMLCanvasElement) {
+        const img = document.createElement('img');
+        try { img.src = el.toDataURL('image/png'); } catch { return; }
+        clone = img;
+      } else {
+        clone = el.cloneNode(true) as HTMLElement | SVGElement;
+        if (clone instanceof SVGSVGElement && !clone.getAttribute('viewBox')) {
+          const w = parseFloat(el.getAttribute('width') || '') || r.width, h = parseFloat(el.getAttribute('height') || '') || r.height;
+          clone.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        }
+      }
+      clone.removeAttribute('id');
+      clone.removeAttribute('class');
+      clone.style.cssText = 'display:block;width:100%;height:100%;cursor:inherit';
+      setZoom(false);
+      setNode({ el: clone, ratio: r.width / r.height });
+    };
+    document.addEventListener('mouseover', over);
+    document.addEventListener('click', click, true);
+    return () => { document.removeEventListener('mouseover', over); document.removeEventListener('click', click, true); };
+  }, []);
 
-  const node = view && (
-    <div role="dialog" aria-modal="true" aria-label={items[view.idx].label} data-testid="lightbox" onClick={close}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-mv-surface p-4 backdrop-blur-sm">
-      <div className="relative w-full" style={{ maxWidth: 'min(88vw, 1100px)' }} onClick={(e) => e.stopPropagation()}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={view.url} alt={items[view.idx].label} className="mx-auto block max-w-full rounded-2xl shadow-2xl"
-          style={{ maxHeight: '78vh', background: 'repeating-conic-gradient(#12172614 0 25%, transparent 0 50%) 0 0/20px 20px' }} />
-        <div className="mt-3 flex items-center justify-between gap-3">
-          <span className="text-sm font-semibold text-mv-fg">{items[view.idx].label} · {view.idx + 1}/{n}</span>
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={() => open(idxRef.current - 1)} aria-label="Ảnh trước" className="mv-btn mv-btn-ghost !p-2"><ChevronLeft className="w-4 h-4" /></button>
-            <button type="button" onClick={() => open(idxRef.current + 1)} aria-label="Ảnh sau" className="mv-btn mv-btn-ghost !p-2"><ChevronRight className="w-4 h-4" /></button>
-            <AsyncButton onClick={() => onDownload(view.idx)} loadingText="Đang tải…" className="mv-btn mv-btn-primary !px-3 !py-2 !text-xs disabled:opacity-70"><Download className="w-3.5 h-3.5" /> Tải ảnh này</AsyncButton>
-          </div>
-        </div>
-        <button type="button" onClick={close} aria-label="Đóng" className="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-white text-mv-fg flex items-center justify-center shadow-lg"><X className="w-4 h-4" /></button>
+  useEffect(() => {
+    if (!node) return;
+    const h = holder.current;
+    if (h) { h.innerHTML = ''; h.appendChild(node.el); }
+    const key = (e: KeyboardEvent) => { if (e.key === 'Escape') setNode(null); };
+    document.addEventListener('keydown', key);
+    const ov = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', key); document.body.style.overflow = ov; };
+  }, [node]);
+
+  if (!node) return null;
+  // vừa khung 92vw × 86vh theo đúng tỉ lệ hình; phóng to = gấp 2.5, cuộn để xem chi tiết
+  const fitW = `min(92vw, calc(86vh * ${node.ratio}))`;
+  const w = zoom ? `calc(${fitW} * 2.5)` : fitW;
+  return (
+    <div className="fixed inset-0 z-[1000] backdrop-blur-sm flex flex-col" style={{ background: 'rgba(10,14,28,.88)' }} data-testid="image-lightbox" onClick={() => setNode(null)}>
+      <div className="flex items-center justify-end gap-2 p-3 shrink-0">
+        <button type="button" onClick={(e) => { e.stopPropagation(); setZoom((z) => !z); }} className="inline-flex items-center gap-1.5 rounded-full text-xs font-semibold px-3 py-1.5 hover:opacity-80" style={{ background: 'rgba(255,255,255,.14)', color: '#fff' }} data-testid="lightbox-zoom">
+          {zoom ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />} {zoom ? 'Thu nhỏ' : 'Phóng to'}
+        </button>
+        <button type="button" onClick={() => setNode(null)} aria-label="Đóng" className="grid place-items-center w-9 h-9 rounded-full hover:opacity-80" style={{ background: 'rgba(255,255,255,.14)', color: '#fff' }} data-testid="lightbox-close"><X className="w-5 h-5" /></button>
       </div>
+      <div className={`flex-1 min-h-0 overflow-auto flex ${zoom ? '' : 'items-center justify-center'} p-4 pt-0`}>
+        <div ref={holder} onClick={(e) => { e.stopPropagation(); setZoom((z) => !z); }}
+          className={`shrink-0 m-auto bg-white shadow-2xl rounded-sm ${zoom ? 'cursor-zoom-out' : 'cursor-zoom-in'}`}
+          style={{ width: w, aspectRatio: String(node.ratio) }} />
+      </div>
+      <p className="text-center text-[11px] pb-3 shrink-0" style={{ color: 'rgba(255,255,255,.6)' }}>Bấm hình để phóng to / thu nhỏ · Esc hoặc bấm nền để đóng</p>
     </div>
   );
-  return { open, loading, node };
 }

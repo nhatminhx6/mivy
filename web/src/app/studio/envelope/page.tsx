@@ -25,7 +25,7 @@ export default function EnvelopePage() {
   const [kind, setKind] = useState<EnvKind>('lixi');
   const [spec, setSpec] = useState<EnvSpec>(defaultEnvSpec('lixi'));
   const [data, setData] = useState<EnvData>(defaultEnvData());
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [busy, setBusy] = useState('');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const hidden = useRef<HTMLDivElement | null>(null);
@@ -110,7 +110,7 @@ export default function EnvelopePage() {
                 {templates.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette;
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="env-tpl"
+                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="env-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-md overflow-hidden shadow-sm" style={{ aspectRatio: `${sz.w} / ${sz.h}` }}>
                         <EnvelopeFace spec={{ ...spec, ...t.spec }} data={data} side="front" style={fill} />
@@ -185,6 +185,7 @@ export default function EnvelopePage() {
               <span className="text-sm font-bold text-mv-fg">Thành phẩm</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
+            {tab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.size}|${spec.flap}`} debounce={400} className="rounded-lg aspect-square w-full" />}
             {tab === '3d' ? (
               <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.size}|${spec.flap}`} debounce={400} className="rounded-lg aspect-square w-full" />
             ) : (

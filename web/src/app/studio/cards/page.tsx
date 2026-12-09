@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Box, Download, FileDown, Loader2, Scissors, Upload, X } from 'lucide-react';
 import {
-  CARD_BLEED_MM, CARD_FIELDS, CARD_PHOTO_LAYOUTS, artList, artSrc, CARD_FONT_CSS, CARD_KINDS, CARD_LAYOUTS, CARD_SIZES, CARD_TEMPLATES, WEDDING_STYLES, BIRTHDAY_STYLES, CardSvg, NAME_FONTS,
+  CARD_BLEED_MM, CARD_FIELDS, CARD_PHOTO_LAYOUTS, MULTI_PHOTO, artList, artSrc, CARD_FONT_CSS, CARD_KINDS, CARD_LAYOUTS, CARD_SIZES, CARD_TEMPLATES, WEDDING_STYLES, BIRTHDAY_STYLES, CardSvg, NAME_FONTS, CARD_FIRST, cardSlugBase,
   cardSize, defaultCardData, palettesFor, useCardFonts, type CardData, type CardKind, type CardSpec,
 } from '@/lib/card-engine';
 import { lunarLine } from '@/lib/lunar';
@@ -17,21 +17,20 @@ import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
-const FIRST: Record<CardKind, CardSpec> = {
-  wedding: { kind: 'wedding', layout: 'frame', palette: 'ivory', font: 'greatvibes', size: '12x17' },
-  birthday: { kind: 'birthday', layout: 'balloons', palette: 'pink', font: 'lobster', size: '10x15' },
-};
+const FIRST = CARD_FIRST;
 
 export default function CardsPage() {
   const ready = useCardFonts();
   const [spec, setSpec] = useState<CardSpec>(FIRST.wedding);
-  const [datas, setDatas] = useState<Record<CardKind, CardData>>({ wedding: defaultCardData('wedding'), birthday: defaultCardData('birthday') });
+  const [datas, setDatas] = useState<Record<CardKind, CardData>>(() => Object.fromEntries(CARD_KINDS.map((k) => [k.id, defaultCardData(k.id)])) as Record<CardKind, CardData>);
   const [busy, setBusy] = useState('');
   const previewRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const view3d = useRef<Mockup3DHandle | null>(null);
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const fileRef = useRef<HTMLInputElement | null>(null);
+  const file2Ref = useRef<HTMLInputElement | null>(null);
+  const slotRef = useRef('photo2');
 
   // ?kind=birthday mở thẳng thiệp sinh nhật
   useEffect(() => {
@@ -49,11 +48,11 @@ export default function CardsPage() {
   });
   const pickKind = (k: CardKind) => setSpec((s) => ({ ...FIRST[k], size: k === s.kind ? s.size : FIRST[k].size }));
   const [style, setStyle] = useState('all');
-  const styleList = kind === 'wedding' ? WEDDING_STYLES : BIRTHDAY_STYLES;
+  const styleList = kind === 'wedding' ? WEDDING_STYLES : kind === 'birthday' ? BIRTHDAY_STYLES : [];
   const styleLayouts = styleList.find((x) => x.id === style)?.layouts;
   const templates = CARD_TEMPLATES.filter((t) => t.spec.kind === kind && (!styleLayouts || styleLayouts.includes(t.spec.layout)));
   const sz = cardSize(spec.size);
-  const slug = slugify(kind === 'wedding' ? `thiep-cuoi-${data.groom || ''}-${data.bride || ''}` : `thiep-sinh-nhat-${data.name || ''}`, 'thiep');
+  const slug = slugify(cardSlugBase(kind, data), 'thiep');
 
   const run = async (key: string, fn: () => Promise<void>) => {
     if (busy) return;
@@ -115,7 +114,7 @@ export default function CardsPage() {
     <div className="p-6 lg:p-8">
       <PageHeader title="Thiệp" sub="Thiệp cưới, thiệp sinh nhật — chọn mẫu, điền thông tin, tải file in chuẩn (300dpi, lề xén, vạch cắt) gửi thẳng xưởng in." />
 
-      <div className="mv-seg mb-5 max-w-sm" role="tablist">
+      <div className="mv-seg mb-5 max-w-2xl" role="tablist">
         {CARD_KINDS.map((k) => (
           <button key={k.id} type="button" onClick={() => pickKind(k.id)} data-active={kind === k.id} className="mv-seg-btn flex-1" data-testid="card-kind">{k.name}</button>
         ))}
@@ -127,7 +126,7 @@ export default function CardsPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${templates.length})`}>
-              {(
+              {styleList.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-3" data-testid="card-styles">
                   {[{ id: 'all', name: 'Tất cả' }, ...styleList].map((x) => (
                     <button key={x.id} type="button" onClick={() => setStyle(x.id)}
@@ -139,10 +138,10 @@ export default function CardsPage() {
                 {templates.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="card-tpl"
+                    <button key={t.id} type="button" onClick={() => { set(t.spec); if (t.art && !data.photo) setField('art', t.art); }} data-testid="card-tpl"
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-ink/[0.04] shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>
-                        <CardSvg spec={{ ...t.spec, size: spec.size }} data={data} style={{ width: '100%', height: '100%', display: 'block' }} />
+                        <CardSvg spec={{ ...t.spec, size: spec.size }} data={t.art && !data.photo ? { ...data, art: t.art } : data} style={{ width: '100%', height: '100%', display: 'block' }} />
                       </div>
                       <div className="text-[11px] font-medium text-slate-300 mt-1.5 px-0.5 truncate">{t.name}</div>
                     </button>
@@ -188,6 +187,24 @@ export default function CardsPage() {
                   <div className="flex flex-wrap items-center gap-2 mt-3">
                     <button type="button" onClick={removeBg} className="mv-btn mv-btn-ghost !text-xs" data-testid="card-photo-bg">{busy === 'bg' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Scissors className="w-3.5 h-3.5" />} Tách nền</button>
                     <button type="button" onClick={() => setField('photo', '')} className="mv-btn mv-btn-ghost !text-xs"><X className="w-3.5 h-3.5" /> Dùng hình mẫu</button>
+                  </div>
+                )}
+                {MULTI_PHOTO[spec.layout] > 1 && (
+                  <div className="mt-3">
+                    <span className="mv-label block mb-1.5">Ảnh 2, ảnh 3 (để trống = dùng hình mẫu khác)</span>
+                    <input ref={file2Ref} type="file" accept="image/*" className="hidden" data-testid="card-photo2-file"
+                      onChange={(e) => { const f = e.target.files?.[0]; const k = slotRef.current; if (f) run('up', async () => setField(k, await scaleImage(f, 1600))); e.target.value = ''; }} />
+                    <div className="flex gap-2">
+                      {Array.from({ length: MULTI_PHOTO[spec.layout] - 1 }, (_, i) => `photo${i + 2}`).map((k, i) => (
+                        <div key={k} className="relative w-20">
+                          <button type="button" onClick={() => { slotRef.current = k; file2Ref.current?.click(); }} data-testid={`card-${k}`}
+                            className={`w-20 aspect-square rounded-lg border-2 border-dashed grid place-items-center text-[10px] text-slate-400 ${data[k] ? 'border-mv-accent' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
+                            {data[k] ? <img src={data[k]} alt="" className="w-full h-full object-cover rounded" /> : <span className="grid place-items-center gap-1"><Upload className="w-4 h-4" />Ảnh {i + 2}</span>}
+                          </button>
+                          {data[k] && <button type="button" onClick={() => setField(k, '')} title="Bỏ ảnh" className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-white border border-mv-hair grid place-items-center"><X className="w-3 h-3" /></button>}
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
                 <p className="text-[11px] text-slate-500 mt-2">Ảnh xử lý ngay trên máy, không tải lên server. Mẫu <b>Hình cô dâu chú rể</b> đẹp nhất khi ảnh đã tách nền.</p>
@@ -236,9 +253,7 @@ export default function CardsPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${kind}|${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${kind}|${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div ref={previewRef} className={`mx-auto rounded-lg overflow-hidden shadow-[0_10px_30px_-10px_rgba(15,23,42,0.35)] ${tab === '3d' ? 'hidden' : ''}`} style={{ maxWidth: Math.round(380 * Math.min(1, sz.wMm / sz.hMm) * 1.2) }} data-testid="card-preview">
               <CardSvg spec={spec} data={data} style={{ width: '100%', display: 'block' }} />
             </div>

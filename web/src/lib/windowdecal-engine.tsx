@@ -65,11 +65,13 @@ export const WD_FONTS: WDFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const wdFont = (id: string) => WD_FONTS.find((f) => f.id === id) || WD_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 // chỉ font có TTF ở /public/fonts → file cắt outline chữ được
-export const WD_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Lobster&display=swap');`;
+export const WD_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Lobster&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useWDFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -112,17 +114,26 @@ export const WD_PALETTES: WDPalette[] = [
   { id: 'pharmacy', name: 'Xanh nhà thuốc', bg: '#FFFFFF', fg: '#0F5132', acc: '#1E9E5A', soft: '#E3F5EA' },
   { id: 'red', name: 'Đỏ ăn uống', bg: '#C8102E', fg: '#FFFFFF', acc: '#FFD23F', soft: '#A50D25' },
   { id: 'mono', name: 'Đen trắng', bg: '#151515', fg: '#FFFFFF', acc: '#F2C14E', soft: '#2A2A2A' },
+  { id: 'sumi', name: 'Giấy dó · son', bg: '#F3EBDA', fg: '#1E1A17', acc: '#A8262B', soft: '#E3D6BC' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F4EEE0', fg: '#1F4E79', acc: '#C8922E', soft: '#DCE3EA' },
+  { id: 'retro', name: 'Retro 70s', bg: '#F3E6CF', fg: '#3A2418', acc: '#E8603C', soft: '#F2B33D' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', fg: '#5B2340', acc: '#E2557A', soft: '#F6C3D2' },
+  { id: 'ocean', name: 'Biển sâu · vàng', bg: '#0E3B5C', fg: '#FFFFFF', acc: '#F2B544', soft: '#164A70' },
+  { id: 'coral', name: 'San hô', bg: '#FFF1EC', fg: '#4A1A10', acc: '#E8553A', soft: '#FFD9CC' },
+  { id: 'sage', name: 'Xanh sage', bg: '#EEF2EA', fg: '#24392A', acc: '#5B7A4E', soft: '#D3DECC' },
+  { id: 'lavender', name: 'Oải hương', bg: '#F5F1FB', fg: '#2E2147', acc: '#7D5BB8', soft: '#E0D5F2' },
 ];
 export const wdPalette = (id: string) => WD_PALETTES.find((p) => p.id === id) || WD_PALETTES[0];
 
 // ---------- spec + mẫu ----------
 export interface WDSpec {
-  type: WDType; vinyl: string; palette: string; font: string; arch: boolean; blocks: WDBlock[];
+  type: WDType; vinyl: string; palette: string; font: string; arch: boolean; blocks: WDBlock[]; style?: '' | 'enso' | 'tile' | 'retro' | 'cute';
   glass: string; wCm: number; hCm: number; door: boolean; inside: boolean; oneStyle: 'sale' | 'brand';
 }
 export interface WDTemplate { id: string; name: string; spec: Omit<WDSpec, 'glass' | 'wCm' | 'hCm' | 'door' | 'inside'> }
-const T = (id: string, name: string, type: WDType, vinyl: string, palette: string, font: string, arch: boolean, blocks: WDBlock[], oneStyle: 'sale' | 'brand' = 'sale'): WDTemplate =>
-  ({ id, name, spec: { type, vinyl, palette, font, arch, blocks, oneStyle } });
+const T = (id: string, name: string, type: WDType, vinyl: string, palette: string, font: string, arch: boolean, blocks: WDBlock[], oneStyle: 'sale' | 'brand' = 'sale', style: WDSpec['style'] = ''): WDTemplate =>
+  ({ id, name, spec: { type, vinyl, palette, font, arch, blocks, oneStyle, style } });
+export const WD_STYLES = [{ id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' }];
 export const WD_TEMPLATES: WDTemplate[] = [
   T('cafe-white', 'Quán cà phê · chữ trắng vòm', 'cut', 'white', 'coffee', 'playfair', true, ['brand', 'hours', 'wifi', 'door']),
   T('spa-gold', 'Spa · salon · vàng kim', 'cut', 'gold', 'navy', 'playfair', false, ['brand', 'hours', 'open', 'door']),
@@ -149,7 +160,152 @@ export const WD_TEMPLATES: WDTemplate[] = [
   T('pp-pharmacy-band', 'Nhà thuốc · dải xanh', 'print', 'white', 'pharmacy', 'montserrat', false, ['brand', 'band', 'hours', 'payment'], 'sale'),
   T('ow-sale-navy', '1 chiều · Sale navy', 'oneway', 'white', 'navy', 'oswald', false, [], 'sale'),
   T('ow-brand-coffee', '1 chiều · Thương hiệu cà phê', 'oneway', 'white', 'coffee', 'playfair', false, [], 'brand'),
+  T('st-enso-cut', 'Thư pháp · chữ đen cắt', 'cut', 'black', 'sumi', 'brush', false, ['brand', 'hours', 'door'], 'sale', 'enso'),
+  T('st-enso-pp', 'Thư pháp · thẻ in giấy dó', 'print', 'white', 'sumi', 'brush', false, ['brand', 'hours', 'wifi', 'payment'], 'sale', 'enso'),
+  T('st-tile-cut', 'Gạch bông · chữ trắng cắt', 'cut', 'white', 'tile', 'playfair', false, ['brand', 'hours', 'wifi', 'door'], 'sale', 'tile'),
+  T('st-tile-pp', 'Gạch bông · thẻ in lam', 'print', 'white', 'tile', 'playfair', false, ['brand', 'hours', 'open', 'payment'], 'sale', 'tile'),
+  T('st-retro-cut', 'Retro 70s · chữ vàng kim', 'cut', 'gold', 'retro', 'bungee', false, ['brand', 'hours', 'open'], 'sale', 'retro'),
+  T('st-retro-pp', 'Retro 70s · thẻ in cam', 'print', 'white', 'retro', 'bungee', false, ['brand', 'promo', 'hours', 'wifi'], 'sale', 'retro'),
+  T('st-cute-cut', 'Dễ thương · chữ đỏ cắt', 'cut', 'red', 'candy', 'baloo', true, ['brand', 'open', 'hours'], 'sale', 'cute'),
+  T('st-cute-pp', 'Dễ thương · thẻ in hồng', 'print', 'white', 'candy', 'baloo', true, ['brand', 'hours', 'wifi', 'door'], 'sale', 'cute'),
+  T('st-enso-gold', 'Thư pháp · chữ vàng kim', 'cut', 'gold', 'sumi', 'brush', false, ['brand', 'hours', 'open'], 'sale', 'enso'),
+  T('st-retro-white', 'Retro 70s · chữ trắng cắt', 'cut', 'white', 'retro', 'bungee', false, ['brand', 'hours', 'wifi', 'door'], 'sale', 'retro'),
   T('ow-brand-mint', '1 chiều · Thương hiệu trà sữa', 'oneway', 'white', 'mint', 'lobster', false, [], 'brand'),
+  T('st-enso-white', 'Thư pháp · chữ trắng cắt', 'cut', 'white', 'sumi', 'brush', true, ['brand', 'hours', 'wifi'], 'sale', 'enso'),
+  T('st-tile-gold', 'Gạch bông · chữ vàng kim', 'cut', 'gold', 'tile', 'playfair', true, ['brand', 'hours', 'open'], 'sale', 'tile'),
+  T('st-retro-red', 'Retro 70s · vòm vàng kim', 'cut', 'gold', 'retro', 'bungee', true, ['brand', 'open', 'door'], 'sale', 'retro'),
+  T('st-cute-white', 'Dễ thương · chữ trắng cắt', 'cut', 'white', 'candy', 'baloo', true, ['brand', 'hours', 'wifi', 'payment'], 'sale', 'cute'),
+  T('st-enso-arch', 'Thư pháp · in vòm trắng', 'print', 'white', 'sumi', 'brush', true, ['brand', 'hours', 'door'], 'sale', 'enso'),
+  T('st-tile-arch', 'Gạch bông · in vòm', 'print', 'white', 'tile', 'playfair', true, ['brand', 'hours', 'wifi'], 'sale', 'tile'),
+  T('st-retro-arch', 'Retro 70s · in vòm', 'print', 'white', 'retro', 'bungee', true, ['brand', 'open', 'hours'], 'sale', 'retro'),
+  T('st-cute-gold', 'Dễ thương · chữ vàng kim', 'cut', 'gold', 'candy', 'baloo', false, ['brand', 'hours', 'open'], 'sale', 'cute'),
+  T('m60-cut-ocean-0', 'Cà phê · chữ trắng kính biển', 'cut', 'white', 'ocean', 'playfair', true, ['brand', 'hours', 'wifi', 'door'], 'sale', ''),
+  T('m60-cut-lavender-1', 'Tiệm nail · vàng kim', 'cut', 'gold', 'lavender', 'playfair', false, ['brand', 'hours', 'open', 'door'], 'brand', ''),
+  T('m60-cut-sage-2', 'Tiệm rau sạch · chữ xanh', 'cut', 'green', 'sage', 'montserrat', false, ['brand', 'hours', 'payment'], 'brand', ''),
+  T('m60-cut-coral-3', 'Tiệm bánh · đỏ OPEN', 'cut', 'red', 'coral', 'baloo', true, ['brand', 'open', 'hours', 'promo'], 'sale', ''),
+  T('m60-print-ocean-4', 'Bộ thẻ cửa · biển sâu', 'print', 'white', 'ocean', 'montserrat', false, ['brand', 'hours', 'wifi', 'open', 'payment'], 'sale', ''),
+  T('m60-print-coral-5', 'Khuyến mãi · san hô', 'print', 'white', 'coral', 'baloo', false, ['brand', 'promo', 'hours', 'door'], 'sale', ''),
+  T('m60-print-sage-6', 'Spa · sage', 'print', 'white', 'sage', 'playfair', false, ['brand', 'hours', 'payment', 'door'], 'brand', ''),
+  T('m60-print-lavender-7', 'Shop thời trang · oải hương', 'print', 'white', 'lavender', 'montserrat', false, ['brand', 'open', 'wifi', 'payment'], 'brand', ''),
+  T('m60-oneway-ocean-8', 'Tràn kính · sale biển', 'oneway', 'white', 'ocean', 'oswald', false, [], 'sale', ''),
+  T('m60-oneway-coral-9', 'Tràn kính · trà sữa san hô', 'oneway', 'white', 'coral', 'baloo', false, [], 'sale', ''),
+  T('m60-oneway-sage-10', 'Tràn kính · thương hiệu sage', 'oneway', 'white', 'sage', 'playfair', false, [], 'brand', ''),
+  T('m60-print-sage-11', 'Thư pháp · trà quán sage', 'print', 'white', 'sage', 'brush', false, ['brand', 'hours', 'door'], 'brand', 'enso'),
+  T('m60-print-ocean-12', 'Gạch bông · cà phê biển', 'print', 'white', 'ocean', 'playfair', false, ['brand', 'hours', 'wifi'], 'brand', 'tile'),
+  T('m60-print-coral-13', 'Retro · quán ăn san hô', 'print', 'white', 'coral', 'bungee', false, ['brand', 'open', 'promo'], 'sale', 'retro'),
+  T('m60-print-lavender-14', 'Dễ thương · tiệm bánh tím', 'print', 'white', 'lavender', 'baloo', false, ['brand', 'open', 'hours'], 'brand', 'cute'),
+  T('m60-cut-sage-15', 'Thư pháp · chữ trắng vòm', 'cut', 'white', 'sage', 'brush', true, ['brand', 'hours', 'door'], 'brand', 'enso'),
+  T('m76-cut-red-pharmacy-0', 'Nhà thuốc · chữ trắng cắt', 'cut', 'white', 'pharmacy', 'bvp', false, ['brand', 'hours', 'payment', 'door'], 'sale', ''),
+  T('m76-print-mint-trasua-1', 'Trà sữa · thẻ in bạc hà', 'print', 'white', 'mint', 'baloo', true, ['brand', 'open', 'wifi', 'payment'], 'brand', ''),
+  T('m76-cut-gold-red-2', 'Tiệm vàng · chữ vàng kim', 'cut', 'gold', 'red', 'playfair', true, ['brand', 'hours', 'door'], 'brand', ''),
+  T('m76-print-navy-shop-3', 'Shop quần áo · thẻ in navy', 'print', 'white', 'navy', 'montserrat', false, ['brand', 'promo', 'hours', 'payment'], 'sale', ''),
+  T('m76-oneway-coral-4', '1 chiều · khuyến mãi san hô', 'oneway', 'white', 'coral', 'bungee', false, [], 'sale', ''),
+  T('m76-oneway-ocean-5', '1 chiều · thương hiệu biển', 'oneway', 'white', 'ocean', 'montserrat', false, [], 'brand', ''),
+  T('m76-cut-black-coffee-6', 'Cà phê · chữ đen tối giản', 'cut', 'black', 'coffee', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m76-print-ocean-spa-7', 'Spa · thẻ in xanh biển', 'print', 'white', 'ocean', 'playfair', true, ['brand', 'hours', 'open', 'door'], 'brand', ''),
+  T('m76-print-sage-tea-8', 'Trà quán · thẻ in xanh xám', 'print', 'white', 'sage', 'brush', false, ['brand', 'hours', 'wifi', 'payment'], 'sale', 'enso'),
+  T('m76-cut-white-tile-9', 'Gạch bông · chữ trắng tạp hoá', 'cut', 'white', 'tile', 'oswald', false, ['brand', 'hours', 'payment', 'door'], 'sale', 'tile'),
+  T('m76-print-coral-cute-10', 'Dễ thương · tiệm bánh san hô', 'print', 'white', 'coral', 'baloo', true, ['brand', 'open', 'hours', 'wifi'], 'brand', 'cute'),
+  T('m76-cut-gold-retro-11', 'Retro · quán nhậu vàng kim', 'cut', 'gold', 'retro', 'bungee', false, ['brand', 'open', 'promo'], 'sale', 'retro'),
+  T('m76-print-lavender-nail-12', 'Tiệm nail · thẻ in tím', 'print', 'white', 'lavender', 'lobster', true, ['brand', 'hours', 'payment', 'door'], 'brand', ''),
+  T('m76-cut-green-mint-13', 'Rau sạch · chữ xanh lá', 'cut', 'green', 'mint', 'baloo', false, ['brand', 'hours', 'open'], 'sale', ''),
+  T('m76-print-red-food-14', 'Quán cơm · thẻ in đỏ', 'print', 'white', 'red', 'oswald', false, ['brand', 'band', 'hours', 'payment'], 'sale', ''),
+  T('m76-oneway-lavender-15', '1 chiều · thương hiệu tím', 'oneway', 'white', 'lavender', 'lobster', false, [], 'brand', ''),
+  T('m92-pp-red-open-lavender-1', 'Quán ăn · OPEN oải hương', 'print', 'white', 'lavender', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m92-st-retro-red-coffee-2', 'Cà phê · vòm vàng kim', 'cut', 'gold', 'coffee', 'bungee', true, ['brand', 'open', 'door'], 'sale', 'retro'),
+  T('m92-print-coral-13-sumi-3', 'Retro · quán ăn giấy dó · son', 'print', 'white', 'sumi', 'bungee', false, ['brand', 'open', 'promo'], 'sale', 'retro'),
+  T('m92-cut-black-coffee-6-red-4', 'Đỏ · chữ đen tối giản', 'cut', 'black', 'red', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m92-print-coral-5-sage-5', 'Khuyến mãi · xanh sage', 'print', 'white', 'sage', 'baloo', false, ['brand', 'promo', 'hours', 'door'], 'sale', ''),
+  T('m92-cut-black-coffee-6-retro-6', 'Retro 70s · chữ đen tối giản', 'cut', 'black', 'retro', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m92-cut-black-coffee-6-candy-7', 'Kẹo hồng · chữ đen tối giản', 'cut', 'black', 'candy', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m92-print-coral-cute-10-red-8', 'Dễ thương · tiệm bánh đỏ', 'print', 'white', 'red', 'baloo', true, ['brand', 'open', 'hours', 'wifi'], 'brand', 'cute'),
+  T('m92-st-retro-white-pharmacy-9', 'Xanh nhà thuốc · chữ trắng cắt', 'cut', 'white', 'pharmacy', 'bungee', false, ['brand', 'hours', 'wifi', 'door'], 'sale', 'retro'),
+  T('m92-pp-red-open-candy-10', 'Quán ăn · OPEN kẹo hồng', 'print', 'white', 'candy', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m92-pp-red-open-pharmacy-11', 'Quán ăn · OPEN xanh nhà thuốc', 'print', 'white', 'pharmacy', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m92-oneway-coral-4-candy-12', '1 chiều · khuyến mãi kẹo hồng', 'oneway', 'white', 'candy', 'bungee', false, [], 'sale', ''),
+  T('m92-print-red-food-14-lavender-13', 'Quán cơm · thẻ in oải hương', 'print', 'white', 'lavender', 'oswald', false, ['brand', 'band', 'hours', 'payment'], 'sale', ''),
+  T('m92-print-coral-cute-10-candy-14', 'Dễ thương · tiệm bánh kẹo hồng', 'print', 'white', 'candy', 'baloo', true, ['brand', 'open', 'hours', 'wifi'], 'brand', 'cute'),
+  T('m92-pp-milktea-pharmacy-15', 'Xanh nhà thuốc', 'print', 'white', 'pharmacy', 'lobster', true, ['brand', 'hours', 'wifi', 'band']),
+  T('m92-print-coral-cute-10-pharmacy-16', 'Dễ thương · tiệm bánh xanh nhà thuốc', 'print', 'white', 'pharmacy', 'baloo', true, ['brand', 'open', 'hours', 'wifi'], 'brand', 'cute'),
+  T('m108-oneway-coral-4-candy-12-ocean-1', '1 chiều · khuyến mãi biển sâu · vàng', 'oneway', 'white', 'ocean', 'bungee', false, [], 'sale', ''),
+  T('m108-st-retro-white-pharmacy-9-tile-2', 'Gạch bông lam · chữ trắng cắt', 'cut', 'white', 'tile', 'bungee', false, ['brand', 'hours', 'wifi', 'door'], 'sale', 'retro'),
+  T('m108-cut-black-coffee-6-red-4-mint-3', 'Trà sữa pastel · chữ đen tối giản', 'cut', 'black', 'mint', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m108-pp-red-open-candy-10-ocean-4', 'Quán ăn · OPEN biển sâu · vàng', 'print', 'white', 'ocean', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m108-pp-milktea-ocean-5', 'Decal kính · biển sâu vàng', 'print', 'white', 'ocean', 'lobster', true, ['brand', 'hours', 'wifi', 'band']),
+  T('m108-pp-milktea-pharmacy-15-lavender-6', 'Decal kính · oải hương', 'print', 'white', 'lavender', 'lobster', true, ['brand', 'hours', 'wifi', 'band']),
+  T('m108-ow-brand-coffee-ocean-7', '1 chiều · Thương hiệu biển sâu · vàng', 'oneway', 'white', 'ocean', 'playfair', false, [], 'brand'),
+  T('m108-oneway-coral-4-candy-12-coffee-8', '1 chiều · khuyến mãi cà phê', 'oneway', 'white', 'coffee', 'bungee', false, [], 'sale', ''),
+  T('m108-print-coral-cute-10-red-8-navy-9', 'Dễ thương · tiệm bánh navy · vàng', 'print', 'white', 'navy', 'baloo', true, ['brand', 'open', 'hours', 'wifi'], 'brand', 'cute'),
+  T('m108-print-lavender-7-sage-10', 'Shop thời trang · xanh sage', 'print', 'white', 'sage', 'montserrat', false, ['brand', 'open', 'wifi', 'payment'], 'brand', ''),
+  T('m108-pp-red-open-pharmacy-11-coral-11', 'Quán ăn · OPEN san hô', 'print', 'white', 'coral', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m108-pp-red-open-lavender-1-tile-12', 'Quán ăn · OPEN gạch bông lam', 'print', 'white', 'tile', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m108-cut-black-coffee-6-red-4-navy-13', 'Navy · vàng · chữ đen tối giản', 'cut', 'black', 'navy', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m108-cafe-gold-pharmacy-14', 'Xanh nhà thuốc · vàng kim vòm', 'cut', 'gold', 'pharmacy', 'playfair', true, ['brand', 'hours', 'wifi', 'door'], 'sale'),
+  T('m108-print-coral-13-sumi-3-navy-15', 'Retro · quán ăn navy · vàng', 'print', 'white', 'navy', 'bungee', false, ['brand', 'open', 'promo'], 'sale', 'retro'),
+  T('m108-shop-red-promo-mono-16', 'Shop · đen trắng khuyến mãi', 'cut', 'red', 'mono', 'oswald', false, ['brand', 'promo', 'hours'], 'sale'),
+  T('m124-oneway-coral-4-candy-12-coffee-8-mono-1', '1 chiều · khuyến mãi đen trắng', 'oneway', 'white', 'mono', 'bungee', false, [], 'sale', ''),
+  T('m124-cafe-gold-pharmacy-14-mint-2', 'Trà sữa pastel · vàng kim vòm', 'cut', 'gold', 'mint', 'playfair', true, ['brand', 'hours', 'wifi', 'door'], 'sale'),
+  T('m124-pp-red-open-pharmacy-11-coral-11-retro-3', 'Quán ăn · OPEN retro 70s', 'print', 'white', 'retro', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m124-print-lavender-7-sage-10-navy-4', 'Shop thời trang · navy · vàng', 'print', 'white', 'navy', 'montserrat', false, ['brand', 'open', 'wifi', 'payment'], 'brand', ''),
+  T('m124-cut-black-coffee-6-candy-7-pharmacy-6', 'Xanh nhà thuốc · chữ đen tối giản', 'cut', 'black', 'pharmacy', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m124-cut-black-coffee-6-red-4-navy-13-ocean-7', 'Biển sâu · vàng · chữ đen tối giản', 'cut', 'black', 'ocean', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m124-st-retro-red-mint-8', 'Trà sữa pastel · logo vòm vàng', 'cut', 'gold', 'mint', 'bungee', true, ['brand', 'open', 'door'], 'sale', 'retro'),
+  T('m124-pp-red-open-mono-9', 'Quán ăn · OPEN đen trắng', 'print', 'white', 'mono', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m124-oneway-coral-4-candy-12-ocean-1-sage-10', '1 chiều · khuyến mãi xanh sage', 'oneway', 'white', 'sage', 'bungee', false, [], 'sale', ''),
+  T('m124-st-retro-red-coffee-2-mono-11', 'Đen trắng · vòm vàng kim', 'cut', 'gold', 'mono', 'bungee', true, ['brand', 'open', 'door'], 'sale', 'retro'),
+  T('m124-print-coral-13-sumi-3-coffee-12', 'Retro · quán ăn cà phê', 'print', 'white', 'coffee', 'bungee', false, ['brand', 'open', 'promo'], 'sale', 'retro'),
+  T('m124-st-retro-pp-mono-13', 'Đen trắng · thẻ in cam', 'print', 'white', 'mono', 'bungee', false, ['brand', 'promo', 'hours', 'wifi'], 'sale', 'retro'),
+  T('m124-shop-red-promo-mono-16-coffee-14', 'Shop · cà phê khuyến mãi', 'cut', 'red', 'coffee', 'oswald', false, ['brand', 'promo', 'hours'], 'sale'),
+  T('m124-st-retro-white-pharmacy-9-tile-2-sumi-15', 'Giấy dó · son · chữ trắng cắt', 'cut', 'white', 'sumi', 'bungee', false, ['brand', 'hours', 'wifi', 'door'], 'sale', 'retro'),
+  T('m124-cafe-gold-pharmacy-14-mono-16', 'Đen trắng · logo vòm vàng kim', 'cut', 'gold', 'mono', 'playfair', true, ['brand', 'hours', 'wifi', 'door'], 'sale'),
+  T('m140-cafe-gold-pharmacy-14-mint-2-tile-1', 'Gạch bông lam · vàng kim vòm', 'cut', 'gold', 'tile', 'playfair', true, ['brand', 'hours', 'wifi', 'door'], 'sale'),
+  T('m140-pp-milktea-mono-2', 'Đen trắng', 'print', 'white', 'mono', 'lobster', true, ['brand', 'hours', 'wifi', 'band']),
+  T('m140-shop-red-promo-mono-16-coffee-14-candy-3', 'Shop · kẹo hồng khuyến mãi', 'cut', 'red', 'candy', 'oswald', false, ['brand', 'promo', 'hours'], 'sale'),
+  T('m140-print-coral-13-sumi-3-coffee-12-pharmacy-4', 'Retro · quán ăn xanh nhà thuốc', 'print', 'white', 'pharmacy', 'bungee', false, ['brand', 'open', 'promo'], 'sale', 'retro'),
+  T('m140-st-retro-pp-mono-13-coral-5', 'San hô · thẻ in cam', 'print', 'white', 'coral', 'bungee', false, ['brand', 'promo', 'hours', 'wifi'], 'sale', 'retro'),
+  T('m140-print-coral-13-sumi-3-navy-15-red-6', 'Retro · quán ăn đỏ', 'print', 'white', 'red', 'bungee', false, ['brand', 'open', 'promo'], 'sale', 'retro'),
+  T('m140-oneway-coral-4-candy-12-coffee-8-mono-1-red-7', '1 chiều · khuyến mãi đỏ', 'oneway', 'white', 'red', 'bungee', false, [], 'sale', ''),
+  T('m140-ow-brand-coffee-pharmacy-8', '1 chiều · Thương hiệu xanh nhà thuốc', 'oneway', 'white', 'pharmacy', 'playfair', false, [], 'brand'),
+  T('m140-cut-black-coffee-6-red-4-navy-13-ocean-7-mono-9', 'Đen trắng · chữ đen tối giản', 'cut', 'black', 'mono', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m140-st-retro-red-coffee-2-mono-11-navy-10', 'Navy · vàng · vòm vàng kim', 'cut', 'gold', 'navy', 'bungee', true, ['brand', 'open', 'door'], 'sale', 'retro'),
+  T('m140-cut-black-coffee-6-red-4-navy-13-ocean-7-tile-11', 'Gạch bông lam · chữ đen tối giản', 'cut', 'black', 'tile', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m140-print-coral-cute-10-retro-12', 'Dễ thương · tiệm bánh retro 70s', 'print', 'white', 'retro', 'baloo', true, ['brand', 'open', 'hours', 'wifi'], 'brand', 'cute'),
+  T('m140-shop-red-promo-mono-16-coffee-14-sumi-13', 'Shop · giấy dó · son khuyến mãi', 'cut', 'red', 'sumi', 'oswald', false, ['brand', 'promo', 'hours'], 'sale'),
+  T('m140-cut-black-coffee-6-candy-7-pharmacy-6-sage-14', 'Xanh sage · chữ đen tối giản', 'cut', 'black', 'sage', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m140-shop-red-promo-mono-16-coffee-14-retro-15', 'Shop · retro 70s khuyến mãi', 'cut', 'red', 'retro', 'oswald', false, ['brand', 'promo', 'hours'], 'sale'),
+  T('m140-st-retro-red-candy-16', 'Kẹo hồng · vòm vàng kim', 'cut', 'gold', 'candy', 'bungee', true, ['brand', 'open', 'door'], 'sale', 'retro'),
+  T('m156-cut-black-coffee-6-retro-6-lavender-1', 'Oải hương · chữ đen tối giản', 'cut', 'black', 'lavender', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m156-st-retro-arch-lavender-2', 'Oải hương · in vòm', 'print', 'white', 'lavender', 'bungee', true, ['brand', 'open', 'hours'], 'sale', 'retro'),
+  T('m156-cafe-gold-pharmacy-14-mono-16-retro-3', 'Retro 70s · logo vòm vàng kim', 'cut', 'gold', 'retro', 'playfair', true, ['brand', 'hours', 'wifi', 'door'], 'sale'),
+  T('m156-pp-red-open-lavender-1-coffee-4', 'Quán ăn · OPEN cà phê', 'print', 'white', 'coffee', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m156-print-lavender-7-sage-10-navy-4-sumi-5', 'Shop thời trang · giấy dó · son', 'print', 'white', 'sumi', 'montserrat', false, ['brand', 'open', 'wifi', 'payment'], 'brand', ''),
+  T('m156-oneway-coral-4-candy-12-coffee-8-mono-1-navy-6', '1 chiều · khuyến mãi navy · vàng', 'oneway', 'white', 'navy', 'bungee', false, [], 'sale', ''),
+  T('m156-cafe-gold-candy-7', 'Kẹo hồng · vàng kim vòm', 'cut', 'gold', 'candy', 'playfair', true, ['brand', 'hours', 'wifi', 'door'], 'sale'),
+  T('m156-ow-brand-coffee-ocean-7-sage-8', '1 chiều · Thương hiệu xanh sage', 'oneway', 'white', 'sage', 'playfair', false, [], 'brand'),
+  T('m156-cafe-gold-pharmacy-14-red-9', 'Đỏ · vàng kim vòm', 'cut', 'gold', 'red', 'playfair', true, ['brand', 'hours', 'wifi', 'door'], 'sale'),
+  T('m156-st-retro-white-lavender-10', 'Oải hương · chữ trắng cắt', 'cut', 'white', 'lavender', 'bungee', false, ['brand', 'hours', 'wifi', 'door'], 'sale', 'retro'),
+  T('m156-print-coral-cute-10-lavender-11', 'Dễ thương · tiệm bánh oải hương', 'print', 'white', 'lavender', 'baloo', true, ['brand', 'open', 'hours', 'wifi'], 'brand', 'cute'),
+  T('m156-oneway-coral-9-candy-12', 'Tràn kính · trà sữa kẹo hồng', 'oneway', 'white', 'candy', 'baloo', false, [], 'sale', ''),
+  T('m156-print-coral-cute-10-red-8-ocean-13', 'Dễ thương · tiệm bánh biển sâu · vàng', 'print', 'white', 'ocean', 'baloo', true, ['brand', 'open', 'hours', 'wifi'], 'brand', 'cute'),
+  T('m156-print-lavender-7-sage-10-candy-14', 'Shop thời trang · kẹo hồng', 'print', 'white', 'candy', 'montserrat', false, ['brand', 'open', 'wifi', 'payment'], 'brand', ''),
+  T('m156-cut-black-coffee-6-candy-7-pharmacy-6-coral-15', 'San hô · chữ đen tối giản', 'cut', 'black', 'coral', 'oswald', false, ['brand', 'hours', 'wifi'], 'sale', ''),
+  T('m156-ow-brand-coffee-pharmacy-8-red-16', '1 chiều · Thương hiệu đỏ', 'oneway', 'white', 'red', 'playfair', false, [], 'brand'),
+  T('m172-oneway-coral-9-candy-12-coffee-1', 'Tràn kính · trà sữa cà phê', 'oneway', 'white', 'coffee', 'baloo', false, [], 'sale', ''),
+  T('m172-st-retro-red-mint-8-sumi-2', 'Giấy dó · son · logo vòm vàng', 'cut', 'gold', 'sumi', 'bungee', true, ['brand', 'open', 'door'], 'sale', 'retro'),
+  T('m172-pp-red-open-candy-10-ocean-4-sage-3', 'Quán ăn · OPEN xanh sage', 'print', 'white', 'sage', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m172-pp-red-open-navy-4', 'Quán ăn · OPEN navy · vàng', 'print', 'white', 'navy', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m172-print-coral-cute-10-mint-5', 'Dễ thương · tiệm bánh trà sữa pastel', 'print', 'white', 'mint', 'baloo', true, ['brand', 'open', 'hours', 'wifi'], 'brand', 'cute'),
+  T('m172-ow-brand-coffee-pharmacy-8-sumi-6', '1 chiều · Thương hiệu giấy dó · son', 'oneway', 'white', 'sumi', 'playfair', false, [], 'brand'),
+  T('m172-oneway-coral-9-mono-7', 'Tràn kính · trà sữa đen trắng', 'oneway', 'white', 'mono', 'baloo', false, [], 'sale', ''),
+  T('m172-oneway-coral-4-candy-12-coffee-8-mono-1-retro-8', '1 chiều · khuyến mãi retro 70s', 'oneway', 'white', 'retro', 'bungee', false, [], 'sale', ''),
+  T('m172-ow-brand-coffee-pharmacy-8-red-16-mono-9', '1 chiều · Thương hiệu đen trắng', 'oneway', 'white', 'mono', 'playfair', false, [], 'brand'),
+  T('m172-pp-red-open-sumi-10', 'Quán ăn · OPEN giấy dó · son', 'print', 'white', 'sumi', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m172-pp-red-open-pharmacy-11-mint-11', 'Quán ăn · OPEN trà sữa pastel', 'print', 'white', 'mint', 'oswald', false, ['open', 'hours', 'wifi', 'door'], 'sale'),
+  T('m172-st-retro-pp-mono-13-coral-5-pharmacy-12', 'Xanh nhà thuốc · thẻ in cam', 'print', 'white', 'pharmacy', 'bungee', false, ['brand', 'promo', 'hours', 'wifi'], 'sale', 'retro'),
+  T('m172-st-retro-cut-lavender-13', 'Oải hương · chữ vàng kim', 'cut', 'gold', 'lavender', 'bungee', false, ['brand', 'hours', 'open'], 'sale', 'retro'),
+  T('m172-print-coral-cute-10-red-8-ocean-13-sage-14', 'Dễ thương · tiệm bánh xanh sage', 'print', 'white', 'sage', 'baloo', true, ['brand', 'open', 'hours', 'wifi'], 'brand', 'cute'),
+  T('m172-print-coral-13-sumi-3-candy-15', 'Retro · quán ăn kẹo hồng', 'print', 'white', 'candy', 'bungee', false, ['brand', 'open', 'promo'], 'sale', 'retro'),
+  T('m172-st-retro-red-mint-8-ocean-16', 'Biển sâu · vàng · logo vòm vàng', 'cut', 'gold', 'ocean', 'bungee', true, ['brand', 'open', 'door'], 'sale', 'retro'),
 ];
 export const WD_FIRST: WDSpec = { ...WD_TEMPLATES[0].spec, glass: 'door90', wCm: 90, hCm: 200, door: true, inside: false };
 
@@ -377,7 +533,30 @@ function brandBlock(b: Box, c: Ctx): ReactNode {
   const lh = Math.min(ib.h * 0.36, ib.w * 0.3);
   const lcx = ib.x + ib.w / 2, lcy = ib.y + lh / 2;
   if (c.logo && spec.type !== 'cut') out.push(<image key="logo" href={c.logo} x={r2(lcx - lh / 2)} y={r2(ib.y)} width={r2(lh)} height={r2(lh)} preserveAspectRatio="xMidYMid meet" />);
-  else {
+  else if (spec.style) {
+    const R = lh / 2, ini = initials(brand);
+    if (spec.style === 'enso') {
+      const a0 = -1.2, a1 = a0 + 1.74 * Math.PI, t = R * 0.16, ri = R - t, p = (rr: number, a: number) => `${f2(lcx + rr * Math.cos(a))} ${f2(lcy + rr * Math.sin(a))}`;
+      out.push(<path key="en" d={`M${p(R, a0)}A${f2(R)} ${f2(R)} 0 1 1 ${p(R, a1)}A${f2(t / 2)} ${f2(t / 2)} 0 0 1 ${p(ri, a1)}A${f2(ri)} ${f2(ri)} 0 1 0 ${p(ri, a0)}A${f2(t / 2)} ${f2(t / 2)} 0 0 1 ${p(R, a0)}Z`} fill={c.ink} />);
+      out.push(<rect key="se" x={r2(lcx + R * 0.45)} y={r2(lcy + R * 0.45)} width={r2(R * 0.42)} height={r2(R * 0.42)} fill={c.acc} />);
+      const s = fitSize(ini, c.disp, lh * 0.5, lh * 0.4);
+      out.push(txt(ini, lcx, lcy - lineH(ini, c.disp, s) / 2, s, { key: 'logo', f: c.disp, fill: c.ink }));
+    } else if (spec.style === 'tile') {
+      const t = lh / 2; let d = '';
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const x = lcx - t + i * t, y = ib.y + j * t, g = t * 0.05; d += rrPath(x + g, y + g, t - 2 * g, t - 2 * g, 0) + `M${f2(x + t / 2)} ${f2(y + t * 0.2)}L${f2(x + t * 0.8)} ${f2(y + t / 2)}L${f2(x + t / 2)} ${f2(y + t * 0.8)}L${f2(x + t * 0.2)} ${f2(y + t / 2)}Z`; }
+      out.push(<path key="tl" d={d} fill={c.acc} fillRule="evenodd" />);
+    } else if (spec.style === 'retro') {
+      const by = ib.y + lh * 0.92, w = R * 0.22; let d = '';
+      for (let i = 0; i < 3; i++) { const ro = R * 1.15 - i * w * 1.25, ri = ro - w; d += `M${f2(lcx - ro)} ${f2(by)}A${f2(ro)} ${f2(ro)} 0 0 1 ${f2(lcx + ro)} ${f2(by)}H${f2(lcx + ri)}A${f2(ri)} ${f2(ri)} 0 0 0 ${f2(lcx - ri)} ${f2(by)}Z`; }
+      out.push(<path key="rb" d={d} fill={c.acc} />);
+      const rs = R * 1.15 - 3 * w * 1.25 - w * 0.2;
+      if (rs > 2) out.push(<path key="sun" d={`M${f2(lcx - rs)} ${f2(by)}A${f2(rs)} ${f2(rs)} 0 0 1 ${f2(lcx + rs)} ${f2(by)}Z`} fill={c.ink} />);
+    } else {
+      const hs = R * 0.62, hx = lcx, hy = lcy + R * 0.05;
+      const hrt = (x: number, y: number, s2: number) => `M${f2(x)} ${f2(y + s2 * 0.9)}C${f2(x - s2 * 1.4)} ${f2(y + s2 * 0.05)} ${f2(x - s2 * 0.95)} ${f2(y - s2 * 1.05)} ${f2(x)} ${f2(y - s2 * 0.4)}C${f2(x + s2 * 0.95)} ${f2(y - s2 * 1.05)} ${f2(x + s2 * 1.4)} ${f2(y + s2 * 0.05)} ${f2(x)} ${f2(y + s2 * 0.9)}Z`;
+      out.push(<path key="ht" d={`${hrt(hx, hy, hs)} ${hrt(hx - R * 1.25, hy + R * 0.25, hs * 0.35)} ${hrt(hx + R * 1.25, hy + R * 0.25, hs * 0.35)}`} fill={c.acc} />);
+    }
+  } else {
     const ini = initials(brand);
     out.push(<path key="lr" d={ringC(lcx, lcy, lh / 2, lh * 0.07)} fill={c.acc} fillRule="evenodd" />);
     const s = fitSize(ini, c.disp, lh * 0.6, lh * 0.46);

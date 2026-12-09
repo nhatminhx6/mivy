@@ -157,6 +157,16 @@ export const SH_TEMPLATES: SHTemplate[] = [
   { id: 'cute-trang', name: 'Dễ thương · trắng', spec: { layout: 'cute', satin: 'trang', ink: 'black', font: 'baloo', finish: 'plain' }, data: { title: 'Birthday Girl', sub: 'BẢO NGỌC · 6 TUỔI', back: '' } },
   { id: 'cute-vang', name: 'Dễ thương · vàng', spec: { layout: 'cute', satin: 'vang', ink: 'black', font: 'baloo', finish: 'fringe' }, data: { title: 'Mẹ Bỉm Sữa', sub: 'TEAM BABY SHOWER', back: '' } },
   { id: 'chu-re', name: 'Chú rể', spec: { layout: 'script', satin: 'den', ink: 'silver', font: 'greatvibes', finish: 'plain' }, data: { title: 'Chú Rể', sub: 'QUỐC BẢO & THU HÀ', back: '' } },
+  { id: 'thu-phap-vang', name: 'Thư pháp · vàng', spec: { layout: 'brush', satin: 'vang', ink: 'black', font: 'brush', finish: 'plain' }, data: { title: 'Tân Khoa', sub: 'KHOÁ 2026', back: '' } },
+  { id: 'retro-hong', name: 'Retro · hồng', spec: { layout: 'retro', satin: 'hong', ink: 'white', font: 'bungee', finish: 'fringe' }, data: { title: 'BIRTHDAY QUEEN', sub: 'THU HÀ · 25', back: '' } },
+  { id: 'thu-phap-xanh', name: 'Thư pháp · xanh', spec: { layout: 'brush', satin: 'xanh', ink: 'gold', font: 'brush', finish: 'plain' }, data: { title: 'Đại Sứ', sub: 'NGÀY HỘI SÁCH 2026', back: '' } },
+  { id: 'gach-bong-trang', name: 'Gạch bông · trắng', spec: { layout: 'tile', satin: 'trang', ink: 'black', font: 'playfair', finish: 'plain' }, data: { title: 'LỄ TÂN', sub: 'TIỆC CƯỚI BẢO NGỌC', back: '' } },
+  { id: 'retro-do', name: 'Retro · đỏ', spec: { layout: 'retro', satin: 'do', ink: 'gold', font: 'bungee', finish: 'fringe' }, data: { title: 'VIP', sub: 'GALA 2026', back: '' } },
+  { id: 'cute-ngoc', name: 'Dễ thương · ngọc', spec: { layout: 'cute', satin: 'ngoc', ink: 'white', font: 'baloo', finish: 'fringe' }, data: { title: 'Bé Gia Khánh', sub: 'THÔI NÔI 1 TUỔI', back: '' } },
+  { id: 'thu-phap-hong', name: 'Thư pháp · hồng', spec: { layout: 'brush', satin: 'hong', ink: 'white', font: 'brush', finish: 'rosette' }, data: { title: 'Cô Dâu', sub: 'QUỐC BẢO & THU HÀ', back: '' } },
+  { id: 'gach-bong-den', name: 'Gạch bông · đen', spec: { layout: 'tile', satin: 'den', ink: 'gold', font: 'playfair', finish: 'rosette' }, data: { title: 'KHÁCH VIP', sub: 'GALA AN KHANG 2027', back: '' } },
+  { id: 'retro-ngoc', name: 'Retro · ngọc', spec: { layout: 'retro', satin: 'ngoc', ink: 'white', font: 'bungee', finish: 'plain' }, data: { title: 'TEAM GROOM', sub: 'QUỐC BẢO · 2027', back: '' } },
+  { id: 'cute-do', name: 'Dễ thương · đỏ', spec: { layout: 'cute', satin: 'do', ink: 'gold', font: 'baloo', finish: 'rosette' }, data: { title: 'Bé Bảo Ngọc', sub: 'THÔI NÔI 1 TUỔI', back: '' } },
 ];
 export const defaultSHSpec = (): SHSpec => ({ ...SH_TEMPLATES[0].spec, size: SH_SIZES[0].id });
 export const defaultSHData = (): SHData => ({ ...SH_TEMPLATES[0].data, names: '' });

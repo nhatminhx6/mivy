@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  CUP_BLEED_MM, CUP_FIELDS, CUP_FONTS, CUP_FONT_CSS, CUP_PALETTES, CUP_SAMPLES, CUP_TEMPLATES, CupArtSvg, CupDielineSvg,
+  CUP_BLEED_MM, CUP_FIELDS, CUP_FONTS, CUP_FONT_CSS, CUP_PALETTES, CUP_SAMPLES, CUP_TEMPLATES, CUP_STYLES, CupArtSvg, CupDielineSvg,
   cupGeom, cupInks, cupPalette, cupSize, defaultCupData, dieLayout, sizesOfKind, useCupFonts, warpArtToSector,
   type CupData, type CupKind, type CupSpec, type CupTemplate,
 } from '@/lib/cup-engine';
@@ -29,7 +29,8 @@ export default function CupPage() {
   const [dirty, setDirty] = useState(false);
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [die, setDie] = useState<{ key: string; href: string }>({ key: '', href: '' });
   const artRef = useRef<HTMLDivElement | null>(null);
   const bleedRef = useRef<HTMLDivElement | null>(null);
@@ -141,12 +142,16 @@ export default function CupPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${CUP_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="cup-styles">
+                <button type="button" className={chip(styleFilter === 'all')} onClick={() => setStyleFilter('all')}>Mọi phong cách</button>
+                {CUP_STYLES.map((x) => <button key={x.id} type="button" className={chip(styleFilter === x.id)} onClick={() => setStyleFilter(x.id)}>{x.name}</button>)}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
-                {CUP_TEMPLATES.map((t) => {
+                {CUP_TEMPLATES.filter((t) => styleFilter === 'all' || CUP_STYLES.find((x) => x.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.motif === t.spec.motif;
                   const tSpec: CupSpec = { ...spec, ...t.spec };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="cup-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="cup-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm" style={{ aspectRatio: `${geom.W} / ${geom.H}`, background: thumbBg }}>
                         <CupArtSvg spec={tSpec} data={dirty ? data : CUP_SAMPLES[t.spec.industry]} logo={logo} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -244,9 +249,7 @@ export default function CupPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={designKey} refitKey={`${kind}|${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={designKey} refitKey={`${kind}|${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div>
                 <div className="text-[11px] text-slate-400 mb-1">Thiết kế trải phẳng (quanh thân ly)</div>

@@ -59,7 +59,7 @@ async function gallery(page: Page, file: string) {
 }
 
 test('Tờ rơi: mọi mẫu, nội dung dài, đổi khổ, ảnh, tải file, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(1_000_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

@@ -128,6 +128,8 @@ export const TT_LAYOUTS = [
   { id: 'tile', name: 'Gạch bông' },
   { id: 'retro', name: 'Retro diner' },
   { id: 'brush', name: 'Thư pháp' },
+  { id: 'cute', name: 'Dễ thương' },
+  { id: 'kraft', name: 'Giấy kraft' },
 ];
 export const TT_STYLES: { id: string; name: string; layouts: string[] }[] = [
   { id: 'modern', name: 'Hiện đại', layouts: ['band', 'bold', 'minimal', 'frame', 'photo'] },
@@ -135,6 +137,8 @@ export const TT_STYLES: { id: string; name: string; layouts: string[] }[] = [
   { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
   { id: 'retro', name: 'Retro diner', layouts: ['retro'] },
   { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
+  { id: 'kraft', name: 'Giấy kraft', layouts: ['kraft'] },
 ];
 export interface TTSpec { kind: TTKind; size: string; layout: string; palette: string; font: string; faces: [TTUse, TTUse, TTUse] }
 export interface TTTemplate { id: string; name: string; spec: Pick<TTSpec, 'layout' | 'palette' | 'font' | 'faces'>; size?: string; sample?: Record<string, string> }
@@ -184,6 +188,177 @@ export const TT_TEMPLATES: TTTemplate[] = [
   },
     sample: { brand: 'TRÀ QUÁN THU HÀ', comboKicker: 'TRÀ MỚI', comboName: 'Trà sen Tây Hồ ướp tay', comboPrice: '65.000đ', comboOld: '', comboDesc: 'Pha ấm đất, kèm mứt gừng — đủ 2–3 người' } },
   { id: 'thu-phap-ten', name: 'Thư pháp · bảng tên', size: '20x10', spec: { layout: 'brush', palette: 'red', font: 'playfair', faces: ['name', 'name', 'name'] } },
+  { id: 'thu-phap-wifi', name: 'Thư pháp · wifi xanh', spec: { layout: 'brush', palette: 'forest', font: 'brush', faces: ['wifi', 'review', 'combo'] } },
+  { id: 'gach-combo', name: 'Gạch bông · combo xanh', spec: { layout: 'tile', palette: 'teal', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'gach-happy', name: 'Gạch bông · giờ vàng', spec: { layout: 'tile', palette: 'indigo', font: 'bvp', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'retro-combo', name: 'Retro · combo cam', spec: { layout: 'retro', palette: 'orange', font: 'oswald', faces: ['combo', 'happy', 'wifi'] } },
+  { id: 'retro-review', name: 'Retro · đánh giá tím', spec: { layout: 'retro', palette: 'purple', font: 'baloo', faces: ['review', 'wifi', 'combo'] } },
+  { id: 'retro-dat-cho', name: 'Retro · đặt bàn', spec: { layout: 'retro', palette: 'rose', font: 'oswald', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm60-cute-tra-sua', name: 'Dễ thương · trà sữa', spec: { layout: 'cute', palette: 'candy', font: 'baloo', faces: ['combo', 'wifi', 'review'] },
+    sample: { brand: 'TRÀ SỮA BẢO NGỌC', footer: '0909 123 456 · trasuabaongoc.vn', comboKicker: 'MÓN MỚI', comboName: 'Sữa tươi trân châu đường đen', comboPrice: '35.000đ', comboOld: '42.000đ', comboDesc: 'Trân châu nấu mỗi giờ, sữa tươi thanh trùng' } },
+  { id: 'm60-cute-banh', name: 'Dễ thương · tiệm bánh', spec: { layout: 'cute', palette: 'rose', font: 'playfair', faces: ['happy', 'combo', 'wifi'] },
+    sample: { brand: 'TIỆM BÁNH THU HÀ', footer: '0912 345 678 · Q.3', hhTitle: 'GIỜ VÀNG', hhTime: '20:00 – 21:30 mỗi tối', hhDeal: 'GIẢM 30%', hhNote: 'Áp dụng bánh kem cắt miếng' } },
+  { id: 'm60-cute-so-ban', name: 'Dễ thương · số bàn', spec: { layout: 'cute', palette: 'teal', font: 'baloo', faces: ['table', 'table', 'review'] } },
+  { id: 'm60-cute-dat-cho', name: 'Dễ thương · đặt bàn', spec: { layout: 'cute', palette: 'purple', font: 'baloo', faces: ['reserved', 'reserved', 'reserved'] },
+    sample: { brand: 'KEM GIA KHÁNH', resLabel: 'BÀN ĐÃ ĐẶT', resName: 'Bé Thu Hà · sinh nhật', resTime: '17:30 · 8 khách', tableNo: '03' } },
+  { id: 'm60-cute-kem', name: 'Dễ thương · tiệm kem', spec: { layout: 'cute', palette: 'orange', font: 'baloo', faces: ['combo', 'happy', 'review'] },
+    sample: { brand: 'KEM GIA KHÁNH', footer: '0938 111 222 · kemgiakhanh', comboKicker: 'HOT', comboName: 'Kem dừa trái non', comboPrice: '45.000đ', comboOld: '', comboDesc: 'Kem dừa tươi, đậu phộng rang, thạch lá dứa', hhTitle: 'TRƯA NẮNG', hhTime: '11:00 – 14:00', hhDeal: 'LY THỨ 2 -50%', hhNote: 'Áp dụng mọi vị kem ly' } },
+  { id: 'm60-kraft-ca-phe', name: 'Kraft · cà phê rang', spec: { layout: 'kraft', palette: 'clay', font: 'playfair', faces: ['combo', 'wifi', 'review'] },
+    sample: { brand: 'MỘC CÀ PHÊ', footer: '0903 777 888 · moccaphe.vn', comboKicker: 'BẠC XỈU MỚI', comboName: 'Bạc xỉu muối hồng', comboPrice: '39.000đ', comboOld: '', comboDesc: 'Robusta Cầu Đất rang mộc, kem muối hồng' } },
+  { id: 'm60-kraft-banh-mi', name: 'Kraft · bánh mì', spec: { layout: 'kraft', palette: 'red', font: 'oswald', faces: ['happy', 'combo', 'wifi'] },
+    sample: { brand: 'BÁNH MÌ QUỐC BẢO', footer: '0905 111 222 · 12 Lê Lợi', hhTitle: 'SÁNG SỚM', hhTime: '6:00 – 8:00', hhDeal: 'TẶNG SỮA ĐẬU', hhNote: 'Khi mua 2 ổ bánh mì bất kỳ' } },
+  { id: 'm60-kraft-so-ban', name: 'Kraft · số bàn', spec: { layout: 'kraft', palette: 'forest', font: 'bvp', faces: ['table', 'table', 'wifi'] } },
+  { id: 'm60-kraft-dat-cho', name: 'Kraft · đặt bàn', spec: { layout: 'kraft', palette: 'dark', font: 'brush', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm60-kraft-review', name: 'Kraft · đánh giá', spec: { layout: 'kraft', palette: 'navy', font: 'montserrat', faces: ['review', 'combo', 'wifi'] },
+    sample: { brand: 'BÚN BÒ GIA KHÁNH', footer: '0977 456 123 · Q. Bình Thạnh', reviewText: 'Ngon miệng? Tặng quán 5 sao nha!', comboKicker: 'ĐẶC BIỆT', comboName: 'Bún bò giò heo chả cua', comboPrice: '65.000đ', comboOld: '', comboDesc: 'Nước dùng hầm xương 12 tiếng, sả ruốc Huế' } },
+  { id: 'm60-candy-happy', name: 'Kẹo hồng · khuyến mãi', spec: { layout: 'bold', palette: 'candy', font: 'baloo', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm60-inkpaper-tra', name: 'Mực tàu · trà đạo', spec: { layout: 'frame', palette: 'inkpaper', font: 'playfair', faces: ['combo', 'review', 'wifi'] },
+    sample: { brand: 'TRÀ THẤT AN NHIÊN', footer: 'Đặt chỗ 0909 888 999', comboKicker: 'TRÀ MÙA THU', comboName: 'Ô long sữa Bảo Lộc', comboPrice: '80.000đ', comboOld: '', comboDesc: 'Một ấm cho 2–3 người, kèm bánh đậu xanh' } },
+  { id: 'm60-tileblue-menu', name: 'Gạch lam · menu mini', spec: { layout: 'band', palette: 'tileblue', font: 'bvp', faces: ['room', 'wifi', 'review'] },
+    sample: { brand: 'CƠM NHÀ BÀ TƯ', roomTitle: 'CƠM TRƯA HÔM NAY', roomHotline: 'Gọi món tại quầy · 10:30 – 14:00', roomItems: 'Cơm sườn bì chả | 45.000đ\nCơm gà xối mỡ | 50.000đ\nCanh chua cá lóc | 35.000đ\nTrà đá | Miễn phí', footer: '0909 123 456 · Q.10' } },
+  { id: 'm60-retro70-combo', name: 'Retro 70s · gà rán', spec: { layout: 'minimal', palette: 'retro70', font: 'oswald', faces: ['combo', 'happy', 'review'] },
+    sample: { brand: 'GÀ RÁN AN KHANG', footer: '0918 345 678 · giao tận nơi', comboKicker: 'COMBO 2 NGƯỜI', comboName: '4 miếng gà + 2 khoai + 2 nước', comboPrice: '159.000đ', comboOld: '199.000đ', comboDesc: 'Gà giòn cay hoặc truyền thống tuỳ chọn' } },
+  { id: 'm60-grand-photo', name: 'Ảnh · lẩu nướng', spec: { layout: 'photo', palette: 'dark', font: 'oswald', faces: ['combo', 'happy', 'wifi'] },
+    sample: { brand: 'LẨU NƯỚNG QUỐC BẢO', footer: '0909 999 111 · mở tới 23h', comboKicker: 'SET 4 NGƯỜI', comboName: 'Lẩu thái + 1kg ba chỉ nướng', comboPrice: '499.000đ', comboOld: '599.000đ', comboDesc: 'Tặng 1 tháp bia khi check-in' } },
+  { id: 'm60-indigo-spa', name: 'Spa · đặt lịch', spec: { layout: 'frame', palette: 'indigo', font: 'playfair', faces: ['reserved', 'review', 'wifi'] },
+    sample: { brand: 'AN NHIÊN SPA', footer: '0907 222 333 · annhienspa.vn', resLabel: 'PHÒNG ĐÃ ĐẶT', resName: 'Chị Thu Hà', resTime: '15:00 · gói thư giãn 90 phút', tableNo: 'V2' } },
+  { id: 'm76-band-mint', name: 'Wifi · mint', spec: { layout: 'band', palette: 'mint', font: 'bvp', faces: ['wifi', 'review', 'combo'] } },
+  { id: 'm76-band-coral', name: 'Món mới · san hô', spec: { layout: 'band', palette: 'coral', font: 'montserrat', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm76-bold-mustard', name: 'Happy hour · vàng', spec: { layout: 'bold', palette: 'mustard', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm76-bold-coral', name: 'Combo · san hô', spec: { layout: 'bold', palette: 'coral', font: 'baloo', faces: ['combo', 'happy', 'review'] } },
+  { id: 'm76-minimal-lavender', name: 'Đánh giá · tím', spec: { layout: 'minimal', palette: 'lavender', font: 'montserrat', faces: ['review', 'wifi', 'table'] } },
+  { id: 'm76-minimal-mint', name: 'Gọi món QR · mint', spec: { layout: 'minimal', palette: 'mint', font: 'bvp', faces: ['table', 'wifi', 'review'] } },
+  { id: 'm76-photo-mustard', name: 'Món mới ảnh · vàng', spec: { layout: 'photo', palette: 'mustard', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm76-photo-teal', name: 'Món mới ảnh · ngọc', spec: { layout: 'photo', palette: 'teal', font: 'montserrat', faces: ['combo', 'review', 'wifi'] } },
+  { id: 'm76-chalk-forest', name: 'Bảng phấn · xanh rừng', spec: { layout: 'chalk', palette: 'forest', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm76-chalk-mustard', name: 'Bảng phấn · vàng', spec: { layout: 'chalk', palette: 'mustard', font: 'oswald', faces: ['combo', 'happy', 'table'] } },
+  { id: 'm76-tile-mustard', name: 'Gạch bông · vàng', spec: { layout: 'tile', palette: 'mustard', font: 'playfair', faces: ['wifi', 'combo', 'review'] } },
+  { id: 'm76-retro-mint', name: 'Retro · mint', spec: { layout: 'retro', palette: 'mint', font: 'baloo', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm76-cute-mint', name: 'Dễ thương · mint', spec: { layout: 'cute', palette: 'mint', font: 'baloo', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm76-cute-lavender', name: 'Dễ thương · tím', spec: { layout: 'cute', palette: 'lavender', font: 'baloo', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm76-kraft-mustard', name: 'Kraft · gọi món vàng', spec: { layout: 'kraft', palette: 'mustard', font: 'playfair', faces: ['table', 'wifi', 'combo'] } },
+  { id: 'm76-brush-inkpaper', name: 'Thư pháp · giấy dó', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm92-kraft-orange-1', name: 'Kraft · Cam năng động', spec: { layout: 'kraft', palette: 'orange', font: 'brush', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm92-photo-navy-2', name: 'Combo · Navy', spec: { layout: 'photo', palette: 'navy', font: 'baloo', faces: ['combo', 'happy', 'wifi'] } },
+  { id: 'm92-chalk-tileblue-3', name: 'Bảng phấn · Gạch bông lam', spec: { layout: 'chalk', palette: 'tileblue', font: 'brush', faces: ['table', 'table', 'wifi'] } },
+  { id: 'm92-frame-retro70-4', name: 'Menu mini · Retro 70s', spec: { layout: 'frame', palette: 'retro70', font: 'bvp', faces: ['room', 'review', 'wifi'] } },
+  { id: 'm92-bold-navy-5', name: 'Chữ đậm · Navy', spec: { layout: 'bold', palette: 'navy', font: 'baloo', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm92-cute-mustard-6', name: 'Dễ thương · Vàng mù tạt', spec: { layout: 'cute', palette: 'mustard', font: 'baloo', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm92-band-forest-7', name: 'Dải băng · Rừng', spec: { layout: 'band', palette: 'forest', font: 'bvp', faces: ['room', 'wifi', 'review'] },
+    sample: { brand: 'CƠM NHÀ BÀ TƯ', roomTitle: 'CƠM TRƯA HÔM NAY', roomHotline: 'Gọi món tại quầy · 10:30 – 14:00', roomItems: 'Cơm sườn bì chả | 45.000đ\nCơm gà xối mỡ | 50.000đ\nCanh chua cá lóc | 35.000đ\nTrà đá | Miễn phí', footer: '0909 123 456 · Q.10' } },
+  { id: 'm92-retro-tileblue-8', name: 'Retro · Gạch bông lam', spec: { layout: 'retro', palette: 'tileblue', font: 'baloo', faces: ['review', 'wifi', 'combo'] } },
+  { id: 'm92-brush-orange-9', name: 'Thư pháp · Cam năng động', spec: { layout: 'brush', palette: 'orange', font: 'brush', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm92-minimal-mustard-10', name: 'Gọi món QR · Vàng mù tạt', spec: { layout: 'minimal', palette: 'mustard', font: 'bvp', faces: ['table', 'wifi', 'review'] } },
+  { id: 'm92-tile-coral-11', name: 'Gạch bông · San hô', spec: { layout: 'tile', palette: 'coral', font: 'bvp', faces: ['room', 'wifi', 'review'] } },
+  { id: 'm92-kraft-coral-12', name: 'Kraft · San hô', spec: { layout: 'kraft', palette: 'coral', font: 'playfair', faces: ['combo', 'wifi', 'review'] },
+    sample: { brand: 'MỘC CÀ PHÊ', footer: '0903 777 888 · moccaphe.vn', comboKicker: 'BẠC XỈU MỚI', comboName: 'Bạc xỉu muối hồng', comboPrice: '39.000đ', comboOld: '', comboDesc: 'Robusta Cầu Đất rang mộc, kem muối hồng' } },
+  { id: 'm92-photo-rose-13', name: 'Món mới ảnh · Hồng nude', spec: { layout: 'photo', palette: 'rose', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm92-chalk-navy-14', name: 'Bảng phấn · Navy', spec: { layout: 'chalk', palette: 'navy', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm92-frame-coral-15', name: 'Khung viền · San hô', spec: { layout: 'frame', palette: 'coral', font: 'playfair', faces: ['reserved', 'review', 'wifi'] },
+    sample: { brand: 'AN NHIÊN SPA', footer: '0907 222 333 · annhienspa.vn', resLabel: 'PHÒNG ĐÃ ĐẶT', resName: 'Chị Thu Hà', resTime: '15:00 · gói thư giãn 90 phút', tableNo: 'V2' } },
+  { id: 'm92-bold-tileblue-16', name: 'Happy hour · Gạch bông lam', spec: { layout: 'bold', palette: 'tileblue', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm108-band-coral-orange-1', name: 'Món mới · cam năng động', spec: { layout: 'band', palette: 'orange', font: 'montserrat', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm108-kraft-coral-12-rose-2', name: 'Kraft · Hồng nude', spec: { layout: 'kraft', palette: 'rose', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm108-brush-orange-9-mustard-3', name: 'Thư pháp · Vàng mù tạt', spec: { layout: 'brush', palette: 'mustard', font: 'brush', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm108-minimal-mustard-10-retro70-4', name: 'Gọi món QR · Retro 70s', spec: { layout: 'minimal', palette: 'retro70', font: 'bvp', faces: ['table', 'wifi', 'review'] } },
+  { id: 'm108-retro-tileblue-8-coral-5', name: 'Retro · San hô', spec: { layout: 'retro', palette: 'coral', font: 'baloo', faces: ['review', 'wifi', 'combo'] } },
+  { id: 'm108-retro70-combo-lavender-6', name: 'Lavender · gà rán', spec: { layout: 'minimal', palette: 'lavender', font: 'oswald', faces: ['combo', 'happy', 'review'] } },
+  { id: 'm108-room-clay-coral-7', name: 'Room service · san hô', spec: { layout: 'band', palette: 'coral', font: 'playfair', faces: ['room', 'wifi', 'review'] } },
+  { id: 'm108-frame-retro70-4-mustard-8', name: 'Menu mini · Vàng mù tạt', spec: { layout: 'frame', palette: 'mustard', font: 'bvp', faces: ['room', 'review', 'wifi'] } },
+  { id: 'm108-chalk-forest-rose-9', name: 'Bảng phấn · hồng nude', spec: { layout: 'chalk', palette: 'rose', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm108-dat-cho-teal-indigo-10', name: 'Bàn đặt trước · indigo', spec: { layout: 'minimal', palette: 'indigo', font: 'bvp', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm108-frame-retro70-4-red-11', name: 'Menu mini · Đỏ may mắn', spec: { layout: 'frame', palette: 'red', font: 'bvp', faces: ['room', 'review', 'wifi'] } },
+  { id: 'm108-chalk-tileblue-3-red-12', name: 'Bảng phấn · Đỏ may mắn', spec: { layout: 'chalk', palette: 'red', font: 'brush', faces: ['table', 'table', 'wifi'] } },
+  { id: 'm108-chalk-forest-teal-13', name: 'Bảng phấn · xanh ngọc', spec: { layout: 'chalk', palette: 'teal', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm108-cute-mustard-6-red-14', name: 'Dễ thương · Đỏ may mắn', spec: { layout: 'cute', palette: 'red', font: 'baloo', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm108-tile-coral-11-forest-15', name: 'Gạch bông · Rừng', spec: { layout: 'tile', palette: 'forest', font: 'bvp', faces: ['room', 'wifi', 'review'] } },
+  { id: 'm108-kraft-orange-1-candy-16', name: 'Kraft · Kẹo hồng', spec: { layout: 'kraft', palette: 'candy', font: 'brush', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm124-frame-retro70-4-orange-1', name: 'Menu mini · Cam năng động', spec: { layout: 'frame', palette: 'orange', font: 'bvp', faces: ['room', 'review', 'wifi'] } },
+  { id: 'm124-tile-coral-11-forest-15-retro70-2', name: 'Gạch bông · Retro 70s', spec: { layout: 'tile', palette: 'retro70', font: 'bvp', faces: ['room', 'wifi', 'review'] } },
+  { id: 'm124-chalk-forest-teal-13-coral-3', name: 'Bảng phấn · san hô', spec: { layout: 'chalk', palette: 'coral', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm124-dat-cho-teal-clay-4', name: 'Bàn đặt trước · đất nung', spec: { layout: 'minimal', palette: 'clay', font: 'bvp', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm124-dat-cho-teal-coral-5', name: 'Bàn đặt trước · san hô', spec: { layout: 'minimal', palette: 'coral', font: 'bvp', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm124-retro-tileblue-8-coral-5-red-6', name: 'Retro · Đỏ may mắn', spec: { layout: 'retro', palette: 'red', font: 'baloo', faces: ['review', 'wifi', 'combo'] } },
+  { id: 'm124-bold-navy-5-clay-7', name: 'Chữ đậm · Đất nung', spec: { layout: 'bold', palette: 'clay', font: 'baloo', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm124-minimal-mustard-10-teal-8', name: 'Gọi món QR · Xanh ngọc', spec: { layout: 'minimal', palette: 'teal', font: 'bvp', faces: ['table', 'wifi', 'review'] } },
+  { id: 'm124-chalk-forest-rose-9-mustard-9', name: 'Bảng phấn · vàng mù tạt', spec: { layout: 'chalk', palette: 'mustard', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm124-bold-navy-5-retro70-11', name: 'Chữ đậm · Retro 70s', spec: { layout: 'bold', palette: 'retro70', font: 'baloo', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm124-photo-navy-2-purple-12', name: 'Combo · Tím', spec: { layout: 'photo', palette: 'purple', font: 'baloo', faces: ['combo', 'happy', 'wifi'] } },
+  { id: 'm124-band-coral-mustard-14', name: 'Món mới · vàng mù tạt', spec: { layout: 'band', palette: 'mustard', font: 'montserrat', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm124-photo-rose-13-teal-15', name: 'Món mới ảnh · Xanh ngọc', spec: { layout: 'photo', palette: 'teal', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm124-bang-ten-teal-orange-16', name: 'Bảng tên · cam năng động', size: '20x10', spec: { layout: 'bold', palette: 'orange', font: 'montserrat', faces: ['name', 'name', 'name'] } },
+  { id: 'm140-photo-rose-13-teal-15-navy-1', name: 'Món mới ảnh · Navy', spec: { layout: 'photo', palette: 'navy', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm140-frame-retro70-4-orange-1-coral-2', name: 'Menu mini · San hô', spec: { layout: 'frame', palette: 'coral', font: 'bvp', faces: ['room', 'review', 'wifi'] } },
+  { id: 'm140-chalk-forest-rose-9-mustard-9-candy-3', name: 'Bảng phấn · kẹo hồng', spec: { layout: 'chalk', palette: 'candy', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm140-happy-hour-purple-navy-4', name: 'Happy hour · navy', spec: { layout: 'bold', palette: 'navy', font: 'oswald', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm140-kraft-coral-12-rose-2-forest-5', name: 'Kraft · Rừng', spec: { layout: 'kraft', palette: 'forest', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm140-band-coral-mustard-14-teal-6', name: 'Món mới · xanh ngọc', spec: { layout: 'band', palette: 'teal', font: 'montserrat', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm140-photo-navy-2-coral-7', name: 'Combo · San hô', spec: { layout: 'photo', palette: 'coral', font: 'baloo', faces: ['combo', 'happy', 'wifi'] } },
+  { id: 'm140-chalk-forest-rose-9-red-8', name: 'Bảng phấn · đỏ may mắn', spec: { layout: 'chalk', palette: 'red', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm140-retro-review-orange-9', name: 'Retro · đánh giá cam năng động', spec: { layout: 'retro', palette: 'orange', font: 'baloo', faces: ['review', 'wifi', 'combo'] } },
+  { id: 'm140-bold-tileblue-16-inkpaper-10', name: 'Happy hour · Mực tàu ấn son', spec: { layout: 'bold', palette: 'inkpaper', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm140-brush-orange-9-inkpaper-11', name: 'Thư pháp · Mực tàu ấn son', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm140-room-clay-coral-7-orange-12', name: 'Room service · cam năng động', spec: { layout: 'band', palette: 'orange', font: 'playfair', faces: ['room', 'wifi', 'review'] } },
+  { id: 'm140-photo-rose-13-teal-15-orange-13', name: 'Món mới ảnh · Cam năng động', spec: { layout: 'photo', palette: 'orange', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm140-bold-tileblue-16-forest-14', name: 'Happy hour · Rừng', spec: { layout: 'bold', palette: 'forest', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm140-retro70-combo-lavender-6-candy-15', name: 'Kẹo hồng · gà rán', spec: { layout: 'minimal', palette: 'candy', font: 'oswald', faces: ['combo', 'happy', 'review'] } },
+  { id: 'm140-minimal-mustard-10-dark-16', name: 'Gọi món QR · Đen vàng', spec: { layout: 'minimal', palette: 'dark', font: 'bvp', faces: ['table', 'wifi', 'review'] } },
+  { id: 'm156-minimal-mustard-10-dark-16-rose-1', name: 'Gọi món QR · Hồng nude', spec: { layout: 'minimal', palette: 'rose', font: 'bvp', faces: ['table', 'wifi', 'review'] } },
+  { id: 'm156-photo-rose-13-teal-15-navy-1-purple-2', name: 'Món mới ảnh · Tím', spec: { layout: 'photo', palette: 'purple', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm156-photo-rose-13-teal-15-orange-13-retro70-3', name: 'Món mới ảnh · Retro 70s', spec: { layout: 'photo', palette: 'retro70', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm156-retro-tileblue-8-navy-4', name: 'Retro · Navy', spec: { layout: 'retro', palette: 'navy', font: 'baloo', faces: ['review', 'wifi', 'combo'] } },
+  { id: 'm156-cute-mustard-6-navy-5', name: 'Dễ thương · Navy', spec: { layout: 'cute', palette: 'navy', font: 'baloo', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm156-bold-tileblue-16-red-6', name: 'Happy hour · Đỏ may mắn', spec: { layout: 'bold', palette: 'red', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm156-bold-navy-5-coral-7', name: 'Chữ đậm · San hô', spec: { layout: 'bold', palette: 'coral', font: 'baloo', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm156-dat-cho-teal-indigo-10-navy-8', name: 'Bàn đặt trước · navy', spec: { layout: 'minimal', palette: 'navy', font: 'bvp', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm156-dat-cho-teal-indigo-10-retro70-9', name: 'Bàn đặt trước · retro 70s', spec: { layout: 'minimal', palette: 'retro70', font: 'bvp', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm156-kraft-coral-12-rose-2-forest-5-inkpaper-10', name: 'Kraft · Mực tàu ấn son', spec: { layout: 'kraft', palette: 'inkpaper', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm156-candy-happy-mustard-11', name: 'Vàng mù tạt · khuyến mãi', spec: { layout: 'bold', palette: 'mustard', font: 'baloo', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm156-bold-navy-5-clay-7-orange-12', name: 'Chữ đậm · Cam năng động', spec: { layout: 'bold', palette: 'orange', font: 'baloo', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm156-room-clay-coral-7-orange-12-candy-13', name: 'Room service · kẹo hồng', spec: { layout: 'band', palette: 'candy', font: 'playfair', faces: ['room', 'wifi', 'review'] } },
+  { id: 'm156-cute-mustard-6-red-14-orange-14', name: 'Dễ thương · Cam năng động', spec: { layout: 'cute', palette: 'orange', font: 'baloo', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm156-bang-ten-teal-orange-16-dark-15', name: 'Bảng tên · đen vàng', size: '20x10', spec: { layout: 'bold', palette: 'dark', font: 'montserrat', faces: ['name', 'name', 'name'] } },
+  { id: 'm156-candy-happy-lavender-16', name: 'Lavender · khuyến mãi', spec: { layout: 'bold', palette: 'lavender', font: 'baloo', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm172-frame-retro70-4-red-11-inkpaper-1', name: 'Menu mini · Mực tàu ấn son', spec: { layout: 'frame', palette: 'inkpaper', font: 'bvp', faces: ['room', 'review', 'wifi'] } },
+  { id: 'm172-bold-tileblue-16-inkpaper-10-rose-2', name: 'Happy hour · Hồng nude', spec: { layout: 'bold', palette: 'rose', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm172-minimal-mustard-10-dark-16-rose-1-coral-3', name: 'Gọi món QR · San hô', spec: { layout: 'minimal', palette: 'coral', font: 'bvp', faces: ['table', 'wifi', 'review'] } },
+  { id: 'm172-bold-tileblue-16-forest-14-lavender-4', name: 'Happy hour · Lavender', spec: { layout: 'bold', palette: 'lavender', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm172-photo-navy-2-purple-12-red-5', name: 'Combo · Đỏ may mắn', spec: { layout: 'photo', palette: 'red', font: 'baloo', faces: ['combo', 'happy', 'wifi'] } },
+  { id: 'm172-chalk-forest-rose-9-red-8-purple-6', name: 'Bảng phấn · tím', spec: { layout: 'chalk', palette: 'purple', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm172-brush-orange-9-rose-7', name: 'Thư pháp · Hồng nude', spec: { layout: 'brush', palette: 'rose', font: 'brush', faces: ['reserved', 'reserved', 'reserved'] } },
+  { id: 'm172-band-coral-mustard-14-candy-8', name: 'Món mới · kẹo hồng', spec: { layout: 'band', palette: 'candy', font: 'montserrat', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm172-bold-navy-5-inkpaper-9', name: 'Chữ đậm · Mực tàu ấn son', spec: { layout: 'bold', palette: 'inkpaper', font: 'baloo', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm172-chalk-forest-teal-13-coral-3-tileblue-10', name: 'Bảng phấn · gạch bông lam', spec: { layout: 'chalk', palette: 'tileblue', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm172-photo-rose-13-tileblue-11', name: 'Món mới ảnh · Gạch bông lam', spec: { layout: 'photo', palette: 'tileblue', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm172-bold-tileblue-16-red-6-mint-12', name: 'Happy hour · Bạc hà', spec: { layout: 'bold', palette: 'mint', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm172-chalk-forest-teal-13-retro70-13', name: 'Bảng phấn · retro 70s', spec: { layout: 'chalk', palette: 'retro70', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm172-photo-rose-13-teal-15-navy-1-candy-14', name: 'Món mới ảnh · Kẹo hồng', spec: { layout: 'photo', palette: 'candy', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm172-cute-mustard-6-red-14-orange-14-teal-15', name: 'Dễ thương · Xanh ngọc', spec: { layout: 'cute', palette: 'teal', font: 'baloo', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm172-room-clay-coral-7-orange-12-indigo-16', name: 'Room service · indigo', spec: { layout: 'band', palette: 'indigo', font: 'playfair', faces: ['room', 'wifi', 'review'] } },
+  { id: 'm189-phan-so-ban-20x10-1', name: '20×10cm ngang (bảng tên) · số bàn', spec: { layout: '20x10', palette: 'teal', font: 'brush', faces: ['table', 'table', 'wifi'] } },
+  { id: 'm189-phan-happy-band-2', name: 'Thanh đầu · happy hour', spec: { layout: 'band', palette: 'red', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-chalk-forest-rose-9-red-8-frame-3', name: 'Khung sang · đỏ may mắn', spec: { layout: 'frame', palette: 'red', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-gach-happy-brush-4', name: 'Bút lông · giờ vàng', spec: { layout: 'brush', palette: 'indigo', font: 'bvp', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-phan-happy-minimal-5', name: 'Tối giản · happy hour', spec: { layout: 'minimal', palette: 'red', font: 'oswald', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-chalk-forest-teal-13-kraft-6', name: 'Giấy kraft · xanh ngọc', spec: { layout: 'kraft', palette: 'teal', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-phan-combo-kraft-7', name: 'Giấy kraft · món mới', spec: { layout: 'kraft', palette: 'orange', font: 'brush', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm189-cute-mustard-6-red-14-orange-14-minimal-8', name: 'Tối giản · Cam năng động', spec: { layout: 'minimal', palette: 'orange', font: 'baloo', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm189-cute-mustard-6-navy-5-brush-9', name: 'Bút lông · Navy', spec: { layout: 'brush', palette: 'navy', font: 'baloo', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm189-cute-mustard-6-red-14-orange-14-photo-10', name: 'Ảnh lớn · Cam năng động', spec: { layout: 'photo', palette: 'orange', font: 'baloo', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm189-chalk-forest-rose-9-red-8-cute-11', name: 'Dễ thương · đỏ may mắn', spec: { layout: 'cute', palette: 'red', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-chalk-forest-rose-9-frame-12', name: 'Khung sang · hồng nude', spec: { layout: 'frame', palette: 'rose', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-chalk-forest-rose-9-mustard-9-tile-13', name: 'Gạch bông · vàng mù tạt', spec: { layout: 'tile', palette: 'mustard', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-phan-combo-frame-14', name: 'Khung sang · món mới', spec: { layout: 'frame', palette: 'orange', font: 'brush', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm189-tile-coral-11-forest-15-retro70-2-brush-15', name: 'Bút lông · Retro 70s', spec: { layout: 'brush', palette: 'retro70', font: 'bvp', faces: ['room', 'wifi', 'review'] } },
+  { id: 'm189-cute-mustard-6-red-14-orange-14-brush-16', name: 'Bút lông · Cam năng động', spec: { layout: 'brush', palette: 'orange', font: 'baloo', faces: ['happy', 'wifi', 'review'] } },
+  { id: 'm189-phan-combo-cute-17', name: 'Dễ thương · món mới', spec: { layout: 'cute', palette: 'orange', font: 'brush', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm189-chalk-forest-rose-9-photo-18', name: 'Ảnh lớn · hồng nude', spec: { layout: 'photo', palette: 'rose', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-phan-combo-brush-19', name: 'Bút lông · món mới', spec: { layout: 'brush', palette: 'orange', font: 'brush', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm189-chalk-forest-rose-9-mustard-9-retro-20', name: 'Retro diner · vàng mù tạt', spec: { layout: 'retro', palette: 'mustard', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-diner-so-ban-brush-21', name: 'Bút lông · số bàn', spec: { layout: 'brush', palette: 'teal', font: 'oswald', faces: ['table', 'table', 'review'] } },
+  { id: 'm189-gach-combo-frame-22', name: 'Khung sang · combo xanh', spec: { layout: 'frame', palette: 'teal', font: 'playfair', faces: ['combo', 'wifi', 'review'] } },
+  { id: 'm189-chalk-forest-rose-9-brush-23', name: 'Bút lông · hồng nude', spec: { layout: 'brush', palette: 'rose', font: 'playfair', faces: ['happy', 'combo', 'wifi'] } },
+  { id: 'm189-chalk-tileblue-3-red-12-20x10-24', name: '20×10cm ngang (bảng tên) · Đỏ may mắn', spec: { layout: '20x10', palette: 'red', font: 'brush', faces: ['table', 'table', 'wifi'] } },
 ];
 
 // ---------- đo & đặt chữ ----------
@@ -403,6 +578,8 @@ function colsOf(layout: string, p: FLPalette): Cols {
   if (layout === 'tile') return { bg: '#F7F3EA', ink: '#1B2433', sub: '#5B6475', accent: p.accent, chipBg: p.accent, chipInk: p.onAccent, line: p.accent, star: '#F2A900' };
   if (layout === 'retro') return { bg: '#F4E9D3', ink: '#3A2418', sub: '#7A5A44', accent: p.accent, chipBg: p.accent2, chipInk: p.on2, line: p.accent, star: p.accent2 };
   if (layout === 'brush') return { bg: '#F4ECDD', ink: '#1E1A16', sub: '#6B5E50', accent: '#A8262B', chipBg: '#A8262B', chipInk: '#FFF6EC', line: '#1E1A16', star: '#A8262B' };
+  if (layout === 'cute') return { bg: '#FFF5F7', ink: '#5A2D3C', sub: '#86606E', accent: p.accent, chipBg: p.accent, chipInk: p.onAccent, line: p.accent, star: '#F2A900' };
+  if (layout === 'kraft') return { bg: '#C9A273', ink: '#2B1C10', sub: '#46321F', accent: '#2B1C10', chipBg: '#2B1C10', chipInk: '#F3E6CF', line: '#2B1C10', star: '#2B1C10' };
   if (layout === 'bold') return { bg: p.accent, ink: p.onAccent, sub: p.onAccent, accent: p.accent2, chipBg: p.accent2, chipInk: p.on2, line: p.onAccent, star: p.accent2 };
   if (layout === 'frame') {
     const light = p.id === 'dark' ? '#F4F2EC' : '#FFFFFF';
@@ -653,6 +830,41 @@ export function FaceArt({ spec, data, use, person = null, photo, logo, bleedU = 
     if (footL) nodes.push(<TextLines key="foot" L={footL} cx={W / 2} y={fy} fill={c.sub} />);
     const top = by + (brandL ? brandL.h : 0) + pad * 0.45;
     box = { x: pad, y: top, w: W - pad * 2, h: fy - pad * 0.4 - top };
+  } else if (spec.layout === 'cute') {
+    // dễ thương: viền vỏ sò màu nhấn trên/dưới + tim nhỏ 2 góc
+    const sh = base * 0.05, r = W / 20;
+    let top = `M${-b} ${-b}H${W + b}V${sh}`, bot = `M${-b} ${H + b}H${W + b}V${H - sh}`;
+    for (let x = W + b; x > -b - r * 2; x -= r * 2) { top += `A${r} ${r * 0.8} 0 0 1 ${x - r * 2} ${sh}`; }
+    for (let x = W + b; x > -b - r * 2; x -= r * 2) { bot += `A${r} ${r * 0.8} 0 0 0 ${x - r * 2} ${H - sh}`; }
+    nodes.push(<path key="sc1" d={`${top}Z`} fill={p.accent} />);
+    nodes.push(<path key="sc2" d={`${bot}Z`} fill={p.accent} />);
+    const heart = (k: string, hx: number, hy: number, hs: number, col: string) => <path key={k} d={`M${hx} ${hy + hs * 0.3} C${hx} ${hy - hs * 0.1} ${hx - hs * 0.5} ${hy - hs * 0.1} ${hx - hs * 0.5} ${hy + hs * 0.2} C${hx - hs * 0.5} ${hy + hs * 0.45} ${hx - hs * 0.2} ${hy + hs * 0.6} ${hx} ${hy + hs * 0.8} C${hx + hs * 0.2} ${hy + hs * 0.6} ${hx + hs * 0.5} ${hy + hs * 0.45} ${hx + hs * 0.5} ${hy + hs * 0.2} C${hx + hs * 0.5} ${hy - hs * 0.1} ${hx} ${hy - hs * 0.1} ${hx} ${hy + hs * 0.3} Z`} fill={col} />;
+    nodes.push(heart('h1', pad * 0.75, sh + r + pad * 0.1, base * 0.045, p.accent2));
+    nodes.push(heart('h2', W - pad * 0.75, sh + r + pad * 0.1, base * 0.045, p.accent));
+    const ty = sh + r + pad * 0.5;
+    if (logo) nodes.push(logoNode(W / 2 - base * 0.05, ty, base * 0.1));
+    const by = ty + (logo ? base * 0.12 : 0);
+    if (brandL) nodes.push(<TextLines key="brand" L={brandL} cx={W / 2} y={by} fill={c.accent} />);
+    const fy = H - sh - r - pad * 0.35 - (footL ? footL.h : 0);
+    if (footL) nodes.push(<TextLines key="foot" L={footL} cx={W / 2} y={fy} fill={c.sub} />);
+    const top2 = by + (brandL ? brandL.h : 0) + pad * 0.4;
+    box = { x: pad, y: top2, w: W - pad * 2, h: fy - pad * 0.35 - top2 };
+  } else if (spec.layout === 'kraft') {
+    // giấy kraft: thớ giấy mờ + đường chỉ may nét đứt + tên quán trong nhãn khung
+    for (let i = 0; i < 14; i++) nodes.push(<path key={`fb${i}`} d={`M${-b} ${(H / 14) * (i + 0.5)} q${W * 0.3} ${base * 0.006 * ((i % 3) - 1)} ${W + b * 2} 0`} stroke="#8E6A42" strokeWidth={base * 0.0035} opacity={0.25} fill="none" />);
+    const i1 = pad * 0.45;
+    nodes.push(<rect key="st" x={i1} y={i1} width={W - i1 * 2} height={H - i1 * 2} rx={base * 0.02} fill="none" stroke={c.ink} strokeWidth={base * 0.0045} strokeDasharray={`${base * 0.018} ${base * 0.012}`} />);
+    const ty = pad * 1.1;
+    if (logo) nodes.push(logoNode(W / 2 - base * 0.05, ty, base * 0.1));
+    const by = ty + (logo ? base * 0.12 : 0);
+    if (brandL) {
+      const bw = Math.min(W - pad * 2, Math.max(...brandL.lines.map((l, i) => textW(l, brandL.sizes[i], brandL.ts))) + base * 0.08);
+      nodes.push(<rect key="bl" x={W / 2 - bw / 2} y={by - base * 0.015} width={bw} height={brandL.h + base * 0.03} rx={base * 0.01} fill="none" stroke={c.ink} strokeWidth={base * 0.006} />);
+      nodes.push(<TextLines key="brand" L={brandL} cx={W / 2} y={by} fill={c.accent} />);
+    }
+    if (footL) nodes.push(<TextLines key="foot" L={footL} cx={W / 2} y={footY - pad * 0.35} fill={c.sub} />);
+    const top = by + (brandL ? brandL.h : 0) + pad * 0.55;
+    box = { x: pad * 1.1, y: top, w: W - pad * 2.2, h: footY - pad * 0.75 - top };
   } else { // photo
     const pr = landscape ? { x: -b, y: -b, w: W * 0.42 + b, h: H + b * 2 } : { x: -b, y: -b, w: W + b * 2, h: H * 0.42 + b };
     const clipId = `${uid}-clip`;
@@ -735,7 +947,7 @@ export function DielineSvg({ spec, data, person = null, photo, logo, screen = fa
   const info = dieInfo(spec); const M = TT_SHEET_MARGIN;
   const p = flPalette(spec.palette);
   const fp = (i: number): FaceProps => ({ spec, data, use: spec.faces[i], person, photo, logo, faceIdx: i });
-  const plain = spec.layout === 'bold' ? p.accent : spec.layout === 'frame' ? p.deep : ['chalk', 'tile', 'retro', 'brush'].includes(spec.layout) ? colsOf(spec.layout, p).bg : p.paper;
+  const plain = spec.layout === 'bold' ? p.accent : spec.layout === 'frame' ? p.deep : ['chalk', 'tile', 'retro', 'brush', 'cute', 'kraft'].includes(spec.layout) ? colsOf(spec.layout, p).bg : p.paper;
   const art: ReactNode[] = [];
   if (spec.kind === 'a') {
     const D = info.base!;

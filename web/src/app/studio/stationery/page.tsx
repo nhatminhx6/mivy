@@ -5,7 +5,7 @@
 import { useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  FolderDielineSvg, FolderFaceSvg, LetterheadSvg, MiniCardSvg, SF_FIELDS, SF_FONTS, SF_FONT_CSS, SF_PALETTES, SF_TEMPLATES,
+  FolderDielineSvg, FolderFaceSvg, LetterheadSvg, MiniCardSvg, SF_FIELDS, SF_FONTS, SF_FONT_CSS, SF_PALETTES, SF_STYLES, SF_TEMPLATES,
   ST_LH, ST_LH_BLEED_MM, ST_FD_BLEED_MM, defaultSFData, folderNet, sfPalette, stationeryOrderPdf, useSFFonts,
   type SFData, type SFSpec,
 } from '@/lib/stationery-engine';
@@ -41,9 +41,10 @@ export default function StationeryPage() {
   const [data, setData] = useState<SFData>(defaultSFData());
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [doc, setDoc] = useState<'letter' | 'folder'>('letter');
   const [sample, setSample] = useState(true);
+  const [styleFilter, setStyleFilter] = useState('all');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
   const R = {
@@ -126,8 +127,13 @@ export default function StationeryPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${SF_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="sf-styles">
+                {[{ id: 'all', name: 'Tất cả', layouts: [] as string[] }, ...SF_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2.5">
-                {SF_TEMPLATES.map((t) => {
+                {SF_TEMPLATES.filter((t) => styleFilter === 'all' || SF_STYLES.find((st) => st.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette;
                   return (
                     <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="sf-tpl" data-mau={t.id}
@@ -204,9 +210,7 @@ export default function StationeryPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey="stationery" debounce={450} className="rounded-lg aspect-[16/11] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey="stationery" debounce={450} className="rounded-lg aspect-[16/11] w-full" />
             {tab === 'flat' && (
               <div className="space-y-2">
                 <div className="mv-seg !p-0.5 text-xs w-full" role="tablist">

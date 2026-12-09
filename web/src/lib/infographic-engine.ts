@@ -32,7 +32,7 @@ export interface InfographicData {
   code?: string;        // mã voucher cho bố cục 'bigdeal'
 }
 
-export type PosterVariant = 'split' | 'stage' | 'bigdeal' | 'menu' | 'bento' | 'steps' | 'collage';
+export type PosterVariant = 'split' | 'stage' | 'bigdeal' | 'menu' | 'bento' | 'steps' | 'collage' | 'compare' | 'checklist';
 export const POSTER_VARIANTS: { id: PosterVariant; name: string }[] = [
   { id: 'split', name: 'Cổ điển' },
   { id: 'stage', name: 'Sân khấu' },
@@ -41,6 +41,8 @@ export const POSTER_VARIANTS: { id: PosterVariant; name: string }[] = [
   { id: 'bento', name: 'Bento' },
   { id: 'steps', name: 'Các bước' },
   { id: 'collage', name: 'Collage' },
+  { id: 'compare', name: 'So sánh' },
+  { id: 'checklist', name: 'Checklist' },
 ];
 
 export interface PosterCard {
@@ -49,7 +51,7 @@ export interface PosterCard {
   items: { icon?: string; text: string; sub?: string }[];
 }
 
-export type PosterThemeId = 'blue' | 'orange' | 'pink' | 'violet' | 'red';
+export type PosterThemeId = 'blue' | 'orange' | 'pink' | 'violet' | 'red' | 'teal' | 'navy' | 'amber' | 'coffee' | 'ink' | 'rose';
 export interface PosterColors { main: string; deep: string; tint: string; tint2: string; soft: string }
 export const POSTER_THEMES: { id: PosterThemeId; name: string; main: string; deep: string; tint: string; tint2: string; soft: string }[] = [
   { id: 'blue', name: 'Xanh dương', main: '#2563eb', deep: '#0b1f4d', tint: '#eef4ff', tint2: '#dde9ff', soft: '#c7dbff' },
@@ -57,6 +59,12 @@ export const POSTER_THEMES: { id: PosterThemeId; name: string; main: string; dee
   { id: 'pink', name: 'Hồng', main: '#db2777', deep: '#4a0b2a', tint: '#fff0f7', tint2: '#ffdcec', soft: '#fbc4df' },
   { id: 'violet', name: 'Tím', main: '#7c3aed', deep: '#1f0e47', tint: '#f4f0ff', tint2: '#e6dcff', soft: '#d6c6ff' },
   { id: 'red', name: 'Đỏ', main: '#dc2626', deep: '#3b0a0a', tint: '#fff1f1', tint2: '#ffdede', soft: '#ffc4c4' },
+  { id: 'teal', name: 'Xanh ngọc', main: '#0d9488', deep: '#06302c', tint: '#effcfa', tint2: '#d5f5f0', soft: '#a7e6dc' },
+  { id: 'navy', name: 'Navy', main: '#1e3a8a', deep: '#0b1533', tint: '#f1f4fb', tint2: '#dfe6f6', soft: '#bccbec' },
+  { id: 'amber', name: 'Vàng nghệ', main: '#d97706', deep: '#3b2203', tint: '#fffaeb', tint2: '#fdefc8', soft: '#f8d98f' },
+  { id: 'coffee', name: 'Nâu cà phê', main: '#8a4b2a', deep: '#2b160b', tint: '#fbf5f0', tint2: '#f1e3d6', soft: '#dcc0a8' },
+  { id: 'ink', name: 'Đen mực', main: '#1f2937', deep: '#0b0f16', tint: '#f6f6f4', tint2: '#e9e8e4', soft: '#cfcdc6' },
+  { id: 'rose', name: 'Hồng đất', main: '#be4b5f', deep: '#3a1119', tint: '#fdf3f4', tint2: '#f8e0e4', soft: '#eebdc6' },
 ];
 
 interface Preset {

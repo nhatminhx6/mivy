@@ -64,6 +64,10 @@ export const TB_PALETTES: TBPalette[] = [
   { id: 'neon', name: 'Trắng + xanh neon', main: '#FFFFFF', accent: '#B6FF3B', sub: '#C7CDD4' },
   { id: 'ocean', name: 'Xanh biển + cam', main: '#0E3A5F', accent: '#F08A3C', sub: '#3C6E91' },
   { id: 'redgold', name: 'Đỏ + vàng Tết', main: '#F7D57A', accent: '#FFFFFF', sub: '#F3C1A0' },
+  { id: 'inkred', name: 'Mực tàu + son', main: '#1E1A17', accent: '#A8262B', sub: '#6B5E52' },
+  { id: 'tile', name: 'Gạch bông lam', main: '#1F4E79', accent: '#D9A441', sub: '#A8322B' },
+  { id: 'retro', name: 'Retro 70s', main: '#E8603C', accent: '#2E8C83', sub: '#F2B33D' },
+  { id: 'candy', name: 'Kẹo hồng', main: '#E2557A', accent: '#FFB84C', sub: '#4AA8C9' },
 ];
 export const tbPalette = (id: string) => TB_PALETTES.find((p) => p.id === id) || TB_PALETTES[0];
 
@@ -82,12 +86,15 @@ export const TB_FONTS: TBFont[] = [
   { id: 'playfair', name: 'Playfair (sang)', family: 'Playfair Display', weight: 800 },
   { id: 'oswald', name: 'Oswald (khoẻ, gọn)', family: 'Oswald', weight: 700 },
   { id: 'bvp', name: 'Be Vietnam (dễ đọc)', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee (retro)', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Baloo (tròn, dễ thương)', family: 'Baloo 2', weight: 800 },
 ];
 export const tbFont = (id: string) => TB_FONTS.find((f) => f.id === id) || TB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
 const HAND = 'Dancing Script';
-export const TB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Oswald:wght@700&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap');`;
+export const TB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Oswald:wght@700&family=Great+Vibes&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useTBFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -122,6 +129,17 @@ export const TB_LAYOUTS: TBLayout[] = [
   { id: 'tet', name: 'Quà Tết' },
   { id: 'team', name: 'Đội nhóm · team' },
   { id: 'cafe', name: 'Quán cà phê' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const TB_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'classic', name: 'Cổ điển', layouts: ['corp', 'vip', 'anniv', 'event', 'gym', 'minimal', 'tet', 'team', 'cafe'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export const tbLayout = (id: string) => TB_LAYOUTS.find((l) => l.id === id) || TB_LAYOUTS[0];
 
@@ -156,6 +174,151 @@ export const TB_TEMPLATES: TBTemplate[] = [
   { id: 'team-black', name: 'Team · đen số neon', spec: { layout: 'team', product: 'sport750', finish: 'black', method: 'uv', palette: 'neon', font: 'oswald' } },
   { id: 'cafe-black', name: 'Quán cà phê · đen khắc', spec: { layout: 'cafe', product: 'tumbler900', finish: 'black', method: 'laser', palette: 'coffee', font: 'bvp' } },
   { id: 'cafe-pink', name: 'Quán cà phê · hồng phấn', spec: { layout: 'cafe', product: 'tumbler600', finish: 'pink', method: 'uv', palette: 'ink', font: 'playfair' } },
+  { id: 'brush-cream', name: 'Thư pháp · kem in mực', spec: { layout: 'brush', product: 'flask500', finish: 'cream', method: 'uv', palette: 'inkred', font: 'brush' } },
+  { id: 'brush-black', name: 'Thư pháp · đen khắc', spec: { layout: 'brush', product: 'tumbler600', finish: 'black', method: 'laser', palette: 'gold', font: 'brush' } },
+  { id: 'tile-white', name: 'Gạch bông · trắng in lam', spec: { layout: 'tile', product: 'flask500', finish: 'white', method: 'uv', palette: 'tile', font: 'playfair' } },
+  { id: 'tile-navy', name: 'Gạch bông · navy in vàng', spec: { layout: 'tile', product: 'tumbler900', finish: 'navy', method: 'uv', palette: 'gold', font: 'playfair' } },
+  { id: 'retro-cream', name: 'Retro 70s · kem', spec: { layout: 'retro', product: 'tumbler600', finish: 'cream', method: 'uv', palette: 'retro', font: 'bungee' } },
+  { id: 'retro-black', name: 'Retro 70s · đen', spec: { layout: 'retro', product: 'sport750', finish: 'black', method: 'uv', palette: 'gold', font: 'bungee' } },
+  { id: 'cute-pink', name: 'Dễ thương · hồng phấn', spec: { layout: 'cute', product: 'tumbler600', finish: 'pink', method: 'uv', palette: 'ink', font: 'baloo' } },
+  { id: 'cute-white', name: 'Dễ thương · trắng kẹo', spec: { layout: 'cute', product: 'flask500', finish: 'white', method: 'uv', palette: 'candy', font: 'baloo' } },
+  { id: 'brush-navy', name: 'Thư pháp · navy khắc', spec: { layout: 'brush', product: 'tumbler900', finish: 'navy', method: 'laser', palette: 'white', font: 'brush' } },
+  { id: 'tile-cream', name: 'Gạch bông · kem in lam', spec: { layout: 'tile', product: 'tumbler600', finish: 'cream', method: 'uv', palette: 'tile', font: 'playfair' } },
+  { id: 'retro-moss', name: 'Retro 70s · rêu', spec: { layout: 'retro', product: 'sport750', finish: 'moss', method: 'uv', palette: 'gold', font: 'bungee' } },
+  { id: 'cute-cream', name: 'Dễ thương · kem kẹo', spec: { layout: 'cute', product: 'tumbler600', finish: 'cream', method: 'uv', palette: 'candy', font: 'baloo' } },
+  { id: 'brush-wine', name: 'Thư pháp · đỏ mận', spec: { layout: 'brush', product: 'tumbler900', finish: 'wine', method: 'uv', palette: 'gold', font: 'brush' } },
+  { id: 'tile-navy-flask', name: 'Gạch bông · bình navy', spec: { layout: 'tile', product: 'flask500', finish: 'navy', method: 'uv', palette: 'white', font: 'playfair' } },
+  { id: 'retro-white', name: 'Retro 70s · trắng', spec: { layout: 'retro', product: 'tumbler600', finish: 'white', method: 'uv', palette: 'retro', font: 'bungee' } },
+  { id: 'cute-navy', name: 'Dễ thương · navy', spec: { layout: 'cute', product: 'sport750', finish: 'navy', method: 'uv', palette: 'white', font: 'baloo' } },
+  { id: 'brush-steel', name: 'Thư pháp · inox', spec: { layout: 'brush', product: 'tumbler600', finish: 'steel', method: 'uv', palette: 'ink', font: 'brush' } },
+  { id: 'tile-moss', name: 'Gạch bông · xanh rêu', spec: { layout: 'tile', product: 'tumbler900', finish: 'moss', method: 'uv', palette: 'gold', font: 'playfair' } },
+  { id: 'retro-navy', name: 'Retro 70s · navy', spec: { layout: 'retro', product: 'sport750', finish: 'navy', method: 'uv', palette: 'white', font: 'bungee' } },
+  { id: 'cute-sport-white', name: 'Dễ thương · bình thể thao trắng', spec: { layout: 'cute', product: 'sport750', finish: 'white', method: 'uv', palette: 'candy', font: 'baloo' } },
+  { id: 'm60-cafe-white-0', name: 'Quán cà phê · white', spec: { layout: 'cafe', product: 'tumbler600', finish: 'white', method: 'uv', palette: 'candy', font: 'playfair' } },
+  { id: 'm60-minimal-wine-1', name: 'Tối giản · wine', spec: { layout: 'minimal', product: 'tumbler900', finish: 'wine', method: 'uv', palette: 'redgold', font: 'montserrat' } },
+  { id: 'm60-gym-navy-2', name: 'Phòng gym · navy', spec: { layout: 'gym', product: 'flask500', finish: 'navy', method: 'laser', palette: 'white', font: 'oswald' } },
+  { id: 'm60-cafe-moss-3', name: 'Quán cà phê · moss', spec: { layout: 'cafe', product: 'sport750', finish: 'moss', method: 'laser', palette: 'gold', font: 'playfair' } },
+  { id: 'm60-vip-cream-4', name: 'Khách VIP · cream', spec: { layout: 'vip', product: 'tumbler600', finish: 'cream', method: 'uv', palette: 'coffee', font: 'playfair' } },
+  { id: 'm60-team-cream-5', name: 'Đội nhóm · cream', spec: { layout: 'team', product: 'tumbler900', finish: 'cream', method: 'uv', palette: 'retro', font: 'oswald' } },
+  { id: 'm60-event-wine-6', name: 'Sự kiện · wine', spec: { layout: 'event', product: 'flask500', finish: 'wine', method: 'uv', palette: 'redgold', font: 'oswald' } },
+  { id: 'm60-minimal-white-7', name: 'Tối giản · white', spec: { layout: 'minimal', product: 'sport750', finish: 'white', method: 'uv', palette: 'ocean', font: 'montserrat' } },
+  { id: 'm60-gym-wine-8', name: 'Phòng gym · wine', spec: { layout: 'gym', product: 'tumbler600', finish: 'wine', method: 'uv', palette: 'redgold', font: 'oswald' } },
+  { id: 'm60-cafe-steel-9', name: 'Quán cà phê · steel', spec: { layout: 'cafe', product: 'tumbler900', finish: 'steel', method: 'laser', palette: 'ink', font: 'playfair' } },
+  { id: 'm60-corp-cream-10', name: 'Doanh nghiệp · cream', spec: { layout: 'corp', product: 'flask500', finish: 'cream', method: 'uv', palette: 'retro', font: 'montserrat' } },
+  { id: 'm60-anniv-wine-11', name: 'Kỷ niệm · wine', spec: { layout: 'anniv', product: 'sport750', finish: 'wine', method: 'uv', palette: 'redgold', font: 'playfair' } },
+  { id: 'm76-tile-ink-1', name: 'Ly gạch bông tông mực đen + đỏ', spec: { layout: 'tile', product: 'flask500', finish: 'white', method: 'uv', palette: 'ink', font: 'playfair' } },
+  { id: 'm76-event-tile-2', name: 'Ly sự kiện tông gạch bông', spec: { layout: 'event', product: 'flask500', finish: 'white', method: 'uv', palette: 'tile', font: 'oswald' } },
+  { id: 'm76-retro-tile-3', name: 'Ly retro 70s tông gạch bông', spec: { layout: 'retro', product: 'sport750', finish: 'white', method: 'uv', palette: 'tile', font: 'bungee' } },
+  { id: 'm76-gym-ink-4', name: 'Ly phòng gym tông mực đen + đỏ', spec: { layout: 'gym', product: 'flask500', finish: 'navy', method: 'laser', palette: 'ink', font: 'oswald' } },
+  { id: 'm76-anniv-candy-5', name: 'Ly kỷ niệm tông kẹo hồng', spec: { layout: 'anniv', product: 'tumbler900', finish: 'black', method: 'uv', palette: 'candy', font: 'playfair' } },
+  { id: 'm76-cute-retro-6', name: 'Ly dễ thương tông retro', spec: { layout: 'cute', product: 'sport750', finish: 'white', method: 'uv', palette: 'retro', font: 'baloo' } },
+  { id: 'm76-minimal-tile-7', name: 'Ly tối giản tông gạch bông', spec: { layout: 'minimal', product: 'tumbler900', finish: 'cream', method: 'uv', palette: 'tile', font: 'montserrat' } },
+  { id: 'm76-tet-neon-8', name: 'Ly quà Tết tông trắng + xanh neon', spec: { layout: 'tet', product: 'tumbler900', finish: 'black', method: 'uv', palette: 'neon', font: 'playfair' } },
+  { id: 'm76-vip-candy-9', name: 'Ly cảm ơn nhân viên tông kẹo hồng', spec: { layout: 'vip', product: 'tumbler900', finish: 'navy', method: 'laser', palette: 'candy', font: 'montserrat' } },
+  { id: 'm76-team-gold-10', name: 'Ly team building tông vàng kim', spec: { layout: 'team', product: 'sport750', finish: 'navy', method: 'uv', palette: 'gold', font: 'oswald' } },
+  { id: 'm76-brush-tile-11', name: 'Ly thư pháp tông gạch bông', spec: { layout: 'brush', product: 'flask500', finish: 'cream', method: 'uv', palette: 'tile', font: 'brush' } },
+  { id: 'm76-cafe-white-12', name: 'Ly quán cà phê tông trắng + vàng', spec: { layout: 'cafe', product: 'sport750', finish: 'moss', method: 'laser', palette: 'white', font: 'playfair' } },
+  { id: 'm76-corp-candy-13', name: 'Ly doanh nghiệp tông kẹo hồng', spec: { layout: 'corp', product: 'flask500', finish: 'navy', method: 'uv', palette: 'candy', font: 'bvp' } },
+  { id: 'm76-tile-neon-14', name: 'Ly gạch bông tông trắng + xanh neon', spec: { layout: 'tile', product: 'tumbler900', finish: 'moss', method: 'uv', palette: 'neon', font: 'playfair' } },
+  { id: 'm76-event-retro-15', name: 'Ly sự kiện tông retro', spec: { layout: 'event', product: 'flask500', finish: 'white', method: 'uv', palette: 'retro', font: 'oswald' } },
+  { id: 'm76-retro-redgold-16', name: 'Ly retro 70s tông đỏ + vàng tết', spec: { layout: 'retro', product: 'sport750', finish: 'navy', method: 'uv', palette: 'redgold', font: 'bungee' } },
+  { id: 'm108-tile-redgold-1', name: 'Gạch bông · Đỏ + vàng Tết', spec: { layout: 'tile', product: 'flask500', finish: 'black', method: 'uv', palette: 'redgold', font: 'playfair' } },
+  { id: 'm108-anniv-white-2', name: 'Kỷ niệm · Trắng + vàng', spec: { layout: 'anniv', product: 'tumbler900', finish: 'black', method: 'uv', palette: 'white', font: 'playfair' } },
+  { id: 'm108-team-tile-3', name: 'Team building · Gạch bông', spec: { layout: 'team', product: 'sport750', finish: 'white', method: 'uv', palette: 'tile', font: 'oswald' } },
+  { id: 'm108-cafe-redgold-4', name: 'Quán cà phê · Đỏ + vàng Tết', spec: { layout: 'cafe', product: 'tumbler900', finish: 'black', method: 'laser', palette: 'redgold', font: 'bvp' } },
+  { id: 'm108-vip-ink-5', name: 'Cảm ơn nhân viên · Mực đen + đỏ', spec: { layout: 'vip', product: 'tumbler900', finish: 'steel', method: 'laser', palette: 'ink', font: 'montserrat' } },
+  { id: 'm108-tet-ocean-6', name: 'Ly quà Tết · Xanh biển + cam', spec: { layout: 'tet', product: 'tumbler900', finish: 'white', method: 'uv', palette: 'ocean', font: 'playfair' } },
+  { id: 'm108-brush-coffee-7', name: 'Thư pháp · Nâu cà phê', spec: { layout: 'brush', product: 'tumbler600', finish: 'black', method: 'laser', palette: 'coffee', font: 'brush' } },
+  { id: 'm108-cute-coffee-8', name: 'Dễ thương · Nâu cà phê', spec: { layout: 'cute', product: 'tumbler600', finish: 'cream', method: 'uv', palette: 'coffee', font: 'baloo' } },
+  { id: 'm108-corp-tile-9', name: 'Doanh nghiệp · Gạch bông', spec: { layout: 'corp', product: 'flask500', finish: 'steel', method: 'laser', palette: 'tile', font: 'playfair' } },
+  { id: 'm108-gym-coffee-10', name: 'Gym · Nâu cà phê', spec: { layout: 'gym', product: 'sport750', finish: 'steel', method: 'uv', palette: 'coffee', font: 'oswald' } },
+  { id: 'm108-minimal-inkred-11', name: 'Tên riêng · Mực tàu + son', spec: { layout: 'minimal', product: 'tumbler600', finish: 'cream', method: 'uv', palette: 'inkred', font: 'playfair' } },
+  { id: 'm108-retro-ocean-12', name: 'Retro 70s · Xanh biển + cam', spec: { layout: 'retro', product: 'sport750', finish: 'moss', method: 'uv', palette: 'ocean', font: 'bungee' } },
+  { id: 'm108-event-inkred-13', name: 'Sự kiện · Mực tàu + son', spec: { layout: 'event', product: 'tumbler600', finish: 'black', method: 'laser', palette: 'inkred', font: 'bvp' } },
+  { id: 'm108-tile-candy-14', name: 'Ly gạch bông · Kẹo hồng', spec: { layout: 'tile', product: 'flask500', finish: 'white', method: 'uv', palette: 'candy', font: 'playfair' } },
+  { id: 'm108-anniv-retro-15', name: 'Kỷ niệm · Retro', spec: { layout: 'anniv', product: 'flask500', finish: 'steel', method: 'laser', palette: 'retro', font: 'oswald' } },
+  { id: 'm108-team-coffee-16', name: 'Ly team building · Nâu cà phê', spec: { layout: 'team', product: 'sport750', finish: 'white', method: 'uv', palette: 'coffee', font: 'oswald' } },
+  { id: 'm92-anniv-tile-1', name: 'Kỷ niệm · Gạch bông', spec: { layout: 'anniv', product: 'sport750', finish: 'wine', method: 'uv', palette: 'tile', font: 'playfair' } },
+  { id: 'm92-tile-retro-2', name: 'Gạch bông · Retro', spec: { layout: 'tile', product: 'flask500', finish: 'white', method: 'uv', palette: 'retro', font: 'playfair' } },
+  { id: 'm92-corp-inkred-3', name: 'Quà doanh nghiệp · Mực tàu + son', spec: { layout: 'corp', product: 'flask500', finish: 'black', method: 'laser', palette: 'inkred', font: 'montserrat' } },
+  { id: 'm92-cute-tile-4', name: 'Dễ thương · Gạch bông', spec: { layout: 'cute', product: 'sport750', finish: 'white', method: 'uv', palette: 'tile', font: 'baloo' } },
+  { id: 'm92-brush-candy-5', name: 'Thư pháp · Kẹo hồng', spec: { layout: 'brush', product: 'tumbler900', finish: 'wine', method: 'uv', palette: 'candy', font: 'brush' } },
+  { id: 'm92-team-inkred-6', name: 'Team building · Mực tàu + son', spec: { layout: 'team', product: 'sport750', finish: 'navy', method: 'uv', palette: 'inkred', font: 'oswald' } },
+  { id: 'm92-event-coffee-7', name: 'Sự kiện · Nâu cà phê', spec: { layout: 'event', product: 'flask500', finish: 'white', method: 'uv', palette: 'coffee', font: 'oswald' } },
+  { id: 'm92-vip-redgold-8', name: 'Cảm ơn nhân viên · Đỏ + vàng Tết', spec: { layout: 'vip', product: 'tumbler900', finish: 'navy', method: 'laser', palette: 'redgold', font: 'montserrat' } },
+  { id: 'm92-minimal-neon-9', name: 'Tối giản · Trắng + xanh neon', spec: { layout: 'minimal', product: 'sport750', finish: 'black', method: 'uv', palette: 'neon', font: 'montserrat' } },
+  { id: 'm92-gym-tile-10', name: 'Gym · Gạch bông', spec: { layout: 'gym', product: 'sport750', finish: 'white', method: 'uv', palette: 'tile', font: 'oswald' } },
+  { id: 'm92-retro-neon-11', name: 'Retro 70s · Trắng + xanh neon', spec: { layout: 'retro', product: 'tumbler600', finish: 'navy', method: 'uv', palette: 'neon', font: 'bungee' } },
+  { id: 'm92-tet-inkred-12', name: 'Quà Tết · Mực tàu + son', spec: { layout: 'tet', product: 'flask500', finish: 'wine', method: 'uv', palette: 'inkred', font: 'playfair' } },
+  { id: 'm92-cafe-neon-13', name: 'Quán cà phê · Trắng + xanh neon', spec: { layout: 'cafe', product: 'tumbler900', finish: 'black', method: 'laser', palette: 'neon', font: 'bvp' } },
+  { id: 'm92-anniv-neon-14', name: 'Kỷ niệm 10 năm · Trắng + xanh neon', spec: { layout: 'anniv', product: 'flask500', finish: 'black', method: 'uv', palette: 'neon', font: 'montserrat' } },
+  { id: 'm92-tile-ocean-15', name: 'Gạch bông · Xanh biển + cam', spec: { layout: 'tile', product: 'tumbler900', finish: 'white', method: 'uv', palette: 'ocean', font: 'playfair' } },
+  { id: 'm92-corp-neon-16', name: 'Doanh nghiệp · Trắng + xanh neon', spec: { layout: 'corp', product: 'flask500', finish: 'navy', method: 'uv', palette: 'neon', font: 'bvp' } },
+  { id: 'm124-vip-redgold-8-neon-1', name: 'Cảm ơn nhân viên · Trắng + xanh neon', spec: { layout: 'vip', product: 'tumbler900', finish: 'navy', method: 'laser', palette: 'neon', font: 'montserrat' } },
+  { id: 'm124-retro-redgold-16-coffee-3', name: 'Ly retro 70s tông vàng kim', spec: { layout: 'retro', product: 'sport750', finish: 'navy', method: 'uv', palette: 'gold', font: 'bungee' } },
+  { id: 'm124-corp-candy-13-white-5', name: 'Ly doanh nghiệp tông trắng', spec: { layout: 'corp', product: 'flask500', finish: 'navy', method: 'uv', palette: 'white', font: 'bvp' } },
+  { id: 'm124-brush-coffee-7-retro-6', name: 'Thư pháp · Đỏ + vàng Tết', spec: { layout: 'brush', product: 'tumbler600', finish: 'black', method: 'laser', palette: 'redgold', font: 'brush' } },
+  { id: 'm124-cafe-redgold-4-inkred-7', name: 'Quán cà phê · Trắng + vàng', spec: { layout: 'cafe', product: 'tumbler900', finish: 'black', method: 'laser', palette: 'white', font: 'bvp' } },
+  { id: 'm124-tile-ocean-15-tile-8', name: 'Gạch bông · lam', spec: { layout: 'tile', product: 'tumbler900', finish: 'white', method: 'uv', palette: 'tile', font: 'playfair' } },
+  { id: 'm124-retro-neon-11-ink-9', name: 'Retro 70s · Trắng + vàng', spec: { layout: 'retro', product: 'tumbler600', finish: 'navy', method: 'uv', palette: 'white', font: 'bungee' } },
+  { id: 'm124-anniv-neon-14-tile-10', name: 'Kỷ niệm 10 năm · Trắng + vàng', spec: { layout: 'anniv', product: 'flask500', finish: 'black', method: 'uv', palette: 'white', font: 'montserrat' } },
+  { id: 'm124-minimal-neon-9-inkred-12', name: 'Tối giản · Trắng + vàng', spec: { layout: 'minimal', product: 'sport750', finish: 'black', method: 'uv', palette: 'white', font: 'montserrat' } },
+  { id: 'm124-tile-redgold-1-candy-13', name: 'Gạch bông · Vàng kim', spec: { layout: 'tile', product: 'flask500', finish: 'black', method: 'uv', palette: 'gold', font: 'playfair' } },
+  { id: 'm124-anniv-candy-5-tile-16', name: 'Ly kỷ niệm tông đỏ + vàng Tết', spec: { layout: 'anniv', product: 'tumbler900', finish: 'black', method: 'uv', palette: 'redgold', font: 'playfair' } },
+  { id: 'm140-anniv-neon-14-tile-10-redgold-2', name: 'Kỷ niệm 10 năm · Đỏ + vàng Tết', spec: { layout: 'anniv', product: 'flask500', finish: 'black', method: 'uv', palette: 'redgold', font: 'montserrat' } },
+  { id: 'm140-gym-ink-4-retro-14-candy-3', name: 'Ly phòng gym tông đỏ + vàng Tết', spec: { layout: 'gym', product: 'flask500', finish: 'navy', method: 'laser', palette: 'redgold', font: 'oswald' } },
+  { id: 'm140-cafe-redgold-4-inkred-7-retro-5', name: 'Quán cà phê · Vàng kim', spec: { layout: 'cafe', product: 'tumbler900', finish: 'black', method: 'laser', palette: 'gold', font: 'bvp' } },
+  { id: 'm140-brush-coffee-7-retro-6-white-9', name: 'Thư pháp · Trắng', spec: { layout: 'brush', product: 'tumbler600', finish: 'black', method: 'laser', palette: 'white', font: 'brush' } },
+  { id: 'm140-retro-neon-11-gold-10', name: 'Retro 70s · Vàng kim', spec: { layout: 'retro', product: 'tumbler600', finish: 'navy', method: 'uv', palette: 'gold', font: 'bungee' } },
+  { id: 'm140-retro-neon-11-candy-14', name: 'Retro 70s · Đỏ + vàng Tết', spec: { layout: 'retro', product: 'tumbler600', finish: 'navy', method: 'uv', palette: 'redgold', font: 'bungee' } },
+  { id: 'm140-vip-white-inkred-1', name: 'Tri ân khách VIP · trắng mực tàu + son', spec: { layout: 'vip', product: 'tumbler600', finish: 'white', method: 'uv', palette: 'inkred', font: 'playfair' } },
+  { id: 'm140-cafe-navy-white-2', name: 'Quán cà phê · xanh navy trắng + vàng', spec: { layout: 'cafe', product: 'flask500', finish: 'navy', method: 'uv', palette: 'white', font: 'playfair' } },
+  { id: 'm140-retro-grey-white-3', name: 'Retro 70s · xám đá khắc', spec: { layout: 'retro', product: 'tumbler600', finish: 'grey', method: 'laser', palette: 'white', font: 'bungee' } },
+  { id: 'm140-tile-wine-gold-4', name: 'Gạch bông · đỏ đô vàng kim', spec: { layout: 'tile', product: 'flask500', finish: 'wine', method: 'uv', palette: 'gold', font: 'playfair' } },
+  { id: 'm140-cute-pink-ocean-5', name: 'Dễ thương · hồng phấn xanh biển + cam', spec: { layout: 'cute', product: 'flask500', finish: 'pink', method: 'uv', palette: 'ocean', font: 'baloo' } },
+  { id: 'm140-cafe-pink-ink-6', name: 'Quán cà phê · hồng phấn mực đen + đỏ', spec: { layout: 'cafe', product: 'flask500', finish: 'pink', method: 'uv', palette: 'ink', font: 'playfair' } },
+  { id: 'm140-corp-grey-white-7', name: 'Quà doanh nghiệp · xám đá trắng + vàng', spec: { layout: 'corp', product: 'tumbler900', finish: 'grey', method: 'uv', palette: 'white', font: 'montserrat' } },
+  { id: 'm140-corp-grey-neon-8', name: 'Quà doanh nghiệp · xám đá trắng + xanh neon', spec: { layout: 'corp', product: 'tumbler600', finish: 'grey', method: 'uv', palette: 'neon', font: 'montserrat' } },
+  { id: 'm140-anniv-white-coffee-9', name: 'Kỷ niệm thành lập · trắng nâu cà phê', spec: { layout: 'anniv', product: 'flask500', finish: 'white', method: 'uv', palette: 'coffee', font: 'playfair' } },
+  { id: 'm140-event-cream-tile-10', name: 'Hội nghị · kem gạch bông lam', spec: { layout: 'event', product: 'tumbler600', finish: 'cream', method: 'uv', palette: 'tile', font: 'bvp' } },
+  { id: 'm140-anniv-cream-inkred-11', name: 'Kỷ niệm thành lập · kem mực tàu + son', spec: { layout: 'anniv', product: 'tumbler600', finish: 'cream', method: 'uv', palette: 'inkred', font: 'playfair' } },
+  { id: 'm140-anniv-pink-coffee-12', name: 'Kỷ niệm thành lập · hồng phấn nâu cà phê', spec: { layout: 'anniv', product: 'tumbler600', finish: 'pink', method: 'uv', palette: 'coffee', font: 'montserrat' } },
+  { id: 'm140-cafe-moss-white-13', name: 'Quán cà phê · xanh rêu khắc', spec: { layout: 'cafe', product: 'tumbler600', finish: 'moss', method: 'laser', palette: 'white', font: 'playfair' } },
+  { id: 'm140-vip-black-white-14', name: 'Tri ân khách VIP · đen nhám khắc', spec: { layout: 'vip', product: 'flask500', finish: 'black', method: 'laser', palette: 'white', font: 'playfair' } },
+  { id: 'm140-brush-grey-white-15', name: 'Thư pháp · xám đá trắng + vàng', spec: { layout: 'brush', product: 'tumbler600', finish: 'grey', method: 'uv', palette: 'white', font: 'brush' } },
+  { id: 'm140-retro-black-gold-16', name: 'Retro 70s · đen nhám vàng kim', spec: { layout: 'retro', product: 'flask500', finish: 'black', method: 'uv', palette: 'gold', font: 'bungee' } },
+  { id: 'm156-brush-navy-gold-1', name: 'Thư pháp · xanh navy vàng kim', spec: { layout: 'brush', product: 'tumbler600', finish: 'navy', method: 'uv', palette: 'gold', font: 'brush' } },
+  { id: 'm156-cafe-black-redgold-2', name: 'Quán cà phê · đen nhám đỏ + vàng tết', spec: { layout: 'cafe', product: 'tumbler600', finish: 'black', method: 'uv', palette: 'redgold', font: 'playfair' } },
+  { id: 'm156-gym-grey-white-3', name: 'Gym · xám đá trắng + vàng', spec: { layout: 'gym', product: 'flask500', finish: 'grey', method: 'uv', palette: 'white', font: 'oswald' } },
+  { id: 'm156-cafe-white-inkred-4', name: 'Quán cà phê · trắng mực tàu + son', spec: { layout: 'cafe', product: 'sport750', finish: 'white', method: 'uv', palette: 'inkred', font: 'playfair' } },
+  { id: 'm156-corp-moss-neon-5', name: 'Quà doanh nghiệp · xanh rêu trắng + xanh neon', spec: { layout: 'corp', product: 'sport750', finish: 'moss', method: 'uv', palette: 'neon', font: 'playfair' } },
+  { id: 'm156-gym-grey-neon-6', name: 'Gym · xám đá trắng + xanh neon', spec: { layout: 'gym', product: 'sport750', finish: 'grey', method: 'uv', palette: 'neon', font: 'oswald' } },
+  { id: 'm156-corp-white-inkred-7', name: 'Quà doanh nghiệp · trắng mực tàu + son', spec: { layout: 'corp', product: 'sport750', finish: 'white', method: 'uv', palette: 'inkred', font: 'bvp' } },
+  { id: 'm156-gym-moss-redgold-8', name: 'Gym · xanh rêu đỏ + vàng tết', spec: { layout: 'gym', product: 'sport750', finish: 'moss', method: 'uv', palette: 'redgold', font: 'oswald' } },
+  { id: 'm156-anniv-moss-redgold-9', name: 'Kỷ niệm thành lập · xanh rêu đỏ + vàng tết', spec: { layout: 'anniv', product: 'sport750', finish: 'moss', method: 'uv', palette: 'redgold', font: 'playfair' } },
+  { id: 'm156-cute-cream-coffee-10', name: 'Dễ thương · kem nâu cà phê', spec: { layout: 'cute', product: 'sport750', finish: 'cream', method: 'uv', palette: 'coffee', font: 'baloo' } },
+  { id: 'm156-minimal-black-white-11', name: 'Tên riêng tối giản · đen nhám trắng + vàng', spec: { layout: 'minimal', product: 'tumbler600', finish: 'black', method: 'uv', palette: 'white', font: 'montserrat' } },
+  { id: 'm156-anniv-grey-white-12', name: 'Kỷ niệm thành lập · xám đá trắng + vàng', spec: { layout: 'anniv', product: 'sport750', finish: 'grey', method: 'uv', palette: 'white', font: 'playfair' } },
+  { id: 'm156-cute-wine-neon-13', name: 'Dễ thương · đỏ đô trắng + xanh neon', spec: { layout: 'cute', product: 'sport750', finish: 'wine', method: 'uv', palette: 'neon', font: 'baloo' } },
+  { id: 'm156-tile-moss-neon-14', name: 'Gạch bông · xanh rêu trắng + xanh neon', spec: { layout: 'tile', product: 'flask500', finish: 'moss', method: 'uv', palette: 'neon', font: 'playfair' } },
+  { id: 'm156-minimal-moss-neon-15', name: 'Tên riêng tối giản · xanh rêu trắng + xanh neon', spec: { layout: 'minimal', product: 'sport750', finish: 'moss', method: 'uv', palette: 'neon', font: 'playfair' } },
+  { id: 'm156-cute-white-inkred-16', name: 'Dễ thương · trắng mực tàu + son', spec: { layout: 'cute', product: 'sport750', finish: 'white', method: 'uv', palette: 'inkred', font: 'baloo' } },
+  { id: 'm172-anniv-white-ocean-1', name: 'Kỷ niệm thành lập · trắng xanh biển + cam', spec: { layout: 'anniv', product: 'sport750', finish: 'white', method: 'uv', palette: 'ocean', font: 'montserrat' } },
+  { id: 'm172-tile-black-white-2', name: 'Gạch bông · đen nhám khắc', spec: { layout: 'tile', product: 'sport750', finish: 'black', method: 'laser', palette: 'white', font: 'playfair' } },
+  { id: 'm172-tet-grey-white-3', name: 'Quà Tết · xám đá trắng + vàng', spec: { layout: 'tet', product: 'tumbler600', finish: 'grey', method: 'uv', palette: 'white', font: 'playfair' } },
+  { id: 'm172-event-pink-coffee-4', name: 'Hội nghị · hồng phấn nâu cà phê', spec: { layout: 'event', product: 'flask500', finish: 'pink', method: 'uv', palette: 'coffee', font: 'oswald' } },
+  { id: 'm172-anniv-white-ink-5', name: 'Kỷ niệm thành lập · trắng mực đen + đỏ', spec: { layout: 'anniv', product: 'sport750', finish: 'white', method: 'uv', palette: 'ink', font: 'montserrat' } },
+  { id: 'm172-event-pink-ink-6', name: 'Hội nghị · hồng phấn mực đen + đỏ', spec: { layout: 'event', product: 'flask500', finish: 'pink', method: 'uv', palette: 'ink', font: 'oswald' } },
+  { id: 'm172-minimal-black-white-7', name: 'Tên riêng tối giản · đen nhám khắc', spec: { layout: 'minimal', product: 'flask500', finish: 'black', method: 'laser', palette: 'white', font: 'playfair' } },
+  { id: 'm172-minimal-wine-redgold-8', name: 'Tên riêng tối giản · đỏ đô đỏ + vàng tết', spec: { layout: 'minimal', product: 'sport750', finish: 'wine', method: 'uv', palette: 'redgold', font: 'playfair' } },
+  { id: 'm172-minimal-moss-white-9', name: 'Tên riêng tối giản · xanh rêu trắng + vàng', spec: { layout: 'minimal', product: 'flask500', finish: 'moss', method: 'uv', palette: 'white', font: 'montserrat' } },
+  { id: 'm172-cute-navy-white-10', name: 'Dễ thương · xanh navy khắc', spec: { layout: 'cute', product: 'sport750', finish: 'navy', method: 'laser', palette: 'white', font: 'baloo' } },
+  { id: 'm172-team-navy-white-11', name: 'Đội nhóm · xanh navy trắng + vàng', spec: { layout: 'team', product: 'tumbler900', finish: 'navy', method: 'uv', palette: 'white', font: 'oswald' } },
+  { id: 'm172-vip-navy-redgold-12', name: 'Tri ân khách VIP · xanh navy đỏ + vàng tết', spec: { layout: 'vip', product: 'tumbler900', finish: 'navy', method: 'uv', palette: 'redgold', font: 'montserrat' } },
+  { id: 'm172-brush-white-coffee-13', name: 'Thư pháp · trắng nâu cà phê', spec: { layout: 'brush', product: 'sport750', finish: 'white', method: 'uv', palette: 'coffee', font: 'brush' } },
+  { id: 'm172-gym-white-ink-14', name: 'Gym · trắng mực đen + đỏ', spec: { layout: 'gym', product: 'tumbler600', finish: 'white', method: 'uv', palette: 'ink', font: 'oswald' } },
+  { id: 'm172-team-cream-ink-15', name: 'Đội nhóm · kem mực đen + đỏ', spec: { layout: 'team', product: 'flask500', finish: 'cream', method: 'uv', palette: 'ink', font: 'oswald' } },
+  { id: 'm172-vip-moss-neon-16', name: 'Tri ân khách VIP · xanh rêu trắng + xanh neon', spec: { layout: 'vip', product: 'tumbler900', finish: 'moss', method: 'uv', palette: 'neon', font: 'playfair' } },
 ];
 
 // ---------- nội dung ----------
@@ -189,6 +352,10 @@ export const TB_FIELDS: Record<string, TBField[]> = {
   tet: [F.brand, F.wish, F.names, F.message],
   team: [F.team, F.brand, { ...F.names, label: 'Thành viên — mỗi dòng "Tên | số áo"', ph: 'Quốc Bảo | 07' }, F.message],
   cafe: [F.brand, F.tagline, F.names, F.message],
+  brush: [{ ...F.headline, ph: 'Tâm an' }, F.tagline, F.brand, F.names, F.message],
+  tile: [{ ...F.headline, ph: 'Sài Gòn xưa' }, F.tagline, F.brand, F.names, F.message],
+  retro: [{ ...F.headline, ph: 'Good vibes' }, F.tagline, F.brand, F.names, F.message],
+  cute: [{ ...F.headline, ph: 'Uống nước đi nè' }, F.tagline, F.brand, F.names, F.message],
 };
 const NAMES = 'Nguyễn Quốc Bảo\nTrần Thu Hà\nLê Gia Khánh';
 export const TB_SAMPLES: Record<string, TBData> = {
@@ -200,6 +367,10 @@ export const TB_SAMPLES: Record<string, TBData> = {
   minimal: { names: 'Trần Thu Hà\nNguyễn Quốc Bảo\nLê Gia Khánh', message: 'Mỗi ngày một ngụm yêu thương', brand: '' },
   tet: { brand: 'AN KHANG GROUP', wish: 'An khang thịnh vượng', names: NAMES, message: 'Kính chúc năm mới vạn sự như ý' },
   team: { team: 'AN KHANG FC', brand: 'Team Building 2027', names: 'Quốc Bảo | 07\nThu Hà | 10\nGia Khánh | 23', message: 'Cùng nhau chiến thắng' },
+  brush: { headline: 'Tâm an', tagline: 'vạn sự an', brand: 'TRÀ QUÁN AN NHIÊN', names: 'Trần Thu Hà\nNguyễn Quốc Bảo\nLê Gia Khánh', message: 'Chậm lại một chút, uống ngụm trà' },
+  tile: { headline: 'Sài Gòn xưa', tagline: 'gạch bông · cà phê · chuyện cũ', brand: 'CÀ PHÊ SÀI GÒN XƯA', names: NAMES, message: 'Ghé quán nhớ mang ly theo nhé' },
+  retro: { headline: 'Good vibes', tagline: 'Stay groovy', brand: 'GROOVY STORE', names: 'Thu Hà\nQuốc Bảo\nGia Khánh', message: 'Sống chậm · uống đủ · vui nhiều' },
+  cute: { headline: 'Uống nước đi nè', tagline: 'mỗi ngày 2 lít nha!', brand: 'MEO MEO SHOP', names: 'Thu Hà\nBảo Ngọc\nGia Khánh', message: 'Mỗi ngụm là một niềm vui' },
   cafe: { brand: 'AN KHANG COFFEE', tagline: 'Rang mộc · pha tay', names: 'Quốc Bảo\nThu Hà\nGia Khánh', message: 'Mang ly theo — giảm 5.000đ mỗi lần ghé' },
 };
 export const defaultTBData = (layout = 'corp'): TBData => ({ ...(TB_SAMPLES[layout] || TB_SAMPLES.corp) });
@@ -438,7 +609,7 @@ function sideArt(spec: TBSpec, side: TBSide, d: TBData, person: TBPerson, W: num
 
   if (side === 'back') {
     // mặt sau: tên người nhận (khắc riêng từng bình) + lời nhắn + thương hiệu nhỏ
-    const scriptName = L === 'vip' || L === 'minimal' || L === 'tet';
+    const scriptName = L === 'vip' || L === 'minimal' || L === 'tet' || L === 'brush';
     const items: Item[] = [];
     if (L === 'team') {
       if (person.num) items.push(T(person.num, { ...disp, max: 30, maxLines: 1, lh: 1.02, role: 'accent' }));
@@ -525,6 +696,56 @@ function sideArt(spec: TBSpec, side: TBSide, d: TBData, person: TBPerson, W: num
   } else if (L === 'team') {
     items = [logoItem(0.26), gap(4), T(d.team || '', { ...disp, max: 11, maxLines: 2, upper: true, lh: 1.08 }), gap(2), rule(0.5), gap(2),
       T(d.brand || '', { fam: BODY, weight: 800, max: 3.8, maxLines: 2, upper: true, ls: 0.16, role: 'accent' })];
+  } else if (L === 'brush') {
+    items = [{ k: 'g', h: H * 0.34, render: (y, h) => {
+      const R = Math.min(h * 0.42, box.w * 0.36), cy = y + h / 2, C = 2 * Math.PI * R, sz = R * 0.4, sx = cx + R * 0.62, sy = cy + R * 0.38;
+      const t = initials(d.brand || person.name), ts = Math.min(R * 0.9, (R * 1.35) / Math.max(0.1, tw(t, f.family, f.weight, 1)));
+      return <g>
+        <circle cx={cx} cy={cy} r={R} fill="none" stroke={ink('main')} strokeWidth={R * 0.14} strokeLinecap="round" strokeDasharray={`${(C * 0.84).toFixed(2)} ${C.toFixed(2)}`} strokeDashoffset={(C * 0.16).toFixed(2)} />
+        <text x={cx} y={cy + ts * 0.34} textAnchor="middle" fontFamily={`"${f.family}"`} fontWeight={f.weight} fontSize={ts} fill={ink('main')}>{t}</text>
+        <rect x={sx} y={sy} width={sz} height={sz} fill="none" stroke={ink('accent')} strokeWidth={sz * 0.12} />
+        <path d={`M${sx + sz * 0.26} ${sy + sz * 0.38}h${sz * 0.48}M${sx + sz * 0.5} ${sy + sz * 0.22}v${sz * 0.56}M${sx + sz * 0.26} ${sy + sz * 0.64}h${sz * 0.48}`} stroke={ink('accent')} strokeWidth={sz * 0.09} />
+      </g>;
+    } }, gap(3), T(d.headline || '', { ...disp, max: 11.5, maxLines: 2, lh: 1.05 }), gap(1),
+      T(d.tagline || '', { ...disp, max: 6, maxLines: 2, role: 'accent' }), gap(2),
+      { k: 'g', h: 3, render: (y, h) => { const w = box.w * 0.6, t2 = h * 0.5; return <path d={`M${cx - w / 2} ${y + h / 2} Q${cx} ${y + h / 2 - t2} ${cx + w / 2} ${y + h / 2 - t2 * 0.2} L${cx + w / 2 + 0.5} ${y + h / 2 + t2 * 0.3} Q${cx} ${y + h / 2 + t2 * 0.6} ${cx - w / 2} ${y + h / 2 + t2 * 0.5}Z`} fill={ink('main')} />; } },
+      gap(2), T(d.brand || '', { fam: BODY, weight: 800, max: 3.6, maxLines: 2, upper: true, ls: 0.18, role: 'sub' })];
+  } else if (L === 'tile') {
+    const tileRow = (key: string): Item => ({ k: 'g', h: box.w / 5, render: (y, h) => {
+      const n = 5, cs = Math.min(h, box.w / n), x0 = cx - (cs * n) / 2;
+      return <g key={key}>{Array.from({ length: n }, (_, i) => { const a = x0 + i * cs, mx = a + cs / 2, my = y + cs / 2; return <g key={i}>
+        <path d={`M${mx} ${y}L${a + cs} ${my}L${mx} ${y + cs}L${a} ${my}Z`} fill={ink('main')} />
+        <path d={`M${mx} ${my - cs * 0.22}L${mx + cs * 0.22} ${my}L${mx} ${my + cs * 0.22}L${mx - cs * 0.22} ${my}Z`} fill={ink('accent')} />
+        {i > 0 && <circle cx={a} cy={my} r={cs * 0.09} fill={ink('sub')} />}</g>; })}</g>;
+    } });
+    items = [tileRow('a'), gap(4), T(d.headline || '', { ...disp, max: 10, maxLines: 3, lh: 1.08 }), gap(1.5),
+      T(d.tagline || '', { fam: HAND, weight: 700, max: 5.4, maxLines: 2, role: 'accent' }), gap(4), tileRow('b'), gap(3),
+      T(d.brand || '', { ...disp, max: 4.4, maxLines: 2, upper: true, ls: 0.08 })];
+  } else if (L === 'retro') {
+    items = [{ k: 'g', h: H * 0.24, render: (y, h) => {
+      const R = Math.min(h * 0.95, box.w * 0.48), by = y + h * 0.97, sw = R * 0.16;
+      return <g>{(['main', 'sub', 'accent'] as Role[]).map((r, i) => { const rr = R - sw / 2 - i * sw * 1.15; return <path key={r} d={`M${cx - rr} ${by} A${rr} ${rr} 0 0 1 ${cx + rr} ${by}`} fill="none" stroke={ink(r)} strokeWidth={sw} />; })}
+        <circle cx={cx} cy={by} r={R * 0.2} fill={ink('sub')} /></g>;
+    } }, gap(4), T(d.headline || '', { ...disp, max: 11, maxLines: 3, upper: true, lh: 1.05 }), gap(1.5),
+      T(d.tagline || '', { fam: HAND, weight: 700, max: 6, maxLines: 2, role: 'accent' }), gap(3),
+      { k: 'g', h: 7, render: (y, h) => <g>{(['main', 'sub', 'accent'] as Role[]).map((r, i) => <rect key={r} x={box.x} y={y + i * h / 3} width={box.w} height={h / 3 * 0.7} fill={ink(r)} />)}</g> },
+      gap(3), T(d.brand || '', { ...disp, max: 4.4, maxLines: 2, upper: true, ls: 0.06 })];
+  } else if (L === 'cute') {
+    items = [{ k: 'g', h: H * 0.26, render: (y, h) => {
+      const e = Math.min(h * 0.4, box.w * 0.22), cy2 = y + h * 0.58, sw = Math.max(0.6, e * 0.08), M = ink('main'), A = ink('accent');
+      const star = (sx: number, sy: number, r: number) => `M${sx} ${sy - r} Q${sx + r * 0.18} ${sy - r * 0.18} ${sx + r} ${sy} Q${sx + r * 0.18} ${sy + r * 0.18} ${sx} ${sy + r} Q${sx - r * 0.18} ${sy + r * 0.18} ${sx - r} ${sy} Q${sx - r * 0.18} ${sy - r * 0.18} ${sx} ${sy - r}Z`;
+      return <g>
+        <path d={`M${cx - e * 0.92} ${cy2 - e * 0.2}L${cx - e * 0.78} ${cy2 - e * 1.05}L${cx - e * 0.28} ${cy2 - e * 0.72}M${cx + e * 0.92} ${cy2 - e * 0.2}L${cx + e * 0.78} ${cy2 - e * 1.05}L${cx + e * 0.28} ${cy2 - e * 0.72}`} fill="none" stroke={M} strokeWidth={sw} strokeLinejoin="round" />
+        <ellipse cx={cx} cy={cy2} rx={e} ry={e * 0.82} fill="none" stroke={M} strokeWidth={sw} />
+        <circle cx={cx - e * 0.36} cy={cy2 - e * 0.06} r={e * 0.1} fill={M} /><circle cx={cx + e * 0.36} cy={cy2 - e * 0.06} r={e * 0.1} fill={M} />
+        <path d={`M${cx - e * 0.18} ${cy2 + e * 0.2}q${e * 0.09} ${e * 0.13} ${e * 0.18} 0q${e * 0.09} ${e * 0.13} ${e * 0.18} 0`} stroke={M} strokeWidth={sw * 0.7} fill="none" strokeLinecap="round" />
+        <ellipse cx={cx - e * 0.58} cy={cy2 + e * 0.26} rx={e * 0.15} ry={e * 0.1} fill={A} /><ellipse cx={cx + e * 0.58} cy={cy2 + e * 0.26} rx={e * 0.15} ry={e * 0.1} fill={A} />
+        <path d={star(cx - e * 1.5, cy2 - e * 0.6, e * 0.28)} fill={A} /><path d={star(cx + e * 1.5, cy2 - e * 0.2, e * 0.22)} fill={A} /><path d={star(cx - e * 1.3, cy2 + e * 0.6, e * 0.15)} fill={A} />
+      </g>;
+    } }, gap(3), T(d.headline || '', { ...disp, max: 10, maxLines: 3, lh: 1.08 }), gap(1.5),
+      T(d.tagline || '', { ...disp, max: 5.4, maxLines: 2, role: 'accent' }), gap(3),
+      { k: 'g', h: 3, render: (y, h) => <g>{Array.from({ length: 7 }, (_, i) => <circle key={i} cx={cx + (i - 3) * box.w * 0.12} cy={y + h / 2 + (i % 2 ? h * 0.3 : -h * 0.3)} r={0.7} fill={ink('accent')} />)}</g> },
+      gap(3), T(d.brand || '', { fam: BODY, weight: 800, max: 3.6, maxLines: 2, upper: true, ls: 0.16 })];
   } else { // cafe
     items = [{ k: 'g', h: H * 0.2, render: (y, h) => <CoffeeCup cx={cx} cy={y + h * 0.48} s={h / 28} ink={ink('accent')} /> }, gap(3),
       T(d.brand || '', { ...disp, max: 8.5, maxLines: 3, upper: true, ls: 0.03 }), gap(2), rule(0.42), gap(2),

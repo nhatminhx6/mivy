@@ -31,7 +31,7 @@ async function seam(page: Page) {
 }
 
 test('Giấy gói quà: mọi mẫu liền mạch, đúng số màu, tải file, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(1786176);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

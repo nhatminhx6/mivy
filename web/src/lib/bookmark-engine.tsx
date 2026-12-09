@@ -92,12 +92,14 @@ export const BM_FONTS: BMFont[] = [
   { id: 'prata', name: 'Prata', family: 'Prata', weight: 400 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'dancing', name: 'Dancing Script', family: 'Dancing Script', weight: 700 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'baloo', name: 'Baloo tròn', family: 'Baloo 2', weight: 800 },
 ];
 export const bmFont = (id: string) => BM_FONTS.find((f) => f.id === id) || BM_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
 const QUOTE = 'Cormorant Garamond';
-export const BM_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Prata&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');`;
+export const BM_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Prata&family=Dancing+Script:wght@700&family=Great+Vibes&family=Mansalva&family=Baloo+2:wght@800&display=swap');`;
 
 export function useBMFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -132,6 +134,16 @@ export const BM_PALETTES: BMPalette[] = [
   { id: 'sky', name: 'Xanh trời', bg: '#E3F0FA', ink: '#1E3A5F', sub: '#4C6A8A', accent: '#E2763A', panel: '#C7DFF2' },
   { id: 'white', name: 'Trắng tối giản', bg: '#FFFFFF', ink: '#1C1C1C', sub: '#6B6B6B', accent: '#9C7A3C', panel: '#F1EEE8' },
   { id: 'forest', name: 'Xanh rừng', bg: '#20382C', ink: '#F1EBDD', sub: '#B7C4B4', accent: '#D9B46A', panel: '#2C4A3B' },
+  { id: 'lavender', name: 'Tím oải hương', bg: '#ECE6F4', ink: '#3A2E55', sub: '#6E6488', accent: '#8B6CB8', panel: '#DCD2EC' },
+  { id: 'inkpaper', name: 'Mực tàu giấy dó', bg: '#F3EBDA', ink: '#1E1A17', sub: '#6B5E50', accent: '#A8262B', panel: '#E6D9BE' },
+  { id: 'indigo', name: 'Chàm giấy dó', bg: '#EEE6D3', ink: '#1B2740', sub: '#5E6375', accent: '#A8262B', panel: '#DDD0B3' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F7EFDF', ink: '#16324F', sub: '#5C6B7A', accent: '#1F4E79', panel: '#D9A441' },
+  { id: 'tilered', name: 'Gạch bông đỏ', bg: '#F7EEDC', ink: '#3A1712', sub: '#7A5A50', accent: '#A8322B', panel: '#1F6F6A' },
+  { id: 'retro', name: 'Retro 70s cam', bg: '#FFF1D6', ink: '#3A1F14', sub: '#7A5A44', accent: '#E8603C', panel: '#2E8C83' },
+  { id: 'retroteal', name: 'Retro 70s ngọc', bg: '#F6EAD0', ink: '#1E3532', sub: '#5B6B66', accent: '#2E7D75', panel: '#C8452F' },
+  { id: 'pastel', name: 'Kẹo hồng', bg: '#FFE6EE', ink: '#4A2338', sub: '#8A6176', accent: '#FF6F91', panel: '#FFF6F9' },
+  { id: 'cutemint', name: 'Kẹo bạc hà', bg: '#E0F5EC', ink: '#173D33', sub: '#5A7A70', accent: '#2BAE88', panel: '#F4FCF8' },
+  { id: 'terra', name: 'Đất nung', bg: '#F4E4D6', ink: '#4A2618', sub: '#7E5A48', accent: '#B5562F', panel: '#E8CDB8' },
 ];
 export const bmPalette = (id: string) => BM_PALETTES.find((p) => p.id === id) || BM_PALETTES[0];
 
@@ -144,6 +156,19 @@ export const BM_LAYOUTS: { id: string; name: string }[] = [
   { id: 'tet', name: 'Tết' },
   { id: 'botanical', name: 'Lá cây tối giản' },
   { id: 'literary', name: 'Thơ văn Việt' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+// bố cục phong cách: nội dung như 'quote' (câu trích), chỉ khác hoạ tiết + font
+export const BM_STYLED = ['brush', 'tile', 'retro', 'cute'];
+export const BM_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'classic', name: 'Cổ điển · thanh lịch', layouts: ['quote', 'book', 'school', 'wedding', 'tet', 'botanical', 'literary'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro 70s', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export interface BMTemplate { id: string; name: string; spec: Omit<BMSpec, 'size' | 'hole' | 'tassel'> & { tassel: string }; sample?: Record<string, string> }
 const T = (id: string, name: string, layout: string, palette: string, font: string, top: BMTop, material: BMMaterial, tassel: string, sample?: Record<string, string>): BMTemplate =>
@@ -174,6 +199,73 @@ export const BM_TEMPLATES: BMTemplate[] = [
   T('la-hong', 'Lá cây · hồng phấn', 'botanical', 'blush', 'prata', 'arch', 'matte', 'pink'),
   T('la-trang', 'Lá cây · trắng tối giản', 'botanical', 'white', 'montserrat', 'round', 'matte', 'green'),
   T('van-hoc-navy', 'Thơ văn · navy', 'literary', 'navy', 'playfair', 'tail', 'foil', 'gold', { quote: 'Trăm năm trong cõi người ta,\nChữ tài chữ mệnh khéo là ghét nhau.', author: 'Nguyễn Du', work: 'Truyện Kiều' }),
+  T('sach-tim', 'Nhà sách · oải hương', 'quote', 'lavender', 'cormorant', 'arch', 'matte', 'pink', { brand: 'TIỆM SÁCH MÂY', quote: 'Sách mở ra,\nthế giới mở ra.', author: 'Tiệm sách Mây' }),
+  T('cafe-sach-dat', 'Cà phê sách · đất nung', 'quote', 'terra', 'playfair', 'round', 'matte', 'cream', { brand: 'GIA KHÁNH COFFEE & BOOKS', quote: 'Một tách cà phê,\nmột trang sách hay.', author: 'Gia Khánh' }),
+  T('ra-mat-tim', 'Ra mắt sách · oải hương', 'book', 'lavender', 'cormorant', 'arch', 'matte', 'pink', { title: 'Những Mùa Hoa Tím', subtitle: 'Tập thơ', author: 'Thu Hà' }),
+  T('ra-mat-dat', 'Ra mắt sách · đất nung', 'book', 'terra', 'playfair', 'tail', 'matte', 'red', { title: 'Đất Và Người', subtitle: 'Bút ký', author: 'Quốc Bảo' }),
+  T('thu-vien-dat', 'Thư viện · đất nung', 'school', 'terra', 'prata', 'arch', 'matte', 'cream', { brand: 'THƯ VIỆN AN KHANG', quote: 'Học, học nữa, học mãi.' }),
+  T('hoc-sinh-tim', 'Học sinh · oải hương', 'school', 'lavender', 'montserrat', 'round', 'matte', 'navy', { brand: 'LỚP 3B · TRƯỜNG TIỂU HỌC BÌNH MINH', quote: 'Không thầy đố mày làm nên.' }),
+  T('cuoi-tim', 'Quà cưới · oải hương', 'wedding', 'lavender', 'dancing', 'arch', 'matte', 'cream'),
+  T('cuoi-dat', 'Quà cưới · đất nung', 'wedding', 'terra', 'cormorant', 'round', 'foil', 'gold'),
+  T('tet-rung', 'Tết · xanh rừng ép kim', 'tet', 'forest', 'prata', 'arch', 'foil', 'gold'),
+  T('la-dat', 'Lá cây · đất nung', 'botanical', 'terra', 'cormorant', 'arch', 'matte', 'cream'),
+  T('van-hoc-tim', 'Thơ văn · oải hương', 'literary', 'lavender', 'prata', 'tail', 'matte', 'pink'),
+  T('thu-phap-muc', 'Thư pháp · mực tàu', 'brush', 'inkpaper', 'brush', 'round', 'matte', 'red', { brand: 'TIỆM SÁCH GIẤY DÓ', quote: 'Chữ tâm kia mới\nbằng ba chữ tài.', author: 'Nguyễn Du' }),
+  T('thu-phap-cham', 'Thư pháp · chàm', 'brush', 'indigo', 'brush', 'tail', 'matte', 'red', { brand: 'THƯ QUÁN AN NHIÊN', quote: 'Tĩnh tâm\nđọc một trang sách.', author: 'An Nhiên' }),
+  T('gach-bong-lam', 'Gạch bông · lam', 'tile', 'tile', 'prata', 'arch', 'matte', 'navy', { brand: 'NHÀ SÁCH PHỐ CŨ', quote: 'Hà Nội băm sáu phố phường,\nHàng Gạo, Hàng Đường, Hàng Muối trắng tinh.', author: 'Ca dao' }),
+  T('gach-bong-do', 'Gạch bông · đỏ', 'tile', 'tilered', 'playfair', 'round', 'matte', 'red', { brand: 'CÀ PHÊ SÁCH XƯA', quote: 'Uống nước nhớ nguồn.', author: 'Tục ngữ Việt Nam' }),
+  T('retro-cam', 'Retro 70s · cam', 'retro', 'retro', 'montserrat', 'round', 'matte', 'cream', { brand: 'GROOVY BOOK CLUB', quote: 'Đọc nhiều,\nsống vui!', author: 'Groovy Book Club' }),
+  T('retro-ngoc', 'Retro 70s · ngọc', 'retro', 'retroteal', 'montserrat', 'tail', 'matte', 'cream', { brand: 'TIỆM SÁCH CẦU VỒNG', quote: 'Sau cơn mưa\ntrời lại sáng.', author: 'Tục ngữ Việt Nam' }),
+  T('de-thuong-hong', 'Dễ thương · kẹo hồng', 'cute', 'pastel', 'baloo', 'arch', 'matte', 'pink', { brand: 'TIỆM SÁCH MÈO MƯỚP', quote: 'Mỗi ngày\nmột trang sách nhỏ!', author: 'Mèo Mướp' }),
+  T('de-thuong-bac-ha', 'Dễ thương · bạc hà', 'cute', 'cutemint', 'baloo', 'round', 'matte', 'green', { brand: 'LỚP 2A · TRƯỜNG TIỂU HỌC AN KHANG', quote: 'Học vui,\nchơi khoẻ!', author: 'Lớp 2A' }),
+  T('thu-phap-kem', 'Thư pháp · giấy kem', 'brush', 'cream', 'brush', 'tail', 'matte', 'red', { brand: 'THƯ QUÁN AN NHIÊN', quote: 'Tâm an\nvạn sự an.', author: 'An Nhiên' }),
+  T('gach-bong-navy', 'Gạch bông · navy', 'tile', 'navy', 'playfair', 'arch', 'matte', 'gold', { brand: 'NHÀ SÁCH PHỐ CŨ', quote: 'Sách là\nngười bạn hiền.', author: 'Nhà Sách Phố Cũ' }),
+  T('retro-dat-nung', 'Retro 70s · đất nung', 'retro', 'terra', 'montserrat', 'arch', 'matte', 'cream', { brand: 'HIÊN SÁCH CHIỀU', quote: 'Chậm lại\nđọc một trang.', author: 'Hiên Sách Chiều' }),
+  T('de-thuong-troi', 'Dễ thương · xanh trời', 'cute', 'sky', 'baloo', 'tail', 'matte', 'navy', { brand: 'THƯ VIỆN BÉ NA', quote: 'Đọc sách\nlà đi xa!', author: 'Thư viện Bé Na' }),
+  T('m76-literary-inkpaper', 'Kẹp sách văn chương giấy mực', 'literary', 'inkpaper', 'cormorant', 'round', 'foil', 'gold'),
+  T('m76-botanical-forest', 'Kẹp sách lá cỏ xanh rừng', 'botanical', 'forest', 'cormorant', 'round', 'foil', 'cream'),
+  T('m76-quote-indigo', 'Kẹp sách trích dẫn chàm', 'quote', 'indigo', 'playfair', 'tail', 'foil', 'gold'),
+  T('m92-quote-forest', 'Kẹp sách trích dẫn xanh rừng', 'quote', 'forest', 'prata', 'round', 'foil', 'gold'),
+  T('m92-quote-white', 'Kẹp sách trích dẫn trắng', 'quote', 'white', 'montserrat', 'tail', 'matte', 'navy'),
+  T('m92-book-sage', 'Kẹp sách ra mắt sách xô thơm', 'book', 'sage', 'cormorant', 'tail', 'matte', 'green'),
+  T('m92-book-blush', 'Kẹp sách ra mắt sách hồng phấn', 'book', 'blush', 'playfair', 'arch', 'matte', 'pink'),
+  T('m92-school-forest', 'Kẹp sách thư viện xanh rừng', 'school', 'forest', 'montserrat', 'tail', 'matte', 'cream'),
+  T('m92-school-white', 'Kẹp sách thư viện trắng', 'school', 'white', 'prata', 'arch', 'matte', 'navy'),
+  T('m92-wedding-cream', 'Kẹp sách quà cưới kem', 'wedding', 'cream', 'dancing', 'tail', 'matte', 'red'),
+  T('m92-wedding-black', 'Kẹp sách quà cưới đen ánh kim', 'wedding', 'black', 'cormorant', 'round', 'foil', 'gold'),
+  T('m92-tet-terra', 'Kẹp sách Tết đất nung', 'tet', 'terra', 'prata', 'tail', 'matte', 'gold'),
+  T('m92-tet-navy', 'Kẹp sách Tết navy', 'tet', 'navy', 'playfair', 'arch', 'foil', 'gold'),
+  T('m92-botanical-lavender', 'Kẹp sách lá cỏ oải hương', 'botanical', 'lavender', 'cormorant', 'tail', 'matte', 'pink'),
+  T('m92-botanical-sky', 'Kẹp sách lá cỏ xanh trời', 'botanical', 'sky', 'montserrat', 'arch', 'matte', 'navy'),
+  T('m92-literary-white', 'Kẹp sách văn chương trắng', 'literary', 'white', 'prata', 'round', 'matte', 'red'),
+  T('m92-literary-terra', 'Kẹp sách văn chương đất nung', 'literary', 'terra', 'cormorant', 'tail', 'matte', 'cream'),
+  T('m92-brush-terra', 'Kẹp sách thư pháp đất nung', 'brush', 'terra', 'brush', 'arch', 'matte', 'cream'),
+  T('m92-tile-sky', 'Kẹp sách gạch bông xanh trời', 'tile', 'sky', 'playfair', 'tail', 'matte', 'navy'),
+  T('m92-retro-cream', 'Kẹp sách retro kem', 'retro', 'cream', 'montserrat', 'tail', 'matte', 'red'),
+  T('m92-cute-lavender', 'Kẹp sách dễ thương oải hương', 'cute', 'lavender', 'baloo', 'round', 'matte', 'pink'),
+  T('m76-literary-sage', 'Kẹp sách văn chương xanh sage', 'literary', 'sage', 'cormorant', 'arch', 'matte', 'green'),
+  T('m76-cute-blush', 'Kẹp sách dễ thương hồng phấn', 'cute', 'blush', 'baloo', 'arch', 'matte', 'navy'),
+  T('m76-brush-black', 'Kẹp sách thư pháp đen', 'brush', 'black', 'brush', 'round', 'foil', 'gold'),
+  T('m76-book-white', 'Kẹp sách nhà sách trắng', 'book', 'white', 'montserrat', 'round', 'matte', 'red'),
+  T('m76-quote-navy', 'Kẹp sách trích dẫn navy', 'quote', 'navy', 'playfair', 'tail', 'foil', 'gold'),
+  T('m76-botanical-cream', 'Kẹp sách lá cỏ kem', 'botanical', 'cream', 'dancing', 'tail', 'matte', 'green'),
+  T('m76-book-indigo', 'Kẹp sách nhà sách chàm', 'book', 'indigo', 'montserrat', 'arch', 'matte', 'cream'),
+  T('m108-tile-inkpaper', 'Gạch bông · Mực tàu giấy dó', 'tile', 'inkpaper', 'playfair', 'round', 'matte', 'red'),
+  T('m108-brush-blush', 'Thư pháp · Hồng phấn', 'brush', 'blush', 'brush', 'tail', 'matte', 'red'),
+  T('m108-cute-navy', 'Dễ thương · Navy ánh kim', 'cute', 'navy', 'baloo', 'arch', 'matte', 'navy'),
+  T('m108-quote-tilered', 'Trích dẫn · Gạch bông đỏ', 'quote', 'tilered', 'cormorant', 'arch', 'foil', 'gold'),
+  T('m108-retro-cutemint', 'Retro 70s · Kẹo bạc hà', 'retro', 'cutemint', 'montserrat', 'arch', 'matte', 'cream'),
+  T('m108-wedding-tile', 'Quà cưới · Gạch bông lam', 'wedding', 'tile', 'cormorant', 'tail', 'foil', 'gold'),
+  T('m108-tet-sage', 'Tết · Xanh xô thơm', 'tet', 'sage', 'playfair', 'arch', 'foil', 'gold'),
+  T('m108-book-retro', 'Ra mắt sách · Retro 70s cam', 'book', 'retro', 'playfair', 'round', 'foil', 'gold'),
+  T('m108-school-indigo', 'Trường học · Chàm giấy dó', 'school', 'indigo', 'montserrat', 'round', 'matte', 'navy'),
+  T('m108-brush-pastel', 'Thư pháp · Kẹo hồng', 'brush', 'pastel', 'brush', 'arch', 'matte', 'cream'),
+  T('m108-retro-navy', 'Retro 70s · Navy ánh kim', 'retro', 'navy', 'montserrat', 'tail', 'matte', 'red'),
+  T('m108-tet-blush', 'Tết · Hồng phấn', 'tet', 'blush', 'prata', 'arch', 'foil', 'gold'),
+  T('m108-literary-tet', 'Thơ văn Việt · Đỏ Tết', 'literary', 'tet', 'prata', 'round', 'matte', 'red'),
+  T('m108-school-retro', 'Trường học · Retro 70s cam', 'school', 'retro', 'prata', 'round', 'matte', 'green'),
+  T('m108-botanical-indigo', 'Lá cây tối giản · Chàm giấy dó', 'botanical', 'indigo', 'montserrat', 'round', 'matte', 'green'),
+  T('m108-tile-white', 'Gạch bông · Trắng tối giản', 'tile', 'white', 'playfair', 'arch', 'matte', 'gold'),
 ];
 
 // ---------- nội dung ----------
@@ -198,6 +290,7 @@ export const BM_FIELDS: BMField[] = [
   { key: 'price', label: 'Giá bìa', layouts: ['book'], side: 'back', half: true },
   { key: 'website', label: 'Website / fanpage (tạo mã QR)', layouts: ['quote', 'book', 'botanical', 'literary', 'tet'], side: 'back', half: true },
 ];
+for (const f of BM_FIELDS) if (f.layouts.includes('quote')) f.layouts.push(...BM_STYLED);
 const BASE: BMData = {
   brand: 'NHÀ SÁCH AN KHANG', slogan: 'Mỗi ngày một trang sách hay', address: '45 Lê Lợi, Q.1, TP.HCM', hours: '8:00 – 21:30 mỗi ngày',
   phone: '0909 246 135', website: 'ankhangbooks.vn', quote: 'Đi một ngày đàng, học một sàng khôn.', author: 'Tục ngữ Việt Nam', work: '',
@@ -330,7 +423,7 @@ function block(text: string, o: { x: number; y: number; maxW: number; size: numb
   const t = o.upper ? (text || '').toUpperCase() : text || '';
   if (!t.trim()) return [null, 0];
   const { lines, size } = fitBlock(t, o.maxW, o.size, o.ts, o.maxLines ?? 2, o.min ?? o.size * 0.45);
-  const lh = size * (o.lh ?? 1.18);
+  const lh = size * (o.lh ?? 1.18) * (o.ts.fam === 'Mansalva' || o.ts.fam === 'Baloo 2' ? 1.14 : 1);
   const node = <g>{lines.map((l, i) => <Txt key={i} x={o.x} y={o.y + size * 0.82 + i * lh} size={size} ts={o.ts} fill={o.fill} anchor={o.anchor}>{l}</Txt>)}</g>;
   return [node, size * 0.82 + (lines.length - 1) * lh + size * 0.3];
 }
@@ -346,7 +439,7 @@ function measure(text: string, o: { maxW: number; size: number; ts: TS; maxLines
   const t = o.upper ? (text || '').toUpperCase() : text || '';
   if (!t.trim()) return 0;
   const { lines, size } = fitBlock(t, o.maxW, o.size, o.ts, o.maxLines ?? 2, o.min ?? o.size * 0.45);
-  return size * 0.82 + (lines.length - 1) * size * (o.lh ?? 1.18) + size * 0.3;
+  return size * 0.82 + (lines.length - 1) * size * (o.lh ?? 1.18) * (o.ts.fam === 'Mansalva' || o.ts.fam === 'Baloo 2' ? 1.14 : 1) + size * 0.3;
 }
 
 /** cỡ chữ lớn nhất (≤ maxSize) để khối vừa chiều cao maxH, không quá maxLines, không tràn ngang */
@@ -506,6 +599,80 @@ function Frame({ c, spec }: { c: Ctx; spec: BMSpec }) {
   );
 }
 
+/** hoạ tiết theo phong cách (mặt trước), trả về y bắt đầu vùng chữ */
+function styleDeco(c: Ctx, sty: string, out: ReactNode[], top: number, bot: number, bleedR: number): number {
+  const { P, box, cx, W } = c;
+  const bw = box.w;
+  const ink = c.ink;
+  if (sty === 'brush') {
+    const r = bw * 0.36, cy = top + r + bw * 0.04, C = 2 * Math.PI * r;
+    const sk = bw * 0.2;
+    out.push(<g key="sty" data-deco="brush">
+      <circle cx={cx} cy={cy} r={r * 0.97} fill={ink(P.panel)} opacity={0.7} />
+      <circle cx={cx} cy={cy} r={r} fill="none" stroke={ink(P.ink)} strokeWidth={r * 0.2} strokeLinecap="round" strokeDasharray={`${C * 0.84} ${C}`} transform={`rotate(-58 ${cx} ${cy})`} />
+      <circle cx={cx} cy={cy} r={r * 1.1} fill="none" stroke={ink(P.ink)} strokeWidth={r * 0.035} strokeDasharray={`${C * 0.28} ${C}`} transform={`rotate(-40 ${cx} ${cy})`} opacity={0.6} />
+      <path d={`M${cx - r * 0.42} ${cy + r * 0.05}C${cx - r * 0.2} ${cy - r * 0.18} ${cx + r * 0.2} ${cy - r * 0.12} ${cx + r * 0.45} ${cy - r * 0.02}L${cx + r * 0.42} ${cy + r * 0.1}C${cx + r * 0.15} ${cy + r * 0.02} ${cx - r * 0.2} ${cy + r * 0.04} ${cx - r * 0.42} ${cy + r * 0.05}Z`} fill={ink(P.ink)} opacity={0.85} />
+      <g transform={`translate(${cx + r * 0.5} ${cy + r * 0.45})`}>
+        <rect width={sk} height={sk * 1.25} rx={sk * 0.08} fill={ink(P.accent)} />
+        <rect x={sk * 0.1} y={sk * 0.1} width={sk * 0.8} height={sk * 1.05} rx={sk * 0.05} fill="none" stroke={ink(P.bg)} strokeWidth={sk * 0.05} />
+        <path d={`M${sk * 0.3} ${sk * 0.35}H${sk * 0.7}M${sk * 0.5} ${sk * 0.25}V${sk * 1.0}M${sk * 0.3} ${sk * 0.65}H${sk * 0.7}`} stroke={ink(P.bg)} strokeWidth={sk * 0.08} strokeLinecap="round" />
+      </g>
+      <path d={`M${box.x} ${bot - bw * 0.42}C${box.x + bw * 0.3} ${bot - bw * 0.47} ${box.x + bw * 0.7} ${bot - bw * 0.39} ${box.x + bw} ${bot - bw * 0.45}L${box.x + bw * 0.98} ${bot - bw * 0.4}C${box.x + bw * 0.6} ${bot - bw * 0.35} ${box.x + bw * 0.3} ${bot - bw * 0.42} ${box.x} ${bot - bw * 0.38}Z`} fill={ink(P.ink)} opacity={0.8} />
+    </g>);
+    return cy + r + bw * 0.14;
+  }
+  if (sty === 'tile') {
+    const k = W / 4;
+    const cell = (x: number, y: number, key: string) => <g key={key}>
+      <rect x={x} y={y} width={k} height={k} fill={ink(P.accent)} />
+      {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([fx, fy], j) => <circle key={j} cx={x + fx * k} cy={y + fy * k} r={k * 0.3} fill={ink(P.bg)} />)}
+      <path d={`M${x + k / 2} ${y + k * 0.22}L${x + k * 0.78} ${y + k / 2}L${x + k / 2} ${y + k * 0.78}L${x + k * 0.22} ${y + k / 2}Z`} fill={ink(P.panel)} />
+      <circle cx={x + k / 2} cy={y + k / 2} r={k * 0.07} fill={ink(P.bg)} />
+    </g>;
+    const y0 = -bleedR, rows = Math.ceil((top + k * 1.2 - y0) / k);
+    const cells: ReactNode[] = [];
+    for (let j = 0; j < rows; j++) for (let i = -1; i <= 4; i++) cells.push(cell(i * k, top + k * 1.2 - (j + 1) * k, `${i}-${j}`));
+    const by = top + k * 1.2;
+    out.push(<g key="sty" data-deco="tile">
+      {cells}
+      <rect x={-bleedR} y={by + k * 0.08} width={W + bleedR * 2} height={k * 0.05} fill={ink(P.accent)} />
+      <rect x={-bleedR} y={by + k * 0.2} width={W + bleedR * 2} height={k * 0.02} fill={ink(P.accent)} />
+      {[0, 1, 2].map((i) => <path key={i} d={`M${cx + (i - 1) * k * 0.35} ${bot - bw * 0.3 - k * 0.1}l${k * 0.08} ${k * 0.08}l${-k * 0.08} ${k * 0.08}l${-k * 0.08} ${-k * 0.08}Z`} fill={ink(P.panel)} />)}
+    </g>);
+    return by + k * 0.45;
+  }
+  if (sty === 'retro') {
+    const R0 = bw * 0.5, base = top + R0 + bw * 0.06, st = bw * 0.05;
+    const cols = [P.accent, '#F2B33D', P.panel, P.bg];
+    out.push(<g key="sty" data-deco="retro">
+      {cols.map((col, i) => { const r = R0 * (1 - i * 0.22); return <path key={i} d={`M${cx - r} ${base}A${r} ${r} 0 0 1 ${cx + r} ${base}Z`} fill={ink(col)} />; })}
+      {[P.accent, '#F2B33D', P.panel].map((col, i) => <rect key={`s${i}`} x={-bleedR} y={base + i * st} width={W + bleedR * 2} height={st} fill={ink(col)} />)}
+      {[0, 1, 2, 3, 4].map((i) => { const a = Math.PI * (0.1 + i * 0.2), x = cx + Math.cos(a) * R0 * 1.12, y = base - Math.sin(a) * R0 * 1.12, k = bw * 0.03; return <path key={`d${i}`} d={`M${x} ${y - k}L${x + k * 0.35} ${y}L${x} ${y + k}L${x - k * 0.35} ${y}Z`} fill={ink(P.accent)} transform={`rotate(${90 - (a * 180) / Math.PI} ${x} ${y})`} />; })}
+    </g>);
+    return base + st * 3 + bw * 0.12;
+  }
+  // cute
+  const r = bw * 0.27, fcy = top + r * 1.45;
+  const gap = bw * 0.2;
+  const dots: ReactNode[] = [];
+  for (let j = -1; j * gap < c.H + gap; j++) for (let i = -1; i * gap < W + gap; i++) dots.push(<circle key={`${i}-${j}`} cx={i * gap + (j % 2 ? gap / 2 : 0)} cy={j * gap} r={bw * 0.03} fill={ink(P.panel)} />);
+  const star = (x: number, y: number, k: number, col: string, key: string) => <path key={key} d={`M${x} ${y - k}Q${x} ${y} ${x + k} ${y}Q${x} ${y} ${x} ${y + k}Q${x} ${y} ${x - k} ${y}Q${x} ${y} ${x} ${y - k}Z`} fill={ink(col)} />;
+  out.push(<g key="sty" data-deco="cute">
+    {dots}
+    <path d={`M${cx - r * 0.85} ${fcy - r * 0.45}L${cx - r * 0.7} ${fcy - r * 1.25}L${cx - r * 0.15} ${fcy - r * 0.85}Z M${cx + r * 0.85} ${fcy - r * 0.45}L${cx + r * 0.7} ${fcy - r * 1.25}L${cx + r * 0.15} ${fcy - r * 0.85}Z`} fill={ink(P.accent)} stroke={ink(P.accent)} strokeWidth={r * 0.12} strokeLinejoin="round" />
+    <circle cx={cx} cy={fcy} r={r} fill={ink(P.accent)} />
+    <ellipse cx={cx - r * 0.36} cy={fcy - r * 0.05} rx={r * 0.1} ry={r * 0.14} fill={ink(P.ink)} />
+    <ellipse cx={cx + r * 0.36} cy={fcy - r * 0.05} rx={r * 0.1} ry={r * 0.14} fill={ink(P.ink)} />
+    <ellipse cx={cx - r * 0.6} cy={fcy + r * 0.25} rx={r * 0.16} ry={r * 0.1} fill={ink('#FFFFFF')} opacity={0.45} />
+    <ellipse cx={cx + r * 0.6} cy={fcy + r * 0.25} rx={r * 0.16} ry={r * 0.1} fill={ink('#FFFFFF')} opacity={0.45} />
+    <path d={`M${cx - r * 0.16} ${fcy + r * 0.2}Q${cx - r * 0.08} ${fcy + r * 0.32} ${cx} ${fcy + r * 0.2}Q${cx + r * 0.08} ${fcy + r * 0.32} ${cx + r * 0.16} ${fcy + r * 0.2}`} fill="none" stroke={ink(P.ink)} strokeWidth={r * 0.06} strokeLinecap="round" />
+    {star(cx - r * 1.45, fcy - r * 0.9, r * 0.24, '#FFC94D', 's1')}
+    {star(cx + r * 1.4, fcy - r * 0.4, r * 0.18, P.accent, 's2')}
+    {star(cx + r * 1.2, fcy + r * 0.8, r * 0.14, '#FFC94D', 's3')}
+  </g>);
+  return fcy + r + bw * 0.12;
+}
+
 function faceArt(p: BMFaceProps, uid: string): ReactNode {
   const c = makeCtx(p, uid);
   const { P, box, cx, W, H } = c;
@@ -515,7 +682,8 @@ function faceArt(p: BMFaceProps, uid: string): ReactNode {
   const bgFill = c.layer === 'foil' ? '#000000' : P.bg;
   out.push(<rect key="bg" x={-bleedR} y={-bleedR} width={W + bleedR * 2} height={H + bleedR * 2} fill={bgFill} />);
   const bw = box.w, top = box.y, bot = box.y + box.h;
-  const L = spec.layout;
+  const STY = BM_STYLED.includes(spec.layout) ? spec.layout : '';
+  const L = STY ? 'quote' : spec.layout;
   const fs = (k: number) => bw * k; // cỡ chữ theo bề ngang vùng an toàn
 
   if (side === 'front') {
@@ -524,8 +692,9 @@ function faceArt(p: BMFaceProps, uid: string): ReactNode {
       if (L === 'literary') out.push(<Frame key="fr" c={c} spec={spec} />);
       if (L === 'botanical') out.push(<Sprig key="sp" c={c} x={cx} y={top + 4} len={box.h * 0.44} s={bw / 400} color={c.ink(P.accent)} />);
       const qMax = L === 'botanical' ? 7 : 10;
-      const q = { maxW: bw * 0.98, size: fs(0.1), ts: c.quote, maxLines: qMax, lh: 1.22, min: 26 };
-      const markH = L === 'quote' ? fs(0.22) : 0;
+      const q = { maxW: bw * 0.98, size: fs(0.1), ts: STY ? (STY === 'retro' ? c.bodyB : c.disp) : c.quote, maxLines: qMax, lh: STY === 'brush' ? 1.2 : 1.22, min: 26 };
+      const styTop = STY ? styleDeco(c, STY, out, top, bot, bleedR) : 0;
+      const markH = L === 'quote' && !STY ? fs(0.22) : 0;
       const schoolCrest = L === 'school' ? fs(0.42) : 0;
       const brandFront = L === 'school' ? { maxW: bw, size: fs(0.1), ts: { ...c.disp, ls: 1.5 }, maxLines: 4, upper: true, min: 22 } : null;
       const authorO = { maxW: bw, size: fs(0.07), ts: { ...c.body, ls: 1 }, maxLines: 2, min: 18 };
@@ -542,7 +711,7 @@ function faceArt(p: BMFaceProps, uid: string): ReactNode {
       if (L !== 'school') items.push({ h: fs(0.08), gap: fs(0.05), draw: (y) => <Divider c={c} cx={cx} y={y + fs(0.04)} w={bw * 0.55} /> });
       items.push({ h: measure(authorTxt, authorO), gap: fs(0.04), draw: (y) => block(authorTxt, { ...authorO, x: cx, y, fill: c.ink(P.sub) })[0] });
       if (data.work && (L === 'literary' || L === 'botanical')) items.push({ h: measure(data.work, workO), gap: fs(0.01), draw: (y) => block(data.work, { ...workO, x: cx, y, fill: c.ink(P.sub) })[0] });
-      const y0 = L === 'botanical' ? top + box.h * 0.5 : top;
+      const y0 = L === 'botanical' ? top + box.h * 0.5 : STY ? styTop : top;
       const brandBottom = L === 'quote' || L === 'literary' || L === 'botanical';
       const bb = { maxW: bw, size: fs(0.085), ts: { ...c.disp, ls: 2 }, maxLines: 2, upper: true, min: 18 };
       const bh = brandBottom ? measure(data.brand, bb) : 0;

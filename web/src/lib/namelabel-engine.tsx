@@ -39,10 +39,11 @@ export const NL_FONTS: NlFont[] = [
   { id: 'bungee', name: 'Bungee (khối)', family: 'Bungee', weight: 400 },
   { id: 'dancing', name: 'Dancing (viết tay)', family: 'Dancing Script', weight: 700 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
 ];
 export const nlFont = (id: string) => NL_FONTS.find((f) => f.id === id) || NL_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const NL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Lobster&family=Bungee&family=Dancing+Script:wght@700&family=Montserrat:wght@800&family=Be+Vietnam+Pro:wght@600;800&display=swap');`;
+export const NL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Lobster&family=Bungee&family=Dancing+Script:wght@700&family=Montserrat:wght@800&family=Mansalva&family=Be+Vietnam+Pro:wght@600;800&display=swap');`;
 
 export function useNlFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -58,7 +59,7 @@ export function useNlFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = ['800 40px "Baloo 2"', '400 40px "Lobster"', '400 40px "Bungee"', '700 40px "Dancing Script"', '800 40px "Montserrat"', '600 40px "Be Vietnam Pro"', '800 40px "Be Vietnam Pro"'];
+    const probe = ['800 40px "Baloo 2"', '400 40px "Lobster"', '400 40px "Bungee"', '700 40px "Dancing Script"', '800 40px "Montserrat"', '400 40px "Mansalva"', '600 40px "Be Vietnam Pro"', '800 40px "Be Vietnam Pro"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -66,11 +67,16 @@ export function useNlFonts(): boolean {
 }
 
 // ---------- spec / bé / mẫu ----------
-export type NlStyle = 'solid' | 'light';
+export type NlStyle = 'solid' | 'light' | 'brush' | 'tile' | 'retro' | 'mini';
+export const NL_STYLE_NAME: Record<NlStyle, string> = { solid: 'Nền màu đậm · chữ trắng', light: 'Nền nhạt · chữ màu', brush: 'Thư pháp · giấy dó', tile: 'Gạch bông', retro: 'Retro sọc', mini: 'Tối giản' };
+export const NL_STYLES: { id: string; name: string; styles: NlStyle[] }[] = [
+  { id: 'cute', name: 'Dễ thương', styles: ['solid', 'light'] }, { id: 'brush', name: 'Thư pháp', styles: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', styles: ['tile'] }, { id: 'retro', name: 'Retro', styles: ['retro'] }, { id: 'mini', name: 'Tối giản', styles: ['mini'] },
+];
 export interface NlSpec { theme: NlThemeId; font: string; style: NlStyle; showSchool: boolean; showPhone: boolean }
 export interface NlKid { name: string; cls: string; school: string; phone: string }
 export interface NlTemplate { id: string; name: string; spec: Pick<NlSpec, 'theme' | 'font' | 'style'> }
-const T = (theme: NlThemeId, font: string, style: NlStyle): NlTemplate => ({ id: `${theme}-${style}`, name: `${nlTheme(theme).name}${style === 'light' ? ' · nền nhạt' : ''}`, spec: { theme, font, style } });
+const T = (theme: NlThemeId, font: string, style: NlStyle): NlTemplate => ({ id: `${theme}-${style}`, name: `${nlTheme(theme).name}${style === 'light' ? ' · nền nhạt' : style === 'solid' ? '' : ` · ${NL_STYLE_NAME[style].split(' · ')[0].toLowerCase()}`}`, spec: { theme, font, style } });
 export const NL_TEMPLATES: NlTemplate[] = [
   T('dino', 'baloo', 'solid'), T('unicorn', 'lobster', 'light'), T('car', 'bungee', 'solid'), T('rocket', 'baloo', 'solid'),
   T('cat', 'baloo', 'light'), T('bear', 'dancing', 'light'), T('flower', 'lobster', 'solid'), T('hero', 'bungee', 'solid'),
@@ -79,6 +85,11 @@ export const NL_TEMPLATES: NlTemplate[] = [
   T('dino', 'bungee', 'light'), T('unicorn', 'dancing', 'solid'), T('car', 'montserrat', 'light'), T('rocket', 'bungee', 'light'),
   T('cat', 'lobster', 'solid'), T('bear', 'baloo', 'solid'), T('flower', 'dancing', 'light'), T('hero', 'montserrat', 'light'),
   T('whale', 'lobster', 'solid'), T('rainbow', 'dancing', 'light'), T('soccer', 'bungee', 'light'), T('crown', 'lobster', 'solid'),
+  // phong cách: thư pháp · gạch bông · retro · tối giản
+  T('cat', 'brush', 'brush'), T('flower', 'brush', 'brush'), T('whale', 'montserrat', 'tile'), T('car', 'baloo', 'tile'),
+  T('rocket', 'bungee', 'retro'), T('rainbow', 'bungee', 'retro'), T('bear', 'montserrat', 'mini'), T('unicorn', 'dancing', 'mini'),
+  T('crown', 'brush', 'brush'), T('dino', 'baloo', 'tile'), T('soccer', 'bungee', 'retro'), T('hero', 'montserrat', 'mini'),
+  T('rainbow', 'bungee', 'retro'), T('unicorn', 'baloo', 'tile'), T('rocket', 'montserrat', 'mini'), T('whale', 'brush', 'brush'), T('car', 'bungee', 'retro'), T('whale', 'baloo', 'tile'), T('unicorn', 'brush', 'brush'), T('dino', 'montserrat', 'mini'),
 ];
 export const defaultNlSpec = (): NlSpec => ({ ...NL_TEMPLATES[0].spec, showSchool: true, showPhone: true });
 export const defaultNlKid = (): NlKid => ({ name: 'Gia Khánh', cls: 'Lớp 2A', school: 'TH An Khang', phone: '0909 123 456' });
@@ -391,10 +402,11 @@ interface LabelProps { slot: NlSlot; spec: NlSpec; kid: NlKid; photo?: string; u
 function LabelContent({ slot, spec, kid, photo, uid, bleed = 0 }: LabelProps) {
   const th = nlTheme(spec.theme);
   const font = nlFont(spec.font);
-  const solid = spec.style === 'solid';
-  const bg = solid ? th.accent : th.soft;
-  const nameFill = solid ? '#FFFFFF' : th.accent;
-  const infoFill = solid ? '#FFFFFF' : th.ink;
+  const st = spec.style;
+  const solid = st === 'solid';
+  const bg = solid ? th.accent : st === 'light' ? th.soft : st === 'brush' ? '#F6F0E3' : st === 'retro' ? '#F7EBD3' : '#FFFFFF';
+  const nameFill = solid ? '#FFFFFF' : st === 'light' ? th.accent : st === 'brush' ? '#1E1B18' : th.ink;
+  const infoFill = solid ? '#FFFFFF' : st === 'brush' ? '#4A443C' : th.ink;
   const patColor = solid ? '#FFFFFF' : th.accent;
   const { w, h, type } = slot;
   const clip = `${uid}-c`;
@@ -497,14 +509,46 @@ function LabelContent({ slot, spec, kid, photo, uid, bleed = 0 }: LabelProps) {
     pushLines(lines, stack(lines, 23.4, 29, 0), w / 2, 'middle');
   }
 
+  // trang trí theo phong cách (không đụng vùng chữ: sọc retro ở mép trên, ensō quanh huy hiệu)
+  const styleEls: ReactNode[] = [];
+  if (st === 'tile') {
+    const u = type === 'mini' ? 3.4 : type === 'medium' ? 4.2 : 5.2;
+    for (let y = -bleed; y < h + bleed; y += u) for (let x = -bleed; x < w + bleed; x += u) {
+      const cx = x + u / 2, cy = y + u / 2, k = u * 0.34;
+      styleEls.push(<path key={`t${f2(x)}-${f2(y)}`} fillRule="evenodd" d={`M${f2(x + u * 0.06)} ${f2(y + u * 0.06)}H${f2(x + u * 0.94)}V${f2(y + u * 0.94)}H${f2(x + u * 0.06)}Z M${f2(cx)} ${f2(cy - k)}L${f2(cx + k)} ${f2(cy)}L${f2(cx)} ${f2(cy + k)}L${f2(cx - k)} ${f2(cy)}Z`} fill={th.accent} opacity={0.13} />);
+    }
+  } else if (st === 'retro') {
+    const sh = type === 'mini' ? 0.22 : type === 'medium' ? 0.38 : 0.5;
+    const y0 = type === 'round' ? h - sh * 3 - 1.2 : -bleed;
+    [th.accent, th.accent2, th.ink].forEach((c, i) => styleEls.push(<rect key={`r${i}`} x={-bleed} y={f2(y0 + i * sh + (type === 'round' ? 0 : bleed * (i === 0 ? 0 : 1)))} width={w + bleed * 2} height={f2(sh + (type !== 'round' && i === 0 ? bleed : 0))} fill={c} />));
+  } else if (st === 'mini') {
+    const k = type === 'mini' ? 0.6 : 1;
+    styleEls.push(<path key="bd" d={type === 'round' ? circPath(w / 2, h / 2, w / 2 - k) : rrPath(k, k, w - k * 2, h - k * 2, Math.max(0.5, RADIUS[type] - k))} fill="none" stroke={th.accent} strokeWidth={type === 'mini' ? 0.25 : 0.35} />);
+  }
+  const enso = (cx: number, cy: number, r: number) => {
+    const R = r * 0.95, a0 = -1.2, a1 = a0 + Math.PI * 1.74, q = Math.max(0.9, r * 0.28);
+    return (<g key="enso">
+      <path d={`M${f2(cx + R * Math.cos(a0))} ${f2(cy + R * Math.sin(a0))}A${f2(R)} ${f2(R)} 0 1 1 ${f2(cx + R * Math.cos(a1))} ${f2(cy + R * Math.sin(a1))}`} fill="none" stroke="#1E1B18" strokeWidth={f2(Math.max(0.35, r * 0.13))} strokeLinecap="round" />
+      <rect x={f2(cx + R * 0.55)} y={f2(cy + R * 0.55)} width={f2(q)} height={f2(q)} rx={f2(q * 0.1)} fill="#B22D2D" />
+    </g>);
+  };
+  if (st === 'brush') {
+    if (type === 'big') styleEls.push(enso(12.6, h / 2, 9.6));
+    else if (type === 'medium') styleEls.push(enso(7.4, h / 2, 5.9));
+    else if (type === 'round') styleEls.push(enso(w / 2, 8.7, 6.2));
+  }
+  const showPat = st === 'solid' || st === 'light';
+
   return (
     <g>
       <clipPath id={clip}><path d={shape} /></clipPath>
       <path d={shape} fill={bg} data-shape="1" />
       <g clipPath={`url(#${clip})`}>
-        <Pattern theme={th} w={w + bleed} h={h + bleed} color={patColor} opacity={solid ? 0.14 : 0.16} />
+        {showPat && <Pattern theme={th} w={w + bleed} h={h + bleed} color={patColor} opacity={solid ? 0.14 : 0.16} />}
+        {st === 'tile' || st === 'retro' || st === 'mini' ? styleEls : null}
         {type === 'shoe' && <rect x={-bleed} y={h - 7.4} width={w + bleed * 2} height={7.4 + bleed} fill={solid ? th.ink : '#FFFFFF'} opacity={solid ? 0.22 : 0.85} />}
         {deco}
+        {st === 'brush' ? styleEls : null}
       </g>
       {textEls}
     </g>

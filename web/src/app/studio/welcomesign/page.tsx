@@ -44,7 +44,7 @@ export default function WelcomeSignPage() {
   const [data, setData] = useState<WsData>({ ...WS_SAMPLES.wedding });
   const [photo, setPhoto] = useState<WsPhoto | null>(null);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [style, setStyle] = useState('all');
   const styleLayouts = WS_STYLES.find((x) => x.id === style)?.layouts as string[] | undefined;
   const prevRef = useRef<HTMLDivElement | null>(null);
@@ -152,7 +152,7 @@ export default function WelcomeSignPage() {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.occasion === t.spec.occasion && spec.head === t.spec.head && (!t.spec.material || t.spec.material === spec.material);
                   const td = t.spec.occasion === spec.occasion ? data : switchData(data, spec.occasion, t.spec.occasion);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="ws-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="ws-tpl" data-mau={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg grid place-items-center p-2.5 aspect-[3/4]" style={{ background: tSpec.material === 'acrylic' ? 'linear-gradient(160deg,#C9D8C5,#9DB59A)' : '#E6E9EE' }}>
                         <WelcomeSvg spec={{ ...tSpec, size: tSpec.size === '90x60' ? '50x70' : tSpec.size }} data={td} photo={photo} style={{ width: '100%', height: '100%', display: 'block', filter: 'drop-shadow(0 3px 6px rgba(15,23,42,0.25))' }} />
@@ -267,9 +267,7 @@ export default function WelcomeSignPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, photo?.src.length, photo?.zoom, photo?.px, photo?.py])} refitKey={`${spec.size}|${spec.material}`} debounce={450} className="rounded-lg aspect-[4/5] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, photo?.src.length, photo?.zoom, photo?.px, photo?.py])} refitKey={`${spec.size}|${spec.material}`} debounce={450} className="rounded-lg aspect-[4/5] w-full" />
             <div className={tab === '3d' ? 'hidden' : ''}>
               <div className="rounded-lg grid place-items-center p-5 aspect-[4/5]" style={{ background: stage }} data-testid="ws-preview">
                 <div ref={prevRef} className="w-full h-full grid place-items-center">

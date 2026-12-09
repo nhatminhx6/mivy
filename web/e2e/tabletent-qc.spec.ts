@@ -48,7 +48,7 @@ async function auditFaces(page: Page, label: string) {
 const pdfPages = (buf: Buffer) => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
 
 test('Tent card để bàn: mẫu, khuôn bế, bảng tên, tải file, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(2040192);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });

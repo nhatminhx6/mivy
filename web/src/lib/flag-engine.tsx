@@ -13,7 +13,7 @@ export type PhuonShape = 'teardrop' | 'feather';
 export type PennantShape = 'triangle' | 'swallow';
 export type FGBase = 'cross' | 'water';
 export type FGLayout = 'solid' | 'band' | 'stripe';
-export type FGMotif = 'confetti' | 'percent' | 'beans' | 'bubbles' | 'arrows' | 'stars' | 'hearts' | 'none';
+export type FGMotif = 'confetti' | 'percent' | 'beans' | 'bubbles' | 'arrows' | 'stars' | 'hearts' | 'none' | 'enso' | 'tile' | 'rainbow' | 'cats';
 
 export interface FGSpec {
   kind: FGKind;
@@ -64,12 +64,14 @@ export const FG_FONTS: FGFont[] = [
   { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
 ];
 export const fgFont = (id: string) => FG_FONTS.find((f) => f.id === id) || FG_FONTS[0];
 const BODY = { family: 'Be Vietnam Pro', weight: 800 };
 const BODY_LIGHT = { family: 'Be Vietnam Pro', weight: 600 };
 
-export const FG_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Oswald:wght@700&family=Bungee&family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@600;800&display=swap');`;
+export const FG_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Oswald:wght@700&family=Bungee&family=Baloo+2:wght@800&family=Be+Vietnam+Pro:wght@600;800&family=Mansalva&family=Playfair+Display:wght@800&display=swap');`;
 
 export function useFGFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -103,13 +105,29 @@ export const FG_PALETTES: FGPalette[] = [
   { id: 'green', name: 'Xanh lá', bg: '#11834A', on: '#FFFFFF', alt: '#FFE14D', paper: '#F1FBF4', ink: '#0D3B23', sleeve: '#0D3B23', cycle: ['#11834A', '#FFE14D', '#FFFFFF'] },
   { id: 'orange', name: 'Cam', bg: '#FF6A13', on: '#FFFFFF', alt: '#1E1E1E', paper: '#FFF3EA', ink: '#1E1E1E', sleeve: '#1E1E1E', cycle: ['#FF6A13', '#1E1E1E', '#FFFFFF'] },
   { id: 'pastel', name: 'Pastel', bg: '#7C5CFF', on: '#FFFFFF', alt: '#FFD166', paper: '#FFFFFF', ink: '#2D2A4A', sleeve: '#2D2A4A', cycle: ['#FF8FAB', '#FFD166', '#7BDFF2', '#B2F7EF', '#CDB4DB'] },
+  { id: 'inkpaper', name: 'Giấy dó · mực son', bg: '#F3EBDA', on: '#1E1A17', alt: '#A8262B', paper: '#FBF6EA', ink: '#1E1A17', sleeve: '#1E1A17', cycle: ['#F3EBDA', '#A8262B', '#1E1A17'] },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#1F4E79', on: '#FFFFFF', alt: '#D9A441', paper: '#F4EDE0', ink: '#1F4E79', sleeve: '#163A5B', cycle: ['#1F4E79', '#D9A441', '#F4EDE0'] },
+  { id: 'retro', name: 'Retro 70s', bg: '#F3E6CF', on: '#E8603C', alt: '#2E8C83', paper: '#FBF3E4', ink: '#3A2A1E', sleeve: '#3A2A1E', cycle: ['#E8603C', '#F2B33D', '#2E8C83'] },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', on: '#E2557A', alt: '#F0A020', paper: '#FFF6F8', ink: '#7A2443', sleeve: '#7A2443', cycle: ['#E2557A', '#FFB84C', '#7BC8E2'] },
   { id: 'tet', name: 'Tết', bg: '#B5121B', on: '#FFD66B', alt: '#FFD66B', paper: '#FFF4D6', ink: '#7A0B10', sleeve: '#7A0B10', cycle: ['#B5121B', '#FFD66B', '#E8473C'] },
+  { id: 'mint', name: 'Bạc hà', bg: '#17A47E', on: '#FFFFFF', alt: '#FFE14D', paper: '#F1FBF6', ink: '#0F4D3D', sleeve: '#0F4D3D', cycle: ['#17A47E', '#FFE14D', '#FFFFFF'] },
+  { id: 'coral', name: 'San hô', bg: '#E8553A', on: '#FFFFFF', alt: '#FFD27A', paper: '#FFF4EF', ink: '#4A1A10', sleeve: '#4A1A10', cycle: ['#E8553A', '#FFD27A', '#FFFFFF'] },
+  { id: 'ocean', name: 'Biển sâu', bg: '#0E3B5C', on: '#FFFFFF', alt: '#F2B544', paper: '#EEF4F9', ink: '#0E3B5C', sleeve: '#082840', cycle: ['#0E3B5C', '#F2B544', '#7CC6E8'] },
+  { id: 'lavender', name: 'Tím lavender', bg: '#7D5BB8', on: '#FFFFFF', alt: '#FFD166', paper: '#F5F1FB', ink: '#2E2147', sleeve: '#2E2147', cycle: ['#7D5BB8', '#FFD166', '#FFFFFF'] },
 ];
 export const fgPalette = (id: string) => FG_PALETTES.find((p) => p.id === id) || FG_PALETTES[0];
 
 export const FG_MOTIFS: { id: FGMotif; name: string }[] = [
   { id: 'confetti', name: 'Hoa giấy' }, { id: 'stars', name: 'Ngôi sao' }, { id: 'percent', name: 'Dấu %' }, { id: 'beans', name: 'Hạt cà phê' },
-  { id: 'bubbles', name: 'Trân châu' }, { id: 'arrows', name: 'Mũi tên' }, { id: 'hearts', name: 'Trái tim' }, { id: 'none', name: 'Trơn' },
+  { id: 'bubbles', name: 'Trân châu' }, { id: 'arrows', name: 'Mũi tên' }, { id: 'hearts', name: 'Trái tim' },
+  { id: 'enso', name: 'Vòng thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'rainbow', name: 'Cầu vồng retro' }, { id: 'cats', name: 'Mèo dễ thương' }, { id: 'none', name: 'Trơn' },
+];
+export const FG_STYLES: { id: string; name: string; motifs: FGMotif[] }[] = [
+  { id: 'classic', name: 'Khuyến mãi', motifs: ['confetti', 'percent', 'beans', 'bubbles', 'arrows', 'stars', 'hearts', 'none'] },
+  { id: 'brush', name: 'Thư pháp', motifs: ['enso'] },
+  { id: 'tile', name: 'Gạch bông', motifs: ['tile'] },
+  { id: 'retro', name: 'Retro', motifs: ['rainbow'] },
+  { id: 'cute', name: 'Dễ thương', motifs: ['cats'] },
 ];
 export const FG_LAYOUTS: { id: FGLayout; name: string }[] = [
   { id: 'solid', name: 'Nền màu' }, { id: 'band', name: 'Dải màu' }, { id: 'stripe', name: 'Sọc chéo' },
@@ -154,6 +172,26 @@ export const FG_TEMPLATES: FGTemplate[] = [
     data: { title: 'MỪNG XUÂN', sub: 'Giỏ quà Tết 2027', brand: 'AN KHANG MART', phone: '0909 123 456' } },
   { id: 'sinh-nhat-phuon', name: 'Sinh nhật quán', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'pastel', font: 'baloo', motif: 'hearts' },
     data: { title: 'SINH NHẬT 3 TUỔI', sub: 'Đồng giá 25k cả tuần', brand: 'BẢO NGỌC TEA', phone: '0911 222 333' } },
+  { id: 'thu-phap-tra', name: 'Thư pháp · trà quán', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'inkpaper', font: 'brush', motif: 'enso' },
+    data: { title: 'TRÀ QUÁN', sub: 'Thưởng trà · tĩnh tâm', brand: 'AN NHIÊN', phone: '0909 868 686' } },
+  { id: 'thu-phap-tet', name: 'Thư pháp · Tết', spec: { kind: 'phuon', shape: 'teardrop', layout: 'band', palette: 'tet', font: 'brush', motif: 'enso' },
+    data: { title: 'PHÚC LỘC', sub: 'Xuân an khang', brand: 'AN KHANG', phone: '' } },
+  { id: 'gach-bong-cafe', name: 'Gạch bông · cà phê', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'tile', font: 'playfair', motif: 'tile' },
+    data: { title: 'SÀI GÒN XƯA', sub: 'Cà phê phin · bánh mì', brand: 'GẠCH BÔNG CAFÉ', phone: '0909 123 456' } },
+  { id: 'gach-bong-com', name: 'Gạch bông · quán cơm', spec: { kind: 'phuon', shape: 'teardrop', layout: 'band', palette: 'redgold', font: 'playfair', motif: 'tile' },
+    data: { title: 'CƠM NHÀ', sub: 'Cơm tấm · canh chua', brand: 'NHÀ XƯA', phone: '0911 222 333' } },
+  { id: 'retro-kem', name: 'Retro 70s · kem', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'retro', font: 'bungee', motif: 'rainbow' },
+    data: { title: 'GOOD VIBES', sub: 'Kem · nước ép · smoothie', brand: 'GROOVY', phone: '0912 345 678' } },
+  { id: 'retro-navy', name: 'Retro 70s · navy', spec: { kind: 'phuon', shape: 'teardrop', layout: 'stripe', palette: 'navy', font: 'bungee', motif: 'rainbow' },
+    data: { title: 'OPEN', sub: 'Mở cửa 7h – 22h', brand: 'RETRO DINER', phone: '' } },
+  { id: 'meo-tra-sua', name: 'Dễ thương · trà sữa', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'candy', font: 'baloo', motif: 'cats' },
+    data: { title: 'TRÀ SỮA', sub: 'Topping tự chọn', brand: 'MÈO MOCHI', phone: '0938 456 789' } },
+  { id: 'gach-bong-banner', name: 'Gạch bông · cờ dây', spec: { kind: 'bunting', pennant: 'swallow', palette: 'tile', font: 'playfair', motif: 'tile' },
+    data: { word: 'KHAI TRƯƠNG' } },
+  { id: 'meo-keo', name: 'Dễ thương · kẹo hồng', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'candy', font: 'baloo', motif: 'cats' },
+    data: { title: 'TIỆM BÁNH', sub: 'Bánh kem · cupcake', brand: 'MEO MEO', phone: '0933 456 789' } },
+  { id: 'meo-pastel', name: 'Dễ thương · pastel', spec: { kind: 'phuon', shape: 'feather', layout: 'band', palette: 'pastel', font: 'baloo', motif: 'cats' },
+    data: { title: 'PET SHOP', sub: 'Spa · đồ chơi thú cưng', brand: 'BÉ BÔNG', phone: '0944 567 890' } },
   { id: 'day-cafe', name: 'Dây cà phê', spec: { kind: 'bunting', pennant: 'triangle', palette: 'coffee', font: 'oswald', motif: 'none' },
     data: { word: 'COFFEE TIME' } },
   { id: 'day-welcome', name: 'Dây chào mừng', spec: { kind: 'bunting', pennant: 'swallow', palette: 'navy', font: 'montserrat', motif: 'stars' },
@@ -170,6 +208,246 @@ export const FG_TEMPLATES: FGTemplate[] = [
     data: { title: 'HAPPY BIRTHDAY', sub: 'Thu Hà tròn 18', brand: '' } },
   { id: 'co-chay', name: 'Cờ giải chạy', spec: { kind: 'hand', layout: 'solid', palette: 'blackyellow', font: 'bungee', motif: 'arrows' },
     data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'thu-phap-spa', name: 'Thư pháp · spa', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'inkpaper', font: 'brush', motif: 'enso' },
+    data: { title: 'SPA', sub: 'Thư giãn · chăm sóc da', brand: 'AN NHIÊN', phone: '0909 246 135' } },
+  { id: 'gach-bong-tra', name: 'Gạch bông · trà đá', spec: { kind: 'phuon', shape: 'feather', layout: 'band', palette: 'tile', font: 'playfair', motif: 'tile' },
+    data: { title: 'TRÀ ĐÁ', sub: 'Trà chanh · trà tắc', brand: 'GẠCH BÔNG', phone: '0938 111 222' } },
+  { id: 'retro-burger', name: 'Retro 70s · burger', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'retro', font: 'bungee', motif: 'rainbow' },
+    data: { title: 'BURGER', sub: 'Burger · khoai chiên', brand: 'DINER 1975', phone: '' } },
+  { id: 'meo-banh', name: 'Dễ thương · tiệm bánh', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'candy', font: 'baloo', motif: 'cats' },
+    data: { title: 'TIỆM BÁNH', sub: 'Bánh kem · cupcake', brand: 'MÈO MOCHI', phone: '0938 456 789' } },
+  { id: 'thu-phap-cafe', name: 'Thư pháp · cà phê', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'inkpaper', font: 'brush', motif: 'enso' },
+    data: { title: 'CÀ PHÊ', sub: 'Rang xay mộc · pha phin', brand: 'TĨNH', phone: '0909 333 555' } },
+  { id: 'gach-bong-banh-mi', name: 'Gạch bông · bánh mì', spec: { kind: 'phuon', shape: 'teardrop', layout: 'band', palette: 'tile', font: 'playfair', motif: 'tile' },
+    data: { title: 'BÁNH MÌ', sub: 'Pate · chả lụa · thịt nướng', brand: 'SÀI GÒN XƯA', phone: '0938 222 444' } },
+  { id: 'retro-tra-sua', name: 'Retro · trà sữa', spec: { kind: 'phuon', shape: 'feather', layout: 'stripe', palette: 'retro', font: 'bungee', motif: 'rainbow' },
+    data: { title: 'TRÀ SỮA', sub: 'Trân châu đường đen', brand: 'GROOVY TEA', phone: '0907 555 888' } },
+  { id: 'meo-khai-truong', name: 'Dễ thương · khai trương', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'candy', font: 'baloo', motif: 'cats' },
+    data: { title: 'KHAI TRƯƠNG', sub: 'Giảm 20% tuần đầu', brand: 'BẢO NGỌC SHOP', phone: '0918 333 999' } },
+  { id: 'm60-mint-confetti-0', name: 'Khai trương · bạc hà', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'mint', font: 'montserrat', motif: 'confetti' },
+    data: { title: 'KHAI TRƯƠNG', sub: 'Tặng ly cho 50 khách đầu', brand: 'AN KHANG TEA', phone: '0909 123 456' } },
+  { id: 'm60-coral-percent-1', name: 'Sale 30% · san hô', spec: { kind: 'phuon', shape: 'feather', layout: 'stripe', palette: 'coral', font: 'bungee', motif: 'percent' },
+    data: { title: 'SALE 30%', sub: 'Toàn bộ cửa hàng', brand: 'THU HÀ FASHION', phone: '' } },
+  { id: 'm60-ocean-arrows-2', name: 'Mở cửa · biển sâu', spec: { kind: 'phuon', shape: 'feather', layout: 'band', palette: 'ocean', font: 'oswald', motif: 'arrows' },
+    data: { title: 'MỞ CỬA', sub: '7:00 – 22:00 mỗi ngày', brand: 'GIA KHÁNH MART', phone: '0909 456 789' } },
+  { id: 'm60-lavender-hearts-3', name: 'Spa & nail · tím', spec: { kind: 'phuon', shape: 'teardrop', layout: 'band', palette: 'lavender', font: 'playfair', motif: 'hearts' },
+    data: { title: 'SPA & NAIL', sub: 'Giảm 20% tuần đầu', brand: 'BẢO NGỌC SPA', phone: '0912 345 678' } },
+  { id: 'm60-mint-bubbles-4', name: 'Trà sữa · bạc hà', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'mint', font: 'baloo', motif: 'bubbles' },
+    data: { title: 'TRÀ SỮA', sub: 'Mua 2 tặng 1', brand: 'TIỆM TRÀ AN NHIÊN', phone: '0937 111 333' } },
+  { id: 'm60-coral-stars-5', name: 'Đồng giá 99k · san hô', spec: { kind: 'phuon', shape: 'teardrop', layout: 'stripe', palette: 'coral', font: 'montserrat', motif: 'stars' },
+    data: { title: 'ĐỒNG GIÁ 99K', sub: 'Chỉ hôm nay', brand: 'QUỐC BẢO STORE', phone: '' } },
+  { id: 'm60-ocean-beans-6', name: 'Cà phê · biển sâu', spec: { kind: 'phuon', shape: 'feather', layout: 'band', palette: 'ocean', font: 'playfair', motif: 'beans' },
+    data: { title: 'CÀ PHÊ', sub: 'Rang xay nguyên chất', brand: 'CÀ PHÊ BIỂN XANH', phone: '0905 222 111' } },
+  { id: 'm60-lavender-confetti-7', name: 'Sinh nhật · tím', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'lavender', font: 'baloo', motif: 'confetti' },
+    data: { title: 'SINH NHẬT', sub: 'Quán tròn 1 tuổi · giảm 10%', brand: 'KEM BẢO NGỌC', phone: '' } },
+  { id: 'm60-ocean-enso-8', name: 'Trà đạo · biển sâu', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'ocean', font: 'brush', motif: 'enso' },
+    data: { title: 'TRÀ ĐẠO', sub: 'Thưởng trà · Tĩnh tâm', brand: 'TRÀ QUÁN AN NHIÊN', phone: '0909 246 135' } },
+  { id: 'm60-mint-tile-9', name: 'Cơm nhà · bạc hà', spec: { kind: 'phuon', shape: 'teardrop', layout: 'band', palette: 'mint', font: 'playfair', motif: 'tile' },
+    data: { title: 'CƠM NHÀ', sub: 'Món Việt mỗi ngày', brand: 'BẾP NHÀ THU HÀ', phone: '0907 579 135' } },
+  { id: 'm60-coral-rainbow-10', name: 'Gà rán · san hô', spec: { kind: 'phuon', shape: 'feather', layout: 'band', palette: 'coral', font: 'bungee', motif: 'rainbow' },
+    data: { title: 'GÀ RÁN', sub: 'Giòn rụm · Nóng hổi', brand: 'GÀ RÁN 1975', phone: '0938 777 555' } },
+  { id: 'm60-lavender-cats-11', name: 'Tiệm mèo · tím', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'lavender', font: 'baloo', motif: 'cats' },
+    data: { title: 'TIỆM MÈO', sub: 'Trà sữa · Bánh ngọt', brand: 'MEO MOCHI', phone: '0918 246 357' } },
+  { id: 'm60-mint-arrows-12', name: 'Tuyển dụng · bạc hà', spec: { kind: 'phuon', shape: 'feather', layout: 'stripe', palette: 'mint', font: 'montserrat', motif: 'arrows' },
+    data: { title: 'TUYỂN DỤNG', sub: 'Phục vụ · Pha chế', brand: 'AN KHANG COFFEE', phone: '0909 123 456' } },
+  { id: 'm60-ocean-stars-13', name: 'Giảm 50% · biển sâu', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'ocean', font: 'bungee', motif: 'stars' },
+    data: { title: 'GIẢM 50%', sub: 'Xả kho cuối năm', brand: 'GIA KHÁNH SPORT', phone: '' } },
+  { id: 'm60-coral-tile-14', name: 'Phở bò · san hô', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'coral', font: 'playfair', motif: 'tile' },
+    data: { title: 'PHỞ BÒ', sub: 'Nước dùng hầm 12 tiếng', brand: 'PHỞ QUỐC BẢO', phone: '0938 135 246' } },
+  { id: 'm60-mint-cats-15', name: 'Nhà trẻ · bạc hà', spec: { kind: 'phuon', shape: 'teardrop', layout: 'band', palette: 'mint', font: 'baloo', motif: 'cats' },
+    data: { title: 'NHÀ TRẺ', sub: 'Bé vui · Mẹ yên tâm', brand: 'NHÀ TRẺ AN KHANG', phone: '028 3579 2468' } },
+  { id: 'm76-stripe-candy-1', name: 'Retro · Đỏ Tết', spec: { kind: 'phuon', shape: 'feather', layout: 'stripe', palette: 'tet', font: 'bungee', motif: 'rainbow' },
+    data: { title: 'TRÀ SỮA', sub: 'Trân châu đường đen', brand: 'GROOVY TEA', phone: '0907 555 888' } },
+  { id: 'm76-band-coral-2', name: 'Chào mừng · San hô', spec: { kind: 'hand', layout: 'band', palette: 'coral', font: 'montserrat', motif: 'none' },
+    data: { title: 'CHÀO MỪNG', sub: 'Hội nghị khách hàng 2027', brand: 'AN KHANG GROUP' } },
+  { id: 'm76-solid-candy-3', name: 'Cờ giải chạy · Kẹo hồng', spec: { kind: 'hand', layout: 'solid', palette: 'candy', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm76-stripe-lavender-4', name: 'Đồng giá 99k · Tím lavender', spec: { kind: 'phuon', shape: 'teardrop', layout: 'stripe', palette: 'lavender', font: 'montserrat', motif: 'stars' },
+    data: { title: 'ĐỒNG GIÁ 99K', sub: 'Chỉ hôm nay', brand: 'QUỐC BẢO STORE', phone: '' } },
+  { id: 'm76-band-milktea-5', name: 'Chào mừng · Hồng trà sữa', spec: { kind: 'hand', layout: 'band', palette: 'milktea', font: 'montserrat', motif: 'none' },
+    data: { title: 'CHÀO MỪNG', sub: 'Hội nghị khách hàng 2027', brand: 'AN KHANG GROUP' } },
+  { id: 'm76-solid-coral-6', name: 'Cờ giải chạy · San hô', spec: { kind: 'hand', layout: 'solid', palette: 'coral', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm76-stripe-coffee-7', name: 'Đồng giá 99k · Nâu cà phê', spec: { kind: 'phuon', shape: 'teardrop', layout: 'stripe', palette: 'coffee', font: 'montserrat', motif: 'stars' },
+    data: { title: 'ĐỒNG GIÁ 99K', sub: 'Chỉ hôm nay', brand: 'QUỐC BẢO STORE', phone: '' } },
+  { id: 'm76-band-retro-8', name: 'Gạch bông · Retro', spec: { kind: 'phuon', shape: 'teardrop', layout: 'band', palette: 'retro', font: 'playfair', motif: 'tile' },
+    data: { title: 'BÁNH MÌ', sub: 'Pate · chả lụa · thịt nướng', brand: 'SÀI GÒN XƯA', phone: '0938 222 444' } },
+  { id: 'm76-solid-navy-9', name: 'Cờ giải chạy · Navy', spec: { kind: 'hand', layout: 'solid', palette: 'navy', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm76-stripe-inkpaper-10', name: 'Trà chanh · Giấy dó · mực son', spec: { kind: 'phuon', shape: 'teardrop', layout: 'stripe', palette: 'inkpaper', font: 'baloo', motif: 'bubbles' },
+    data: { title: 'TRÀ CHANH', sub: 'Giải nhiệt chỉ 15k', brand: 'THU HÀ TEA', phone: '0911 222 333' } },
+  { id: 'm76-band-candy-11', name: 'Cà phê · Đỏ Tết', spec: { kind: 'phuon', shape: 'feather', layout: 'band', palette: 'tet', font: 'playfair', motif: 'beans' },
+    data: { title: 'CÀ PHÊ', sub: 'Rang xay nguyên chất', brand: 'CÀ PHÊ BIỂN XANH', phone: '0905 222 111' } },
+  { id: 'm76-solid-coffee-12', name: 'Tiệm mèo · Nâu cà phê', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'coffee', font: 'baloo', motif: 'cats' },
+    data: { title: 'TIỆM MÈO', sub: 'Trà sữa · Bánh ngọt', brand: 'MEO MOCHI', phone: '0918 246 357' } },
+  { id: 'm76-stripe-ocean-13', name: 'Đồng giá 99k · Biển sâu', spec: { kind: 'phuon', shape: 'teardrop', layout: 'stripe', palette: 'ocean', font: 'montserrat', motif: 'stars' },
+    data: { title: 'ĐỒNG GIÁ 99K', sub: 'Chỉ hôm nay', brand: 'QUỐC BẢO STORE', phone: '' } },
+  { id: 'm76-band-coffee-14', name: 'Chào mừng · Nâu cà phê', spec: { kind: 'hand', layout: 'band', palette: 'coffee', font: 'montserrat', motif: 'none' },
+    data: { title: 'CHÀO MỪNG', sub: 'Hội nghị khách hàng 2027', brand: 'AN KHANG GROUP' } },
+  { id: 'm76-solid-tet-15', name: 'Dễ thương · Tết', spec: { kind: 'phuon', shape: 'teardrop', layout: 'solid', palette: 'tet', font: 'baloo', motif: 'cats' },
+    data: { title: 'TRÀ SỮA', sub: 'Topping tự chọn', brand: 'MÈO MOCHI', phone: '0938 456 789' } },
+  { id: 'm76-stripe-candy-16', name: 'Cổ vũ · Kẹo hồng', spec: { kind: 'hand', layout: 'stripe', palette: 'candy', font: 'bungee', motif: 'stars' },
+    data: { title: 'CỐ LÊN!', sub: 'Lớp 12A1 · Hội thao 2026', brand: '' } },
+  { id: 'm108-band-milktea-1', name: 'Dải băng · Hồng trà sữa', spec: { kind: 'phuon', shape: 'teardrop', layout: 'band', palette: 'milktea', font: 'playfair', motif: 'tile' },
+    data: { title: 'BÁNH MÌ', sub: 'Pate · chả lụa · thịt nướng', brand: 'SÀI GÒN XƯA', phone: '0938 222 444' } },
+  { id: 'm108-stripe-tile-2', name: 'Tuyển dụng · Gạch bông', spec: { kind: 'phuon', shape: 'feather', layout: 'stripe', palette: 'tile', font: 'montserrat', motif: 'arrows' },
+    data: { title: 'TUYỂN DỤNG', sub: 'Phục vụ · Pha chế', brand: 'AN KHANG COFFEE', phone: '0909 123 456' } },
+  { id: 'm108-solid-tile-3', name: 'Cờ giải chạy · Gạch bông', spec: { kind: 'hand', layout: 'solid', palette: 'tile', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm108-band-lavender-4', name: 'Khai giảng · Tím lavender', spec: { kind: 'hand', layout: 'band', palette: 'lavender', font: 'oswald', motif: 'confetti' },
+    data: { title: 'KHAI GIẢNG', sub: 'Năm học 2026 – 2027', brand: 'TRƯỜNG THCS AN KHANG' } },
+  { id: 'm108-stripe-coral-5', name: 'Cổ vũ · San hô', spec: { kind: 'hand', layout: 'stripe', palette: 'coral', font: 'bungee', motif: 'stars' },
+    data: { title: 'CỐ LÊN!', sub: 'Lớp 12A1 · Hội thao 2026', brand: '' } },
+  { id: 'm108-solid-retro-6', name: 'Cờ giải chạy · Retro', spec: { kind: 'hand', layout: 'solid', palette: 'retro', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm108-band-inkpaper-7', name: 'Khai giảng · Giấy dó · mực son', spec: { kind: 'hand', layout: 'band', palette: 'inkpaper', font: 'oswald', motif: 'confetti' },
+    data: { title: 'KHAI GIẢNG', sub: 'Năm học 2026 – 2027', brand: 'TRƯỜNG THCS AN KHANG' } },
+  { id: 'm108-stripe-navy-8', name: 'Cổ vũ · Navy', spec: { kind: 'hand', layout: 'stripe', palette: 'navy', font: 'bungee', motif: 'stars' },
+    data: { title: 'CỐ LÊN!', sub: 'Lớp 12A1 · Hội thao 2026', brand: '' } },
+  { id: 'm108-solid-green-9', name: 'Cờ giải chạy · Xanh lá', spec: { kind: 'hand', layout: 'solid', palette: 'green', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm108-band-orange-10', name: 'Chào mừng · Cam', spec: { kind: 'hand', layout: 'band', palette: 'orange', font: 'montserrat', motif: 'none' },
+    data: { title: 'CHÀO MỪNG', sub: 'Hội nghị khách hàng 2027', brand: 'AN KHANG GROUP' } },
+  { id: 'm108-stripe-pastel-11', name: 'Sale sốc · Pastel', spec: { kind: 'phuon', shape: 'feather', layout: 'stripe', palette: 'pastel', font: 'bungee', motif: 'percent' },
+    data: { title: 'SALE 50%', sub: 'Duy nhất cuối tuần này', brand: 'THU HÀ FASHION', phone: '' } },
+  { id: 'm108-solid-orange-12', name: 'Cờ giải chạy · Cam', spec: { kind: 'hand', layout: 'solid', palette: 'orange', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm108-band-pastel-13', name: 'Chào mừng · Pastel', spec: { kind: 'hand', layout: 'band', palette: 'pastel', font: 'montserrat', motif: 'none' },
+    data: { title: 'CHÀO MỪNG', sub: 'Hội nghị khách hàng 2027', brand: 'AN KHANG GROUP' } },
+  { id: 'm108-stripe-ocean-14', name: 'Cờ sinh nhật · Biển sâu', spec: { kind: 'hand', layout: 'stripe', palette: 'ocean', font: 'baloo', motif: 'hearts' },
+    data: { title: 'HAPPY BIRTHDAY', sub: 'Thu Hà tròn 18', brand: '' } },
+  { id: 'm108-solid-lavender-15', name: 'Cờ giải chạy · Tím lavender', spec: { kind: 'hand', layout: 'solid', palette: 'lavender', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm108-band-blackyellow-16', name: 'Mở cửa · Đen vàng', spec: { kind: 'phuon', shape: 'feather', layout: 'band', palette: 'blackyellow', font: 'oswald', motif: 'arrows' },
+    data: { title: 'MỞ CỬA', sub: '7:00 – 22:00 mỗi ngày', brand: 'GIA KHÁNH MART', phone: '0909 456 789' } },
+  { id: 'm92-solid-redgold-1', name: 'Cờ giải chạy · Đỏ vàng', spec: { kind: 'hand', layout: 'solid', palette: 'redgold', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm92-band-inkpaper-2', name: 'Gạch bông · Giấy dó · mực son', spec: { kind: 'phuon', shape: 'teardrop', layout: 'band', palette: 'inkpaper', font: 'playfair', motif: 'tile' },
+    data: { title: 'CƠM NHÀ', sub: 'Cơm tấm · canh chua', brand: 'NHÀ XƯA', phone: '0911 222 333' } },
+  { id: 'm92-stripe-orange-3', name: 'Sale sốc · Cam', spec: { kind: 'phuon', shape: 'feather', layout: 'stripe', palette: 'orange', font: 'bungee', motif: 'percent' },
+    data: { title: 'SALE 50%', sub: 'Duy nhất cuối tuần này', brand: 'THU HÀ FASHION', phone: '' } },
+  { id: 'm92-solid-milktea-4', name: 'Cờ giải chạy · Hồng trà sữa', spec: { kind: 'hand', layout: 'solid', palette: 'milktea', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm92-band-tet-5', name: 'Khai giảng · Tết', spec: { kind: 'hand', layout: 'band', palette: 'tet', font: 'oswald', motif: 'confetti' },
+    data: { title: 'KHAI GIẢNG', sub: 'Năm học 2026 – 2027', brand: 'TRƯỜNG THCS AN KHANG' } },
+  { id: 'm92-stripe-candy-6', name: 'Tuyển dụng · Kẹo hồng', spec: { kind: 'phuon', shape: 'feather', layout: 'stripe', palette: 'candy', font: 'montserrat', motif: 'arrows' },
+    data: { title: 'TUYỂN DỤNG', sub: 'Phục vụ · Pha chế', brand: 'AN KHANG COFFEE', phone: '0909 123 456' } },
+  { id: 'm92-solid-coffee-7', name: 'Cờ giải chạy · Nâu cà phê', spec: { kind: 'hand', layout: 'solid', palette: 'coffee', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { id: 'm92-band-green-8', name: 'Chào mừng · Xanh lá', spec: { kind: 'hand', layout: 'band', palette: 'green', font: 'montserrat', motif: 'none' },
+    data: { title: 'CHÀO MỪNG', sub: 'Hội nghị khách hàng 2027', brand: 'AN KHANG GROUP' } },
+  { id: 'm92-stripe-redgold-9', name: 'Cổ vũ · Đỏ vàng', spec: { kind: 'hand', layout: 'stripe', palette: 'redgold', font: 'bungee', motif: 'stars' },
+    data: { title: 'CỐ LÊN!', sub: 'Lớp 12A1 · Hội thao 2026', brand: '' } },
+  { id: 'm92-solid-orange-10', name: 'Retro 70s · Cam', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'orange', font: 'bungee', motif: 'rainbow' },
+    data: { title: 'GOOD VIBES', sub: 'Kem · nước ép · smoothie', brand: 'GROOVY', phone: '0912 345 678' } },
+  { id: 'm92-band-candy-11', name: 'Gạch bông · Kẹo hồng', spec: { kind: 'phuon', shape: 'feather', layout: 'band', palette: 'candy', font: 'playfair', motif: 'tile' },
+    data: { title: 'TRÀ ĐÁ', sub: 'Trà chanh · trà tắc', brand: 'GẠCH BÔNG', phone: '0938 111 222' } },
+  { id: 'm92-stripe-milktea-12', name: 'Cờ sinh nhật · Hồng trà sữa', spec: { kind: 'hand', layout: 'stripe', palette: 'milktea', font: 'baloo', motif: 'hearts' },
+    data: { title: 'HAPPY BIRTHDAY', sub: 'Thu Hà tròn 18', brand: '' } },
+  { id: 'm92-solid-blackyellow-13', name: 'Tuyển dụng · Đen vàng', spec: { kind: 'phuon', shape: 'feather', layout: 'solid', palette: 'blackyellow', font: 'bvp', motif: 'arrows' },
+    data: { title: 'TUYỂN NHÂN VIÊN', sub: 'Lương 8–12 triệu · làm ngay', brand: 'QUỐC BẢO MART', phone: '0909 123 456' } },
+  { id: 'm92-band-green-14', name: 'Khuyến mãi · Xanh lá', spec: { kind: 'phuon', shape: 'teardrop', layout: 'band', palette: 'green', font: 'bungee', motif: 'percent' },
+    data: { title: 'MUA 1 TẶNG 1', sub: 'Áp dụng đến hết tháng', brand: 'GÁC NHỎ TEA', phone: '0911 222 333' } },
+  { id: 'm92-stripe-lavender-15', name: 'Cổ vũ · Tím lavender', spec: { kind: 'hand', layout: 'stripe', palette: 'lavender', font: 'bungee', motif: 'stars' },
+    data: { title: 'CỐ LÊN!', sub: 'Lớp 12A1 · Hội thao 2026', brand: '' } },
+  { id: 'm92-solid-pastel-16', name: 'Cờ giải chạy · Pastel', spec: { kind: 'hand', layout: 'solid', palette: 'pastel', font: 'bungee', motif: 'arrows' },
+    data: { title: 'GO GO GO!', sub: 'An Khang Run 2027', brand: '' } },
+  { 'id':'m192-lavender-hearts-3-coral','name':'Spa & nail · San hô','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'coral','font':'playfair','motif':'hearts'},'data':{'title':'SPA & NAIL','sub':'Giảm 20% tuần đầu','brand':'BẢO NGỌC SPA','phone':'0912 345 678'} },
+  { 'id':'m192-co-vu-pastel','name':'Cổ vũ · Pastel','spec':{'kind':'hand','layout':'stripe','palette':'pastel','font':'bungee','motif':'stars'},'data':{'title':'CỐ LÊN!','sub':'Lớp 12A1 · Hội thao 2026','brand':''} },
+  { 'id':'m192-solid-blackyellow-13-coffee','name':'Tuyển dụng · Nâu cà phê','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'coffee','font':'bvp','motif':'arrows'},'data':{'title':'TUYỂN NHÂN VIÊN','sub':'Lương 8–12 triệu · làm ngay','brand':'QUỐC BẢO MART','phone':'0909 123 456'} },
+  { 'id':'m192-tuyen-dung-tet','name':'Tuyển dụng · Tết','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'tet','font':'bvp','motif':'arrows'},'data':{'title':'TUYỂN NHÂN VIÊN','sub':'Lương 8–12 triệu · làm ngay','brand':'QUỐC BẢO MART','phone':'0909 123 456'} },
+  { 'id':'m192-gach-bong-com-pastel','name':'Gạch bông · Pastel','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'pastel','font':'playfair','motif':'tile'},'data':{'title':'CƠM NHÀ','sub':'Cơm tấm · canh chua','brand':'NHÀ XƯA','phone':'0911 222 333'} },
+  { 'id':'m192-band-milktea-1-coffee','name':'Dải băng · Nâu cà phê','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'coffee','font':'playfair','motif':'tile'},'data':{'title':'BÁNH MÌ','sub':'Pate · chả lụa · thịt nướng','brand':'SÀI GÒN XƯA','phone':'0938 222 444'} },
+  { 'id':'m192-stripe-ocean-13-retro','name':'Đồng giá 99k · Retro 70s','spec':{'kind':'phuon','shape':'teardrop','layout':'stripe','palette':'retro','font':'montserrat','motif':'stars'},'data':{'title':'ĐỒNG GIÁ 99K','sub':'Chỉ hôm nay','brand':'QUỐC BẢO STORE','phone':''} },
+  { 'id':'m192-retro-kem-coral','name':'Retro 70s · San hô','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'coral','font':'bungee','motif':'rainbow'},'data':{'title':'GOOD VIBES','sub':'Kem · nước ép · smoothie','brand':'GROOVY','phone':'0912 345 678'} },
+  { 'id':'m192-solid-orange-10-blackyellow','name':'Retro 70s · Đen vàng','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'blackyellow','font':'bungee','motif':'rainbow'},'data':{'title':'GOOD VIBES','sub':'Kem · nước ép · smoothie','brand':'GROOVY','phone':'0912 345 678'} },
+  { 'id':'m192-mo-cua-milktea','name':'Đang mở cửa · Hồng trà sữa','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'milktea','font':'oswald','motif':'arrows'},'data':{'title':'ĐANG MỞ CỬA','sub':'Phục vụ 6:00 – 22:00','brand':'QUỐC BẢO MART','phone':'0909 123 456'} },
+  { 'id':'m192-retro-burger-navy','name':'Retro 70s · Navy','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'navy','font':'bungee','motif':'rainbow'},'data':{'title':'BURGER','sub':'Burger · khoai chiên','brand':'DINER 1975','phone':''} },
+  { 'id':'m192-band-tet-5-retro','name':'Khai giảng · Retro 70s','spec':{'kind':'hand','layout':'band','palette':'retro','font':'oswald','motif':'confetti'},'data':{'title':'KHAI GIẢNG','sub':'Năm học 2026 – 2027','brand':'TRƯỜNG THCS AN KHANG'} },
+  { 'id':'m192-stripe-navy-8-mint','name':'Cổ vũ · Bạc hà','spec':{'kind':'hand','layout':'stripe','palette':'mint','font':'bungee','motif':'stars'},'data':{'title':'CỐ LÊN!','sub':'Lớp 12A1 · Hội thao 2026','brand':''} },
+  { 'id':'m192-retro-tra-sua-tile','name':'Retro · Gạch bông lam','spec':{'kind':'phuon','shape':'feather','layout':'stripe','palette':'tile','font':'bungee','motif':'rainbow'},'data':{'title':'TRÀ SỮA','sub':'Trân châu đường đen','brand':'GROOVY TEA','phone':'0907 555 888'} },
+  { 'id':'m192-khuyen-mai-tile','name':'Khuyến mãi · Gạch bông lam','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'tile','font':'bungee','motif':'percent'},'data':{'title':'MUA 1 TẶNG 1','sub':'Áp dụng đến hết tháng','brand':'GÁC NHỎ TEA','phone':'0911 222 333'} },
+  { 'id':'m192-band-milktea-1-tet','name':'Dải băng · Tết','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'tet','font':'playfair','motif':'tile'},'data':{'title':'BÁNH MÌ','sub':'Pate · chả lụa · thịt nướng','brand':'SÀI GÒN XƯA','phone':'0938 222 444'} },
+  { 'id':'m192-sinh-nhat-phuon-coral','name':'Sinh nhật quán · San hô','spec':{'kind':'phuon','shape':'teardrop','layout':'solid','palette':'coral','font':'baloo','motif':'hearts'},'data':{'title':'SINH NHẬT 3 TUỔI','sub':'Đồng giá 25k cả tuần','brand':'BẢO NGỌC TEA','phone':'0911 222 333'} },
+  { 'id':'m192-tra-chanh-navy','name':'Trà chanh · Navy','spec':{'kind':'phuon','shape':'teardrop','layout':'stripe','palette':'navy','font':'baloo','motif':'bubbles'},'data':{'title':'TRÀ CHANH','sub':'Giải nhiệt chỉ 15k','brand':'THU HÀ TEA','phone':'0911 222 333'} },
+  { 'id':'m192-day-khai-truong-green','name':'Dây khai trương · Xanh lá','spec':{'kind':'bunting','pennant':'triangle','palette':'green','font':'bungee','motif':'stars'},'data':{'word':'KHAI TRƯƠNG'} },
+  { 'id':'m192-stripe-coffee-7-tet','name':'Đồng giá 99k · Tết','spec':{'kind':'phuon','shape':'teardrop','layout':'stripe','palette':'tet','font':'montserrat','motif':'stars'},'data':{'title':'ĐỒNG GIÁ 99K','sub':'Chỉ hôm nay','brand':'QUỐC BẢO STORE','phone':''} },
+  { 'id':'m192-ocean-arrows-2-candy','name':'Mở cửa · Kẹo hồng','spec':{'kind':'phuon','shape':'feather','layout':'band','palette':'candy','font':'oswald','motif':'arrows'},'data':{'title':'MỞ CỬA','sub':'7:00 – 22:00 mỗi ngày','brand':'GIA KHÁNH MART','phone':'0909 456 789'} },
+  { 'id':'m192-lavender-confetti-7-redgold','name':'Sinh nhật · Đỏ vàng','spec':{'kind':'phuon','shape':'teardrop','layout':'solid','palette':'redgold','font':'baloo','motif':'confetti'},'data':{'title':'SINH NHẬT','sub':'Quán tròn 1 tuổi · giảm 10%','brand':'KEM BẢO NGỌC','phone':''} },
+  { 'id':'m192-solid-blackyellow-13-candy','name':'Tuyển dụng · Kẹo hồng','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'candy','font':'bvp','motif':'arrows'},'data':{'title':'TUYỂN NHÂN VIÊN','sub':'Lương 8–12 triệu · làm ngay','brand':'QUỐC BẢO MART','phone':'0909 123 456'} },
+  { 'id':'m192-meo-tra-sua-redgold','name':'Dễ thương · Đỏ vàng','spec':{'kind':'phuon','shape':'teardrop','layout':'solid','palette':'redgold','font':'baloo','motif':'cats'},'data':{'title':'TRÀ SỮA','sub':'Topping tự chọn','brand':'MÈO MOCHI','phone':'0938 456 789'} },
+  { 'id':'m195-mint-arrows-12-pastel','name':'Tuyển dụng · Pastel','spec':{'kind':'phuon','shape':'feather','layout':'stripe','palette':'pastel','font':'montserrat','motif':'arrows'},'data':{'title':'TUYỂN DỤNG','sub':'Phục vụ · Pha chế','brand':'AN KHANG COFFEE','phone':'0909 123 456'} },
+  { 'id':'m195-khuyen-mai-navy','name':'Khuyến mãi · Navy','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'navy','font':'bungee','motif':'percent'},'data':{'title':'MUA 1 TẶNG 1','sub':'Áp dụng đến hết tháng','brand':'GÁC NHỎ TEA','phone':'0911 222 333'} },
+  { 'id':'m195-thu-phap-cafe-tet','name':'Thư pháp · Tết','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'tet','font':'brush','motif':'enso'},'data':{'title':'CÀ PHÊ','sub':'Rang xay mộc · pha phin','brand':'TĨNH','phone':'0909 333 555'} },
+  { 'id':'m195-solid-tet-15-pastel','name':'Dễ thương · Pastel','spec':{'kind':'phuon','shape':'teardrop','layout':'solid','palette':'pastel','font':'baloo','motif':'cats'},'data':{'title':'TRÀ SỮA','sub':'Topping tự chọn','brand':'MÈO MOCHI','phone':'0938 456 789'} },
+  { 'id':'m195-solid-candy-3-tet','name':'Cờ giải chạy · Tết','spec':{'kind':'hand','layout':'solid','palette':'tet','font':'bungee','motif':'arrows'},'data':{'title':'GO GO GO!','sub':'An Khang Run 2027','brand':''} },
+  { 'id':'m195-mint-cats-15-blackyellow','name':'Nhà trẻ · Đen vàng','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'blackyellow','font':'baloo','motif':'cats'},'data':{'title':'NHÀ TRẺ','sub':'Bé vui · Mẹ yên tâm','brand':'NHÀ TRẺ AN KHANG','phone':'028 3579 2468'} },
+  { 'id':'m195-band-candy-11-navy','name':'Gạch bông · Navy','spec':{'kind':'phuon','shape':'feather','layout':'band','palette':'navy','font':'playfair','motif':'tile'},'data':{'title':'TRÀ ĐÁ','sub':'Trà chanh · trà tắc','brand':'GẠCH BÔNG','phone':'0938 111 222'} },
+  { 'id':'m195-ocean-arrows-2-candy-inkpaper','name':'Mở cửa · Giấy dó · mực son','spec':{'kind':'phuon','shape':'feather','layout':'band','palette':'inkpaper','font':'oswald','motif':'arrows'},'data':{'title':'MỞ CỬA','sub':'7:00 – 22:00 mỗi ngày','brand':'GIA KHÁNH MART','phone':'0909 456 789'} },
+  { 'id':'m195-day-cafe-milktea','name':'Dây cà phê · Hồng trà sữa','spec':{'kind':'bunting','pennant':'triangle','palette':'milktea','font':'oswald','motif':'none'},'data':{'word':'COFFEE TIME'} },
+  { 'id':'m195-retro-burger-ocean','name':'Retro 70s · Biển sâu','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'ocean','font':'bungee','motif':'rainbow'},'data':{'title':'BURGER','sub':'Burger · khoai chiên','brand':'DINER 1975','phone':''} },
+  { 'id':'m195-thu-phap-tra-candy','name':'Thư pháp · Kẹo hồng','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'candy','font':'brush','motif':'enso'},'data':{'title':'TRÀ QUÁN','sub':'Thưởng trà · tĩnh tâm','brand':'AN NHIÊN','phone':'0909 868 686'} },
+  { 'id':'m195-tuyen-dung-tet-milktea','name':'Tuyển dụng · Hồng trà sữa','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'milktea','font':'bvp','motif':'arrows'},'data':{'title':'TUYỂN NHÂN VIÊN','sub':'Lương 8–12 triệu · làm ngay','brand':'QUỐC BẢO MART','phone':'0909 123 456'} },
+  { 'id':'m195-gach-bong-cafe-inkpaper','name':'Gạch bông · Giấy dó · mực son','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'inkpaper','font':'playfair','motif':'tile'},'data':{'title':'SÀI GÒN XƯA','sub':'Cà phê phin · bánh mì','brand':'GẠCH BÔNG CAFÉ','phone':'0909 123 456'} },
+  { 'id':'m195-mint-bubbles-4-pastel','name':'Trà sữa · Pastel','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'pastel','font':'baloo','motif':'bubbles'},'data':{'title':'TRÀ SỮA','sub':'Mua 2 tặng 1','brand':'TIỆM TRÀ AN NHIÊN','phone':'0937 111 333'} },
+  { 'id':'m195-day-mo-cua-pastel','name':'Dây mở cửa · Pastel','spec':{'kind':'bunting','pennant':'swallow','palette':'pastel','font':'bungee','motif':'none'},'data':{'word':'OPEN'} },
+  { 'id':'m195-mo-cua-milktea-mint','name':'Đang mở cửa · Bạc hà','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'mint','font':'oswald','motif':'arrows'},'data':{'title':'ĐANG MỞ CỬA','sub':'Phục vụ 6:00 – 22:00','brand':'QUỐC BẢO MART','phone':'0909 123 456'} },
+  { 'id':'m195-thu-phap-spa-ocean','name':'Thư pháp · Biển sâu','spec':{'kind':'phuon','shape':'teardrop','layout':'solid','palette':'ocean','font':'brush','motif':'enso'},'data':{'title':'SPA','sub':'Thư giãn · chăm sóc da','brand':'AN NHIÊN','phone':'0909 246 135'} },
+  { 'id':'m195-gach-bong-banh-mi-coral','name':'Gạch bông · San hô','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'coral','font':'playfair','motif':'tile'},'data':{'title':'BÁNH MÌ','sub':'Pate · chả lụa · thịt nướng','brand':'SÀI GÒN XƯA','phone':'0938 222 444'} },
+  { 'id':'m195-day-trung-thu-retro','name':'Dây Trung thu · Retro 70s','spec':{'kind':'bunting','pennant':'triangle','palette':'retro','font':'baloo','motif':'stars'},'data':{'word':'TRUNG THU'} },
+  { 'id':'m195-day-tet-green','name':'Dây Tết · Xanh lá','spec':{'kind':'bunting','pennant':'swallow','palette':'green','font':'montserrat','motif':'stars'},'data':{'word':'CHÚC MỪNG NĂM MỚI'} },
+  { 'id':'m195-mint-cats-15-ocean','name':'Nhà trẻ · Biển sâu','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'ocean','font':'baloo','motif':'cats'},'data':{'title':'NHÀ TRẺ','sub':'Bé vui · Mẹ yên tâm','brand':'NHÀ TRẺ AN KHANG','phone':'028 3579 2468'} },
+  { 'id':'m195-stripe-pastel-11-coffee','name':'Sale sốc · Nâu cà phê','spec':{'kind':'phuon','shape':'feather','layout':'stripe','palette':'coffee','font':'bungee','motif':'percent'},'data':{'title':'SALE 50%','sub':'Duy nhất cuối tuần này','brand':'THU HÀ FASHION','phone':''} },
+  { 'id':'m195-gach-bong-com-navy','name':'Gạch bông · Navy','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'navy','font':'playfair','motif':'tile'},'data':{'title':'CƠM NHÀ','sub':'Cơm tấm · canh chua','brand':'NHÀ XƯA','phone':'0911 222 333'} },
+  { 'id':'m195-band-milktea-1-lavender','name':'Dải băng · Tím lavender','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'lavender','font':'playfair','motif':'tile'},'data':{'title':'BÁNH MÌ','sub':'Pate · chả lụa · thịt nướng','brand':'SÀI GÒN XƯA','phone':'0938 222 444'} },
+  { 'id':'m197-ocean-stars-13-green','name':'Giảm 50% · Xanh lá','spec':{'kind':'phuon','shape':'teardrop','layout':'solid','palette':'green','font':'bungee','motif':'stars'},'data':{'title':'GIẢM 50%','sub':'Xả kho cuối năm','brand':'GIA KHÁNH SPORT','phone':''} },
+  { 'id':'m197-solid-blackyellow-13-coffee-inkpaper','name':'Tuyển dụng · Giấy dó · mực son','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'inkpaper','font':'bvp','motif':'arrows'},'data':{'title':'TUYỂN NHÂN VIÊN','sub':'Lương 8–12 triệu · làm ngay','brand':'QUỐC BẢO MART','phone':'0909 123 456'} },
+  { 'id':'m197-band-green-8-candy','name':'Chào mừng · Kẹo hồng','spec':{'kind':'hand','layout':'band','palette':'candy','font':'montserrat','motif':'none'},'data':{'title':'CHÀO MỪNG','sub':'Hội nghị khách hàng 2027','brand':'AN KHANG GROUP'} },
+  { 'id':'m197-band-blackyellow-16-redgold','name':'Mở cửa · Đỏ vàng','spec':{'kind':'phuon','shape':'feather','layout':'band','palette':'redgold','font':'oswald','motif':'arrows'},'data':{'title':'MỞ CỬA','sub':'7:00 – 22:00 mỗi ngày','brand':'GIA KHÁNH MART','phone':'0909 456 789'} },
+  { 'id':'m197-mint-arrows-12-inkpaper','name':'Tuyển dụng · Giấy dó · mực son','spec':{'kind':'phuon','shape':'feather','layout':'stripe','palette':'inkpaper','font':'montserrat','motif':'arrows'},'data':{'title':'TUYỂN DỤNG','sub':'Phục vụ · Pha chế','brand':'AN KHANG COFFEE','phone':'0909 123 456'} },
+  { 'id':'m197-ca-phe-tet','name':'Cà phê · Tết','spec':{'kind':'phuon','shape':'feather','layout':'band','palette':'tet','font':'oswald','motif':'beans'},'data':{'title':'CÀ PHÊ','sub':'Rang xay mỗi sáng','brand':'GIA KHÁNH COFFEE','phone':'0909 123 456'} },
+  { 'id':'m197-khuyen-mai-candy','name':'Khuyến mãi · Kẹo hồng','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'candy','font':'bungee','motif':'percent'},'data':{'title':'MUA 1 TẶNG 1','sub':'Áp dụng đến hết tháng','brand':'GÁC NHỎ TEA','phone':'0911 222 333'} },
+  { 'id':'m197-thu-phap-tet-retro','name':'Thư pháp · Retro 70s','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'retro','font':'brush','motif':'enso'},'data':{'title':'PHÚC LỘC','sub':'Xuân an khang','brand':'AN KHANG','phone':''} },
+  { 'id':'m197-mo-cua-ocean','name':'Đang mở cửa · Biển sâu','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'ocean','font':'oswald','motif':'arrows'},'data':{'title':'ĐANG MỞ CỬA','sub':'Phục vụ 6:00 – 22:00','brand':'QUỐC BẢO MART','phone':'0909 123 456'} },
+  { 'id':'m197-retro-navy-blackyellow','name':'Retro 70s · Đen vàng','spec':{'kind':'phuon','shape':'teardrop','layout':'stripe','palette':'blackyellow','font':'bungee','motif':'rainbow'},'data':{'title':'OPEN','sub':'Mở cửa 7h – 22h','brand':'RETRO DINER','phone':''} },
+  { 'id':'m197-band-candy-11-candy','name':'Cà phê · Kẹo hồng','spec':{'kind':'phuon','shape':'feather','layout':'band','palette':'candy','font':'playfair','motif':'beans'},'data':{'title':'CÀ PHÊ','sub':'Rang xay nguyên chất','brand':'CÀ PHÊ BIỂN XANH','phone':'0905 222 111'} },
+  { 'id':'m197-day-cafe-mint','name':'Dây cà phê · Bạc hà','spec':{'kind':'bunting','pennant':'triangle','palette':'mint','font':'oswald','motif':'none'},'data':{'word':'COFFEE TIME'} },
+  { 'id':'m197-day-sale-coral','name':'Dây sale · San hô','spec':{'kind':'bunting','pennant':'swallow','palette':'coral','font':'bungee','motif':'stars'},'data':{'word':'SALE SỐC'} },
+  { 'id':'m197-mint-arrows-12-pastel-milktea','name':'Tuyển dụng · Hồng trà sữa','spec':{'kind':'phuon','shape':'feather','layout':'stripe','palette':'milktea','font':'montserrat','motif':'arrows'},'data':{'title':'TUYỂN DỤNG','sub':'Phục vụ · Pha chế','brand':'AN KHANG COFFEE','phone':'0909 123 456'} },
+  { 'id':'m197-mint-confetti-0-retro','name':'Khai trương · Retro 70s','spec':{'kind':'phuon','shape':'teardrop','layout':'solid','palette':'retro','font':'montserrat','motif':'confetti'},'data':{'title':'KHAI TRƯƠNG','sub':'Tặng ly cho 50 khách đầu','brand':'AN KHANG TEA','phone':'0909 123 456'} },
+  { 'id':'m197-chao-mung-inkpaper','name':'Chào mừng · Giấy dó · mực son','spec':{'kind':'hand','layout':'band','palette':'inkpaper','font':'montserrat','motif':'none'},'data':{'title':'CHÀO MỪNG','sub':'Hội nghị khách hàng 2027','brand':'AN KHANG GROUP'} },
+  { 'id':'m197-mint-confetti-0-milktea','name':'Khai trương · Hồng trà sữa','spec':{'kind':'phuon','shape':'teardrop','layout':'solid','palette':'milktea','font':'montserrat','motif':'confetti'},'data':{'title':'KHAI TRƯƠNG','sub':'Tặng ly cho 50 khách đầu','brand':'AN KHANG TEA','phone':'0909 123 456'} },
+  { 'id':'m197-co-tet-pastel','name':'Cờ Tết · Pastel','spec':{'kind':'hand','layout':'solid','palette':'pastel','font':'montserrat','motif':'stars'},'data':{'title':'CHÚC MỪNG','sub':'Tất niên công ty 2026','brand':'AN KHANG GROUP'} },
+  { 'id':'m197-meo-banh-inkpaper','name':'Dễ thương · Giấy dó · mực son','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'inkpaper','font':'baloo','motif':'cats'},'data':{'title':'TIỆM BÁNH','sub':'Bánh kem · cupcake','brand':'MÈO MOCHI','phone':'0938 456 789'} },
+  { 'id':'m197-tuyen-dung-coral','name':'Tuyển dụng · San hô','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'coral','font':'bvp','motif':'arrows'},'data':{'title':'TUYỂN NHÂN VIÊN','sub':'Lương 8–12 triệu · làm ngay','brand':'QUỐC BẢO MART','phone':'0909 123 456'} },
+  { 'id':'m197-band-coffee-14-ocean','name':'Chào mừng · Biển sâu','spec':{'kind':'hand','layout':'band','palette':'ocean','font':'montserrat','motif':'none'},'data':{'title':'CHÀO MỪNG','sub':'Hội nghị khách hàng 2027','brand':'AN KHANG GROUP'} },
+  { 'id':'m197-sinh-nhat-phuon-coral-candy','name':'Sinh nhật quán · Kẹo hồng','spec':{'kind':'phuon','shape':'teardrop','layout':'solid','palette':'candy','font':'baloo','motif':'hearts'},'data':{'title':'SINH NHẬT 3 TUỔI','sub':'Đồng giá 25k cả tuần','brand':'BẢO NGỌC TEA','phone':'0911 222 333'} },
+  { 'id':'m197-gach-bong-cafe-inkpaper-blackyellow','name':'Gạch bông · Đen vàng','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'blackyellow','font':'playfair','motif':'tile'},'data':{'title':'SÀI GÒN XƯA','sub':'Cà phê phin · bánh mì','brand':'GẠCH BÔNG CAFÉ','phone':'0909 123 456'} },
+  { 'id':'m197-band-tet-5-retro-navy','name':'Khai giảng · Navy','spec':{'kind':'hand','layout':'band','palette':'navy','font':'oswald','motif':'confetti'},'data':{'title':'KHAI GIẢNG','sub':'Năm học 2026 – 2027','brand':'TRƯỜNG THCS AN KHANG'} },
+  { 'id':'m199-lavender-hearts-3-coral-candy','name':'Spa & nail · Kẹo hồng','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'candy','font':'playfair','motif':'hearts'},'data':{'title':'SPA & NAIL','sub':'Giảm 20% tuần đầu','brand':'BẢO NGỌC SPA','phone':'0912 345 678'} },
+  { 'id':'m199-retro-kem-coral-pastel','name':'Retro 70s · Pastel','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'pastel','font':'bungee','motif':'rainbow'},'data':{'title':'GOOD VIBES','sub':'Kem · nước ép · smoothie','brand':'GROOVY','phone':'0912 345 678'} },
+  { 'id':'m199-gach-bong-banner-coral','name':'Gạch bông · San hô','spec':{'kind':'bunting','pennant':'swallow','palette':'coral','font':'playfair','motif':'tile'},'data':{'word':'KHAI TRƯƠNG'} },
+  { 'id':'m199-coral-percent-1-lavender','name':'Sale 30% · Tím lavender','spec':{'kind':'phuon','shape':'feather','layout':'stripe','palette':'lavender','font':'bungee','motif':'percent'},'data':{'title':'SALE 30%','sub':'Toàn bộ cửa hàng','brand':'THU HÀ FASHION','phone':''} },
+  { 'id':'m199-stripe-candy-6-navy','name':'Tuyển dụng · Navy','spec':{'kind':'phuon','shape':'feather','layout':'stripe','palette':'navy','font':'montserrat','motif':'arrows'},'data':{'title':'TUYỂN DỤNG','sub':'Phục vụ · Pha chế','brand':'AN KHANG COFFEE','phone':'0909 123 456'} },
+  { 'id':'m199-mint-arrows-12-pastel-lavender','name':'Tuyển dụng · Tím lavender','spec':{'kind':'phuon','shape':'feather','layout':'stripe','palette':'lavender','font':'montserrat','motif':'arrows'},'data':{'title':'TUYỂN DỤNG','sub':'Phục vụ · Pha chế','brand':'AN KHANG COFFEE','phone':'0909 123 456'} },
+  { 'id':'m199-day-cafe-redgold','name':'Dây cà phê · Đỏ vàng','spec':{'kind':'bunting','pennant':'triangle','palette':'redgold','font':'oswald','motif':'none'},'data':{'word':'COFFEE TIME'} },
+  { 'id':'m199-day-cafe-milktea-navy','name':'Dây cà phê · Navy','spec':{'kind':'bunting','pennant':'triangle','palette':'navy','font':'oswald','motif':'none'},'data':{'word':'COFFEE TIME'} },
+  { 'id':'m199-band-blackyellow-16-orange','name':'Mở cửa · Cam','spec':{'kind':'phuon','shape':'feather','layout':'band','palette':'orange','font':'oswald','motif':'arrows'},'data':{'title':'MỞ CỬA','sub':'7:00 – 22:00 mỗi ngày','brand':'GIA KHÁNH MART','phone':'0909 456 789'} },
+  { 'id':'m199-mint-arrows-12-inkpaper-coral','name':'Tuyển dụng · San hô','spec':{'kind':'phuon','shape':'feather','layout':'stripe','palette':'coral','font':'montserrat','motif':'arrows'},'data':{'title':'TUYỂN DỤNG','sub':'Phục vụ · Pha chế','brand':'AN KHANG COFFEE','phone':'0909 123 456'} },
+  { 'id':'m199-band-coffee-14-lavender','name':'Chào mừng · Tím lavender','spec':{'kind':'hand','layout':'band','palette':'lavender','font':'montserrat','motif':'none'},'data':{'title':'CHÀO MỪNG','sub':'Hội nghị khách hàng 2027','brand':'AN KHANG GROUP'} },
+  { 'id':'m199-band-milktea-1-coffee-green','name':'Dải băng · Xanh lá','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'green','font':'playfair','motif':'tile'},'data':{'title':'BÁNH MÌ','sub':'Pate · chả lụa · thịt nướng','brand':'SÀI GÒN XƯA','phone':'0938 222 444'} },
+  { 'id':'m199-khai-truong-pastel','name':'Khai trương · Pastel','spec':{'kind':'phuon','shape':'teardrop','layout':'solid','palette':'pastel','font':'montserrat','motif':'confetti'},'data':{'title':'KHAI TRƯƠNG','sub':'Giảm 20% toàn bộ menu','brand':'AN KHANG COFFEE','phone':'0909 123 456'} },
+  { 'id':'m199-band-candy-11-candy-blackyellow','name':'Cà phê · Đen vàng','spec':{'kind':'phuon','shape':'feather','layout':'band','palette':'blackyellow','font':'playfair','motif':'beans'},'data':{'title':'CÀ PHÊ','sub':'Rang xay nguyên chất','brand':'CÀ PHÊ BIỂN XANH','phone':'0905 222 111'} },
+  { 'id':'m199-meo-pastel-inkpaper','name':'Dễ thương · Giấy dó · mực son','spec':{'kind':'phuon','shape':'feather','layout':'band','palette':'inkpaper','font':'baloo','motif':'cats'},'data':{'title':'PET SHOP','sub':'Spa · đồ chơi thú cưng','brand':'BÉ BÔNG','phone':'0944 567 890'} },
+  { 'id':'m199-stripe-lavender-15-tet','name':'Cổ vũ · Tết','spec':{'kind':'hand','layout':'stripe','palette':'tet','font':'bungee','motif':'stars'},'data':{'title':'CỐ LÊN!','sub':'Lớp 12A1 · Hội thao 2026','brand':''} },
+  { 'id':'m199-stripe-lavender-4-milktea','name':'Đồng giá 99k · Hồng trà sữa','spec':{'kind':'phuon','shape':'teardrop','layout':'stripe','palette':'milktea','font':'montserrat','motif':'stars'},'data':{'title':'ĐỒNG GIÁ 99K','sub':'Chỉ hôm nay','brand':'QUỐC BẢO STORE','phone':''} },
+  { 'id':'m199-gach-bong-com-ocean','name':'Gạch bông · Biển sâu','spec':{'kind':'phuon','shape':'teardrop','layout':'band','palette':'ocean','font':'playfair','motif':'tile'},'data':{'title':'CƠM NHÀ','sub':'Cơm tấm · canh chua','brand':'NHÀ XƯA','phone':'0911 222 333'} },
+  { 'id':'m199-thu-phap-tra-candy-green','name':'Thư pháp · Xanh lá','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'green','font':'brush','motif':'enso'},'data':{'title':'TRÀ QUÁN','sub':'Thưởng trà · tĩnh tâm','brand':'AN NHIÊN','phone':'0909 868 686'} },
+  { 'id':'m199-thu-phap-cafe-lavender','name':'Thư pháp · Tím lavender','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'lavender','font':'brush','motif':'enso'},'data':{'title':'CÀ PHÊ','sub':'Rang xay mộc · pha phin','brand':'TĨNH','phone':'0909 333 555'} },
+  { 'id':'m199-retro-kem-coral-tet','name':'Retro 70s · Tết','spec':{'kind':'phuon','shape':'feather','layout':'solid','palette':'tet','font':'bungee','motif':'rainbow'},'data':{'title':'GOOD VIBES','sub':'Kem · nước ép · smoothie','brand':'GROOVY','phone':'0912 345 678'} },
+  { 'id':'m199-band-tet-5-retro-navy-milktea','name':'Khai giảng · Hồng trà sữa','spec':{'kind':'hand','layout':'band','palette':'milktea','font':'oswald','motif':'confetti'},'data':{'title':'KHAI GIẢNG','sub':'Năm học 2026 – 2027','brand':'TRƯỜNG THCS AN KHANG'} },
+  { 'id':'m199-retro-navy-blackyellow-tile','name':'Retro 70s · Gạch bông lam','spec':{'kind':'phuon','shape':'teardrop','layout':'stripe','palette':'tile','font':'bungee','motif':'rainbow'},'data':{'title':'OPEN','sub':'Mở cửa 7h – 22h','brand':'RETRO DINER','phone':''} },
+  { 'id':'m199-ocean-arrows-2-candy-inkpaper-coffee','name':'Mở cửa · Nâu cà phê','spec':{'kind':'phuon','shape':'feather','layout':'band','palette':'coffee','font':'oswald','motif':'arrows'},'data':{'title':'MỞ CỬA','sub':'7:00 – 22:00 mỗi ngày','brand':'GIA KHÁNH MART','phone':'0909 456 789'} },
 ];
 
 export const FG_DEFAULT_SPEC: FGSpec = {
@@ -341,6 +619,36 @@ export function motifEl(m: FGMotif, x: number, y: number, s: number, color: stri
       <g key={key} transform={tf}>
         <circle r={s * 0.32} fill={color} /><circle cx={-s * 0.1} cy={-s * 0.11} r={s * 0.08} fill={alt} opacity={0.8} />
       </g>);
+    case 'enso': {
+      const R = s * 0.42, C = 2 * Math.PI * R;
+      return <circle key={key} transform={tf} r={R} fill="none" stroke={color} strokeWidth={s * 0.11} strokeLinecap="round" strokeDasharray={`${(C * 0.82).toFixed(1)} ${C.toFixed(1)}`} />;
+    }
+    case 'tile': {
+      const d = s * 0.5, tf0 = `translate(${x.toFixed(1)} ${y.toFixed(1)})`;
+      return (
+        <g key={key} transform={tf0}>
+          <path d={`M0 ${-d}L${d} 0L0 ${d}L${-d} 0Z`} fill={color} />
+          <path d={`M0 ${-d * 0.45}L${d * 0.45} 0L0 ${d * 0.45}L${-d * 0.45} 0Z`} fill={alt} />
+          <circle r={d * 0.14} fill={color} />
+        </g>);
+    }
+    case 'rainbow': {
+      const R = s * 0.5, sw = R * 0.24, tf0 = `translate(${x.toFixed(1)} ${(y + R * 0.3).toFixed(1)})`;
+      return (
+        <g key={key} transform={tf0} fill="none" strokeWidth={sw}>
+          {[color, alt, color].map((c, i) => { const rr = R - sw / 2 - i * sw * 1.1; return <path key={i} d={`M${-rr} 0A${rr} ${rr} 0 0 1 ${rr} 0`} stroke={c} />; })}
+        </g>);
+    }
+    case 'cats': {
+      const e = s * 0.42, sw = e * 0.13, tf0 = `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rot % 40 - 20).toFixed(0)})`;
+      return (
+        <g key={key} transform={tf0}>
+          <path d={`M${-e * 0.92} ${-e * 0.2}L${-e * 0.78} ${-e * 1.05}L${-e * 0.28} ${-e * 0.72}M${e * 0.92} ${-e * 0.2}L${e * 0.78} ${-e * 1.05}L${e * 0.28} ${-e * 0.72}`} fill="none" stroke={color} strokeWidth={sw} strokeLinejoin="round" />
+          <ellipse rx={e} ry={e * 0.82} fill="none" stroke={color} strokeWidth={sw} />
+          <circle cx={-e * 0.36} cy={-e * 0.06} r={e * 0.11} fill={color} /><circle cx={e * 0.36} cy={-e * 0.06} r={e * 0.11} fill={color} />
+          <ellipse cx={-e * 0.58} cy={e * 0.28} rx={e * 0.15} ry={e * 0.1} fill={alt} /><ellipse cx={e * 0.58} cy={e * 0.28} rx={e * 0.15} ry={e * 0.1} fill={alt} />
+        </g>);
+    }
     case 'arrows': return <path key={key} transform={tf} d={`M${-s * 0.3} ${-s * 0.4} L${s * 0.2} 0 L${-s * 0.3} ${s * 0.4}`} fill="none" stroke={color} strokeWidth={s * 0.16} strokeLinecap="round" strokeLinejoin="round" />;
     default: return null;
   }
@@ -544,8 +852,9 @@ export function FlagPiece({ spec, data, logo, bleed = 0, marks = false, mirror =
   // hoạ tiết rải ngoài vùng chữ
   if (spec.motif !== 'none') {
     const r = rng(spec.motif.length * 97 + W + H);
-    const n = phuon ? 70 : 26;
-    const sz = phuon ? W * 0.075 : H * 0.09;
+    const bigM = spec.motif === 'enso' || spec.motif === 'tile' || spec.motif === 'rainbow' || spec.motif === 'cats';
+    const n = bigM ? (phuon ? 18 : 8) : phuon ? 70 : 26;
+    const sz = (phuon ? W * 0.075 : H * 0.09) * (bigM ? 2.3 : 1);
     const col = spec.layout === 'band' ? pal.bg : pal.alt;
     const col2 = spec.layout === 'band' ? pal.alt : pal.on;
     let placed = 0;

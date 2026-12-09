@@ -6,7 +6,7 @@ import { useRef, useState, type RefObject } from 'react';
 import { flushSync } from 'react-dom';
 import { Download, FileDown, Loader2, Sparkles } from 'lucide-react';
 import {
-  TK_FIELDS, TK_FONTS, TK_FONT_CSS, TK_PALETTES, TK_SHEET, TK_SIZES, TK_TEMPLATES, TK_THEMES, TK_TIERS, TK_BLEED_MM,
+  TK_FIELDS, TK_FONTS, TK_FONT_CSS, TK_PALETTES, TK_SHEET, TK_SIZES, TK_TEMPLATES, TK_STYLES, TK_THEMES, TK_TIERS, TK_BLEED_MM,
   TicketDieSvg, TicketSheetSvg, TicketSvg, dynSide, perRowOf, qrPayload, sampleData, seatOn, seatRows, serialOf,
   tkCount, tkSheetFit, tkSheetPages, tkSize, useTKFonts, type TKData, type TKSpec, type TKTemplate,
 } from '@/lib/ticket-engine';
@@ -29,7 +29,8 @@ export default function TicketPage() {
   const [data, setData] = useState<TKData>(() => sampleData(FIRST.theme));
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
+  const [styleFilter, setStyleFilter] = useState('all');
   const [sheet, setSheet] = useState<{ side: 'front' | 'back'; page: number }>({ side: 'front', page: 0 });
   const frontRef = useRef<HTMLDivElement | null>(null);
   const backRef = useRef<HTMLDivElement | null>(null);
@@ -187,8 +188,12 @@ export default function TicketPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${TK_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="tk-styles">
+                <button type="button" className={chip(styleFilter === 'all')} onClick={() => setStyleFilter('all')}>Mọi phong cách</button>
+                {TK_STYLES.map((x) => <button key={x.id} type="button" className={chip(styleFilter === x.id)} onClick={() => setStyleFilter(x.id)}>{x.name}</button>)}
+              </div>
               <div className={`grid gap-2.5 ${sz.card ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2'}`}>
-                {TK_TEMPLATES.map((t) => {
+                {TK_TEMPLATES.filter((t) => styleFilter === 'all' || TK_STYLES.find((x) => x.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.theme === t.spec.theme && spec.font === t.spec.font;
                   const ts = { ...specOf(t, spec), tier: t.spec.tier, foil: t.spec.foil || spec.foil };
                   const td = dirty ? data : { ...sampleData(t.spec.theme), prefix: data.prefix || sampleData(t.spec.theme).prefix };
@@ -312,9 +317,7 @@ export default function TicketPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.size}|${spec.stubSide}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.size}|${spec.stubSide}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div><div className="text-[11px] text-slate-400 mb-1">Mặt trước{sz.card ? '' : ` · cuống bên ${spec.stubSide === 'right' ? 'phải' : 'trái'} (xé theo răng cưa)`}</div>{card('front', frontRef)}</div>
               <div><div className="text-[11px] text-slate-400 mb-1">Mặt sau{sz.card ? ' · số thẻ + QR' : ''}</div>{card('back', backRef)}</div>

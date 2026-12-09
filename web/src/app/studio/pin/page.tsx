@@ -6,7 +6,7 @@
 import { useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  PIN_BACKS, PIN_FONTS, PIN_FONT_CSS, PIN_LAYOUTS, PIN_PALETTES, PIN_SAMPLES, PIN_SIZES, PIN_TEMPLATES, SAFE_INSET,
+  PIN_BACKS, PIN_FONTS, PIN_FONT_CSS, PIN_LAYOUTS, PIN_PALETTES, PIN_SAMPLES, PIN_SIZES, PIN_TEMPLATES, PIN_STYLES, SAFE_INSET,
   PinSheetSvg, PinSvg, defaultPinSpec, parseNames, pinItems, pinLayout, pinPages, pinSheetFit, pinSize, usePinFonts,
   type PinData, type PinLayoutId, type PinSpec,
 } from '@/lib/pin-engine';
@@ -47,7 +47,8 @@ export default function PinPage() {
   const [qty, setQty] = useState(String(pinSheetFit(defaultPinSpec.size).per));
   const [photo, setPhoto] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [allPages, setAllPages] = useState(false);
   const printRef = useRef<HTMLDivElement | null>(null);
   const print2Ref = useRef<HTMLDivElement | null>(null);
@@ -156,8 +157,13 @@ export default function PinPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${PIN_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="pin-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...PIN_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-2.5">
-                {PIN_TEMPLATES.map((t) => {
+                {PIN_TEMPLATES.filter((t) => styleFilter === 'all' || PIN_STYLES.find((st) => st.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette;
                   const td = t.spec.layout === spec.layout ? d1 : switchData(data, spec.layout, t.spec.layout);
                   return (
@@ -263,9 +269,7 @@ export default function PinPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, d1, d2, photo.length])} refitKey={`${spec.size}|${spec.back}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, d1, d2, photo.length])} refitKey={`${spec.size}|${spec.back}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="rounded-lg bg-[#E9ECF1] grid place-items-center p-5 aspect-[4/3]" data-testid="pin-preview">
                 <PinSvg spec={spec} data={d1} photo={photo} mode="guide" style={{ height: '100%', aspectRatio: '1 / 1', display: 'block' }} />

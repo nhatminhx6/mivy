@@ -141,6 +141,7 @@ export const GT_TEMPLATES: GTTemplate[] = [
   T('brush', 'paper', 'brush'), T('brush', 'inkdark', 'brush'), T('retro', 'retro', 'bungee'), T('retro', 'retroteal', 'bungee'),
   T('cute', 'pastel', 'baloo'), T('cute', 'mint', 'baloo'), T('minimal', 'mono', 'cormorant'), T('minimal', 'mononavy', 'playfair'),
   T('minimal', 'paper', 'prata'), T('cute', 'retro', 'baloo'),
+  T('brush', 'black', 'brush'), T('retro', 'navy', 'bungee'),
 ];
 export const defaultGTSpec = (): GTSpec => ({ ...GT_TEMPLATES[0].spec, size: 'a6', fold: true, foil: true });
 /** ép kim có hiệu lực khi bảng màu có phần vàng ánh kim + khách bật */

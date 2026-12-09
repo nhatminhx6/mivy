@@ -38,7 +38,7 @@ export default function FlyerPage() {
   const [dirty, setDirty] = useState(false); // khách đã sửa chữ → đổi mẫu giữ nguyên nội dung
   const [photo, setPhoto] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const frontRef = useRef<HTMLDivElement | null>(null);
   const backRef = useRef<HTMLDivElement | null>(null);
   const printFrontRef = useRef<HTMLDivElement | null>(null);
@@ -117,7 +117,7 @@ export default function FlyerPage() {
                 {FL_TEMPLATES.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="fl-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="fl-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-ink/[0.04] shadow-sm" style={{ aspectRatio: ratio }}>
                         <FlyerSvg spec={{ ...spec, ...t.spec }} data={dirty ? data : FL_SAMPLES[t.spec.layout]} photo={photo} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -206,9 +206,7 @@ export default function FlyerPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, photo.length])} refitKey={`${spec.size}|${spec.sides}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, photo.length])} refitKey={`${spec.size}|${spec.sides}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className={two ? 'grid grid-cols-2 gap-2' : ''}>
                 <div>

@@ -9,7 +9,7 @@ import { PrintRequest } from '@/components/PrintRequest';
 import { downloadBlob } from '@/lib/html-export';
 import { scaleImage } from '@/lib/image-utils';
 import { toDataUrl, selfContainedSvg, svgToJpeg, svgToSizedPdf } from '@/lib/svg-export';
-import { useNLFonts, NL_FONT_CSS, NL_TEMPLATES as TEMPLATES, NonlaSvg, defaultNLSpec, nlLayout, NL_SAMPLES, NL_SIZES, NL_PALETTES, NL_FONTS, NL_STRAPS, NL_METHODS, type NLSpec, type NLData, type NLLogo } from '@/lib/nonla-engine';
+import { useNLFonts, NL_FONT_CSS, NL_TEMPLATES as TEMPLATES, NonlaSvg, defaultNLSpec, nlLayout, NL_SAMPLES, NL_SIZES, NL_PALETTES, NL_FONTS, NL_STRAPS, NL_METHODS, NL_STYLES, type NLSpec, type NLData, type NLLogo } from '@/lib/nonla-engine';
 import { logoToMask } from '@/lib/tape-engine';
 import { useMauClickDeepLink } from '@/lib/use-mau-deeplink';
 async function readLogo(href: string): Promise<NLLogo> {
@@ -44,9 +44,10 @@ export default function StudioPage() {
   const [data, setData] = useState<NLData>(() => NL_SAMPLES[TEMPLATES[0].spec.layout]);
   const [selected, setSelected] = useState(TEMPLATES[0].id);
   const [logo, setLogo] = useState<{color: NLLogo; mask: NLLogo | null} | null>(null);
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [styleFilter, setStyleFilter] = useState('all');
   const view = useRef<Mockup3DHandle>(null);
   const flatRef = useRef<HTMLDivElement>(null);
   const printRef = useRef<HTMLDivElement>(null);
@@ -137,8 +138,11 @@ export default function StudioPage() {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
         <div className="min-w-0 space-y-4">
           <CollapsibleSection title="Mẫu thiết kế">
+            <div className="flex flex-wrap gap-1.5 mb-3" data-testid="nl-styles">
+              {NL_STYLES.map((st) => <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>)}
+            </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="nl-tpl" data-mau={t.id} aria-pressed={selected === t.id}
+              {TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => <button key={t.id} type="button" data-testid="nl-tpl" data-mau={t.id} aria-pressed={selected === t.id}
                 className={`rounded-lg border p-2 text-sm ${selected === t.id ? 'border-indigo-400 bg-indigo-500/15' : 'border-mv-hair'}`}
                 onClick={() => {
                   setData((current) => {
@@ -194,6 +198,7 @@ export default function StudioPage() {
         </div>
         <div className="glass-card space-y-3 rounded-2xl border border-indigo-500/40 p-4 lg:sticky lg:top-4">
           <div className="flex justify-between"><span className="font-bold">Xem trước</span><PreviewTabs value={tab} onChange={setTab} /></div>
+          {tab !== '3d' && <Mockup3DView hidden ref={view} build={build} rebuildKey={JSON.stringify([spec,data,logo])} refitKey={spec.size} className="aspect-[4/3] rounded-lg" />}
           {tab === '3d' && <Mockup3DView ref={view} build={build} rebuildKey={JSON.stringify([spec,data,logo])} refitKey={spec.size} className="aspect-[4/3] rounded-lg" />}
           <div ref={flatRef} data-testid="nl-preview" className={tab === '3d' ? 'hidden' : 'rounded-lg bg-stone-100 p-4 [&>svg]:w-full'}>
             <NonlaSvg {...art} />

@@ -9,7 +9,7 @@ import { PrintRequest } from '@/components/PrintRequest';
 import { downloadBlob } from '@/lib/html-export';
 import { scaleImage } from '@/lib/image-utils';
 import { toDataUrl, selfContainedSvg, svgToJpeg, svgToSizedPdf } from '@/lib/svg-export';
-import { useCtFonts, CT_FONT_CSS, CT_TEMPLATES as TEMPLATES, CT_FIELDS, CartonDieline, HeroThumb, ctSpecFor, ctSizesFor, ctSpecSize, CT_FLUTES, CT_BOARDS, CT_INKS, CT_PALETTES, CT_LAYOUTS, CT_FONTS, CT_ICONS, defaultCtData, type CtSpec, type CtData } from '@/lib/carton-engine';
+import { useCtFonts, CT_FONT_CSS, CT_TEMPLATES as TEMPLATES, CT_FIELDS, CartonDieline, HeroThumb, ctSpecFor, ctSizesFor, ctSpecSize, CT_FLUTES, CT_BOARDS, CT_INKS, CT_PALETTES, CT_LAYOUTS, CT_GU, CT_FONTS, CT_ICONS, defaultCtData, type CtSpec, type CtData } from '@/lib/carton-engine';
 
 
 
@@ -39,9 +39,10 @@ export default function StudioPage() {
   const [data, setData] = useState<CtData>(() => defaultCtData());
   const [selected, setSelected] = useState(TEMPLATES[0].id);
   const [logo, setLogo] = useState<string>('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [gu, setGu] = useState('all');
   const view = useRef<Mockup3DHandle>(null);
   const flatRef = useRef<HTMLDivElement>(null);
   const printRef = useRef<HTMLDivElement>(null);
@@ -133,8 +134,14 @@ export default function StudioPage() {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
         <div className="min-w-0 space-y-4">
           <CollapsibleSection title="Mẫu thiết kế">
+            <div className="flex flex-wrap gap-1.5 mb-3" data-testid="ct-gu">
+              {[{ id: 'all', name: 'Tất cả' }, ...CT_GU].map((g) => (
+                <button key={g.id} type="button" onClick={() => setGu(g.id)}
+                  className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${gu === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+              ))}
+            </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="ct-tpl" data-mau={t.id} aria-pressed={selected === t.id}
+              {TEMPLATES.filter((t) => gu === 'all' || CT_GU.find((g) => g.id === gu)?.layouts.includes(t.spec.layout)).map((t) => <button key={t.id} type="button" data-testid="ct-tpl" data-mau={t.id} aria-pressed={selected === t.id}
                 className={`rounded-lg border p-2 text-sm ${selected === t.id ? 'border-indigo-400 bg-indigo-500/15' : 'border-mv-hair'}`}
                 onClick={() => {
                   setData((current) => {
@@ -209,6 +216,7 @@ export default function StudioPage() {
         </div>
         <div className="glass-card space-y-3 rounded-2xl border border-indigo-500/40 p-4 lg:sticky lg:top-4">
           <div className="flex justify-between"><span className="font-bold">Xem trước</span><PreviewTabs value={tab} onChange={setTab} /></div>
+          {tab !== '3d' && <Mockup3DView hidden ref={view} build={build} rebuildKey={JSON.stringify([spec,data,logo])} refitKey={JSON.stringify(ctSpecSize(spec))} className="aspect-[4/3] rounded-lg" />}
           {tab === '3d' && <Mockup3DView ref={view} build={build} rebuildKey={JSON.stringify([spec,data,logo])} refitKey={JSON.stringify(ctSpecSize(spec))} className="aspect-[4/3] rounded-lg" />}
           <div ref={flatRef} data-testid="ct-preview" className={tab === '3d' ? 'hidden' : 'rounded-lg bg-stone-100 p-4 [&>svg]:w-full'}>
             <HeroThumb {...art} />

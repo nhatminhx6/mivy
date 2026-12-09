@@ -2,7 +2,6 @@
 
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
-import { drawIndustryPoster } from '@/lib/design-engine';
 import { CATEGORY_SAMPLES } from '@/lib/category-samples';
 import type { MarketingState, IndustryId, ThemeId } from '@/types';
 
@@ -29,19 +28,33 @@ function buildState(it: Item): MarketingState {
 
 function Card({ it }: { it: Item }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  // Tốc độ: design-engine nặng → tách chunk riêng, chỉ tải + vẽ khi thẻ sắp vào màn hình
+  // (showcase nằm dưới màn đầu) → không chặn tải trang / TBT.
   useEffect(() => {
     const c = ref.current; if (!c) return;
-    const st = buildState(it);
-    const render = (bg: HTMLImageElement | null) => {
-      try { drawIndustryPoster(c, st, 'launch', st.copies.launch, null, bg, null, 1); } catch { /* bỏ qua */ }
+    let cancelled = false;
+    const start = () => {
+      const st = buildState(it);
+      import('@/lib/design-engine').then(({ drawIndustryPoster }) => {
+        const render = (bg: HTMLImageElement | null) => {
+          if (cancelled) return;
+          try { drawIndustryPoster(c, st, 'launch', st.copies.launch, null, bg, null, 1); } catch { /* bỏ qua */ }
+        };
+        if (it.bg) { const im = new Image(); im.onload = () => render(im); im.onerror = () => render(null); im.src = it.bg; }
+        else render(null);
+      });
     };
-    if (it.bg) { const im = new Image(); im.onload = () => render(im); im.onerror = () => render(null); im.src = it.bg; }
-    else render(null);
+    if (typeof IntersectionObserver === 'undefined') { start(); return () => { cancelled = true; }; }
+    const io = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
+    }, { rootMargin: '300px' });
+    io.observe(c);
+    return () => { cancelled = true; io.disconnect(); };
   }, [it]);
   return (
     <Link href="/studio/marketing" className="glass-card !p-2 group block">
       <div className="overflow-hidden rounded-lg">
-        <canvas ref={ref} className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.04]" />
+        <canvas ref={ref} width={1080} height={1350} className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.04]" />
       </div>
       <div className="px-1.5 pt-2.5 pb-1 text-xs font-semibold text-slate-300">{it.label}</div>
     </Link>

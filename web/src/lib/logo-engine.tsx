@@ -88,12 +88,13 @@ export const LOGO_INDUSTRIES: { id: string; name: string; icons: string[] }[] = 
   { id: 'auto', name: 'Xe & sửa xe', icons: ['car', 'moto', 'wrench', 'gear', 'star', 'map'] },
 ];
 
-export type LogoKind = 'word-dot' | 'word-caps' | 'mono-h' | 'mono-stack' | 'badge' | 'icon-h' | 'icon-stack' | 'illus';
+export type LogoKind = 'word-dot' | 'word-caps' | 'mono-h' | 'mono-stack' | 'badge' | 'icon-h' | 'icon-stack' | 'illus' | 'framed' | 'block' | 'crest' | 'shield';
 export const LOGO_KINDS: { id: LogoKind; name: string }[] = [
   { id: 'word-dot', name: 'Chữ + điểm nhấn' }, { id: 'word-caps', name: 'Chữ in hoa' },
   { id: 'mono-h', name: 'Monogram ngang' }, { id: 'mono-stack', name: 'Monogram đứng' },
   { id: 'badge', name: 'Huy hiệu' }, { id: 'icon-h', name: 'Icon ngang' }, { id: 'icon-stack', name: 'Icon đứng' },
   { id: 'illus', name: 'Hình minh hoạ' },
+  { id: 'framed', name: 'Khung viền' }, { id: 'block', name: 'Khối nhãn' }, { id: 'crest', name: 'Monogram sang' }, { id: 'shield', name: 'Khiên' },
 ];
 export type Shape = 'circle' | 'ring' | 'square' | 'diamond';
 export const SHAPES: { id: Shape; name: string }[] = [
@@ -101,8 +102,8 @@ export const SHAPES: { id: Shape; name: string }[] = [
 ];
 export type Accent = 'dot' | 'swoosh' | 'spark';
 export const ACCENTS: { id: Accent; name: string }[] = [{ id: 'dot', name: 'Chấm' }, { id: 'swoosh', name: 'Gạch cong' }, { id: 'spark', name: 'Ngôi sao' }];
-export const usesIcon = (k: LogoKind) => k === 'icon-h' || k === 'icon-stack' || k === 'badge';
-export const usesShape = (k: LogoKind) => k !== 'word-dot' && k !== 'word-caps' && k !== 'illus';
+export const usesIcon = (k: LogoKind) => k === 'icon-h' || k === 'icon-stack' || k === 'badge' || k === 'shield';
+export const usesShape = (k: LogoKind) => k === 'mono-h' || k === 'mono-stack' || k === 'badge' || k === 'icon-h' || k === 'icon-stack';
 
 export interface LogoSpec { id: string; kind: LogoKind; fontId: string; palette: Palette; icon: string; shape: Shape; accent: Accent; art?: string }
 
@@ -132,7 +133,7 @@ export function generateLogos(opts: { gus: Gu[]; industry: string; seed: number;
     const kind = kinds[i % kinds.length];
     let font = fonts[fi++ % fonts.length];
     // chữ viết tay không hợp chữ in hoa giãn cách / chữ chạy vòng huy hiệu
-    for (let t = 0; t < fonts.length && font.script && (kind === 'word-caps' || kind === 'badge'); t++) font = fonts[fi++ % fonts.length];
+    for (let t = 0; t < fonts.length && font.script && (kind === 'word-caps' || kind === 'badge' || kind === 'framed' || kind === 'crest'); t++) font = fonts[fi++ % fonts.length];
     out.push({
       id: `${opts.seed}-${i}`, kind, fontId: font.id,
       palette: palettes[(i + Math.floor(i / palettes.length)) % palettes.length],
@@ -161,9 +162,9 @@ export function generateIllusLogos(opts: { gus: Gu[]; industry: string; seed: nu
 export const LOGO_GROUPS: { id: string; name: string; kinds: LogoKind[] }[] = [
   { id: 'illus', name: 'Hình minh hoạ', kinds: ['illus'] },
   { id: 'icon', name: 'Icon + tên', kinds: ['icon-h', 'icon-stack'] },
-  { id: 'word', name: 'Chữ', kinds: ['word-dot', 'word-caps'] },
-  { id: 'mono', name: 'Chữ cái đầu (monogram)', kinds: ['mono-h', 'mono-stack'] },
-  { id: 'badge', name: 'Huy hiệu', kinds: ['badge'] },
+  { id: 'word', name: 'Chữ', kinds: ['word-dot', 'word-caps', 'framed', 'block'] },
+  { id: 'mono', name: 'Chữ cái đầu (monogram)', kinds: ['mono-h', 'mono-stack', 'crest'] },
+  { id: 'badge', name: 'Huy hiệu', kinds: ['badge', 'shield'] },
 ];
 
 // ---------- đo chữ (canvas, cần font đã load) ----------
@@ -336,6 +337,95 @@ function layout(spec: LogoSpec, name: string, slogan: string, c: Colors, uid: st
       W, H: (slm ? sb + slm.desc : nb + m.desc) + pad, body: <>
         <image href={art.href} x={(W - aw) / 2} y={pad} width={aw} height={ah} filter={c.mono ? `url(#${uid}m)` : undefined} />
         {c.mono && <defs><filter id={`${uid}m`}><feColorMatrix type="matrix" values={c.mono === 'white' ? '0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0' : '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'} /></filter></defs>}
+        <T x={W / 2} y={nb} text={name} f={f} size={size} fill={c.ink} anchor="middle" />
+        {slm && <T x={W / 2} y={sb} text={sl} f={SANS} size={slSize} fill={c.accent} anchor="middle" ls={slLs} />}
+      </>,
+    };
+  }
+
+  if (spec.kind === 'framed') { // tên in hoa trong khung viền đôi, slogan dưới khung
+    const text = name.toLocaleUpperCase('vi'); const ls = 0.16;
+    const size = fit(text, f, 96, 760, ls);
+    const m = measure(text, f, size, ls);
+    const px = 46, py = 30;
+    const bw = m.w + px * 2, bh = m.asc + m.desc + py * 2;
+    const slSize = 24, slLs = 0.3;
+    const slm = sl ? measure(sl, SANS, slSize, slLs) : null;
+    const W = pad * 2 + Math.max(bw, slm ? slm.w : 0);
+    const bx = (W - bw) / 2, by = pad;
+    const sb = by + bh + 30 + (slm ? slm.asc : 0);
+    return {
+      W, H: (slm ? sb + slm.desc : by + bh) + pad, body: <>
+        <rect x={bx} y={by} width={bw} height={bh} fill="none" stroke={c.ink} strokeWidth={5} />
+        <rect x={bx + 10} y={by + 10} width={bw - 20} height={bh - 20} fill="none" stroke={c.accent} strokeWidth={2} />
+        <T x={W / 2} y={by + py + m.asc} text={text} f={f} size={size} fill={c.ink} anchor="middle" ls={ls} />
+        {slm && <T x={W / 2} y={sb} text={sl} f={SANS} size={slSize} fill={c.accent} anchor="middle" ls={slLs} />}
+      </>,
+    };
+  }
+
+  if (spec.kind === 'block') { // tên chữ sáng nằm trong khối màu bo góc (kiểu nhãn dán)
+    const size = fit(name, f, 100, 760);
+    const m = measure(name, f, size);
+    const px = 44, py = 28;
+    const bw = m.w + px * 2, bh = m.asc + m.desc + py * 2;
+    const slSize = 24, slLs = 0.28;
+    const slm = sl ? measure(sl, SANS, slSize, slLs) : null;
+    const W = pad * 2 + Math.max(bw, slm ? slm.w : 0);
+    const bx = (W - bw) / 2, by = pad;
+    const sb = by + bh + 28 + (slm ? slm.asc : 0);
+    return {
+      W, H: (slm ? sb + slm.desc : by + bh) + pad, body: <>
+        <rect x={bx} y={by} width={bw} height={bh} rx={bh * 0.22} fill={c.accent} />
+        <T x={W / 2} y={by + py + m.asc} text={name} f={f} size={size} fill={c.on} anchor="middle" />
+        {slm && <T x={W / 2} y={sb} text={sl} f={SANS} size={slSize} fill={c.ink} anchor="middle" ls={slLs} />}
+      </>,
+    };
+  }
+
+  if (spec.kind === 'crest') { // chữ cái đầu to + vạch kẻ có hoa văn thoi + tên in hoa giãn rộng
+    const ini = initials(name);
+    const im = measure(ini, f, 150);
+    const text = name.toLocaleUpperCase('vi'); const ls = 0.3;
+    const size = fit(text, SANS, 34, 700, ls);
+    const m = measure(text, SANS, size, ls);
+    const slSize = 20, slLs = 0.3;
+    const slm = sl ? measure(sl, SANS, slSize, slLs) : null;
+    const W = pad * 2 + Math.max(im.w, m.w, slm ? slm.w : 0, 320);
+    const ib = pad + im.asc;
+    const ry = ib + im.desc + 24;
+    const half = Math.max(110, m.w / 2);
+    const nb = ry + 26 + m.asc;
+    const sb = nb + m.desc + 16 + (slm ? slm.asc : 0);
+    return {
+      W, H: (slm ? sb + slm.desc : nb + m.desc) + pad, body: <>
+        <T x={W / 2} y={ib} text={ini} f={f} size={150} fill={c.ink} anchor="middle" />
+        <line x1={W / 2 - half} x2={W / 2 - 16} y1={ry} y2={ry} stroke={c.accent} strokeWidth={2.5} />
+        <line x1={W / 2 + 16} x2={W / 2 + half} y1={ry} y2={ry} stroke={c.accent} strokeWidth={2.5} />
+        <rect x={W / 2 - 6} y={ry - 6} width={12} height={12} fill={c.accent} transform={`rotate(45 ${W / 2} ${ry})`} />
+        <T x={W / 2} y={nb} text={text} f={SANS} size={size} fill={c.ink} anchor="middle" ls={ls} />
+        {slm && <T x={W / 2} y={sb} text={sl} f={SANS} size={slSize} fill={c.accent} anchor="middle" ls={slLs} />}
+      </>,
+    };
+  }
+
+  if (spec.kind === 'shield') { // khiên chứa icon, tên + slogan bên dưới
+    const sw = 200, sh = 236;
+    const size = fit(name, f, 84, 640);
+    const m = measure(name, f, size);
+    const slSize = 22, slLs = 0.26;
+    const slm = sl ? measure(sl, SANS, slSize, slLs) : null;
+    const W = pad * 2 + Math.max(sw, m.w, slm ? slm.w : 0);
+    const cx = W / 2, y0 = pad;
+    const sp = (w: number, h: number, t: number) => `M${cx - w / 2} ${t}L${cx + w / 2} ${t}L${cx + w / 2} ${t + h * 0.45}Q${cx + w / 2} ${t + h * 0.82} ${cx} ${t + h}Q${cx - w / 2} ${t + h * 0.82} ${cx - w / 2} ${t + h * 0.45}Z`;
+    const Icon = iconById(spec.icon); const is = sw * 0.5;
+    const nb = y0 + sh + 30 + m.asc;
+    const sb = nb + m.desc + 18 + (slm ? slm.asc : 0);
+    return {
+      W, H: (slm ? sb + slm.desc : nb + m.desc) + pad, body: <>
+        <path d={sp(sw, sh, y0)} fill={c.accent} />
+        <path d={sp(sw - 24, sh - 26, y0 + 12)} fill="none" stroke={c.on} strokeWidth={3} />
+        <g transform={`translate(${cx - is / 2},${y0 + sh * 0.42 - is / 2})`}><Icon size={is} color={c.on} weight="fill" /></g>
         <T x={W / 2} y={nb} text={name} f={f} size={size} fill={c.ink} anchor="middle" />
         {slm && <T x={W / 2} y={sb} text={sl} f={SANS} size={slSize} fill={c.accent} anchor="middle" ls={slLs} />}
       </>,

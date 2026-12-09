@@ -16,7 +16,7 @@ async function grab(page: Page, id: string) {
 }
 
 test('Lì xì & phong bì: mọi mẫu, khổ, nắp, cửa sổ, 3D, tải file', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1330875);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

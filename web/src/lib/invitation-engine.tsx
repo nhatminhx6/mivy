@@ -152,7 +152,16 @@ export const IV_TEMPLATES: IVTemplate[] = [
   { id: 'rt-ramat', name: 'Ra mắt retro', spec: { layout: 'retro', palette: 'retro', font: 'bungee', occ: 'ramat' } },
   { id: 'rt-gala', name: 'Tất niên retro', spec: { layout: 'retro', palette: 'retro-teal', font: 'bungee', occ: 'gala' } },
   { id: 'rt-khaitruong', name: 'Khai trương retro', spec: { layout: 'retro', palette: 'retro', font: 'montserrat', occ: 'khaitruong' } },
+  { id: 'gb-khaitruong', name: 'Khai trương gạch bông đỏ', spec: { layout: 'tile', palette: 'tile-red', font: 'playfair', occ: 'khaitruong' } },
   { id: 'tn-modern', name: 'Tốt nghiệp hiện đại', spec: { layout: 'modern', palette: 'white-navy', font: 'montserrat', occ: 'totnghiep' } },
+  { id: 'tp-totnghiep', name: 'Tốt nghiệp thư pháp', spec: { layout: 'brush', palette: 'paper', font: 'brush', occ: 'totnghiep' } },
+  { id: 'gb-hoithao', name: 'Hội thảo gạch bông lam', spec: { layout: 'tile', palette: 'tile', font: 'playfair', occ: 'hoithao' } },
+  { id: 'rt-kyniem', name: 'Kỷ niệm retro xanh ngọc', spec: { layout: 'retro', palette: 'retro-teal', font: 'bungee', occ: 'kyniem' } },
+  { id: 'rt-tangia', name: 'Tân gia retro', spec: { layout: 'retro', palette: 'retro', font: 'montserrat', occ: 'tangia' } },
+  { id: 'tp-gala', name: 'Tất niên thư pháp', spec: { layout: 'brush', palette: 'paper', font: 'brush', occ: 'gala' } },
+  { id: 'gb-ramat', name: 'Ra mắt gạch bông lam', spec: { layout: 'tile', palette: 'tile', font: 'playfair', occ: 'ramat' } },
+  { id: 'rt-totnghiep', name: 'Tốt nghiệp retro', spec: { layout: 'retro', palette: 'retro', font: 'bungee', occ: 'totnghiep' } },
+  { id: 'rt-hoinghi', name: 'Hội nghị retro xanh ngọc', spec: { layout: 'retro', palette: 'retro-teal', font: 'montserrat', occ: 'hoinghi' } },
 ];
 export const defaultIVSpec = (): IVSpec => ({ ...IV_TEMPLATES[2].spec, size: 'dl', fold: false, foil: true, lunar: true, rsvpCard: true });
 export const ivHasFoil = (spec: IVSpec) => spec.foil && ivPalette(spec.palette).foil;

@@ -39,23 +39,44 @@ export const brLayout = (id: string) => BR_LAYOUTS.find((l) => l.id === id) || B
 /** vai trò 3 ô mặt ngoài (trái→phải) */
 export const outsideRoles = (l: BRLayout): Role[] => [l.flap, 'back', 'cover'];
 
-export interface BRSpec { layout: string; palette: string; font: string }
+export type BRMotif = 'none' | 'enso' | 'tile' | 'retro' | 'cute';
+export const BR_STYLES: { id: BRMotif; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
+];
+export interface BRSpec { layout: string; palette: string; font: string; motif?: BRMotif }
 export interface BRTemplate { id: string; name: string; spec: BRSpec }
 const PICKS: Record<string, [string, string][]> = {
   company: [['navy', 'montserrat'], ['indigo', 'bvp'], ['dark', 'oswald']],
-  spa: [['rose', 'playfair'], ['dark', 'playfair'], ['purple', 'playfair']],
-  restaurant: [['forest', 'baloo'], ['clay', 'oswald'], ['red', 'baloo']],
+  spa: [['rose', 'playfair'], ['dark', 'playfair'], ['purple', 'playfair'], ['red', 'playfair'], ['navy', 'playfair'], ['teal', 'playfair'], ['forest', 'playfair'], ['clay', 'playfair']],
+  restaurant: [['forest', 'baloo'], ['clay', 'oswald'], ['red', 'baloo'], ['navy', 'baloo'], ['purple', 'baloo'], ['rose', 'baloo'], ['teal', 'baloo'], ['orange', 'baloo']],
   school: [['indigo', 'montserrat'], ['orange', 'baloo'], ['teal', 'montserrat']],
   realestate: [['dark', 'playfair'], ['teal', 'montserrat'], ['navy', 'playfair']],
-  clinic: [['teal', 'bvp'], ['navy', 'bvp'], ['indigo', 'montserrat']],
-  cafe: [['clay', 'playfair'], ['dark', 'oswald'], ['forest', 'baloo']],
-  gym: [['dark', 'oswald'], ['orange', 'montserrat'], ['red', 'oswald']],
+  clinic: [['teal', 'bvp'], ['navy', 'bvp'], ['indigo', 'montserrat'], ['red', 'bvp'], ['purple', 'bvp'], ['rose', 'bvp'], ['forest', 'bvp'], ['clay', 'bvp']],
+  cafe: [['clay', 'playfair'], ['dark', 'oswald'], ['forest', 'baloo'], ['red', 'playfair'], ['navy', 'playfair'], ['purple', 'playfair'], ['rose', 'playfair'], ['teal', 'playfair']],
+  gym: [['dark', 'oswald'], ['orange', 'montserrat'], ['red', 'oswald'], ['navy', 'oswald'], ['purple', 'oswald'], ['rose', 'oswald'], ['teal', 'oswald'], ['forest', 'oswald']],
   travel: [['teal', 'montserrat'], ['orange', 'baloo'], ['navy', 'playfair']],
-  studio: [['rose', 'playfair'], ['dark', 'playfair'], ['purple', 'montserrat']],
+  studio: [['rose', 'playfair'], ['dark', 'playfair'], ['purple', 'montserrat'], ['red', 'playfair'], ['navy', 'playfair'], ['teal', 'playfair'], ['forest', 'playfair'], ['clay', 'playfair']],
 };
 export const BR_TEMPLATES: BRTemplate[] = BR_LAYOUTS.flatMap((l) =>
-  (PICKS[l.id] || []).map(([palette, font]) => ({ id: `${l.id}-${palette}`, name: `${l.name} · ${flPalette(palette).name}`, spec: { layout: l.id, palette, font } })),
-);
+  (PICKS[l.id] || []).map(([palette, font]) => ({ id: `${l.id}-${palette}`, name: `${l.name} · ${flPalette(palette).name}`, spec: { layout: l.id, palette, font, motif: 'none' as BRMotif } })),
+).concat(([
+  ['cafe', 'inkpaper', 'brush', 'enso'], ['spa', 'inkpaper', 'brush', 'enso'],
+  ['restaurant', 'tileblue', 'playfair', 'tile'], ['cafe', 'tileblue', 'playfair', 'tile'],
+  ['gym', 'retro70', 'bungee', 'retro'], ['travel', 'retro70', 'bungee', 'retro'],
+  ['school', 'candy', 'baloo', 'cute'], ['studio', 'candy', 'baloo', 'cute'],
+  ['clinic', 'tileblue', 'playfair', 'tile'], ['realestate', 'inkpaper', 'brush', 'enso'],
+  ['company', 'inkpaper', 'brush', 'enso'], ['school', 'tileblue', 'playfair', 'tile'],
+  ['cafe', 'retro70', 'bungee', 'retro'], ['spa', 'candy', 'baloo', 'cute'],
+] as [string, string, string, BRMotif][]).map(([layout, palette, font, motif]) => ({
+  id: `${layout}-${palette}-${motif}`, name: `${brLayout(layout).name} · ${BR_STYLES.find((x) => x.id === motif)!.name}`, spec: { layout, palette, font, motif },
+}))).concat(([
+  ['company', 'mint', 'montserrat'], ['spa', 'lavender', 'playfair'], ['restaurant', 'coral', 'baloo'], ['school', 'mustard', 'baloo'],
+  ['realestate', 'mint', 'playfair'], ['clinic', 'mint', 'bvp'], ['cafe', 'mustard', 'oswald'], ['gym', 'coral', 'oswald'],
+  ['travel', 'mint', 'montserrat'], ['studio', 'lavender', 'montserrat'], ['company', 'coral', 'bvp'], ['spa', 'mint', 'playfair'],
+  ['restaurant', 'mustard', 'oswald'], ['school', 'lavender', 'montserrat'], ['cafe', 'coral', 'playfair'], ['travel', 'mustard', 'baloo'],
+] as [string, string, string][]).map(([layout, palette, font]) => ({
+  id: `${layout}-${palette}`, name: `${brLayout(layout).name} · ${flPalette(palette).name}`, spec: { layout, palette, font, motif: 'none' as BRMotif },
+})));
 
 // ---------- nội dung ----------
 export type BRData = Record<string, string>;
@@ -908,6 +929,47 @@ export function BrochureSvg({ spec, data, side, bleed = false, guides = false, p
     );
   };
 
+
+  // hoạ tiết phong cách: dải mép trên/dưới (≤ 26 đơn vị, ngoài vùng chữ 30) + điểm nhấn
+  const motifEl = (): ReactNode => {
+    const m = spec.motif;
+    if (!m || m === 'none') return null;
+    const band = 26, X0 = -b, X1 = W + b;
+    if (m === 'enso') {
+      return (
+        <g data-deco="1" pointerEvents="none">
+          {/* ensō lớn đè chữ bìa → bỏ; thư pháp = mực tàu + ấn son ở mép */}
+          <rect x={X0} y={H - band + 6} width={X1 - X0} height={band - 6 + b} fill={p.ink} />
+          <rect x={X0} y={-b} width={X1 - X0} height={b + 8} fill={p.accent2} />
+        </g>
+      );
+    }
+    if (m === 'tile') {
+      const out: ReactNode[] = [];
+      for (let x = 0; x < W; x += band) for (const y of [0, H - band]) {
+        const cx = x + band / 2, cy = y + band / 2, h = band / 2;
+        out.push(<g key={`${x}-${y}`}><rect x={x} y={y} width={band + 0.5} height={band} fill={p.accent} />
+          <path d={`M${cx} ${cy - h * 0.85}L${cx + h * 0.85} ${cy}L${cx} ${cy + h * 0.85}L${cx - h * 0.85} ${cy}Z`} fill={p.paper} />
+          <circle cx={cx} cy={cy} r={h * 0.35} fill={p.accent2} /></g>);
+      }
+      return <g data-deco="1"><rect x={X0} y={-b} width={X1 - X0} height={b} fill={p.accent} /><rect x={X0} y={H} width={X1 - X0} height={b} fill={p.accent} />{out}</g>;
+    }
+    if (m === 'retro') {
+      const cols = [p.deep, p.accent2, p.accent];
+      return (
+        <g data-deco="1">
+          {cols.map((c2, i) => <rect key={`t${i}`} x={X0} y={i === 0 ? -b : i * 8} width={X1 - X0} height={(i === 0 ? b : 0) + 7} fill={c2} />)}
+          {cols.map((c2, i) => <rect key={`b${i}`} x={X0} y={H - 24 + i * 8} width={X1 - X0} height={7 + (i === 2 ? b : 0)} fill={c2} />)}
+        </g>
+      );
+    }
+    // cute: viền lượn sóng trên/dưới
+    const r = 13; let top = `M${X0} ${-b}L${X0} 0`, bot = `M${X0} ${H + b}L${X0} ${H}`;
+    for (let x = X0; x < X1; x += 2 * r) { top += `A${r} ${r} 0 0 0 ${x + 2 * r} 0`; bot += `A${r} ${r} 0 0 1 ${x + 2 * r} ${H}`; }
+    top += `L${X1} ${-b}Z`; bot += `L${X1} ${H + b}Z`;
+    return <g data-deco="1"><path d={top} fill={p.accent2} /><path d={bot} fill={p.accent2} /></g>;
+  };
+
   const body = panels.map((pn, i) => (
     <g key={i} data-panel={`${pn.x},${pn.w}`} data-role={pn.role}>{render(pn.role, pn.x, pn.w, side === 'inside' ? i + 1 : 0)}</g>
   ));
@@ -917,6 +979,7 @@ export function BrochureSvg({ spec, data, side, bleed = false, guides = false, p
     <svg viewBox={vb} xmlns="http://www.w3.org/2000/svg" style={style} preserveAspectRatio="xMidYMid meet">
       <defs>{defs}</defs>
       {body}
+      {motifEl()}
       {guides && folds.map((fx, i) => <line key={i} x1={fx} y1={0} x2={fx} y2={H} stroke="#7C8796" strokeWidth={3} strokeDasharray="14 12" opacity={0.55} data-guide="1" />)}
     </svg>
   );

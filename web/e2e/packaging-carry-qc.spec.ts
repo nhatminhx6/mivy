@@ -7,7 +7,7 @@ import path from 'path';
 const OUT = process.env.QC_OUT || path.join(__dirname, '..', 'test-results', 'carry');
 
 test('Hộp quai xách: mọi mẫu × cỡ, khuôn bế, 3D, tải file; hộp/túi vẫn chạy', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(1_200_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -18,9 +18,14 @@ test('Hộp quai xách: mọi mẫu × cỡ, khuôn bế, 3D, tải file; hộp/
   await expect(kinds.nth(2)).toHaveAttribute('data-active', 'true', { timeout: 60_000 });
   await expect(kinds.nth(2)).toHaveText('Hộp quai xách');
   const tpls = page.getByTestId('pkg-tpl');
-  await expect(tpls).toHaveCount(7, { timeout: 30_000 });
+  await expect(tpls).toHaveCount(28, { timeout: 30_000 });
   // thumbnail 3D mỗi mẫu là ảnh tĩnh
-  await expect(page.locator('[data-testid="pkg-tpl"] img')).toHaveCount(7, { timeout: 60_000 });
+  // thumbnail chỉ dựng khi gần màn hình → cuộn tới từng ô rồi chờ ảnh
+  for (let i = 0; i < 28; i++) {
+    await tpls.nth(i).scrollIntoViewIfNeeded();
+    await expect(tpls.nth(i).locator('img')).toHaveCount(1, { timeout: 60_000 });
+  }
+  await page.getByTestId('tab-3d').first().click(); // bản thiết kế là mặc định
   const view3d = page.getByTestId('mockup-3d').first();
   await expect(view3d.locator('canvas')).toHaveCount(1, { timeout: 30_000 });
   await expect(view3d.getByText('Kéo để xoay')).toBeVisible({ timeout: 30_000 });
@@ -38,7 +43,7 @@ test('Hộp quai xách: mọi mẫu × cỡ, khuôn bế, 3D, tải file; hộp/
   const sizes = page.getByTestId('pkg-size');
   await expect(sizes).toHaveCount(3);
   let n = 0;
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 28; i++) {
     await tpls.nth(i).click();
     await expect(tpls.nth(i)).toHaveAttribute('data-active', 'true');
     for (let z = 0; z < 3; z++) {
@@ -87,17 +92,23 @@ test('Hộp quai xách: mọi mẫu × cỡ, khuôn bế, 3D, tải file; hộp/
   // hộp giấy: vẫn mặc định hộp lùn 80×80×80; túi giấy vẫn dựng được
   await kinds.nth(0).click();
   await expect(kinds.nth(0)).toHaveAttribute('data-active', 'true');
-  await expect(tpls).toHaveCount(6);
+  await expect(tpls).toHaveCount(76);
   await expect(sizes.first()).toHaveText('Hộp nhỏ 80×80×80');
   await expect(sizes.first()).toHaveClass(/border-indigo-400/);
-  await expect(page.locator('[data-testid="pkg-tpl"] img')).toHaveCount(6, { timeout: 60_000 });
+  // ảnh thu nhỏ 3D chỉ dựng khi khung gần vùng nhìn → cuộn qua từng mẫu
+  for (let i = 0; i < 76; i++) { await tpls.nth(i).scrollIntoViewIfNeeded(); await page.waitForTimeout(120); }
+  await expect(page.locator('[data-testid="pkg-tpl"] img')).toHaveCount(76, { timeout: 90_000 });
   await page.waitForTimeout(800);
   await view3d.screenshot({ path: path.join(OUT, 'box.png') });
+  for (let i = 22; i < 76; i++) await tpls.nth(i).screenshot({ path: path.join(OUT, `box-moi-${i + 1}.png`) });
   await kinds.nth(1).click();
-  await expect(tpls).toHaveCount(6);
-  await expect(page.locator('[data-testid="pkg-tpl"] img')).toHaveCount(6, { timeout: 60_000 });
+  await expect(tpls).toHaveCount(76);
+  // ảnh thu nhỏ 3D chỉ dựng khi khung gần vùng nhìn → cuộn qua từng mẫu
+  for (let i = 0; i < 76; i++) { await tpls.nth(i).scrollIntoViewIfNeeded(); await page.waitForTimeout(120); }
+  await expect(page.locator('[data-testid="pkg-tpl"] img')).toHaveCount(76, { timeout: 90_000 });
   await page.waitForTimeout(800);
   await view3d.screenshot({ path: path.join(OUT, 'bag.png') });
+  for (let i = 22; i < 76; i++) await tpls.nth(i).screenshot({ path: path.join(OUT, `bag-moi-${i + 1}.png`) });
   // quay lại hộp quai: chữ khách vẫn giữ
   await kinds.nth(2).click();
   await expect(page.getByTestId('pkg-brand')).toHaveValue('BẢO NGỌC CAKE');

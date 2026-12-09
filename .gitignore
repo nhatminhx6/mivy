@@ -1,0 +1,7 @@
+.next-audit/
+
+# ảnh gốc bảo tàng tải về để chọn (nặng)
+output/thuphap/museum/print/
+output/thuphap/museum/web/
+output/thuphap/met/orig/
+output/thuphap/met/web/

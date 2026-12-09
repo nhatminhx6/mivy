@@ -46,14 +46,14 @@ async function audit(page: Page, label: string) {
 }
 
 test('Nam châm: mọi mẫu × hình, chữ dài, tải file, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1748500);
   fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(SHOTS, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/studio/magnet');
   const tpls = page.getByTestId('mg-tpl');
-  await expect(tpls).toHaveCount(25, { timeout: 90_000 });
+  await expect(tpls).toHaveCount(140, { timeout: 90_000 });
   await page.getByTestId('tab-flat').click();
   const shapes = page.getByTestId('mg-shape');
   const nShapes = await shapes.count();

@@ -46,9 +46,15 @@ export const CV_FONTS: CVFont[] = [
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
 ];
-export const cvFont = (id: string) => CV_FONTS.find((f) => f.id === id) || CV_FONTS[0];
+/** font riêng cho bố cục phong cách (không gộp vào CV_FONTS vì ghép hình đã tự thêm) */
+export const CV_STYLE_FONTS: CVFont[] = [
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Tròn dễ thương', family: 'Baloo 2', weight: 800 },
+];
+export const cvFont = (id: string) => [...CV_FONTS, ...CV_STYLE_FONTS].find((f) => f.id === id) || CV_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const CV_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');`;
+export const CV_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Dancing+Script:wght@700&family=Great+Vibes&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useCVFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -64,7 +70,7 @@ export function useCVFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = [...CV_FONTS.map((f) => `${f.weight} 40px "${f.family}"`), `italic 500 40px "Cormorant Garamond"`, `600 40px "${BODY}"`];
+    const probe = [...CV_FONTS.map((f) => `${f.weight} 40px "${f.family}"`), `italic 500 40px "Cormorant Garamond"`, `600 40px "${BODY}"`, '400 40px "Mansalva"', '400 40px "Bungee"', '800 40px "Baloo 2"'];
     sheet
       .then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123 &'))))
       .catch(() => null)
@@ -82,12 +88,16 @@ export const CV_PALETTES: CVPalette[] = [
   { id: 'black', name: 'Đen', bg: '#141414', ink: '#F5F2EA', sub: '#B9B3A6', accent: '#C8A24A' },
   { id: 'blush', name: 'Hồng phấn', bg: '#F7E7E4', ink: '#5A2E33', sub: '#8C5E62', accent: '#C06C78' },
   { id: 'sage', name: 'Xanh rêu', bg: '#E8EEE4', ink: '#24372B', sub: '#56705C', accent: '#4C6B4F' },
+  { id: 'sumi', name: 'Giấy dó · son', bg: '#F3EBDA', ink: '#1E1A17', sub: '#5A5048', accent: '#A8262B' },
+  { id: 'tileblue', name: 'Gạch bông lam', bg: '#F4EEE0', ink: '#1F4E79', sub: '#4A6A8A', accent: '#C9573A' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', ink: '#3A2418', sub: '#6E4A36', accent: '#E8603C' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', ink: '#5B2340', sub: '#8A4D6A', accent: '#E2557A' },
   { id: 'navy', name: 'Navy', bg: '#1F2A44', ink: '#F3EFE6', sub: '#B8C0D4', accent: '#C8A24A' },
 ];
 export const cvPalette = (id: string) => CV_PALETTES.find((p) => p.id === id) || CV_PALETTES[0];
 
 // ---------- bố cục ----------
-export type CVLayout = 'single' | 'grid2' | 'grid3' | 'grid4' | 'grid6' | 'couple' | 'quote' | 'family' | 'center' | 'triptych';
+export type CVLayout = 'single' | 'grid2' | 'grid3' | 'grid4' | 'grid6' | 'couple' | 'quote' | 'family' | 'center' | 'triptych' | 'enso' | 'tile' | 'retro' | 'cute';
 export const CV_LAYOUTS: { id: CVLayout; name: string; photos: number }[] = [
   { id: 'single', name: '1 ảnh', photos: 1 },
   { id: 'couple', name: 'Ảnh cưới + tên', photos: 1 },
@@ -99,6 +109,14 @@ export const CV_LAYOUTS: { id: CVLayout; name: string; photos: number }[] = [
   { id: 'grid4', name: 'Ghép 4 ảnh', photos: 4 },
   { id: 'grid6', name: 'Ghép 6 ảnh', photos: 6 },
   { id: 'triptych', name: 'Bộ 3 tấm', photos: 1 },
+  { id: 'enso', name: 'Thư pháp · ảnh tròn Ensō', photos: 1 },
+  { id: 'tile', name: 'Khung gạch bông', photos: 1 },
+  { id: 'retro', name: 'Vòm retro cầu vồng', photos: 1 },
+  { id: 'cute', name: 'Khung dễ thương', photos: 1 },
+];
+const CV_STY = ['enso', 'tile', 'retro', 'cute'];
+export const CV_STYLES: { id: string; name: string }[] = [
+  { id: 'all', name: 'Tất cả' }, { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export const cvLayout = (id: string) => CV_LAYOUTS.find((l) => l.id === id) || CV_LAYOUTS[0];
 export const cvPanels = (layout: string) => (layout === 'triptych' ? 3 : 1);
@@ -132,15 +150,32 @@ export const CV_TEMPLATES: CVTemplate[] = [
   { id: 'grid3-black', name: 'Ghép 3 ảnh · đen', sample: 1, spec: { layout: 'grid3', palette: 'black', font: 'montserrat', edge: 'solid', land: true } },
   { id: 'grid4-blush', name: 'Ghép 4 ảnh · hồng', sample: 2, spec: { layout: 'grid4', palette: 'blush', font: 'dancing', edge: 'solid' } },
   { id: 'grid6-cream', name: 'Ghép 6 ảnh · kem', sample: 0, spec: { layout: 'grid6', palette: 'cream', font: 'playfair', edge: 'solid' } },
+  { id: 'st-enso', name: 'Thư pháp · ảnh tròn', sample: 0, spec: { layout: 'enso', palette: 'sumi', font: 'brush', edge: 'solid' } },
+  { id: 'st-enso-land', name: 'Thư pháp · ngang', sample: 3, spec: { layout: 'enso', palette: 'sumi', font: 'brush', edge: 'solid', land: true } },
+  { id: 'st-tile', name: 'Khung gạch bông', sample: 2, spec: { layout: 'tile', palette: 'tileblue', font: 'playfair', edge: 'solid' } },
+  { id: 'st-tile-land', name: 'Gạch bông · ngang', sample: 1, spec: { layout: 'tile', palette: 'tileblue', font: 'bvp', edge: 'solid', land: true } },
+  { id: 'st-retro', name: 'Vòm retro cầu vồng', sample: 1, spec: { layout: 'retro', palette: 'retro70', font: 'bungee', edge: 'solid' } },
+  { id: 'st-retro-land', name: 'Retro · ngang', sample: 0, spec: { layout: 'retro', palette: 'retro70', font: 'bungee', edge: 'solid', land: true } },
+  { id: 'st-cute', name: 'Khung dễ thương', sample: 2, spec: { layout: 'cute', palette: 'candy', font: 'baloo', edge: 'solid' } },
+  { id: 'st-cute-land', name: 'Dễ thương · ngang', sample: 3, spec: { layout: 'cute', palette: 'candy', font: 'baloo', edge: 'solid', land: true } },
+  { id: 'st-tile-retro', name: 'Gạch bông · cam đất', sample: 0, spec: { layout: 'tile', palette: 'retro70', font: 'playfair', edge: 'solid' } },
   { id: 'triptych', name: 'Bộ 3 tấm liền ảnh', sample: 3, spec: { layout: 'triptych', palette: 'white', font: 'playfair', edge: 'wrap' } },
+  { id: 'st-enso-blush', name: 'Thư pháp · hồng phấn', sample: 1, spec: { layout: 'enso', palette: 'blush', font: 'brush', edge: 'solid' } },
+  { id: 'st-tile-navy', name: 'Gạch bông · navy', sample: 2, spec: { layout: 'tile', palette: 'navy', font: 'playfair', edge: 'solid' } },
+  { id: 'st-retro-sage', name: 'Retro 70s · xanh lá mạ', sample: 1, spec: { layout: 'retro', palette: 'sage', font: 'bungee', edge: 'solid' } },
+  { id: 'st-cute-cream', name: 'Dễ thương · kem', sample: 2, spec: { layout: 'cute', palette: 'cream', font: 'baloo', edge: 'solid' } },
+  { id: 'st-enso-navy', name: 'Thư pháp · navy', sample: 0, spec: { layout: 'enso', palette: 'navy', font: 'brush', edge: 'solid' } },
+  { id: 'st-tile-cream', name: 'Gạch bông · kem', sample: 1, spec: { layout: 'tile', palette: 'cream', font: 'playfair', edge: 'solid' } },
+  { id: 'st-retro-black', name: 'Retro 70s · đen', sample: 2, spec: { layout: 'retro', palette: 'black', font: 'bungee', edge: 'solid' } },
+  { id: 'st-cute-blush', name: 'Dễ thương · hồng phấn', sample: 0, spec: { layout: 'cute', palette: 'blush', font: 'baloo', edge: 'solid' } },
 ];
 
 // ---------- chữ ----------
 export type CVData = Record<string, string>;
 export interface CVField { key: string; label: string; ph?: string; multiline?: boolean; layouts: CVLayout[] }
 export const CV_FIELDS: CVField[] = [
-  { key: 'title', label: 'Dòng chính', ph: 'Quốc Bảo & Thu Hà', layouts: ['couple', 'family', 'center'] },
-  { key: 'sub', label: 'Dòng phụ / ngày', ph: '12 · 12 · 2026', layouts: ['couple', 'family', 'center'] },
+  { key: 'title', label: 'Dòng chính', ph: 'Quốc Bảo & Thu Hà', layouts: ['couple', 'family', 'center', 'enso', 'tile', 'retro', 'cute'] },
+  { key: 'sub', label: 'Dòng phụ / ngày', ph: '12 · 12 · 2026', layouts: ['couple', 'family', 'center', 'enso', 'tile', 'retro', 'cute'] },
   { key: 'quote', label: 'Câu nói', ph: 'Hạnh phúc là được đi cùng nhau…', multiline: true, layouts: ['quote'] },
   { key: 'small', label: 'Dòng nhỏ', ph: '— Gia đình nhỏ', layouts: ['couple', 'quote'] },
 ];
@@ -214,6 +249,7 @@ export function photoSlots(layout: CVLayout, W: number, H: number): Rect[] {
   switch (layout) {
     case 'single': case 'quote': case 'center': return [{ x: 0, y: 0, w: W, h: H }];
     case 'triptych': return [{ x: 0, y: 0, w: W * 3 + CV_TRIP_GAP * 2, h: H }];
+    case 'enso': case 'tile': case 'retro': case 'cute': return [styleSlot(layout, W, H)];
     case 'couple': return land ? [{ x: 0, y: 0, w: W * 0.62, h: H }] : [{ x: 0, y: 0, w: W, h: H * 0.74 }];
     case 'family': {
       const m = Math.min(W, H) * 0.07;
@@ -235,6 +271,30 @@ export function photoSlots(layout: CVLayout, W: number, H: number): Rect[] {
       return Array.from({ length: 6 }, (_, i) => ({ x: (i % cols) * (cw + g), y: Math.floor(i / cols) * (ch + g), w: cw, h: ch }));
     }
   }
+}
+
+/** ô ảnh của bố cục phong cách: ngang = ảnh trái + chữ phải, dọc = ảnh trên + chữ dưới */
+export function styleSlot(layout: string, W: number, H: number): Rect {
+  const land = W > H, m = Math.min(W, H);
+  if (layout === 'enso') {
+    const R = land ? Math.min(H * 0.34, W * 0.23) : Math.min(W * 0.34, H * 0.25);
+    const cx = land ? W * 0.3 : W / 2, cy = land ? H / 2 : H * 0.38;
+    return { x: cx - R, y: cy - R, w: R * 2, h: R * 2 };
+  }
+  if (layout === 'tile') {
+    const b = m * 0.13;
+    return land ? { x: b, y: b, w: (W - b * 2) * 0.6, h: H - b * 2 } : { x: b, y: b, w: W - b * 2, h: (H - b * 2) * 0.6 };
+  }
+  if (layout === 'retro') return land ? { x: W * 0.07, y: H * 0.1, w: W * 0.44, h: H * 0.72 } : { x: W * 0.19, y: H * 0.1, w: W * 0.62, h: H * 0.5 };
+  const b = m * 0.1;
+  return land ? { x: b, y: b * 1.3, w: W * 0.52, h: H - b * 2.6 } : { x: b, y: b * 1.3, w: W - b * 2, h: H * 0.54 };
+}
+/** hình cắt ảnh theo phong cách */
+function styleClip(layout: string, s: Rect): string {
+  if (layout === 'enso') { const r = s.w / 2; return `M${s.x} ${s.y + r}A${r} ${r} 0 1 1 ${s.x + s.w} ${s.y + r}A${r} ${r} 0 1 1 ${s.x} ${s.y + r}Z`; }
+  if (layout === 'retro') { const r = s.w / 2; return `M${s.x} ${s.y + s.h}V${s.y + r}A${r} ${r} 0 0 1 ${s.x + s.w} ${s.y + r}V${s.y + s.h}Z`; }
+  const r = layout === 'cute' ? Math.min(s.w, s.h) * 0.12 : 0;
+  return `M${s.x + r} ${s.y}H${s.x + s.w - r}A${r} ${r} 0 0 1 ${s.x + s.w} ${s.y + r}V${s.y + s.h - r}A${r} ${r} 0 0 1 ${s.x + s.w - r} ${s.y + s.h}H${s.x + r}A${r} ${r} 0 0 1 ${s.x} ${s.y + s.h - r}V${s.y + r}A${r} ${r} 0 0 1 ${s.x + r} ${s.y}Z`;
 }
 
 // ô chạm mép mặt tranh → nới ra phần mép (khi "ảnh tràn mép") để ảnh chạy liền qua cạnh
@@ -380,7 +440,7 @@ export function CanvasSvg({ spec, data, photos, mode = 'face', panel = 0, style 
       : extend(s0, W, H, E);
     if (!p) return null;
     const ir = coverRect(s, p);
-    defs.push(<clipPath key={`c${i}`} id={`${u}-c${i}`}><rect x={f1(s.x)} y={f1(s.y)} width={f1(s.w)} height={f1(s.h)} /></clipPath>);
+    defs.push(<clipPath key={`c${i}`} id={`${u}-c${i}`}>{CV_STY.includes(spec.layout) ? <path d={styleClip(spec.layout, s)} /> : <rect x={f1(s.x)} y={f1(s.y)} width={f1(s.w)} height={f1(s.h)} />}</clipPath>);
     return (
       <g key={i} clipPath={`url(#${u}-c${i})`}>
         <image href={p.src} x={f1(ir.x)} y={f1(ir.y)} width={f1(ir.w)} height={f1(ir.h)} preserveAspectRatio="none" />
@@ -462,6 +522,77 @@ export function CanvasSvg({ spec, data, photos, mode = 'face', panel = 0, style 
         <g textAnchor="middle">
           {qs.lines.map((ln, i) => <text key={i} x={f1(W / 2)} y={f1(y0 + i * lh)} fontFamily={disp} fontWeight={it ? 500 : font.weight} fontStyle={it ? 'italic' : undefined} fontSize={f1(qs.size)} fill={pal.ink}>{ln}</text>)}
           {t('small') && <text x={f1(W / 2)} y={f1(y0 + (qs.lines.length - 1) * lh + sm * 2.4)} fontFamily={`"${BODY}"`} fontWeight={600} fontSize={f1(sm)} fill={pal.accent} letterSpacing={f1(sm * 0.15)}>{t('small')}</text>}
+        </g>
+      </>
+    );
+  } else if (CV_STY.includes(spec.layout)) {
+    const L = spec.layout, land = W > H, s0 = styleSlot(L, W, H);
+    const deco: ReactNode[] = [];
+    const sw = min * 0.012;
+    // vùng chữ
+    const gx = min * (L === 'retro' ? 0.15 : L === 'enso' ? 0.12 : 0.08);
+    const tb = land ? { x: s0.x + s0.w + gx, y: min * 0.12, w: W - (s0.x + s0.w + gx) - min * 0.09, h: H - min * 0.24 }
+      : { x: W * 0.1, y: s0.y + s0.h + min * (L === 'enso' ? 0.16 : 0.08), w: W * 0.8, h: H - (s0.y + s0.h + min * (L === 'enso' ? 0.16 : 0.08)) - min * (L === 'retro' ? 0.16 : 0.1) };
+    if (L === 'enso') {
+      const r = s0.w / 2 + sw * 2.2, cx = s0.x + s0.w / 2, cy = s0.y + s0.h / 2, a0 = -1.2, a1 = a0 + 1.74 * Math.PI;
+      const P = (a: number, rr: number) => `${f1(cx + rr * Math.cos(a))} ${f1(cy + rr * Math.sin(a))}`;
+      deco.push(<path key="e1" d={`M${P(a0, r)} A${f1(r)} ${f1(r)} 0 1 1 ${P(a1, r)}`} fill="none" stroke={pal.ink} strokeWidth={f1(sw * 2.6)} strokeLinecap="round" />);
+      deco.push(<path key="e2" d={`M${P(a0 + 0.35, r * 1.05)} A${f1(r * 1.05)} ${f1(r * 1.05)} 0 1 1 ${P(a1 - 0.3, r * 1.05)}`} fill="none" stroke={pal.ink} strokeWidth={f1(sw * 0.5)} strokeLinecap="round" opacity={0.5} />);
+      const q = r * 0.22;
+      deco.push(<rect key="seal" x={f1(cx + r * 0.62)} y={f1(cy + r * 0.62)} width={f1(q)} height={f1(q)} rx={f1(q * 0.08)} fill={pal.accent} />);
+      deco.push(<rect key="seal2" x={f1(cx + r * 0.62 + q * 0.17)} y={f1(cy + r * 0.62 + q * 0.17)} width={f1(q * 0.66)} height={f1(q * 0.66)} fill="none" stroke={pal.bg} strokeWidth={f1(q * 0.07)} />);
+    } else if (L === 'tile') {
+      const b = min * 0.13, t2 = b * 0.8;
+      defs.push(
+        <pattern key="tp" id={`${u}-tp`} width={f1(t2)} height={f1(t2)} patternUnits="userSpaceOnUse" x={f1(-t2 * 0.1)} y={f1(-t2 * 0.1)}>
+          <rect width={f1(t2)} height={f1(t2)} fill={pal.bg} />
+          <path fillRule="evenodd" fill={pal.ink} d={`M0 0H${f1(t2)}V${f1(t2)}H0Z M${f1(t2 / 2)} ${f1(t2 * 0.12)}L${f1(t2 * 0.88)} ${f1(t2 / 2)}L${f1(t2 / 2)} ${f1(t2 * 0.88)}L${f1(t2 * 0.12)} ${f1(t2 / 2)}Z`} />
+          {[[0, 0], [t2, 0], [0, t2], [t2, t2]].map(([x, y], i) => <circle key={i} cx={f1(x)} cy={f1(y)} r={f1(t2 * 0.2)} fill={pal.accent} />)}
+          <circle cx={f1(t2 / 2)} cy={f1(t2 / 2)} r={f1(t2 * 0.14)} fill={pal.accent} />
+        </pattern>,
+      );
+      const fr = `M${-E - ov} ${-E - ov}H${W + E + ov}V${H + E + ov}H${-E - ov}Z M${f1(b * 0.62)} ${f1(b * 0.62)}V${f1(H - b * 0.62)}H${f1(W - b * 0.62)}V${f1(b * 0.62)}Z`;
+      deco.push(<path key="fr" fillRule="evenodd" d={fr} fill={`url(#${u}-tp)`} />);
+      deco.push(<rect key="fr2" x={f1(b * 0.62)} y={f1(b * 0.62)} width={f1(W - b * 1.24)} height={f1(H - b * 1.24)} fill="none" stroke={pal.ink} strokeWidth={f1(sw * 0.6)} />);
+      deco.push(<rect key="ph" x={f1(s0.x)} y={f1(s0.y)} width={f1(s0.w)} height={f1(s0.h)} fill="none" stroke={pal.accent} strokeWidth={f1(sw * 0.8)} />);
+      if (!land) tb.y += min * 0.02; tb.h -= min * 0.05;
+    } else if (L === 'retro') {
+      const cols = [pal.accent, '#F2B33D', '#2E8C83'];
+      const r0 = s0.w / 2, cx = s0.x + r0, cy = s0.y + r0, bw = min * 0.022;
+      cols.forEach((c, k) => {
+        const r = r0 + bw * (0.9 + k * 1.15);
+        deco.push(<path key={`ra${k}`} d={`M${f1(cx - r)} ${f1(s0.y + s0.h)}V${f1(cy)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(cx + r)} ${f1(cy)}V${f1(s0.y + s0.h)}`} fill="none" stroke={c} strokeWidth={f1(bw)} />);
+      });
+      const sh = min * 0.022;
+      cols.forEach((c, k) => deco.push(<rect key={`rs${k}`} x={-E - ov} y={f1(H - sh * (3.6 - k * 1.2))} width={W + (E + ov) * 2} height={f1(sh)} fill={c} />));
+    } else {
+      const bw = min * 0.018, r = Math.min(s0.w, s0.h) * 0.12;
+      deco.push(<path key="cf" fillRule="evenodd" d={styleClip('cute', { x: s0.x - bw, y: s0.y - bw, w: s0.w + bw * 2, h: s0.h + bw * 2 }) + ' ' + styleClip('cute', s0)} fill="#FFFFFF" />);
+      deco.push(<rect key="cf2" x={f1(s0.x - bw * 2.2)} y={f1(s0.y - bw * 2.2)} width={f1(s0.w + bw * 4.4)} height={f1(s0.h + bw * 4.4)} rx={f1(r + bw * 2.2)} fill="none" stroke={pal.accent} strokeWidth={f1(bw * 0.5)} strokeDasharray={`${f1(bw * 1.2)} ${f1(bw * 1.0)}`} strokeLinecap="round" />);
+      const sr = min * 0.03, n = Math.ceil((W + 2 * (E + ov)) / (sr * 2));
+      let d = `M${-E - ov} ${-E - ov}V${f1(min * 0.025)}`;
+      for (let i = 0; i < n; i++) d += `a${f1(sr)} ${f1(sr)} 0 0 0 ${f1(sr * 2)} 0`;
+      deco.push(<path key="sc" d={`${d}V${-E - ov}Z`} fill={pal.accent} />);
+      const heart = (x: number, y: number, z: number, k: string, c: string) => <path key={k} d={`M${f1(x)} ${f1(y + z * 0.35)}C${f1(x - z * 1.1)} ${f1(y - z * 0.35)} ${f1(x - z * 0.45)} ${f1(y - z)} ${f1(x)} ${f1(y - z * 0.4)}C${f1(x + z * 0.45)} ${f1(y - z)} ${f1(x + z * 1.1)} ${f1(y - z * 0.35)} ${f1(x)} ${f1(y + z * 0.35)}Z`} fill={c} />;
+      deco.push(heart(s0.x + s0.w - r * 0.2, s0.y + r * 0.1, min * 0.045, 'h1', pal.accent));
+      deco.push(heart(s0.x + r * 0.15, s0.y + s0.h - r * 0.05, min * 0.032, 'h2', '#F2B33D'));
+      deco.push(<circle key="d1" cx={f1(s0.x - bw * 3)} cy={f1(s0.y + s0.h * 0.3)} r={f1(min * 0.01)} fill="#7CC6B5" />);
+      deco.push(<circle key="d2" cx={f1(s0.x + s0.w + bw * 3)} cy={f1(s0.y + s0.h * 0.7)} r={f1(min * 0.012)} fill="#F2B33D" />);
+    }
+    const up = L === 'retro';
+    const title = up ? t('title').toUpperCase() : t('title');
+    const ts = fitBlock(title, tb.w, tb.h * 0.66, min * (land ? 0.11 : 0.14), 2, font.family, font.weight, false, 1.15);
+    const lh = ts.size * 1.15;
+    const ss = t('sub') ? fitLS(t('sub'), tb.w, Math.min(min * 0.034, ts.size * 0.42), BODY, 600, 0.1) : 0;
+    const blockH = ts.lines.length * lh + (ss ? ss * 2.2 : 0);
+    const y0 = tb.y + (tb.h - blockH) / 2 + ts.size * 0.85;
+    const ax = land ? tb.x : W / 2, anchor = land ? 'start' : 'middle';
+    texts = (
+      <>
+        {deco}
+        <g textAnchor={anchor}>
+          {ts.lines.map((ln, i) => <text key={i} x={f1(ax)} y={f1(y0 + i * lh)} fontFamily={disp} fontWeight={font.weight} fontSize={f1(ts.size)} fill={pal.ink}>{ln}</text>)}
+          {ss > 0 && <text x={f1(ax)} y={f1(y0 + (ts.lines.length - 1) * lh + ss * 2.2)} fontFamily={`"${BODY}"`} fontWeight={600} fontSize={f1(ss)} fill={pal.accent} letterSpacing={f1(ss * 0.1)}>{t('sub')}</text>}
         </g>
       </>
     );

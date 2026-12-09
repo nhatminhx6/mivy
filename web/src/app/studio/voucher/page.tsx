@@ -35,7 +35,7 @@ export default function VoucherPage() {
   const [data, setData] = useState<VCData>(() => sampleData(FIRST.kind, FIRST.theme));
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [vcStyle, setVcStyle] = useState('all');
   const [sheet, setSheet] = useState<{ side: 'front' | 'back'; page: number }>({ side: 'front', page: 0 });
   const frontRef = useRef<HTMLDivElement | null>(null);
@@ -200,7 +200,7 @@ export default function VoucherPage() {
                   const ts = specOf(t, spec);
                   const td = dirty ? data : { ...sampleData(t.spec.kind, t.spec.theme), prefix: data.prefix, start: data.start, count: data.count };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="vc-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="vc-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="overflow-hidden shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}`, borderRadius: radius }}>
                         <VoucherSvg spec={ts} data={td} side="front" style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -290,9 +290,7 @@ export default function VoucherPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data.brand, data.tagline, data.title, data.value, data.valueNote, data.reward, data.cond, data.expiry, data.hotline, data.address, data.website, data.prefix, data.start])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data.brand, data.tagline, data.title, data.value, data.valueNote, data.reward, data.cond, data.expiry, data.hotline, data.address, data.website, data.prefix, data.start])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div><div className="text-[11px] text-slate-400 mb-1">Mặt trước{spec.kind === 'voucher' ? ' · bên trái là cuống lưu (xé theo răng cưa)' : ''}</div>{card('front', frontRef)}</div>
               <div><div className="text-[11px] text-slate-400 mb-1">Mặt sau</div>{card('back', backRef)}</div>

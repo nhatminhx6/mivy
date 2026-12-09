@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { AlertTriangle, CheckCircle2, Download, FileDown, ImagePlus, Loader2, RotateCcw, X } from 'lucide-react';
 import {
-  WM_EXTRA, WM_FIELDS, WM_FONTS, WM_FONT_CSS, WM_LAYOUTS, WM_OVERLAPS, WM_PALETTES, WM_ROLLS, WM_TEMPLATES, WM_WALLS,
+  WM_EXTRA, WM_FIELDS, WM_FONTS, WM_FONT_CSS, WM_LAYOUTS, WM_OVERLAPS, WM_PALETTES, WM_ROLLS, WM_TEMPLATES, WM_WALLS, WM_STYLES,
   MapSvg, MuralSvg, PanelSvg, defaultWMData, photoDpiWall, useWMFonts, wmLayout, wmPalette, wmPanels, wmScene,
   type WMData, type WMPhoto, type WMSpec, type WMTemplate,
 } from '@/lib/wallmural-engine';
@@ -66,7 +66,8 @@ export default function WallMuralPage() {
   const [photo, setPhoto] = useState<WMPhoto | null>(null);
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [flatView, setFlatView] = useState<'wall' | 'map'>('wall');
   const [wIn, setWIn] = useState('400'), [hIn, setHIn] = useState('270');
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -187,12 +188,15 @@ export default function WallMuralPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${WM_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="wm-styles">
+                {WM_STYLES.map((st) => <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>)}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {WM_TEMPLATES.map((t) => {
+                {WM_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   const ts: WMSpec = { ...spec, ...t.spec };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="wm-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="wm-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#ECE7DF] aspect-[4/3] grid place-items-center overflow-hidden">
                         <MuralSvg spec={ts} data={dirty ? data : defaultWMData(t.spec.layout)} photo={t.spec.layout === 'photo' ? photo : null} logo={logo} mode="thumb" style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -329,9 +333,7 @@ export default function WallMuralPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.W}|${spec.H}|${spec.obs.on}`} debounce={500} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.W}|${spec.H}|${spec.obs.on}`} debounce={500} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="flex items-center justify-end gap-1.5 text-[11px]">
                 <button type="button" onClick={() => setFlatView('wall')} className={chip(flatView === 'wall')}>Bức tường + vạch tấm</button>

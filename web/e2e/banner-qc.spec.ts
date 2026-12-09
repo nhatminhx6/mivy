@@ -43,7 +43,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('banner/backdrop: mọi mẫu × mọi khổ — chữ gọn, không đè', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(850_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -63,6 +63,7 @@ test('banner/backdrop: mọi mẫu × mọi khổ — chữ gọn, không đè',
         await tpls.nth(i).click();
         await audit(page, `loại ${k} khổ ${sz} mẫu ${i}`);
         if (i % 3 === 0) await page.getByTestId('bn-preview').screenshot({ path: path.join(OUT, `k${k}-s${s}-t${String(i).padStart(2, '0')}.png`) });
+        if (s === 0 && i >= (await tpls.count()) - 8) await page.getByTestId('bn-preview').screenshot({ path: path.join(OUT, `style-k${k}-${String(i).padStart(2, '0')}.png`) });
         n++;
       }
     }
@@ -117,6 +118,7 @@ test('banner: tải file in + ảnh 3D, khung 3D dựng được', async ({ page
   await expect(page.getByTestId('bn-tpl').first()).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText('Kéo để xoay')).toBeVisible({ timeout: 60_000 });
   await expect(page.getByText('chưa hỗ trợ xem 3D')).toHaveCount(0);
+  { const t3 = page.getByTestId('tab-3d'); if (await t3.count()) await t3.first().click(); } // bản thiết kế là mặc định
   await page.getByTestId('mockup-3d').screenshot({ path: path.join(OUT, '3d-banner.png') });
   const grab = async (id: string) => {
     const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 150_000 }), page.getByTestId(id).click()]);
@@ -137,6 +139,7 @@ test('banner: tải file in + ảnh 3D, khung 3D dựng được', async ({ page
   await page.getByTestId('bn-kind').nth(1).click();
   await page.waitForTimeout(3000);
   await expect(page.getByText('chưa hỗ trợ xem 3D')).toHaveCount(0);
+  { const t3 = page.getByTestId('tab-3d'); if (await t3.count()) await t3.first().click(); } // bản thiết kế là mặc định
   await page.getByTestId('mockup-3d').screenshot({ path: path.join(OUT, '3d-backdrop.png') });
   await page.getByTestId('bn-tpl').nth(9).click(); // đám cưới
   await page.waitForTimeout(2500);

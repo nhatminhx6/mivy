@@ -5,7 +5,7 @@
 import { useRef, useState, type ChangeEvent, type ReactNode, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  NAPKIN, SLEEVE, SLEEVE_FLAT, TW_BLEED_MM, TW_FIELDS, TW_FONTS, TW_FONT_CSS, TW_LINER_SIZES, TW_PALETTES, TW_SAMPLES, TW_STYLES, TW_TEMPLATES,
+  NAPKIN, SLEEVE, SLEEVE_FLAT, TW_BLEED_MM, TW_FIELDS, TW_FONTS, TW_FONT_CSS, TW_LINER_SIZES, TW_PALETTES, TW_GU, TW_SAMPLES, TW_STYLES, TW_TEMPLATES,
   LinerSvg, NapkinFaceSvg, NapkinPrintSvg, SleeveDielineSvg, SleeveFace, defaultTWData, twLinerSize, twPalette, twStyle, useTWFonts,
   type TWData, type TWSpec,
 } from '@/lib/tableware-engine';
@@ -53,7 +53,8 @@ export default function TablewarePage() {
   const [dirty, setDirty] = useState(false);
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [gu, setGu] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [item, setItem] = useState<Item>('liner');
   const fileRef = useRef<HTMLInputElement | null>(null);
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -144,12 +145,18 @@ export default function TablewarePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu theo kiểu quán (${TW_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="tw-gu">
+                {[{ id: 'all', name: 'Tất cả' }, ...TW_GU].map((g) => (
+                  <button key={g.id} type="button" onClick={() => setGu(g.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${gu === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {TW_TEMPLATES.map((t) => {
+                {TW_TEMPLATES.filter((t) => gu === 'all' || TW_GU.find((g) => g.id === gu)?.styles.includes(t.spec.style)).map((t) => {
                   const on = spec.style === t.spec.style && spec.palette === t.spec.palette;
                   const d = dirty ? switchStyleData(data, spec.style, t.spec.style) : TW_SAMPLES[t.spec.style];
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="tw-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="tw-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm bg-white" style={{ aspectRatio: '420 / 297' }}>
                         <LinerSvg spec={{ ...spec, ...t.spec, liner: 'a3' }} data={d} logo={lgo} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -248,9 +255,7 @@ export default function TablewarePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={spec.liner} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={spec.liner} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="flex gap-1.5" data-testid="tw-items">
                 {ITEMS.map((it) => <button key={it.id} type="button" onClick={() => setItem(it.id)} className={chip(item === it.id)} data-testid={`tw-item-${it.id}`}>{it.name}</button>)}

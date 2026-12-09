@@ -40,7 +40,7 @@ export const SF_LAYOUTS: { id: SfLayout; name: string }[] = [
   { id: 'center', name: 'Ô giữa' },
   { id: 'social', name: 'Bài đăng mạng xã hội' },
 ];
-export type SfDeco = 'flowers' | 'balloons' | 'fireworks' | 'confetti' | 'laurel' | 'stars' | 'none';
+export type SfDeco = 'flowers' | 'balloons' | 'fireworks' | 'confetti' | 'laurel' | 'stars' | 'enso' | 'tile' | 'retro' | 'cats' | 'none';
 export const SF_DECOS: { id: SfDeco; name: string }[] = [
   { id: 'flowers', name: 'Hoa & lá' },
   { id: 'balloons', name: 'Bóng bay' },
@@ -48,7 +48,17 @@ export const SF_DECOS: { id: SfDeco; name: string }[] = [
   { id: 'confetti', name: 'Giấy kim tuyến' },
   { id: 'laurel', name: 'Cành nguyệt quế' },
   { id: 'stars', name: 'Ngôi sao' },
+  { id: 'enso', name: 'Vòng thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Cầu vồng retro' },
+  { id: 'cats', name: 'Mèo dễ thương' },
   { id: 'none', name: 'Không' },
+];
+export const SF_STYLES: { id: string; name: string; decos: SfDeco[] }[] = [
+  { id: 'thuphap', name: 'Thư pháp', decos: ['enso'] },
+  { id: 'gachbong', name: 'Gạch bông', decos: ['tile'] },
+  { id: 'retro', name: 'Retro 70s', decos: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', decos: ['cats'] },
 ];
 
 // ---------- dịp + chữ mẫu ----------
@@ -92,6 +102,10 @@ export const SF_PALETTES: SfPalette[] = [
   { id: 'navy', name: 'Navy ánh kim', bg: '#0F1B3D', bg2: '#1C2B57', ink: '#FFFFFF', sub: '#D9C08A', accent: '#D8B25A', accent2: '#FFFFFF', deco: ['#D8B25A', '#F3E2B3', '#8FA4D8', '#FFFFFF'], leaf: '#D8B25A', dark: true },
   { id: 'neon', name: 'Đêm neon', bg: '#121016', bg2: '#221D2C', ink: '#FFFFFF', sub: '#C4BCD6', accent: '#FF3D8B', accent2: '#2CE6D6', deco: ['#FF3D8B', '#2CE6D6', '#FFE14D', '#A78BFA'], leaf: '#2CE6D6', dark: true },
   { id: 'green', name: 'Xanh lá học đường', bg: '#F3F8EE', bg2: '#DDEBD1', ink: '#1F3B2A', sub: '#4F6E57', accent: '#2F6B45', accent2: '#B8892E', deco: ['#7FA86B', '#C9A24B', '#A9C99A', '#FFFFFF'], leaf: '#5E8C55' },
+  { id: 'inkpaper', name: 'Giấy dó mực tàu', bg: '#F3EBDA', bg2: '#E6D9BE', ink: '#1E1A17', sub: '#5E544A', accent: '#A8262B', accent2: '#1E1A17', deco: ['#1E1A17', '#A8262B', '#8A7F70', '#FFFFFF'], leaf: '#5E544A' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F4EEE0', bg2: '#E4D8BE', ink: '#1F4E79', sub: '#4A6E8F', accent: '#D9A441', accent2: '#1F4E79', deco: ['#1F4E79', '#D9A441', '#9FB8CC', '#FFFFFF'], leaf: '#1F4E79' },
+  { id: 'retro', name: 'Retro 70s', bg: '#F3E6CF', bg2: '#EBD5B0', ink: '#3A2418', sub: '#7A5238', accent: '#E8603C', accent2: '#2E8C83', deco: ['#E8603C', '#F2B33D', '#2E8C83', '#FFFFFF'], leaf: '#2E8C83' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', bg2: '#FBD0DD', ink: '#5B2340', sub: '#9A5677', accent: '#E2557A', accent2: '#FFB84C', deco: ['#E2557A', '#FFB84C', '#FFFFFF', '#8FD3E8'], leaf: '#E2557A' },
   { id: 'baby', name: 'Xanh em bé', bg: '#EEF6FF', bg2: '#D4E8FF', ink: '#24406B', sub: '#5D7BA6', accent: '#4A8BDB', accent2: '#E9A82E', deco: ['#9CC8FF', '#F5B841', '#FFFFFF', '#FFB3C7'], leaf: '#7FB7A0' },
 ];
 export const sfPalette = (id: string) => SF_PALETTES.find((p) => p.id === id) || SF_PALETTES[0];
@@ -104,6 +118,8 @@ export const SF_FONTS: SfFont[] = [
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const SF_SCRIPTS: SfFont[] = [
   { id: 'greatvibes', name: 'Great Vibes', family: 'Great Vibes', weight: 400 },
@@ -112,7 +128,7 @@ export const SF_SCRIPTS: SfFont[] = [
 const sfFont = (id: string) => SF_FONTS.find((f) => f.id === id) || SF_FONTS[0];
 const sfScript = (id: string) => SF_SCRIPTS.find((f) => f.id === id) || SF_SCRIPTS[0];
 const BODY = 'Be Vietnam Pro';
-export const SF_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Oswald:wght@700&family=Lobster&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap');`;
+export const SF_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Oswald:wght@700&family=Lobster&family=Mansalva&family=Bungee&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap');`;
 
 export function useSfFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -170,6 +186,28 @@ export const SF_TEMPLATES: SfTemplate[] = [
   T('grad-banner', 'Tốt nghiệp · banner navy', 'grad', 'banner', 'rect', 'rect', 'stars', 'navy', 'oswald'),
   T('baby-pink', 'Thôi nôi · hồng phấn', 'baby', 'polaroid', 'arch', 'cloud', 'balloons', 'pastel', 'baloo', 'dancing'),
   T('baby-sunny', 'Thôi nôi · vàng nắng', 'baby', 'center', 'circle', 'scallop', 'stars', 'sunny', 'baloo', 'dancing'),
+  T('wed-enso', 'Cưới · thư pháp giấy dó', 'wedding', 'polaroid', 'rect', 'rect', 'enso', 'inkpaper', 'brush'),
+  T('yep-enso', 'YEP · thư pháp ấn son', 'yep', 'center', 'circle', 'rect', 'enso', 'inkpaper', 'brush'),
+  T('wed-tile', 'Cưới · gạch bông lam', 'wedding', 'center', 'arch', 'rect', 'tile', 'tile', 'playfair'),
+  T('open-tile', 'Khai trương · gạch bông', 'opening', 'banner', 'rect', 'rect', 'tile', 'tile', 'oswald', 'dancing'),
+  T('bd-retro', 'Sinh nhật · retro 70s', 'birthday', 'polaroid', 'rounded', 'rect', 'retro', 'retro', 'bungee', 'dancing'),
+  T('open-retro', 'Khai trương · retro', 'opening', 'social', 'rounded', 'rect', 'retro', 'retro', 'bungee', 'dancing'),
+  T('yep-retro', 'YEP · retro 70s', 'yep', 'banner', 'rounded', 'rect', 'retro', 'retro', 'bungee', 'dancing'),
+  T('bd-tile', 'Sinh nhật · gạch bông', 'birthday', 'polaroid', 'arch', 'rect', 'tile', 'tile', 'playfair'),
+  T('baby-cats', 'Thôi nôi · mèo kẹo hồng', 'baby', 'polaroid', 'arch', 'cloud', 'cats', 'candy', 'baloo', 'dancing'),
+  T('bd-cats', 'Sinh nhật · mèo dễ thương', 'birthday', 'center', 'heart', 'scallop', 'cats', 'candy', 'baloo', 'dancing'),
+  T('bd-enso', 'Sinh nhật · thư pháp', 'birthday', 'center', 'circle', 'rect', 'enso', 'inkpaper', 'brush'),
+  T('baby-tile', 'Thôi nôi · gạch bông', 'baby', 'center', 'arch', 'rect', 'tile', 'tile', 'playfair', 'dancing'),
+  T('wed-retro', 'Cưới · retro 70s', 'wedding', 'polaroid', 'rounded', 'rect', 'retro', 'retro', 'bungee', 'dancing'),
+  T('open-cats', 'Khai trương · mèo dễ thương', 'opening', 'center', 'circle', 'scallop', 'cats', 'candy', 'baloo', 'dancing'),
+  T('grad-enso', 'Tốt nghiệp · thư pháp', 'grad', 'center', 'circle', 'rect', 'enso', 'inkpaper', 'brush'),
+  T('yep-tile', 'YEP · gạch bông', 'yep', 'center', 'rect', 'rect', 'tile', 'tile', 'playfair'),
+  T('baby-retro', 'Thôi nôi · retro 70s', 'baby', 'polaroid', 'rounded', 'rect', 'retro', 'retro', 'bungee', 'dancing'),
+  T('wed-cats', 'Cưới · mèo dễ thương', 'wedding', 'center', 'heart', 'scallop', 'cats', 'candy', 'baloo', 'dancing'),
+  T('grad-retro', 'Tốt nghiệp · retro 70s', 'grad', 'polaroid', 'rounded', 'rect', 'retro', 'retro', 'bungee', 'dancing'),
+  T('open-enso', 'Khai trương · thư pháp', 'opening', 'center', 'circle', 'rect', 'enso', 'inkpaper', 'brush'),
+  T('grad-tile', 'Tốt nghiệp · gạch bông', 'grad', 'center', 'arch', 'rect', 'tile', 'tile', 'playfair'),
+  T('wed-tile-teal', 'Cưới · gạch bông ngọc', 'wedding', 'center', 'arch', 'rect', 'tile', 'teal', 'playfair'),
 ];
 export const defaultSfSpec = (): SfSpec => ({ ...SF_TEMPLATES[0].spec, size: '60x45' });
 
@@ -492,6 +530,78 @@ function Decor({ spec, g, p }: { spec: SfSpec; g: SfGeom; p: SfPalette }) {
       else out.push(<rect key={`cf${i}`} x={f1(px)} y={f1(py)} width={mn * 0.012} height={mn * 0.028} rx={mn * 0.003} fill={c} transform={`rotate(${f1(rnd() * 180)} ${f1(px)} ${f1(py)})`} />);
     }
     if (star) [0, 1].forEach((k) => out.push(<Star key={`bs${k}`} x={k ? wx1 - mn * 0.01 : wx0 + mn * 0.01} y={k ? wy1 - mn * 0.02 : wy0 + mn * 0.02} r={mn * 0.055} c={p.accent2} rot={k * 12} />));
+  } else if (spec.deco === 'enso') {
+    const roomy = spec.layout === 'center' && spec.window !== 'rect';
+    const r = roomy ? mn * 0.1 : Math.min(g.bottom.h * 0.62, mn * 0.16), C = 2 * Math.PI * r, c1 = cornerA[1];
+    // ô rộng (polaroid/banner/MXH) không còn chỗ ở góc → vòng ensō mờ ôm dòng tiêu đề
+    const c0 = roomy ? cornerA[0] : { x: g.bottom.x + g.bottom.w / 2, y: g.bottom.y + g.bottom.h * 0.48 };
+    const eo = roomy ? 1 : 0.16;
+    out.push(<circle key="en" cx={f1(c0.x)} cy={f1(c0.y)} r={f1(r)} fill="none" stroke={p.ink} strokeWidth={f1(r * 0.2)} strokeLinecap="round" strokeDasharray={`${f1(C * 0.84)} ${f1(C)}`} strokeDashoffset={f1(C * 0.16)} opacity={eo} />);
+    if (roomy) out.push(<circle key="en2" cx={f1(c0.x)} cy={f1(c0.y)} r={f1(r * 0.62)} fill="none" stroke={p.ink} strokeWidth={f1(r * 0.06)} strokeLinecap="round" strokeDasharray={`${f1(C * 0.3)} ${f1(C)}`} opacity={0.5} />);
+    const s = mn * 0.065;
+    out.push(<rect key="sl" x={f1(c1.x - s / 2)} y={f1(c1.y - s / 2)} width={f1(s)} height={f1(s)} rx={f1(s * 0.1)} fill={p.accent} />);
+    out.push(<path key="sl2" d={`M${f1(c1.x - s * 0.28)} ${f1(c1.y - s * 0.18)}H${f1(c1.x + s * 0.28)}M${f1(c1.x)} ${f1(c1.y - s * 0.34)}V${f1(c1.y + s * 0.34)}M${f1(c1.x - s * 0.28)} ${f1(c1.y + s * 0.18)}H${f1(c1.x + s * 0.28)}`} stroke={p.bg} strokeWidth={f1(s * 0.09)} strokeLinecap="round" fill="none" />);
+    // nét cọ quét nhẹ cạnh dưới ô
+    out.push(<path key="bs" d={`M${f1(wx0 + win.w * 0.08)} ${f1(wy1 + mn * 0.022)}Q${f1(wx0 + win.w * 0.45)} ${f1(wy1 + mn * 0.04)} ${f1(wx1 - win.w * 0.3)} ${f1(wy1 + mn * 0.018)}`} stroke={p.ink} strokeWidth={f1(mn * 0.008)} strokeLinecap="round" fill="none" opacity={0.55} />);
+  } else if (spec.deco === 'tile') {
+    const gap = Math.max(wx0 - g.inner.x, g.inner.x + g.inner.w - wx1);
+    const t = Math.min(mn * 0.085, Math.max(mn * 0.05, gap * 0.75));
+    const tileAt = (cx: number, cy: number, key: string) => {
+      const h = t / 2;
+      out.push(<g key={key}>
+        <rect x={f1(cx - h)} y={f1(cy - h)} width={f1(t)} height={f1(t)} fill={p.ink} />
+        <path d={`M${f1(cx)} ${f1(cy - h * 0.86)}L${f1(cx + h * 0.86)} ${f1(cy)}L${f1(cx)} ${f1(cy + h * 0.86)}L${f1(cx - h * 0.86)} ${f1(cy)}Z`} fill={p.bg} />
+        <path d={`M${f1(cx)} ${f1(cy - h * 0.5)}L${f1(cx + h * 0.5)} ${f1(cy)}L${f1(cx)} ${f1(cy + h * 0.5)}L${f1(cx - h * 0.5)} ${f1(cy)}Z`} fill={p.accent} />
+        <circle cx={f1(cx)} cy={f1(cy)} r={f1(h * 0.16)} fill={p.ink} />
+        {[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b], i) => <circle key={i} cx={f1(cx + a * h * 0.78)} cy={f1(cy + b * h * 0.78)} r={f1(h * 0.12)} fill={p.accent} />)}
+      </g>);
+    };
+    // dải gạch 2 bên, tránh vùng chữ
+    const sides = social ? [] : [g.inner.x + t * 0.62, g.inner.x + g.inner.w - t * 0.62];
+    sides.forEach((cx, k) => {
+      const n = Math.floor((g.inner.h - t * 0.4) / (t * 1.08));
+      for (let i = 0; i < n; i++) {
+        const cy = g.inner.y + t * 0.6 + i * t * 1.08;
+        const hit = (b: Box) => b.h > 0 && cy + t / 2 > b.y && cy - t / 2 < b.y + b.h && cx + t / 2 > b.x && cx - t / 2 < b.x + b.w;
+        if (hit(g.bottom) || (g.top.h > 0 && hit(g.top))) continue;
+        if (cx + t / 2 > wx0 && cx - t / 2 < wx1 && cy + t / 2 > wy0 && cy - t / 2 < wy1) continue;
+        tileAt(cx, cy, `tl${k}${i}`);
+      }
+    });
+    if (social) cornerA.forEach((c, k) => { tileAt(c.x, c.y - t * 0.55, `ts${k}a`); tileAt(c.x, c.y + t * 0.55, `ts${k}b`); });
+  } else if (spec.deco === 'retro') {
+    const r = mn * (social ? 0.085 : 0.12);
+    const cols = [p.deco[0], p.deco[1], p.deco[2]];
+    cornerA.forEach((c, k) => {
+      cols.forEach((cl, i) => out.push(<circle key={`rb${k}${i}`} cx={f1(c.x)} cy={f1(c.y)} r={f1(r * (1 - i * 0.24))} fill="none" stroke={cl} strokeWidth={f1(r * 0.2)} />));
+      out.push(<circle key={`rs${k}`} cx={f1(c.x)} cy={f1(c.y)} r={f1(r * 0.3)} fill={p.deco[1]} />);
+    });
+    // 3 sọc chạy dưới ô
+    if (spec.layout === 'center') cols.forEach((cl, i) => out.push(<rect key={`st${i}`} x={f1(wx0)} y={f1(wy1 + mn * (0.012 + i * 0.014))} width={f1(win.w * 0.36)} height={f1(mn * 0.009)} rx={f1(mn * 0.0045)} fill={cl} />));
+  } else if (spec.deco === 'cats') {
+    const r = mn * (social ? 0.055 : 0.075);
+    const cat = (x: number, y: number, s: number, key: string, flip: boolean) => {
+      const e = s * 0.12;
+      out.push(<g key={key}>
+        <path d={`M${f1(x - s * 0.85)} ${f1(y - s * 0.2)}L${f1(x - s * 0.7)} ${f1(y - s * 1.05)}L${f1(x - s * 0.15)} ${f1(y - s * 0.62)}Z M${f1(x + s * 0.85)} ${f1(y - s * 0.2)}L${f1(x + s * 0.7)} ${f1(y - s * 1.05)}L${f1(x + s * 0.15)} ${f1(y - s * 0.62)}Z`} fill={p.ink} />
+        <ellipse cx={f1(x)} cy={f1(y)} rx={f1(s)} ry={f1(s * 0.8)} fill={flip ? p.deco[1] : '#FFFFFF'} stroke={p.ink} strokeWidth={f1(s * 0.07)} />
+        <circle cx={f1(x - s * 0.36)} cy={f1(y - s * 0.08)} r={f1(e)} fill={p.ink} />
+        <circle cx={f1(x + s * 0.36)} cy={f1(y - s * 0.08)} r={f1(e)} fill={p.ink} />
+        <path d={`M${f1(x - s * 0.16)} ${f1(y + s * 0.2)}Q${f1(x - s * 0.08)} ${f1(y + s * 0.32)} ${f1(x)} ${f1(y + s * 0.2)}Q${f1(x + s * 0.08)} ${f1(y + s * 0.32)} ${f1(x + s * 0.16)} ${f1(y + s * 0.2)}`} stroke={p.ink} strokeWidth={f1(s * 0.06)} fill="none" strokeLinecap="round" />
+        <ellipse cx={f1(x - s * 0.62)} cy={f1(y + s * 0.18)} rx={f1(s * 0.14)} ry={f1(s * 0.09)} fill={p.accent} opacity={0.7} />
+        <ellipse cx={f1(x + s * 0.62)} cy={f1(y + s * 0.18)} rx={f1(s * 0.14)} ry={f1(s * 0.09)} fill={p.accent} opacity={0.7} />
+      </g>);
+    };
+    cornerA.forEach((c, k) => cat(c.x, c.y, r, `ct${k}`, k === 1));
+    for (let i = 0; i < 40; i++) {
+      const px = g.inner.x + rnd() * g.inner.w, py = g.inner.y + rnd() * g.inner.h;
+      if (px > wx0 - 10 && px < wx1 + 10 && py > wy0 - 10 && py < wy1 + 10) continue;
+      const inText = (b: Box) => py > b.y - 8 && py < b.y + b.h + 8 && px > b.x - 8 && px < b.x + b.w + 8;
+      if (inText(g.bottom) || (g.top.h > mn * 0.08 && inText(g.top))) continue;
+      if (cornerA.some((c) => Math.hypot(px - c.x, py - c.y) < r * 1.6)) continue;
+      if (i % 3) out.push(<Star key={`cs${i}`} x={px} y={py} r={mn * (0.012 + rnd() * 0.012)} c={p.deco[i % 2 ? 1 : 0]} rot={rnd() * 40} />);
+      else out.push(<circle key={`cd${i}`} cx={f1(px)} cy={f1(py)} r={mn * 0.007} fill={p.deco[3]} />);
+    }
   } else if (spec.deco === 'laurel') {
     const len = Math.min(g.bottom.h * 1.05, g.W * 0.17);
     const by = g.bottom.y + (g.bottom.h - len) / 2;

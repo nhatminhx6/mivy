@@ -34,6 +34,9 @@ export const TT_FABRICS: TTFabric[] = [
   { id: 'navy', name: 'Navy', color: '#25314B', thread: '#3A4869', dark: true },
   { id: 'reu', name: 'Xanh rêu', color: '#56653F', thread: '#6F8055', dark: true },
   { id: 'do', name: 'Đỏ đô', color: '#6A2330', thread: '#8A3644', dark: true },
+  { id: 'vang', name: 'Vàng mù tạt', color: '#D9A93A', thread: '#B88C26' },
+  { id: 'xanhbien', name: 'Xanh denim', color: '#3C5A80', thread: '#4F6E96', dark: true },
+  { id: 'sage', name: 'Xanh xô thơm', color: '#B7C4A6', thread: '#9AAA88' },
 ];
 export const ttFabric = (id: string) => TT_FABRICS.find((f) => f.id === id) || TT_FABRICS[0];
 
@@ -47,6 +50,14 @@ export const TT_INKS: TTInks[] = [
   { id: 'indigo', name: 'Indigo cam', c: ['#3B3B98', '#F28C28', '#1A9E8F'] },
   { id: 'cream', name: 'Kem vàng (vải tối)', c: ['#F4ECDC', '#E3B448', '#E2725B'] },
   { id: 'white', name: 'Trắng hồng (vải tối)', c: ['#FFFFFF', '#F4A6B8', '#8FD3C1'] },
+  { id: 'berry', name: 'Mận dâu (vải sáng)', c: ['#5B1F3A', '#D6456B', '#2E7D6B'] },
+  { id: 'gold', name: 'Vàng đồng (vải tối)', c: ['#E8C170', '#F4ECDC', '#C8553D'] },
+  { id: 'inkred', name: 'Mực tàu · son', c: ['#1E1A17', '#A8262B', '#D9A441'] },
+  { id: 'tile', name: 'Gạch bông lam', c: ['#1F4E79', '#D9A441', '#A8322B'] },
+  { id: 'retro', name: 'Retro 70s', c: ['#E8603C', '#F2B33D', '#2E8C83'] },
+  { id: 'candy', name: 'Kẹo hồng', c: ['#E2557A', '#FFB84C', '#4AA8C9'] },
+  { id: 'olive', name: 'Ô liu đất (vải sáng)', c: ['#3E4A2A', '#B85C38', '#E3A857'] },
+  { id: 'sun', name: 'Nắng (vải tối)', c: ['#FFD166', '#FFFFFF', '#EF8354'] },
 ];
 export const ttInks = (id: string) => TT_INKS.find((i) => i.id === id) || TT_INKS[0];
 
@@ -58,11 +69,13 @@ export const TT_FONTS: TTFont[] = [
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'prata', name: 'Prata', family: 'Prata', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const ttFont = (id: string) => TT_FONTS.find((f) => f.id === id) || TT_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT: TS = { fam: 'Dancing Script', wt: 700 };
-export const TT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Prata&family=Dancing+Script:wght@700&display=swap');`;
+export const TT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Prata&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useTTFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -99,6 +112,17 @@ export const TT_LAYOUTS: TTLayout[] = [
   { id: 'books', name: 'Sách' },
   { id: 'city', name: 'Thành phố' },
   { id: 'event', name: 'Sự kiện · hội thảo' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const TT_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'classic', name: 'Minh hoạ', layouts: ['logo', 'quote', 'leaf', 'coffee', 'books', 'city', 'event'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export const ttLayout = (id: string) => TT_LAYOUTS.find((l) => l.id === id) || TT_LAYOUTS[0];
 
@@ -132,6 +156,154 @@ export const TT_TEMPLATES: TTTemplate[] = [
   { id: 'city-moc', name: 'Sài Gòn · mộc', spec: { layout: 'city', fabric: 'moc', inks: 'espresso', font: 'oswald', nInk: 2 } },
   { id: 'event-trang', name: 'Hội thảo · trắng', spec: { layout: 'event', fabric: 'trang', inks: 'indigo', font: 'montserrat', nInk: 2 } },
   { id: 'event-navy', name: 'Sự kiện · navy', spec: { layout: 'event', fabric: 'navy', inks: 'white', font: 'montserrat', nInk: 2 } },
+  { id: 'logo-hong', name: 'Logo shop · hồng phấn', spec: { layout: 'logo', fabric: 'hong', inks: 'berry', font: 'playfair', nInk: 2 } },
+  { id: 'logo-do', name: 'Logo shop · đỏ đô', spec: { layout: 'logo', fabric: 'do', inks: 'gold', font: 'playfair', nInk: 2 } },
+  { id: 'quote-hong', name: 'Câu chữ · hồng phấn', spec: { layout: 'quote', fabric: 'hong', inks: 'berry', font: 'baloo', nInk: 2 } },
+  { id: 'quote-navy', name: 'Câu chữ · navy vàng', spec: { layout: 'quote', fabric: 'navy', inks: 'gold', font: 'oswald', nInk: 2 } },
+  { id: 'leaf-hong', name: 'Cây lá · hồng phấn', spec: { layout: 'leaf', fabric: 'hong', inks: 'berry', font: 'prata', nInk: 3 } },
+  { id: 'leaf-den', name: 'Cây lá · đen', spec: { layout: 'leaf', fabric: 'den', inks: 'gold', font: 'prata', nInk: 2 } },
+  { id: 'coffee-do', name: 'Cà phê · đỏ đô', spec: { layout: 'coffee', fabric: 'do', inks: 'cream', font: 'playfair', nInk: 2 } },
+  { id: 'coffee-reu', name: 'Cà phê · rêu', spec: { layout: 'coffee', fabric: 'reu', inks: 'gold', font: 'oswald', nInk: 2 } },
+  { id: 'books-trang', name: 'Tiệm sách · trắng', spec: { layout: 'books', fabric: 'trang', inks: 'black', font: 'playfair', nInk: 3 } },
+  { id: 'books-do', name: 'Tiệm sách · đỏ đô', spec: { layout: 'books', fabric: 'do', inks: 'gold', font: 'prata', nInk: 2 } },
+  { id: 'city-hong', name: 'Sài Gòn · hồng phấn', spec: { layout: 'city', fabric: 'hong', inks: 'berry', font: 'oswald', nInk: 2 } },
+  { id: 'event-do', name: 'Sự kiện · đỏ đô', spec: { layout: 'event', fabric: 'do', inks: 'gold', font: 'montserrat', nInk: 2 } },
+  { id: 'brush-moc', name: 'Thư pháp · mộc', spec: { layout: 'brush', fabric: 'moc', inks: 'inkred', font: 'brush', nInk: 2 } },
+  { id: 'brush-den', name: 'Thư pháp · đen', spec: { layout: 'brush', fabric: 'den', inks: 'gold', font: 'brush', nInk: 2 } },
+  { id: 'tile-kem', name: 'Gạch bông · kem', spec: { layout: 'tile', fabric: 'kem', inks: 'tile', font: 'playfair', nInk: 3 } },
+  { id: 'tile-trang', name: 'Gạch bông · trắng đỏ', spec: { layout: 'tile', fabric: 'trang', inks: 'berry', font: 'prata', nInk: 3 } },
+  { id: 'retro-kem', name: 'Retro 70s · kem', spec: { layout: 'retro', fabric: 'kem', inks: 'retro', font: 'bungee', nInk: 3 } },
+  { id: 'retro-navy', name: 'Retro 70s · navy', spec: { layout: 'retro', fabric: 'navy', inks: 'gold', font: 'bungee', nInk: 3 } },
+  { id: 'cute-hong', name: 'Dễ thương · hồng', spec: { layout: 'cute', fabric: 'hong', inks: 'berry', font: 'baloo', nInk: 2 } },
+  { id: 'cute-trang', name: 'Dễ thương · trắng', spec: { layout: 'cute', fabric: 'trang', inks: 'candy', font: 'baloo', nInk: 3 } },
+  { id: 'm60-logo-vang', name: 'Logo shop · vàng mù tạt', spec: { layout: 'logo', fabric: 'vang', inks: 'black', font: 'oswald', nInk: 2 } },
+  { id: 'm60-logo-sage', name: 'Logo shop · xô thơm', spec: { layout: 'logo', fabric: 'sage', inks: 'olive', font: 'prata', nInk: 2 } },
+  { id: 'm60-quote-denim', name: 'Câu chữ · denim', spec: { layout: 'quote', fabric: 'xanhbien', inks: 'sun', font: 'bungee', nInk: 2 } },
+  { id: 'm60-quote-vang', name: 'Câu chữ · vàng', spec: { layout: 'quote', fabric: 'vang', inks: 'black', font: 'playfair', nInk: 2 } },
+  { id: 'm60-leaf-sage', name: 'Cây lá · xô thơm', spec: { layout: 'leaf', fabric: 'sage', inks: 'olive', font: 'prata', nInk: 3 } },
+  { id: 'm60-coffee-sage', name: 'Cà phê · xô thơm', spec: { layout: 'coffee', fabric: 'sage', inks: 'espresso', font: 'oswald', nInk: 2 } },
+  { id: 'm60-coffee-denim', name: 'Cà phê · denim', spec: { layout: 'coffee', fabric: 'xanhbien', inks: 'cream', font: 'playfair', nInk: 2 } },
+  { id: 'm60-books-vang', name: 'Tiệm sách · vàng', spec: { layout: 'books', fabric: 'vang', inks: 'black', font: 'prata', nInk: 2 } },
+  { id: 'm60-city-denim', name: 'Sài Gòn · denim', spec: { layout: 'city', fabric: 'xanhbien', inks: 'sun', font: 'oswald', nInk: 3 } },
+  { id: 'm60-event-sage', name: 'Hội thảo · xô thơm', spec: { layout: 'event', fabric: 'sage', inks: 'olive', font: 'montserrat', nInk: 2 } },
+  { id: 'm60-brush-kem', name: 'Thư pháp · kem son', spec: { layout: 'brush', fabric: 'kem', inks: 'inkred', font: 'brush', nInk: 2 } },
+  { id: 'm60-brush-sage', name: 'Thư pháp · xô thơm', spec: { layout: 'brush', fabric: 'sage', inks: 'olive', font: 'brush', nInk: 2 } },
+  { id: 'm60-tile-moc', name: 'Gạch bông · mộc', spec: { layout: 'tile', fabric: 'moc', inks: 'tile', font: 'playfair', nInk: 3 } },
+  { id: 'm60-retro-denim', name: 'Retro 70s · denim', spec: { layout: 'retro', fabric: 'xanhbien', inks: 'sun', font: 'bungee', nInk: 3 } },
+  { id: 'm60-retro-moc', name: 'Retro 70s · mộc', spec: { layout: 'retro', fabric: 'moc', inks: 'retro', font: 'bungee', nInk: 3 } },
+  { id: 'm60-cute-vang', name: 'Dễ thương · vàng', spec: { layout: 'cute', fabric: 'vang', inks: 'berry', font: 'baloo', nInk: 2 } },
+  { id: 'm76-books-hong', name: 'Tiệm sách · hồng', spec: { layout: 'books', fabric: 'hong', inks: 'espresso', font: 'playfair', nInk: 1 } },
+  { id: 'm76-brush-trang', name: 'Thư pháp · trắng', spec: { layout: 'brush', fabric: 'trang', inks: 'espresso', font: 'brush', nInk: 1 } },
+  { id: 'm76-city-den', name: 'Thành phố · đen', spec: { layout: 'city', fabric: 'den', inks: 'gold', font: 'oswald', nInk: 1 } },
+  { id: 'm76-coffee-trang', name: 'Cà phê · trắng', spec: { layout: 'coffee', fabric: 'trang', inks: 'forest', font: 'playfair', nInk: 1 } },
+  { id: 'm76-cute-xanhbien', name: 'Dễ thương · xanh biển', spec: { layout: 'cute', fabric: 'xanhbien', inks: 'white', font: 'baloo', nInk: 1 } },
+  { id: 'm76-event-reu', name: 'Sự kiện · rêu', spec: { layout: 'event', fabric: 'reu', inks: 'gold', font: 'montserrat', nInk: 1 } },
+  { id: 'm76-leaf-navy', name: 'Lá cây · navy', spec: { layout: 'leaf', fabric: 'navy', inks: 'white', font: 'prata', nInk: 1 } },
+  { id: 'm76-logo-trang', name: 'Logo shop · trắng', spec: { layout: 'logo', fabric: 'trang', inks: 'indigo', font: 'montserrat', nInk: 1 } },
+  { id: 'm76-quote-sage', name: 'Câu chữ · sage', spec: { layout: 'quote', fabric: 'sage', inks: 'espresso', font: 'playfair', nInk: 1 } },
+  { id: 'm76-retro-den', name: 'Retro · đen', spec: { layout: 'retro', fabric: 'den', inks: 'white', font: 'bungee', nInk: 1 } },
+  { id: 'm76-tile-navy', name: 'Gạch bông · navy', spec: { layout: 'tile', fabric: 'navy', inks: 'sun', font: 'playfair', nInk: 1 } },
+  { id: 'm76-books-sage', name: 'Tiệm sách · sage', spec: { layout: 'books', fabric: 'sage', inks: 'olive', font: 'playfair', nInk: 1 } },
+  { id: 'm76-brush-vang', name: 'Thư pháp · vàng', spec: { layout: 'brush', fabric: 'vang', inks: 'indigo', font: 'brush', nInk: 1 } },
+  { id: 'm76-city-vang', name: 'Thành phố · vàng', spec: { layout: 'city', fabric: 'vang', inks: 'forest', font: 'oswald', nInk: 1 } },
+  { id: 'm76-coffee-navy', name: 'Cà phê · navy', spec: { layout: 'coffee', fabric: 'navy', inks: 'gold', font: 'playfair', nInk: 1 } },
+  { id: 'm76-cute-do', name: 'Dễ thương · đỏ', spec: { layout: 'cute', fabric: 'do', inks: 'white', font: 'baloo', nInk: 1 } },
+  { id: 'm92-brush-kem-1', name: 'Thư pháp · vải kem', spec: { layout: 'brush', fabric: 'kem', inks: 'espresso', font: 'brush', nInk: 1 } },
+  { id: 'm92-tile-xanhbien-2', name: 'Gạch bông · vải xanh denim', spec: { layout: 'tile', fabric: 'xanhbien', inks: 'sun', font: 'playfair', nInk: 1 } },
+  { id: 'm92-coffee-trang-3', name: 'Cà phê · vải trắng', spec: { layout: 'coffee', fabric: 'trang', inks: 'espresso', font: 'oswald', nInk: 2 } },
+  { id: 'm92-retro-xanhbien-4', name: 'Retro · vải xanh denim', spec: { layout: 'retro', fabric: 'xanhbien', inks: 'white', font: 'bungee', nInk: 1 } },
+  { id: 'm92-quote-trang-5', name: 'Câu chữ · vải trắng', spec: { layout: 'quote', fabric: 'trang', inks: 'berry', font: 'baloo', nInk: 2 } },
+  { id: 'm92-cute-navy-6', name: 'Dễ thương · vải navy', spec: { layout: 'cute', fabric: 'navy', inks: 'white', font: 'baloo', nInk: 1 } },
+  { id: 'm92-logo-vang-7', name: 'Logo shop · vải vàng mù tạt', spec: { layout: 'logo', fabric: 'vang', inks: 'indigo', font: 'montserrat', nInk: 1 } },
+  { id: 'm92-books-den-8', name: 'Tiệm sách · vải đen', spec: { layout: 'books', fabric: 'den', inks: 'cream', font: 'prata', nInk: 2 } },
+  { id: 'm92-leaf-do-9', name: 'Cây lá · vải đỏ đô', spec: { layout: 'leaf', fabric: 'do', inks: 'gold', font: 'prata', nInk: 2 } },
+  { id: 'm92-city-hong-10', name: 'Sài Gòn · vải hồng phấn', spec: { layout: 'city', fabric: 'hong', inks: 'espresso', font: 'oswald', nInk: 2 } },
+  { id: 'm92-event-den-11', name: 'Sự kiện · vải đen', spec: { layout: 'event', fabric: 'den', inks: 'gold', font: 'montserrat', nInk: 2 } },
+  { id: 'm92-brush-hong-12', name: 'Thư pháp · vải hồng phấn', spec: { layout: 'brush', fabric: 'hong', inks: 'espresso', font: 'brush', nInk: 1 } },
+  { id: 'm92-tile-hong-13', name: 'Gạch bông · vải hồng phấn', spec: { layout: 'tile', fabric: 'hong', inks: 'berry', font: 'prata', nInk: 3 } },
+  { id: 'm92-coffee-den-14', name: 'Cà phê · vải đen', spec: { layout: 'coffee', fabric: 'den', inks: 'gold', font: 'oswald', nInk: 2 } },
+  { id: 'm92-retro-reu-15', name: 'Retro 70s · vải xanh rêu', spec: { layout: 'retro', fabric: 'reu', inks: 'gold', font: 'bungee', nInk: 3 } },
+  { id: 'm92-quote-navy-16', name: 'Câu chữ · vải navy', spec: { layout: 'quote', fabric: 'navy', inks: 'sun', font: 'bungee', nInk: 2 } },
+  { id: 'm108-retro-do-1', name: 'Retro · vải đỏ đô', spec: { layout: 'retro', fabric: 'do', inks: 'white', font: 'bungee', nInk: 1 } },
+  { id: 'm108-event-xanhbien-2', name: 'Sự kiện · vải xanh denim', spec: { layout: 'event', fabric: 'xanhbien', inks: 'white', font: 'baloo', nInk: 2 } },
+  { id: 'm108-leaf-xanhbien-3', name: 'Lá cây · vải xanh denim', spec: { layout: 'leaf', fabric: 'xanhbien', inks: 'white', font: 'prata', nInk: 1 } },
+  { id: 'm108-city-navy-4', name: 'Sài Gòn · vải navy', spec: { layout: 'city', fabric: 'navy', inks: 'sun', font: 'oswald', nInk: 3 } },
+  { id: 'm108-coffee-hong-5', name: 'Cà phê · vải hồng phấn', spec: { layout: 'coffee', fabric: 'hong', inks: 'espresso', font: 'oswald', nInk: 2 } },
+  { id: 'm108-logo-reu-6', name: 'Logo shop · vải xanh rêu', spec: { layout: 'logo', fabric: 'reu', inks: 'cream', font: 'playfair', nInk: 2 } },
+  { id: 'm108-cute-trang-7', name: 'Dễ thương · vải trắng', spec: { layout: 'cute', fabric: 'trang', inks: 'berry', font: 'baloo', nInk: 2 } },
+  { id: 'm108-brush-reu-8', name: 'Thư pháp · vải xanh rêu', spec: { layout: 'brush', fabric: 'reu', inks: 'gold', font: 'brush', nInk: 2 } },
+  { id: 'm108-quote-reu-9', name: 'Câu chữ · vải xanh rêu', spec: { layout: 'quote', fabric: 'reu', inks: 'gold', font: 'oswald', nInk: 2 } },
+  { id: 'm108-books-do-10', name: 'Tiệm sách · vải đỏ đô', spec: { layout: 'books', fabric: 'do', inks: 'cream', font: 'prata', nInk: 2 } },
+  { id: 'm108-tile-vang-11', name: 'Gạch bông · vải vàng mù tạt', spec: { layout: 'tile', fabric: 'vang', inks: 'berry', font: 'prata', nInk: 3 } },
+  { id: 'm108-retro-navy-12', name: 'Retro · vải navy', spec: { layout: 'retro', fabric: 'navy', inks: 'white', font: 'bungee', nInk: 1 } },
+  { id: 'm108-event-navy-13', name: 'Sự kiện · vải navy', spec: { layout: 'event', fabric: 'navy', inks: 'gold', font: 'montserrat', nInk: 1 } },
+  { id: 'm108-leaf-vang-14', name: 'Cây lá · vải vàng mù tạt', spec: { layout: 'leaf', fabric: 'vang', inks: 'forest', font: 'prata', nInk: 2 } },
+  { id: 'm108-city-vang-15', name: 'Sài Gòn · vải vàng mù tạt', spec: { layout: 'city', fabric: 'vang', inks: 'black', font: 'oswald', nInk: 2 } },
+  { id: 'm108-coffee-reu-16', name: 'Cà phê · vải xanh rêu', spec: { layout: 'coffee', fabric: 'reu', inks: 'cream', font: 'oswald', nInk: 2 } },
+  { id: 'm124-brush-reu-8-navy-1', name: 'Thư pháp · vải navy', spec: { layout: 'brush', fabric: 'navy', inks: 'gold', font: 'brush', nInk: 2 } },
+  { id: 'm124-logo-hong-sage-2', name: 'Logo shop · xanh xô thơm', spec: { layout: 'logo', fabric: 'sage', inks: 'berry', font: 'playfair', nInk: 2 } },
+  { id: 'm124-tile-hong-13-moc-3', name: 'Gạch bông · vải canvas mộc', spec: { layout: 'tile', fabric: 'moc', inks: 'berry', font: 'prata', nInk: 3 } },
+  { id: 'm124-quote-den-reu-4', name: 'Câu chữ · xanh rêu', spec: { layout: 'quote', fabric: 'reu', inks: 'white', font: 'oswald', nInk: 2 } },
+  { id: 'm124-city-navy-4-den-5', name: 'Sài Gòn · vải đen', spec: { layout: 'city', fabric: 'den', inks: 'sun', font: 'oswald', nInk: 3 } },
+  { id: 'm124-books-kem-moc-6', name: 'Tiệm sách · canvas mộc', spec: { layout: 'books', fabric: 'moc', inks: 'navy', font: 'playfair', nInk: 3 } },
+  { id: 'm124-quote-kem-trang-7', name: 'Câu chữ · trắng', spec: { layout: 'quote', fabric: 'trang', inks: 'navy', font: 'montserrat', nInk: 2 } },
+  { id: 'm124-quote-den-xanhbien-8', name: 'Câu chữ · xanh denim', spec: { layout: 'quote', fabric: 'xanhbien', inks: 'white', font: 'oswald', nInk: 2 } },
+  { id: 'm124-tile-vang-11-kem-9', name: 'Gạch bông · vải kem', spec: { layout: 'tile', fabric: 'kem', inks: 'berry', font: 'prata', nInk: 3 } },
+  { id: 'm124-cute-navy-6-reu-10', name: 'Dễ thương · vải xanh rêu', spec: { layout: 'cute', fabric: 'reu', inks: 'white', font: 'baloo', nInk: 1 } },
+  { id: 'm124-cute-trang-moc-11', name: 'Dễ thương · canvas mộc', spec: { layout: 'cute', fabric: 'moc', inks: 'candy', font: 'baloo', nInk: 3 } },
+  { id: 'm124-tile-navy-den-12', name: 'Gạch bông · đen', spec: { layout: 'tile', fabric: 'den', inks: 'sun', font: 'playfair', nInk: 1 } },
+  { id: 'm124-coffee-reu-16-do-13', name: 'Cà phê · vải đỏ đô', spec: { layout: 'coffee', fabric: 'do', inks: 'cream', font: 'oswald', nInk: 2 } },
+  { id: 'm124-event-xanhbien-2-do-14', name: 'Sự kiện · vải đỏ đô', spec: { layout: 'event', fabric: 'do', inks: 'white', font: 'baloo', nInk: 2 } },
+  { id: 'm124-leaf-kem-sage-15', name: 'Cây lá · xanh xô thơm', spec: { layout: 'leaf', fabric: 'sage', inks: 'forest', font: 'prata', nInk: 2 } },
+  { id: 'm124-quote-trang-5-sage-16', name: 'Câu chữ · vải xanh xô thơm', spec: { layout: 'quote', fabric: 'sage', inks: 'berry', font: 'baloo', nInk: 2 } },
+  { id: 'm140-logo-hong-sage-2-moc-1', name: 'Logo shop · canvas mộc', spec: { layout: 'logo', fabric: 'moc', inks: 'berry', font: 'playfair', nInk: 2 } },
+  { id: 'm140-tile-vang-11-kem-9-sage-2', name: 'Gạch bông · vải xanh xô thơm', spec: { layout: 'tile', fabric: 'sage', inks: 'berry', font: 'prata', nInk: 3 } },
+  { id: 'm140-books-do-10-reu-3', name: 'Tiệm sách · vải xanh rêu', spec: { layout: 'books', fabric: 'reu', inks: 'cream', font: 'prata', nInk: 2 } },
+  { id: 'm140-books-kem-moc-6-vang-4', name: 'Tiệm sách · vàng mù tạt', spec: { layout: 'books', fabric: 'vang', inks: 'navy', font: 'playfair', nInk: 3 } },
+  { id: 'm140-books-kem-moc-6-sage-5', name: 'Tiệm sách · xanh xô thơm', spec: { layout: 'books', fabric: 'sage', inks: 'navy', font: 'playfair', nInk: 3 } },
+  { id: 'm140-leaf-navy-do-6', name: 'Lá cây · đỏ đô', spec: { layout: 'leaf', fabric: 'do', inks: 'white', font: 'prata', nInk: 1 } },
+  { id: 'm140-quote-navy-do-7', name: 'Câu chữ · đỏ đô vàng', spec: { layout: 'quote', fabric: 'do', inks: 'gold', font: 'oswald', nInk: 2 } },
+  { id: 'm140-event-xanhbien-2-do-14-reu-8', name: 'Sự kiện · vải xanh rêu', spec: { layout: 'event', fabric: 'reu', inks: 'white', font: 'baloo', nInk: 2 } },
+  { id: 'm140-leaf-kem-sage-15-trang-9', name: 'Cây lá · trắng', spec: { layout: 'leaf', fabric: 'trang', inks: 'forest', font: 'prata', nInk: 2 } },
+  { id: 'm140-tile-navy-den-12-do-10', name: 'Gạch bông · đỏ đô', spec: { layout: 'tile', fabric: 'do', inks: 'sun', font: 'playfair', nInk: 1 } },
+  { id: 'm140-retro-do-1-reu-11', name: 'Retro · vải xanh rêu', spec: { layout: 'retro', fabric: 'reu', inks: 'white', font: 'bungee', nInk: 1 } },
+  { id: 'm140-leaf-do-9-navy-12', name: 'Cây lá · vải navy', spec: { layout: 'leaf', fabric: 'navy', inks: 'gold', font: 'prata', nInk: 2 } },
+  { id: 'm140-retro-kem-hong-13', name: 'Retro 70s · hồng phấn', spec: { layout: 'retro', fabric: 'hong', inks: 'retro', font: 'bungee', nInk: 3 } },
+  { id: 'm140-coffee-trang-3-vang-14', name: 'Cà phê · vải vàng mù tạt', spec: { layout: 'coffee', fabric: 'vang', inks: 'espresso', font: 'oswald', nInk: 2 } },
+  { id: 'm140-city-hong-10-sage-15', name: 'Sài Gòn · vải xanh xô thơm', spec: { layout: 'city', fabric: 'sage', inks: 'espresso', font: 'oswald', nInk: 2 } },
+  { id: 'm140-brush-reu-8-xanhbien-16', name: 'Thư pháp · vải xanh denim', spec: { layout: 'brush', fabric: 'xanhbien', inks: 'gold', font: 'brush', nInk: 2 } },
+  { id: 'm156-quote-kem-sage-1', name: 'Câu chữ · xanh xô thơm', spec: { layout: 'quote', fabric: 'sage', inks: 'navy', font: 'montserrat', nInk: 2 } },
+  { id: 'm156-quote-navy-den-2', name: 'Câu chữ · đen vàng', spec: { layout: 'quote', fabric: 'den', inks: 'gold', font: 'oswald', nInk: 2 } },
+  { id: 'm156-city-hong-kem-3', name: 'Sài Gòn · kem', spec: { layout: 'city', fabric: 'kem', inks: 'berry', font: 'oswald', nInk: 2 } },
+  { id: 'm156-leaf-navy-do-6-den-4', name: 'Lá cây · đen', spec: { layout: 'leaf', fabric: 'den', inks: 'white', font: 'prata', nInk: 1 } },
+  { id: 'm156-city-navy-4-do-5', name: 'Sài Gòn · vải đỏ đô', spec: { layout: 'city', fabric: 'do', inks: 'sun', font: 'oswald', nInk: 3 } },
+  { id: 'm156-city-den-navy-6', name: 'Thành phố · navy', spec: { layout: 'city', fabric: 'navy', inks: 'gold', font: 'oswald', nInk: 1 } },
+  { id: 'm156-city-trang-sage-7', name: 'Sài Gòn · xanh xô thơm', spec: { layout: 'city', fabric: 'sage', inks: 'black', font: 'oswald', nInk: 2 } },
+  { id: 'm156-books-do-reu-8', name: 'Tiệm sách · xanh rêu', spec: { layout: 'books', fabric: 'reu', inks: 'gold', font: 'prata', nInk: 2 } },
+  { id: 'm156-quote-trang-5-moc-9', name: 'Câu chữ · vải canvas mộc', spec: { layout: 'quote', fabric: 'moc', inks: 'berry', font: 'baloo', nInk: 2 } },
+  { id: 'm156-books-navy-xanhbien-10', name: 'Tiệm sách · xanh denim', spec: { layout: 'books', fabric: 'xanhbien', inks: 'cream', font: 'prata', nInk: 2 } },
+  { id: 'm156-coffee-navy-reu-11', name: 'Cà phê · xanh rêu', spec: { layout: 'coffee', fabric: 'reu', inks: 'gold', font: 'playfair', nInk: 1 } },
+  { id: 'm156-brush-trang-moc-12', name: 'Thư pháp · canvas mộc', spec: { layout: 'brush', fabric: 'moc', inks: 'espresso', font: 'brush', nInk: 1 } },
+  { id: 'm156-retro-reu-15-den-13', name: 'Retro 70s · vải đen', spec: { layout: 'retro', fabric: 'den', inks: 'gold', font: 'bungee', nInk: 3 } },
+  { id: 'm156-coffee-kem-hong-14', name: 'Cà phê · hồng phấn', spec: { layout: 'coffee', fabric: 'hong', inks: 'espresso', font: 'playfair', nInk: 2 } },
+  { id: 'm156-coffee-hong-5-kem-15', name: 'Cà phê · vải kem', spec: { layout: 'coffee', fabric: 'kem', inks: 'espresso', font: 'oswald', nInk: 2 } },
+  { id: 'm156-quote-den-xanhbien-8-navy-16', name: 'Câu chữ · navy', spec: { layout: 'quote', fabric: 'navy', inks: 'white', font: 'oswald', nInk: 2 } },
+  { id: 'm172-city-den-navy-6-xanhbien-1', name: 'Thành phố · xanh denim', spec: { layout: 'city', fabric: 'xanhbien', inks: 'gold', font: 'oswald', nInk: 1 } },
+  { id: 'm172-books-trang-hong-2', name: 'Tiệm sách · hồng phấn', spec: { layout: 'books', fabric: 'hong', inks: 'black', font: 'playfair', nInk: 3 } },
+  { id: 'm172-city-vang-15-moc-3', name: 'Sài Gòn · vải canvas mộc', spec: { layout: 'city', fabric: 'moc', inks: 'black', font: 'oswald', nInk: 2 } },
+  { id: 'm172-brush-trang-moc-12-vang-4', name: 'Thư pháp · vàng mù tạt', spec: { layout: 'brush', fabric: 'vang', inks: 'espresso', font: 'brush', nInk: 1 } },
+  { id: 'm172-logo-vang-7-hong-5', name: 'Logo shop · vải hồng phấn', spec: { layout: 'logo', fabric: 'hong', inks: 'indigo', font: 'montserrat', nInk: 1 } },
+  { id: 'm172-city-navy-4-reu-6', name: 'Sài Gòn · vải xanh rêu', spec: { layout: 'city', fabric: 'reu', inks: 'sun', font: 'oswald', nInk: 3 } },
+  { id: 'm172-city-navy-reu-7', name: 'Sài Gòn · xanh rêu', spec: { layout: 'city', fabric: 'reu', inks: 'cream', font: 'oswald', nInk: 3 } },
+  { id: 'm172-logo-do-xanhbien-8', name: 'Logo shop · xanh denim', spec: { layout: 'logo', fabric: 'xanhbien', inks: 'gold', font: 'playfair', nInk: 2 } },
+  { id: 'm172-city-hong-10-trang-9', name: 'Sài Gòn · vải trắng', spec: { layout: 'city', fabric: 'trang', inks: 'espresso', font: 'oswald', nInk: 2 } },
+  { id: 'm172-leaf-den-xanhbien-10', name: 'Cây lá · xanh denim', spec: { layout: 'leaf', fabric: 'xanhbien', inks: 'gold', font: 'prata', nInk: 2 } },
+  { id: 'm172-quote-kem-trang-7-moc-11', name: 'Câu chữ · canvas mộc', spec: { layout: 'quote', fabric: 'moc', inks: 'navy', font: 'montserrat', nInk: 2 } },
+  { id: 'm172-retro-reu-15-xanhbien-12', name: 'Retro 70s · vải xanh denim', spec: { layout: 'retro', fabric: 'xanhbien', inks: 'gold', font: 'bungee', nInk: 3 } },
+  { id: 'm172-event-trang-moc-13', name: 'Hội thảo · canvas mộc', spec: { layout: 'event', fabric: 'moc', inks: 'indigo', font: 'montserrat', nInk: 2 } },
+  { id: 'm172-city-hong-10-kem-14', name: 'Sài Gòn · vải kem', spec: { layout: 'city', fabric: 'kem', inks: 'espresso', font: 'oswald', nInk: 2 } },
+  { id: 'm172-event-kem-vang-15', name: 'Hội thảo · vàng mù tạt', spec: { layout: 'event', fabric: 'vang', inks: 'indigo', font: 'montserrat', nInk: 3 } },
+  { id: 'm172-coffee-kem-vang-16', name: 'Cà phê · vàng mù tạt', spec: { layout: 'coffee', fabric: 'vang', inks: 'espresso', font: 'playfair', nInk: 2 } },
 ];
 
 export type TTData = Record<string, string>;
@@ -144,6 +316,10 @@ const LABELS: Record<string, Record<string, string>> = {
   books: { brand: 'Tên tiệm', title: 'Câu chính', subtitle: 'Câu phụ (chữ viết tay)', small: 'Website / hashtag' },
   city: { brand: 'Chữ lớn (tên thành phố)', title: 'Chữ viết tay', subtitle: 'Dòng phụ', small: 'Dòng nhỏ' },
   event: { brand: 'Nhãn sự kiện', title: 'Tên sự kiện', subtitle: 'Ngày · địa điểm', small: 'Ban tổ chức' },
+  brush: { brand: 'Tên shop', title: 'Câu thư pháp', subtitle: 'Dòng phụ', small: 'Website / hashtag' },
+  tile: { brand: 'Tên shop', title: 'Câu chính', subtitle: 'Dòng phụ', small: 'Website / hashtag' },
+  retro: { brand: 'Tên shop', title: 'Câu chính', subtitle: 'Dòng phụ', small: 'Website / hashtag' },
+  cute: { brand: 'Tên shop', title: 'Câu chính', subtitle: 'Dòng phụ', small: 'Website / hashtag' },
 };
 export const ttFields = (layout: string): TTField[] => {
   const l = LABELS[layout] || LABELS.logo;
@@ -156,6 +332,10 @@ export const TT_SAMPLES: Record<string, TTData> = {
   coffee: { brand: 'Gia Khánh Coffee', title: 'Một tách cà phê', subtitle: 'cho ngày dài thong thả', small: 'Since 2021 · Đà Lạt' },
   books: { brand: 'Tiệm sách Quốc Bảo', title: 'Đọc sách mỗi ngày', subtitle: 'mỗi trang một chân trời', small: '#docsachcungquocbao' },
   city: { brand: 'Sài Gòn', title: 'thương lắm', subtitle: 'Hòn ngọc Viễn Đông', small: 'Made in Saigon' },
+  brush: { brand: 'Trà Quán An Nhiên', title: 'Tâm an', subtitle: 'vạn sự an', small: 'traquanannhien.vn' },
+  tile: { brand: 'Sài Gòn Xưa', title: 'Nhà là nơi để thương', subtitle: 'gạch bông · cà phê · chuyện cũ', small: '#saigonxua' },
+  retro: { brand: 'Groovy Store', title: 'Good vibes', subtitle: 'Stay groovy', small: 'groovystore.vn' },
+  cute: { brand: 'Meo Meo Shop', title: 'Hôm nay vui ghê', subtitle: 'đi chơi thôi!', small: 'meomeoshop.vn' },
   event: { brand: 'Startup Day', title: 'Khởi nghiệp số 2027', subtitle: '15.03.2027 · GEM Center, TP.HCM', small: 'Ban tổ chức: CLB Doanh nhân An Khang' },
 };
 export const defaultTTData = (layout = 'logo'): TTData => ({ ...(TT_SAMPLES[layout] || TT_SAMPLES.logo) });
@@ -468,6 +648,83 @@ const LAYOUTS: Record<string, (x: Ctx) => { items: Item[]; tint?: { cx: number; 
     items.push({ k: 1, n: textBlock(data.subtitle, disp, { x: W / 2, top: oy + 120 * s + H * 0.02, bottom: H * 0.9, maxW: W * 0.86 }, { size: H * 0.06, upper: true, fill: c(1), key: 's' }) });
     items.push({ k: 2, n: textBlock(data.small, { fam: BODY, wt: 800, ls: u * 0.5 }, { x: W / 2, top: H * 0.91, bottom: H * 0.985, maxW: W * 0.8 }, { size: H * 0.032, upper: true, fill: c(2), key: 'sm' }) });
     return { items };
+  },
+
+  brush(x) {
+    const { W, H, u, c, data, disp } = x;
+    const items: Item[] = [];
+    const cx = W / 2, R = Math.min(W * 0.28, H * 0.2), cy = H * 0.03 + R * 1.1, C = 2 * Math.PI * R;
+    items.push({ k: 1, n: <circle key="en" cx={cx} cy={cy} r={R} fill="none" stroke={c(1)} strokeWidth={R * 0.14} strokeLinecap="round" strokeDasharray={`${(C * 0.84).toFixed(2)} ${C.toFixed(2)}`} strokeDashoffset={(C * 0.16).toFixed(2)} /> });
+    if (x.logo) items.push({ k: 1, n: x.logoBox(cx - R * 0.6, cy - R * 0.6, R * 1.2, R * 1.2) });
+    else {
+      const ini = initials(data.brand); let s = R * 0.9; const w = textW(ini, s, disp); if (w > R * 1.3) s = (s * R * 1.3) / w;
+      items.push({ k: 1, n: <text key="ini" x={cx} y={cy + s * 0.34} textAnchor="middle" fontFamily={`"${disp.fam}"`} fontWeight={disp.wt} fontSize={s} fill={c(1)}>{ini}</text> });
+    }
+    const sz = R * 0.42, sx = cx + R * 0.72, sy = cy + R * 0.42;
+    items.push({ k: 2, n: <g key="seal"><rect x={sx} y={sy} width={sz} height={sz} fill="none" stroke={c(2)} strokeWidth={sz * 0.12} /><path d={`M${sx + sz * 0.26} ${sy + sz * 0.38}h${sz * 0.48}M${sx + sz * 0.5} ${sy + sz * 0.22}v${sz * 0.56}M${sx + sz * 0.26} ${sy + sz * 0.64}h${sz * 0.48}`} stroke={c(2)} strokeWidth={sz * 0.09} /></g> });
+    const top = cy + R + H * 0.04;
+    items.push({ k: 1, n: textBlock(data.title, disp, { x: cx, top, bottom: H * 0.72, maxW: W * 0.92 }, { size: H * 0.15, maxLines: 2, lh: 1.05, fill: c(1), key: 't' }) });
+    items.push({ k: 2, n: textBlock(data.subtitle, disp, { x: cx, top: H * 0.72, bottom: H * 0.81, maxW: W * 0.86 }, { size: H * 0.06, fill: c(2), key: 's' }) });
+    const by = H * 0.84, t = u * 1.4;
+    items.push({ k: 1, n: <path key="bs" d={`M${W * 0.2} ${by} Q${W * 0.45} ${by - t} ${W * 0.78} ${by - t * 0.2} L${W * 0.8} ${by + t * 0.3} Q${W * 0.5} ${by + t * 0.7} ${W * 0.21} ${by + t * 0.5}Z`} fill={c(1)} /> });
+    items.push(brandOrLogo(x, { x: cx, top: H * 0.87, bottom: H * 0.93, maxW: W * 0.8 }, { fam: BODY, wt: 800, ls: u * 0.5 }, H * 0.036, c(1), 1));
+    items.push({ k: 2, n: textBlock(data.small, { fam: BODY, wt: 600 }, { x: cx, top: H * 0.935, bottom: H * 0.99, maxW: W * 0.7 }, { size: H * 0.028, fill: c(2), key: 'sm' }) });
+    return { items, tint: { cx, cy, r: R * 0.8 } };
+  },
+
+  tile(x) {
+    const { W, H, u, c, data, disp } = x;
+    const items: Item[] = [];
+    const n = 6, cs = W / n;
+    const row = (y0: number, key: string) => {
+      for (let i = 0; i < n; i++) {
+        const x0 = i * cs, mx = x0 + cs / 2, my = y0 + cs / 2;
+        items.push({ k: 1, n: <path key={`${key}d${i}`} d={`M${mx} ${y0}L${x0 + cs} ${my}L${mx} ${y0 + cs}L${x0} ${my}Z`} fill={c(1)} /> });
+        items.push({ k: 2, n: <path key={`${key}c${i}`} d={`M${mx} ${my - cs * 0.22}L${mx + cs * 0.22} ${my}L${mx} ${my + cs * 0.22}L${mx - cs * 0.22} ${my}Z`} fill={c(2)} /> });
+        if (i > 0) items.push({ k: 3, n: <circle key={`${key}o${i}`} cx={x0} cy={my} r={cs * 0.09} fill={c(3)} /> });
+      }
+    };
+    row(0, 'a');
+    row(H * 0.68, 'b');
+    items.push({ k: 1, n: <line key="l1" x1={0} y1={cs + u * 2} x2={W} y2={cs + u * 2} stroke={c(1)} strokeWidth={u * 0.6} /> });
+    items.push({ k: 1, n: <line key="l2" x1={0} y1={H * 0.68 - u * 2} x2={W} y2={H * 0.68 - u * 2} stroke={c(1)} strokeWidth={u * 0.6} /> });
+    items.push({ k: 1, n: textBlock(data.title, disp, { x: W / 2, top: cs + u * 5, bottom: H * 0.53, maxW: W * 0.92 }, { size: H * 0.11, maxLines: 2, lh: 1.05, fill: c(1), key: 't' }) });
+    items.push({ k: 2, n: textBlock(data.subtitle, SCRIPT, { x: W / 2, top: H * 0.53, bottom: H * 0.66, maxW: W * 0.9 }, { size: H * 0.07, fill: c(2), key: 's' }) });
+    items.push(brandOrLogo(x, { x: W / 2, top: H * 0.68 + cs + u * 4, bottom: H * 0.68 + cs + u * 4 + H * 0.07, maxW: W * 0.86 }, { fam: disp.fam, wt: disp.wt, ls: u * 0.4 }, H * 0.055, c(1), 1));
+    items.push({ k: 2, n: textBlock(data.small, { fam: BODY, wt: 600 }, { x: W / 2, top: H * 0.93, bottom: H * 0.99, maxW: W * 0.8 }, { size: H * 0.03, fill: c(2), key: 'sm' }) });
+    return { items };
+  },
+
+  retro(x) {
+    const { W, H, u, c, data, disp } = x;
+    const items: Item[] = [];
+    const cx = W / 2, R = Math.min(W * 0.42, H * 0.3), by = H * 0.04 + R, sw = R * 0.16;
+    ([1, 2, 3] as const).forEach((k, i) => { const r = R - sw / 2 - i * sw * 1.15; items.push({ k, n: <path key={`rb${k}`} d={`M${cx - r} ${by} A${r} ${r} 0 0 1 ${cx + r} ${by}`} fill="none" stroke={c(k)} strokeWidth={sw} /> }); });
+    items.push({ k: 2, n: <circle key="sun" cx={cx} cy={by} r={R * 0.2} fill={c(2)} /> });
+    items.push({ k: 1, n: textBlock(data.title, disp, { x: cx, top: by + H * 0.03, bottom: H * 0.6, maxW: W * 0.94 }, { size: H * 0.13, maxLines: 2, lh: 1.02, upper: true, fill: c(1), key: 't' }) });
+    items.push({ k: 3, n: textBlock(data.subtitle, SCRIPT, { x: cx, top: H * 0.6, bottom: H * 0.72, maxW: W * 0.9 }, { size: H * 0.075, fill: c(3), key: 's' }) });
+    ([1, 2, 3] as const).forEach((k, i) => items.push({ k, n: <rect key={`st${k}`} x={0} y={H * 0.75 + i * u * 3.2} width={W} height={u * 2.2} fill={c(k)} /> }));
+    items.push(brandOrLogo(x, { x: cx, top: H * 0.86, bottom: H * 0.93, maxW: W * 0.86 }, { fam: disp.fam, wt: disp.wt, ls: u * 0.4 }, H * 0.045, c(1), 1));
+    items.push({ k: 1, n: textBlock(data.small, { fam: BODY, wt: 600 }, { x: cx, top: H * 0.935, bottom: H * 0.99, maxW: W * 0.8 }, { size: H * 0.028, fill: c(1), key: 'sm' }) });
+    return { items };
+  },
+
+  cute(x) {
+    const { W, H, u, c, data, disp } = x;
+    const items: Item[] = [];
+    const cx = W / 2, e = Math.min(W * 0.22, H * 0.16), cy = H * 0.05 + e * 1.1;
+    items.push({ k: 1, n: <g key="cat"><path d={`M${cx - e * 0.92} ${cy - e * 0.2}L${cx - e * 0.78} ${cy - e * 1.05}L${cx - e * 0.28} ${cy - e * 0.72}`} fill="none" stroke={c(1)} strokeWidth={u * 1.1} strokeLinejoin="round" /><path d={`M${cx + e * 0.92} ${cy - e * 0.2}L${cx + e * 0.78} ${cy - e * 1.05}L${cx + e * 0.28} ${cy - e * 0.72}`} fill="none" stroke={c(1)} strokeWidth={u * 1.1} strokeLinejoin="round" />
+      <ellipse cx={cx} cy={cy} rx={e} ry={e * 0.82} fill="none" stroke={c(1)} strokeWidth={u * 1.1} />
+      <circle cx={cx - e * 0.36} cy={cy - e * 0.06} r={e * 0.1} fill={c(1)} /><circle cx={cx + e * 0.36} cy={cy - e * 0.06} r={e * 0.1} fill={c(1)} />
+      <path d={`M${cx - e * 0.18} ${cy + e * 0.2}q${e * 0.09} ${e * 0.13} ${e * 0.18} 0q${e * 0.09} ${e * 0.13} ${e * 0.18} 0`} stroke={c(1)} strokeWidth={u * 0.7} fill="none" strokeLinecap="round" /></g> });
+    items.push({ k: 2, n: <g key="ck"><ellipse cx={cx - e * 0.58} cy={cy + e * 0.26} rx={e * 0.15} ry={e * 0.1} fill={c(2)} /><ellipse cx={cx + e * 0.58} cy={cy + e * 0.26} rx={e * 0.15} ry={e * 0.1} fill={c(2)} /></g> });
+    [[-1.7, -0.5, 0.32], [1.75, -0.2, 0.26], [1.35, 0.75, 0.18], [-1.4, 0.7, 0.16]].forEach(([dx, dy, r], i) => items.push({ k: 2, n: <path key={`st${i}`} d={star4(cx + dx * e, cy + dy * e, r * e)} fill={c(2)} /> }));
+    items.push({ k: 1, n: textBlock(data.title, disp, { x: cx, top: cy + e * 1.05, bottom: H * 0.66, maxW: W * 0.92 }, { size: H * 0.12, maxLines: 2, lh: 1.05, fill: c(1), key: 't' }) });
+    items.push({ k: 2, n: textBlock(data.subtitle, disp, { x: cx, top: H * 0.66, bottom: H * 0.77, maxW: W * 0.86 }, { size: H * 0.065, fill: c(2), key: 's' }) });
+    for (let i = 0; i < 9; i++) items.push({ k: 2, n: <circle key={`dt${i}`} cx={W * (0.1 + i * 0.1)} cy={H * 0.8 + (i % 2) * u * 2} r={u * 0.9} fill={c(2)} /> });
+    items.push(brandOrLogo(x, { x: cx, top: H * 0.85, bottom: H * 0.925, maxW: W * 0.86 }, { fam: disp.fam, wt: disp.wt }, H * 0.05, c(1), 1));
+    items.push({ k: 1, n: textBlock(data.small, { fam: BODY, wt: 600 }, { x: cx, top: H * 0.93, bottom: H * 0.99, maxW: W * 0.8 }, { size: H * 0.028, fill: c(1), key: 'sm' }) });
+    return { items, tint: { cx, cy, r: e * 0.7 } };
   },
 
   event(x) {

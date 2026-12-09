@@ -58,7 +58,7 @@ async function gallery(page: Page, file: string) {
 }
 
 test('Postcard: mọi mẫu, khổ, bộ, ảnh, tải file, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(2138304);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

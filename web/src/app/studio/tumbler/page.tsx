@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Box, Download, FileDown, FileArchive, ImagePlus, Loader2, AlertTriangle } from 'lucide-react';
 import {
-  MAX_NAMES, TB_FIELDS, TB_FINISHES, TB_FONTS, TB_FONT_CSS, TB_METHODS, TB_PALETTES, TB_PRODUCTS, TB_SAMPLES, TB_TEMPLATES,
+  MAX_NAMES, TB_FIELDS, TB_FINISHES, TB_FONTS, TB_FONT_CSS, TB_METHODS, TB_PALETTES, TB_PRODUCTS, TB_SAMPLES, TB_TEMPLATES, TB_STYLES,
   TumblerSheetSvg, TumblerSideSvg, defaultTBData, lowContrast, switchTBData, tbFinish, tbLayout, tbPeople, tbProduct, tbSheetDims, useTBFonts,
   type TBData, type TBLogo, type TBSpec,
 } from '@/lib/tumbler-engine';
@@ -55,7 +55,8 @@ export default function TumblerPage() {
   const [invert, setInvert] = useState(false);
   const [logo, setLogo] = useState<TBLogo | null>(null);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [who, setWho] = useState(0);
   const [batchOn, setBatchOn] = useState(false);
   const batchWait = useRef<(() => void) | null>(null);
@@ -176,13 +177,18 @@ export default function TumblerPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${TB_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="tb-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...TB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
-                {TB_TEMPLATES.map((t) => {
+                {TB_TEMPLATES.filter((t) => styleFilter === 'all' || TB_STYLES.find((st) => st.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = JSON.stringify(t.spec) === JSON.stringify(spec);
                   const tp = tbProduct(t.spec.product);
                   const td = tplData(t.spec.layout);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="tb-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="tb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm mx-auto" style={{ aspectRatio: `${tp.area.w} / ${tp.area.h}` }}>
                         <TumblerSideSvg spec={t.spec} data={td} side="front" person={tbPeople(td)[0]} logo={logo} render="preview" style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -299,9 +305,7 @@ export default function TumblerPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.src.length || 0, logo?.mask?.href.length || 0, invert])} refitKey={spec.product} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.src.length || 0, logo?.mask?.href.length || 0, invert])} refitKey={spec.product} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'space-y-2'}>
               {people.length > 1 && (
                 <select className="mv-input !py-1.5 !text-xs" value={who} onChange={(e) => setWho(Number(e.target.value))} data-testid="tb-who">

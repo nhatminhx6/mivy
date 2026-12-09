@@ -5,7 +5,7 @@ import { useRef, useState } from 'react';
 import { AlertTriangle, Download, FileCode2, Loader2 } from 'lucide-react';
 import { ICON_CATS, LOGO_ICONS } from '@/lib/logo-icons';
 import {
-  CHALK_COLORS, FACE_COLORS, FONT_GROUPS, HALO_COLORS, INK_COLORS, MATERIALS, NEON_COLORS, PRINT_PALETTES, SIGN_FONTS, SIGN_KINDS, SIGN_SCENES, SIGN_TEMPLATES, SignSvg, WALLS,
+  CHALK_COLORS, FACE_COLORS, FONT_GROUPS, HALO_COLORS, INK_COLORS, MATERIALS, NEON_COLORS, PRINT_PALETTES, SIGN_FONTS, SIGN_KINDS, SIGN_SCENES, SIGN_STYLES, SIGN_TEMPLATES, SignSvg, WALLS,
   KIND_VARIANTS, lookFor, signFont, variantOf, signFontCss, tplById, useSignFonts, platePath, matById, type SignData, type SignField, type SignKind, type SignSpec,
 } from '@/lib/signage-engine';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
@@ -31,12 +31,13 @@ export default function SignagePage() {
   const [data, setData] = useState<SignData>({ name: 'Hoa Ngọc Lan', sub: 'Villa · C65', number: '11', street: 'Nguyễn Biểu', icon: 'flower' });
   const [spec, setSpec] = useState<SignSpec>({ tpl: 'villa', w: 900, h: 400, fontId: 'greatvibes', material: 'corten', style: 'cut', letter: 'gold', wall: 'concrete', scene: 'congnghiep', kind: 'cnc', halo: true });
   const [busy, setBusy] = useState('');
+  const [styleFilter, setStyleFilter] = useState('all');
   const previewRef = useRef<HTMLDivElement | null>(null);
   const cutRef = useRef<HTMLDivElement | null>(null);
   const plateRef = useRef<HTMLDivElement | null>(null); // mặt tấm cho 3D (cắt đúng W×H)
   const decalRef = useRef<HTMLDivElement | null>(null); // mặt có lề (neon, chữ rời) cho 3D
   const view3d = useRef<Mockup3DHandle | null>(null);
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [nightPick, setNightPick] = useState<boolean | null>(null); // null = tự theo loại (neon/hộp đèn/chữ LED → buổi tối)
 
   const t = tplById(spec.tpl);
@@ -160,9 +161,15 @@ export default function SignagePage() {
             </CollapsibleSection>
 
             <CollapsibleSection title="2 · Chọn mẫu">
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="sign-gu">
+                {[{ id: 'all', name: 'Tất cả' }, ...SIGN_STYLES].map((g) => (
+                  <button key={g.id} type="button" onClick={() => setStyleFilter(g.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {SIGN_TEMPLATES.map((x) => (
-                  <button key={x.id} type="button" onClick={() => pickTpl(x.id)} data-testid="sign-tpl"
+                {SIGN_TEMPLATES.filter((x) => styleFilter === 'all' || SIGN_STYLES.find((g) => g.id === styleFilter)?.tpls.includes(x.id)).map((x) => (
+                  <button key={x.id} type="button" onClick={() => pickTpl(x.id)} data-testid="sign-tpl" data-mau={x.id}
                     className={`rounded-xl border p-1.5 text-left transition-all ${spec.tpl === x.id ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                     <div className="aspect-[4/3] rounded-lg overflow-hidden bg-ink/[0.04] flex items-center justify-center">
                       <SignSvg spec={x.id === spec.tpl ? spec : { ...spec, ...look(kind, x.id), tpl: x.id, w: x.w, h: x.h, fontId: x.font }} data={data} aspect={4 / 3} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -285,6 +292,7 @@ export default function SignagePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
+            {tab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, night])} refitKey={`${spec.tpl}|${kind}|${spec.w}|${spec.h}`} debounce={400} className="rounded-xl aspect-[4/3] w-full" />}
             {tab === '3d' && (
               <>
                 <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, night])} refitKey={`${spec.tpl}|${kind}|${spec.w}|${spec.h}`} debounce={400} className="rounded-xl aspect-[4/3] w-full" />

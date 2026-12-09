@@ -6,7 +6,7 @@ import path from 'path';
 // xuất PNG đúng kích thước + nền trong suốt; SVG nhúng font; lưu được vào bộ nhận diện. Ảnh lưới → QC_OUT để anh duyệt.
 
 const OUT = process.env.QC_OUT || path.join(__dirname, '..', 'test-results', 'logo');
-const KINDS = ['Chữ + điểm nhấn', 'Chữ in hoa', 'Monogram ngang', 'Monogram đứng', 'Huy hiệu', 'Icon ngang', 'Icon đứng'];
+const KINDS = ['Chữ + điểm nhấn', 'Chữ in hoa', 'Monogram ngang', 'Monogram đứng', 'Huy hiệu', 'Icon ngang', 'Icon đứng', 'Khung viền', 'Khối nhãn', 'Monogram sang', 'Khiên'];
 
 async function checkLogos(page: Page, selector: string, tag: string) {
   const n = await page.locator(selector).count();
@@ -93,6 +93,7 @@ test('Tạo logo: lưới sạch, tinh chỉnh, xuất & lưu', async ({ page })
   for (const k of KINDS) {
     await page.getByRole('button', { name: k, exact: true }).click();
     await checkLogos(page, '[data-testid="logo-preview"] svg', `preview kiểu ${k}`);
+    await page.getByTestId('logo-preview').screenshot({ path: path.join(OUT, `kieu-${KINDS.indexOf(k) + 1}.png`) });
   }
   await page.getByRole('button', { name: 'Monogram ngang', exact: true }).click();
   await page.getByTestId('logo-font').selectOption('playfair');

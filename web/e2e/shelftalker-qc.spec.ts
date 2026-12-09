@@ -50,7 +50,7 @@ const grab = async (page: Page, id: string) => {
 };
 
 test('Tem kệ · wobbler · strip · tem giá · bảng treo: mọi mẫu, tem giá hàng loạt, file in–cắt, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1909600);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

@@ -57,11 +57,14 @@ export const PL_FONTS: PLFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700, upper: true },
   { id: 'prata', name: 'Prata', family: 'Prata', weight: 400, upper: true },
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700, upper: true },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400, upper: false },
+  { id: 'bungee', name: 'Retro', family: 'Bungee', weight: 400, upper: true },
+  { id: 'baloo', name: 'Tròn dễ thương', family: 'Baloo 2', weight: 800, upper: false },
 ];
 export const plFont = (id: string) => PL_FONTS.find((f) => f.id === id) || PL_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 // chỉ font có TTF ở /public/fonts → file in outline chữ được
-export const PL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Oswald:wght@700&family=Prata&family=Cormorant+Garamond:wght@700&display=swap');`;
+export const PL_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Oswald:wght@700&family=Prata&family=Cormorant+Garamond:wght@700&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function usePLFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -92,6 +95,10 @@ export const PL_PALETTES: PLPalette[] = [
   { id: 'black', name: 'Đen sang', bg: '#131313', fg: '#F4EFE4', acc: '#D4AF37', inkM: '#121212', accM: '#7A5B22' },
   { id: 'white', name: 'Trắng · đỏ', bg: '#FFFFFF', fg: '#1B2F55', acc: '#C8102E', inkM: '#1B2F55', accM: '#C8102E' },
   { id: 'teal', name: 'Xanh ngọc', bg: '#0E5C58', fg: '#FFFFFF', acc: '#F2C14E', inkM: '#0E5C58', accM: '#0E5C58' },
+  { id: 'sumi', name: 'Giấy dó · son', bg: '#F3EBDA', fg: '#1E1A17', acc: '#A8262B', inkM: '#1E1A17', accM: '#A8262B' },
+  { id: 'tileblue', name: 'Gạch bông lam', bg: '#F4EEE0', fg: '#1F4E79', acc: '#C9573A', inkM: '#1F4E79', accM: '#C9573A' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', fg: '#3A2418', acc: '#E8603C', inkM: '#3A2418', accM: '#E8603C' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', fg: '#5B2340', acc: '#E2557A', inkM: '#5B2340', accM: '#E2557A' },
   { id: 'cream', name: 'Kem · nâu', bg: '#F3ECDF', fg: '#3A2A18', acc: '#A0712F', inkM: '#3A2A18', accM: '#8A5A22' },
 ];
 export const plPalette = (id: string) => PL_PALETTES.find((p) => p.id === id) || PL_PALETTES[0];
@@ -103,6 +110,10 @@ export const PL_LAYOUTS: PLLayout[] = [
   { id: 'bilingual', kind: 'company', name: 'Song ngữ' },
   { id: 'minimal', kind: 'company', name: 'Tối giản' },
   { id: 'band', kind: 'company', name: 'Dải đầu' },
+  { id: 'enso', kind: 'company', name: 'Thư pháp · Ensō' },
+  { id: 'tile', kind: 'company', name: 'Gạch bông' },
+  { id: 'retro', kind: 'company', name: 'Retro cầu vồng' },
+  { id: 'cute', kind: 'company', name: 'Dễ thương' },
   { id: 'roomCenter', kind: 'room', name: 'Tên phòng' },
   { id: 'roomLeft', kind: 'room', name: 'Logo trái' },
   { id: 'title', kind: 'room', name: 'Chức danh' },
@@ -146,6 +157,22 @@ export const PL_TEMPLATES: PLTemplate[] = [
   T('r-door', 'Biển cửa · alu', 'room', 'roomCenter', 'navy', 'oswald', 'alu', '25x8', 'ink'),
   T('n-inox', 'Số nhà · inox trắng', 'number', 'number', 'black', 'oswald', 'inox', '20x14', 'ink'),
   T('n-red', 'Số phòng · mica đỏ', 'number', 'numberLogo', 'red', 'montserrat', 'mica', '20x14', 'gold'),
+  T('st-enso-mica', 'Thư pháp · mica giấy dó', 'company', 'enso', 'sumi', 'brush', 'mica', '60x40', 'ink'),
+  T('st-enso-wood', 'Thư pháp · gỗ khắc', 'company', 'enso', 'sumi', 'brush', 'wood', '60x40', 'ink'),
+  T('st-tile-mica', 'Gạch bông · mica', 'company', 'tile', 'tileblue', 'playfair', 'mica', '60x40', 'ink'),
+  T('st-tile-alu', 'Gạch bông · alu in UV', 'company', 'tile', 'tileblue', 'bvp', 'alu', '80x50', 'ink'),
+  T('st-retro-mica', 'Retro · mica cầu vồng', 'company', 'retro', 'retro70', 'bungee', 'mica', '60x40', 'ink'),
+  T('st-retro-alu', 'Retro · alu in UV', 'company', 'retro', 'retro70', 'bungee', 'alu', '60x40', 'ink'),
+  T('st-cute-mica', 'Dễ thương · mica hồng', 'company', 'cute', 'candy', 'baloo', 'mica', '60x40', 'ink'),
+  T('st-cute-alu', 'Dễ thương · alu in UV', 'company', 'cute', 'candy', 'baloo', 'alu', '60x40', 'ink'),
+  T('st-retro-wood', 'Retro · gỗ', 'company', 'retro', 'retro70', 'bungee', 'wood', '60x40', 'ink'),
+  T('st-enso-inox', 'Thư pháp · inox', 'company', 'enso', 'sumi', 'brush', 'inox', '60x40', 'ink'),
+  T('st-tile-wood', 'Gạch bông · gỗ', 'company', 'tile', 'tileblue', 'playfair', 'wood', '60x40', 'ink'),
+  T('st-retro-inox', 'Retro · inox', 'company', 'retro', 'retro70', 'bungee', 'inox', '60x40', 'ink'),
+  T('st-cute-wood', 'Dễ thương · gỗ', 'company', 'cute', 'candy', 'baloo', 'wood', '60x40', 'ink'),
+];
+export const PL_STYLES: { id: string; name: string }[] = [
+  { id: 'all', name: 'Tất cả' }, { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export const templatesOf = (k: PLKind) => PL_TEMPLATES.filter((t) => t.spec.kind === k);
 
@@ -380,6 +407,58 @@ export function PlaqueSvg({ spec, data, logo, mode = 'preview', className, style
         { t: 'text', key: 'company', text: d.company, role: 'sub', size: A * 0.058, maxLines: 2, min: A * 0.026 },
         ...(has('address') ? [{ t: 'gap', h: A * 0.025 } as Block, { t: 'text', key: 'address', text: d.address, role: 'small', size: A * 0.038, maxLines: 2, min: A * 0.022 } as Block] : []),
       ], box, 'center', c)];
+    } else if (L === 'enso' || L === 'tile' || L === 'retro' || L === 'cute') {
+      const sw = Math.max(1, A * 0.006);
+      const c3 = wood ? [acc, fg, acc] : [acc, '#F2B33D', '#2E8C83'];
+      const info = (tw: number, k: number): Block[] => [
+        { t: 'text', key: 'company', text: d.company, role: 'title', size: A * 0.14 * k, maxLines: 2, min: A * 0.05, raise: true },
+        { t: 'gap', h: A * 0.035 },
+        ...(has('en') ? [{ t: 'text', key: 'en', text: d.en, role: 'sub', size: A * 0.048, maxLines: 2, min: A * 0.025 } as Block, { t: 'gap', h: A * 0.04 } as Block] : []),
+        { t: 'rule', w: tw * 0.22, thick: sw }, { t: 'gap', h: A * 0.04 },
+        ...(has('mst') ? [{ t: 'text', key: 'mst', text: d.mst, role: 'small', size: A * 0.04, maxLines: 1, min: A * 0.022 } as Block, { t: 'gap', h: A * 0.012 } as Block] : []),
+        ...(has('address') ? [{ t: 'text', key: 'address', text: d.address, role: 'small', size: A * 0.04, maxLines: 2, min: A * 0.022 } as Block] : []),
+        ...(has('contact') ? [{ t: 'gap', h: A * 0.012 } as Block, { t: 'text', key: 'contact', text: d.contact, role: 'small', size: A * 0.038, maxLines: 1, min: A * 0.022 } as Block] : []),
+      ];
+      // dải hoạ tiết nằm giữa 2 nắp ốc (trên/dưới)
+      const h0 = g.holes[0], x0 = h0.x + g.capD * 0.9, x1 = W - h0.x - g.capD * 0.9;
+      if (L === 'enso') {
+        const lw = Math.min(A * 0.62, box.w * 0.27), R = lw / 2 - sw * 3;
+        const cx = box.x + lw / 2, cy = box.y + A / 2, a0 = -1.2, a1 = a0 + 1.74 * Math.PI;
+        const P = (a: number) => `${(cx + R * Math.cos(a)).toFixed(1)} ${(cy + R * Math.sin(a)).toFixed(1)}`;
+        decor.push(<path key="enso" d={`M${P(a0)} A${R.toFixed(1)} ${R.toFixed(1)} 0 1 1 ${P(a1)}`} fill="none" stroke={fg} strokeWidth={lw * 0.07} strokeLinecap="round" />);
+        decor.push(<rect key="seal" x={cx + R * 0.52} y={cy + R * 0.52} width={lw * 0.16} height={lw * 0.16} rx={lw * 0.015} fill={acc} />);
+        logoBlocks.push({ t: 'logo', x: cx - lw * 0.26, y: cy - lw * 0.26, w: lw * 0.52, h: lw * 0.52 });
+        const tx = box.x + lw + box.w * 0.06;
+        const tb = { x: tx, y: box.y, w: box.x + box.w - tx, h: A };
+        placed = [stack(info(tb.w, 1.05), tb, 'left', c)];
+      } else if (L === 'tile') {
+        const t = g.capD * 1.05, n = Math.max(1, Math.floor((x1 - x0) / t)), sx = (x0 + x1) / 2 - (n * t) / 2;
+        for (const y of [h0.y, H - h0.y]) for (let i = 0; i < n; i++) {
+          const x = sx + i * t, cx = x + t / 2, hh = t * 0.36;
+          decor.push(<path key={`tl${y}-${i}`} fillRule="evenodd" fill={fg} d={`M${x + t * 0.06} ${y - t * 0.44}h${t * 0.88}v${t * 0.88}h${-t * 0.88}Z M${cx} ${y - hh}L${cx + hh} ${y}L${cx} ${y + hh}L${cx - hh} ${y}Z`} />);
+          decor.push(<circle key={`td${y}-${i}`} cx={cx} cy={y} r={t * 0.12} fill={acc} />);
+        }
+        placed = [stack([{ t: 'logo', h: A * 0.18, wf: logo ? 2 : 1 } as Block, { t: 'gap', h: A * 0.05 } as Block, ...info(box.w, 1.05)], box, 'center', c)];
+      } else if (L === 'retro') {
+        const R = Math.min(box.w * 0.17, A * 0.46), bw = R * 0.16, cx = box.x + box.w - R, by = box.y + A * 0.92;
+        c3.forEach((col, k) => { const r = R - bw * (0.5 + k * 1.1); decor.push(<path key={`rb${k}`} d={`M${cx - r} ${by} A${r} ${r} 0 0 1 ${cx + r} ${by}`} fill="none" stroke={col} strokeWidth={bw} />); });
+        c3.forEach((col, k) => decor.push(<rect key={`rs${k}`} x={x0} y={H - h0.y - g.capD * 0.42 + k * g.capD * 0.3} width={x1 - x0} height={g.capD * 0.22} fill={col} />));
+        const tb = { x: box.x, y: box.y, w: box.w - R * 2 - box.w * 0.05, h: A * 0.9 };
+        placed = [stack([{ t: 'logo', h: A * 0.16, wf: logo ? 2 : 1 } as Block, { t: 'gap', h: A * 0.04 } as Block, ...info(tb.w, 1)], tb, 'left', c)];
+      } else {
+        const sr = g.capD * 0.5, n = Math.ceil((x1 - x0) / (sr * 2));
+        const sx = (x0 + x1) / 2 - n * sr;
+        let dd = `M${sx} ${h0.y - sr}`;
+        for (let i = 0; i < n; i++) dd += ` a${sr} ${sr} 0 0 0 ${sr * 2} 0`;
+        decor.push(<path key="scal" d={`${dd} Z`} fill={acc} />);
+        const heart = (x: number, y: number, z: number, k: string, col: string) => <path key={k} d={`M${x} ${y + z * 0.35}C${x - z * 1.1} ${y - z * 0.35} ${x - z * 0.45} ${y - z} ${x} ${y - z * 0.4}C${x + z * 0.45} ${y - z} ${x + z * 1.1} ${y - z * 0.35} ${x} ${y + z * 0.35}Z`} fill={col} />;
+        const hy = H - h0.y;
+        for (let i = 0; i < 5; i++) {
+          const x = x0 + ((x1 - x0) * (i + 0.5)) / 5;
+          decor.push(i % 2 ? <circle key={`cd${i}`} cx={x} cy={hy} r={g.capD * 0.2} fill={c3[1]} /> : heart(x, hy + g.capD * 0.1, g.capD * 0.55, `ch${i}`, acc));
+        }
+        placed = [stack([{ t: 'logo', h: A * 0.18, wf: logo ? 2 : 1 } as Block, { t: 'gap', h: A * 0.05 } as Block, ...info(box.w, 1.05)], box, 'center', c)];
+      }
     } else { // band
       const bandH = H * 0.3;
       decor.push(<rect key="band" x={-b} y={-b} width={W + b * 2} height={bandH + b} fill={acc} />);

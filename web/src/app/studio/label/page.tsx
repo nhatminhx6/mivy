@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  LB_CONTAINERS, LB_FIELDS, LB_FONTS, LB_FONT_CSS, LB_INDUSTRIES, LB_LAYOUTS, LB_MATERIALS, LB_PALETTES, LB_STYLES, LB_TEMPLATES,
+  LB_CONTAINERS, LB_FIELDS, LB_FONTS, LB_FONT_CSS, LB_INDUSTRIES, LB_LAYOUTS, LB_MATERIALS, LB_PALETTES, LB_STYLES, LB_TEMPLATES, LB_GU,
   LabelFrontSvg, LabelSheetSvg, LabelSvg, PART_NAME, defaultLBData, templateData, lbContainer, partDims, partsOf, sheetLayout, useLBFonts,
   type LBData, type LBImage, type LBIndustry, type LBPart, type LBSpec,
 } from '@/lib/label-engine';
@@ -42,7 +42,8 @@ export default function LabelPage() {
   const [logo, setLogo] = useState<LBImage | null>(null);
   const [photo, setPhoto] = useState<LBImage | null>(null);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [gu, setGu] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [guides, setGuides] = useState(true);
   const tex = useRef<Partial<Record<LBPart, HTMLDivElement | null>>>({});
   const sheetRef = useRef<HTMLDivElement | null>(null);
@@ -169,11 +170,17 @@ export default function LabelPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${LB_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="lb-gu">
+                {[{ id: 'all', name: 'Tất cả' }, ...LB_GU].map((g) => (
+                  <button key={g.id} type="button" onClick={() => setGu(g.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${gu === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-5 gap-2.5">
-                {LB_TEMPLATES.map((t) => {
+                {LB_TEMPLATES.filter((t) => gu === 'all' || LB_GU.find((g) => g.id === gu)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.industry === t.spec.industry && spec.container === t.spec.container;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="lb-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="lb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm aspect-[4/5] grid place-items-center" style={{ background: t.spec.material === 'clear' ? CHECKER : '#F3F1EC' }}>
                         <LabelFrontSvg spec={t.spec} data={dirty ? data : templateData(t)} logo={logo} photo={photo} style={{ width: '92%', height: '92%', display: 'block' }} />
@@ -295,9 +302,7 @@ export default function LabelPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length || 0, photo?.href.length || 0])} refitKey={`${spec.container}|${spec.style}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length || 0, photo?.href.length || 0])} refitKey={`${spec.container}|${spec.style}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`} data-testid="lb-flat">
               <label className="flex items-center gap-2 text-[11px] text-slate-400 cursor-pointer">
                 <input type="checkbox" checked={guides} onChange={(e) => setGuides(e.target.checked)} data-testid="lb-guides" />

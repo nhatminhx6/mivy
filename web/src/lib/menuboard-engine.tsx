@@ -5,6 +5,7 @@
 // Đơn vị SVG = mm thật. Render code 100% — AI không chạm vào.
 
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
+import { joinCols } from './menu-text';
 import { fmtPrice, type MBPrice } from './menubook-engine';
 
 // ---------- khổ, chất liệu ----------
@@ -87,13 +88,18 @@ export const MBD_PALETTES: MBDPalette[] = [
   { id: 'tile-blue', name: 'Gạch bông xanh', kind: 'tile', bg: '#FBF7EE', bg2: '#E4ECF2', ink: '#1F3550', sub: '#56677A', acc: '#2F5D8A', acc2: '#C98B5A', onAcc: '#FFFFFF' },
   { id: 'tile-red', name: 'Gạch bông đỏ gạch', kind: 'tile', bg: '#FBF5EA', bg2: '#F1E0CC', ink: '#3A1A12', sub: '#7A5A4C', acc: '#A4302A', acc2: '#2E6B5A', onAcc: '#FFF6E9' },
   { id: 'kraft', name: 'Giấy kraft', kind: 'kraft', bg: '#C9A273', bg2: '#B88E5E', ink: '#3A2414', sub: '#674630', acc: '#8E2F1F', acc2: '#2F4F3A', onAcc: '#F4E6D0' },
+  { id: 'chalk-navy', name: 'Bảng phấn navy', kind: 'chalk', bg: '#1F2A3D', bg2: '#182233', ink: '#F2F0EA', sub: '#BFC7D6', acc: '#F5C451', acc2: '#F29B85', onAcc: '#1F2A3D' },
+  { id: 'modern-mustard', name: 'Hiện đại vàng mù tạt', kind: 'modern', bg: '#FFF9EA', bg2: '#FBE9B7', ink: '#2B2116', sub: '#76664E', acc: '#D99A12', acc2: '#B5121B', onAcc: '#FFFFFF' },
+  { id: 'modern-lavender', name: 'Hiện đại tím oải hương', kind: 'modern', bg: '#F8F5FD', bg2: '#E6DDF6', ink: '#2E2445', sub: '#6E6585', acc: '#7B5BC4', acc2: '#E2557A', onAcc: '#FFFFFF' },
+  { id: 'neon-pink', name: 'Neon hồng xanh', kind: 'neon', bg: '#140E1A', bg2: '#1E1526', ink: '#F7EEFA', sub: '#B9A9C4', acc: '#FF4FA3', acc2: '#3FE0FF', onAcc: '#140E1A' },
 ];
 export const mbdPalette = (id: string) => MBD_PALETTES.find((p) => p.id === id) || MBD_PALETTES[0];
 const DARK: Record<MBDKind, boolean> = { chalk: true, modern: false, wood: false, neon: true, kraft: false, retro: false, tile: false };
 
-export type MBDIndustry = 'cafe' | 'trasua' | 'banhmi' | 'com';
+export type MBDIndustry = 'cafe' | 'trasua' | 'banhmi' | 'com' | 'bun' | 'nuocep' | 'anvat' | 'banh';
 export const MBD_INDUSTRIES: { id: MBDIndustry; name: string }[] = [
   { id: 'cafe', name: 'Cà phê' }, { id: 'trasua', name: 'Trà sữa' }, { id: 'banhmi', name: 'Bánh mì' }, { id: 'com', name: 'Cơm' },
+  { id: 'bun', name: 'Bún · phở' }, { id: 'nuocep', name: 'Nước ép · sinh tố' }, { id: 'anvat', name: 'Ăn vặt' }, { id: 'banh', name: 'Tiệm bánh' },
 ];
 
 export interface MBDSpec {
@@ -131,6 +137,148 @@ export const MBD_TEMPLATES: MBDTemplate[] = [
   { id: 't28', name: 'Gạch bông · Cơm tấm', spec: { palette: 'tile-red', font: 'playfair', industry: 'com', leader: true } },
   { id: 't29', name: 'Gạch bông · Cà phê', spec: { palette: 'tile-blue', font: 'playfair', industry: 'cafe', leader: true } },
   { id: 't30', name: 'Gạch bông · Bánh mì', spec: { palette: 'tile-blue', font: 'oswald', industry: 'banhmi', leader: true } },
+  { id: 't31', name: 'Retro diner · Cơm tấm', spec: { palette: 'retro-diner', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 't32', name: 'Retro bạc hà · Cà phê', spec: { palette: 'retro-mint', font: 'playfair', industry: 'cafe', leader: true } },
+  { id: 't33', name: 'Gạch bông đỏ · Cà phê', spec: { palette: 'tile-red', font: 'oswald', industry: 'cafe', leader: true } },
+  { id: 't34', name: 'Gạch bông xanh · Trà sữa', spec: { palette: 'tile-blue', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 't35', name: 'Gạch bông đỏ · Bánh mì', spec: { palette: 'tile-red', font: 'montserrat', industry: 'banhmi', leader: true } },
+  { id: 't36', name: 'Retro bạc hà · Cơm', spec: { palette: 'retro-mint', font: 'oswald', industry: 'com', leader: true } },
+  { id: 't37', name: 'Gạch bông xanh · Cà phê', spec: { palette: 'tile-blue', font: 'playfair', industry: 'cafe', leader: true } },
+  { id: 't38', name: 'Gạch bông đỏ · Cơm', spec: { palette: 'tile-red', font: 'oswald', industry: 'com', leader: true } },
+  { id: 't39', name: 'Retro diner · Bánh mì', spec: { palette: 'retro-diner', font: 'oswald', industry: 'banhmi', leader: true } },
+  { id: 't40', name: 'Retro bạc hà · Trà sữa', spec: { palette: 'retro-mint', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 't41', name: 'Kraft · Cà phê', spec: { palette: 'kraft', font: 'lobster', industry: 'cafe', leader: true } },
+  { id: 't42', name: 'Gỗ óc chó · Cơm', spec: { palette: 'wood-walnut', font: 'playfair', industry: 'com', leader: true } },
+  { id: 't43', name: 'Hồng hiện đại · Trà sữa', spec: { palette: 'modern-pink', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 't44', name: 'Bảng phấn nâu · Bánh mì', spec: { palette: 'chalk-brown', font: 'dancing', industry: 'banhmi', leader: true } },
+  { id: 't45', name: 'Phấn navy · Bún phở', spec: { palette: 'chalk-navy', font: 'dancing', industry: 'bun', leader: true } },
+  { id: 't46', name: 'Hiện đại đỏ · Phở bò', spec: { palette: 'modern-red', font: 'oswald', industry: 'bun', leader: true } },
+  { id: 't47', name: 'Gỗ sồi · Bún phở', spec: { palette: 'wood-oak', font: 'playfair', industry: 'bun', leader: true } },
+  { id: 't48', name: 'Gạch bông · Bún phở', spec: { palette: 'tile-blue', font: 'playfair', industry: 'bun', leader: true } },
+  { id: 't49', name: 'Vàng mù tạt · Nước ép', spec: { palette: 'modern-mustard', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 't50', name: 'Neon xanh · Sinh tố', spec: { palette: 'neon-cyan', font: 'montserrat', industry: 'nuocep', leader: false } },
+  { id: 't51', name: 'Retro bạc hà · Nước ép', spec: { palette: 'retro-mint', font: 'lobster', industry: 'nuocep', leader: false } },
+  { id: 't52', name: 'Hiện đại xanh · Nước ép', spec: { palette: 'modern-teal', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 't53', name: 'Neon hồng · Ăn vặt', spec: { palette: 'neon-pink', font: 'baloo', industry: 'anvat', leader: false } },
+  { id: 't54', name: 'Hiện đại hồng · Ăn vặt', spec: { palette: 'modern-pink', font: 'baloo', industry: 'anvat', leader: false } },
+  { id: 't55', name: 'Phấn đen · Ăn vặt', spec: { palette: 'chalk-slate', font: 'dancing', industry: 'anvat', leader: true } },
+  { id: 't56', name: 'Retro diner · Ăn vặt', spec: { palette: 'retro-diner', font: 'lobster', industry: 'anvat', leader: false } },
+  { id: 't57', name: 'Tím oải hương · Tiệm bánh', spec: { palette: 'modern-lavender', font: 'playfair', industry: 'banh', leader: true } },
+  { id: 't58', name: 'Gỗ óc chó · Tiệm bánh', spec: { palette: 'wood-walnut', font: 'dancing', industry: 'banh', leader: true } },
+  { id: 't59', name: 'Kraft · Tiệm bánh', spec: { palette: 'kraft', font: 'playfair', industry: 'banh', leader: true } },
+  { id: 't60', name: 'Phấn navy · Cà phê', spec: { palette: 'chalk-navy', font: 'montserrat', industry: 'cafe', leader: true } },
+  { id: 't61', name: 'Gỗ sồi · Bún phở', spec: { palette: 'wood-oak', font: 'oswald', industry: 'bun', leader: true } },
+  { id: 't62', name: 'Gạch đỏ · Bún phở', spec: { palette: 'tile-red', font: 'playfair', industry: 'bun', leader: true } },
+  { id: 't63', name: 'Neon đỏ · Bún phở', spec: { palette: 'neon-red', font: 'montserrat', industry: 'bun', leader: false } },
+  { id: 't64', name: 'Phấn xanh · Tiệm bánh', spec: { palette: 'chalk-green', font: 'dancing', industry: 'banh', leader: true } },
+  { id: 't65', name: 'Hiện đại hồng · Tiệm bánh', spec: { palette: 'modern-pink', font: 'lobster', industry: 'banh', leader: false } },
+  { id: 't66', name: 'Retro mint · Tiệm bánh', spec: { palette: 'retro-mint', font: 'baloo', industry: 'banh', leader: false } },
+  { id: 't67', name: 'Gỗ sồi · Nước ép', spec: { palette: 'wood-oak', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 't68', name: 'Gạch xanh · Nước ép', spec: { palette: 'tile-blue', font: 'montserrat', industry: 'nuocep', leader: false } },
+  { id: 't69', name: 'Neon tím · Nước ép', spec: { palette: 'neon-violet', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 't70', name: 'Kraft · Ăn vặt', spec: { palette: 'kraft', font: 'baloo', industry: 'anvat', leader: false } },
+  { id: 't71', name: 'Hiện đại vàng · Ăn vặt', spec: { palette: 'modern-mustard', font: 'oswald', industry: 'anvat', leader: false } },
+  { id: 't72', name: 'Gỗ óc chó · Cơm', spec: { palette: 'wood-walnut', font: 'playfair', industry: 'com', leader: true } },
+  { id: 't73', name: 'Phấn nâu · Cơm', spec: { palette: 'chalk-brown', font: 'oswald', industry: 'com', leader: true } },
+  { id: 't74', name: 'Hiện đại tím · Trà sữa', spec: { palette: 'modern-lavender', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 't75', name: 'Gỗ sồi · Bánh mì', spec: { palette: 'wood-oak', font: 'oswald', industry: 'banhmi', leader: true } },
+  { id: 't76', name: 'Neon xanh · Bánh mì', spec: { palette: 'neon-cyan', font: 'oswald', industry: 'banhmi', leader: false } },
+  { id: 'm92-wood-oak-com', name: 'Gỗ sồi · Cơm', spec: { palette: 'wood-oak', font: 'playfair', industry: 'com', leader: false } },
+  { id: 'm92-chalk-slate-nuocep', name: 'Phấn đen · Nước ép', spec: { palette: 'chalk-slate', font: 'dancing', industry: 'nuocep', leader: true } },
+  { id: 'm92-kraft-nuocep', name: 'Kraft · Nước ép', spec: { palette: 'kraft', font: 'playfair', industry: 'nuocep', leader: false } },
+  { id: 'm92-chalk-green-bun', name: 'Phấn xanh · Bún phở', spec: { palette: 'chalk-green', font: 'lobster', industry: 'bun', leader: true } },
+  { id: 'm92-modern-red-anvat', name: 'Hiện đại đỏ · Ăn vặt', spec: { palette: 'modern-red', font: 'montserrat', industry: 'anvat', leader: false } },
+  { id: 'm92-modern-orange-bun', name: 'Hiện đại cam · Bún phở', spec: { palette: 'modern-orange', font: 'baloo', industry: 'bun', leader: false } },
+  { id: 'm92-neon-pink-bun', name: 'Neon hồng · Bún phở', spec: { palette: 'neon-pink', font: 'baloo', industry: 'bun', leader: true } },
+  { id: 'm92-modern-pink-nuocep', name: 'Hiện đại hồng · Nước ép', spec: { palette: 'modern-pink', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm92-modern-lavender-cafe', name: 'Hiện đại tím · Cà phê', spec: { palette: 'modern-lavender', font: 'playfair', industry: 'cafe', leader: true } },
+  { id: 'm92-chalk-navy-anvat', name: 'Phấn navy · Ăn vặt', spec: { palette: 'chalk-navy', font: 'dancing', industry: 'anvat', leader: false } },
+  { id: 'm92-neon-cyan-bun', name: 'Neon xanh · Bún phở', spec: { palette: 'neon-cyan', font: 'oswald', industry: 'bun', leader: false } },
+  { id: 'm92-chalk-brown-bun', name: 'Phấn nâu · Bún phở', spec: { palette: 'chalk-brown', font: 'dancing', industry: 'bun', leader: false } },
+  { id: 'm92-wood-walnut-bun', name: 'Gỗ óc chó · Bún phở', spec: { palette: 'wood-walnut', font: 'playfair', industry: 'bun', leader: false } },
+  { id: 'm92-modern-navy-com', name: 'Hiện đại navy · Cơm', spec: { palette: 'modern-navy', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm92-retro-mint-bun', name: 'Retro mint · Bún phở', spec: { palette: 'retro-mint', font: 'baloo', industry: 'bun', leader: false } },
+  { id: 'm92-modern-teal-banh', name: 'Hiện đại xanh · Tiệm bánh', spec: { palette: 'modern-teal', font: 'montserrat', industry: 'banh', leader: false } },
+  { id: 'm108-modern-pink-nuocep-neon-pink-1', name: 'Neon hồng xanh · Nước ép', spec: { palette: 'neon-pink', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm108-t2-chalk-slate-2', name: 'Bảng phấn đen · Trà sữa', spec: { palette: 'chalk-slate', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm108-t44-modern-teal-3', name: 'Hiện đại xanh ngọc · Bánh mì', spec: { palette: 'modern-teal', font: 'dancing', industry: 'banhmi', leader: true } },
+  { id: 'm108-t44-modern-pink-4', name: 'Hiện đại hồng · Bánh mì', spec: { palette: 'modern-pink', font: 'dancing', industry: 'banhmi', leader: true } },
+  { id: 'm108-t54-modern-lavender-5', name: 'Hiện đại tím oải hương · Ăn vặt', spec: { palette: 'modern-lavender', font: 'baloo', industry: 'anvat', leader: false } },
+  { id: 'm108-t37-modern-teal-6', name: 'Hiện đại xanh ngọc · Cà phê', spec: { palette: 'modern-teal', font: 'playfair', industry: 'cafe', leader: true } },
+  { id: 'm108-t2-tile-red-7', name: 'Gạch bông đỏ gạch · Trà sữa', spec: { palette: 'tile-red', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm108-t2-chalk-brown-8', name: 'Bảng phấn nâu · Trà sữa', spec: { palette: 'chalk-brown', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm108-t65-tile-red-9', name: 'Gạch bông đỏ gạch · Tiệm bánh', spec: { palette: 'tile-red', font: 'lobster', industry: 'banh', leader: false } },
+  { id: 'm108-modern-pink-nuocep-modern-red-10', name: 'Hiện đại đỏ · Nước ép', spec: { palette: 'modern-red', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm108-t6-retro-mint-11', name: 'Retro diner bạc hà · Cơm tấm', spec: { palette: 'retro-mint', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm108-t65-neon-cyan-12', name: 'Neon xanh cam · Tiệm bánh', spec: { palette: 'neon-cyan', font: 'lobster', industry: 'banh', leader: false } },
+  { id: 'm108-modern-red-anvat-neon-red-13', name: 'Neon đỏ vàng · Ăn vặt', spec: { palette: 'neon-red', font: 'montserrat', industry: 'anvat', leader: false } },
+  { id: 'm108-t6-neon-cyan-14', name: 'Neon xanh cam · Cơm tấm', spec: { palette: 'neon-cyan', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm108-t34-wood-oak-15', name: 'Gỗ sồi & trắng · Trà sữa', spec: { palette: 'wood-oak', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm108-t46-chalk-brown-16', name: 'Bảng phấn nâu · Phở bò', spec: { palette: 'chalk-brown', font: 'oswald', industry: 'bun', leader: true } },
+  { id: 'm124-t2-chalk-brown-8-modern-red-1', name: 'Hiện đại đỏ · Trà sữa', spec: { palette: 'modern-red', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm124-t6-neon-cyan-14-modern-pink-2', name: 'Hiện đại hồng · Cơm tấm', spec: { palette: 'modern-pink', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm124-t6-retro-mint-11-wood-walnut-3', name: 'Gỗ óc chó & kem · Cơm tấm', spec: { palette: 'wood-walnut', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm124-t14-chalk-green-4', name: 'Bảng phấn xanh rêu · Cà phê', spec: { palette: 'chalk-green', font: 'montserrat', industry: 'cafe', leader: false } },
+  { id: 'm124-t2-tile-red-7-retro-diner-5', name: 'Retro diner đỏ · Trà sữa', spec: { palette: 'retro-diner', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm124-modern-red-anvat-neon-red-13-chalk-navy-6', name: 'Bảng phấn navy · Ăn vặt', spec: { palette: 'chalk-navy', font: 'montserrat', industry: 'anvat', leader: false } },
+  { id: 'm124-t65-chalk-green-7', name: 'Bảng phấn xanh rêu · Tiệm bánh', spec: { palette: 'chalk-green', font: 'lobster', industry: 'banh', leader: false } },
+  { id: 'm124-t6-retro-mint-11-modern-mustard-8', name: 'Hiện đại vàng mù tạt · Cơm tấm', spec: { palette: 'modern-mustard', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm124-t6-neon-cyan-14-tile-red-9', name: 'Gạch bông đỏ gạch · Cơm tấm', spec: { palette: 'tile-red', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm124-t34-wood-oak-15-kraft-10', name: 'Giấy kraft · Trà sữa', spec: { palette: 'kraft', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm124-t2-chalk-brown-8-modern-teal-11', name: 'Hiện đại xanh ngọc · Trà sữa', spec: { palette: 'modern-teal', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm124-t44-modern-pink-4-wood-walnut-12', name: 'Gỗ óc chó & kem · Bánh mì', spec: { palette: 'wood-walnut', font: 'dancing', industry: 'banhmi', leader: true } },
+  { id: 'm124-t15-modern-mustard-13', name: 'Hiện đại vàng mù tạt · Trà sữa', spec: { palette: 'modern-mustard', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm124-t46-chalk-brown-16-chalk-navy-14', name: 'Bảng phấn navy · Phở bò', spec: { palette: 'chalk-navy', font: 'oswald', industry: 'bun', leader: true } },
+  { id: 'm124-t2-chalk-slate-2-chalk-navy-15', name: 'Bảng phấn navy · Trà sữa', spec: { palette: 'chalk-navy', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm124-t6-retro-mint-11-chalk-green-16', name: 'Bảng phấn xanh rêu · Cơm tấm', spec: { palette: 'chalk-green', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm140-t2-chalk-brown-8-modern-navy-1', name: 'Hiện đại navy · Trà sữa', spec: { palette: 'modern-navy', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm140-t6-neon-cyan-14-tile-red-9-neon-violet-2', name: 'Neon tím hồng · Cơm tấm', spec: { palette: 'neon-violet', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm140-modern-pink-nuocep-modern-red-10-neon-cyan-3', name: 'Neon xanh cam · Nước ép', spec: { palette: 'neon-cyan', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm140-t44-modern-pink-4-wood-walnut-12-kraft-4', name: 'Giấy kraft · Bánh mì', spec: { palette: 'kraft', font: 'dancing', industry: 'banhmi', leader: true } },
+  { id: 'm140-modern-navy-com-modern-lavender-5', name: 'Hiện đại tím oải hương · Cơm', spec: { palette: 'modern-lavender', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm140-modern-red-anvat-neon-red-13-chalk-navy-6-retro-diner-6', name: 'Retro diner đỏ · Ăn vặt', spec: { palette: 'retro-diner', font: 'montserrat', industry: 'anvat', leader: false } },
+  { id: 'm140-modern-pink-nuocep-neon-pink-1-chalk-navy-7', name: 'Bảng phấn navy · Nước ép', spec: { palette: 'chalk-navy', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm140-t34-wood-oak-15-kraft-10-neon-pink-8', name: 'Neon hồng xanh · Trà sữa', spec: { palette: 'neon-pink', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm140-modern-red-anvat-neon-red-13-chalk-navy-6-tile-red-9', name: 'Gạch bông đỏ gạch · Ăn vặt', spec: { palette: 'tile-red', font: 'montserrat', industry: 'anvat', leader: false } },
+  { id: 'm140-t2-tile-red-7-retro-diner-5-wood-walnut-10', name: 'Gỗ óc chó & kem · Trà sữa', spec: { palette: 'wood-walnut', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm140-modern-red-anvat-neon-red-13-chalk-navy-6-neon-violet-11', name: 'Neon tím hồng · Ăn vặt', spec: { palette: 'neon-violet', font: 'montserrat', industry: 'anvat', leader: false } },
+  { id: 'm140-t6-retro-mint-11-chalk-green-16-wood-oak-12', name: 'Gỗ sồi & trắng · Cơm tấm', spec: { palette: 'wood-oak', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm140-t46-chalk-brown-16-chalk-navy-14-modern-teal-13', name: 'Hiện đại xanh ngọc · Phở bò', spec: { palette: 'modern-teal', font: 'oswald', industry: 'bun', leader: true } },
+  { id: 'm140-t44-modern-pink-4-wood-walnut-12-chalk-navy-14', name: 'Bảng phấn navy · Bánh mì', spec: { palette: 'chalk-navy', font: 'dancing', industry: 'banhmi', leader: true } },
+  { id: 'm140-t2-chalk-brown-8-chalk-green-15', name: 'Bảng phấn xanh rêu · Trà sữa', spec: { palette: 'chalk-green', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm140-t65-tile-red-9-chalk-slate-16', name: 'Bảng phấn đen · Tiệm bánh', spec: { palette: 'chalk-slate', font: 'lobster', industry: 'banh', leader: false } },
+  { id: 'm156-modern-orange-bun-modern-mustard-1', name: 'Hiện đại vàng mù tạt · Bún phở', spec: { palette: 'modern-mustard', font: 'baloo', industry: 'bun', leader: false } },
+  { id: 'm156-t14-chalk-green-4-wood-walnut-2', name: 'Gỗ óc chó & kem · Cà phê', spec: { palette: 'wood-walnut', font: 'montserrat', industry: 'cafe', leader: false } },
+  { id: 'm156-modern-navy-com-neon-pink-3', name: 'Neon hồng xanh · Cơm', spec: { palette: 'neon-pink', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm156-t54-chalk-brown-4', name: 'Bảng phấn nâu · Ăn vặt', spec: { palette: 'chalk-brown', font: 'baloo', industry: 'anvat', leader: false } },
+  { id: 'm156-modern-pink-nuocep-neon-red-5', name: 'Neon đỏ vàng · Nước ép', spec: { palette: 'neon-red', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm156-t6-neon-cyan-14-tile-red-9-neon-red-6', name: 'Neon đỏ vàng · Cơm tấm', spec: { palette: 'neon-red', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm156-modern-pink-nuocep-modern-red-10-chalk-brown-7', name: 'Bảng phấn nâu · Nước ép', spec: { palette: 'chalk-brown', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm156-modern-pink-nuocep-neon-pink-1-chalk-navy-7-retro-diner-8', name: 'Retro diner đỏ · Nước ép', spec: { palette: 'retro-diner', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm156-t46-chalk-brown-16-chalk-navy-14-modern-mustard-9', name: 'Hiện đại vàng mù tạt · Phở bò', spec: { palette: 'modern-mustard', font: 'oswald', industry: 'bun', leader: true } },
+  { id: 'm156-t6-neon-cyan-14-modern-pink-2-chalk-slate-10', name: 'Bảng phấn đen · Cơm tấm', spec: { palette: 'chalk-slate', font: 'montserrat', industry: 'com', leader: true } },
+  { id: 'm156-modern-pink-nuocep-neon-pink-1-chalk-navy-7-tile-red-11', name: 'Gạch bông đỏ gạch · Nước ép', spec: { palette: 'tile-red', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm156-t44-retro-mint-12', name: 'Retro diner bạc hà · Bánh mì', spec: { palette: 'retro-mint', font: 'dancing', industry: 'banhmi', leader: true } },
+  { id: 'm156-modern-red-anvat-neon-red-13-chalk-navy-6-retro-diner-6-chalk-green-13', name: 'Bảng phấn xanh rêu · Ăn vặt', spec: { palette: 'chalk-green', font: 'montserrat', industry: 'anvat', leader: false } },
+  { id: 'm156-modern-pink-nuocep-neon-pink-1-chalk-slate-14', name: 'Bảng phấn đen · Nước ép', spec: { palette: 'chalk-slate', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm156-t65-neon-cyan-12-modern-orange-15', name: 'Hiện đại cam · Tiệm bánh', spec: { palette: 'modern-orange', font: 'lobster', industry: 'banh', leader: false } },
+  { id: 'm156-modern-pink-nuocep-neon-pink-1-chalk-green-16', name: 'Bảng phấn xanh rêu · Nước ép', spec: { palette: 'chalk-green', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm172-t65-chalk-green-7-modern-navy-1', name: 'Hiện đại navy · Tiệm bánh', spec: { palette: 'modern-navy', font: 'lobster', industry: 'banh', leader: false } },
+  { id: 'm172-t37-chalk-navy-2', name: 'Bảng phấn navy · Cà phê', spec: { palette: 'chalk-navy', font: 'playfair', industry: 'cafe', leader: true } },
+  { id: 'm172-t37-modern-teal-6-neon-pink-3', name: 'Neon hồng xanh · Cà phê', spec: { palette: 'neon-pink', font: 'playfair', industry: 'cafe', leader: true } },
+  { id: 'm172-t44-retro-mint-12-wood-oak-4', name: 'Gỗ sồi & trắng · Bánh mì', spec: { palette: 'wood-oak', font: 'dancing', industry: 'banhmi', leader: true } },
+  { id: 'm172-t14-chalk-green-4-wood-walnut-2-tile-red-5', name: 'Gạch bông đỏ gạch · Cà phê', spec: { palette: 'tile-red', font: 'montserrat', industry: 'cafe', leader: false } },
+  { id: 'm172-t2-chalk-brown-8-modern-navy-1-neon-red-6', name: 'Neon đỏ vàng · Trà sữa', spec: { palette: 'neon-red', font: 'baloo', industry: 'trasua', leader: false } },
+  { id: 'm172-modern-pink-nuocep-neon-pink-1-chalk-slate-14-modern-navy-7', name: 'Hiện đại navy · Nước ép', spec: { palette: 'modern-navy', font: 'baloo', industry: 'nuocep', leader: false } },
+  { id: 'm172-modern-orange-bun-modern-mustard-1-wood-walnut-8', name: 'Gỗ óc chó & kem · Bún phở', spec: { palette: 'wood-walnut', font: 'baloo', industry: 'bun', leader: false } },
+  { id: 'm172-t14-chalk-green-4-wood-walnut-2-chalk-brown-9', name: 'Bảng phấn nâu · Cà phê', spec: { palette: 'chalk-brown', font: 'montserrat', industry: 'cafe', leader: false } },
+  { id: 'm172-t44-modern-pink-4-wood-walnut-12-kraft-4-retro-diner-10', name: 'Retro diner đỏ · Bánh mì', spec: { palette: 'retro-diner', font: 'dancing', industry: 'banhmi', leader: true } },
+  { id: 'm172-t14-chalk-green-4-wood-walnut-2-retro-mint-11', name: 'Retro diner bạc hà · Cà phê', spec: { palette: 'retro-mint', font: 'montserrat', industry: 'cafe', leader: false } },
+  { id: 'm172-t65-chalk-green-7-neon-violet-12', name: 'Neon tím hồng · Tiệm bánh', spec: { palette: 'neon-violet', font: 'lobster', industry: 'banh', leader: false } },
+  { id: 'm172-modern-red-anvat-modern-orange-13', name: 'Hiện đại cam · Ăn vặt', spec: { palette: 'modern-orange', font: 'montserrat', industry: 'anvat', leader: false } },
+  { id: 'm172-t14-modern-pink-14', name: 'Hiện đại hồng · Cà phê', spec: { palette: 'modern-pink', font: 'montserrat', industry: 'cafe', leader: false } },
+  { id: 'm172-modern-orange-bun-modern-mustard-1-retro-diner-15', name: 'Retro diner đỏ · Bún phở', spec: { palette: 'retro-diner', font: 'baloo', industry: 'bun', leader: false } },
+  { id: 'm172-t44-retro-mint-12-neon-pink-16', name: 'Neon hồng xanh · Bánh mì', spec: { palette: 'neon-pink', font: 'dancing', industry: 'banhmi', leader: true } },
 ];
 export const MBD_FIRST: MBDSpec = { ...MBD_TEMPLATES[0].spec, size: '60x80', panels: 3, material: 'alu', price: 'k' };
 
@@ -171,6 +319,30 @@ const SAMPLES: Record<MBDIndustry, MBDData> = {
     menu: '## Cơm tấm\n*Cơm sườn nướng | 45k\n+Cơm sườn bì chả | 55k\nCơm sườn ốp la | 52k\nCơm gà nướng | 48k\nCơm chả trứng | 40k\nCơm bì chả | 38k\n## Món thêm\nSườn thêm | 25k\nChả trứng | 12k\nTrứng ốp la | 8k\nCanh chua | 15k | mới\n## Nước\nTrà đá | 3k\nNước sâm | 12k\nNước mía | 15k',
     toppingsTitle: 'Thêm cơm & đồ chua', toppings: 'Thêm cơm 5k, Đồ chua 5k, Mỡ hành 3k, Nước mắm 3k',
     combo: 'Combo trưa | Cơm sườn + canh + trà đá | 59k', hotline: '0903 678 910', note: 'Giao tận nơi trong 3km',
+  },
+  bun: {
+    brand: 'PHỞ BÒ THU HÀ', slogan: 'Nước dùng ninh 12 giờ',
+    menu: '## Phở | Nhỏ | Lớn\n*Phở tái | 50k | 65k\n+Phở tái nạm gầu | 55k | 70k\nPhở bò viên | 50k | 65k\nPhở gà | 45k | 60k\n## Bún | Nhỏ | Lớn\nBún bò Huế | 50k | 65k\nBún chả Hà Nội | 50k | 65k | mới\nBún riêu cua | 45k | 60k\n## Nước\nTrà đá | 3k\nNước sâm | 12k',
+    toppingsTitle: 'Thêm', toppings: 'Quẩy 5k, Trứng chần 8k, Thêm bánh 10k, Thêm thịt 20k',
+    combo: 'Combo sáng | Phở tái + trà đá + quẩy | 59k', hotline: '0909 234 567', note: 'Mở cửa 6:00 – 14:00 · 17:00 – 22:00',
+  },
+  nuocep: {
+    brand: 'FRESH GIA KHÁNH', slogan: 'Tươi nguyên chất mỗi ngày',
+    menu: '## Nước ép | M | L\n*Cam vắt | 30k | 38k\nDưa hấu | 28k | 35k\nCà rốt táo | 32k | 40k\n+Thơm cần tây | 35k | 42k | mới\nỔi hồng | 30k | 38k\n## Sinh tố | M | L\nSinh tố bơ | 35k | 42k\nSinh tố xoài | 32k | 39k\nSinh tố mãng cầu | 32k | 39k\nSinh tố dâu | 35k | 42k',
+    toppingsTitle: 'Thêm vào ly', toppings: 'Hạt chia 5k, Thạch nha đam 6k, Mật ong 5k, Sữa chua 8k',
+    combo: 'Combo detox | 3 chai nước ép 330ml | 89k', hotline: '0938 222 333', note: 'Không đường theo yêu cầu',
+  },
+  anvat: {
+    brand: 'ĂN VẶT BẢO NGỌC', slogan: 'Ăn là ghiền',
+    menu: '## Bánh tráng\n*Bánh tráng trộn | 20k\nBánh tráng nướng | 20k\n+Bánh tráng cuốn bơ | 25k | mới\n## Xiên que\nXúc xích nướng | 12k\nCá viên chiên | 15k\nPhô mai que | 15k\nGà rán viên | 25k\n## Đồ uống | M | L\nTrà tắc | 10k | 15k\nTrà đào | 20k | 25k\nSữa tươi trân châu | 25k | 30k',
+    toppingsTitle: 'Sốt chấm', toppings: 'Tương ớt 0k, Sốt me 3k, Sốt phô mai 5k, Muối tôm 3k',
+    combo: 'Combo tan trường | Bánh tráng trộn + trà tắc | 28k', hotline: '0977 888 999', note: 'Ship khu vực 2km',
+  },
+  banh: {
+    brand: 'TIỆM BÁNH MÂY', slogan: 'Nướng mới mỗi sáng',
+    menu: '## Bánh kem | 16cm | 20cm\n*Bánh kem dâu | 280k | 380k\nBánh kem socola | 300k | 400k\nMousse chanh dây | 320k | 420k | mới\nTiramisu | 330k | 430k\n## Bánh ngọt\n+Croissant bơ | 28k\nSu kem (hộp 6) | 45k\nBông lan trứng muối | 65k\nBánh flan | 12k\n## Đồ uống\nCà phê sữa | 25k\nTrà đào | 30k',
+    toppingsTitle: 'Trang trí thêm', toppings: 'Chữ socola 20k, Nến số 10k, Hoa tươi 50k, Hộp quà 30k',
+    combo: 'Combo trà chiều | 2 bánh ngọt + 2 đồ uống | 99k', hotline: '0905 111 222', note: 'Đặt bánh kem trước 1 ngày',
   },
 };
 export const defaultMBDData = (ind: MBDIndustry): MBDData => ({ ...SAMPLES[ind] });
@@ -219,6 +391,22 @@ export function parseBoardMenu(text: string): MBDSection[] {
   }
   return out.filter((s) => s.items.length);
 }
+/** cho trình sửa dạng bảng (components/MenuEditor): giữ nguyên số cỡ người dùng đặt, không tự điền M/L */
+export const MBD_EDITOR = {
+  desc: true, multiPrice: true,
+  tags: [{ id: 'best', label: 'Bán chạy' }, { id: 'hero', label: 'Nổi bật (có ảnh)' }, { id: 'new', label: 'Mới' }],
+  parse: (text: string) => {
+    const raw = (text || '').split('\n').filter((l) => l.trim().startsWith('#')).map((l) => l.trim().replace(/^#+\s*/, '').split('|').map((x) => x.trim()));
+    return parseBoardMenu(text).map((s, i) => ({
+      title: s.title, en: '', labels: (raw.find((r) => r[0] === s.title) || raw[i] || []).slice(1).filter(Boolean),
+      items: s.items.map((it) => ({ name: it.name, prices: it.prices.length ? it.prices : [''], desc: it.desc, en: '', tags: [it.best && 'best', it.hero && 'hero', it.isNew && 'new'].filter(Boolean) as string[] })),
+    }));
+  },
+  serialize: (secs: { title: string; labels: string[]; items: { name: string; prices: string[]; desc: string; tags: string[] }[] }[]) => secs.map((s) => [
+    `## ${joinCols([s.title, ...s.labels])}`,
+    ...s.items.filter((i) => i.name.trim()).map((i) => joinCols([`${i.tags.includes('best') ? '*' : ''}${i.tags.includes('hero') ? '+' : ''}${i.name.trim()}`, ...i.prices, i.desc, i.tags.includes('new') ? 'mới' : ''])),
+  ].join('\n')).join('\n'),
+};
 export const heroItems = (text: string) => parseBoardMenu(text).flatMap((s) => s.items).filter((i) => i.hero);
 
 // ---------- đo chữ ----------
@@ -277,7 +465,7 @@ export function illoFor(name: string, ind: MBDIndustry): IlloKind {
   if (/dao|vai|chanh|cam|nuoc ep|dau/.test(n)) return 'juice';
   if (/nong|espresso|latte|cappuccino/.test(n)) return 'hot';
   if (/ca phe|bac xiu|cold brew/.test(n)) return 'iced';
-  return ind === 'trasua' ? 'milktea' : ind === 'banhmi' ? 'banhmi' : ind === 'com' ? 'rice' : 'iced';
+  return ind === 'trasua' || ind === 'anvat' ? 'milktea' : ind === 'banhmi' || ind === 'banh' ? 'banhmi' : ind === 'com' || ind === 'bun' ? 'rice' : ind === 'nuocep' ? 'juice' : 'iced';
 }
 /** minh hoạ trong ô vuông (x,y,size). line = nét phấn/neon trên nền tối; color = tô màu */
 export function Illo({ kind, x, y, s, line, ink, acc, acc2 }: { kind: IlloKind; x: number; y: number; s: number; line: boolean; ink: string; acc: string; acc2: string }) {

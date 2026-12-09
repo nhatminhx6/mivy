@@ -6,7 +6,7 @@ import { useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
   CUBE_MM, FLAG, HAND_SAMPLE, NP_BLEED_MM, NP_FIELDS, NP_FONTS, NP_FONT_CSS, NP_KINDS, NP_LAYOUTS, NP_PAD_SIZES, NP_PALETTES,
-  NP_PAPERS, NP_RULINGS, NP_SHAPES, NP_TEMPLATES, SET, SET_PADS,
+  NP_PAPERS, NP_RULINGS, NP_STYLES, NP_SHAPES, NP_TEMPLATES, SET, SET_PADS,
   CubeSideSvg, CubeWrapSvg, FlagsSvg, NoteSheetSvg, PadCoverSvg, SetCoverSvg, SetInsideSvg,
   defaultNPData, mainPaper, mainSheetDims, npPaper, npPdf, npSample, useNPFonts,
   type NPData, type NPKind, type NPPdfPage, type NPSpec,
@@ -43,7 +43,8 @@ export default function NotepadPage() {
   const [data, setData] = useState<NPData>(defaultNPData());
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
+  const [styleFilter, setStyleFilter] = useState('all');
   const mainRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const texRef = useRef<HTMLDivElement | null>(null);
@@ -160,13 +161,18 @@ export default function NotepadPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${NP_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="np-styles">
+                {[{ id: 'all', name: 'Tất cả', layouts: [] as string[] }, ...NP_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {NP_TEMPLATES.map((t) => {
+                {NP_TEMPLATES.filter((t) => styleFilter === 'all' || (NP_STYLES.find((st) => st.id === styleFilter)?.layouts as string[] | undefined)?.includes(t.spec.layout)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   const tSpec = { ...spec, ...t.spec };
                   const tData = dirty ? data : { ...npSample(t.sample), logo: data.logo };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="np-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="np-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden grid place-items-center p-2" style={{ aspectRatio: '1 / 1', background: '#E9ECF1' }}>
                         <NoteSheetSvg spec={tSpec} data={tData} wMm={76} hMm={76} shape="sq" paperHex={npPaper(t.spec.paper).hex} style={{ width: '100%', height: '100%', display: 'block', filter: 'drop-shadow(0 2px 4px rgba(0,0,0,.15))' }} />
@@ -279,9 +285,7 @@ export default function NotepadPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.kind}|${dims.shape}|${spec.padSize}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.kind}|${dims.shape}|${spec.padSize}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'space-y-3'}>
               <div className="rounded-lg p-4 grid place-items-center" style={{ background: '#E9ECF1' }}>
                 <div ref={mainRef} data-testid="np-main" style={{ width: spec.kind === 'pad' ? '62%' : '82%', aspectRatio: `${dims.wMm} / ${dims.hMm}` }}>

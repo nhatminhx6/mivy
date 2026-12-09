@@ -18,12 +18,15 @@ export const SF_FONTS: SFont[] = [
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700, serif: true },
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700, upper: true },
   { id: 'prata', name: 'Prata', family: 'Prata', weight: 400, serif: true },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
 ];
 export const sfFont = (id: string) => SF_FONTS.find((f) => f.id === id) || SF_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const BW = 600; // chữ liên hệ: 600 (có TTF để outline)
 
-export const SF_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@600;700&family=Oswald:wght@700&family=Prata&display=swap');`;
+export const SF_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,800;1,400;1,600&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@600;700&family=Oswald:wght@700&family=Prata&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useSFFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -61,6 +64,18 @@ export const SF_PALETTES: SPalette[] = [
   { id: 'red', name: 'Đỏ', paper: '#FFFFFF', ink: '#241414', sub: '#7A5C5C', accent: '#C8102E', accent2: '#2B2B2B', onAccent: '#FFFFFF', tint: '#FBEDEE' },
   { id: 'plum', name: 'Tím mận', paper: '#FFFFFF', ink: '#2A1730', sub: '#76627C', accent: '#5B2A6E', accent2: '#D6A85A', onAccent: '#FFFFFF', tint: '#F4EEF6' },
   { id: 'sky', name: 'Xanh trời', paper: '#FFFFFF', ink: '#10283C', sub: '#56708A', accent: '#1E88C8', accent2: '#F2A93B', onAccent: '#FFFFFF', tint: '#EAF4FB' },
+  { id: 'coffee', name: 'Nâu cà phê', paper: '#FFFDF9', ink: '#2B1D14', sub: '#7A6352', accent: '#6B4226', accent2: '#C89B5E', onAccent: '#FFF8EF', tint: '#F5EDE4' },
+  { id: 'rose', name: 'Hồng đất', paper: '#FFFFFF', ink: '#2E1A1E', sub: '#806468', accent: '#B4495E', accent2: '#E3B7A0', onAccent: '#FFFFFF', tint: '#FAEEF0' },
+  { id: 'inkpaper', name: 'Giấy dó · mực tàu', paper: '#F7F1E3', ink: '#1E1A17', sub: '#6B5E50', accent: '#A8262B', accent2: '#1E1A17', onAccent: '#FFFFFF', tint: '#EDE3CF' },
+  { id: 'tile', name: 'Gạch bông lam', paper: '#FFFFFF', ink: '#1C2B3A', sub: '#4F6B88', accent: '#1F4E79', accent2: '#D9A441', onAccent: '#FFFFFF', tint: '#EAF0F6' },
+  { id: 'tilered', name: 'Gạch bông đỏ', paper: '#FFFCF6', ink: '#2B1A16', sub: '#7A4B3F', accent: '#A8322B', accent2: '#1F6F6A', onAccent: '#FFFFFF', tint: '#F6E9DF' },
+  { id: 'retro', name: 'Retro cam', paper: '#FFF8EC', ink: '#3B2A1E', sub: '#7A5A40', accent: '#E8603C', accent2: '#2E8C83', onAccent: '#FFFFFF', tint: '#FBE6D2' },
+  { id: 'candy', name: 'Kẹo hồng', paper: '#FFFFFF', ink: '#4A2433', sub: '#8A5A6C', accent: '#E2557A', accent2: '#FFB84C', onAccent: '#FFFFFF', tint: '#FFE6EE' },
+  { id: 'olive', name: 'Xanh ô liu', paper: '#FDFCF7', ink: '#22261A', sub: '#6A6F58', accent: '#5A6B2E', accent2: '#C9A64A', onAccent: '#FBFCF4', tint: '#F0F2E6' },
+  { id: 'mint', name: 'Bạc hà', paper: '#FFFFFF', ink: '#173B34', sub: '#5E7E76', accent: '#2E9C80', accent2: '#F2B33D', onAccent: '#FFFFFF', tint: '#EAF7F2' },
+  { id: 'coral', name: 'San hô', paper: '#FFFFFF', ink: '#3A1F1A', sub: '#7A5A52', accent: '#E0684E', accent2: '#2F7A78', onAccent: '#FFFFFF', tint: '#FDEEE9' },
+  { id: 'lavender', name: 'Tím lavender', paper: '#FFFFFF', ink: '#2E2648', sub: '#6E6390', accent: '#7A62C9', accent2: '#E8A928', onAccent: '#FFFFFF', tint: '#F2EEFC' },
+  { id: 'mustard', name: 'Vàng mù tạt', paper: '#FFFFFF', ink: '#2B2416', sub: '#6E6450', accent: '#C9961A', accent2: '#1F3A68', onAccent: '#FFFFFF', tint: '#FBF3DE' },
 ];
 export const sfPalette = (id: string) => SF_PALETTES.find((p) => p.id === id) || SF_PALETTES[0];
 
@@ -74,8 +89,21 @@ export const SF_LAYOUTS = [
   { id: 'wave', name: 'Sóng mềm' },
   { id: 'arc', name: 'Vòng cung' },
   { id: 'frame', name: 'Khung viền' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
 ] as const;
 export type SFLayout = (typeof SF_LAYOUTS)[number]['id'];
+
+export const SF_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'office', name: 'Doanh nghiệp', layouts: ['band', 'minimal', 'classic', 'diagonal', 'sidebar', 'wave', 'arc', 'frame'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
+];
+const STYLED = (l: string) => l === 'brush' || l === 'tile' || l === 'retro' || l === 'cute';
 
 export interface SFSpec { layout: SFLayout; palette: string; font: string; watermark: boolean }
 export interface SFTemplate { id: string; name: string; spec: SFSpec }
@@ -104,6 +132,186 @@ export const SF_TEMPLATES: SFTemplate[] = [
   { id: 'logistic', name: 'Vận tải · Logistics', spec: { layout: 'diagonal', palette: 'indigo', font: 'oswald', watermark: false } },
   { id: 'agri', name: 'Nông sản · Thực phẩm', spec: { layout: 'sidebar', palette: 'forest', font: 'bvp', watermark: false } },
   { id: 'audit', name: 'Kiểm toán · navy', spec: { layout: 'minimal', palette: 'slate', font: 'cormorant', watermark: true } },
+  { id: 'cafe-coffee', name: 'Cà phê · Quán', spec: { layout: 'band', palette: 'coffee', font: 'playfair', watermark: false } },
+  { id: 'bakery-coffee', name: 'Tiệm bánh', spec: { layout: 'wave', palette: 'coffee', font: 'prata', watermark: false } },
+  { id: 'arch-black', name: 'Kiến trúc · Nội thất', spec: { layout: 'sidebar', palette: 'black', font: 'oswald', watermark: false } },
+  { id: 'beauty-rose', name: 'Salon · Làm đẹp', spec: { layout: 'arc', palette: 'rose', font: 'cormorant', watermark: false } },
+  { id: 'wedding-rose', name: 'Studio cưới', spec: { layout: 'frame', palette: 'rose', font: 'playfair', watermark: true } },
+  { id: 'flower-rose', name: 'Tiệm hoa', spec: { layout: 'minimal', palette: 'rose', font: 'prata', watermark: false } },
+  { id: 'farm-olive', name: 'Nông trại · Organic', spec: { layout: 'wave', palette: 'olive', font: 'bvp', watermark: false } },
+  { id: 'eco-olive', name: 'Môi trường · Xanh', spec: { layout: 'diagonal', palette: 'olive', font: 'montserrat', watermark: false } },
+  { id: 'hotel-gold', name: 'Khách sạn · Resort', spec: { layout: 'classic', palette: 'gold', font: 'cormorant', watermark: true } },
+  { id: 'insure-teal', name: 'Bảo hiểm · Dịch vụ', spec: { layout: 'band', palette: 'teal', font: 'montserrat', watermark: false } },
+  { id: 'it-slate', name: 'Phần mềm · IT', spec: { layout: 'diagonal', palette: 'slate', font: 'montserrat', watermark: false } },
+  { id: 'school-red', name: 'Trung tâm Anh ngữ', spec: { layout: 'sidebar', palette: 'red', font: 'bvp', watermark: false } },
+  { id: 'tea-brush', name: 'Trà quán · Thư pháp', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush', watermark: false } },
+  { id: 'art-brush', name: 'Thư pháp · Nghệ thuật', spec: { layout: 'brush', palette: 'olive', font: 'brush', watermark: false } },
+  { id: 'cafe-tile', name: 'Cà phê · Gạch bông', spec: { layout: 'tile', palette: 'tile', font: 'playfair', watermark: false } },
+  { id: 'home-tile', name: 'Homestay · Gạch bông đỏ', spec: { layout: 'tile', palette: 'tilered', font: 'prata', watermark: false } },
+  { id: 'shop-retro', name: 'Shop · Retro 70s', spec: { layout: 'retro', palette: 'retro', font: 'bungee', watermark: false } },
+  { id: 'studio-retro', name: 'Studio · Retro xanh', spec: { layout: 'retro', palette: 'teal', font: 'bungee', watermark: false } },
+  { id: 'kids-cute', name: 'Mầm non · Dễ thương', spec: { layout: 'cute', palette: 'candy', font: 'baloo', watermark: false } },
+  { id: 'pet-cute', name: 'Thú cưng · Dễ thương', spec: { layout: 'cute', palette: 'sky', font: 'baloo', watermark: false } },
+  { id: 'm60-milktea', name: 'Trà sữa · Bạc hà', spec: { layout: 'cute', palette: 'mint', font: 'baloo', watermark: false } },
+  { id: 'm60-pharma', name: 'Nhà thuốc · Bạc hà', spec: { layout: 'band', palette: 'mint', font: 'bvp', watermark: false } },
+  { id: 'm60-seafood', name: 'Hải sản · San hô', spec: { layout: 'wave', palette: 'coral', font: 'montserrat', watermark: false } },
+  { id: 'm60-cosme', name: 'Mỹ phẩm · San hô', spec: { layout: 'arc', palette: 'coral', font: 'cormorant', watermark: false } },
+  { id: 'm60-nail', name: 'Tiệm nail · Lavender', spec: { layout: 'frame', palette: 'lavender', font: 'playfair', watermark: false } },
+  { id: 'm60-candle', name: 'Nến thơm · Lavender', spec: { layout: 'minimal', palette: 'lavender', font: 'prata', watermark: false } },
+  { id: 'm60-honey', name: 'Mật ong · Mù tạt', spec: { layout: 'classic', palette: 'mustard', font: 'playfair', watermark: false } },
+  { id: 'm60-rice', name: 'Gạo · Nông sản vàng', spec: { layout: 'sidebar', palette: 'mustard', font: 'bvp', watermark: false } },
+  { id: 'm60-grocery', name: 'Tạp hoá · Retro', spec: { layout: 'retro', palette: 'mustard', font: 'bungee', watermark: false } },
+  { id: 'm60-fruit', name: 'Trái cây · Dễ thương', spec: { layout: 'cute', palette: 'coral', font: 'baloo', watermark: false } },
+  { id: 'm60-fashion', name: 'Shop thời trang · Đen', spec: { layout: 'minimal', palette: 'black', font: 'montserrat', watermark: false } },
+  { id: 'm60-shoe', name: 'Giày dép · Navy', spec: { layout: 'diagonal', palette: 'navy', font: 'oswald', watermark: false } },
+  { id: 'm60-print', name: 'Xưởng in · Cam', spec: { layout: 'sidebar', palette: 'orange', font: 'montserrat', watermark: false } },
+  { id: 'm60-coffee-brush', name: 'Rang xay · Thư pháp', spec: { layout: 'brush', palette: 'coffee', font: 'brush', watermark: false } },
+  { id: 'm60-ceramic', name: 'Gốm sứ · Gạch bông', spec: { layout: 'tile', palette: 'tile', font: 'prata', watermark: false } },
+  { id: 'm60-bike', name: 'Sửa xe · Retro đỏ', spec: { layout: 'retro', palette: 'red', font: 'bungee', watermark: false } },
+  { id: 'm76-minimal-gold-1', name: 'Nến thơm · Kem vàng', spec: { layout: 'minimal', palette: 'gold', font: 'prata', watermark: false } },
+  { id: 'm76-wave-candy-2', name: 'Y tế · Kẹo hồng', spec: { layout: 'wave', palette: 'candy', font: 'bvp', watermark: true } },
+  { id: 'm76-classic-olive-3', name: 'Khách sạn · Xanh ô liu', spec: { layout: 'classic', palette: 'olive', font: 'cormorant', watermark: true } },
+  { id: 'm76-tile-indigo-4', name: 'Cà phê · Indigo', spec: { layout: 'tile', palette: 'indigo', font: 'playfair', watermark: false } },
+  { id: 'm76-retro-burgundy-5', name: 'Sửa xe · Đỏ rượu', spec: { layout: 'retro', palette: 'burgundy', font: 'bungee', watermark: false } },
+  { id: 'm76-cute-indigo-6', name: 'Mầm non · Indigo', spec: { layout: 'cute', palette: 'indigo', font: 'baloo', watermark: false } },
+  { id: 'm76-sidebar-slate-7', name: 'Gạo · Ghi đá', spec: { layout: 'sidebar', palette: 'slate', font: 'bvp', watermark: false } },
+  { id: 'm76-band-burgundy-8', name: 'Bảo hiểm · Đỏ rượu', spec: { layout: 'band', palette: 'burgundy', font: 'montserrat', watermark: false } },
+  { id: 'm76-arc-burgundy-9', name: 'Salon · Đỏ rượu', spec: { layout: 'arc', palette: 'burgundy', font: 'cormorant', watermark: false } },
+  { id: 'm76-frame-burgundy-10', name: 'Sang trọng · Đỏ rượu', spec: { layout: 'frame', palette: 'burgundy', font: 'cormorant', watermark: true } },
+  { id: 'm76-brush-coral-11', name: 'Rang xay · San hô', spec: { layout: 'brush', palette: 'coral', font: 'brush', watermark: false } },
+  { id: 'm76-diagonal-retro-12', name: 'Xây dựng · Retro', spec: { layout: 'diagonal', palette: 'retro', font: 'oswald', watermark: false } },
+  { id: 'm76-minimal-retro-13', name: 'Kiểm toán · Retro', spec: { layout: 'minimal', palette: 'retro', font: 'cormorant', watermark: true } },
+  { id: 'm76-wave-forest-14', name: 'Hải sản · Xanh rừng', spec: { layout: 'wave', palette: 'forest', font: 'montserrat', watermark: false } },
+  { id: 'm76-classic-rose-15', name: 'Luật · Hồng đất', spec: { layout: 'classic', palette: 'rose', font: 'playfair', watermark: true } },
+  { id: 'm76-tile-slate-16', name: 'Gốm sứ · Ghi đá', spec: { layout: 'tile', palette: 'slate', font: 'prata', watermark: false } },
+  { id: 'm108-sidebar-tilered-1', name: 'Nông sản · Gạch bông đỏ', spec: { layout: 'sidebar', palette: 'tilered', font: 'bvp', watermark: false } },
+  { id: 'm108-arc-olive-2', name: 'Salon · Xanh ô liu', spec: { layout: 'arc', palette: 'olive', font: 'cormorant', watermark: false } },
+  { id: 'm108-wave-tile-3', name: 'Y tế · Gạch bông', spec: { layout: 'wave', palette: 'tile', font: 'bvp', watermark: true } },
+  { id: 'm108-tile-coral-4', name: 'Cà phê · San hô', spec: { layout: 'tile', palette: 'coral', font: 'playfair', watermark: false } },
+  { id: 'm108-cute-black-5', name: 'Trái cây · Đen', spec: { layout: 'cute', palette: 'black', font: 'baloo', watermark: false } },
+  { id: 'm108-band-rose-6', name: 'Doanh nghiệp · Hồng đất', spec: { layout: 'band', palette: 'rose', font: 'montserrat', watermark: false } },
+  { id: 'm108-brush-slate-7', name: 'Thư pháp · Ghi đá', spec: { layout: 'brush', palette: 'slate', font: 'brush', watermark: false } },
+  { id: 'm108-classic-inkpaper-8', name: 'Khách sạn · Giấy dó · mực tàu', spec: { layout: 'classic', palette: 'inkpaper', font: 'cormorant', watermark: true } },
+  { id: 'm108-frame-sky-9', name: 'Sang trọng · Xanh trời', spec: { layout: 'frame', palette: 'sky', font: 'cormorant', watermark: true } },
+  { id: 'm108-minimal-burgundy-10', name: 'Tối giản · Đỏ rượu', spec: { layout: 'minimal', palette: 'burgundy', font: 'playfair', watermark: false } },
+  { id: 'm108-retro-plum-11', name: 'Shop · Tím mận', spec: { layout: 'retro', palette: 'plum', font: 'bungee', watermark: false } },
+  { id: 'm108-diagonal-coffee-12', name: 'Xây dựng · Nâu cà phê', spec: { layout: 'diagonal', palette: 'coffee', font: 'oswald', watermark: false } },
+  { id: 'm108-sidebar-teal-13', name: 'Trung tâm Anh ngữ · Xanh y tế', spec: { layout: 'sidebar', palette: 'teal', font: 'bvp', watermark: false } },
+  { id: 'm108-arc-teal-14', name: 'Salon · Xanh y tế', spec: { layout: 'arc', palette: 'teal', font: 'cormorant', watermark: false } },
+  { id: 'm108-wave-mint-15', name: 'Tiệm bánh · Bạc hà', spec: { layout: 'wave', palette: 'mint', font: 'prata', watermark: false } },
+  { id: 'm108-tile-forest-16', name: 'Cà phê · Xanh rừng', spec: { layout: 'tile', palette: 'forest', font: 'playfair', watermark: false } },
+  { id: 'm92-arc-tilered-1', name: 'Salon · Gạch bông đỏ', spec: { layout: 'arc', palette: 'tilered', font: 'cormorant', watermark: false } },
+  { id: 'm92-frame-inkpaper-2', name: 'Nhà hàng · Giấy dó · mực tàu', spec: { layout: 'frame', palette: 'inkpaper', font: 'playfair', watermark: false } },
+  { id: 'm92-classic-forest-3', name: 'Khách sạn · Xanh rừng', spec: { layout: 'classic', palette: 'forest', font: 'cormorant', watermark: true } },
+  { id: 'm92-sidebar-plum-4', name: 'Trung tâm Anh ngữ · Tím mận', spec: { layout: 'sidebar', palette: 'plum', font: 'bvp', watermark: false } },
+  { id: 'm92-diagonal-lavender-5', name: 'Vận tải · Tím lavender', spec: { layout: 'diagonal', palette: 'lavender', font: 'oswald', watermark: false } },
+  { id: 'm92-retro-slate-6', name: 'Tạp hoá · Ghi đá', spec: { layout: 'retro', palette: 'slate', font: 'bungee', watermark: false } },
+  { id: 'm92-cute-retro-7', name: 'Mầm non · Retro', spec: { layout: 'cute', palette: 'retro', font: 'baloo', watermark: false } },
+  { id: 'm92-band-tilered-8', name: 'Bảo hiểm · Gạch bông đỏ', spec: { layout: 'band', palette: 'tilered', font: 'montserrat', watermark: false } },
+  { id: 'm92-wave-mustard-9', name: 'Y tế · Vàng mù tạt', spec: { layout: 'wave', palette: 'mustard', font: 'bvp', watermark: true } },
+  { id: 'm92-brush-lavender-10', name: 'Rang xay · Tím lavender', spec: { layout: 'brush', palette: 'lavender', font: 'brush', watermark: false } },
+  { id: 'm92-minimal-mustard-11', name: 'Kiểm toán · Vàng mù tạt', spec: { layout: 'minimal', palette: 'mustard', font: 'cormorant', watermark: true } },
+  { id: 'm92-tile-orange-12', name: 'Cà phê · Cam công trình', spec: { layout: 'tile', palette: 'orange', font: 'playfair', watermark: false } },
+  { id: 'm92-arc-mustard-13', name: 'Giáo dục · Vàng mù tạt', spec: { layout: 'arc', palette: 'mustard', font: 'prata', watermark: false } },
+  { id: 'm92-frame-forest-14', name: 'Nhà hàng · Xanh rừng', spec: { layout: 'frame', palette: 'forest', font: 'playfair', watermark: false } },
+  { id: 'm92-classic-coffee-15', name: 'Khách sạn · Nâu cà phê', spec: { layout: 'classic', palette: 'coffee', font: 'cormorant', watermark: true } },
+  { id: 'm92-sidebar-coral-16', name: 'Công nghệ · San hô', spec: { layout: 'sidebar', palette: 'coral', font: 'bvp', watermark: false } },
+  { 'id':'m193-corp-red','name':'Doanh nghiệp · Đỏ','spec':{'layout':'band','palette':'red','font':'bvp','watermark':false} },
+  { 'id':'m193-arc-teal-14-coffee','name':'Salon · Nâu cà phê','spec':{'layout':'arc','palette':'coffee','font':'cormorant','watermark':false} },
+  { 'id':'m193-arc-teal-14-forest','name':'Salon · Xanh rừng','spec':{'layout':'arc','palette':'forest','font':'cormorant','watermark':false} },
+  { 'id':'m193-estate-navy','name':'Bất động sản · Navy','spec':{'layout':'band','palette':'navy','font':'playfair','watermark':false} },
+  { 'id':'m193-mini-navy-red','name':'Tối giản · Đỏ','spec':{'layout':'minimal','palette':'red','font':'playfair','watermark':false} },
+  { 'id':'m193-mini-teal','name':'Tối giản · Xanh y tế','spec':{'layout':'minimal','palette':'teal','font':'montserrat','watermark':false} },
+  { 'id':'m193-shop-retro-tilered','name':'Shop · Gạch bông đỏ','spec':{'layout':'retro','palette':'tilered','font':'bungee','watermark':false} },
+  { 'id':'m193-it-slate-teal','name':'Phần mềm · Xanh y tế','spec':{'layout':'diagonal','palette':'teal','font':'montserrat','watermark':false} },
+  { 'id':'m193-coffee-brush-sky','name':'Rang xay · Xanh trời','spec':{'layout':'brush','palette':'sky','font':'brush','watermark':false} },
+  { 'id':'m193-classic-olive-3-rose','name':'Khách sạn · Hồng đất','spec':{'layout':'classic','palette':'rose','font':'cormorant','watermark':true} },
+  { 'id':'m193-minimal-retro-13-rose','name':'Kiểm toán · Hồng đất','spec':{'layout':'minimal','palette':'rose','font':'cormorant','watermark':true} },
+  { 'id':'m193-eco-olive-gold','name':'Môi trường · Kem vàng','spec':{'layout':'diagonal','palette':'gold','font':'montserrat','watermark':false} },
+  { 'id':'m193-brush-coral-11-orange','name':'Rang xay · Cam công trình','spec':{'layout':'brush','palette':'orange','font':'brush','watermark':false} },
+  { 'id':'m193-edu-slate','name':'Giáo dục · Ghi đá','spec':{'layout':'arc','palette':'slate','font':'prata','watermark':false} },
+  { 'id':'m193-corp-red-mustard','name':'Doanh nghiệp · Vàng mù tạt','spec':{'layout':'band','palette':'mustard','font':'montserrat','watermark':false} },
+  { 'id':'m193-flower-rose-coffee','name':'Tiệm hoa · Nâu cà phê','spec':{'layout':'minimal','palette':'coffee','font':'prata','watermark':false} },
+  { 'id':'m193-wave-forest-14-tile','name':'Hải sản · Gạch bông lam','spec':{'layout':'wave','palette':'tile','font':'montserrat','watermark':false} },
+  { 'id':'m193-cute-black-5-navy','name':'Trái cây · Navy','spec':{'layout':'cute','palette':'navy','font':'baloo','watermark':false} },
+  { 'id':'m193-wave-mustard-9-indigo','name':'Y tế · Indigo','spec':{'layout':'wave','palette':'indigo','font':'bvp','watermark':true} },
+  { 'id':'m193-diagonal-lavender-5-teal','name':'Vận tải · Xanh y tế','spec':{'layout':'diagonal','palette':'teal','font':'oswald','watermark':false} },
+  { 'id':'m193-frame-burgundy-10-rose','name':'Sang trọng · Hồng đất','spec':{'layout':'frame','palette':'rose','font':'cormorant','watermark':true} },
+  { 'id':'m193-pharma-slate','name':'Nhà thuốc · Ghi đá','spec':{'layout':'band','palette':'slate','font':'bvp','watermark':false} },
+  { 'id':'m193-home-tile-coffee','name':'Homestay · Nâu cà phê','spec':{'layout':'tile','palette':'coffee','font':'prata','watermark':false} },
+  { 'id':'m193-arc-burgundy-9-orange','name':'Salon · Cam công trình','spec':{'layout':'arc','palette':'orange','font':'cormorant','watermark':false} },
+  { 'id':'m196-corp-candy','name':'Doanh nghiệp · Kẹo hồng','spec':{'layout':'band','palette':'candy','font':'bvp','watermark':false} },
+  { 'id':'m196-build-black-coral','name':'Xây dựng · San hô','spec':{'layout':'diagonal','palette':'coral','font':'oswald','watermark':false} },
+  { 'id':'m196-flower-rose-black','name':'Tiệm hoa · Đen','spec':{'layout':'minimal','palette':'black','font':'prata','watermark':false} },
+  { 'id':'m196-spa-plum-indigo','name':'Spa · Indigo','spec':{'layout':'wave','palette':'indigo','font':'prata','watermark':false} },
+  { 'id':'m196-logistic-olive','name':'Vận tải · Xanh ô liu','spec':{'layout':'diagonal','palette':'olive','font':'oswald','watermark':false} },
+  { 'id':'m196-shop-retro-tilered-candy','name':'Shop · Kẹo hồng','spec':{'layout':'retro','palette':'candy','font':'bungee','watermark':false} },
+  { 'id':'m196-tile-indigo-4-olive','name':'Cà phê · Xanh ô liu','spec':{'layout':'tile','palette':'olive','font':'playfair','watermark':false} },
+  { 'id':'m196-travel-orange-burgundy','name':'Du lịch · Đỏ rượu','spec':{'layout':'arc','palette':'burgundy','font':'montserrat','watermark':false} },
+  { 'id':'m196-arc-teal-14-coffee-inkpaper','name':'Salon · Giấy dó · mực tàu','spec':{'layout':'arc','palette':'inkpaper','font':'cormorant','watermark':false} },
+  { 'id':'m196-mini-navy-red-forest','name':'Tối giản · Xanh rừng','spec':{'layout':'minimal','palette':'forest','font':'playfair','watermark':false} },
+  { 'id':'m196-brush-coral-11-plum','name':'Rang xay · Tím mận','spec':{'layout':'brush','palette':'plum','font':'brush','watermark':false} },
+  { 'id':'m196-shoe-red','name':'Giày dép · Đỏ','spec':{'layout':'diagonal','palette':'red','font':'oswald','watermark':false} },
+  { 'id':'m196-ceramic-gold','name':'Gốm sứ · Kem vàng','spec':{'layout':'tile','palette':'gold','font':'prata','watermark':false} },
+  { 'id':'m196-shoe-rose','name':'Giày dép · Hồng đất','spec':{'layout':'diagonal','palette':'rose','font':'oswald','watermark':false} },
+  { 'id':'m196-frame-sky-9-tile','name':'Sang trọng · Gạch bông lam','spec':{'layout':'frame','palette':'tile','font':'cormorant','watermark':true} },
+  { 'id':'m196-bike-coffee','name':'Sửa xe · Nâu cà phê','spec':{'layout':'retro','palette':'coffee','font':'bungee','watermark':false} },
+  { 'id':'m196-farm-olive-tile','name':'Nông trại · Gạch bông lam','spec':{'layout':'wave','palette':'tile','font':'bvp','watermark':false} },
+  { 'id':'m196-fashion-tile','name':'Shop thời trang · Gạch bông lam','spec':{'layout':'minimal','palette':'tile','font':'montserrat','watermark':false} },
+  { 'id':'m196-cosme-lavender','name':'Mỹ phẩm · Tím lavender','spec':{'layout':'arc','palette':'lavender','font':'cormorant','watermark':false} },
+  { 'id':'m196-beauty-rose-mint','name':'Salon · Bạc hà','spec':{'layout':'arc','palette':'mint','font':'cormorant','watermark':false} },
+  { 'id':'m196-studio-retro-coral','name':'Studio · San hô','spec':{'layout':'retro','palette':'coral','font':'bungee','watermark':false} },
+  { 'id':'m196-honey-olive','name':'Mật ong · Xanh ô liu','spec':{'layout':'classic','palette':'olive','font':'playfair','watermark':false} },
+  { 'id':'m196-logistic-candy','name':'Vận tải · Kẹo hồng','spec':{'layout':'diagonal','palette':'candy','font':'oswald','watermark':false} },
+  { 'id':'m196-wave-mustard-9-plum','name':'Y tế · Tím mận','spec':{'layout':'wave','palette':'plum','font':'bvp','watermark':true} },
+  { 'id':'m199-law-orange','name':'Luật · Cam công trình','spec':{'layout':'classic','palette':'orange','font':'playfair','watermark':true} },
+  { 'id':'m199-shoe-red-burgundy','name':'Giày dép · Đỏ rượu','spec':{'layout':'diagonal','palette':'burgundy','font':'oswald','watermark':false} },
+  { 'id':'m199-cute-black-5-navy-red','name':'Trái cây · Đỏ','spec':{'layout':'cute','palette':'red','font':'baloo','watermark':false} },
+  { 'id':'m199-home-tile-coffee-mint','name':'Homestay · Bạc hà','spec':{'layout':'tile','palette':'mint','font':'prata','watermark':false} },
+  { 'id':'m199-candle-indigo','name':'Nến thơm · Indigo','spec':{'layout':'minimal','palette':'indigo','font':'prata','watermark':false} },
+  { 'id':'m199-lux-plum-coral','name':'Sang trọng · San hô','spec':{'layout':'frame','palette':'coral','font':'cormorant','watermark':true} },
+  { 'id':'m199-minimal-burgundy-10-tilered','name':'Tối giản · Gạch bông đỏ','spec':{'layout':'minimal','palette':'tilered','font':'playfair','watermark':false} },
+  { 'id':'m199-frame-inkpaper-2-slate','name':'Nhà hàng · Ghi đá','spec':{'layout':'frame','palette':'slate','font':'playfair','watermark':false} },
+  { 'id':'m199-lux-retro','name':'Sang trọng · Retro cam','spec':{'layout':'frame','palette':'retro','font':'cormorant','watermark':true} },
+  { 'id':'m199-retro-burgundy-5-indigo','name':'Sửa xe · Indigo','spec':{'layout':'retro','palette':'indigo','font':'bungee','watermark':false} },
+  { 'id':'m199-milktea-forest','name':'Trà sữa · Xanh rừng','spec':{'layout':'cute','palette':'forest','font':'baloo','watermark':false} },
+  { 'id':'m199-build-black-sky','name':'Xây dựng · Xanh trời','spec':{'layout':'diagonal','palette':'sky','font':'oswald','watermark':false} },
+  { 'id':'m199-corp-red-inkpaper','name':'Doanh nghiệp · Giấy dó · mực tàu','spec':{'layout':'band','palette':'inkpaper','font':'montserrat','watermark':false} },
+  { 'id':'m199-mini-indigo','name':'Tối giản · Indigo','spec':{'layout':'minimal','palette':'indigo','font':'montserrat','watermark':false} },
+  { 'id':'m199-corp-candy-coffee','name':'Doanh nghiệp · Nâu cà phê','spec':{'layout':'band','palette':'coffee','font':'bvp','watermark':false} },
+  { 'id':'m199-classic-rose-15-mint','name':'Luật · Bạc hà','spec':{'layout':'classic','palette':'mint','font':'playfair','watermark':true} },
+  { 'id':'m199-corp-candy-teal','name':'Doanh nghiệp · Xanh y tế','spec':{'layout':'band','palette':'teal','font':'bvp','watermark':false} },
+  { 'id':'m199-tile-coral-4-candy','name':'Cà phê · Kẹo hồng','spec':{'layout':'tile','palette':'candy','font':'playfair','watermark':false} },
+  { 'id':'m199-estate-tilered','name':'Bất động sản · Gạch bông đỏ','spec':{'layout':'band','palette':'tilered','font':'playfair','watermark':false} },
+  { 'id':'m199-ceramic-sky','name':'Gốm sứ · Xanh trời','spec':{'layout':'tile','palette':'sky','font':'prata','watermark':false} },
+  { 'id':'m199-sidebar-slate-7-olive','name':'Gạo · Xanh ô liu','spec':{'layout':'sidebar','palette':'olive','font':'bvp','watermark':false} },
+  { 'id':'m199-travel-orange-burgundy-mustard','name':'Du lịch · Vàng mù tạt','spec':{'layout':'arc','palette':'mustard','font':'montserrat','watermark':false} },
+  { 'id':'m199-mini-navy-red-forest-inkpaper','name':'Tối giản · Giấy dó · mực tàu','spec':{'layout':'minimal','palette':'inkpaper','font':'playfair','watermark':false} },
+  { 'id':'m199-corp-red-mustard-tile','name':'Doanh nghiệp · Gạch bông lam','spec':{'layout':'band','palette':'tile','font':'montserrat','watermark':false} },
+  { 'id':'m202-law-mustard','name':'Luật · Vàng mù tạt','spec':{'layout':'classic','palette':'mustard','font':'playfair','watermark':true} },
+  { 'id':'m202-cosme-lavender-red','name':'Mỹ phẩm · Đỏ','spec':{'layout':'arc','palette':'red','font':'cormorant','watermark':false} },
+  { 'id':'m202-pharma-retro','name':'Nhà thuốc · Retro cam','spec':{'layout':'band','palette':'retro','font':'bvp','watermark':false} },
+  { 'id':'m202-agri-tile','name':'Nông sản · Gạch bông lam','spec':{'layout':'sidebar','palette':'tile','font':'bvp','watermark':false} },
+  { 'id':'m202-lux-plum-black','name':'Sang trọng · Đen','spec':{'layout':'frame','palette':'black','font':'cormorant','watermark':true} },
+  { 'id':'m202-mini-navy-rose','name':'Tối giản · Hồng đất','spec':{'layout':'minimal','palette':'rose','font':'playfair','watermark':false} },
+  { 'id':'m202-wedding-rose-tile','name':'Studio cưới · Gạch bông lam','spec':{'layout':'frame','palette':'tile','font':'playfair','watermark':true} },
+  { 'id':'m202-corp-candy-coffee-plum','name':'Doanh nghiệp · Tím mận','spec':{'layout':'band','palette':'plum','font':'bvp','watermark':false} },
+  { 'id':'m202-classic-rose-15-mint-teal','name':'Luật · Xanh y tế','spec':{'layout':'classic','palette':'teal','font':'playfair','watermark':true} },
+  { 'id':'m202-arc-tilered-1-retro','name':'Salon · Retro cam','spec':{'layout':'arc','palette':'retro','font':'cormorant','watermark':false} },
+  { 'id':'m202-home-tile-forest','name':'Homestay · Xanh rừng','spec':{'layout':'tile','palette':'forest','font':'prata','watermark':false} },
+  { 'id':'m202-flower-rose-coral','name':'Tiệm hoa · San hô','spec':{'layout':'minimal','palette':'coral','font':'prata','watermark':false} },
+  { 'id':'m202-tile-slate-16-plum','name':'Gốm sứ · Tím mận','spec':{'layout':'tile','palette':'plum','font':'prata','watermark':false} },
+  { 'id':'m202-wave-tile-3-tilered','name':'Y tế · Gạch bông đỏ','spec':{'layout':'wave','palette':'tilered','font':'bvp','watermark':true} },
+  { 'id':'m202-corp-candy-black','name':'Doanh nghiệp · Đen','spec':{'layout':'band','palette':'black','font':'bvp','watermark':false} },
+  { 'id':'m202-mini-indigo-burgundy','name':'Tối giản · Đỏ rượu','spec':{'layout':'minimal','palette':'burgundy','font':'montserrat','watermark':false} },
+  { 'id':'m202-mini-navy-red-forest-inkpaper-olive','name':'Tối giản · Xanh ô liu','spec':{'layout':'minimal','palette':'olive','font':'playfair','watermark':false} },
+  { 'id':'m202-bakery-coffee-sky','name':'Tiệm bánh · Xanh trời','spec':{'layout':'wave','palette':'sky','font':'prata','watermark':false} },
+  { 'id':'m202-seafood-retro','name':'Hải sản · Retro cam','spec':{'layout':'wave','palette':'retro','font':'montserrat','watermark':false} },
+  { 'id':'m202-arch-black-burgundy','name':'Kiến trúc · Đỏ rượu','spec':{'layout':'sidebar','palette':'burgundy','font':'oswald','watermark':false} },
+  { 'id':'m202-eco-olive-gold-forest','name':'Môi trường · Xanh rừng','spec':{'layout':'diagonal','palette':'forest','font':'montserrat','watermark':false} },
+  { 'id':'m202-arc-teal-14-coffee-inkpaper-slate','name':'Salon · Ghi đá','spec':{'layout':'arc','palette':'slate','font':'cormorant','watermark':false} },
+  { 'id':'m202-studio-retro-coral-sky','name':'Studio · Xanh trời','spec':{'layout':'retro','palette':'sky','font':'bungee','watermark':false} },
+  { 'id':'m202-med-sky-black','name':'Phòng khám · Đen','spec':{'layout':'wave','palette':'black','font':'montserrat','watermark':true} },
 ];
 
 // ---------- nội dung ----------
@@ -160,7 +368,52 @@ const up = (s: string) => (s || '').toLocaleUpperCase('vi-VN');
 
 // ---------- logo: ảnh khách tải lên hoặc monogram vẽ bằng code ----------
 type MarkShape = 'circle' | 'square' | 'hex' | 'shield' | 'diamond' | 'ring';
-const SHAPE_OF: Record<SFLayout, MarkShape> = { band: 'square', minimal: 'circle', classic: 'shield', diagonal: 'hex', sidebar: 'square', wave: 'circle', arc: 'ring', frame: 'diamond' };
+const SHAPE_OF: Record<SFLayout, MarkShape> = { band: 'square', minimal: 'circle', classic: 'shield', diagonal: 'hex', sidebar: 'square', wave: 'circle', arc: 'ring', frame: 'diamond', brush: 'circle', tile: 'square', retro: 'circle', cute: 'circle' };
+
+// ---------- hoạ tiết phong cách (dùng chung thư + kẹp) ----------
+const RETRO_Y = '#F2B33D';
+function tileRow(key: string, x0: number, x1: number, y: number, c: number, p: SPalette): ReactNode {
+  const n = Math.ceil((x1 - x0) / c) + 1;
+  return (
+    <g key={key}>{Array.from({ length: n }, (_, i) => {
+      const x = x0 + i * c;
+      return <g key={i}><rect x={x} y={y} width={c} height={c} fill={p.accent} />
+        {[[0, 0], [c, 0], [0, c], [c, c]].map(([dx, dy], j) => <circle key={j} cx={x + dx} cy={y + dy} r={c * 0.3} fill={p.paper} />)}
+        <path d={`M${x + c / 2} ${y + c * 0.2}L${x + c * 0.8} ${y + c / 2}L${x + c / 2} ${y + c * 0.8}L${x + c * 0.2} ${y + c / 2}Z`} fill={p.accent2} /></g>;
+    })}</g>
+  );
+}
+function stripes(key: string, x0: number, x1: number, y: number, h: number, p: SPalette): ReactNode {
+  return <g key={key}>{[p.accent, RETRO_Y, p.accent2].map((c, i) => <rect key={i} x={x0} y={y + i * h * 1.3} width={x1 - x0} height={h} fill={c} />)}</g>;
+}
+function rainbow(key: string, cx: number, by: number, R: number, p: SPalette): ReactNode {
+  return <g key={key}>{[p.accent, RETRO_Y, p.accent2].map((c, i) => { const r = R - i * R * 0.25; return <path key={i} d={`M${cx - r} ${by}A${r} ${r} 0 0 1 ${cx + r} ${by}Z`} fill={c} />; })}
+    <path d={`M${cx - R * 0.25} ${by}A${R * 0.25} ${R * 0.25} 0 0 1 ${cx + R * 0.25} ${by}Z`} fill={p.paper} /></g>;
+}
+function enso(key: string, cx: number, cy: number, r: number, c: string): ReactNode {
+  const C = 2 * Math.PI * r;
+  return <circle key={key} cx={cx} cy={cy} r={r} fill="none" stroke={c} strokeWidth={r * 0.12} strokeLinecap="round" strokeDasharray={`${C * 0.84} ${C}`} transform={`rotate(-58 ${cx} ${cy})`} />;
+}
+function seal(key: string, x: number, y: number, sz: number, p: SPalette): ReactNode {
+  return <g key={key}><rect x={x} y={y} width={sz} height={sz} rx={sz * 0.08} fill={p.accent} />
+    <rect x={x + sz * 0.12} y={y + sz * 0.12} width={sz * 0.76} height={sz * 0.76} fill="none" stroke="#FFFFFF" strokeWidth={sz * 0.05} />
+    <path d={`M${x + sz * 0.28} ${y + sz * 0.38}H${x + sz * 0.72}M${x + sz * 0.5} ${y + sz * 0.24}V${y + sz * 0.76}M${x + sz * 0.28} ${y + sz * 0.64}H${x + sz * 0.72}`} stroke="#FFFFFF" strokeWidth={sz * 0.07} /></g>;
+}
+function star4(key: string, x: number, y: number, r: number, c: string): ReactNode {
+  return <path key={key} d={`M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`} fill={c} />;
+}
+function catFace(key: string, cx: number, cy: number, e: number, p: SPalette): ReactNode {
+  return <g key={key}>
+    <path d={`M${cx - e * 0.92} ${cy - e * 0.2}L${cx - e * 0.78} ${cy - e * 1.05}L${cx - e * 0.28} ${cy - e * 0.72}Z M${cx + e * 0.92} ${cy - e * 0.2}L${cx + e * 0.78} ${cy - e * 1.05}L${cx + e * 0.28} ${cy - e * 0.72}Z`} fill={p.accent} />
+    <ellipse cx={cx} cy={cy} rx={e} ry={e * 0.82} fill={p.accent} />
+    <circle cx={cx - e * 0.36} cy={cy - e * 0.08} r={e * 0.11} fill="#FFFFFF" /><circle cx={cx + e * 0.36} cy={cy - e * 0.08} r={e * 0.11} fill="#FFFFFF" />
+    <circle cx={cx - e * 0.58} cy={cy + e * 0.24} r={e * 0.13} fill={p.accent2} /><circle cx={cx + e * 0.58} cy={cy + e * 0.24} r={e * 0.13} fill={p.accent2} />
+    <path d={`M${cx - e * 0.18} ${cy + e * 0.18}q${e * 0.09} ${e * 0.13} ${e * 0.18} 0q${e * 0.09} ${e * 0.13} ${e * 0.18} 0`} stroke="#FFFFFF" strokeWidth={e * 0.07} fill="none" strokeLinecap="round" /></g>;
+}
+function dotsRow(key: string, x0: number, x1: number, y: number, r: number, p: SPalette): ReactNode {
+  const n = Math.max(6, Math.round((x1 - x0) / (r * 6)));
+  return <g key={key}>{Array.from({ length: n + 1 }, (_, i) => <circle key={i} cx={x0 + (i * (x1 - x0)) / n} cy={y + (i % 2 ? r * 1.6 : 0)} r={r} fill={i % 3 === 0 ? p.accent2 : p.accent} opacity={0.7} />)}</g>;
+}
 function Mark({ cx, cy, s, shape, fill, ink, d, logo, f }: { cx: number; cy: number; s: number; shape: MarkShape; fill: string; ink: string; d: SFData; logo?: string; f: SFont }) {
   if (logo) return <image href={logo} x={cx - s / 2} y={cy - s / 2} width={s} height={s} preserveAspectRatio="xMidYMid meet" />;
   const r = s / 2;
@@ -289,6 +542,28 @@ function lhParts(spec: SFSpec, d: SFData, logo: string | undefined, b: number): 
   const paper = <rect x={-b} y={-b} width={W + b * 2} height={H + b * 2} fill={p.paper} />;
   const mk = (cx: number, cy: number, s: number, fill: string, ink: string, sh: MarkShape = shape) => <Mark cx={cx} cy={cy} s={s} shape={sh} fill={fill} ink={ink} d={d} logo={logo} f={f} />;
 
+  if (STYLED(spec.layout)) {
+    const base = lhParts({ ...spec, layout: 'minimal' }, d, logo, b);
+    const L = spec.layout;
+    const top: ReactNode[] = [], bot: ReactNode[] = [];
+    if (L === 'tile') {
+      top.push(tileRow('tt', -b, W + b, -b, 120 + b, p));
+      bot.push(tileRow('tb', -b, W + b, H - 110, 110 + b, p));
+    } else if (L === 'retro') {
+      top.push(stripes('st', -b, W + b, -b, 30 + b / 3, p));
+      bot.push(stripes('sb', -b, W + b, H - 100, 24, p), rainbow('rb', W - M - 110, H - 100, 110, p));
+    } else if (L === 'brush') {
+      top.push(enso('en', M + 65, 250, 88, p.accent));
+      bot.push(seal('se', W - M - 100, H - 150, 100, p));
+    } else {
+      top.push(dotsRow('dt', 0, W, 70, 14, p), star4('s1', W - M - 20, 120, 34, p.accent2), star4('s2', W - M - 90, 150, 18, p.accent));
+      bot.push(catFace('cat', W - M - 70, H - 130, 62, p));
+    }
+    const rule = L === 'brush'
+      ? <path key="bs" d={`M${M} 382 Q${M + (W - 2 * M) * 0.3} 368 ${W - M - 60} 378 L${W - M} 386 Q${M + (W - 2 * M) * 0.45} 396 ${M + 12} 392 Z`} fill={p.ink} />
+      : L === 'retro' ? stripes('rl', M, W - M, 372, 6, p) : L === 'cute' ? <path key="zz" d={Array.from({ length: 41 }, (_, i) => `${i ? 'L' : 'M'}${M + (i * (W - 2 * M)) / 40} ${380 + (i % 2 ? -8 : 8)}`).join(' ')} stroke={p.accent} strokeWidth={4} fill="none" /> : null;
+    return { ...base, bg: <g>{base.bg}{top}{bot}</g>, head: <g>{base.head}{rule}</g> };
+  }
   switch (spec.layout) {
     case 'band': {
       const bh = 380;
@@ -573,6 +848,15 @@ export function folderFront(spec: SFSpec, d: SFData, logo: string | undefined, e
     </g>
   );
   const web = (y: number, c: string) => d.website ? <text x={W / 2} y={y} textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={BW} fontSize={fitS(d.website, W - 400, 40, BODY, BW, 3)} letterSpacing={3} fill={c}>{d.website}</text> : null;
+  if (STYLED(spec.layout)) {
+    const L = spec.layout, x0 = -e.l, x1 = W + e.r;
+    const deco: ReactNode[] = [];
+    if (L === 'tile') { deco.push(tileRow('t', x0, x1, -e.t, 240 + e.t, p), tileRow('b', x0, x1, H - 240, 240 + e.b, p)); }
+    else if (L === 'retro') { deco.push(stripes('s', x0, x1, H - 330, 70, p), rainbow('r', W / 2, H - 340, 360, p)); }
+    else if (L === 'brush') { deco.push(enso('e', W / 2, H * 0.38, 225, p.accent), seal('se', W - 380, H - 420, 190, p)); }
+    else { deco.push(dotsRow('d', 120, W - 120, 200, 26, p), catFace('c', W / 2, H - 520, 170, p), star4('s1', W * 0.24, H - 600, 70, p.accent2), star4('s2', W * 0.76, H - 470, 50, p.accent)); }
+    return <g>{bg}{deco}{center(H * 0.38, 330, p.accent, p.onAccent)}{web(L === 'tile' ? H - 330 : L === 'retro' ? H * 0.62 : H - 200, p.sub)}</g>;
+  }
   switch (spec.layout) {
     case 'band':
       return <g>{bg}<rect x={-e.l} y={H * 0.76} width={W + e.l + e.r} height={22} fill={p.accent2} />{center(H * 0.33, 400, p.onAccent, p.accent)}{web(H - 200, p.accent2)}</g>;

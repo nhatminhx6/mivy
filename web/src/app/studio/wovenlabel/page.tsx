@@ -7,7 +7,7 @@ import { useMemo, useRef, useState, type RefObject } from 'react';
 import { AlertTriangle, Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
   SHEET_H, SHEET_W, WL_FIELDS, WL_FINISHES, WL_FOLDS, WL_FONTS, WL_FONT_CSS, WL_ICONS, WL_KINDS, WL_LAYOUTS, WL_MATERIALS,
-  WL_PALETTES, WL_PATCH_LAYOUTS, WL_SIZES, WL_TEMPLATES, WovenFaceSvg, WovenFlatSvg, WovenSheetSvg, defaultWLData, flatGeom,
+  WL_PALETTES, WL_PATCH_LAYOUTS, WL_SIZES, WL_STYLES, WL_TEMPLATES, WovenFaceSvg, WovenFlatSvg, WovenSheetSvg, defaultWLData, flatGeom,
   sizeList, useWLFonts, wlCheck, wlMaterial, wlSize, type WLData, type WLKind, type WLLogo, type WLSpec,
 } from '@/lib/wovenlabel-engine';
 import { logoToMask } from '@/lib/tape-engine';
@@ -39,7 +39,8 @@ export default function WovenLabelPage() {
   const [logo, setLogo] = useState<WLLogo | undefined>(undefined);
   const [sizePick, setSizePick] = useState(0);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const fileRef = useRef<HTMLInputElement | null>(null);
   const faceRef = useRef<HTMLDivElement | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
@@ -116,7 +117,7 @@ export default function WovenLabelPage() {
   const orderTitle = `${kindName} ${sz.name} · ${mat.name} · ${WL_FOLDS.find((f) => f.id === spec.fold)?.name}${kind === 'size' ? ` · bộ ${sizes.join('/')}` : ''}`;
 
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
-  const tpls = WL_TEMPLATES.filter((t) => t.spec.kind === kind);
+  const tpls = WL_TEMPLATES.filter((t) => t.spec.kind === kind && (kind !== 'main' || styleFilter === 'all' || t.spec.layout === styleFilter));
   const fields = WL_FIELDS.filter((f) => f.kinds.includes(kind));
   const sv = { width: '100%', height: '100%', display: 'block' } as const;
   const faceAspect = `${sz.wMm} / ${sz.hMm}`;
@@ -137,6 +138,12 @@ export default function WovenLabelPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${tpls.length})`}>
+              {kind === 'main' && <div className="flex flex-wrap gap-1.5 mb-3" data-testid="wl-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...WL_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>}
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
                 {tpls.map((t) => {
                   const on = spec.palette === t.spec.palette && spec.font === t.spec.font && spec.layout === t.spec.layout;
@@ -286,9 +293,7 @@ export default function WovenLabelPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([kind, specs, data, logo?.href.length || 0, thr])} refitKey={`${kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([kind, specs, data, logo?.href.length || 0, thr])} refitKey={`${kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 rounded-lg bg-ink/[0.04] p-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="wl-flat">
               <div>
                 <div className="text-[11px] text-slate-400 mb-1">Mặt mác · {sz.name}</div>

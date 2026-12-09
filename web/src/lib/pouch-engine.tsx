@@ -49,11 +49,13 @@ export const PC_FONTS: PCFont[] = [
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const pcFont = (id: string) => PC_FONTS.find((f) => f.id === id) || PC_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 
-export const PC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Baloo+2:wght@800&family=Oswald:wght@700&display=swap');`;
+export const PC_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Baloo+2:wght@800&family=Oswald:wght@700&family=Mansalva&family=Bungee&display=swap');`;
 
 export function usePCFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -89,6 +91,10 @@ export const PC_PALETTES: PCPalette[] = [
   { id: 'pearl', name: 'Ngọc trai', bg: '#FAF7F2', bg2: '#EFE5D8', ink: '#3A2E2A', sub: '#8A7A70', accent: '#B08D57', onAccent: '#FFFFFF', panel: '#FFFFFF', panelInk: '#3A2E2A' },
   { id: 'rose', name: 'Hồng nude', bg: '#F4DCD6', bg2: '#E9C3B9', ink: '#5A2E28', sub: '#8D5F57', accent: '#A64B3A', onAccent: '#FFFFFF', panel: '#FFF6F3', panelInk: '#5A2E28' },
   { id: 'tangerine', name: 'Cam', bg: '#FF8A3D', bg2: '#FF6F1F', ink: '#FFFFFF', sub: '#FFE6D2', accent: '#1D3557', onAccent: '#FFFFFF', panel: '#FFFFFF', panelInk: '#1D3557' },
+  { id: 'inkpaper', name: 'Giấy dó · mực tàu', bg: '#F3EBDA', bg2: '#E6D9BF', ink: '#1E1A17', sub: '#5A4A3A', accent: '#A8262B', onAccent: '#FFFFFF', panel: '#FBF6EA', panelInk: '#1E1A17' },
+  { id: 'tileblue', name: 'Gạch bông · lam', bg: '#F4EEE0', bg2: '#E4D8BE', ink: '#1F4E79', sub: '#4A6A8A', accent: '#1F4E79', onAccent: '#FFFFFF', panel: '#FFFFFF', panelInk: '#1F4E79' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', bg2: '#F2B33D', ink: '#3A2418', sub: '#6B4A30', accent: '#E8603C', onAccent: '#FFFFFF', panel: '#FFF7E8', panelInk: '#3A2418' },
+  { id: 'candy', name: 'Kẹo ngọt', bg: '#FDE7EE', bg2: '#F9C9D8', ink: '#5B2340', sub: '#8E4A63', accent: '#E2557A', onAccent: '#FFFFFF', panel: '#FFFFFF', panelInk: '#5B2340' },
   { id: 'navy', name: 'Navy', bg: '#16284A', bg2: '#1F3A68', ink: '#FFFFFF', sub: '#BFD0EA', accent: '#F2C14E', onAccent: '#16284A', panel: '#FFFFFF', panelInk: '#16284A' },
 ];
 export const pcPalette = (id: string) => PC_PALETTES.find((p) => p.id === id) || PC_PALETTES[0];
@@ -115,13 +121,20 @@ export const PC_LAYOUTS: { id: PCLayout; name: string }[] = [
 export interface PCSpec {
   layout: PCLayout; palette: string; font: string; industry: PCIndustry; material: PCMaterial;
   window: PCWindow; euro: boolean; notch: boolean; valve: boolean; size: string;
+  /** phong cách trang trí nền ('' = theo bố cục) */
+  style?: string;
 }
+export const PC_STYLES: { id: string; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
+];
 export interface PCTemplate { id: string; name: string; spec: Omit<PCSpec, 'size' | 'euro' | 'notch'> }
 const tpl = (industry: PCIndustry, layout: PCLayout, palette: string, font: string, material: PCMaterial, window: PCWindow, valve = false): PCTemplate => ({
   id: `${industry}-${layout}-${palette}`,
   name: `${PC_INDUSTRIES.find((i) => i.id === industry)!.name} · ${PC_LAYOUTS.find((l) => l.id === layout)!.name}`,
-  spec: { industry, layout, palette, font, material, window, valve },
+  spec: { industry, layout, palette, font, material, window, valve, style: '' },
 });
+const stl = (id: string, name: string, style: string, industry: PCIndustry, layout: PCLayout, palette: string, font: string, material: PCMaterial, window: PCWindow, valve = false): PCTemplate =>
+  ({ id, name, spec: { industry, layout, palette, font, material, window, valve, style } });
 export const PC_TEMPLATES: PCTemplate[] = [
   tpl('coffee', 'band', 'espresso', 'playfair', 'foil', 'none', true),
   tpl('coffee', 'pattern', 'kraft', 'oswald', 'kraft', 'rect', true),
@@ -159,6 +172,166 @@ export const PC_TEMPLATES: PCTemplate[] = [
   tpl('cosmetic', 'pattern', 'pearl', 'playfair', 'foil', 'arch'),
   tpl('pet', 'minimal', 'kraft', 'montserrat', 'kraft', 'rect'),
   tpl('pet', 'band', 'berry', 'baloo', 'matte', 'oval'),
+  stl('st-enso-tea', 'Thư pháp · Trà', 'enso', 'tea', 'minimal', 'inkpaper', 'brush', 'matte', 'arch'),
+  stl('st-enso-coffee', 'Thư pháp · Cà phê', 'enso', 'coffee', 'minimal', 'inkpaper', 'brush', 'white', 'none', true),
+  stl('st-tile-coffee', 'Gạch bông · Cà phê', 'tile', 'coffee', 'label', 'tileblue', 'playfair', 'matte', 'none', true),
+  stl('st-tile-nuts', 'Gạch bông · Hạt', 'tile', 'nuts', 'label', 'tileblue', 'cormorant', 'white', 'oval'),
+  stl('st-retro-candy', 'Retro 70s · Kẹo', 'retro', 'candy', 'band', 'retro70', 'bungee', 'matte', 'none'),
+  stl('st-retro-pet', 'Retro 70s · Thú cưng', 'retro', 'pet', 'band', 'retro70', 'bungee', 'white', 'oval'),
+  stl('st-cute-candy', 'Dễ thương · Kẹo', 'cute', 'candy', 'split', 'candy', 'baloo', 'white', 'oval'),
+  stl('st-cute-cosmetic', 'Dễ thương · Mỹ phẩm', 'cute', 'cosmetic', 'split', 'candy', 'baloo', 'matte', 'none'),
+  stl('st-retro-coffee', 'Cà phê · retro 70s', 'retro', 'coffee', 'band', 'retro70', 'bungee', 'matte', 'none', true),
+  stl('st-enso-nuts', 'Hạt · thư pháp', 'enso', 'nuts', 'minimal', 'inkpaper', 'brush', 'kraft', 'oval'),
+  stl('st-tile-tea', 'Trà · gạch bông', 'tile', 'tea', 'label', 'tileblue', 'playfair', 'matte', 'arch'),
+  stl('st-cute-pet', 'Thú cưng · dễ thương', 'cute', 'pet', 'split', 'candy', 'baloo', 'white', 'oval'),
+  stl('st-tile-candy', 'Kẹo · gạch bông', 'tile', 'candy', 'label', 'tileblue', 'baloo', 'white', 'none'),
+  stl('st-retro-nuts', 'Hạt · retro 70s', 'retro', 'nuts', 'band', 'retro70', 'bungee', 'kraft', 'rect'),
+  stl('st-enso-cosmetic', 'Mỹ phẩm · thư pháp', 'enso', 'cosmetic', 'minimal', 'inkpaper', 'brush', 'matte', 'none'),
+  stl('m76-cosmetic-split-navy', 'Navy · Mỹ phẩm chia khối', '', 'cosmetic', 'split', 'navy', 'bvp', 'matte', 'oval'),
+  stl('m76-pet-label-tangerine', 'Cam tươi · Thú cưng nhãn giữa', '', 'pet', 'label', 'tangerine', 'baloo', 'white', 'none'),
+  stl('m76-pet-pattern-navy', 'Navy · Thú cưng hoạ tiết', '', 'pet', 'pattern', 'navy', 'montserrat', 'matte', 'none'),
+  stl('m76-coffee-label-tangerine', 'Cam tươi · Cà phê nhãn giữa', '', 'coffee', 'label', 'tangerine', 'playfair', 'white', 'oval', true),
+  stl('m76-coffee-pattern-tangerine', 'Cam tươi · Cà phê hoạ tiết', '', 'coffee', 'pattern', 'tangerine', 'bvp', 'white', 'arch', true),
+  stl('m76-tea-band-forest', 'Xanh rừng · Trà cổ điển', '', 'tea', 'band', 'forest', 'playfair', 'matte', 'arch'),
+  stl('m76-candy-minimal-rose', 'Hồng nude · Bánh kẹo tối giản', '', 'candy', 'minimal', 'rose', 'bvp', 'matte', 'oval'),
+  stl('m76-nuts-label-matcha', 'Matcha · Hạt nhãn giữa', '', 'nuts', 'label', 'matcha', 'montserrat', 'matte', 'oval'),
+  stl('m76-nuts-label-forest', 'Xanh rừng · Hạt nhãn giữa', '', 'nuts', 'label', 'forest', 'bvp', 'matte', 'none'),
+  stl('m76-tea-split-forest', 'Xanh rừng · Trà chia khối', '', 'tea', 'split', 'forest', 'cormorant', 'matte', 'oval'),
+  stl('m76-nuts-band-kraft', 'Mộc kraft · Hạt cổ điển', '', 'nuts', 'band', 'kraft', 'montserrat', 'kraft', 'rect'),
+  stl('m76-cosmetic-pattern-berry', 'Hồng dâu · Mỹ phẩm hoạ tiết', '', 'cosmetic', 'pattern', 'berry', 'playfair', 'white', 'rect'),
+  stl('m76-tea-pattern-pearl', 'Ngọc trai · Trà hoạ tiết', '', 'tea', 'pattern', 'pearl', 'playfair', 'white', 'oval'),
+  stl('m76-pet-label-berry', 'Hồng dâu · Thú cưng nhãn giữa', '', 'pet', 'label', 'berry', 'bvp', 'white', 'oval'),
+  stl('m76-candy-label-berry', 'Hồng dâu · Bánh kẹo nhãn giữa', '', 'candy', 'label', 'berry', 'baloo', 'white', 'oval'),
+  stl('m76-candy-minimal-sunny', 'Vàng nắng · Bánh kẹo tối giản', '', 'candy', 'minimal', 'sunny', 'bvp', 'white', 'none'),
+  stl('m76-cosmetic-minimal-berry', 'Hồng dâu · Mỹ phẩm tối giản', '', 'cosmetic', 'minimal', 'berry', 'cormorant', 'white', 'arch'),
+  stl('m76-coffee-band-tangerine', 'Cam tươi · Cà phê cổ điển', '', 'coffee', 'band', 'tangerine', 'bvp', 'white', 'arch', true),
+  stl('m76-st-enso-pet', 'Thư pháp · Thú cưng', 'enso', 'pet', 'minimal', 'inkpaper', 'brush', 'kraft', 'rect'),
+  stl('m76-st-enso-candy', 'Thư pháp · Bánh kẹo', 'enso', 'candy', 'minimal', 'inkpaper', 'brush', 'white', 'none'),
+  stl('m76-st-tile-cosmetic', 'Gạch bông · Mỹ phẩm', 'tile', 'cosmetic', 'label', 'tileblue', 'cormorant', 'white', 'arch'),
+  stl('m76-st-tile-pet', 'Gạch bông · Thú cưng', 'tile', 'pet', 'label', 'tileblue', 'montserrat', 'matte', 'oval'),
+  stl('m76-st-retro-tea', 'Retro 70s · Trà', 'retro', 'tea', 'band', 'retro70', 'bungee', 'matte', 'arch'),
+  stl('m76-st-retro-cosmetic', 'Retro 70s · Mỹ phẩm', 'retro', 'cosmetic', 'band', 'retro70', 'bungee', 'white', 'none'),
+  stl('m76-st-cute-tea', 'Dễ thương · Trà', 'cute', 'tea', 'split', 'candy', 'baloo', 'white', 'arch'),
+  stl('m76-st-cute-nuts', 'Dễ thương · Hạt', 'cute', 'nuts', 'split', 'candy', 'baloo', 'kraft', 'oval'),
+  stl('m76-tea-minimal-navy', 'Navy · Trà tối giản', '', 'tea', 'minimal', 'navy', 'cormorant', 'matte', 'arch'),
+  stl('m76-st-cute-coffee', 'Dễ thương · Cà phê', 'cute', 'coffee', 'split', 'candy', 'baloo', 'white', 'none', true),
+  stl('m92-cosmetic-minimal-rose', 'Hồng nude · Mỹ phẩm tối giản', '', 'cosmetic', 'minimal', 'rose', 'cormorant', 'white', 'arch'),
+  stl('m92-tea-split-pearl', 'Ngọc trai · Trà chia khối', '', 'tea', 'split', 'pearl', 'cormorant', 'matte', 'oval'),
+  stl('m92-tea-split-kraft', 'Mộc kraft · Trà chia khối', '', 'tea', 'split', 'kraft', 'cormorant', 'matte', 'oval'),
+  stl('m92-coffee-band-navy', 'Navy · Cà phê cổ điển', '', 'coffee', 'band', 'navy', 'bvp', 'white', 'arch', true),
+  stl('m92-coffee-label-berry', 'Hồng dâu · Cà phê nhãn giữa', '', 'coffee', 'label', 'berry', 'playfair', 'white', 'oval', true),
+  stl('m92-nuts-label-rose', 'Hồng nude · Hạt nhãn giữa', '', 'nuts', 'label', 'rose', 'montserrat', 'matte', 'oval'),
+  stl('m92-pet-label-navy', 'Navy · Thú cưng nhãn giữa', '', 'pet', 'label', 'navy', 'bvp', 'white', 'oval'),
+  stl('m92-cosmetic-minimal-pearl', 'Ngọc trai · Mỹ phẩm tối giản', '', 'cosmetic', 'minimal', 'pearl', 'cormorant', 'white', 'arch'),
+  stl('m92-tea-pattern-kraft', 'Mộc kraft · Trà hoạ tiết', '', 'tea', 'pattern', 'kraft', 'playfair', 'white', 'oval'),
+  stl('m92-coffee-band-berry', 'Hồng dâu · Cà phê cổ điển', '', 'coffee', 'band', 'berry', 'bvp', 'white', 'arch', true),
+  stl('m92-coffee-pattern-matcha', 'Matcha · Cà phê hoạ tiết', '', 'coffee', 'pattern', 'matcha', 'bvp', 'white', 'arch', true),
+  stl('m92-coffee-band-matcha', 'Matcha · Cà phê cổ điển', '', 'coffee', 'band', 'matcha', 'bvp', 'white', 'arch', true),
+  stl('m92-nuts-band-tangerine', 'Cam tươi · Hạt cổ điển', '', 'nuts', 'band', 'tangerine', 'montserrat', 'kraft', 'rect'),
+  stl('m92-coffee-label-forest', 'Xanh rừng · Cà phê nhãn giữa', '', 'coffee', 'label', 'forest', 'playfair', 'white', 'oval', true),
+  stl('m92-tea-split-rose', 'Hồng nude · Trà chia khối', '', 'tea', 'split', 'rose', 'cormorant', 'matte', 'oval'),
+  stl('m92-pet-pattern-tangerine', 'Cam tươi · Thú cưng hoạ tiết', '', 'pet', 'pattern', 'tangerine', 'montserrat', 'matte', 'none'),
+  stl('st-cute-tea', 'Trà · dễ thương', 'cute', 'tea', 'split', 'candy', 'baloo', 'white', 'arch'),
+  tpl('coffee', 'split', 'navy', 'montserrat', 'matte', 'none', true),
+  tpl('nuts', 'split', 'espresso', 'oswald', 'kraft', 'rect'),
+  tpl('candy', 'label', 'sunny', 'baloo', 'white', 'oval'),
+  tpl('cosmetic', 'label', 'rose', 'cormorant', 'foil', 'oval'),
+  tpl('pet', 'minimal', 'navy', 'montserrat', 'matte', 'none'),
+  tpl('coffee', 'minimal', 'espresso', 'cormorant', 'foil', 'none', true),
+  tpl('tea', 'band', 'espresso', 'playfair', 'foil', 'none'),
+  tpl('nuts', 'pattern', 'sunny', 'baloo', 'white', 'oval'),
+  tpl('coffee', 'label', 'kraft', 'playfair', 'kraft', 'oval', true),
+  tpl('coffee', 'band', 'forest', 'montserrat', 'matte', 'none', true),
+  tpl('nuts', 'band', 'forest', 'montserrat', 'kraft', 'rect', false),
+  tpl('nuts', 'split', 'berry', 'baloo', 'matte', 'oval', false),
+  tpl('tea', 'pattern', 'kraft', 'playfair', 'kraft', 'none', false),
+  tpl('tea', 'split', 'matcha', 'montserrat', 'matte', 'rect', false),
+  tpl('candy', 'pattern', 'rose', 'baloo', 'white', 'oval', false),
+  tpl('candy', 'band', 'candy', 'baloo', 'white', 'rect', false),
+  tpl('cosmetic', 'band', 'navy', 'playfair', 'matte', 'none', false),
+  tpl('cosmetic', 'minimal', 'kraft', 'playfair', 'kraft', 'none', false),
+  tpl('pet', 'split', 'forest', 'baloo', 'matte', 'rect', false),
+  tpl('pet', 'pattern', 'sunny', 'baloo', 'white', 'oval', false),
+  tpl('coffee', 'split', 'inkpaper', 'playfair', 'matte', 'none', true),
+  tpl('nuts', 'minimal', 'kraft', 'oswald', 'kraft', 'arch', false),
+  tpl('tea', 'minimal', 'navy', 'playfair', 'matte', 'none', false),
+  tpl('candy', 'minimal', 'tangerine', 'baloo', 'white', 'arch', false),
+  stl('m108-st-retro-nuts-kraft-1', 'Hạt · giấy kraft', 'retro', 'nuts', 'band', 'kraft', 'bungee', 'kraft', 'rect'),
+  stl('m108-candy-minimal-sunny-matcha-2', 'Matcha · Bánh kẹo tối giản', '', 'candy', 'minimal', 'matcha', 'bvp', 'white', 'none'),
+  stl('m108-pet-label-navy-matcha-3', 'Matcha · Thú cưng nhãn giữa', '', 'pet', 'label', 'matcha', 'bvp', 'white', 'oval'),
+  stl('m108-st-retro-nuts-forest-4', 'Hạt · rừng', 'retro', 'nuts', 'band', 'forest', 'bungee', 'kraft', 'rect'),
+  stl('m108-st-retro-nuts-sunny-5', 'Hạt · vàng nắng', 'retro', 'nuts', 'band', 'sunny', 'bungee', 'kraft', 'rect'),
+  stl('m108-coffee-band-matcha-kraft-6', 'Giấy kraft · Cà phê cổ điển', '', 'coffee', 'band', 'kraft', 'bvp', 'white', 'arch', true),
+  stl('m108-st-retro-candy-rose-7', 'Hồng nude · Kẹo', 'retro', 'candy', 'band', 'rose', 'bungee', 'matte', 'none'),
+  stl('m108-coffee-label-tangerine-navy-8', 'Navy tươi · Cà phê nhãn giữa', '', 'coffee', 'label', 'navy', 'playfair', 'white', 'oval', true),
+  stl('m108-cosmetic-minimal-berry-sunny-9', 'Vàng nắng · Mỹ phẩm tối giản', '', 'cosmetic', 'minimal', 'sunny', 'cormorant', 'white', 'arch'),
+  stl('m108-candy-label-berry-sunny-10', 'Vàng nắng · Bánh kẹo nhãn giữa', '', 'candy', 'label', 'sunny', 'baloo', 'white', 'oval'),
+  stl('m108-st-retro-tea-candy-11', 'Trà · bánh kẹo', 'retro', 'tea', 'band', 'candy', 'bungee', 'matte', 'arch'),
+  stl('m108-st-retro-candy-pearl-12', 'Ngọc trai · Kẹo', 'retro', 'candy', 'band', 'pearl', 'bungee', 'matte', 'none'),
+  stl('m108-pet-label-navy-tangerine-13', 'Cam · Thú cưng nhãn giữa', '', 'pet', 'label', 'tangerine', 'bvp', 'white', 'oval'),
+  stl('m108-cosmetic-split-navy-inkpaper-14', 'Giấy dó · mực tàu · Mỹ phẩm chia khối', '', 'cosmetic', 'split', 'inkpaper', 'bvp', 'matte', 'oval'),
+  stl('m108-candy-label-berry-forest-15', 'Rừng · Bánh kẹo nhãn giữa', '', 'candy', 'label', 'forest', 'baloo', 'white', 'oval'),
+  stl('m108-tea-split-rose-candy-16', 'Trà · chia khối', '', 'tea', 'split', 'candy', 'cormorant', 'matte', 'oval'),
+  stl('m124-candy-minimal-rose-inkpaper-1', 'Giấy dó · mực tàu · Bánh kẹo tối giản', '', 'candy', 'minimal', 'inkpaper', 'bvp', 'matte', 'oval'),
+  stl('m124-st-retro-tea-navy-3', 'Navy · Trà', 'retro', 'tea', 'band', 'navy', 'bungee', 'matte', 'arch'),
+  stl('m124-pet-pattern-tangerine-sunny-4', 'Vàng nắng tươi · Thú cưng hoạ tiết', '', 'pet', 'pattern', 'sunny', 'montserrat', 'matte', 'none'),
+  stl('m124-tea-split-rose-tileblue-6', 'Gạch bông · lam · Trà chia khối', '', 'tea', 'split', 'tileblue', 'cormorant', 'matte', 'oval'),
+  stl('m124-cosmetic-minimal-berry-inkpaper-7', 'Giấy dó · mực tàu · Mỹ phẩm tối giản', '', 'cosmetic', 'minimal', 'inkpaper', 'cormorant', 'white', 'arch'),
+  stl('m124-pet-pattern-tangerine-forest-8', 'Rừng tươi · Thú cưng hoạ tiết', '', 'pet', 'pattern', 'forest', 'montserrat', 'matte', 'none'),
+  stl('m124-nuts-band-tangerine-tileblue-9', 'Gạch bông · lam tươi · Hạt cổ điển', '', 'nuts', 'band', 'tileblue', 'montserrat', 'kraft', 'rect'),
+  stl('m124-coffee-band-tangerine-pearl-11', 'Ngọc trai tươi · Cà phê cổ điển', '', 'coffee', 'band', 'pearl', 'bvp', 'white', 'arch', true),
+  stl('m124-cosmetic-minimal-rose-matcha-12', 'Matcha · Mỹ phẩm tối giản', '', 'cosmetic', 'minimal', 'matcha', 'cormorant', 'white', 'arch'),
+  stl('m124-coffee-band-berry-rose-13', 'Hồng nude · Cà phê cổ điển', '', 'coffee', 'band', 'rose', 'bvp', 'white', 'arch', true),
+  stl('m124-pet-pattern-navy-inkpaper-14', 'Giấy dó · mực tàu · Thú cưng hoạ tiết', '', 'pet', 'pattern', 'inkpaper', 'montserrat', 'matte', 'none'),
+  stl('m124-nuts-label-matcha-tileblue-15', 'Gạch bông · lam · Hạt nhãn giữa', '', 'nuts', 'label', 'tileblue', 'montserrat', 'matte', 'oval'),
+  stl('m140-nuts-label-matcha-tileblue-15-pearl-1', 'Ngọc trai · Hạt nhãn giữa', '', 'nuts', 'label', 'pearl', 'montserrat', 'matte', 'oval'),
+  stl('m140-cosmetic-minimal-rose-matcha-12-kraft-2', 'Giấy kraft · Mỹ phẩm tối giản', '', 'cosmetic', 'minimal', 'kraft', 'cormorant', 'white', 'arch'),
+  stl('m140-coffee-label-berry-candy-3', 'Bánh kẹo · Cà phê nhãn giữa', '', 'coffee', 'label', 'candy', 'playfair', 'white', 'oval', true),
+  stl('m140-nuts-label-matcha-tileblue-15-candy-4', 'Bánh kẹo · Hạt nhãn giữa', '', 'nuts', 'label', 'candy', 'montserrat', 'matte', 'oval'),
+  stl('m140-st-retro-candy-berry-5', 'Hồng dâu · Kẹo', 'retro', 'candy', 'band', 'berry', 'bungee', 'matte', 'none'),
+  stl('m140-pet-label-navy-matcha-3-candy-6', 'Bánh kẹo · Thú cưng nhãn giữa', '', 'pet', 'label', 'candy', 'bvp', 'white', 'oval'),
+  stl('m140-st-retro-candy-rose-7-sunny-7', 'Vàng nắng · Kẹo', 'retro', 'candy', 'band', 'sunny', 'bungee', 'matte', 'none'),
+  stl('m140-st-retro-tea-candy-11-rose-8', 'Trà · hồng nude', 'retro', 'tea', 'band', 'rose', 'bungee', 'matte', 'arch'),
+  stl('m140-candy-minimal-sunny-matcha-2-kraft-9', 'Giấy kraft · Bánh kẹo tối giản', '', 'candy', 'minimal', 'kraft', 'bvp', 'white', 'none'),
+  stl('m140-st-retro-nuts-forest-4-matcha-10', 'Hạt · matcha', 'retro', 'nuts', 'band', 'matcha', 'bungee', 'kraft', 'rect'),
+  stl('m140-tea-minimal-navy-pearl-11', 'Ngọc trai · Trà tối giản', '', 'tea', 'minimal', 'pearl', 'cormorant', 'matte', 'arch'),
+  stl('m140-candy-minimal-rose-inkpaper-1-candy-12', 'Bánh kẹo · Bánh kẹo tối giản', '', 'candy', 'minimal', 'candy', 'bvp', 'matte', 'oval'),
+  stl('m140-pet-label-navy-matcha-3-tileblue-13', 'Gạch bông · lam · Thú cưng nhãn giữa', '', 'pet', 'label', 'tileblue', 'bvp', 'white', 'oval'),
+  stl('m140-pet-pattern-tangerine-pearl-14', 'Ngọc trai tươi · Thú cưng hoạ tiết', '', 'pet', 'pattern', 'pearl', 'montserrat', 'matte', 'none'),
+  stl('m140-coffee-band-matcha-kraft-6-retro70-15', 'Retro 70s · Cà phê cổ điển', '', 'coffee', 'band', 'retro70', 'bvp', 'white', 'arch', true),
+  stl('m140-cosmetic-minimal-rose-forest-16', 'Rừng · Mỹ phẩm tối giản', '', 'cosmetic', 'minimal', 'forest', 'cormorant', 'white', 'arch'),
+  stl('m156-tea-pattern-pearl-forest-1', 'Rừng · Trà hoạ tiết', '', 'tea', 'pattern', 'forest', 'playfair', 'white', 'oval'),
+  stl('m156-cosmetic-pattern-berry-sunny-2', 'Vàng nắng · Mỹ phẩm hoạ tiết', '', 'cosmetic', 'pattern', 'sunny', 'playfair', 'white', 'rect'),
+  stl('m156-st-retro-cosmetic-candy-3', 'Bánh kẹo · Mỹ phẩm', 'retro', 'cosmetic', 'band', 'candy', 'bungee', 'white', 'none'),
+  stl('m156-nuts-band-tangerine-pearl-4', 'Ngọc trai tươi · Hạt cổ điển', '', 'nuts', 'band', 'pearl', 'montserrat', 'kraft', 'rect'),
+  stl('m156-st-retro-coffee-pearl-5', 'Cà phê · ngọc trai', 'retro', 'coffee', 'band', 'pearl', 'bungee', 'matte', 'none', true),
+  stl('m156-candy-minimal-rose-inkpaper-1-candy-12-tangerine-6', 'Cam · Bánh kẹo tối giản', '', 'candy', 'minimal', 'tangerine', 'bvp', 'matte', 'oval'),
+  stl('m156-candy-minimal-rose-inkpaper-1-candy-12-tileblue-7', 'Gạch bông · lam · Bánh kẹo tối giản', '', 'candy', 'minimal', 'tileblue', 'bvp', 'matte', 'oval'),
+  stl('m156-st-retro-tea-candy-11-rose-8-berry-8', 'Trà · hồng dâu', 'retro', 'tea', 'band', 'berry', 'bungee', 'matte', 'arch'),
+  stl('m156-st-retro-nuts-berry-9', 'Hạt · hồng dâu', 'retro', 'nuts', 'band', 'berry', 'bungee', 'kraft', 'rect'),
+  stl('m156-st-retro-coffee-matcha-10', 'Cà phê · matcha', 'retro', 'coffee', 'band', 'matcha', 'bungee', 'matte', 'none', true),
+  stl('m156-tea-split-pearl-navy-11', 'Navy · Trà chia khối', '', 'tea', 'split', 'navy', 'cormorant', 'matte', 'oval'),
+  stl('m156-pet-label-navy-tangerine-13-sunny-12', 'Vàng nắng · Thú cưng nhãn giữa', '', 'pet', 'label', 'sunny', 'bvp', 'white', 'oval'),
+  stl('m156-tea-minimal-navy-pearl-11-tileblue-13', 'Gạch bông · lam · Trà tối giản', '', 'tea', 'minimal', 'tileblue', 'cormorant', 'matte', 'arch'),
+  stl('m156-st-retro-nuts-kraft-1-inkpaper-14', 'Hạt · giấy dó · mực tàu', 'retro', 'nuts', 'band', 'inkpaper', 'bungee', 'kraft', 'rect'),
+  stl('m156-coffee-pattern-matcha-forest-15', 'Rừng · Cà phê hoạ tiết', '', 'coffee', 'pattern', 'forest', 'bvp', 'white', 'arch', true),
+  stl('m156-cosmetic-minimal-berry-sunny-9-retro70-16', 'Retro 70s · Mỹ phẩm tối giản', '', 'cosmetic', 'minimal', 'retro70', 'cormorant', 'white', 'arch'),
+  stl('m172-nuts-label-rose-navy-1', 'Navy · Hạt nhãn giữa', '', 'nuts', 'label', 'navy', 'montserrat', 'matte', 'oval'),
+  stl('m172-coffee-band-matcha-kraft-6-retro70-15-sunny-2', 'Vàng nắng · Cà phê cổ điển', '', 'coffee', 'band', 'sunny', 'bvp', 'white', 'arch', true),
+  stl('m172-candy-minimal-sunny-matcha-2-kraft-9-pearl-3', 'Ngọc trai · Bánh kẹo tối giản', '', 'candy', 'minimal', 'pearl', 'bvp', 'white', 'none'),
+  stl('m172-nuts-label-matcha-tileblue-15-pearl-1-kraft-4', 'Giấy kraft · Hạt nhãn giữa', '', 'nuts', 'label', 'kraft', 'montserrat', 'matte', 'oval'),
+  stl('m172-cosmetic-pattern-berry-sunny-2-pearl-5', 'Ngọc trai · Mỹ phẩm hoạ tiết', '', 'cosmetic', 'pattern', 'pearl', 'playfair', 'white', 'rect'),
+  stl('m172-tea-split-pearl-retro70-6', 'Retro 70s · Trà chia khối', '', 'tea', 'split', 'retro70', 'cormorant', 'matte', 'oval'),
+  stl('m172-st-retro-cosmetic-kraft-7', 'Giấy kraft · Mỹ phẩm', 'retro', 'cosmetic', 'band', 'kraft', 'bungee', 'white', 'none'),
+  stl('m172-coffee-label-berry-matcha-8', 'Matcha · Cà phê nhãn giữa', '', 'coffee', 'label', 'matcha', 'playfair', 'white', 'oval', true),
+  stl('m172-tea-pattern-pearl-forest-1-candy-9', 'Bánh kẹo · Trà hoạ tiết', '', 'tea', 'pattern', 'candy', 'playfair', 'white', 'oval'),
+  stl('m172-st-retro-cosmetic-candy-3-rose-10', 'Hồng nude · Mỹ phẩm', 'retro', 'cosmetic', 'band', 'rose', 'bungee', 'white', 'none'),
+  stl('m172-coffee-band-matcha-candy-11', 'Bánh kẹo · Cà phê cổ điển', '', 'coffee', 'band', 'candy', 'bvp', 'white', 'arch', true),
+  stl('m172-st-retro-pet-matcha-12', 'Matcha · Thú cưng', 'retro', 'pet', 'band', 'matcha', 'bungee', 'white', 'oval'),
+  stl('m172-cosmetic-split-navy-matcha-13', 'Matcha · Mỹ phẩm chia khối', '', 'cosmetic', 'split', 'matcha', 'bvp', 'matte', 'oval'),
+  stl('m172-st-retro-candy-berry-5-tangerine-14', 'Cam · Kẹo', 'retro', 'candy', 'band', 'tangerine', 'bungee', 'matte', 'none'),
+  stl('m172-tea-split-pearl-inkpaper-15', 'Giấy dó · mực tàu · Trà chia khối', '', 'tea', 'split', 'inkpaper', 'cormorant', 'matte', 'oval'),
+  stl('m172-st-retro-coffee-pearl-5-rose-16', 'Cà phê · hồng nude', 'retro', 'coffee', 'band', 'rose', 'bungee', 'matte', 'none', true),
 ];
 
 // ---------- nội dung ----------
@@ -602,6 +775,62 @@ function Front({ c, k }: { c: Ctx; k: number }): { node: ReactNode; ok: boolean 
   return { node: <>{nodes}</>, ok };
 }
 
+// ---------- trang trí theo phong cách (chỉ ở lề: mép hàn, dải miệng zip, đáy) ----------
+function styleDeco(c: Ctx, side: 'front' | 'back'): ReactNode[] {
+  const { g, p, spec } = c;
+  const b = PC_BLEED_MM, out: ReactNode[] = [];
+  const { x0, x1, y0, y1 } = g.safe;
+  const front = side === 'front';
+  if (spec.style === 'enso') {
+    // vòng ensō lớn mờ sau nội dung + nét lông đáy + ấn son góc
+    const r = (x1 - x0) * 0.46, cx = g.W / 2, cy = (y0 + y1) / 2, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+    const P = (a: number) => `${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`;
+    if (front) out.push(<path key="enso" d={`M${P(a0)}A${r} ${r} 0 1 1 ${P(a1)}`} fill="none" stroke={p.ink} strokeWidth={r * 0.09} strokeLinecap="round" opacity={0.08} />);
+    out.push(<path key="br1" d={`M${-b} ${g.bottomY + 2} Q${g.W * 0.5} ${g.bottomY - 1.5} ${g.W + b} ${g.bottomY + 1}`} fill="none" stroke={p.ink} strokeWidth={2.2} strokeLinecap="round" />);
+    out.push(<path key="br2" d={`M${g.W * 0.15} ${g.bottomY + 5} Q${g.W * 0.5} ${g.bottomY + 3} ${g.W * 0.85} ${g.bottomY + 5}`} fill="none" stroke={p.ink} strokeWidth={1} strokeLinecap="round" />);
+    const q = Math.min(6, y0 - g.zipY - 1.5);
+    if (front && q > 3 && !g.valve) {
+      out.push(<rect key="seal" x={x1 - q} y={g.zipY + 0.8} width={q} height={q} fill={p.accent} />);
+      out.push(<rect key="seal2" x={x1 - q * 0.78} y={g.zipY + 0.8 + q * 0.22} width={q * 0.56} height={q * 0.56} fill="none" stroke={p.bg} strokeWidth={q * 0.08} />);
+    }
+  } else if (spec.style === 'tile') {
+    // cột gạch bông chạy dọc 2 mép hàn + hàng gạch dưới đáy
+    const t = g.seal + 1, dot = '#D9A441';
+    const tileAt = (x: number, y: number, k: string) => {
+      const m = t / 2, gg = t * 0.06;
+      return (<g key={k}>
+        <path fillRule="evenodd" d={`M${x + gg} ${y + gg}h${t - 2 * gg}v${t - 2 * gg}h${-t + 2 * gg}Z M${x + m} ${y + t * 0.16}L${x + t * 0.84} ${y + m}L${x + m} ${y + t * 0.84}L${x + t * 0.16} ${y + m}Z`} fill={p.accent} />
+        <circle cx={x + m} cy={y + m} r={t * 0.12} fill={dot} />
+      </g>);
+    };
+    for (let y = g.zipY + 1, i = 0; y + t <= g.bottomY; y += t, i++) { out.push(tileAt(-1, y, `l${i}`)); out.push(tileAt(g.W - t + 1, y, `r${i}`)); }
+    for (let x = -1, i = 0; x < g.W + b; x += t, i++) out.push(tileAt(x, g.bottomY, `b${i}`));
+  } else if (spec.style === 'retro') {
+    // 3 sọc ngang (miệng zip + đáy) + cầu vồng 4 vòng ở 2 góc đáy
+    const cols = [p.accent, p.bg2, '#2E8C83'];
+    const hh = Math.min(1.6, (y0 - g.zipY - 1) / 3.4);
+    cols.forEach((col, i) => out.push(<rect key={`t${i}`} x={-b} y={g.zipY + 0.6 + i * hh * 1.15} width={g.W + 2 * b} height={hh} fill={col} />));
+    cols.forEach((col, i) => out.push(<rect key={`d${i}`} x={-b} y={g.bottomY + i * 2.4} width={g.W + 2 * b} height={1.8} fill={col} />));
+    for (const sx of [0, 1]) {
+      const cx = sx ? g.W + 1 : -1;
+      [0, 1, 2].forEach((i) => { const r = g.seal + 6 - i * 3; out.push(<path key={`a${sx}${i}`} d={`M${cx - r} ${g.bottomY - 0.5}A${r} ${r} 0 0 1 ${cx + r} ${g.bottomY - 0.5}`} fill="none" stroke={cols[i]} strokeWidth={2.2} />); });
+    }
+  } else if (spec.style === 'cute') {
+    // mép vỏ sò ở đáy + tim nhỏ dọc 2 mép hàn
+    const r = 2.4, n = Math.ceil((g.W + 2 * b) / (2 * r)) + 1;
+    let d = `M${-b} ${g.H + b}V${g.bottomY}`;
+    for (let i = 0; i < n; i++) d += `a${r} ${r} 0 0 1 ${2 * r} 0`;
+    d += `V${g.H + b}Z`;
+    out.push(<path key="sc" d={d} fill={p.accent} />);
+    const heart = (x: number, y: number, s: number, col: string, k: string) => <path key={k} d={`M${x} ${y + s * 0.35} C ${x - s * 0.9} ${y - s * 0.35} ${x - s * 0.35} ${y - s * 0.95} ${x} ${y - s * 0.4} C ${x + s * 0.35} ${y - s * 0.95} ${x + s * 0.9} ${y - s * 0.35} ${x} ${y + s * 0.35} Z`} fill={col} />;
+    for (let y = g.zipY + 6, i = 0; y < g.bottomY - 6; y += 9, i++) {
+      out.push(heart(g.seal / 2 + 0.5, y, 3, i % 2 ? p.bg2 : p.accent, `hl${i}`));
+      out.push(heart(g.W - g.seal / 2 - 0.5, y + 4.5, 3, i % 2 ? p.accent : p.bg2, `hr${i}`));
+    }
+  }
+  return out;
+}
+
 // ---------- MẶT SAU ----------
 function Back({ c, k }: { c: Ctx; k: number }): { node: ReactNode; ok: boolean } {
   const { g, p, disp, data } = c;
@@ -674,6 +903,7 @@ function Surface({ c, side }: { c: Ctx; side: 'front' | 'back' }) {
   const b = PC_BLEED_MM;
   if (c.clear) return null;
   const out: ReactNode[] = [<rect key="bg" x={-b} y={-b} width={g.W + b * 2} height={g.H + b * 2} fill={p.bg} />];
+  if (spec.style) { out.push(...styleDeco(c, side)); return <g>{out}</g>; }
   if (spec.layout === 'pattern' || (spec.layout === 'label' && spec.material !== 'kraft')) {
     // hoạ tiết rải đều (icon ngành), mờ
     const step = g.W / 5.5;

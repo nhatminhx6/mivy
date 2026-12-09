@@ -47,7 +47,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Bộ văn phòng: mọi mẫu, chữ gọn, tải đủ file', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(920_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

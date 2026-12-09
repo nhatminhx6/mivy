@@ -62,6 +62,16 @@ export const NP_PALETTES: NPPalette[] = [
   { id: 'purple', name: 'Tím', ink: '#5B2C83', accent: '#B07CE8', soft: '#F1E8F8' },
   { id: 'black', name: 'Đen vàng', ink: '#1C1C1C', accent: '#C8A24A', soft: '#F1EEE6' },
   { id: 'teal', name: 'Xanh ngọc', ink: '#0F6E6E', accent: '#2BB3A3', soft: '#E0F2F0' },
+  { id: 'coffee', name: 'Nâu cà phê', ink: '#5A3420', accent: '#C98A4B', soft: '#F4E9DD' },
+  { id: 'rose', name: 'Hồng đất', ink: '#A23B5E', accent: '#E58FA9', soft: '#FBE7EE' },
+  { id: 'inkred', name: 'Mực tàu · Son', ink: '#1E1A17', accent: '#A8262B', soft: '#F3EBDA' },
+  { id: 'tile', name: 'Gạch bông lam', ink: '#1F4E79', accent: '#D9A441', soft: '#E6EDF5' },
+  { id: 'retro', name: 'Retro cam', ink: '#E8603C', accent: '#2E8C83', soft: '#FBE6D8' },
+  { id: 'candy', name: 'Kẹo hồng', ink: '#E2557A', accent: '#FFB84C', soft: '#FFE6EE' },
+  { id: 'mustard', name: 'Vàng mù tạt', ink: '#7A5A0E', accent: '#D9A21B', soft: '#FBF1D6' },
+  { id: 'lavender', name: 'Tím lavender', ink: '#4A3A8C', accent: '#8E6FE0', soft: '#EFEAFB' },
+  { id: 'olive', name: 'Xanh ô liu', ink: '#3F4A26', accent: '#7D8F3A', soft: '#EEF1E2' },
+  { id: 'coral', name: 'San hô', ink: '#8C3524', accent: '#E0684E', soft: '#FCEAE4' },
 ];
 export const npPalette = (id: string) => NP_PALETTES.find((p) => p.id === id) || NP_PALETTES[0];
 
@@ -72,6 +82,9 @@ export const NP_FONTS: NPFont[] = [
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
 ];
 export const npFont = (id: string) => NP_FONTS.find((f) => f.id === id) || NP_FONTS[0];
 const BODY = 'Be Vietnam Pro';
@@ -79,7 +92,7 @@ const BW = 600;
 const HAND = 'Dancing Script';
 const q = (f: string) => `'${f}'`; // luôn bọc tên font trong nháy (tên có số/khoảng trắng)
 
-export const NP_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&display=swap');`;
+export const NP_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useNPFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -106,7 +119,7 @@ export function useNPFonts(): boolean {
 }
 
 // ---------- bố cục, kẻ dòng, mẫu ----------
-export type NPLayout = 'band' | 'corner' | 'todo' | 'minimal' | 'pattern' | 'bold';
+export type NPLayout = 'band' | 'corner' | 'todo' | 'minimal' | 'pattern' | 'bold' | 'brush' | 'tile' | 'retro' | 'cute';
 export const NP_LAYOUTS: { id: NPLayout; name: string }[] = [
   { id: 'band', name: 'Dải màu đầu' },
   { id: 'corner', name: 'Logo góc' },
@@ -114,6 +127,17 @@ export const NP_LAYOUTS: { id: NPLayout; name: string }[] = [
   { id: 'minimal', name: 'Tối giản' },
   { id: 'pattern', name: 'Viền chấm' },
   { id: 'bold', name: 'Logo chìm' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const NP_STYLES: { id: string; name: string; layouts: NPLayout[] }[] = [
+  { id: 'classic', name: 'Văn phòng', layouts: ['band', 'corner', 'todo', 'minimal', 'pattern', 'bold'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export type NPRuling = 'lines' | 'dots' | 'check' | 'grid' | 'blank';
 export const NP_RULINGS: { id: NPRuling; name: string }[] = [
@@ -135,6 +159,8 @@ const SAMPLES: Record<string, NPData> = {
   shop: { brand: 'THU HÀ STORE', slogan: 'Cảm ơn bạn đã ủng hộ!', website: 'thuhastore.vn', hotline: '0938 456 789', header: 'To-do', event: '' },
   spa: { brand: 'THU HÀ SPA', slogan: 'Thư giãn mỗi ngày', website: 'thuhaspa.vn', hotline: '0912 345 678', header: 'Lịch hẹn', event: '' },
   tech: { brand: 'QUỐC BẢO TECH', slogan: 'Công nghệ cho mọi nhà', website: 'quocbaotech.vn', hotline: '1900 1234', header: 'To-do', event: '' },
+  cafe: { brand: 'CÀ PHÊ BẢO AN', slogan: 'Một tách – Một ngày vui', website: 'cafebaoan.vn', hotline: '0933 888 999', header: 'Ghi chú', event: '' },
+  clinic: { brand: 'NHA KHOA GIA KHÁNH', slogan: 'Nụ cười khoẻ mỗi ngày', website: 'nhakhoagiakhanh.vn', hotline: '028 3777 8888', header: 'Lịch hẹn', event: '' },
 };
 
 export interface NPTemplate { id: string; name: string; sample: string; spec: Pick<NPSpec, 'layout' | 'palette' | 'font' | 'paper' | 'ruling'> }
@@ -163,6 +189,154 @@ export const NP_TEMPLATES: NPTemplate[] = [
   { id: 'spa-band', name: 'Spa · Dải xanh ngọc', sample: 'spa', spec: { layout: 'band', palette: 'teal', font: 'playfair', paper: 'white', ruling: 'lines' } },
   { id: 'tech-bold', name: 'Công nghệ · Logo chìm cam', sample: 'tech', spec: { layout: 'bold', palette: 'orange', font: 'montserrat', paper: 'white', ruling: 'grid' } },
   { id: 'shop-pattern', name: 'Shop · Viền chấm cam', sample: 'shop', spec: { layout: 'pattern', palette: 'orange', font: 'montserrat', paper: 'pink', ruling: 'lines' } },
+  { id: 'cafe-band', name: 'Cà phê · Dải nâu', sample: 'cafe', spec: { layout: 'band', palette: 'coffee', font: 'playfair', paper: 'orange', ruling: 'lines' } },
+  { id: 'cafe-pattern', name: 'Cà phê · Viền chấm nâu', sample: 'cafe', spec: { layout: 'pattern', palette: 'coffee', font: 'oswald', paper: 'white', ruling: 'dots' } },
+  { id: 'cafe-minimal', name: 'Cà phê · Tối giản', sample: 'cafe', spec: { layout: 'minimal', palette: 'coffee', font: 'montserrat', paper: 'yellow', ruling: 'blank' } },
+  { id: 'clinic-corner', name: 'Nha khoa · Logo góc xanh ngọc', sample: 'clinic', spec: { layout: 'corner', palette: 'teal', font: 'bvp', paper: 'white', ruling: 'lines' } },
+  { id: 'clinic-todo', name: 'Nha khoa · Lịch hẹn', sample: 'clinic', spec: { layout: 'todo', palette: 'teal', font: 'montserrat', paper: 'mint', ruling: 'check' } },
+  { id: 'clinic-band', name: 'Phòng khám · Dải navy', sample: 'clinic', spec: { layout: 'band', palette: 'navy', font: 'bvp', paper: 'blue', ruling: 'grid' } },
+  { id: 'spa-rose-corner', name: 'Spa · Logo góc hồng đất', sample: 'spa', spec: { layout: 'corner', palette: 'rose', font: 'playfair', paper: 'pink', ruling: 'dots' } },
+  { id: 'shop-rose-band', name: 'Shop · Dải hồng đất', sample: 'shop', spec: { layout: 'band', palette: 'rose', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'shop-rose-todo', name: 'Shop · To-do hồng', sample: 'shop', spec: { layout: 'todo', palette: 'rose', font: 'bvp', paper: 'pink', ruling: 'check' } },
+  { id: 'tech-minimal', name: 'Công nghệ · Tối giản xanh ngọc', sample: 'tech', spec: { layout: 'minimal', palette: 'teal', font: 'oswald', paper: 'white', ruling: 'grid' } },
+  { id: 'land-pattern', name: 'Bất động sản · Viền chấm đen vàng', sample: 'land', spec: { layout: 'pattern', palette: 'black', font: 'playfair', paper: 'yellow', ruling: 'blank' } },
+  { id: 'bank-todo', name: 'Ngân hàng · To-do đỏ đô', sample: 'bank', spec: { layout: 'todo', palette: 'bank', font: 'montserrat', paper: 'white', ruling: 'check' } },
+  { id: 'cafe-brush', name: 'Thư pháp · Mực tàu', sample: 'cafe', spec: { layout: 'brush', palette: 'inkred', font: 'brush', paper: 'white', ruling: 'lines' } },
+  { id: 'spa-brush', name: 'Thư pháp · Giấy vàng', sample: 'spa', spec: { layout: 'brush', palette: 'inkred', font: 'brush', paper: 'yellow', ruling: 'blank' } },
+  { id: 'cafe-tile', name: 'Gạch bông · Xanh lam', sample: 'cafe', spec: { layout: 'tile', palette: 'tile', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'land-tile', name: 'Gạch bông · Đỏ đô', sample: 'land', spec: { layout: 'tile', palette: 'bank', font: 'playfair', paper: 'orange', ruling: 'dots' } },
+  { id: 'shop-retro', name: 'Retro 70s · Cam', sample: 'shop', spec: { layout: 'retro', palette: 'retro', font: 'bungee', paper: 'white', ruling: 'lines' } },
+  { id: 'tech-retro', name: 'Retro 70s · Xanh ngọc', sample: 'tech', spec: { layout: 'retro', palette: 'teal', font: 'bungee', paper: 'yellow', ruling: 'grid' } },
+  { id: 'shop-cute', name: 'Dễ thương · Mèo hồng', sample: 'shop', spec: { layout: 'cute', palette: 'candy', font: 'baloo', paper: 'pink', ruling: 'check' } },
+  { id: 'school-cute', name: 'Dễ thương · Mèo mint', sample: 'school', spec: { layout: 'cute', palette: 'teal', font: 'baloo', paper: 'mint', ruling: 'lines' } },
+  { id: 'm60-milktea-cute', name: 'Trà sữa · Dễ thương vàng', sample: 'shop', spec: { layout: 'cute', palette: 'mustard', font: 'baloo', paper: 'yellow', ruling: 'check' } },
+  { id: 'm60-bakery-band', name: 'Tiệm bánh · Dải mù tạt', sample: 'cafe', spec: { layout: 'band', palette: 'mustard', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm60-honey-minimal', name: 'Mật ong · Tối giản', sample: 'shop', spec: { layout: 'minimal', palette: 'mustard', font: 'montserrat', paper: 'yellow', ruling: 'blank' } },
+  { id: 'm60-nail-corner', name: 'Tiệm nail · Lavender góc', sample: 'spa', spec: { layout: 'corner', palette: 'lavender', font: 'playfair', paper: 'white', ruling: 'dots' } },
+  { id: 'm60-candle-pattern', name: 'Nến thơm · Viền chấm tím', sample: 'shop', spec: { layout: 'pattern', palette: 'lavender', font: 'bvp', paper: 'pink', ruling: 'blank' } },
+  { id: 'm60-flower-cute', name: 'Tiệm hoa · Mèo tím', sample: 'shop', spec: { layout: 'cute', palette: 'lavender', font: 'baloo', paper: 'white', ruling: 'lines' } },
+  { id: 'm60-farm-band', name: 'Nông sản · Dải ô liu', sample: 'shop', spec: { layout: 'band', palette: 'olive', font: 'bvp', paper: 'mint', ruling: 'lines' } },
+  { id: 'm60-tea-brush', name: 'Trà quán · Thư pháp ô liu', sample: 'cafe', spec: { layout: 'brush', palette: 'olive', font: 'brush', paper: 'white', ruling: 'blank' } },
+  { id: 'm60-organic-todo', name: 'Organic · To-do ô liu', sample: 'shop', spec: { layout: 'todo', palette: 'olive', font: 'montserrat', paper: 'white', ruling: 'check' } },
+  { id: 'm60-seafood-corner', name: 'Hải sản · Logo góc san hô', sample: 'shop', spec: { layout: 'corner', palette: 'coral', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm60-cosme-minimal', name: 'Mỹ phẩm · Tối giản san hô', sample: 'spa', spec: { layout: 'minimal', palette: 'coral', font: 'playfair', paper: 'pink', ruling: 'blank' } },
+  { id: 'm60-fruit-retro', name: 'Trái cây · Retro san hô', sample: 'shop', spec: { layout: 'retro', palette: 'coral', font: 'bungee', paper: 'orange', ruling: 'lines' } },
+  { id: 'm60-pharma-band', name: 'Nhà thuốc · Dải xanh lá', sample: 'clinic', spec: { layout: 'band', palette: 'green', font: 'bvp', paper: 'white', ruling: 'check' } },
+  { id: 'm60-fashion-bold', name: 'Thời trang · Đen đậm', sample: 'shop', spec: { layout: 'bold', palette: 'black', font: 'oswald', paper: 'white', ruling: 'blank' } },
+  { id: 'm60-print-tile', name: 'Xưởng in · Gạch bông tím', sample: 'tech', spec: { layout: 'tile', palette: 'purple', font: 'playfair', paper: 'white', ruling: 'grid' } },
+  { id: 'm60-cafe-retro', name: 'Cà phê · Retro nâu', sample: 'cafe', spec: { layout: 'retro', palette: 'coffee', font: 'bungee', paper: 'yellow', ruling: 'dots' } },
+  { id: 'm76-tile-inkred-1', name: 'Xưởng in · Mực tàu · Son', sample: 'tech', spec: { layout: 'tile', palette: 'inkred', font: 'playfair', paper: 'white', ruling: 'grid' } },
+  { id: 'm76-corner-candy-2', name: 'Ngân hàng · Kẹo hồng', sample: 'bank', spec: { layout: 'corner', palette: 'candy', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm76-bold-retro-3', name: 'Thời trang · Retro', sample: 'shop', spec: { layout: 'bold', palette: 'retro', font: 'oswald', paper: 'white', ruling: 'blank' } },
+  { id: 'm76-cute-retro-4', name: 'Dễ thương · Retro', sample: 'shop', spec: { layout: 'cute', palette: 'retro', font: 'baloo', paper: 'pink', ruling: 'check' } },
+  { id: 'm76-retro-coffee-5', name: 'Retro 70s · Nâu cà phê', sample: 'shop', spec: { layout: 'retro', palette: 'coffee', font: 'bungee', paper: 'white', ruling: 'lines' } },
+  { id: 'm76-band-purple-6', name: 'Tiệm bánh · Tím', sample: 'cafe', spec: { layout: 'band', palette: 'purple', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm76-todo-lavender-7', name: 'To-do · Tím lavender', sample: 'shop', spec: { layout: 'todo', palette: 'lavender', font: 'montserrat', paper: 'orange', ruling: 'check' } },
+  { id: 'm76-pattern-coral-8', name: 'Trường học · San hô', sample: 'school', spec: { layout: 'pattern', palette: 'coral', font: 'bvp', paper: 'mint', ruling: 'grid' } },
+  { id: 'm76-brush-retro-9', name: 'Thư pháp · Retro', sample: 'spa', spec: { layout: 'brush', palette: 'retro', font: 'brush', paper: 'yellow', ruling: 'blank' } },
+  { id: 'm76-minimal-coffee-10', name: 'Hội nghị · Nâu cà phê', sample: 'event', spec: { layout: 'minimal', palette: 'coffee', font: 'oswald', paper: 'white', ruling: 'dots' } },
+  { id: 'm76-tile-navy-11', name: 'Xưởng in · Navy', sample: 'tech', spec: { layout: 'tile', palette: 'navy', font: 'playfair', paper: 'white', ruling: 'grid' } },
+  { id: 'm76-corner-coffee-12', name: 'Văn phòng · Nâu cà phê', sample: 'office', spec: { layout: 'corner', palette: 'coffee', font: 'bvp', paper: 'white', ruling: 'grid' } },
+  { id: 'm76-bold-orange-13', name: 'Logo chìm · Cam', sample: 'bank', spec: { layout: 'bold', palette: 'orange', font: 'bvp', paper: 'white', ruling: 'grid' } },
+  { id: 'm76-cute-inkred-14', name: 'Dễ thương · Mực tàu · Son', sample: 'shop', spec: { layout: 'cute', palette: 'inkred', font: 'baloo', paper: 'pink', ruling: 'check' } },
+  { id: 'm76-retro-retro-15', name: 'Cà phê · Retro', sample: 'cafe', spec: { layout: 'retro', palette: 'retro', font: 'bungee', paper: 'yellow', ruling: 'dots' } },
+  { id: 'm76-band-rose-16', name: 'Spa · Hồng đất', sample: 'spa', spec: { layout: 'band', palette: 'rose', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm108-brush-tile-1', name: 'Thư pháp · Gạch bông', sample: 'spa', spec: { layout: 'brush', palette: 'tile', font: 'brush', paper: 'yellow', ruling: 'blank' } },
+  { id: 'm108-band-navy-2', name: 'Spa · Navy', sample: 'spa', spec: { layout: 'band', palette: 'navy', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm108-pattern-rose-3', name: 'Trường học · Hồng đất', sample: 'school', spec: { layout: 'pattern', palette: 'rose', font: 'bvp', paper: 'mint', ruling: 'grid' } },
+  { id: 'm108-bold-green-4', name: 'Thời trang · Xanh lá', sample: 'shop', spec: { layout: 'bold', palette: 'green', font: 'oswald', paper: 'white', ruling: 'blank' } },
+  { id: 'm108-cute-rose-5', name: 'Dễ thương · Hồng đất', sample: 'shop', spec: { layout: 'cute', palette: 'rose', font: 'baloo', paper: 'pink', ruling: 'check' } },
+  { id: 'm108-corner-green-6', name: 'Ngân hàng · Xanh lá', sample: 'bank', spec: { layout: 'corner', palette: 'green', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm108-todo-coral-7', name: 'Nha khoa · San hô', sample: 'clinic', spec: { layout: 'todo', palette: 'coral', font: 'montserrat', paper: 'mint', ruling: 'check' } },
+  { id: 'm108-retro-orange-8', name: 'Quán ăn retro · Cam', sample: 'shop', spec: { layout: 'retro', palette: 'orange', font: 'bungee', paper: 'white', ruling: 'lines' } },
+  { id: 'm108-tile-retro-9', name: 'Xưởng in · Retro', sample: 'tech', spec: { layout: 'tile', palette: 'retro', font: 'playfair', paper: 'white', ruling: 'grid' } },
+  { id: 'm108-minimal-teal-10', name: 'Tối giản · Xanh ngọc', sample: 'office', spec: { layout: 'minimal', palette: 'teal', font: 'montserrat', paper: 'blue', ruling: 'dots' } },
+  { id: 'm108-brush-coffee-11', name: 'Trà quán · Nâu cà phê', sample: 'cafe', spec: { layout: 'brush', palette: 'coffee', font: 'brush', paper: 'white', ruling: 'blank' } },
+  { id: 'm108-band-teal-12', name: 'Văn phòng · Xanh ngọc', sample: 'office', spec: { layout: 'band', palette: 'teal', font: 'bvp', paper: 'yellow', ruling: 'lines' } },
+  { id: 'm108-pattern-teal-13', name: 'Spa · Xanh ngọc', sample: 'spa', spec: { layout: 'pattern', palette: 'teal', font: 'playfair', paper: 'pink', ruling: 'lines' } },
+  { id: 'm108-bold-coffee-14', name: 'Thời trang · Nâu cà phê', sample: 'shop', spec: { layout: 'bold', palette: 'coffee', font: 'oswald', paper: 'white', ruling: 'blank' } },
+  { id: 'm108-cute-navy-15', name: 'Dễ thương · Navy', sample: 'shop', spec: { layout: 'cute', palette: 'navy', font: 'baloo', paper: 'pink', ruling: 'check' } },
+  { id: 'm108-corner-lavender-16', name: 'Văn phòng · Tím lavender', sample: 'office', spec: { layout: 'corner', palette: 'lavender', font: 'bvp', paper: 'white', ruling: 'grid' } },
+  { id: 'm92-pattern-mustard-1', name: 'Spa · Vàng mù tạt', sample: 'spa', spec: { layout: 'pattern', palette: 'mustard', font: 'playfair', paper: 'pink', ruling: 'lines' } },
+  { id: 'm92-tile-green-2', name: 'Gạch bông · Xanh lá', sample: 'cafe', spec: { layout: 'tile', palette: 'green', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm92-minimal-tile-3', name: 'Tối giản · Gạch bông', sample: 'office', spec: { layout: 'minimal', palette: 'tile', font: 'montserrat', paper: 'blue', ruling: 'dots' } },
+  { id: 'm92-brush-rose-4', name: 'Thư pháp · Hồng đất', sample: 'spa', spec: { layout: 'brush', palette: 'rose', font: 'brush', paper: 'white', ruling: 'blank' } },
+  { id: 'm92-bold-navy-5', name: 'Thời trang · Navy', sample: 'shop', spec: { layout: 'bold', palette: 'navy', font: 'oswald', paper: 'white', ruling: 'blank' } },
+  { id: 'm92-retro-candy-6', name: 'Retro 70s · Kẹo hồng', sample: 'shop', spec: { layout: 'retro', palette: 'candy', font: 'bungee', paper: 'white', ruling: 'lines' } },
+  { id: 'm92-todo-coffee-7', name: 'Nha khoa · Nâu cà phê', sample: 'clinic', spec: { layout: 'todo', palette: 'coffee', font: 'montserrat', paper: 'mint', ruling: 'check' } },
+  { id: 'm92-band-orange-8', name: 'Tiệm bánh · Cam', sample: 'cafe', spec: { layout: 'band', palette: 'orange', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm92-cute-bank-9', name: 'Dễ thương · Đỏ đô', sample: 'shop', spec: { layout: 'cute', palette: 'bank', font: 'baloo', paper: 'pink', ruling: 'check' } },
+  { id: 'm92-corner-navy-10', name: 'Ngân hàng · Navy', sample: 'bank', spec: { layout: 'corner', palette: 'navy', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm92-pattern-retro-11', name: 'Trường học · Retro', sample: 'school', spec: { layout: 'pattern', palette: 'retro', font: 'bvp', paper: 'mint', ruling: 'grid' } },
+  { id: 'm92-tile-black-12', name: 'Xưởng in · Đen vàng', sample: 'tech', spec: { layout: 'tile', palette: 'black', font: 'playfair', paper: 'white', ruling: 'grid' } },
+  { id: 'm92-minimal-bank-13', name: 'Hội nghị · Đỏ đô', sample: 'event', spec: { layout: 'minimal', palette: 'bank', font: 'oswald', paper: 'white', ruling: 'dots' } },
+  { id: 'm92-brush-olive-14', name: 'Thư pháp · Xanh ô liu', sample: 'spa', spec: { layout: 'brush', palette: 'olive', font: 'brush', paper: 'yellow', ruling: 'blank' } },
+  { id: 'm92-bold-candy-15', name: 'Thời trang · Kẹo hồng', sample: 'shop', spec: { layout: 'bold', palette: 'candy', font: 'oswald', paper: 'white', ruling: 'blank' } },
+  { id: 'm92-retro-coral-16', name: 'Cà phê · San hô', sample: 'cafe', spec: { layout: 'retro', palette: 'coral', font: 'bungee', paper: 'yellow', ruling: 'dots' } },
+  { id: 'm124-clinic-corner-navy-1', name: 'Nha khoa · Logo góc navy', sample: 'clinic', spec: { layout: 'corner', palette: 'navy', font: 'bvp', paper: 'white', ruling: 'lines' } },
+  { id: 'm124-corner-candy-2-orange-2', name: 'Ngân hàng · Cam đào', sample: 'bank', spec: { layout: 'corner', palette: 'orange', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm124-clinic-corner-green-3', name: 'Nha khoa · Logo góc xanh lá', sample: 'clinic', spec: { layout: 'corner', palette: 'green', font: 'bvp', paper: 'white', ruling: 'lines' } },
+  { id: 'm124-fruit-retro-teal-4', name: 'Trái cây · Retro xanh ngọc', sample: 'shop', spec: { layout: 'retro', palette: 'teal', font: 'bungee', paper: 'orange', ruling: 'lines' } },
+  { id: 'm124-minimal-teal-10-rose-5', name: 'Tối giản · Hồng đất', sample: 'office', spec: { layout: 'minimal', palette: 'rose', font: 'montserrat', paper: 'blue', ruling: 'dots' } },
+  { id: 'm124-school-pattern-bank-6', name: 'Trường học · Đỏ đô', sample: 'school', spec: { layout: 'pattern', palette: 'bank', font: 'bvp', paper: 'mint', ruling: 'grid' } },
+  { id: 'm124-land-pattern-tile-7', name: 'Bất động sản · Viền chấm gạch bông lam', sample: 'land', spec: { layout: 'pattern', palette: 'tile', font: 'playfair', paper: 'yellow', ruling: 'blank' } },
+  { id: 'm124-band-rose-16-retro-8', name: 'Spa · Retro cam', sample: 'spa', spec: { layout: 'band', palette: 'retro', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm124-land-bold-purple-9', name: 'Bất động sản · Tím', sample: 'land', spec: { layout: 'bold', palette: 'purple', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm124-brush-rose-4-bank-10', name: 'Thư pháp · Đỏ đô', sample: 'spa', spec: { layout: 'brush', palette: 'bank', font: 'brush', paper: 'yellow', ruling: 'blank' } },
+  { id: 'm124-office-todo-black-11', name: 'Văn phòng · To-do đen vàng', sample: 'office', spec: { layout: 'todo', palette: 'black', font: 'montserrat', paper: 'yellow', ruling: 'check' } },
+  { id: 'm124-tech-todo-olive-12', name: 'To-do · Xanh ô liu', sample: 'tech', spec: { layout: 'todo', palette: 'olive', font: 'oswald', paper: 'mint', ruling: 'check' } },
+  { id: 'm124-todo-coffee-7-tile-13', name: 'Nha khoa · Gạch bông lam', sample: 'clinic', spec: { layout: 'todo', palette: 'tile', font: 'montserrat', paper: 'mint', ruling: 'check' } },
+  { id: 'm124-shop-rose-band-inkred-14', name: 'Shop · Dải mực tàu · Son', sample: 'shop', spec: { layout: 'band', palette: 'inkred', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm124-land-bold-teal-15', name: 'Bất động sản · Xanh ngọc', sample: 'land', spec: { layout: 'bold', palette: 'teal', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm124-bank-todo-candy-16', name: 'Ngân hàng · To-do kẹo hồng', sample: 'bank', spec: { layout: 'todo', palette: 'candy', font: 'montserrat', paper: 'white', ruling: 'check' } },
+  { id: 'm140-bank-todo-candy-16-retro-1', name: 'Ngân hàng · To-do retro cam', sample: 'bank', spec: { layout: 'todo', palette: 'retro', font: 'montserrat', paper: 'white', ruling: 'check' } },
+  { id: 'm140-office-todo-black-11-orange-2', name: 'Văn phòng · To-do cam đào', sample: 'office', spec: { layout: 'todo', palette: 'orange', font: 'montserrat', paper: 'yellow', ruling: 'check' } },
+  { id: 'm140-tech-todo-rose-3', name: 'To-do · Hồng đất', sample: 'tech', spec: { layout: 'todo', palette: 'rose', font: 'oswald', paper: 'mint', ruling: 'check' } },
+  { id: 'm140-shop-rose-band-inkred-14-teal-4', name: 'Shop · Dải xanh ngọc', sample: 'shop', spec: { layout: 'band', palette: 'teal', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm140-office-minimal-bank-5', name: 'Tối giản · Đỏ đô', sample: 'office', spec: { layout: 'minimal', palette: 'bank', font: 'montserrat', paper: 'blue', ruling: 'dots' } },
+  { id: 'm140-corner-navy-10-purple-6', name: 'Ngân hàng · Tím', sample: 'bank', spec: { layout: 'corner', palette: 'purple', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm140-todo-coffee-7-tile-13-bank-7', name: 'Nha khoa · Đỏ đô', sample: 'clinic', spec: { layout: 'todo', palette: 'bank', font: 'montserrat', paper: 'mint', ruling: 'check' } },
+  { id: 'm140-brush-olive-14-teal-8', name: 'Thư pháp · Xanh ngọc', sample: 'spa', spec: { layout: 'brush', palette: 'teal', font: 'brush', paper: 'yellow', ruling: 'blank' } },
+  { id: 'm140-spa-band-olive-9', name: 'Spa · Dải xanh ô liu', sample: 'spa', spec: { layout: 'band', palette: 'olive', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm140-tech-todo-olive-12-coral-10', name: 'To-do · San hô', sample: 'tech', spec: { layout: 'todo', palette: 'coral', font: 'oswald', paper: 'mint', ruling: 'check' } },
+  { id: 'm140-land-bold-teal-15-retro-11', name: 'Bất động sản · Retro cam', sample: 'land', spec: { layout: 'bold', palette: 'retro', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm140-office-corner-tile-12', name: 'Văn phòng · Logo góc gạch bông lam', sample: 'office', spec: { layout: 'corner', palette: 'tile', font: 'bvp', paper: 'white', ruling: 'grid' } },
+  { id: 'm140-seafood-corner-green-13', name: 'Hải sản · Logo góc xanh lá', sample: 'shop', spec: { layout: 'corner', palette: 'green', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm140-event-band-orange-14', name: 'Hội nghị · Cam đào', sample: 'event', spec: { layout: 'band', palette: 'orange', font: 'oswald', paper: 'white', ruling: 'dots' } },
+  { id: 'm140-land-band-orange-15', name: 'Bất động sản · Dải cam đào', sample: 'land', spec: { layout: 'band', palette: 'orange', font: 'playfair', paper: 'white', ruling: 'dots' } },
+  { id: 'm140-pattern-mustard-1-candy-16', name: 'Spa · Kẹo hồng', sample: 'spa', spec: { layout: 'pattern', palette: 'candy', font: 'playfair', paper: 'pink', ruling: 'lines' } },
+  { id: 'm156-fruit-retro-navy-1', name: 'Trái cây · Retro navy', sample: 'shop', spec: { layout: 'retro', palette: 'navy', font: 'bungee', paper: 'orange', ruling: 'lines' } },
+  { id: 'm156-land-bold-teal-15-orange-2', name: 'Bất động sản · Cam đào', sample: 'land', spec: { layout: 'bold', palette: 'orange', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm156-corner-green-6-inkred-3', name: 'Ngân hàng · Mực tàu · Son', sample: 'bank', spec: { layout: 'corner', palette: 'inkred', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm156-land-bold-teal-15-navy-4', name: 'Bất động sản · Navy', sample: 'land', spec: { layout: 'bold', palette: 'navy', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm156-brush-rose-4-bank-10-candy-5', name: 'Thư pháp · Kẹo hồng', sample: 'spa', spec: { layout: 'brush', palette: 'candy', font: 'brush', paper: 'white', ruling: 'blank' } },
+  { id: 'm156-land-pattern-tile-7-lavender-6', name: 'Bất động sản · Viền chấm tím lavender', sample: 'land', spec: { layout: 'pattern', palette: 'lavender', font: 'playfair', paper: 'yellow', ruling: 'blank' } },
+  { id: 'm156-clinic-corner-navy-1-purple-7', name: 'Nha khoa · Logo góc tím', sample: 'clinic', spec: { layout: 'corner', palette: 'purple', font: 'bvp', paper: 'white', ruling: 'lines' } },
+  { id: 'm156-band-purple-6-teal-8', name: 'Tiệm bánh · Xanh ngọc', sample: 'cafe', spec: { layout: 'band', palette: 'teal', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm156-office-corner-bank-9', name: 'Văn phòng · Logo góc đỏ đô', sample: 'office', spec: { layout: 'corner', palette: 'bank', font: 'bvp', paper: 'white', ruling: 'grid' } },
+  { id: 'm156-clinic-corner-black-10', name: 'Nha khoa · Logo góc đen vàng', sample: 'clinic', spec: { layout: 'corner', palette: 'black', font: 'bvp', paper: 'white', ruling: 'lines' } },
+  { id: 'm156-school-todo-olive-11', name: 'Trường học · To-do xanh ô liu', sample: 'school', spec: { layout: 'todo', palette: 'olive', font: 'bvp', paper: 'mint', ruling: 'check' } },
+  { id: 'm156-tech-todo-olive-12-coral-10-black-12', name: 'To-do · Đen vàng', sample: 'tech', spec: { layout: 'todo', palette: 'black', font: 'oswald', paper: 'mint', ruling: 'check' } },
+  { id: 'm156-tile-navy-11-lavender-13', name: 'Xưởng in · Tím lavender', sample: 'tech', spec: { layout: 'tile', palette: 'lavender', font: 'playfair', paper: 'white', ruling: 'grid' } },
+  { id: 'm156-seafood-corner-bank-14', name: 'Hải sản · Logo góc đỏ đô', sample: 'shop', spec: { layout: 'corner', palette: 'bank', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm156-bank-todo-candy-16-retro-1-orange-15', name: 'Ngân hàng · To-do cam đào', sample: 'bank', spec: { layout: 'todo', palette: 'orange', font: 'montserrat', paper: 'white', ruling: 'check' } },
+  { id: 'm156-corner-coffee-12-candy-16', name: 'Văn phòng · Kẹo hồng', sample: 'office', spec: { layout: 'corner', palette: 'candy', font: 'bvp', paper: 'white', ruling: 'grid' } },
+  { id: 'm172-tech-todo-olive-12-coral-10-black-12-retro-1', name: 'To-do · Retro cam', sample: 'tech', spec: { layout: 'todo', palette: 'retro', font: 'oswald', paper: 'mint', ruling: 'check' } },
+  { id: 'm172-tile-black-12-mustard-2', name: 'Xưởng in · Vàng mù tạt', sample: 'tech', spec: { layout: 'tile', palette: 'mustard', font: 'playfair', paper: 'white', ruling: 'grid' } },
+  { id: 'm172-bank-band-candy-3', name: 'Ngân hàng · Dải kẹo hồng', sample: 'bank', spec: { layout: 'band', palette: 'candy', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm172-brush-coffee-11-orange-4', name: 'Trà quán · Cam đào', sample: 'cafe', spec: { layout: 'brush', palette: 'orange', font: 'brush', paper: 'white', ruling: 'blank' } },
+  { id: 'm172-brush-olive-14-coral-5', name: 'Thư pháp · San hô', sample: 'spa', spec: { layout: 'brush', palette: 'coral', font: 'brush', paper: 'yellow', ruling: 'blank' } },
+  { id: 'm172-spa-band-olive-9-tile-6', name: 'Spa · Dải gạch bông lam', sample: 'spa', spec: { layout: 'band', palette: 'tile', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm172-bank-band-mustard-7', name: 'Ngân hàng · Dải vàng mù tạt', sample: 'bank', spec: { layout: 'band', palette: 'mustard', font: 'playfair', paper: 'white', ruling: 'lines' } },
+  { id: 'm172-tech-todo-olive-12-candy-8', name: 'To-do · Kẹo hồng', sample: 'tech', spec: { layout: 'todo', palette: 'candy', font: 'oswald', paper: 'mint', ruling: 'check' } },
+  { id: 'm172-bank-todo-candy-16-retro-1-rose-9', name: 'Ngân hàng · To-do hồng đất', sample: 'bank', spec: { layout: 'todo', palette: 'rose', font: 'montserrat', paper: 'white', ruling: 'check' } },
+  { id: 'm172-office-todo-black-11-purple-10', name: 'Văn phòng · To-do tím', sample: 'office', spec: { layout: 'todo', palette: 'purple', font: 'montserrat', paper: 'yellow', ruling: 'check' } },
+  { id: 'm172-event-band-tile-11', name: 'Hội nghị · Gạch bông lam', sample: 'event', spec: { layout: 'band', palette: 'tile', font: 'oswald', paper: 'white', ruling: 'dots' } },
+  { id: 'm172-corner-candy-2-orange-2-coffee-12', name: 'Ngân hàng · Nâu cà phê', sample: 'bank', spec: { layout: 'corner', palette: 'coffee', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm172-todo-coffee-7-tile-13-bank-7-retro-13', name: 'Nha khoa · Retro cam', sample: 'clinic', spec: { layout: 'todo', palette: 'retro', font: 'montserrat', paper: 'mint', ruling: 'check' } },
+  { id: 'm172-seafood-corner-green-13-tile-14', name: 'Hải sản · Logo góc gạch bông lam', sample: 'shop', spec: { layout: 'corner', palette: 'tile', font: 'montserrat', paper: 'white', ruling: 'lines' } },
+  { id: 'm172-spa-rose-corner-orange-15', name: 'Spa · Logo góc cam đào', sample: 'spa', spec: { layout: 'corner', palette: 'orange', font: 'playfair', paper: 'pink', ruling: 'dots' } },
+  { id: 'm172-spa-band-purple-16', name: 'Spa · Dải tím', sample: 'spa', spec: { layout: 'band', palette: 'purple', font: 'playfair', paper: 'white', ruling: 'lines' } },
 ];
 export const npSample = (id: string): NPData => ({ ...(SAMPLES[id] || SAMPLES.office), logo: '' });
 export const defaultNPData = (): NPData => npSample('office');
@@ -339,12 +513,34 @@ export function NoteSheetSvg({ spec, data, wMm, hMm, shape = 'sq', paperHex = '#
 
   // ---- vùng đầu (header) ----
   let top = S.y; // con trỏ y
-  const headH = Math.min(S.h * (L === 'todo' ? 0.3 : 0.26), 22 * U * k);
+  const STY = L === 'brush' || L === 'tile' || L === 'retro' || L === 'cute';
+  const over: ReactNode[] = []; // hoạ tiết vẽ đè lên kẻ dòng
+  const stripY = S.y + 3.2 * U * Math.min(1.3, k); // đáy dải trang trí trên (tile/retro)
+  if (L === 'tile') {
+    const c = stripY + b, n = Math.ceil((W + 2 * b) / c) + 1;
+    const ph = paperHex;
+    for (let i = 0; i < n; i++) {
+      const x = -b + i * c, y = -b;
+      bg.push(<g key={`tl${i}`}><rect x={x} y={y} width={c} height={c} fill={pal.ink} />
+        {[[0, 0], [c, 0], [0, c], [c, c]].map(([dx, dy], j) => <circle key={j} cx={x + dx} cy={y + dy} r={c * 0.3} fill={ph} />)}
+        <path d={`M ${x + c / 2} ${y + c * 0.2} L ${x + c * 0.8} ${y + c / 2} L ${x + c / 2} ${y + c * 0.8} L ${x + c * 0.2} ${y + c / 2} Z`} fill={pal.accent} /></g>);
+    }
+    bg.push(<rect key="tl-l" x={-b} y={stripY + 0.5 * U} width={W + 2 * b} height={0.35 * U} fill={pal.ink} />);
+    top = stripY + 1.6 * U * k;
+  } else if (L === 'retro') {
+    const sh = (stripY + b) / 3;
+    [pal.ink, '#F2B33D', pal.accent].forEach((cl, i) => bg.push(<rect key={`rs${i}`} x={-b} y={-b + i * sh} width={W + 2 * b} height={sh * 0.8} fill={cl} />));
+    top = stripY + 1.6 * U * k;
+  } else if (L === 'cute') {
+    const n = Math.max(8, Math.round(W / (6 * U)));
+    for (let i = 0; i <= n; i++) bg.push(<circle key={`cd${i}`} cx={(i + (i % 2 ? 0.5 : 0)) * W / n} cy={i % 2 ? S.y * 0.45 : S.y * 0.2} r={0.9 * U * Math.min(1.3, k)} fill={i % 3 === 0 ? pal.accent : pal.ink} fillOpacity={0.55} />);
+  }
+  const headH = Math.min((S.y + S.h - top) * (L === 'todo' ? 0.3 : 0.26), 22 * U * k);
   const brandSize0 = Math.min(5.2 * U * k, headH * 0.42);
   const footSize = Math.max(minTxt, Math.min(2.3 * U * k, S.h * 0.06));
   const footH = foot ? footSize * 1.9 : 0;
 
-  if (L === 'band' || L === 'corner' || L === 'pattern' || L === 'bold' || L === 'todo') {
+  if (L === 'band' || L === 'corner' || L === 'pattern' || L === 'bold' || L === 'todo' || STY) {
     const onBand = L === 'band';
     if (onBand) bg.push(<rect key="band" x={-b} y={-b} width={W + b * 2} height={S.y + headH + b} fill={pal.ink} />);
     if (L === 'pattern') {
@@ -359,7 +555,7 @@ export function NoteSheetSvg({ spec, data, wMm, hMm, shape = 'sq', paperHex = '#
     const fg = onBand ? '#FFFFFF' : pal.ink;
     const useBadge = L !== 'todo' && headH > 9 * U;
     const r = useBadge ? Math.min(headH * 0.36, 7.5 * U * k) : 0;
-    const tx = useBadge ? S.x + r * 2 + 2.2 * U * k : S.x;
+    const tx = useBadge ? S.x + r * 2 + (L === 'brush' ? r * 0.4 : 0) + 2.2 * U * k : S.x;
     const tw = S.x + S.w - tx;
     if (L === 'todo') {
       const lbl = headerLbl || 'To-do';
@@ -369,7 +565,20 @@ export function NoteSheetSvg({ spec, data, wMm, hMm, shape = 'sq', paperHex = '#
       if (brand) els.push(txt(S.x, top + ls * 0.95 + bs * 1.55, clip(brand, BODY, 800, bs, S.w, 0.3 * U), { size: bs, wt: 800, fill: pal.accent, ls: 0.3 * U, key: 'tb' }));
       bg.push(<line key="tl" x1={S.x} x2={S.x + S.w} y1={top + headH - 1.2 * U} y2={top + headH - 1.2 * U} stroke={pal.accent} strokeWidth={0.5 * U} />);
     } else {
-      if (useBadge) els.push(<g key="badge"><Badge cx={S.x + r} cy={top + headH * 0.48} r={r} data={data} pal={pal} font={font} invert={onBand} /></g>);
+      if (useBadge && L === 'cute' && !data.logo) {
+        const cx = S.x + r, cy = top + headH * 0.52, e = r * 0.92;
+        bg.push(<g key="cat">
+          <path d={`M ${cx - e * 0.92} ${cy - e * 0.2} L ${cx - e * 0.78} ${cy - e * 1.05} L ${cx - e * 0.28} ${cy - e * 0.72} Z M ${cx + e * 0.92} ${cy - e * 0.2} L ${cx + e * 0.78} ${cy - e * 1.05} L ${cx + e * 0.28} ${cy - e * 0.72} Z`} fill={pal.ink} />
+          <ellipse cx={cx} cy={cy} rx={e} ry={e * 0.82} fill={pal.ink} />
+          <circle cx={cx - e * 0.36} cy={cy - e * 0.08} r={e * 0.11} fill="#FFFFFF" /><circle cx={cx + e * 0.36} cy={cy - e * 0.08} r={e * 0.11} fill="#FFFFFF" />
+          <circle cx={cx - e * 0.58} cy={cy + e * 0.24} r={e * 0.13} fill={pal.accent} /><circle cx={cx + e * 0.58} cy={cy + e * 0.24} r={e * 0.13} fill={pal.accent} />
+          <path d={`M ${cx - e * 0.18} ${cy + e * 0.18} q ${e * 0.09} ${e * 0.13} ${e * 0.18} 0 q ${e * 0.09} ${e * 0.13} ${e * 0.18} 0`} stroke="#FFFFFF" strokeWidth={e * 0.07} fill="none" strokeLinecap="round" />
+        </g>);
+      } else if (useBadge) els.push(<g key="badge"><Badge cx={S.x + r} cy={top + headH * 0.48} r={r} data={data} pal={pal} font={font} invert={onBand} /></g>);
+      if (useBadge && L === 'brush') {
+        const er = r * 1.28, C = 2 * Math.PI * er;
+        bg.push(<circle key="enso" cx={S.x + r} cy={top + headH * 0.48} r={er} fill="none" stroke={pal.accent} strokeWidth={r * 0.16} strokeLinecap="round" strokeDasharray={`${C * 0.84} ${C}`} transform={`rotate(-58 ${S.x + r} ${top + headH * 0.48})`} opacity={0.9} />);
+      }
       const bl0 = brandLines(brand || ' ', font.family, font.weight, brandSize0, tw, minTxt);
       const sl = slogan ? Math.max(minTxt, Math.min(2.4 * U * k, bl0.size * 0.55)) : 0;
       // 2 dòng phải lọt chiều cao dải đầu
@@ -381,7 +590,15 @@ export function NoteSheetSvg({ spec, data, wMm, hMm, shape = 'sq', paperHex = '#
       bl.lines.forEach((ln, i) => { els.push(txt(tx, y + i * bl.size * 1.08, ln, { size: bl.size, fam: font.family, wt: font.weight, fill: fg, key: `br${i}` })); });
       y += (bl.lines.length - 1) * bl.size * 1.08;
       if (slogan) els.push(txt(tx, y + sl * 1.45, clip(slogan, BODY, BW, sl, tw), { size: sl, fill: onBand ? '#FFFFFF' : pal.accent, key: 'sl', op: onBand ? 0.9 : 1 }));
-      if (!onBand) bg.push(<line key="hl" x1={S.x} x2={S.x + S.w} y1={top + headH - 0.6 * U} y2={top + headH - 0.6 * U} stroke={pal.accent} strokeWidth={0.4 * U} />);
+      if (L === 'brush') {
+        const y0 = top + headH - 0.9 * U, x0 = S.x, x1 = S.x + S.w, t = 1.1 * U * Math.min(1.3, k);
+        bg.push(<path key="hl" d={`M ${x0} ${y0} Q ${x0 + S.w * 0.3} ${y0 - t * 0.9} ${x1 - S.w * 0.08} ${y0 - t * 0.2} L ${x1} ${y0 + t * 0.15} Q ${x0 + S.w * 0.45} ${y0 + t * 0.7} ${x0 + t} ${y0 + t * 0.55} Z`} fill={pal.ink} />);
+      } else if (L === 'retro') {
+        [pal.ink, '#F2B33D', pal.accent].forEach((cl, i) => bg.push(<line key={`hl${i}`} x1={S.x} x2={S.x + S.w} y1={top + headH - 1.6 * U + i * 0.7 * U} y2={top + headH - 1.6 * U + i * 0.7 * U} stroke={cl} strokeWidth={0.4 * U} />));
+      } else if (L === 'cute') {
+        const y0 = top + headH - 0.6 * U, n = Math.max(6, Math.round(S.w / (2.4 * U)));
+        bg.push(<path key="hl" d={Array.from({ length: n }, (_, i) => `${i ? 'L' : 'M'} ${S.x + i * S.w / (n - 1)} ${y0 + (i % 2 ? -0.5 : 0.5) * U}`).join(' ')} stroke={pal.accent} strokeWidth={0.4 * U} fill="none" strokeLinejoin="round" />);
+      } else if (!onBand) bg.push(<line key="hl" x1={S.x} x2={S.x + S.w} y1={top + headH - 0.6 * U} y2={top + headH - 0.6 * U} stroke={pal.accent} strokeWidth={0.4 * U} />);
     }
     top += headH + 1.4 * U * k;
   } else {
@@ -411,6 +628,27 @@ export function NoteSheetSvg({ spec, data, wMm, hMm, shape = 'sq', paperHex = '#
   const sp = Math.max(4.6 * U, Math.min(7.5 * U, 6.4 * U * Math.min(1.25, k)));
   const rBox: Box = { x: S.x, y: top, w: S.w, h: Math.max(0, midH - 1 * U) };
   bg.push(<Ruling key="rul" box={rBox} ruling={spec.ruling} sp={sp} color={pal.ink} />);
+  if (STY && rBox.h > 12 * U) {
+    const cs = Math.min(S.w * 0.2, rBox.h * 0.32, 14 * U * k);
+    const cx = S.x + S.w - cs * 0.62, cy = rBox.y + rBox.h - cs * 0.62;
+    if (L === 'brush') {
+      const sz = cs * 0.72;
+      over.push(<g key="seal"><rect x={cx - sz / 2} y={cy - sz / 2} width={sz} height={sz} rx={sz * 0.08} fill={pal.accent} />
+        <rect x={cx - sz * 0.38} y={cy - sz * 0.38} width={sz * 0.76} height={sz * 0.76} fill="none" stroke="#FFFFFF" strokeWidth={sz * 0.05} />
+        <path d={`M ${cx - sz * 0.22} ${cy - sz * 0.12} H ${cx + sz * 0.22} M ${cx} ${cy - sz * 0.26} V ${cy + sz * 0.26} M ${cx - sz * 0.22} ${cy + sz * 0.14} H ${cx + sz * 0.22}`} stroke="#FFFFFF" strokeWidth={sz * 0.07} /></g>);
+    } else if (L === 'tile') {
+      const sz = cs * 0.5;
+      over.push(<g key="dia"><path d={`M ${cx} ${cy - sz} L ${cx + sz} ${cy} L ${cx} ${cy + sz} L ${cx - sz} ${cy} Z`} fill={pal.ink} />
+        <path d={`M ${cx} ${cy - sz * 0.55} L ${cx + sz * 0.55} ${cy} L ${cx} ${cy + sz * 0.55} L ${cx - sz * 0.55} ${cy} Z`} fill={pal.accent} />
+        <circle cx={cx} cy={cy} r={sz * 0.16} fill={pal.ink} /></g>);
+    } else if (L === 'retro') {
+      const R = cs * 0.6, by = cy + R * 0.45;
+      over.push(<g key="rb">{[pal.ink, '#F2B33D', pal.accent].map((cl, i) => <path key={i} d={`M ${cx - R + i * R * 0.24} ${by} A ${R - i * R * 0.24} ${R - i * R * 0.24} 0 0 1 ${cx + R - i * R * 0.24} ${by}`} stroke={cl} strokeWidth={R * 0.2} fill="none" />)}</g>);
+    } else if (L === 'cute') {
+      const st = (x: number, y: number, r: number, cl: string, key: string) => <path key={key} d={`M ${x} ${y - r} Q ${x} ${y} ${x + r} ${y} Q ${x} ${y} ${x} ${y + r} Q ${x} ${y} ${x - r} ${y} Q ${x} ${y} ${x} ${y - r} Z`} fill={cl} />;
+      over.push(st(cx, cy, cs * 0.34, pal.accent, 'st1'), st(cx - cs * 0.5, cy - cs * 0.32, cs * 0.18, pal.ink, 'st2'));
+    }
+  }
 
   // ---- chữ viết tay mẫu (3D) ----
   if (hand?.length && spec.ruling !== 'blank') {
@@ -452,7 +690,7 @@ export function NoteSheetSvg({ spec, data, wMm, hMm, shape = 'sq', paperHex = '#
         <mask id={`m${id}`}><path d={d} fill="#fff" stroke="#fff" strokeWidth={b * 2} /></mask>
       </defs>
       {!print && <path d={d} fill={paperHex} />}
-      <g mask={`url(#m${id})`}>{bg}</g>
+      <g mask={`url(#m${id})`}>{bg}{over}</g>
       <path data-np-shape="1" d={d} fill="none" stroke="none" />
       <g data-content="1">{els}</g>
       {print && (

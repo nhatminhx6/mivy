@@ -6,7 +6,7 @@
 import { useRef, useState, type ChangeEvent } from 'react';
 import { Box, Download, FileDown, ImagePlus, Loader2, TriangleAlert, X } from 'lucide-react';
 import {
-  CAP_COLORS, CAP_FONTS, CAP_FONT_CSS, CAP_KINDS, CAP_LAYOUTS, CAP_POS, CAP_TEMPLATES, CAP_THREADS, CapArtSvg, CapMockSvg,
+  CAP_COLORS, CAP_FONTS, CAP_FONT_CSS, CAP_KINDS, CAP_LAYOUTS, CAP_POS, CAP_TEMPLATES, CAP_STYLES, CAP_THREADS, CapArtSvg, CapMockSvg,
   CapSummarySvg, capColor, capLayout, capPositions, capThread, capThreadsUsed, capWarnings, defaultCapData, useCapFonts,
   type CapData, type CapPos, type CapSpec,
 } from '@/lib/cap-engine';
@@ -62,7 +62,8 @@ export default function CapPage() {
   const [dirty, setDirty] = useState(false);
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [qty, setQty] = useState(50);
   const [dlPos, setDlPos] = useState<CapPos | ''>('');
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -169,12 +170,18 @@ export default function CapPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${CAP_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="cap-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...CAP_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {CAP_TEMPLATES.map((t) => {
+                {CAP_TEMPLATES.filter((t) => styleFilter === 'all' || CAP_STYLES.find((st) => st.id === styleFilter)?.layout === t.spec.layout).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.crown === t.spec.crown && spec.kind === t.spec.kind && spec.threads === t.spec.threads;
                   const tdata = dirty ? switchLayoutData(data, spec.layout, t.spec.layout) : defaultCapData(t.spec.layout);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="cap-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="cap-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#EEEBE5] aspect-[32/26] overflow-hidden">
                         <CapMockSvg spec={t.spec} data={tdata} logo={logo || undefined} idp={`t${t.id}`} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -289,9 +296,7 @@ export default function CapPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.back}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.back}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             {tab === 'flat' && (
               <div className="grid grid-cols-2 gap-2" data-testid="cap-flat">
                 <div className="rounded-lg bg-[#EEEBE5]"><CapMockSvg spec={spec} data={data} side="front" logo={logo || undefined} idp="flat" style={{ width: '100%', display: 'block' }} /><div className="text-[11px] text-slate-500 text-center pb-1">Mặt trước</div></div>

@@ -40,6 +40,8 @@ test('Studio acrylicstand: mẫu, khổ, chữ dài, bản in và ảnh 3D', asy
       });
       expect(invalid, await template.innerText()).toEqual([]);
     }
+    const mau = await template.getAttribute('data-mau');
+    if (mau?.startsWith('st-')) await page.waitForTimeout(1200), await page.getByTestId('as-preview').locator(':scope > svg').screenshot({ path: path.resolve(process.env.QC_OUT ?? '../output/acrylicstand/qc', `style-${mau}.png`) });
   }
 
   await templates.first().click();

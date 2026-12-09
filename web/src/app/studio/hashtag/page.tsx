@@ -7,7 +7,7 @@ import { Download, FileCode2, Loader2 } from 'lucide-react';
 import { useCardFonts } from '@/lib/card-engine';
 import { CutoutSvg, loadImage, type CutResult, type CutSpec } from '@/lib/cutout-engine';
 import {
-  HT_DECOS, HT_FONTSETS, HT_OCCASIONS, HT_PALETTES, HT_ROLE_LABEL, HT_SIZES, HT_TEMPLATES, buildHashtag, htBorderMm, htDecoUrl, htSpecFrom, htTpl,
+  HT_DECOS, HT_FONTSETS, HT_OCCASIONS, HT_PALETTES, HT_ROLE_LABEL, HT_SIZES, HT_TEMPLATES, HT_STYLES, buildHashtag, htBorderMm, htDecoUrl, htSpecFrom, htTpl,
   type HtSpec,
 } from '@/lib/hashtag-engine';
 import { nameFont } from '@/lib/card-engine';
@@ -30,7 +30,8 @@ export default function HashtagPage() {
   const [res, setRes] = useState<CutResult | null>(null);
   const [thumbs, setThumbs] = useState<Record<string, CutResult>>({});
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const resRef = useRef(res); resRef.current = res;
   // hashtag 3D: tấm formex trắng 5mm đùn từ đúng đường cắt
   const build3d = () => import('@/lib/cutout-3d').then((m) => m.cutoutBuilder({ res: resRef.current, material: 'formex', ring: false }));
@@ -44,7 +45,8 @@ export default function HashtagPage() {
   }, []);
   const decoReady = Object.keys(decos).length === HT_DECOS.length;
   const tpl = htTpl(spec.tpl);
-  const templates = HT_TEMPLATES.filter((t) => t.occasion === occ);
+  const styleFs = HT_STYLES.find((x) => x.id === styleFilter)?.fontSet || '';
+  const templates = styleFs ? HT_TEMPLATES.filter((t) => t.fontSet === styleFs) : HT_TEMPLATES.filter((t) => t.occasion === occ);
 
   // bản lớn (file in) — dựng sau 1 nhịp để gõ chữ không giật
   const key = JSON.stringify(spec);
@@ -57,9 +59,9 @@ export default function HashtagPage() {
   useEffect(() => {
     if (!ready || !decoReady) return;
     const out: Record<string, CutResult> = {};
-    for (const t of HT_TEMPLATES.filter((x) => x.occasion === occ)) out[t.id] = buildHashtag(htSpecFrom(t, 300), t.deco ? decos[t.deco] : null, 'thumb');
+    for (const t of templates) out[t.id] = buildHashtag(htSpecFrom(t, 300), t.deco ? decos[t.deco] : null, 'thumb');
     setThumbs(out);
-  }, [occ, ready, decoReady]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [occ, styleFs, ready, decoReady]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const set = (p: Partial<HtSpec>) => setSpec((s) => ({ ...s, ...p }));
   const pickTpl = (id: string) => setSpec((s) => htSpecFrom(htTpl(id), s.widthMm));
@@ -99,7 +101,7 @@ export default function HashtagPage() {
 
       <div className="mv-seg mb-5 max-w-2xl overflow-x-auto" role="tablist">
         {HT_OCCASIONS.map((o) => (
-          <button key={o.id} type="button" onClick={() => { setOcc(o.id); pickTpl(HT_TEMPLATES.find((t) => t.occasion === o.id)!.id); }} data-active={occ === o.id} className="mv-seg-btn flex-1 whitespace-nowrap" data-testid="ht-occ">{o.name}</button>
+          <button key={o.id} type="button" onClick={() => { setOcc(o.id); setStyleFilter('all'); pickTpl(HT_TEMPLATES.find((t) => t.occasion === o.id)!.id); }} data-active={occ === o.id} className="mv-seg-btn flex-1 whitespace-nowrap" data-testid="ht-occ">{o.name}</button>
         ))}
       </div>
 
@@ -107,9 +109,12 @@ export default function HashtagPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${templates.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="ht-styles">
+                {HT_STYLES.map((st) => <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>)}
+              </div>
               <div className="grid grid-cols-2 xl:grid-cols-4 gap-2.5">
                 {templates.map((t) => (
-                  <button key={t.id} type="button" onClick={() => pickTpl(t.id)} data-testid="ht-tpl"
+                  <button key={t.id} type="button" onClick={() => pickTpl(t.id)} data-testid="ht-tpl" data-mau={t.id}
                     className={`rounded-xl border p-1.5 text-left transition-all ${spec.tpl === t.id ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                     <div className="rounded-lg aspect-[4/3] grid place-items-center overflow-hidden" style={{ background: BG }}>
                       {thumbs[t.id] ? <CutoutSvg res={thumbs[t.id]} spec={BOARD} mode="mockup" style={{ width: '90%', height: '90%' }} /> : <Loader2 className="w-4 h-4 animate-spin text-slate-300" />}

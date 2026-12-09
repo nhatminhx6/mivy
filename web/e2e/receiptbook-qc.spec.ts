@@ -32,7 +32,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Hoá đơn · phiếu liên: mọi loại × khổ × mẫu, số nhảy, liên, tải file, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1_100_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -54,12 +54,12 @@ test('Hoá đơn · phiếu liên: mọi loại × khổ × mẫu, số nhảy, 
         await tpls.nth(i).click();
         const r = await audit(page, `${ty} khổ ${s} mẫu ${i}`);
         if (['invoice', 'delivery'].includes(ty)) expect(r.rows, `${ty} khổ ${s}: bảng ít nhất 2 dòng`).toBeGreaterThanOrEqual(2);
-        if (i === 0 || i === 8) await page.getByTestId('rb-preview').screenshot({ path: path.join(OUT, `rb-${ty}-${s}-${i}.png`) });
+        if (i === 0 || i === 8 || (i >= 36 && s === 0 && ty === 'invoice')) await page.getByTestId('rb-preview').screenshot({ path: path.join(OUT, `rb-${ty}-${s}-${i}.png`) });
         n++;
       }
     }
   }
-  expect(n).toBe(5 * 4 * 24);
+  expect(n).toBe(5 * 4 * 102);
 
   // nội dung dài + logo + số nhảy
   await page.getByTestId('rb-type-invoice').click();

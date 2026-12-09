@@ -44,7 +44,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Brochure gấp 3: mọi mẫu, 2 mặt, chữ dài, ảnh, PDF 2 trang, 3D', async ({ page }) => {
-  test.setTimeout(600_000);
+  test.setTimeout(1_000_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  PEN_FIELDS, PEN_FONTS, PEN_FONT_CSS, PEN_INKS, PEN_LAYOUTS, PEN_METHODS, PEN_MODELS, PEN_TEMPLATES,
+  PEN_FIELDS, PEN_FONTS, PEN_FONT_CSS, PEN_INKS, PEN_LAYOUTS, PEN_METHODS, PEN_MODELS, PEN_TEMPLATES, PEN_STYLES,
   PenArtSvg, PenBoxLidSvg, PenFlatSvg, PenSheetSvg, bodiesFor, defaultPenData, lowContrast, parseNames, penBody,
   penInk, penModel, penSheetPages, usePenFonts, type PenData, type PenMethod, type PenModel, type PenSpec,
 } from '@/lib/pen-engine';
@@ -38,7 +38,8 @@ export default function PenPage() {
   const [spec, setSpec] = useState<PenSpec>(FIRST);
   const [data, setData] = useState<PenData>(defaultPenData());
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [logoSrc, setLogoSrc] = useState('');
   const [logo, setLogo] = useState<TPLogo | null>(null);
   const [nameIdx, setNameIdx] = useState(0);
@@ -165,12 +166,15 @@ export default function PenPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${PEN_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="pen-styles">
+                {PEN_STYLES.map((st) => <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>)}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
-                {PEN_TEMPLATES.map((t) => {
+                {PEN_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const on = JSON.stringify(t.spec) === JSON.stringify(spec);
                   const d = !edited && t.sample ? { ...defaultPenData(), ...t.sample } : data;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pen-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pen-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg px-2 py-3" style={{ background: 'linear-gradient(180deg,#F7F5F1,#E5E0D7)' }}>
                         <PenFlatSvg spec={t.spec} data={d} logo={logo} logoSrc={logoSrc} style={{ width: '100%', height: 'auto', display: 'block' }} />
@@ -294,9 +298,7 @@ export default function PenPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length, logoSrc.length])} refitKey={`${spec.model}|${spec.box}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length, logoSrc.length])} refitKey={`${spec.model}|${spec.box}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="pen-flat">
               <div ref={flatRef} className="rounded-lg px-3 py-4" style={{ background: 'linear-gradient(180deg,#F7F5F1,#E5E0D7)' }}>
                 <PenFlatSvg spec={spec} data={data} name={curName} logo={logo} logoSrc={logoSrc} style={{ width: '100%', height: 'auto', display: 'block' }} />

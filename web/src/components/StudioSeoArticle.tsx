@@ -1439,6 +1439,21 @@ const CONTENT: Record<string, Article> = {
     ],
     related: [{ href: '/in', label: 'Xem tất cả sản phẩm in' }],
   },
+  thuphap: {
+    heading: 'Thiết kế tranh thư pháp sơn thuỷ theo yêu cầu',
+    intro:
+      'Chọn tranh sơn thuỷ thuỷ mặc, gõ câu thơ hay lời chúc — chữ thư pháp, lạc khoản và ấn son tự xếp vào tranh. Xuất file in chuẩn và gửi yêu cầu in, nhận cả 1 tấm.',
+    blocks: [
+      { h: 'Tranh sơn thuỷ + chữ thư pháp của riêng bạn', p: 'Kho tranh sơn thuỷ: núi sương, thác nước, thanh lục sơn thuỷ và tranh cổ hết bản quyền. Chữ viết cột dọc kiểu cổ hoặc dòng ngang, kèm ấn son khắc tên.' },
+      { h: 'Khổ lớn treo phòng khách', p: 'Khổ ngang từ 80cm tới 2m, giữ đúng tỉ lệ tranh. File in có lề xén, chữ chuyển thành nét vẽ nên xưởng in không lệch font.' },
+      { h: 'Quà tân gia, mừng thọ, khai trương', p: 'Đề câu chúc “Gia hoà vạn sự hưng”, “Thuận buồm xuôi gió”, tên gia đình, năm tặng. In lụa, giấy mỹ thuật hoặc canvas, đóng khung gỗ.' },
+    ],
+    faq: [
+      { q: 'In 1 tấm được không?', a: 'Được. Mivy nhận cả 1 tấm, báo giá theo khổ và chất liệu qua Zalo.' },
+      { q: 'Chữ thư pháp có dấu tiếng Việt không?', a: 'Có. Các kiểu chữ bút lông đều đủ dấu tiếng Việt.' },
+    ],
+    related: [{ href: '/studio/canvas', label: 'Tranh canvas in ảnh' }, { href: '/in', label: 'Xem tất cả sản phẩm in' }],
+  },
   canvas: {
     heading: 'Thiết kế tranh canvas in theo yêu cầu',
     intro:

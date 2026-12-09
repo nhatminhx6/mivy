@@ -45,7 +45,7 @@ async function audit(page: Page, label: string, d: number) {
 }
 
 test('Huy hiệu cài áo: mọi mẫu × khổ, hàng loạt tên, file in–cắt, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(860_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });

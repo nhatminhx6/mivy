@@ -79,10 +79,12 @@ export const UMB_FONTS: UmbFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const umbFont = (id: string) => UMB_FONTS.find((f) => f.id === id) || UMB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const UMB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&display=swap');`;
+export const UMB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useUmbFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -119,6 +121,14 @@ export const UMB_PALETTES: UmbPalette[] = [
   { id: 'mint', name: 'Xanh mint', base: '#9DD8C8', alt: '#FFFFFF', ink: '#0F5C4C', ink2: '#FFFFFF' },
   { id: 'beige', name: 'Be', base: '#D9CBB0', alt: '#FFFFFF', ink: '#3B2F22', ink2: '#8C6A43' },
   { id: 'purple', name: 'Tím', base: '#5B2A86', alt: '#F3EEF8', ink: '#FFFFFF', ink2: '#F6C344' },
+  { id: 'inkpaper', name: 'Giấy dó · mực son', base: '#F3EBDA', alt: '#1E1A17', ink: '#1E1A17', ink2: '#A8262B' },
+  { id: 'tile', name: 'Gạch bông lam', base: '#1F4E79', alt: '#F4EDE0', ink: '#F4EDE0', ink2: '#D9A441' },
+  { id: 'retro', name: 'Retro 70s', base: '#F3E6CF', alt: '#2E8C83', ink: '#E8603C', ink2: '#2E8C83' },
+  { id: 'candy', name: 'Kẹo hồng', base: '#FBE3EA', alt: '#C23B63', ink: '#E2557A', ink2: '#F0A020' },
+  { id: 'teal', name: 'Xanh ngọc', base: '#0F6E6A', alt: '#F4F3EF', ink: '#FFFFFF', ink2: '#F2C14E' },
+  { id: 'coral', name: 'San hô', base: '#E8553A', alt: '#FFF4EC', ink: '#FFFFFF', ink2: '#2E3A59' },
+  { id: 'mustard', name: 'Vàng mù tạt', base: '#D99A1C', alt: '#FFF6DE', ink: '#2B1B05', ink2: '#7A2E16' },
+  { id: 'wine', name: 'Đỏ rượu', base: '#6E1A2C', alt: '#F6EEE6', ink: '#F6E7CF', ink2: '#D9B26F' },
 ];
 export const umbPalette = (id: string) => UMB_PALETTES.find((p) => p.id === id) || UMB_PALETTES[0];
 export const isDarkHex = (hex: string) => {
@@ -135,13 +145,25 @@ export function variantColors(p: UmbPalette, v: UmbVariant, inks: 1 | 2): { fabr
 }
 
 // ---------- bố cục + mẫu ----------
-export type UmbLayout = 'badge' | 'wordmark' | 'stack' | 'hotline';
+export type UmbLayout = 'badge' | 'wordmark' | 'stack' | 'hotline' | 'brush' | 'tile' | 'retro' | 'cute';
 export const UMB_LAYOUTS: { id: UmbLayout; name: string }[] = [
   { id: 'badge', name: 'Logo tròn + tên' },
   { id: 'wordmark', name: 'Tên thương hiệu to' },
   { id: 'stack', name: 'Logo + tên + hotline' },
   { id: 'hotline', name: 'Tên + hotline to' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
 ];
+export const UMB_STYLES: { id: string; name: string; layouts: UmbLayout[] }[] = [
+  { id: 'classic', name: 'Doanh nghiệp', layouts: ['badge', 'wordmark', 'stack', 'hotline'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
+];
+const STYLED = (l: UmbLayout) => l === 'brush' || l === 'tile' || l === 'retro' || l === 'cute';
 export type UmbPanels = 1 | 2 | 4 | 8;
 export const UMB_PANEL_OPTS: { n: UmbPanels; name: string }[] = [
   { n: 1, name: 'In 1 múi' }, { n: 2, name: 'In 2 múi đối diện' }, { n: 4, name: 'In 4 múi cách nhau' }, { n: 8, name: 'In cả 8 múi' },
@@ -197,11 +219,11 @@ export const UMB_TEMPLATES: UmbTemplate[] = [
     { brand: 'AUTO QUỐC BẢO', slogan: 'Sửa chữa · bảo dưỡng', phone: '0909 777 888', valance: 'AUTO QUỐC BẢO · 0909 777 888' }),
   T('kids', 'Mầm non · xanh trời', { kind: 'fold', layout: 'stack', palette: 'sky', font: 'baloo', panels: 8, alternate: true, inks: 2 },
     { brand: 'Mầm Non Thu Hà', slogan: 'Vui chơi – Khám phá', phone: '028 3939 2468', valance: 'MẦM NON THU HÀ' }),
-  T('hotel', 'Khách sạn · đen ánh kim', { kind: 'fold', layout: 'badge', palette: 'black', font: 'playfair', panels: 2, alternate: false, inks: 2 },
+  T('hotel-2', 'Khách sạn · đen ánh kim', { kind: 'fold', layout: 'badge', palette: 'black', font: 'playfair', panels: 2, alternate: false, inks: 2 },
     { brand: 'SAO MAI HOTEL', slogan: 'Kỳ nghỉ trọn vẹn', phone: '0909 777 888', valance: 'SAO MAI HOTEL · 0909 777 888' }),
   T('pharma-fold', 'Nhà thuốc · gấp xanh lá', { kind: 'fold', layout: 'hotline', palette: 'green', font: 'bvp', panels: 4, alternate: true, inks: 2 },
     { brand: 'NHÀ THUỐC AN TÂM', slogan: 'Sức khoẻ cả nhà', phone: '1800 6060', valance: 'NHÀ THUỐC AN TÂM · 1800 6060' }),
-  T('icecream', 'Kem · dù tím xen trắng', { kind: 'patio', layout: 'wordmark', palette: 'purple', font: 'baloo', panels: 8, alternate: true, inks: 1 },
+  T('icecream-2', 'Kem · dù tím xen trắng', { kind: 'patio', layout: 'wordmark', palette: 'purple', font: 'baloo', panels: 8, alternate: true, inks: 1 },
     { brand: 'Kem Bảo Ngọc', slogan: 'Mát lạnh mùa hè', phone: '0938 111 222', valance: 'Kem Bảo Ngọc · 0938 111 222' }),
   T('juice', 'Nước ép · dù cam', { kind: 'patio', layout: 'badge', palette: 'orange', font: 'baloo', panels: 4, alternate: true, inks: 2 },
     { brand: 'ÉP TƯƠI GIA KHÁNH', slogan: 'Trái cây tươi mỗi ngày', phone: '0909 333 444', valance: 'ÉP TƯƠI GIA KHÁNH · 0909 333 444' }),
@@ -213,6 +235,357 @@ export const UMB_TEMPLATES: UmbTemplate[] = [
     { brand: 'Quốc Bảo & Thu Hà', slogan: '20.12.2026 · Cảm ơn đã đến chung vui', phone: '', valance: 'Quốc Bảo & Thu Hà' }),
   T('resort-mint', 'Resort · dù mint', { kind: 'patio', layout: 'stack', palette: 'mint', font: 'playfair', panels: 4, alternate: true, inks: 2 },
     { brand: 'GIA KHÁNH RESORT', slogan: 'Biển xanh · nắng vàng', phone: '0912 678 678', valance: 'GIA KHÁNH RESORT · 0912 678 678' }),
+  T('brush-tea', 'Thư pháp · trà quán giấy dó', { kind: 'patio', layout: 'brush', palette: 'inkpaper', font: 'brush', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Trà An Nhiên', slogan: 'chậm lại · thưởng trà', phone: '', valance: 'TRÀ AN NHIÊN · 0909 868 686' }),
+  T('brush-black', 'Thư pháp · đen vàng', { kind: 'fold', layout: 'brush', palette: 'black', font: 'brush', panels: 2, alternate: false, inks: 2 },
+    { brand: 'Tâm An', slogan: 'vạn sự an', phone: '', valance: 'Tâm An' }),
+  T('tile-cafe', 'Gạch bông · cà phê lam', { kind: 'patio', layout: 'tile', palette: 'tile', font: 'playfair', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Sài Gòn Xưa', slogan: 'cà phê · gạch bông', phone: '', valance: 'CÀ PHÊ SÀI GÒN XƯA' }),
+  T('tile-red', 'Gạch bông · đỏ xen kem', { kind: 'hand', layout: 'tile', palette: 'red', font: 'playfair', panels: 2, alternate: true, inks: 2 },
+    { brand: 'Nhà Xưa', slogan: 'quán cơm gia đình', phone: '', valance: 'NHÀ XƯA' }),
+  T('retro-cream', 'Retro 70s · kem cam', { kind: 'patio', layout: 'retro', palette: 'retro', font: 'bungee', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Groovy', slogan: 'kem · nước ép', phone: '', valance: 'GROOVY · 0912 345 678' }),
+  T('retro-navy', 'Retro 70s · navy', { kind: 'hand', layout: 'retro', palette: 'navy', font: 'bungee', panels: 2, alternate: false, inks: 2 },
+    { brand: 'Good Vibes', slogan: 'stay groovy', phone: '', valance: 'GOOD VIBES' }),
+  T('cute-candy', 'Dễ thương · kẹo hồng', { kind: 'fold', layout: 'cute', palette: 'candy', font: 'baloo', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Meo Meo', slogan: 'trời mưa vẫn vui!', phone: '', valance: 'Meo Meo' }),
+  T('cute-mint', 'Dễ thương · mint', { kind: 'hand', layout: 'cute', palette: 'mint', font: 'baloo', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Bé Bông', slogan: 'đi học không ướt', phone: '', valance: 'Bé Bông' }),
+  T('brush-red', 'Thư pháp · đỏ son', { kind: 'hand', layout: 'brush', palette: 'red', font: 'brush', panels: 2, alternate: true, inks: 1 },
+    { brand: 'Trà An Nhiên', slogan: 'tĩnh tâm · thưởng trà', phone: '', valance: 'An Nhiên' }),
+  T('tile-navy', 'Gạch bông · navy', { kind: 'fold', layout: 'tile', palette: 'navy', font: 'playfair', panels: 2, alternate: true, inks: 2 },
+    { brand: 'Gạch Bông Café', slogan: 'Sài Gòn xưa', phone: '0909 135 246', valance: 'Gạch Bông' }),
+  T('retro-orange', 'Retro 70s · cam', { kind: 'patio', layout: 'retro', palette: 'orange', font: 'bungee', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Groovy Store', slogan: 'good vibes only', phone: '', valance: 'Groovy' }),
+  T('brush-green', 'Thư pháp · xanh lá', { kind: 'hand', layout: 'brush', palette: 'green', font: 'brush', panels: 2, alternate: false, inks: 2 },
+    { brand: 'Trà Mộc', slogan: 'xanh mát · an lành', phone: '', valance: 'TRÀ MỘC · 0903 246 810' }),
+  T('tile-purple', 'Gạch bông · tím', { kind: 'patio', layout: 'tile', palette: 'purple', font: 'playfair', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Hoa Tím Homestay', slogan: 'Đà Lạt mộng mơ', phone: '0918 222 333', valance: 'HOA TÍM HOMESTAY' }),
+  T('retro-sky', 'Retro 70s · xanh trời', { kind: 'fold', layout: 'retro', palette: 'sky', font: 'bungee', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Sunny Day', slogan: 'mưa nắng đều vui', phone: '', valance: 'SUNNY DAY' }),
+  T('cute-pink', 'Dễ thương · hồng', { kind: 'hand', layout: 'cute', palette: 'pink', font: 'baloo', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Thỏ Hồng', slogan: 'che mưa cho bé', phone: '', valance: 'Thỏ Hồng' }),
+  T('m60-hand-badge-teal-0', 'Nhà thuốc · xanh ngọc xen trắng', { kind: 'hand', layout: 'badge', palette: 'teal', font: 'montserrat', panels: 2, alternate: true, inks: 2 },
+    { brand: 'NHÀ THUỐC AN KHANG', slogan: 'Tận tâm vì sức khoẻ', phone: '1900 6868', valance: 'NHÀ THUỐC AN KHANG · 1900 6868' }),
+  T('m60-hand-stack-coral-1', 'Trà sữa · dù cầm tay san hô', { kind: 'hand', layout: 'stack', palette: 'coral', font: 'baloo', panels: 4, alternate: false, inks: 2 },
+    { brand: 'TRÀ SỮA BẢO NGỌC', slogan: 'Ngọt ngào mỗi ngày', phone: '0937 111 333', valance: 'TRÀ SỮA BẢO NGỌC · 0937 111 333' }),
+  T('m60-fold-wordmark-wine-2', 'Quà tri ân · đỏ rượu', { kind: 'fold', layout: 'wordmark', palette: 'wine', font: 'playfair', panels: 1, alternate: false, inks: 2 },
+    { brand: 'Thu Hà Jewelry', slogan: 'Tri ân khách hàng', phone: '0909 456 123', valance: 'Thu Hà Jewelry · 0909 456 123' }),
+  T('m60-fold-hotline-mustard-3', 'Giao hàng · mù tạt', { kind: 'fold', layout: 'hotline', palette: 'mustard', font: 'oswald', panels: 2, alternate: false, inks: 2 },
+    { brand: 'GIAO NHANH QUỐC BẢO', slogan: 'Giao trong 2 giờ', phone: '1900 2468', valance: 'GIAO NHANH QUỐC BẢO · 1900 2468' }),
+  T('m60-patio-badge-coral-4', 'Quán ăn · dù sân san hô', { kind: 'patio', layout: 'badge', palette: 'coral', font: 'playfair', panels: 4, alternate: true, inks: 2 },
+    { brand: 'QUÁN NGON GIA KHÁNH', slogan: 'Cơm nhà – Ấm lòng', phone: '0938 456 789', valance: 'QUÁN NGON GIA KHÁNH · 0938 456 789' }),
+  T('m60-patio-wordmark-teal-5', 'Quán nước · dù sân xanh ngọc', { kind: 'patio', layout: 'wordmark', palette: 'teal', font: 'montserrat', panels: 8, alternate: true, inks: 2 },
+    { brand: 'NƯỚC MÍA AN KHANG', slogan: 'Mát lạnh mỗi ngày', phone: '0909 135 246', valance: 'NƯỚC MÍA AN KHANG · 0909 135 246' }),
+  T('m60-patio-stack-mustard-6', 'Bánh mì · dù sân mù tạt', { kind: 'patio', layout: 'stack', palette: 'mustard', font: 'baloo', panels: 4, alternate: true, inks: 2 },
+    { brand: 'BÁNH MÌ CÔ HÀ', slogan: 'Nóng giòn mỗi sáng', phone: '0933 198 019', valance: 'BÁNH MÌ CÔ HÀ · 0933 198 019' }),
+  T('m60-patio-hotline-wine-7', 'Quán nhậu · dù đỏ rượu', { kind: 'patio', layout: 'hotline', palette: 'wine', font: 'oswald', panels: 4, alternate: false, inks: 2 },
+    { brand: 'NHẬU QUỐC BẢO', slogan: 'Bia lạnh – Mồi ngon', phone: '0938 222 111', valance: 'NHẬU QUỐC BẢO · 0938 222 111' }),
+  T('m60-hand-wordmark-mustard-8', 'Mỹ phẩm · vàng xen kem', { kind: 'hand', layout: 'wordmark', palette: 'mustard', font: 'playfair', panels: 2, alternate: true, inks: 1 },
+    { brand: 'BẢO NGỌC BEAUTY', slogan: 'Đẹp mỗi ngày', phone: '0909 789 123', valance: 'BẢO NGỌC BEAUTY · 0909 789 123' }),
+  T('m60-fold-badge-teal-9', 'Ngân hàng · xanh ngọc', { kind: 'fold', layout: 'badge', palette: 'teal', font: 'bvp', panels: 4, alternate: false, inks: 2 },
+    { brand: 'AN KHANG FINANCE', slogan: 'Vay nhanh – Lãi thấp', phone: '1800 6868', valance: 'AN KHANG FINANCE · 1800 6868' }),
+  T('m60-patio-brush-wine-10', 'Trà quán · thư pháp đỏ rượu', { kind: 'patio', layout: 'brush', palette: 'wine', font: 'brush', panels: 4, alternate: false, inks: 2 },
+    { brand: 'TRÀ QUÁN AN NHIÊN', slogan: 'Thưởng trà – Tĩnh tâm', phone: '0909 246 135', valance: 'TRÀ QUÁN AN NHIÊN · 0909 246 135' }),
+  T('m60-patio-tile-teal-11', 'Cà phê · gạch bông xanh ngọc', { kind: 'patio', layout: 'tile', palette: 'teal', font: 'playfair', panels: 4, alternate: true, inks: 2 },
+    { brand: 'CÀ PHÊ GẠCH BÔNG', slogan: 'Sài Gòn xưa', phone: '0966 135 579', valance: 'CÀ PHÊ GẠCH BÔNG · 0966 135 579' }),
+  T('m60-patio-retro-mustard-12', 'Gà rán · retro mù tạt', { kind: 'patio', layout: 'retro', palette: 'mustard', font: 'bungee', panels: 4, alternate: true, inks: 2 },
+    { brand: 'GÀ RÁN 1975', slogan: 'Giòn rụm – Nóng hổi', phone: '0938 777 555', valance: 'GÀ RÁN 1975 · 0938 777 555' }),
+  T('m60-hand-cute-coral-13', 'Tiệm bánh · dễ thương san hô', { kind: 'hand', layout: 'cute', palette: 'coral', font: 'baloo', panels: 2, alternate: false, inks: 2 },
+    { brand: 'TIỆM BÁNH MOCHI', slogan: 'Ngọt ngào cho bé', phone: '0918 246 357', valance: 'TIỆM BÁNH MOCHI · 0918 246 357' }),
+  T('m60-fold-retro-coral-14', 'Shop thời trang · retro', { kind: 'fold', layout: 'retro', palette: 'coral', font: 'bungee', panels: 2, alternate: false, inks: 2 },
+    { brand: 'THU HÀ FASHION', slogan: 'Mặc đẹp mỗi ngày', phone: '0909 864 975', valance: 'THU HÀ FASHION · 0909 864 975' }),
+  T('m60-hand-tile-wine-15', 'Khách sạn · gạch bông đỏ rượu', { kind: 'hand', layout: 'tile', palette: 'wine', font: 'playfair', panels: 2, alternate: true, inks: 2 },
+    { brand: 'KHÁCH SẠN GIA KHÁNH', slogan: 'Nghỉ dưỡng – Thư thái', phone: '028 3822 1234', valance: 'KHÁCH SẠN GIA KHÁNH · 028 3822 1234' }),
+  T('m76-tile-wine-1', 'Gạch bông · Đỏ rượu', { kind: 'fold', layout: 'tile', palette: 'wine', font: 'playfair', panels: 2, alternate: true, inks: 2 },
+    { brand: 'Gạch Bông Café', slogan: 'Sài Gòn xưa', phone: '0909 135 246', valance: 'Gạch Bông' }),
+  T('m76-wordmark-teal-2', 'Quà doanh nghiệp · Xanh ngọc', { kind: 'fold', layout: 'wordmark', palette: 'teal', font: 'playfair', panels: 1, alternate: false, inks: 2 },
+    { brand: 'Gia Khánh Group', slogan: 'Tri ân khách hàng 2027', phone: '', valance: 'Gia Khánh Group' }),
+  T('m76-cute-black-3', 'Dễ thương · Đen', { kind: 'hand', layout: 'cute', palette: 'black', font: 'baloo', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Bé Bông', slogan: 'đi học không ướt', phone: '', valance: 'Bé Bông' }),
+  T('m76-retro-red-4', 'Retro 70s · Đỏ', { kind: 'patio', layout: 'retro', palette: 'red', font: 'bungee', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Groovy', slogan: 'kem · nước ép', phone: '', valance: 'GROOVY · 0912 345 678' }),
+  T('m76-badge-candy-5', 'Khách sạn · Đỏ rượu', { kind: 'fold', layout: 'badge', palette: 'wine', font: 'playfair', panels: 2, alternate: false, inks: 2 },
+    { brand: 'SAO MAI HOTEL', slogan: 'Kỳ nghỉ trọn vẹn', phone: '0909 777 888', valance: 'SAO MAI HOTEL · 0909 777 888' }),
+  T('m76-hotline-candy-6', 'Viễn thông · Đỏ rượu', { kind: 'hand', layout: 'hotline', palette: 'wine', font: 'montserrat', panels: 8, alternate: false, inks: 1 },
+    { brand: 'AN KHANG MOBILE', slogan: 'Kết nối mọi nơi', phone: '1800 9090', valance: 'AN KHANG MOBILE · 1800 9090' }),
+  T('m76-brush-red-7', 'Trà quán · Đỏ', { kind: 'patio', layout: 'brush', palette: 'red', font: 'brush', panels: 4, alternate: false, inks: 2 },
+    { brand: 'TRÀ QUÁN AN NHIÊN', slogan: 'Thưởng trà – Tĩnh tâm', phone: '0909 246 135', valance: 'TRÀ QUÁN AN NHIÊN · 0909 246 135' }),
+  T('m76-stack-wine-8', 'Bảo hiểm · Đỏ rượu', { kind: 'hand', layout: 'stack', palette: 'wine', font: 'bvp', panels: 4, alternate: false, inks: 2 },
+    { brand: 'BẢO AN LIFE', slogan: 'Bảo vệ cả gia đình', phone: '1800 1234', valance: 'BẢO AN LIFE · 1800 1234' }),
+  T('m76-tile-mint-9', 'Gạch bông · Xanh mint', { kind: 'patio', layout: 'tile', palette: 'mint', font: 'playfair', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Sài Gòn Xưa', slogan: 'cà phê · gạch bông', phone: '', valance: 'CÀ PHÊ SÀI GÒN XƯA' }),
+  T('m76-wordmark-purple-10', 'Quà cưới · Tím', { kind: 'fold', layout: 'wordmark', palette: 'purple', font: 'playfair', panels: 1, alternate: false, inks: 1 },
+    { brand: 'Quốc Bảo & Thu Hà', slogan: '20.12.2026 · Cảm ơn đã đến chung vui', phone: '', valance: 'Quốc Bảo & Thu Hà' }),
+  T('m76-cute-mint-11', 'Dễ thương · Xanh ngọc đậm', { kind: 'fold', layout: 'cute', palette: 'teal', font: 'baloo', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Meo Meo', slogan: 'trời mưa vẫn vui!', phone: '', valance: 'Meo Meo' }),
+  T('m76-retro-tile-12', 'Retro 70s · Gạch bông', { kind: 'patio', layout: 'retro', palette: 'tile', font: 'bungee', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Groovy', slogan: 'kem · nước ép', phone: '', valance: 'GROOVY · 0912 345 678' }),
+  T('m76-badge-cream-13', 'Khách sạn · Xanh ngọc', { kind: 'fold', layout: 'badge', palette: 'teal', font: 'playfair', panels: 2, alternate: false, inks: 2 },
+    { brand: 'SAO MAI HOTEL', slogan: 'Kỳ nghỉ trọn vẹn', phone: '0909 777 888', valance: 'SAO MAI HOTEL · 0909 777 888' }),
+  T('m76-hotline-coral-14', 'Viễn thông · San hô', { kind: 'hand', layout: 'hotline', palette: 'coral', font: 'oswald', panels: 2, alternate: true, inks: 2 },
+    { brand: 'AK MOBILE', slogan: 'Kết nối mọi miền', phone: '1800 1090', valance: 'AK MOBILE · 1800 1090' }),
+  T('m76-brush-navy-15', 'Trà quán · Xanh navy', { kind: 'patio', layout: 'brush', palette: 'navy', font: 'brush', panels: 4, alternate: false, inks: 2 },
+    { brand: 'TRÀ QUÁN AN NHIÊN', slogan: 'Thưởng trà – Tĩnh tâm', phone: '0909 246 135', valance: 'TRÀ QUÁN AN NHIÊN · 0909 246 135' }),
+  T('m76-stack-coral-16', 'Trường học · San hô', { kind: 'fold', layout: 'stack', palette: 'coral', font: 'bvp', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Trường Gia Khánh', slogan: 'Học vui – Học thật', phone: '028 3838 1234', valance: 'Trường Gia Khánh' }),
+  T('m108-cute-navy-1', 'Dễ thương · Xanh navy', { kind: 'fold', layout: 'cute', palette: 'navy', font: 'baloo', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Meo Meo', slogan: 'trời mưa vẫn vui!', phone: '', valance: 'Meo Meo' }),
+  T('m108-badge-green-2', 'Nước ép · Xanh lá', { kind: 'patio', layout: 'badge', palette: 'green', font: 'baloo', panels: 4, alternate: true, inks: 2 },
+    { brand: 'ÉP TƯƠI GIA KHÁNH', slogan: 'Trái cây tươi mỗi ngày', phone: '0909 333 444', valance: 'ÉP TƯƠI GIA KHÁNH · 0909 333 444' }),
+  T('m108-tile-red-3', 'Gạch bông · Đỏ', { kind: 'patio', layout: 'tile', palette: 'red', font: 'playfair', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Hoa Tím Homestay', slogan: 'Đà Lạt mộng mơ', phone: '0918 222 333', valance: 'HOA TÍM HOMESTAY' }),
+  T('m108-brush-retro-4', 'Thư pháp · Retro', { kind: 'patio', layout: 'brush', palette: 'retro', font: 'brush', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Trà An Nhiên', slogan: 'chậm lại · thưởng trà', phone: '', valance: 'TRÀ AN NHIÊN · 0909 868 686' }),
+  T('m108-wordmark-purple-5', 'Tối giản · Tím', { kind: 'hand', layout: 'wordmark', palette: 'purple', font: 'playfair', panels: 1, alternate: false, inks: 1 },
+    { brand: 'Thu Hà Studio', slogan: 'thuhastudio.vn', phone: '', valance: 'Thu Hà Studio' }),
+  T('m108-hotline-green-6', 'Viễn thông · Xanh lá', { kind: 'hand', layout: 'hotline', palette: 'green', font: 'montserrat', panels: 8, alternate: false, inks: 1 },
+    { brand: 'AN KHANG MOBILE', slogan: 'Kết nối mọi nơi', phone: '1800 9090', valance: 'AN KHANG MOBILE · 1800 9090' }),
+  T('m108-retro-cream-7', 'Retro cầm tay · Kem nâu', { kind: 'hand', layout: 'retro', palette: 'cream', font: 'bungee', panels: 2, alternate: false, inks: 2 },
+    { brand: 'Good Vibes', slogan: 'stay groovy', phone: '', valance: 'GOOD VIBES' }),
+  T('m108-stack-purple-8', 'Resort · Tím', { kind: 'patio', layout: 'stack', palette: 'purple', font: 'playfair', panels: 4, alternate: true, inks: 2 },
+    { brand: 'GIA KHÁNH RESORT', slogan: 'Biển xanh · nắng vàng', phone: '0912 678 678', valance: 'GIA KHÁNH RESORT · 0912 678 678' }),
+  T('m108-cute-sky-9', 'Dễ thương · Xanh trời', { kind: 'fold', layout: 'cute', palette: 'sky', font: 'baloo', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Meo Meo', slogan: 'trời mưa vẫn vui!', phone: '', valance: 'Meo Meo' }),
+  T('m108-badge-coral-10', 'Khách sạn · San hô', { kind: 'hand', layout: 'badge', palette: 'coral', font: 'playfair', panels: 2, alternate: false, inks: 2 },
+    { brand: 'AN NHIÊN HOTEL', slogan: 'Resort & Spa', phone: '0258 3838 999', valance: 'AN NHIÊN HOTEL' }),
+  T('m108-tile-coral-11', 'Gạch bông gấp · San hô', { kind: 'fold', layout: 'tile', palette: 'coral', font: 'playfair', panels: 2, alternate: true, inks: 2 },
+    { brand: 'Gạch Bông Café', slogan: 'Sài Gòn xưa', phone: '0909 135 246', valance: 'Gạch Bông' }),
+  T('m108-brush-sky-12', 'Thư pháp · Xanh trời', { kind: 'patio', layout: 'brush', palette: 'sky', font: 'brush', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Trà An Nhiên', slogan: 'chậm lại · thưởng trà', phone: '', valance: 'TRÀ AN NHIÊN · 0909 868 686' }),
+  T('m108-wordmark-sky-13', 'Quán bia · Xanh trời', { kind: 'patio', layout: 'wordmark', palette: 'sky', font: 'oswald', panels: 8, alternate: false, inks: 2 },
+    { brand: 'BIA TƯƠI QUỐC BẢO', slogan: 'Mát lạnh mỗi ngày', phone: '0912 345 678', valance: 'BIA TƯƠI QUỐC BẢO · 0912 345 678' }),
+  T('m108-hotline-coral-14', 'Quán nhậu · San hô', { kind: 'patio', layout: 'hotline', palette: 'coral', font: 'oswald', panels: 4, alternate: false, inks: 2 },
+    { brand: 'NHẬU QUỐC BẢO', slogan: 'Bia lạnh – Mồi ngon', phone: '0938 222 111', valance: 'NHẬU QUỐC BẢO · 0938 222 111' }),
+  T('m108-retro-mint-15', 'Retro 70s · Xanh mint', { kind: 'fold', layout: 'retro', palette: 'mint', font: 'bungee', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Sunny Day', slogan: 'mưa nắng đều vui', phone: '', valance: 'SUNNY DAY' }),
+  T('m108-stack-navy-16', 'Bảo hiểm · Xanh navy', { kind: 'hand', layout: 'stack', palette: 'navy', font: 'bvp', panels: 4, alternate: false, inks: 2 },
+    { brand: 'BẢO AN LIFE', slogan: 'Bảo vệ cả gia đình', phone: '1800 1234', valance: 'BẢO AN LIFE · 1800 1234' }),
+  T('m92-retro-green-1', 'Retro 70s · Xanh lá', { kind: 'fold', layout: 'retro', palette: 'green', font: 'bungee', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Sunny Day', slogan: 'mưa nắng đều vui', phone: '', valance: 'SUNNY DAY' }),
+  T('m92-badge-pink-2', 'Ngân hàng · Hồng', { kind: 'hand', layout: 'badge', palette: 'pink', font: 'montserrat', panels: 2, alternate: true, inks: 2 },
+    { brand: 'AN KHANG BANK', slogan: 'Đồng hành cùng bạn', phone: '1900 6868', valance: 'AN KHANG BANK · 1900 6868' }),
+  T('m92-cute-mustard-3', 'Dễ thương · Vàng mù tạt', { kind: 'fold', layout: 'cute', palette: 'mustard', font: 'baloo', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Meo Meo', slogan: 'trời mưa vẫn vui!', phone: '', valance: 'Meo Meo' }),
+  T('m92-wordmark-coral-4', 'Trà sữa · San hô', { kind: 'patio', layout: 'wordmark', palette: 'coral', font: 'baloo', panels: 8, alternate: true, inks: 1 },
+    { brand: 'Trà Sữa Thu Hà', slogan: 'Ngọt ngào mỗi ngày', phone: '0938 456 789', valance: 'Trà Sữa Thu Hà · 0938 456 789' }),
+  T('m92-hotline-navy-5', 'Viễn thông · Xanh navy', { kind: 'hand', layout: 'hotline', palette: 'navy', font: 'montserrat', panels: 8, alternate: false, inks: 1 },
+    { brand: 'AN KHANG MOBILE', slogan: 'Kết nối mọi nơi', phone: '1800 9090', valance: 'AN KHANG MOBILE · 1800 9090' }),
+  T('m92-stack-black-6', 'Bảo hiểm · Đen', { kind: 'hand', layout: 'stack', palette: 'black', font: 'bvp', panels: 4, alternate: false, inks: 2 },
+    { brand: 'BẢO AN LIFE', slogan: 'Bảo vệ cả gia đình', phone: '1800 1234', valance: 'BẢO AN LIFE · 1800 1234' }),
+  T('m92-tile-mustard-7', 'Gạch bông · Vàng mù tạt', { kind: 'patio', layout: 'tile', palette: 'mustard', font: 'playfair', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Hoa Tím Homestay', slogan: 'Đà Lạt mộng mơ', phone: '0918 222 333', valance: 'HOA TÍM HOMESTAY' }),
+  T('m92-brush-mint-8', 'Trà quán · Xanh mint', { kind: 'patio', layout: 'brush', palette: 'mint', font: 'brush', panels: 4, alternate: false, inks: 2 },
+    { brand: 'TRÀ QUÁN AN NHIÊN', slogan: 'Thưởng trà – Tĩnh tâm', phone: '0909 246 135', valance: 'TRÀ QUÁN AN NHIÊN · 0909 246 135' }),
+  T('m92-retro-tile-9', 'Retro cầm tay · Gạch bông', { kind: 'hand', layout: 'retro', palette: 'tile', font: 'bungee', panels: 2, alternate: false, inks: 2 },
+    { brand: 'Good Vibes', slogan: 'stay groovy', phone: '', valance: 'GOOD VIBES' }),
+  T('m92-badge-retro-10', 'Spa · Retro', { kind: 'hand', layout: 'badge', palette: 'retro', font: 'playfair', panels: 2, alternate: true, inks: 1 },
+    { brand: 'Lotus Spa', slogan: 'Chạm vào thư giãn', phone: '0938 222 333', valance: 'Lotus Spa · 0938 222 333' }),
+  T('m92-cute-coral-11', 'Dễ thương · San hô', { kind: 'fold', layout: 'cute', palette: 'coral', font: 'baloo', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Meo Meo', slogan: 'trời mưa vẫn vui!', phone: '', valance: 'Meo Meo' }),
+  T('m92-wordmark-red-12', 'Tiệc cưới · Đỏ', { kind: 'fold', layout: 'wordmark', palette: 'red', font: 'playfair', panels: 2, alternate: false, inks: 1 },
+    { brand: 'Quốc Bảo & Thu Hà', slogan: 'Cảm ơn đã đến chung vui', phone: '', valance: 'Quốc Bảo & Thu Hà' }),
+  T('m92-hotline-tile-13', 'Viễn thông · Gạch bông', { kind: 'hand', layout: 'hotline', palette: 'tile', font: 'montserrat', panels: 8, alternate: false, inks: 1 },
+    { brand: 'AN KHANG MOBILE', slogan: 'Kết nối mọi nơi', phone: '1800 9090', valance: 'AN KHANG MOBILE · 1800 9090' }),
+  T('m92-stack-navy-14', 'Bánh mì · Xanh navy', { kind: 'patio', layout: 'stack', palette: 'navy', font: 'baloo', panels: 4, alternate: true, inks: 2 },
+    { brand: 'BÁNH MÌ CÔ HÀ', slogan: 'Nóng giòn mỗi sáng', phone: '0933 198 019', valance: 'BÁNH MÌ CÔ HÀ · 0933 198 019' }),
+  T('m92-tile-mint-15', 'Gạch bông gấp · Xanh mint', { kind: 'fold', layout: 'tile', palette: 'mint', font: 'playfair', panels: 2, alternate: true, inks: 2 },
+    { brand: 'Gạch Bông Café', slogan: 'Sài Gòn xưa', phone: '0909 135 246', valance: 'Gạch Bông' }),
+  T('m92-brush-mustard-16', 'Trà quán · Vàng mù tạt', { kind: 'patio', layout: 'brush', palette: 'mustard', font: 'brush', panels: 4, alternate: false, inks: 2 },
+    { brand: 'TRÀ QUÁN AN NHIÊN', slogan: 'Thưởng trà – Tĩnh tâm', phone: '0909 246 135', valance: 'TRÀ QUÁN AN NHIÊN · 0909 246 135' }),
+  // m188
+  T('m188-badge-retro-10-pink-1', 'Spa · hồng xen trắng', { kind: 'hand', layout: 'badge', palette: 'pink', font: 'playfair', panels: 2, alternate: true, inks: 1 },
+    { brand: 'Lotus Spa', slogan: 'Chạm vào thư giãn', phone: '0938 222 333', valance: 'Lotus Spa · 0938 222 333' }),
+  T('m188-retro-cream-navy-2', 'Retro 70s · xanh navy xen trắng', { kind: 'patio', layout: 'retro', palette: 'navy', font: 'bungee', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Groovy', slogan: 'kem · nước ép', phone: '', valance: 'GROOVY · 0912 345 678' }),
+  T('m188-wordmark-sky-13-mint-3', 'Quán bia · xanh mint', { kind: 'patio', layout: 'wordmark', palette: 'mint', font: 'oswald', panels: 8, alternate: false, inks: 2 },
+    { brand: 'BIA TƯƠI QUỐC BẢO', slogan: 'Mát lạnh mỗi ngày', phone: '0912 345 678', valance: 'BIA TƯƠI QUỐC BẢO · 0912 345 678' }),
+  T('m188-patio-stack-mustard-6-mint-4', 'Bánh mì · xanh mint xen trắng', { kind: 'patio', layout: 'stack', palette: 'mint', font: 'baloo', panels: 4, alternate: true, inks: 2 },
+    { brand: 'BÁNH MÌ CÔ HÀ', slogan: 'Nóng giòn mỗi sáng', phone: '0933 198 019', valance: 'BÁNH MÌ CÔ HÀ · 0933 198 019' }),
+  T('m188-hand-badge-teal-0-beige-5', 'Nhà thuốc · be xen trắng', { kind: 'hand', layout: 'badge', palette: 'beige', font: 'montserrat', panels: 2, alternate: true, inks: 2 },
+    { brand: 'NHÀ THUỐC AN KHANG', slogan: 'Tận tâm vì sức khoẻ', phone: '1900 6868', valance: 'NHÀ THUỐC AN KHANG · 1900 6868' }),
+  T('m188-retro-navy-green-6', 'Retro 70s · xanh lá', { kind: 'hand', layout: 'retro', palette: 'green', font: 'bungee', panels: 2, alternate: false, inks: 2 },
+    { brand: 'Good Vibes', slogan: 'stay groovy', phone: '', valance: 'GOOD VIBES' }),
+  T('m188-wedding-navy-7', 'Tiệc cưới · xanh navy', { kind: 'fold', layout: 'wordmark', palette: 'navy', font: 'playfair', panels: 2, alternate: false, inks: 1 },
+    { brand: 'Quốc Bảo & Thu Hà', slogan: 'Cảm ơn đã đến chung vui', phone: '', valance: 'Quốc Bảo & Thu Hà' }),
+  T('m188-wordmark-sky-13-coral-8', 'Quán bia · san hô', { kind: 'patio', layout: 'wordmark', palette: 'coral', font: 'oswald', panels: 8, alternate: false, inks: 2 },
+    { brand: 'BIA TƯƠI QUỐC BẢO', slogan: 'Mát lạnh mỗi ngày', phone: '0912 345 678', valance: 'BIA TƯƠI QUỐC BẢO · 0912 345 678' }),
+  T('m188-stack-navy-16-teal-9', 'Bảo hiểm · xanh ngọc', { kind: 'hand', layout: 'stack', palette: 'teal', font: 'bvp', panels: 4, alternate: false, inks: 2 },
+    { brand: 'BẢO AN LIFE', slogan: 'Bảo vệ cả gia đình', phone: '1800 1234', valance: 'BẢO AN LIFE · 1800 1234' }),
+  T('m188-tile-wine-1-inkpaper-10', 'Gạch bông · giấy dó · mực son xen trắng', { kind: 'fold', layout: 'tile', palette: 'inkpaper', font: 'playfair', panels: 2, alternate: true, inks: 2 },
+    { brand: 'Gạch Bông Café', slogan: 'Sài Gòn xưa', phone: '0909 135 246', valance: 'Gạch Bông' }),
+  T('m188-brush-green-tile-11', 'Thư pháp · gạch bông lam', { kind: 'hand', layout: 'brush', palette: 'tile', font: 'brush', panels: 2, alternate: false, inks: 2 },
+    { brand: 'Trà Mộc', slogan: 'xanh mát · an lành', phone: '', valance: 'TRÀ MỘC · 0903 246 810' }),
+  T('m188-school-cream-12', 'Trường học · kem nâu', { kind: 'fold', layout: 'stack', palette: 'cream', font: 'bvp', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Trường Gia Khánh', slogan: 'Học vui – Học thật', phone: '028 3838 1234', valance: 'Trường Gia Khánh' }),
+  T('m188-land-sky-13', 'Bất động sản · xanh trời', { kind: 'fold', layout: 'stack', palette: 'sky', font: 'montserrat', panels: 2, alternate: false, inks: 2 },
+    { brand: 'AN KHANG LAND', slogan: 'Sống xanh ven sông', phone: '0909 888 999', valance: 'AN KHANG LAND · 0909 888 999' }),
+  T('m188-juice-purple-14', 'Nước ép · tím xen trắng', { kind: 'patio', layout: 'badge', palette: 'purple', font: 'baloo', panels: 4, alternate: true, inks: 2 },
+    { brand: 'ÉP TƯƠI GIA KHÁNH', slogan: 'Trái cây tươi mỗi ngày', phone: '0909 333 444', valance: 'ÉP TƯƠI GIA KHÁNH · 0909 333 444' }),
+  T('m188-retro-sky-wine-15', 'Retro 70s · đỏ rượu', { kind: 'fold', layout: 'retro', palette: 'wine', font: 'bungee', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Sunny Day', slogan: 'mưa nắng đều vui', phone: '', valance: 'SUNNY DAY' }),
+  T('m188-retro-cream-beige-16', 'Retro 70s · be xen trắng', { kind: 'patio', layout: 'retro', palette: 'beige', font: 'bungee', panels: 4, alternate: true, inks: 2 },
+    { brand: 'Groovy', slogan: 'kem · nước ép', phone: '', valance: 'GROOVY · 0912 345 678' }),
+  T('m188-tile-coral-11-green-17', 'Gạch bông gấp · xanh lá xen trắng', { kind: 'fold', layout: 'tile', palette: 'green', font: 'playfair', panels: 2, alternate: true, inks: 2 },
+    { brand: 'Gạch Bông Café', slogan: 'Sài Gòn xưa', phone: '0909 135 246', valance: 'Gạch Bông' }),
+  T('m188-hotline-coral-14-pink-18', 'Viễn thông · hồng xen trắng', { kind: 'hand', layout: 'hotline', palette: 'pink', font: 'oswald', panels: 2, alternate: true, inks: 2 },
+    { brand: 'AK MOBILE', slogan: 'Kết nối mọi miền', phone: '1800 1090', valance: 'AK MOBILE · 1800 1090' }),
+  T('m188-bank-coral-19', 'Ngân hàng · san hô xen trắng', { kind: 'hand', layout: 'badge', palette: 'coral', font: 'montserrat', panels: 2, alternate: true, inks: 2 },
+    { brand: 'AN KHANG BANK', slogan: 'Đồng hành cùng bạn', phone: '1900 6868', valance: 'AN KHANG BANK · 1900 6868' }),
+  T('m188-retro-tile-9-mint-20', 'Retro cầm tay · xanh mint', { kind: 'hand', layout: 'retro', palette: 'mint', font: 'bungee', panels: 2, alternate: false, inks: 2 },
+    { brand: 'Good Vibes', slogan: 'stay groovy', phone: '', valance: 'GOOD VIBES' }),
+  T('m188-resort-mint-tile-21', 'Resort · gạch bông lam xen trắng', { kind: 'patio', layout: 'stack', palette: 'tile', font: 'playfair', panels: 4, alternate: true, inks: 2 },
+    { brand: 'GIA KHÁNH RESORT', slogan: 'Biển xanh · nắng vàng', phone: '0912 678 678', valance: 'GIA KHÁNH RESORT · 0912 678 678' }),
+  T('m188-badge-candy-5-sky-22', 'Khách sạn · xanh trời', { kind: 'fold', layout: 'badge', palette: 'sky', font: 'playfair', panels: 2, alternate: false, inks: 2 },
+    { brand: 'SAO MAI HOTEL', slogan: 'Kỳ nghỉ trọn vẹn', phone: '0909 777 888', valance: 'SAO MAI HOTEL · 0909 777 888' }),
+  T('m188-brush-black-mint-23', 'Thư pháp · xanh mint', { kind: 'fold', layout: 'brush', palette: 'mint', font: 'brush', panels: 2, alternate: false, inks: 2 },
+    { brand: 'Tâm An', slogan: 'vạn sự an', phone: '', valance: 'Tâm An' }),
+  T('m188-retro-green-1-candy-24', 'Retro 70s · kẹo hồng', { kind: 'fold', layout: 'retro', palette: 'candy', font: 'bungee', panels: 4, alternate: false, inks: 2 },
+    { brand: 'Sunny Day', slogan: 'mưa nắng đều vui', phone: '', valance: 'SUNNY DAY' }),
+  T('m193-hotline-coral-14-pink-18-tile', 'Viễn thông · gạch bông lam', {'kind':'hand','layout':'hotline','palette':'tile','font':'oswald','panels':2,'alternate':true,'inks':2},
+    {'brand':'AK MOBILE','slogan':'Kết nối mọi miền','phone':'1800 1090','valance':'AK MOBILE · 1800 1090'}),
+  T('m193-wordmark-sky-13-coral-8-candy', 'Quán bia · kẹo hồng', {'kind':'patio','layout':'wordmark','palette':'candy','font':'oswald','panels':8,'alternate':false,'inks':2},
+    {'brand':'BIA TƯƠI QUỐC BẢO','slogan':'Mát lạnh mỗi ngày','phone':'0912 345 678','valance':'BIA TƯƠI QUỐC BẢO · 0912 345 678'}),
+  T('m193-wordmark-sky-13-coral-8-orange', 'Quán bia · cam', {'kind':'patio','layout':'wordmark','palette':'orange','font':'oswald','panels':8,'alternate':false,'inks':2},
+    {'brand':'BIA TƯƠI QUỐC BẢO','slogan':'Mát lạnh mỗi ngày','phone':'0912 345 678','valance':'BIA TƯƠI QUỐC BẢO · 0912 345 678'}),
+  T('m193-hotline-green-6-black', 'Viễn thông · đen', {'kind':'hand','layout':'hotline','palette':'black','font':'montserrat','panels':8,'alternate':false,'inks':1},
+    {'brand':'AN KHANG MOBILE','slogan':'Kết nối mọi nơi','phone':'1800 9090','valance':'AN KHANG MOBILE · 1800 9090'}),
+  T('m193-resort-mint-tile-21-beige', 'Resort · be', {'kind':'patio','layout':'stack','palette':'beige','font':'playfair','panels':4,'alternate':true,'inks':2},
+    {'brand':'GIA KHÁNH RESORT','slogan':'Biển xanh · nắng vàng','phone':'0912 678 678','valance':'GIA KHÁNH RESORT · 0912 678 678'}),
+  T('m193-tile-mint-9-green', 'Gạch bông · xanh lá', {'kind':'patio','layout':'tile','palette':'green','font':'playfair','panels':4,'alternate':true,'inks':2},
+    {'brand':'Sài Gòn Xưa','slogan':'cà phê · gạch bông','phone':'','valance':'CÀ PHÊ SÀI GÒN XƯA'}),
+  T('m193-tile-navy-teal', 'Gạch bông · xanh ngọc', {'kind':'fold','layout':'tile','palette':'teal','font':'playfair','panels':2,'alternate':true,'inks':2},
+    {'brand':'Gạch Bông Café','slogan':'Sài Gòn xưa','phone':'0909 135 246','valance':'Gạch Bông'}),
+  T('m193-wordmark-coral-4-sky', 'Trà sữa · xanh trời', {'kind':'patio','layout':'wordmark','palette':'sky','font':'baloo','panels':8,'alternate':true,'inks':1},
+    {'brand':'Trà Sữa Thu Hà','slogan':'Ngọt ngào mỗi ngày','phone':'0938 456 789','valance':'Trà Sữa Thu Hà · 0938 456 789'}),
+  T('m193-retro-tile-9-mint-20-mustard', 'Retro cầm tay · vàng mù tạt', {'kind':'hand','layout':'retro','palette':'mustard','font':'bungee','panels':2,'alternate':false,'inks':2},
+    {'brand':'Good Vibes','slogan':'stay groovy','phone':'','valance':'GOOD VIBES'}),
+  T('m193-retro-sky-wine-15-teal', 'Retro 70s · xanh ngọc', {'kind':'fold','layout':'retro','palette':'teal','font':'bungee','panels':4,'alternate':false,'inks':2},
+    {'brand':'Sunny Day','slogan':'mưa nắng đều vui','phone':'','valance':'SUNNY DAY'}),
+  T('m193-badge-retro-10-black', 'Spa · đen', {'kind':'hand','layout':'badge','palette':'black','font':'playfair','panels':2,'alternate':true,'inks':1},
+    {'brand':'Lotus Spa','slogan':'Chạm vào thư giãn','phone':'0938 222 333','valance':'Lotus Spa · 0938 222 333'}),
+  T('m193-retro-tile-12-cream', 'Retro 70s · kem nâu', {'kind':'patio','layout':'retro','palette':'cream','font':'bungee','panels':4,'alternate':true,'inks':2},
+    {'brand':'Groovy','slogan':'kem · nước ép','phone':'','valance':'GROOVY · 0912 345 678'}),
+  T('m193-garage-retro', 'Garage ô tô · retro 70s', {'kind':'patio','layout':'hotline','palette':'retro','font':'oswald','panels':4,'alternate':false,'inks':2},
+    {'brand':'AUTO QUỐC BẢO','slogan':'Sửa chữa · bảo dưỡng','phone':'0909 777 888','valance':'AUTO QUỐC BẢO · 0909 777 888'}),
+  T('m193-bank-cream', 'Ngân hàng · kem nâu', {'kind':'hand','layout':'badge','palette':'cream','font':'montserrat','panels':2,'alternate':true,'inks':2},
+    {'brand':'AN KHANG BANK','slogan':'Đồng hành cùng bạn','phone':'1900 6868','valance':'AN KHANG BANK · 1900 6868'}),
+  T('m193-patio-tile-teal-11-inkpaper', 'Cà phê · giấy dó · mực son', {'kind':'patio','layout':'tile','palette':'inkpaper','font':'playfair','panels':4,'alternate':true,'inks':2},
+    {'brand':'CÀ PHÊ GẠCH BÔNG','slogan':'Sài Gòn xưa','phone':'0966 135 579','valance':'CÀ PHÊ GẠCH BÔNG · 0966 135 579'}),
+  T('m193-stack-navy-16-cream', 'Bảo hiểm · kem nâu', {'kind':'hand','layout':'stack','palette':'cream','font':'bvp','panels':4,'alternate':false,'inks':2},
+    {'brand':'BẢO AN LIFE','slogan':'Bảo vệ cả gia đình','phone':'1800 1234','valance':'BẢO AN LIFE · 1800 1234'}),
+  T('m193-stack-wine-8-mustard', 'Bảo hiểm · vàng mù tạt', {'kind':'hand','layout':'stack','palette':'mustard','font':'bvp','panels':4,'alternate':false,'inks':2},
+    {'brand':'BẢO AN LIFE','slogan':'Bảo vệ cả gia đình','phone':'1800 1234','valance':'BẢO AN LIFE · 1800 1234'}),
+  T('m193-hotel-candy', 'Khách sạn · kẹo hồng', {'kind':'hand','layout':'badge','palette':'candy','font':'playfair','panels':2,'alternate':false,'inks':2},
+    {'brand':'AN NHIÊN HOTEL','slogan':'Resort & Spa','phone':'0258 3838 999','valance':'AN NHIÊN HOTEL'}),
+  T('m193-badge-candy-5-sky-22-coral', 'Khách sạn · san hô', {'kind':'fold','layout':'badge','palette':'coral','font':'playfair','panels':2,'alternate':false,'inks':2},
+    {'brand':'SAO MAI HOTEL','slogan':'Kỳ nghỉ trọn vẹn','phone':'0909 777 888','valance':'SAO MAI HOTEL · 0909 777 888'}),
+  T('m193-juice-purple-14-mustard', 'Nước ép · vàng mù tạt', {'kind':'patio','layout':'badge','palette':'mustard','font':'baloo','panels':4,'alternate':true,'inks':2},
+    {'brand':'ÉP TƯƠI GIA KHÁNH','slogan':'Trái cây tươi mỗi ngày','phone':'0909 333 444','valance':'ÉP TƯƠI GIA KHÁNH · 0909 333 444'}),
+  T('m193-cafe-fold-coral', 'Cà phê · san hô', {'kind':'fold','layout':'badge','palette':'coral','font':'oswald','panels':4,'alternate':true,'inks':2},
+    {'brand':'CÀ PHÊ PHỐ','slogan':'Đậm vị Sài Gòn','phone':'0918 222 444','valance':'CÀ PHÊ PHỐ'}),
+  T('m193-brush-black-tile', 'Thư pháp · gạch bông lam', {'kind':'fold','layout':'brush','palette':'tile','font':'brush','panels':2,'alternate':false,'inks':2},
+    {'brand':'Tâm An','slogan':'vạn sự an','phone':'','valance':'Tâm An'}),
+  T('m193-cute-black-3-teal', 'Dễ thương · xanh ngọc', {'kind':'hand','layout':'cute','palette':'teal','font':'baloo','panels':4,'alternate':true,'inks':2},
+    {'brand':'Bé Bông','slogan':'đi học không ướt','phone':'','valance':'Bé Bông'}),
+  T('m193-hotel-green', 'Khách sạn · xanh lá', {'kind':'hand','layout':'badge','palette':'green','font':'playfair','panels':2,'alternate':false,'inks':2},
+    {'brand':'AN NHIÊN HOTEL','slogan':'Resort & Spa','phone':'0258 3838 999','valance':'AN NHIÊN HOTEL'}),
+  T('m197-brush-black-tile-navy', 'Thư pháp · xanh navy', {'kind':'fold','layout':'brush','palette':'navy','font':'brush','panels':2,'alternate':false,'inks':2},
+    {'brand':'Tâm An','slogan':'vạn sự an','phone':'','valance':'Tâm An'}),
+  T('m197-wordmark-red-12-black', 'Tiệc cưới · đen', {'kind':'fold','layout':'wordmark','palette':'black','font':'playfair','panels':2,'alternate':false,'inks':1},
+    {'brand':'Quốc Bảo & Thu Hà','slogan':'Cảm ơn đã đến chung vui','phone':'','valance':'Quốc Bảo & Thu Hà'}),
+  T('m197-hotline-coral-14-pink-18-tile-orange', 'Viễn thông · cam', {'kind':'hand','layout':'hotline','palette':'orange','font':'oswald','panels':2,'alternate':true,'inks':2},
+    {'brand':'AK MOBILE','slogan':'Kết nối mọi miền','phone':'1800 1090','valance':'AK MOBILE · 1800 1090'}),
+  T('m197-tile-purple-wine', 'Gạch bông · đỏ rượu', {'kind':'patio','layout':'tile','palette':'wine','font':'playfair','panels':4,'alternate':true,'inks':2},
+    {'brand':'Hoa Tím Homestay','slogan':'Đà Lạt mộng mơ','phone':'0918 222 333','valance':'HOA TÍM HOMESTAY'}),
+  T('m197-wordmark-sky-13-mint-3-retro', 'Quán bia · retro 70s', {'kind':'patio','layout':'wordmark','palette':'retro','font':'oswald','panels':8,'alternate':false,'inks':2},
+    {'brand':'BIA TƯƠI QUỐC BẢO','slogan':'Mát lạnh mỗi ngày','phone':'0912 345 678','valance':'BIA TƯƠI QUỐC BẢO · 0912 345 678'}),
+  T('m197-patio-wordmark-teal-5-cream', 'Quán nước · kem nâu', {'kind':'patio','layout':'wordmark','palette':'cream','font':'montserrat','panels':8,'alternate':true,'inks':2},
+    {'brand':'NƯỚC MÍA AN KHANG','slogan':'Mát lạnh mỗi ngày','phone':'0909 135 246','valance':'NƯỚC MÍA AN KHANG · 0909 135 246'}),
+  T('m197-patio-wordmark-teal-5-purple', 'Quán nước · tím', {'kind':'patio','layout':'wordmark','palette':'purple','font':'montserrat','panels':8,'alternate':true,'inks':2},
+    {'brand':'NƯỚC MÍA AN KHANG','slogan':'Mát lạnh mỗi ngày','phone':'0909 135 246','valance':'NƯỚC MÍA AN KHANG · 0909 135 246'}),
+  T('m197-retro-navy-inkpaper', 'Retro 70s · giấy dó · mực son', {'kind':'hand','layout':'retro','palette':'inkpaper','font':'bungee','panels':2,'alternate':false,'inks':2},
+    {'brand':'Good Vibes','slogan':'stay groovy','phone':'','valance':'GOOD VIBES'}),
+  T('m197-retro-tile-12-cream-inkpaper', 'Retro 70s · giấy dó · mực son', {'kind':'patio','layout':'retro','palette':'inkpaper','font':'bungee','panels':4,'alternate':true,'inks':2},
+    {'brand':'Groovy','slogan':'kem · nước ép','phone':'','valance':'GROOVY · 0912 345 678'}),
+  T('m197-hand-cute-coral-13-candy', 'Tiệm bánh · kẹo hồng', {'kind':'hand','layout':'cute','palette':'candy','font':'baloo','panels':2,'alternate':false,'inks':2},
+    {'brand':'TIỆM BÁNH MOCHI','slogan':'Ngọt ngào cho bé','phone':'0918 246 357','valance':'TIỆM BÁNH MOCHI · 0918 246 357'}),
+  T('m197-tile-red-beige', 'Gạch bông · be', {'kind':'hand','layout':'tile','palette':'beige','font':'playfair','panels':2,'alternate':true,'inks':2},
+    {'brand':'Nhà Xưa','slogan':'quán cơm gia đình','phone':'','valance':'NHÀ XƯA'}),
+  T('m197-juice-retro', 'Nước ép · retro 70s', {'kind':'patio','layout':'badge','palette':'retro','font':'baloo','panels':4,'alternate':true,'inks':2},
+    {'brand':'ÉP TƯƠI GIA KHÁNH','slogan':'Trái cây tươi mỗi ngày','phone':'0909 333 444','valance':'ÉP TƯƠI GIA KHÁNH · 0909 333 444'}),
+  T('m197-hotel-green-cream', 'Khách sạn · kem nâu', {'kind':'hand','layout':'badge','palette':'cream','font':'playfair','panels':2,'alternate':false,'inks':2},
+    {'brand':'AN NHIÊN HOTEL','slogan':'Resort & Spa','phone':'0258 3838 999','valance':'AN NHIÊN HOTEL'}),
+  T('m197-patio-stack-mustard-6-retro', 'Bánh mì · retro 70s', {'kind':'patio','layout':'stack','palette':'retro','font':'baloo','panels':4,'alternate':true,'inks':2},
+    {'brand':'BÁNH MÌ CÔ HÀ','slogan':'Nóng giòn mỗi sáng','phone':'0933 198 019','valance':'BÁNH MÌ CÔ HÀ · 0933 198 019'}),
+  T('m197-cute-coral-11-orange', 'Dễ thương · cam', {'kind':'fold','layout':'cute','palette':'orange','font':'baloo','panels':4,'alternate':false,'inks':2},
+    {'brand':'Meo Meo','slogan':'trời mưa vẫn vui!','phone':'','valance':'Meo Meo'}),
+  T('m197-garage-cream', 'Garage ô tô · kem nâu', {'kind':'patio','layout':'hotline','palette':'cream','font':'oswald','panels':4,'alternate':false,'inks':2},
+    {'brand':'AUTO QUỐC BẢO','slogan':'Sửa chữa · bảo dưỡng','phone':'0909 777 888','valance':'AUTO QUỐC BẢO · 0909 777 888'}),
+  T('m197-bank-coral-19-black', 'Ngân hàng · đen', {'kind':'hand','layout':'badge','palette':'black','font':'montserrat','panels':2,'alternate':true,'inks':2},
+    {'brand':'AN KHANG BANK','slogan':'Đồng hành cùng bạn','phone':'1900 6868','valance':'AN KHANG BANK · 1900 6868'}),
+  T('m197-patio-badge-coral-4-pink', 'Quán ăn · hồng', {'kind':'patio','layout':'badge','palette':'pink','font':'playfair','panels':4,'alternate':true,'inks':2},
+    {'brand':'QUÁN NGON GIA KHÁNH','slogan':'Cơm nhà – Ấm lòng','phone':'0938 456 789','valance':'QUÁN NGON GIA KHÁNH · 0938 456 789'}),
+  T('m197-wordmark-purple-10-retro', 'Quà cưới · retro 70s', {'kind':'fold','layout':'wordmark','palette':'retro','font':'playfair','panels':1,'alternate':false,'inks':1},
+    {'brand':'Quốc Bảo & Thu Hà','slogan':'20.12.2026 · Cảm ơn đã đến chung vui','phone':'','valance':'Quốc Bảo & Thu Hà'}),
+  T('m197-brush-green-candy', 'Thư pháp · kẹo hồng', {'kind':'hand','layout':'brush','palette':'candy','font':'brush','panels':2,'alternate':false,'inks':2},
+    {'brand':'Trà Mộc','slogan':'xanh mát · an lành','phone':'','valance':'TRÀ MỘC · 0903 246 810'}),
+  T('m197-badge-retro-10-pink-1-teal', 'Spa · xanh ngọc', {'kind':'hand','layout':'badge','palette':'teal','font':'playfair','panels':2,'alternate':true,'inks':1},
+    {'brand':'Lotus Spa','slogan':'Chạm vào thư giãn','phone':'0938 222 333','valance':'Lotus Spa · 0938 222 333'}),
+  T('m197-telecom-retro', 'Viễn thông · retro 70s', {'kind':'hand','layout':'hotline','palette':'retro','font':'oswald','panels':2,'alternate':true,'inks':2},
+    {'brand':'AK MOBILE','slogan':'Kết nối mọi miền','phone':'1800 1090','valance':'AK MOBILE · 1800 1090'}),
+  T('m197-cute-pink-purple', 'Dễ thương · tím', {'kind':'hand','layout':'cute','palette':'purple','font':'baloo','panels':4,'alternate':true,'inks':2},
+    {'brand':'Thỏ Hồng','slogan':'che mưa cho bé','phone':'','valance':'Thỏ Hồng'}),
+  T('m197-brush-black-pink', 'Thư pháp · hồng', {'kind':'fold','layout':'brush','palette':'pink','font':'brush','panels':2,'alternate':false,'inks':2},
+    {'brand':'Tâm An','slogan':'vạn sự an','phone':'','valance':'Tâm An'}),
+  T('m199-tile-mint-9-black', 'Gạch bông · đen', {'kind':'patio','layout':'tile','palette':'black','font':'playfair','panels':4,'alternate':true,'inks':2},
+    {'brand':'Sài Gòn Xưa','slogan':'cà phê · gạch bông','phone':'','valance':'CÀ PHÊ SÀI GÒN XƯA'}),
+  T('m199-hotline-tile-13-inkpaper', 'Viễn thông · giấy dó · mực son', {'kind':'hand','layout':'hotline','palette':'inkpaper','font':'montserrat','panels':8,'alternate':false,'inks':1},
+    {'brand':'AN KHANG MOBILE','slogan':'Kết nối mọi nơi','phone':'1800 9090','valance':'AN KHANG MOBILE · 1800 9090'}),
+  T('m199-telco-sky', 'Viễn thông · xanh trời', {'kind':'hand','layout':'hotline','palette':'sky','font':'montserrat','panels':8,'alternate':false,'inks':1},
+    {'brand':'AN KHANG MOBILE','slogan':'Kết nối mọi nơi','phone':'1800 9090','valance':'AN KHANG MOBILE · 1800 9090'}),
+  T('m199-event-sky-green', 'Sự kiện · xanh lá', {'kind':'hand','layout':'wordmark','palette':'green','font':'montserrat','panels':8,'alternate':false,'inks':1},
+    {'brand':'AN KHANG FESTIVAL 2027','slogan':'Mùa hè sôi động','phone':'','valance':'AN KHANG FESTIVAL 2027'}),
+  T('m199-retro-tile-12-wine', 'Retro 70s · đỏ rượu', {'kind':'patio','layout':'retro','palette':'wine','font':'bungee','panels':4,'alternate':true,'inks':2},
+    {'brand':'Groovy','slogan':'kem · nước ép','phone':'','valance':'GROOVY · 0912 345 678'}),
+  T('m199-cute-pink-navy', 'Dễ thương · xanh navy', {'kind':'hand','layout':'cute','palette':'navy','font':'baloo','panels':4,'alternate':true,'inks':2},
+    {'brand':'Thỏ Hồng','slogan':'che mưa cho bé','phone':'','valance':'Thỏ Hồng'}),
+  T('m199-cute-black-3-teal-sky', 'Dễ thương · xanh trời', {'kind':'hand','layout':'cute','palette':'sky','font':'baloo','panels':4,'alternate':true,'inks':2},
+    {'brand':'Bé Bông','slogan':'đi học không ướt','phone':'','valance':'Bé Bông'}),
+  T('m199-badge-cream-13-mustard', 'Khách sạn · vàng mù tạt', {'kind':'fold','layout':'badge','palette':'mustard','font':'playfair','panels':2,'alternate':false,'inks':2},
+    {'brand':'SAO MAI HOTEL','slogan':'Kỳ nghỉ trọn vẹn','phone':'0909 777 888','valance':'SAO MAI HOTEL · 0909 777 888'}),
+  T('m199-resort-mint-tile-21-coral', 'Resort · san hô', {'kind':'patio','layout':'stack','palette':'coral','font':'playfair','panels':4,'alternate':true,'inks':2},
+    {'brand':'GIA KHÁNH RESORT','slogan':'Biển xanh · nắng vàng','phone':'0912 678 678','valance':'GIA KHÁNH RESORT · 0912 678 678'}),
+  T('m199-telco-pink', 'Viễn thông · hồng', {'kind':'hand','layout':'hotline','palette':'pink','font':'montserrat','panels':8,'alternate':false,'inks':1},
+    {'brand':'AN KHANG MOBILE','slogan':'Kết nối mọi nơi','phone':'1800 9090','valance':'AN KHANG MOBILE · 1800 9090'}),
+  T('m199-hand-stack-coral-1-retro', 'Trà sữa · retro 70s', {'kind':'hand','layout':'stack','palette':'retro','font':'baloo','panels':4,'alternate':false,'inks':2},
+    {'brand':'TRÀ SỮA BẢO NGỌC','slogan':'Ngọt ngào mỗi ngày','phone':'0937 111 333','valance':'TRÀ SỮA BẢO NGỌC · 0937 111 333'}),
+  T('m199-badge-candy-5-sky-22-coral-pink', 'Khách sạn · hồng', {'kind':'fold','layout':'badge','palette':'pink','font':'playfair','panels':2,'alternate':false,'inks':2},
+    {'brand':'SAO MAI HOTEL','slogan':'Kỳ nghỉ trọn vẹn','phone':'0909 777 888','valance':'SAO MAI HOTEL · 0909 777 888'}),
+  T('m199-badge-retro-10-black-tile', 'Spa · gạch bông lam', {'kind':'hand','layout':'badge','palette':'tile','font':'playfair','panels':2,'alternate':true,'inks':1},
+    {'brand':'Lotus Spa','slogan':'Chạm vào thư giãn','phone':'0938 222 333','valance':'Lotus Spa · 0938 222 333'}),
+  T('m199-retro-cream-candy', 'Retro 70s · kẹo hồng', {'kind':'patio','layout':'retro','palette':'candy','font':'bungee','panels':4,'alternate':true,'inks':2},
+    {'brand':'Groovy','slogan':'kem · nước ép','phone':'','valance':'GROOVY · 0912 345 678'}),
+  T('m199-hand-wordmark-mustard-8-purple', 'Mỹ phẩm · tím', {'kind':'hand','layout':'wordmark','palette':'purple','font':'playfair','panels':2,'alternate':true,'inks':1},
+    {'brand':'BẢO NGỌC BEAUTY','slogan':'Đẹp mỗi ngày','phone':'0909 789 123','valance':'BẢO NGỌC BEAUTY · 0909 789 123'}),
+  T('m199-hotel-2-beige', 'Khách sạn · be', {'kind':'fold','layout':'badge','palette':'beige','font':'playfair','panels':2,'alternate':false,'inks':2},
+    {'brand':'SAO MAI HOTEL','slogan':'Kỳ nghỉ trọn vẹn','phone':'0909 777 888','valance':'SAO MAI HOTEL · 0909 777 888'}),
+  T('m199-brush-red-cream', 'Thư pháp · kem nâu', {'kind':'hand','layout':'brush','palette':'cream','font':'brush','panels':2,'alternate':true,'inks':1},
+    {'brand':'Trà An Nhiên','slogan':'tĩnh tâm · thưởng trà','phone':'','valance':'An Nhiên'}),
+  T('m199-hotel-wine', 'Khách sạn · đỏ rượu', {'kind':'hand','layout':'badge','palette':'wine','font':'playfair','panels':2,'alternate':false,'inks':2},
+    {'brand':'AN NHIÊN HOTEL','slogan':'Resort & Spa','phone':'0258 3838 999','valance':'AN NHIÊN HOTEL'}),
+  T('m199-hotline-coral-14-pink-18-tile-orange-inkpaper', 'Viễn thông · giấy dó · mực son', {'kind':'hand','layout':'hotline','palette':'inkpaper','font':'oswald','panels':2,'alternate':true,'inks':2},
+    {'brand':'AK MOBILE','slogan':'Kết nối mọi miền','phone':'1800 1090','valance':'AK MOBILE · 1800 1090'}),
+  T('m199-school-cream-12-retro', 'Trường học · retro 70s', {'kind':'fold','layout':'stack','palette':'retro','font':'bvp','panels':4,'alternate':false,'inks':2},
+    {'brand':'Trường Gia Khánh','slogan':'Học vui – Học thật','phone':'028 3838 1234','valance':'Trường Gia Khánh'}),
+  T('m199-brush-red-inkpaper', 'Thư pháp · giấy dó · mực son', {'kind':'hand','layout':'brush','palette':'inkpaper','font':'brush','panels':2,'alternate':true,'inks':1},
+    {'brand':'Trà An Nhiên','slogan':'tĩnh tâm · thưởng trà','phone':'','valance':'An Nhiên'}),
+  T('m199-badge-retro-10-pink-1-teal-purple', 'Spa · tím', {'kind':'hand','layout':'badge','palette':'purple','font':'playfair','panels':2,'alternate':true,'inks':1},
+    {'brand':'Lotus Spa','slogan':'Chạm vào thư giãn','phone':'0938 222 333','valance':'Lotus Spa · 0938 222 333'}),
+  T('m199-wordmark-sky-13-red', 'Quán bia · đỏ', {'kind':'patio','layout':'wordmark','palette':'red','font':'oswald','panels':8,'alternate':false,'inks':2},
+    {'brand':'BIA TƯƠI QUỐC BẢO','slogan':'Mát lạnh mỗi ngày','phone':'0912 345 678','valance':'BIA TƯƠI QUỐC BẢO · 0912 345 678'}),
+  T('m199-hand-wordmark-mustard-8-orange', 'Mỹ phẩm · cam', {'kind':'hand','layout':'wordmark','palette':'orange','font':'playfair','panels':2,'alternate':true,'inks':1},
+    {'brand':'BẢO NGỌC BEAUTY','slogan':'Đẹp mỗi ngày','phone':'0909 789 123','valance':'BẢO NGỌC BEAUTY · 0909 789 123'}),
 ];
 export const defaultUmbData = (): UmbData => ({ ...UMB_TEMPLATES[0].data });
 
@@ -256,6 +629,7 @@ export const initials = (brand: string) => {
 export interface UmbLogo { href: string; ar: number } // ar = rộng/cao
 type Item =
   | { kind: 'logo'; y: number; h: number; w: number }
+  | { kind: 'deco'; y: number; h: number; w: number }
   | { kind: 'text'; y: number; size: number; text: string; fam: string; wt: number; fill: string; w: number };
 
 /** bề rộng khả dụng tại độ dài s (đã trừ vùng an toàn 2 bên) */
@@ -268,7 +642,7 @@ function layoutArt(g: UmbGeo, spec: UmbSpec, data: UmbData, cols: { ink: string;
   const brand = (data.brand || '').trim(), slogan = (data.slogan || '').trim(), phone = (data.phone || '').trim();
   const lay = spec.layout;
   const base = {
-    logo: lay === 'badge' ? 0.42 : lay === 'stack' ? 0.3 : 0,
+    logo: lay === 'badge' || STYLED(lay) ? 0.42 : lay === 'stack' ? 0.3 : 0,
     brand: lay === 'wordmark' ? 0.2 : lay === 'hotline' ? 0.12 : lay === 'badge' ? 0.14 : 0.13,
     slogan: lay === 'wordmark' ? 0.08 : 0.07,
     phone: lay === 'hotline' ? 0.16 : lay === 'stack' ? 0.095 : 0,
@@ -301,14 +675,15 @@ function layoutArt(g: UmbGeo, spec: UmbSpec, data: UmbData, cols: { ink: string;
       pushText(slogan, A * base.slogan * k, BODY, 600, cols.ink2, 2);
       if (phone) pushText(phone, A * base.phone * k, lay === 'hotline' ? 'Oswald' : f.family, lay === 'hotline' ? 700 : f.weight, cols.ink2, 1);
     } else {
-      pushText(slogan, A * base.slogan * k, BODY, 600, cols.ink2, 2);
+      pushText(slogan, A * base.slogan * k, lay === 'retro' || lay === 'cute' || lay === 'brush' ? f.family : BODY, lay === 'brush' || lay === 'retro' ? f.weight : 600, cols.ink2, 2);
     }
+    if (STYLED(lay)) { const h = A * 0.07 * k; items.push({ kind: 'deco', y, h, w: A * 0.55 * k }); y += h + gap; }
     const total = y - gap;
     const top = y0 - total / 2;
     // dời + kiểm tra vừa bề rộng múi tại mép trên từng phần tử
     let ok = true;
     for (const itm of items) {
-      if (itm.kind === 'logo') {
+      if (itm.kind === 'logo' || itm.kind === 'deco') {
         itm.y += top;
         if (itm.w > availAt(g, itm.y)) ok = false;
       } else {
@@ -318,7 +693,7 @@ function layoutArt(g: UmbGeo, spec: UmbSpec, data: UmbData, cols: { ink: string;
       }
     }
     const last = items[items.length - 1];
-    const bottom = last ? (last.kind === 'logo' ? last.y + last.h : last.y + last.size * 0.25) : y0;
+    const bottom = last ? (last.kind !== 'text' ? last.y + last.h : last.y + last.size * 0.25) : y0;
     if (bottom > g.L * (1 - g.sc) - g.margin * 1.6) ok = false;
     if (ok || k < 0.3) return items;
     k *= 0.95;
@@ -333,6 +708,52 @@ function PanelArt({ g, spec, data, cols, logo }: { g: UmbGeo; spec: UmbSpec; dat
   return (
     <g data-art="1">
       {items.map((it, i) => {
+        if (it.kind === 'deco') {
+          const w = it.w, h = it.h, y = it.y, I = cols.ink, I2 = cols.ink2, L = spec.layout;
+          if (L === 'brush') return <path key={i} d={`M${f1(-w / 2)} ${f1(y + h * 0.6)}Q0 ${f1(y)} ${f1(w / 2)} ${f1(y + h * 0.4)}L${f1(w / 2)} ${f1(y + h * 0.75)}Q0 ${f1(y + h * 0.55)} ${f1(-w / 2)} ${f1(y + h)}Z`} fill={I} />;
+          if (L === 'retro') return <g key={i}>{[I, I2, I].map((c, j) => <rect key={j} x={f1(-w / 2)} y={f1(y + (j * h) / 3)} width={f1(w)} height={f1((h / 3) * 0.7)} fill={c} />)}</g>;
+          const n = L === 'tile' ? 5 : 7, st = w / n;
+          return <g key={i}>{Array.from({ length: n }, (_, j) => { const x = -w / 2 + st * (j + 0.5), c = j % 2 ? I2 : I, yc = y + h / 2;
+            return L === 'tile' ? <path key={j} d={`M${f1(x)} ${f1(y)}L${f1(x + h / 2)} ${f1(yc)}L${f1(x)} ${f1(y + h)}L${f1(x - h / 2)} ${f1(yc)}Z`} fill={c} />
+              : <circle key={j} cx={f1(x)} cy={f1(yc + (j % 2 ? h * 0.25 : -h * 0.25))} r={f1(h * 0.22)} fill={I2} />; })}</g>;
+        }
+        if (it.kind === 'logo' && !logo && STYLED(spec.layout)) {
+          const r = it.h / 2, cy = it.y + r, I = cols.ink, I2 = cols.ink2, L = spec.layout;
+          if (L === 'brush') {
+            const R = r * 0.86, C = 2 * Math.PI * R, ini = initials(data.brand), sz = Math.min(R * 0.9, (R * 1.35) / Math.max(0.1, textW(ini, 100, f.family, f.weight) / 100)), q = r * 0.4, sx = r * 0.5, sy = cy + r * 0.38;
+            return <g key={i} data-logo="1">
+              <circle cx={0} cy={f1(cy)} r={f1(R)} fill="none" stroke={I} strokeWidth={f1(R * 0.14)} strokeLinecap="round" strokeDasharray={`${f1(C * 0.84)} ${f1(C)}`} strokeDashoffset={f1(C * 0.16)} />
+              <text x={0} y={f1(cy + sz * 0.34)} textAnchor="middle" fontFamily={`"${f.family}"`} fontWeight={f.weight} fontSize={f1(sz)} fill={I}>{ini}</text>
+              <rect x={f1(sx)} y={f1(sy)} width={f1(q)} height={f1(q)} fill="none" stroke={I2} strokeWidth={f1(q * 0.12)} />
+              <path d={`M${f1(sx + q * 0.26)} ${f1(sy + q * 0.38)}h${f1(q * 0.48)}M${f1(sx + q * 0.5)} ${f1(sy + q * 0.22)}v${f1(q * 0.56)}M${f1(sx + q * 0.26)} ${f1(sy + q * 0.64)}h${f1(q * 0.48)}`} stroke={I2} strokeWidth={f1(q * 0.09)} />
+            </g>;
+          }
+          if (L === 'tile') {
+            const D = (k2: number) => `M0 ${f1(cy - r * k2)}L${f1(r * k2)} ${f1(cy)}L0 ${f1(cy + r * k2)}L${f1(-r * k2)} ${f1(cy)}Z`;
+            return <g key={i} data-logo="1">
+              <path d={D(0.98)} fill={I} /><path d={D(0.62)} fill={I2} /><path d={D(0.32)} fill={I} />
+              {[[0, -0.62], [0.62, 0], [0, 0.62], [-0.62, 0]].map(([dx, dy], j) => <circle key={j} cx={f1(r * dx * 0.5)} cy={f1(cy + r * dy * 0.5)} r={f1(r * 0.07)} fill={I} />)}
+              <circle cx={0} cy={f1(cy)} r={f1(r * 0.1)} fill={I2} />
+            </g>;
+          }
+          if (L === 'retro') {
+            const by = cy + r * 0.72, sw = r * 0.24;
+            return <g key={i} data-logo="1">
+              {[I, I2, I].map((c, j) => { const rr = r * 1.0 - sw / 2 - j * sw * 1.12; return <path key={j} d={`M${f1(-rr)} ${f1(by)}A${f1(rr)} ${f1(rr)} 0 0 1 ${f1(rr)} ${f1(by)}`} fill="none" stroke={c} strokeWidth={f1(sw)} />; })}
+              <circle cx={0} cy={f1(by)} r={f1(r * 0.22)} fill={I2} />
+            </g>;
+          }
+          const e = r * 0.74, c2 = cy + r * 0.16, sw = e * 0.09;
+          const star = (sx: number, sy: number, rr: number) => `M${f1(sx)} ${f1(sy - rr)}Q${f1(sx + rr * 0.18)} ${f1(sy - rr * 0.18)} ${f1(sx + rr)} ${f1(sy)}Q${f1(sx + rr * 0.18)} ${f1(sy + rr * 0.18)} ${f1(sx)} ${f1(sy + rr)}Q${f1(sx - rr * 0.18)} ${f1(sy + rr * 0.18)} ${f1(sx - rr)} ${f1(sy)}Q${f1(sx - rr * 0.18)} ${f1(sy - rr * 0.18)} ${f1(sx)} ${f1(sy - rr)}Z`;
+          return <g key={i} data-logo="1">
+            <path d={`M${f1(-e * 0.92)} ${f1(c2 - e * 0.2)}L${f1(-e * 0.78)} ${f1(c2 - e * 1.05)}L${f1(-e * 0.28)} ${f1(c2 - e * 0.72)}M${f1(e * 0.92)} ${f1(c2 - e * 0.2)}L${f1(e * 0.78)} ${f1(c2 - e * 1.05)}L${f1(e * 0.28)} ${f1(c2 - e * 0.72)}`} fill="none" stroke={I} strokeWidth={f1(sw)} strokeLinejoin="round" />
+            <ellipse cx={0} cy={f1(c2)} rx={f1(e)} ry={f1(e * 0.82)} fill="none" stroke={I} strokeWidth={f1(sw)} />
+            <circle cx={f1(-e * 0.36)} cy={f1(c2 - e * 0.06)} r={f1(e * 0.1)} fill={I} /><circle cx={f1(e * 0.36)} cy={f1(c2 - e * 0.06)} r={f1(e * 0.1)} fill={I} />
+            <path d={`M${f1(-e * 0.18)} ${f1(c2 + e * 0.2)}q${f1(e * 0.09)} ${f1(e * 0.13)} ${f1(e * 0.18)} 0q${f1(e * 0.09)} ${f1(e * 0.13)} ${f1(e * 0.18)} 0`} stroke={I} strokeWidth={f1(sw * 0.7)} fill="none" strokeLinecap="round" />
+            <ellipse cx={f1(-e * 0.58)} cy={f1(c2 + e * 0.26)} rx={f1(e * 0.15)} ry={f1(e * 0.1)} fill={I2} /><ellipse cx={f1(e * 0.58)} cy={f1(c2 + e * 0.26)} rx={f1(e * 0.15)} ry={f1(e * 0.1)} fill={I2} />
+            <path d={star(-r * 0.8, c2 + e * 0.5, r * 0.14)} fill={I2} /><path d={star(r * 0.8, c2 + e * 0.4, r * 0.11)} fill={I2} />
+          </g>;
+        }
         if (it.kind === 'logo') {
           if (logo) return <image key={i} href={logo.href} x={f1(-it.w / 2)} y={f1(it.y)} width={f1(it.w)} height={f1(it.h)} preserveAspectRatio="xMidYMid meet" data-logo="1" />;
           const r = it.h / 2, cy = it.y + r, ini = initials(data.brand);

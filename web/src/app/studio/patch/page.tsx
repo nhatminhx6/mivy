@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  PT_BACKINGS, PT_BORDERS, PT_FIELDS, PT_FONTS, PT_FONT_CSS, PT_ICONS, PT_KINDS, PT_LAYOUTS, PT_PALETTES, PT_SAMPLES, PT_SHAPES, PT_TEMPLATES,
+  PT_BACKINGS, PT_BORDERS, PT_FIELDS, PT_FONTS, PT_FONT_CSS, PT_ICONS, PT_KINDS, PT_LAYOUTS, PT_PALETTES, PT_SAMPLES, PT_SHAPES, PT_STYLES, PT_TEMPLATES,
   PatchSpecSheet, PatchSvg, borderAllowed, defaultPtSpec, ptAnalyze, ptKind, ptPalette, ptShape, sampleOf, threadName, usePtFonts,
   type PtData, type PtLayout, type PtSpec, type PtTemplate,
 } from '@/lib/patch-engine';
@@ -56,7 +56,8 @@ export default function PatchPage() {
   const [logoQ, setLogoQ] = useState('');
   const [qty, setQty] = useState(100);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [tplId, setTplId] = useState(PT_TEMPLATES[0].id);
   const refs = { art: useRef<HTMLDivElement | null>(null), tex: useRef<HTMLDivElement | null>(null), satin: useRef<HTMLDivElement | null>(null), fill: useRef<HTMLDivElement | null>(null), elem: useRef<HTMLDivElement | null>(null), print: useRef<HTMLDivElement | null>(null), sheet: useRef<HTMLDivElement | null>(null) };
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -158,12 +159,17 @@ export default function PatchPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${PT_TEMPLATES.length})`}>
+              <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="pt-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...PT_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {PT_TEMPLATES.map((t) => {
+                {PT_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const ts = ptShape(t.spec.shape);
                   const tspec = { ...spec, ...t.spec } as PtSpec;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="pt-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="pt-tpl" data-mau={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${tplId === t.id ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg grid place-items-center p-3 aspect-square" style={{ background: fabricBg }}>
                         <div style={box(ts.w, ts.h)}>
@@ -292,9 +298,7 @@ export default function PatchPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.length || 0])} refitKey={`${spec.shape}|${spec.kind}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.length || 0])} refitKey={`${spec.shape}|${spec.kind}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="rounded-lg grid place-items-center p-6" style={{ background: fabricBg }}>
                 <div data-testid="pt-preview" style={{ ...box(sh.w, sh.h), maxWidth: 320 }}>

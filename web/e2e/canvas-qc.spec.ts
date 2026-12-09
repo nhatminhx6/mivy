@@ -156,7 +156,7 @@ test('Tranh canvas: mẫu, khổ, mép, ảnh mờ, file in, 3D', async ({ page 
   expect(jpg.length).toBeGreaterThan(50_000);
 
   // 6) bộ 3 tấm → 3 trang PDF
-  await tpls.nth(n - 1).click();
+  await page.locator('[data-testid="cv-tpl"][data-mau="triptych"]').click();
   await page.waitForTimeout(300);
   expect((await printDims(page)).length).toBe(3);
   const pdf3 = fs.readFileSync(await grab('cv-pdf'));

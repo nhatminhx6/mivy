@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, Download, FileDown, ImagePlus, Leaf, Loader2, Trash2 } from 'lucide-react';
 import {
-  PB_FIELDS, PB_FILMS, PB_FONTS, PB_FONT_CSS, PB_INKS, PB_KINDS, PB_LAYOUTS, PB_MARGIN, PB_TEMPLATES,
+  PB_FIELDS, PB_FILMS, PB_FONTS, PB_FONT_CSS, PB_INKS, PB_KINDS, PB_LAYOUTS, PB_MARGIN, PB_STYLES, PB_TEMPLATES,
   PlasticBagSvg, defaultPBData, logoToMask, pbFilm, pbInk, pbLayout, pbLowContrast, pbSize, sizesOf, usePBFonts,
   type PBData, type PBKind, type PBLogo, type PBSpec,
 } from '@/lib/plasticbag-engine';
@@ -28,7 +28,8 @@ export default function PlasticBagPage() {
   const [data, setData] = useState<PBData>(defaultPBData());
   const [edited, setEdited] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [logoSrc, setLogoSrc] = useState('');
   const [thr, setThr] = useState(150);
   const [invert, setInvert] = useState(false);
@@ -136,7 +137,7 @@ export default function PlasticBagPage() {
   const orderTitle = `${kindName} ${sz.name} · màng ${film.name.toLowerCase()} · ${nInk} màu · in ${spec.faces} mặt${spec.bio ? ' · tự huỷ sinh học' : ''}`;
   const material = spec.bio ? 'Túi tự huỷ sinh học' : spec.kind === 'die' ? 'Túi xốp HD quai đục lỗ' : 'Túi PE quai xách (túi xốp quai)';
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
-  const tpls = PB_TEMPLATES; // thứ tự cố định (không nhảy chỗ khi đổi loại túi) — mẫu tự đổi loại túi theo mẫu
+  const tpls = PB_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter); // thứ tự cố định (không nhảy chỗ khi đổi loại túi) — mẫu tự đổi loại túi theo mẫu
 
   return (
     <div className="p-6 lg:p-8">
@@ -152,13 +153,19 @@ export default function PlasticBagPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${PB_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="pb-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...PB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
                 {tpls.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.film === t.spec.film && spec.font === t.spec.font && spec.inks.join() === t.spec.inks.join() && spec.kind === t.spec.kind;
                   const ts: PBSpec = { ...spec, ...t.spec, size: t.spec.kind === 'die' ? 'd30' : 't30' };
                   const td = edited ? data : { ...defaultPBData(), ...(t.data || {}) };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pb-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden p-3" style={{ background: SCENE_BG }}>
                         <div className="mx-auto" style={{ aspectRatio: `${pbSize(ts.size).w} / ${pbSize(ts.size).h}`, maxHeight: 190, filter: 'drop-shadow(0 3px 5px rgba(0,0,0,0.18))' }}>
@@ -280,9 +287,7 @@ export default function PlasticBagPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`${tab === '3d' ? 'hidden' : ''}`} data-testid="pb-flat">
               <div className={`grid ${two ? 'grid-cols-2' : 'grid-cols-1'} gap-3 rounded-lg p-4`} style={{ background: SCENE_BG }}>
                 <div>

@@ -5,7 +5,7 @@
 import { useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  BM_BLEED_MM, BM_FIELDS, BM_FONTS, BM_FONT_CSS, BM_MATERIALS, BM_PALETTES, BM_SHEETS, BM_SIZES, BM_TASSELS, BM_TEMPLATES, BM_TOPS,
+  BM_BLEED_MM, BM_FIELDS, BM_FONTS, BM_FONT_CSS, BM_MATERIALS, BM_PALETTES, BM_SHEETS, BM_SIZES, BM_TASSELS, BM_TEMPLATES, BM_TOPS, BM_STYLES,
   BookmarkSheetSvg, BookmarkSvg, bmSheetFit, bmSize, sampleFor, useBMFonts, type BMData, type BMSpec, type BMTemplate,
 } from '@/lib/bookmark-engine';
 import { selfContainedSvg, svgFileBlob, svgToCanvas, svgToPng } from '@/lib/svg-export';
@@ -65,7 +65,8 @@ export default function BookmarkPage() {
   const [photo, setPhoto] = useState('');
   const [sheetId, setSheetId] = useState('a4');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
+  const [styleFilter, setStyleFilter] = useState('all');
   const logoRef = useRef<HTMLInputElement>(null);
   const photoRef = useRef<HTMLInputElement>(null);
   const frontRef = useRef<HTMLDivElement | null>(null);
@@ -182,12 +183,16 @@ export default function BookmarkPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${BM_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="bm-styles">
+                <button type="button" className={chip(styleFilter === 'all')} onClick={() => setStyleFilter('all')}>Mọi phong cách</button>
+                {BM_STYLES.map((x) => <button key={x.id} type="button" className={chip(styleFilter === x.id)} onClick={() => setStyleFilter(x.id)}>{x.name}</button>)}
+              </div>
               <div className="grid grid-cols-4 sm:grid-cols-6 xl:grid-cols-6 gap-2.5">
-                {BM_TEMPLATES.map((t) => {
+                {BM_TEMPLATES.filter((t) => styleFilter === 'all' || BM_STYLES.find((x) => x.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = t.id === tplId;
                   const tdata = dirty ? switchData(data, tpl, t) : sampleFor(t);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="bm-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="bm-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-ink/[0.04] py-2 grid place-items-center" style={{ aspectRatio: '1 / 2' }}>
                         <div style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}`, height: '100%', filter: 'drop-shadow(0 4px 8px rgba(15,23,42,0.18))' }}>
@@ -289,9 +294,7 @@ export default function BookmarkPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, photo.length])} refitKey={`${spec.size}|${spec.top}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, photo.length])} refitKey={`${spec.size}|${spec.top}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`grid grid-cols-2 gap-4 rounded-lg bg-ink/[0.04] p-3 justify-items-center ${tab === '3d' ? 'hidden' : ''}`} data-testid="bm-flat">
               {(['front', 'back'] as const).map((side) => (
                 <div key={side} className="w-full flex flex-col items-center">

@@ -72,7 +72,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Hộp bánh: mọi loại × khổ × mẫu × cửa sổ, file in, 3D', async ({ page }) => {
-  test.setTimeout(900_000);
+  test.setTimeout(4296320);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -98,6 +98,7 @@ test('Hộp bánh: mọi loại × khổ × mẫu × cửa sổ, file in, 3D', a
         const r = await audit(page, `loại ${k} khổ ${s} mẫu ${i}`);
         expect(r.wmm).toBeGreaterThan(200);
         if (k === 1) expect(r.insertHoles, 'khay cupcake đủ lỗ').toBe([2, 4, 6][s]);
+        if (k === 0 && s === 1 && i >= 44) await page.locator('[data-testid="cb-flat"] svg').screenshot({ path: path.join(OUT, `mau-${i}.png`) });
         combos++;
       }
       // mọi hình cửa sổ trên 3 mẫu khác font

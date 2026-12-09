@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
   PL_BLEED_MM, PL_FIELDS, PL_FONTS, PL_FONT_CSS, PL_KINDS, PL_LAYOUTS, PL_LETTERS, PL_MATERIALS, PL_PALETTES,
-  PlaqueSvg, ROOM_EN_DEFAULT, defaultPLData, plGeom, plMaterial, plPalette, plSize, sizesOf, templatesOf, usePLFonts,
+  PlaqueSvg, ROOM_EN_DEFAULT, defaultPLData, plGeom, plMaterial, plPalette, plSize, sizesOf, templatesOf, usePLFonts, PL_STYLES,
   type PLData, type PLKind, type PLSpec,
 } from '@/lib/plaque-engine';
 import { svgFileBlob, svgToPng, svgToSizedPdf } from '@/lib/svg-export';
@@ -43,7 +43,8 @@ export default function PlaquePage() {
   const [data, setData] = useState<PLData>(defaultPLData());
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const previewRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const texRef = useRef<HTMLDivElement | null>(null);
@@ -149,8 +150,11 @@ export default function PlaquePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${tpls.length})`}>
+              {spec.kind === 'company' && <div className="flex flex-wrap gap-1.5 mb-3" data-testid="pl-styles">
+                {PL_STYLES.map((st) => <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>)}
+              </div>}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {tpls.map((t) => {
+                {tpls.filter((t) => styleFilter === 'all' || spec.kind !== 'company' || t.spec.layout === styleFilter).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.material === t.spec.material;
                   const ts = plSize(t.spec.size);
                   return (
@@ -249,9 +253,7 @@ export default function PlaquePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'rounded-lg bg-[#ECE7DE] p-4 flex items-center justify-center'} style={{ aspectRatio: '4 / 3' }}>
               <div ref={previewRef} style={{ width: '100%', aspectRatio: `${sz.wMm} / ${sz.hMm}`, maxHeight: '100%', filter: 'drop-shadow(0 8px 14px rgba(40,30,20,0.28))' }} data-testid="pl-preview">
                 <PlaqueSvg spec={spec} data={data} logo={logo} style={{ width: '100%', height: '100%', display: 'block' }} />

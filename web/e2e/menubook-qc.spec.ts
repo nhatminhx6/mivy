@@ -45,7 +45,7 @@ async function audit(page: Page, label: string) {
 const pdfPages = (buf: Buffer) => (buf.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
 
 test('Menu dạng sổ: mọi phong cách, chia trang, ảnh món, tải file', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1531040);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -86,6 +86,7 @@ test('Menu dạng sổ: mọi phong cách, chia trang, ảnh món, tải file', 
   // 3) thực đơn dài: tự tăng trang (≤16); ép 4 trang → báo tràn
   const long = ['## Món nướng | Grill', ...Array.from({ length: 40 }, (_, i) => `Món nướng đặc sắc số ${i + 1} với tên khá dài để xuống dòng | ${59 + i}k | Ướp sả ớt, nướng than hoa, ăn kèm rau sống và nước chấm nhà làm | Grilled dish ${i + 1} | ${i % 3 === 0 ? 'cay' : i % 3 === 1 ? 'chay best' : ''}`),
     '## Đồ uống | Drinks', ...Array.from({ length: 20 }, (_, i) => `Nước ép trái cây ${i + 1} | ${25 + i}k | Ép tươi mỗi ngày | Fresh juice ${i + 1}`)].join('\n');
+  await page.getByTestId('mb-menu-paste-toggle').click(); // ô dán nhanh nằm dưới bảng sửa món
   await page.getByTestId('mb-menu').fill(long);
   const rl = await audit(page, 'thực đơn dài');
   expect(rl.pages).toBeGreaterThan(4);

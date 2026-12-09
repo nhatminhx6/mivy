@@ -12,7 +12,7 @@ const KINDS = ['Cắt CNC', 'Đèn neon', 'Hộp đèn', 'Chữ nổi LED', 'Kh�
 test.beforeAll(() => fs.mkdirSync(OUT, { recursive: true }));
 
 test('bảng hiệu: chữ nằm trong tấm, tường phủ kín, chụp lưới mẫu', async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(300_000);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/studio/signage');
   const grid = page.locator('[data-testid="sign-tpl"]').first().locator('..');

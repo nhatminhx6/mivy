@@ -35,13 +35,13 @@ async function audit(page: Page, label: string) {
     return { n, bad, overlaps, valMin };
   });
   expect(r.n, `${label}: có chữ`).toBeGreaterThanOrEqual(1);
-  expect(r.bad, `${label}: chữ lòi`).toEqual([]);
-  expect(r.overlaps, `${label}: chữ đè`).toEqual([]);
+  expect.soft(r.bad, `${label}: chữ lòi`).toEqual([]);
+  expect.soft(r.overlaps, `${label}: chữ đè`).toEqual([]);
   return r;
 }
 
 test('Mái hiên: mọi mẫu × bề ngang, chia khổ, tải file, 3D', async ({ page }) => {
-  test.setTimeout(600_000);
+  test.setTimeout(2_520_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -53,8 +53,9 @@ test('Mái hiên: mọi mẫu × bề ngang, chia khổ, tải file, 3D', async 
 
   for (const w of ['2 m', '4 m', '6 m']) {
     await page.getByTestId('aw-width').filter({ hasText: new RegExp(`^${w}$`) }).click();
-    for (const name of names) {
-      await tpl.filter({ hasText: name }).click();
+    for (let ni = 0; ni < names.length; ni++) {
+      const name = names[ni];
+      await tpl.nth(ni).click();
       const r = await audit(page, `${name} @ ${w}`);
       // chữ tên quán trên diềm đủ lớn đọc từ phố (≥ 80mm cỡ chữ, trừ layout lặp/tách đã chia nhỏ hộp)
       expect(r.valMin, `${name} @ ${w}: chữ diềm quá nhỏ`).toBeGreaterThanOrEqual(w === '2 m' ? 45 : 60);
@@ -107,7 +108,7 @@ test('Mái hiên: mọi mẫu × bề ngang, chia khổ, tải file, 3D', async 
 
   // 3D cả 3 loại
   for (const name of ['Cà phê sọc nâu', 'Tiệm bánh vòm hồng', 'Tiệm bánh kiểu Pháp']) {
-    await tpl.filter({ hasText: name }).click();
+    await tpl.filter({ hasText: name }).first().click();
     await page.waitForTimeout(600);
     const u = await page.evaluate(() => (window as unknown as { __awSnap: (w: number, h: number) => Promise<string> }).__awSnap(1200, 900));
     const buf = Buffer.from(u.split(',')[1], 'base64');

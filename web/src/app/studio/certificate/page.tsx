@@ -40,7 +40,7 @@ export default function CertificatePage() {
   const [dirty, setDirty] = useState(false);
   const [styleFilter, setStyleFilter] = useState('all');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [idx, setIdx] = useState(0);
   const [printing, setPrinting] = useState(false);
   const [logo, setLogo] = useState(''); const [seal, setSeal] = useState(''); const [sig, setSig] = useState('');
@@ -161,7 +161,7 @@ export default function CertificatePage() {
     const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.kind === t.spec.kind && spec.orient === t.spec.orient;
     const td = dirty ? { ...data, list: '' } : samplePreset(t.preset);
     return (
-      <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="ct-tpl" data-kind={t.spec.kind}
+      <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="ct-tpl" data-mau={t.id} data-kind={t.spec.kind}
         className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
         <div className="flex items-center justify-center bg-slate-100/60 rounded-md overflow-hidden" style={{ aspectRatio: '297 / 210' }}>
           <div className="shadow-sm h-full" style={{ aspectRatio: t.spec.orient === 'land' ? '297 / 210' : '210 / 297' }}>
@@ -337,9 +337,7 @@ export default function CertificatePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước{people.length > 1 ? ` · tấm ${cur + 1}/${people.length}` : ''}</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, cur, logo.length, seal.length, sig.length])} refitKey={`${spec.orient}|${spec.size}`} debounce={500} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, cur, logo.length, seal.length, sig.length])} refitKey={`${spec.orient}|${spec.size}`} debounce={500} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : ''}>
               <div ref={flatRef} className="mx-auto shadow-[0_10px_30px_-10px_rgba(15,23,42,0.35)]" style={{ aspectRatio: ar, maxHeight: '62vh' }} data-testid="ct-flat">
                 <CertificateSvg spec={spec} data={data} index={cur} {...imgs} style={{ width: '100%', height: '100%', display: 'block' }} />

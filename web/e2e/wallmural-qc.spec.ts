@@ -122,7 +122,7 @@ test('Tranh dán tường: mẫu × khổ × cửa, chia tấm, file in, ảnh, 
   expect(png.readUInt32BE(16)).toBe(2400);
 
   // ảnh khách nhỏ → cảnh báo dpi
-  await tpls.nth(nT - 1).click();
+  await page.locator('[data-testid="wm-tpl"][data-mau="photo-sunset"]').click();
   const small = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 400; c.height = 300; const x = c.getContext('2d')!; x.fillStyle = '#4a7'; x.fillRect(0, 0, 400, 300); x.fillStyle = '#fff'; x.fillRect(100, 80, 200, 140); return c.toDataURL('image/png'); });
   const imgPath = path.join(OUT, 'anh-nho.png'); fs.writeFileSync(imgPath, Buffer.from(small.split(',')[1], 'base64'));
   await page.getByTestId('wm-photo').setInputFiles(imgPath);

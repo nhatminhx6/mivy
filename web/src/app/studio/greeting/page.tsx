@@ -72,7 +72,7 @@ export default function GreetingPage() {
   const [styleFilter, setStyleFilter] = useState('all');
   const [pv, setPv] = useState(-1); // người nhận đang xem trước (-1 = "Quý khách hàng")
   const [pdfRcp, setPdfRcp] = useState<Recipient>(GENERIC_RECIPIENT);
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [busy, setBusy] = useState('');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const hidden = useRef<HTMLDivElement | null>(null);
@@ -222,7 +222,7 @@ export default function GreetingPage() {
                   const tOcc = occOf(t.spec.layout);
                   const tData = tOcc === occ ? data : { ...data, ...Object.fromEntries(OCC_KEYS.filter((k) => !edited.has(k)).map((k) => [k, occText(tOcc)[k]])) };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="gt-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="gt-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-md overflow-hidden shadow-sm" style={{ aspectRatio: `${sz.w} / ${sz.h}` }}>
                         <GreetingFace spec={{ ...spec, ...t.spec }} data={tData} face="cover" logo={logo} style={fill} />
@@ -329,6 +329,7 @@ export default function GreetingPage() {
                 </select>
               </label>
             )}
+            {tab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, pv])} refitKey={`${spec.size}|${spec.fold}`} debounce={450} className="rounded-lg aspect-square w-full" />}
             {tab === '3d' ? (
               <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, pv])} refitKey={`${spec.size}|${spec.fold}`} debounce={450} className="rounded-lg aspect-square w-full" />
             ) : (

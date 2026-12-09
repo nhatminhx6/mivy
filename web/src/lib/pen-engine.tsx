@@ -85,11 +85,14 @@ export const PEN_FONTS: PenFont[] = [
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800, ls: 0.02 },
   { id: 'vibes', name: 'Great Vibes', family: 'Great Vibes', weight: 400, script: true },
   { id: 'dancing', name: 'Dancing', family: 'Dancing Script', weight: 700, script: true },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Retro', family: 'Bungee', weight: 400, ls: 0.02 },
+  { id: 'baloo', name: 'Tròn dễ thương', family: 'Baloo 2', weight: 800 },
 ];
 export const penFont = (id: string) => PEN_FONTS.find((f) => f.id === id) || PEN_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 
-export const PEN_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap');`;
+export const PEN_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Great+Vibes&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function usePenFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -113,7 +116,11 @@ export function usePenFonts(): boolean {
 }
 
 // ---------- bố cục ----------
-export type PenLayout = 'logo-brand' | 'logo-2line' | 'divider' | 'name' | 'hotline' | 'event';
+export type PenLayout = 'logo-brand' | 'logo-2line' | 'divider' | 'name' | 'hotline' | 'event' | 'enso' | 'tile' | 'retro' | 'cute';
+const PEN_STY = ['enso', 'tile', 'retro', 'cute'];
+export const PEN_STYLES: { id: string; name: string }[] = [
+  { id: 'all', name: 'Tất cả' }, { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro' }, { id: 'cute', name: 'Dễ thương' },
+];
 export const PEN_LAYOUTS: { id: PenLayout; name: string }[] = [
   { id: 'logo-brand', name: 'Logo + tên' },
   { id: 'logo-2line', name: 'Logo + 2 dòng' },
@@ -121,6 +128,10 @@ export const PEN_LAYOUTS: { id: PenLayout; name: string }[] = [
   { id: 'name', name: 'Khắc tên riêng' },
   { id: 'hotline', name: 'Hotline to' },
   { id: 'event', name: 'Sự kiện · hội nghị' },
+  { id: 'enso', name: 'Thư pháp · vòng Ensō' },
+  { id: 'tile', name: 'Gạch bông 2 đầu' },
+  { id: 'retro', name: 'Retro cầu vồng' },
+  { id: 'cute', name: 'Dễ thương · tim' },
 ];
 
 export interface PenSpec {
@@ -155,7 +166,78 @@ export const PEN_TEMPLATES: PenTemplate[] = [
   { id: 'metal-gun', name: 'Kim loại · xám súng', spec: { model: 'metal', method: 'laser', body: 'm-gun', layout: 'divider', font: 'oswald', inks: ['white'], clipOn: true, box: false } },
   { id: 'metal-black-uv', name: 'Kim loại · đen in vàng', spec: { model: 'metal', method: 'uv', body: 'm-black', layout: 'logo-brand', font: 'playfair', inks: ['gold'], clipOn: true, box: true } },
   { id: 'stylus-champ', name: 'Cảm ứng · champagne khắc tên', spec: { model: 'stylus', method: 'laser', body: 'm-champ', layout: 'name', font: 'dancing', inks: ['black'], clipOn: true, box: false } },
+  { id: 'st-enso-white', name: 'Thư pháp · trắng mực son', spec: { model: 'click', method: 'pad', body: 'p-white', layout: 'enso', font: 'brush', inks: ['black', 'red'], clipOn: true, box: false } },
+  { id: 'st-enso-metal', name: 'Thư pháp · kim loại khắc', spec: { model: 'metal', method: 'laser', body: 'm-black', layout: 'enso', font: 'brush', inks: ['white'], clipOn: true, box: true } },
+  { id: 'st-tile-white', name: 'Gạch bông · trắng 2 màu', spec: { model: 'click', method: 'pad', body: 'p-white', layout: 'tile', font: 'playfair', inks: ['navy', 'orange'], clipOn: true, box: false } },
+  { id: 'st-tile-navy', name: 'Gạch bông · navy', spec: { model: 'cap', method: 'pad', body: 'p-navy', layout: 'tile', font: 'bvp', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'st-retro-yellow', name: 'Retro · vàng cầu vồng', spec: { model: 'click', method: 'pad', body: 'p-yellow', layout: 'retro', font: 'bungee', inks: ['red', 'navy'], clipOn: true, box: false } },
+  { id: 'st-retro-uv', name: 'Retro · trắng in UV', spec: { model: 'click', method: 'uv', body: 'p-white', layout: 'retro', font: 'bungee', inks: ['orange', 'green'], clipOn: true, box: false } },
+  { id: 'st-cute-white', name: 'Dễ thương · tim đỏ', spec: { model: 'click', method: 'pad', body: 'p-white', layout: 'cute', font: 'baloo', inks: ['navy', 'red'], clipOn: true, box: false } },
+  { id: 'st-cute-purple', name: 'Dễ thương · tím', spec: { model: 'cap', method: 'pad', body: 'p-purple', layout: 'cute', font: 'baloo', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'st-enso-cap', name: 'Thư pháp · trắng 1 màu', spec: { model: 'cap', method: 'pad', body: 'p-white', layout: 'enso', font: 'brush', inks: ['black'], clipOn: true, box: false } },
+  { id: 'st-cute-yellow', name: 'Dễ thương · vàng', spec: { model: 'click', method: 'pad', body: 'p-yellow', layout: 'cute', font: 'baloo', inks: ['navy', 'red'], clipOn: true, box: false } },
   { id: 'stylus-navy', name: 'Cảm ứng · navy logo', spec: { model: 'stylus', method: 'laser', body: 'm-navy', layout: 'logo-2line', font: 'bvp', inks: ['white'], clipOn: true, box: false } },
+  { id: 'st-enso-wine', name: 'Thư pháp · đỏ nhũ vàng', spec: { model: 'cap', method: 'pad', body: 'p-red', layout: 'enso', font: 'brush', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'st-tile-blue', name: 'Gạch bông · xanh dương', spec: { model: 'click', method: 'pad', body: 'p-blue', layout: 'tile', font: 'playfair', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'st-retro-orange', name: 'Retro · cam', spec: { model: 'click', method: 'pad', body: 'p-orange', layout: 'retro', font: 'bungee', inks: ['white', 'navy'], clipOn: true, box: false } },
+  { id: 'st-cute-green', name: 'Dễ thương · xanh lá', spec: { model: 'click', method: 'pad', body: 'p-green', layout: 'cute', font: 'baloo', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'st-enso-navy', name: 'Thư pháp · navy nhũ vàng', spec: { model: 'cap', method: 'pad', body: 'p-navy', layout: 'enso', font: 'brush', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'st-tile-black', name: 'Gạch bông · đen', spec: { model: 'click', method: 'pad', body: 'p-black', layout: 'tile', font: 'playfair', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'st-retro-purple', name: 'Retro · tím', spec: { model: 'click', method: 'pad', body: 'p-purple', layout: 'retro', font: 'bungee', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'st-cute-red', name: 'Dễ thương · đỏ', spec: { model: 'click', method: 'pad', body: 'p-red', layout: 'cute', font: 'baloo', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'st-enso-green', name: 'Thư pháp · xanh lá', spec: { model: 'click', method: 'pad', body: 'p-green', layout: 'enso', font: 'brush', inks: ['white'], clipOn: true, box: false } },
+  { id: 'st-tile-orange', name: 'Gạch bông · cam', spec: { model: 'click', method: 'pad', body: 'p-orange', layout: 'tile', font: 'playfair', inks: ['white', 'navy'], clipOn: true, box: false } },
+  { id: 'st-retro-blue', name: 'Retro · xanh dương', spec: { model: 'click', method: 'pad', body: 'p-blue', layout: 'retro', font: 'bungee', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'st-cute-navy', name: 'Dễ thương · navy', spec: { model: 'click', method: 'pad', body: 'p-navy', layout: 'cute', font: 'baloo', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'm76-click-logo-brand-p-black', name: 'Bút nhựa bấm đen · Logo + tên', spec: { model: 'click', method: 'pad', body: 'p-black', layout: 'logo-brand', font: 'bvp', inks: ['white'], clipOn: false, box: false } },
+  { id: 'm76-click-tile-p-green', name: 'Bút nhựa bấm xanh lá · Gạch bông', spec: { model: 'click', method: 'uv', body: 'p-green', layout: 'tile', font: 'playfair', inks: ['orange', 'white'], clipOn: false, box: false } },
+  { id: 'm76-click-hotline-p-yellow', name: 'Bút nhựa bấm vàng · Hotline to', spec: { model: 'click', method: 'pad', body: 'p-yellow', layout: 'hotline', font: 'bvp', inks: ['navy'], clipOn: true, box: false } },
+  { id: 'm76-cap-divider-p-navy', name: 'Bút nắp đậy navy · Tên | website', spec: { model: 'cap', method: 'pad', body: 'p-navy', layout: 'divider', font: 'montserrat', inks: ['gold', 'silver'], clipOn: false, box: false } },
+  { id: 'm76-cap-logo-brand-p-white', name: 'Bút nắp đậy trắng · Logo + tên', spec: { model: 'cap', method: 'pad', body: 'p-white', layout: 'logo-brand', font: 'montserrat', inks: ['blue'], clipOn: true, box: false } },
+  { id: 'm76-metal-logo-brand-m-gun', name: 'Bút kim loại gunmetal · Logo + tên', spec: { model: 'metal', method: 'laser', body: 'm-gun', layout: 'logo-brand', font: 'playfair', inks: ['white'], clipOn: false, box: true } },
+  { id: 'm76-click-cute-p-navy', name: 'Bút nhựa bấm navy · Dễ thương', spec: { model: 'click', method: 'uv', body: 'p-navy', layout: 'cute', font: 'baloo', inks: ['gold', 'silver'], clipOn: false, box: false } },
+  { id: 'm76-cap-enso-p-navy', name: 'Bút nắp đậy navy · Thư pháp', spec: { model: 'cap', method: 'uv', body: 'p-navy', layout: 'enso', font: 'brush', inks: ['white', 'silver'], clipOn: false, box: false } },
+  { id: 'm76-cap-retro-p-blue', name: 'Bút nắp đậy xanh dương · Retro cầu vồng', spec: { model: 'cap', method: 'uv', body: 'p-blue', layout: 'retro', font: 'bungee', inks: ['orange', 'gold'], clipOn: false, box: false } },
+  { id: 'm76-metal-divider-m-wine', name: 'Bút kim loại đỏ đô · Tên | website', spec: { model: 'metal', method: 'laser', body: 'm-wine', layout: 'divider', font: 'oswald', inks: ['white'], clipOn: false, box: true } },
+  { id: 'm76-click-retro-p-white', name: 'Bút nhựa bấm trắng · Retro cầu vồng', spec: { model: 'click', method: 'pad', body: 'p-white', layout: 'retro', font: 'bungee', inks: ['navy', 'red'], clipOn: true, box: false } },
+  { id: 'm76-cap-tile-p-black', name: 'Bút nắp đậy đen · Gạch bông', spec: { model: 'cap', method: 'uv', body: 'p-black', layout: 'tile', font: 'playfair', inks: ['orange', 'gold'], clipOn: false, box: false } },
+  { id: 'm76-click-hotline-p-white', name: 'Bút nhựa bấm trắng · Hotline to', spec: { model: 'click', method: 'pad', body: 'p-white', layout: 'hotline', font: 'bvp', inks: ['black'], clipOn: true, box: false } },
+  { id: 'm76-cap-divider-p-blue', name: 'Bút nắp đậy xanh dương · Tên | website', spec: { model: 'cap', method: 'pad', body: 'p-blue', layout: 'divider', font: 'montserrat', inks: ['gold', 'silver'], clipOn: false, box: false } },
+  { id: 'm76-cap-logo-2line-p-white', name: 'Bút nắp đậy trắng · Logo + 2 dòng', spec: { model: 'cap', method: 'pad', body: 'p-white', layout: 'logo-2line', font: 'montserrat', inks: ['black', 'red'], clipOn: true, box: false } },
+  { id: 'm76-click-tile-p-red', name: 'Bút nhựa bấm đỏ · Gạch bông', spec: { model: 'click', method: 'uv', body: 'p-red', layout: 'tile', font: 'playfair', inks: ['silver', 'gold'], clipOn: false, box: false } },
+  { id: 'm76-click-logo-brand-p-green', name: 'Bút nhựa bấm xanh lá · Logo + tên', spec: { model: 'click', method: 'uv', body: 'p-green', layout: 'logo-brand', font: 'bvp', inks: ['orange'], clipOn: false, box: false } },
+  { id: 'm76-metal-name-m-teal', name: 'Bút kim loại xanh rêu · Khắc tên riêng', spec: { model: 'metal', method: 'laser', body: 'm-teal', layout: 'name', font: 'vibes', inks: ['white'], clipOn: false, box: true } },
+  { id: 'm76-cap-enso-p-purple', name: 'Bút nắp đậy tím · Thư pháp', spec: { model: 'cap', method: 'pad', body: 'p-purple', layout: 'enso', font: 'brush', inks: ['gold', 'white'], clipOn: false, box: false } },
+  { id: 'm76-metal-divider-m-champ', name: 'Bút kim loại champagne · Tên | website', spec: { model: 'metal', method: 'laser', body: 'm-champ', layout: 'divider', font: 'oswald', inks: ['white'], clipOn: false, box: true } },
+  { id: 'm92-st-tile-white-p-green-1', name: 'Gạch bông · xanh lá 2 màu', spec: { model: 'click', method: 'pad', body: 'p-green', layout: 'tile', font: 'playfair', inks: ['white', 'orange'], clipOn: true, box: false } },
+  { id: 'm92-cap-retro-p-blue-p-orange-2', name: 'Bút nắp đậy cam · Retro cầu vồng', spec: { model: 'cap', method: 'uv', body: 'p-orange', layout: 'retro', font: 'bungee', inks: ['black', 'gold'], clipOn: false, box: false } },
+  { id: 'm92-cap-retro-p-blue-p-green-4', name: 'Bút nắp đậy xanh lá · Retro cầu vồng', spec: { model: 'cap', method: 'uv', body: 'p-green', layout: 'retro', font: 'bungee', inks: ['white', 'gold'], clipOn: false, box: false } },
+  { id: 'm92-cap-divider-p-navy-p-yellow-5', name: 'Bút nắp đậy vàng · Tên | website', spec: { model: 'cap', method: 'pad', body: 'p-yellow', layout: 'divider', font: 'montserrat', inks: ['navy', 'red'], clipOn: false, box: false } },
+  { id: 'm92-cap-logo-brand-p-white-p-black-7', name: 'Bút nắp đậy đen · Logo + tên', spec: { model: 'cap', method: 'pad', body: 'p-black', layout: 'logo-brand', font: 'montserrat', inks: ['blue'], clipOn: true, box: false } },
+  { id: 'm92-st-cute-red-p-orange-11', name: 'Dễ thương · cam', spec: { model: 'click', method: 'pad', body: 'p-orange', layout: 'cute', font: 'baloo', inks: ['black', 'gold'], clipOn: true, box: false } },
+  { id: 'm92-stylus-logo-2line-p-blue-m-champ-14', name: 'Bút cảm ứng vàng champagne · Logo + 2 dòng', spec: { model: 'stylus', method: 'pad', body: 'm-champ', layout: 'logo-2line', font: 'bvp', inks: ['navy', 'gold'], clipOn: false, box: false } },
+  { id: 'm92-stylus-navy-p-black-15', name: 'Cảm ứng · đen khắc logo', spec: { model: 'stylus', method: 'laser', body: 'm-black', layout: 'logo-2line', font: 'bvp', inks: ['white'], clipOn: true, box: false } },
+  { id: 'm92-metal-divider-m-wine-p-orange-16', name: 'Bút kim loại đỏ đô · Tên | website', spec: { model: 'metal', method: 'laser', body: 'm-wine', layout: 'divider', font: 'oswald', inks: ['white'], clipOn: false, box: true } },
+  { id: 'm108-click-tile-p-green-m-navy-12-p-yellow-1', name: 'Bút bấm vàng · Gạch bông', spec: { model: 'click', method: 'uv', body: 'p-yellow', layout: 'tile', font: 'playfair', inks: ['black', 'white'], clipOn: false, box: false } },
+  { id: 'm108-metal-divider-m-wine-m-chrome-5', name: 'Bút kim loại bạc chrome · Tên | website', spec: { model: 'metal', method: 'laser', body: 'm-chrome', layout: 'divider', font: 'oswald', inks: ['white'], clipOn: false, box: true } },
+  { id: 'm108-stylus-navy-m-chrome-9', name: 'Cảm ứng · bạc chrome logo', spec: { model: 'stylus', method: 'laser', body: 'm-chrome', layout: 'logo-2line', font: 'bvp', inks: ['white'], clipOn: true, box: false } },
+  { id: 'm108-click-cute-p-navy-p-purple-12', name: 'Bút nhựa bấm tím · Dễ thương', spec: { model: 'click', method: 'uv', body: 'p-purple', layout: 'cute', font: 'baloo', inks: ['gold', 'silver'], clipOn: false, box: false } },
+  { id: 'm108-cap-retro-p-blue-p-green-4-p-red-14', name: 'Bút nắp đậy đỏ · Retro cầu vồng', spec: { model: 'cap', method: 'uv', body: 'p-red', layout: 'retro', font: 'bungee', inks: ['white', 'gold'], clipOn: false, box: false } },
+  { id: 'm108-click-green-p-red-15', name: 'Nhựa bấm · đỏ', spec: { model: 'click', method: 'pad', body: 'p-red', layout: 'logo-brand', font: 'bvp', inks: ['white'], clipOn: true, box: false } },
+  { id: 'm108-stylus-hotline-p-blue-m-teal-16', name: 'Bút cảm ứng xanh rêu · Hotline to', spec: { model: 'stylus', method: 'pad', body: 'm-teal', layout: 'hotline', font: 'oswald', inks: ['orange'], clipOn: false, box: false } },
+  { id: 'm140-click-tile-p-green-m-navy-12-p-yellow-1-p-white-4', name: 'Bút bấm trắng · Gạch bông', spec: { model: 'click', method: 'uv', body: 'p-white', layout: 'tile', font: 'playfair', inks: ['black', 'white'], clipOn: false, box: false } },
+  { id: 'm140-cap-divider-p-navy-p-yellow-5-p-red-17', name: 'Bút nắp đậy đỏ · Tên | website', spec: { model: 'cap', method: 'pad', body: 'p-red', layout: 'divider', font: 'montserrat', inks: ['white', 'gold'], clipOn: false, box: false } },
+  { id: 'm140-st-enso-wine-p-orange-20', name: 'Thư pháp · cam nhũ vàng', spec: { model: 'cap', method: 'pad', body: 'p-orange', layout: 'enso', font: 'brush', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'm140-click-hotline-p-yellow-p-navy-2', name: 'Bút nhựa bấm navy · Hotline to', spec: { model: 'click', method: 'pad', body: 'p-navy', layout: 'hotline', font: 'bvp', inks: ['white'], clipOn: true, box: false } },
+  { id: 'm140-stylus-navy-m-champ-3', name: 'Cảm ứng · vàng champagne logo', spec: { model: 'stylus', method: 'laser', body: 'm-champ', layout: 'logo-2line', font: 'bvp', inks: ['white'], clipOn: true, box: false } },
+  { id: 'm140-stylus-navy-m-teal-4', name: 'Cảm ứng · xanh rêu logo', spec: { model: 'stylus', method: 'laser', body: 'm-teal', layout: 'logo-2line', font: 'bvp', inks: ['white'], clipOn: true, box: false } },
+  { id: 'm140-st-cute-red-p-blue-5', name: 'Dễ thương · xanh dương', spec: { model: 'click', method: 'pad', body: 'p-blue', layout: 'cute', font: 'baloo', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'm140-click-cute-p-navy-p-red-7', name: 'Bút nhựa bấm đỏ · Dễ thương', spec: { model: 'click', method: 'uv', body: 'p-red', layout: 'cute', font: 'baloo', inks: ['white', 'silver'], clipOn: false, box: false } },
+  { id: 'm140-st-retro-purple-p-green-8', name: 'Retro · xanh lá', spec: { model: 'click', method: 'pad', body: 'p-green', layout: 'retro', font: 'bungee', inks: ['white', 'gold'], clipOn: true, box: false } },
+  { id: 'm140-click-hotline-p-yellow-p-orange-9', name: 'Bút nhựa bấm cam · Hotline to', spec: { model: 'click', method: 'pad', body: 'p-orange', layout: 'hotline', font: 'bvp', inks: ['navy'], clipOn: true, box: false } },
+  { id: 'm140-cap-logo-2line-p-white-p-orange-10', name: 'Bút nắp đậy cam · Logo + 2 dòng', spec: { model: 'cap', method: 'pad', body: 'p-orange', layout: 'logo-2line', font: 'montserrat', inks: ['black', 'white'], clipOn: true, box: false } },
+  { id: 'm140-click-orange-p-yellow-11', name: 'Nhựa bấm · vàng hotline', spec: { model: 'click', method: 'pad', body: 'p-yellow', layout: 'hotline', font: 'oswald', inks: ['black'], clipOn: true, box: false } },
+  { id: 'm140-click-tile-p-red-p-orange-13', name: 'Bút nhựa bấm cam · Gạch bông', spec: { model: 'click', method: 'uv', body: 'p-orange', layout: 'tile', font: 'playfair', inks: ['black'], clipOn: false, box: false } },
 ];
 
 // ---------- nội dung ----------
@@ -365,6 +447,34 @@ export function PenArtSvg({ spec, data, area, name, logo = null, logoSrc = '', m
       const k = icon / 24;
       nodes.push(<path key="ph" d={PHONE} fill={c2} transform={`translate(${x0} ${cy - icon / 2}) scale(${k})`} />);
       text(t, x0 + icon + gap, base(cy, s), s, c1, 'start', 'h');
+    } else if (PEN_STY.includes(L)) {
+      const t = data.brand || '', s = ih * 0.96, gap = H * 0.16;
+      const heart = (x: number, y: number, z: number, k: string) => nodes.push(<path key={k} d={`M${x} ${y + z * 0.35}C${x - z * 1.1} ${y - z * 0.35} ${x - z * 0.45} ${y - z} ${x} ${y - z * 0.4}C${x + z * 0.45} ${y - z} ${x + z * 1.1} ${y - z * 0.35} ${x} ${y + z * 0.35}Z`} fill={c2} />);
+      const tileM = (x: number, k: string) => {
+        const y = cy - s / 2, h = s * 0.36, c = x + s / 2;
+        nodes.push(<path key={k} fillRule="evenodd" fill={c2} d={`M${x} ${y}h${s}v${s}h${-s}Z M${c} ${cy - h}L${c + h} ${cy}L${c} ${cy + h}L${c - h} ${cy}Z`} />);
+        nodes.push(<circle key={`${k}d`} cx={c} cy={cy} r={s * 0.12} fill={c1} />);
+      };
+      const lw = L === 'retro' ? s * 1.3 : s, rw = L === 'enso' ? s * 0.42 : L === 'retro' ? s * 0.7 : s;
+      const ts = Math.max(PEN_MIN_TEXT, fitSize(t, iw - lw - rw - gap * 2, ih * (L === 'enso' ? 0.8 : 0.66), f.family, f.weight, f.ls));
+      const tw = measure(t, ts, f.family, f.weight, f.ls);
+      const x0 = (W - (lw + gap + tw + gap + rw)) / 2, xr = x0 + lw + gap + tw + gap;
+      if (L === 'enso') {
+        const R = s / 2 - s * 0.05, cx = x0 + s / 2, a0 = -1.2, a1 = a0 + 1.74 * Math.PI;
+        const P = (a: number) => `${(cx + R * Math.cos(a)).toFixed(3)} ${(cy + R * Math.sin(a)).toFixed(3)}`;
+        nodes.push(<path key="enso" d={`M${P(a0)} A${R} ${R} 0 1 1 ${P(a1)}`} fill="none" stroke={c1} strokeWidth={s * 0.1} strokeLinecap="round" />);
+        logoMark(cx - s * 0.27, cy - s * 0.27, s * 0.54, 'lg');
+        nodes.push(<rect key="seal" x={xr} y={cy - rw / 2} width={rw} height={rw} rx={rw * 0.08} fill={c2} />);
+      } else if (L === 'tile') { tileM(x0, 'tl'); tileM(xr, 'tr'); }
+      else if (L === 'retro') {
+        const bw = s * 0.15, by = cy + s * 0.42;
+        [c1, c2, c1].forEach((c, k) => { const r = lw / 2 - bw * (0.5 + k * 1.15); nodes.push(<path key={`rb${k}`} d={`M${x0 + lw / 2 - r} ${by} A${r} ${r} 0 0 1 ${x0 + lw / 2 + r} ${by}`} fill="none" stroke={c} strokeWidth={bw} />); });
+        [c2, c1, c2].forEach((c, k) => nodes.push(<rect key={`rs${k}`} x={xr + k * rw * 0.36} y={cy - s / 2} width={rw * 0.2} height={s} fill={c} />));
+      } else {
+        heart(x0 + s / 2, cy + s * 0.08, s * 0.5, 'hl');
+        heart(xr + s / 2, cy + s * 0.08, s * 0.5, 'hr');
+      }
+      text(t, x0 + lw + gap, base(cy, ts), ts, c1, 'start', 'b');
     } else { // event
       const t1 = data.brand || '', t2 = data.line2 || '';
       const s1 = Math.max(PEN_MIN_TEXT, fitSize(t1, iw, ih * (t2 ? 0.48 : 0.66), f.family, f.weight, f.ls));

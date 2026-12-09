@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
   LB_BLEED_MM, LB_FIELDS, LB_FONTS, LB_FONT_CSS, LB_INDUSTRIES, LB_KINDS, LB_LAYOUTS, LB_LIGHTS, LB_PALETTES,
-  LightboxSvg, lbKind, lbMaterial, lbPalette, lbSize, materialsOf, sampleData, sizesOf, templatesOf, useLBFonts,
+  LB_STYLES, LightboxSvg, lbKind, lbMaterial, lbPalette, lbSize, materialsOf, sampleData, sizesOf, templatesOf, useLBFonts,
   type LBData, type LBIndustry, type LBKind, type LBSpec, type LBTemplate,
 } from '@/lib/lightbox-engine';
 import { svgFileBlob, svgToPng, svgsToPrintPdf } from '@/lib/svg-export';
@@ -51,7 +51,8 @@ export default function LightboxPage() {
   const [dirty, setDirty] = useState(false);
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const previewRef = useRef<HTMLDivElement | null>(null);
   const printF = useRef<HTMLDivElement | null>(null), printB = useRef<HTMLDivElement | null>(null);
   const cutF = useRef<HTMLDivElement | null>(null), cutB = useRef<HTMLDivElement | null>(null);
@@ -163,8 +164,13 @@ export default function LightboxPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${tpls.length})`}>
+              <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="lx-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...LB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {tpls.map((t) => {
+                {tpls.filter((t) => styleFilter === 'all' || t.spec.deco === styleFilter).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.industry === t.spec.industry && spec.deco === t.spec.deco;
                   const ts = lbSize(t.spec.size);
                   const td = dirty ? data : sampleData(t.spec.industry);
@@ -281,9 +287,7 @@ export default function LightboxPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'rounded-lg bg-[#2E2924] p-4 flex items-center justify-center gap-3'} style={{ aspectRatio: '4 / 3' }}>
               <div ref={previewRef} style={faceBox(`${sz.wMm} / ${sz.hMm}`)} data-testid="lx-preview">
                 <LightboxSvg spec={spec} data={data} logo={logo} style={{ width: '100%', height: '100%', display: 'block' }} />

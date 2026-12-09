@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  BLEED, CLOCK_FONTS, CLOCK_FONT_CSS, CLOCK_FRAMES, CLOCK_HANDS, CLOCK_LAYOUTS, CLOCK_PALETTES, CLOCK_SAMPLES, CLOCK_SIZES, CLOCK_TEMPLATES,
+  BLEED, CLOCK_FONTS, CLOCK_FONT_CSS, CLOCK_FRAMES, CLOCK_HANDS, CLOCK_LAYOUTS, CLOCK_PALETTES, CLOCK_SAMPLES, CLOCK_SIZES, CLOCK_STYLES, CLOCK_TEMPLATES,
   ClockSvg, clockFrame, clockLayout, clockPalette, clockSize, defaultClockSpec, dialOf, useClockFonts,
   type ClockData, type ClockLayoutId, type ClockPhoto, type ClockSpec,
 } from '@/lib/clock-engine';
@@ -47,7 +47,8 @@ export default function ClockPage() {
   const sample = useMemo(() => (typeof window === 'undefined' ? null : samplePhotos()[2]), []);
   const [photo, setPhoto] = useState<ClockPhoto | null>(null);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const texRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const pdfRef = useRef<HTMLDivElement | null>(null);
@@ -136,13 +137,18 @@ export default function ClockPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${CLOCK_TEMPLATES.length})`}>
+              <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="ck-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...CLOCK_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2.5">
-                {CLOCK_TEMPLATES.map((t) => {
+                {CLOCK_TEMPLATES.filter((t) => styleFilter === 'all' || CLOCK_STYLES.find((st) => st.id === styleFilter)?.layout === t.spec.layout).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette;
                   const td = t.spec.layout === spec.layout ? data : switchData(data, spec.layout, t.spec.layout);
                   const tl = clockLayout(t.spec.layout);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="ck-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="ck-tpl" data-mau={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#ECE7DF] grid place-items-center p-2.5 aspect-square">
                         <ClockSvg spec={{ ...spec, ...t.spec }} data={td} photo={tl.photo ? (photo || sample) : null} logo={logo} mode="preview" style={{ width: '100%', height: '100%', display: 'block', filter: 'drop-shadow(0 3px 5px rgba(15,23,42,0.28))' }} />
@@ -259,9 +265,7 @@ export default function ClockPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, ph?.src.length, ph?.zoom, ph?.px, ph?.py])} refitKey={`${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, ph?.src.length, ph?.zoom, ph?.px, ph?.py])} refitKey={`${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="rounded-lg bg-[#ECE7DF] grid place-items-center p-5 aspect-[4/3]" data-testid="ck-preview">
                 <ClockSvg spec={spec} data={data} photo={ph} logo={logo} mode="preview" style={{ height: '100%', aspectRatio: '1 / 1', display: 'block', filter: 'drop-shadow(0 6px 10px rgba(15,23,42,0.3))' }} />

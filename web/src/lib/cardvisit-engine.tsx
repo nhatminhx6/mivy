@@ -83,6 +83,16 @@ export const CV_PALETTES: CVPalette[] = [
   { id: 'bvang', name: 'Vàng · đen', paper: '#FFE14D', ink: '#111111', sub: '#262626', accent: '#111111', onAccent: '#FFFFFF', acc2: '#FF5A36' },
   { id: 'bhong', name: 'Hồng · đen', paper: '#FF9BCB', ink: '#111111', sub: '#262626', accent: '#111111', onAccent: '#FFFFFF', acc2: '#3D5AFE' },
   { id: 'bcyan', name: 'Cyan · đen', paper: '#62E0E6', ink: '#111111', sub: '#262626', accent: '#111111', onAccent: '#FFFFFF', acc2: '#FFE14D' },
+  { id: 'coral', name: 'San hô', paper: '#FFFFFF', ink: '#2B1B18', sub: '#7A5E58', accent: '#E8604C', onAccent: '#FFFFFF' },
+  { id: 'mustard', name: 'Mù tạt', paper: '#FFFDF6', ink: '#2A2414', sub: '#6E644A', accent: '#C9971C', onAccent: '#FFFFFF' },
+  { id: 'olive', name: 'Ô liu', paper: '#FBFAF4', ink: '#1F2617', sub: '#5E6650', accent: '#5D6B2F', onAccent: '#FFFFFF' },
+  { id: 'giayxanh', name: 'Giấy dó · ngọc', paper: '#EEF0E6', ink: '#1A221D', sub: '#56615A', accent: '#2F6B55', onAccent: '#F3F7F1' },
+  { id: 'tilemustard', name: 'Gạch vàng', paper: '#FBF6EA', ink: '#2A2418', sub: '#6B6350', accent: '#B9831A', onAccent: '#FFFFFF' },
+  { id: 'retroolive', name: 'Retro ô liu', paper: '#F2ECD8', ink: '#2C2A18', sub: '#6A6448', accent: '#6E7A2A', onAccent: '#FBF6E6', acc2: '#E0A82B', acc3: '#B5532A' },
+  { id: 'lavender', name: 'Oải hương', paper: '#F6F1FF', ink: '#352A4D', sub: '#776C8E', accent: '#9B7FE0', onAccent: '#FFFFFF', acc2: '#FFB4C8', acc3: '#7FD3C3' },
+  { id: 'peach', name: 'Đào', paper: '#FFF4EC', ink: '#4A2E22', sub: '#8A6A5A', accent: '#F59A6B', onAccent: '#FFFFFF', acc2: '#7CC6A8', acc3: '#F27BA0' },
+  { id: 'blime', name: 'Chanh · đen', paper: '#D7F25C', ink: '#111111', sub: '#262626', accent: '#111111', onAccent: '#FFFFFF', acc2: '#7B4DFF' },
+  { id: 'kraftred', name: 'Kraft · mực đỏ', paper: '#CFAE7E', ink: '#3A1712', sub: '#5E3A2C', accent: '#B0281C', onAccent: '#F6EBDA' },
   { id: 'kraft', name: 'Giấy kraft', paper: '#CFAE7E', ink: '#2F2014', sub: '#56402C', accent: '#8E2F1E', onAccent: '#F6EBDA' },
   { id: 'kraftnavy', name: 'Kraft · mực xanh', paper: '#D8BF95', ink: '#262A33', sub: '#4F4A40', accent: '#2D4A6B', onAccent: '#F6EBDA' },
   { id: 'kraftink', name: 'Kraft · mực nâu', paper: '#C9A574', ink: '#2A1C10', sub: '#52402C', accent: '#3B2A1A', onAccent: '#F6EBDA' },
@@ -126,24 +136,24 @@ const STYLED = new Set(['thuphap', 'gachbong', 'retro', 'kawaii', 'brutal', 'kra
 export interface CVSpec { layout: string; palette: string; font: string; size: string }
 export interface CVTemplate { id: string; name: string; spec: Omit<CVSpec, 'size'> }
 const PICKS: Record<string, string[]> = {
-  leftbar: ['navy', 'indigo', 'burgundy', 'teal'],
-  split: ['indigo', 'navy', 'forest', 'clay'],
-  centered: ['slate', 'navy', 'gold', 'teal'],
-  minimal: ['slate', 'navy', 'clay', 'burgundy'],
-  corner: ['teal', 'indigo', 'clay', 'forest'],
-  dark: ['gold', 'navy', 'indigo', 'burgundy'],
-  rightband: ['teal', 'burgundy', 'navy', 'gold'],
-  wave: ['indigo', 'teal', 'clay', 'navy'],
-  frame: ['gold', 'burgundy', 'slate', 'forest'],
-  diagonal: ['navy', 'clay', 'indigo', 'teal'],
-  monogram: ['slate', 'burgundy', 'forest', 'gold'],
-  footer: ['forest', 'navy', 'clay', 'indigo'],
-  thuphap: ['giay', 'mucden', 'tram'],
-  gachbong: ['tileblue', 'tilered', 'tileteal'],
-  retro: ['retro', 'retroteal', 'retroberry'],
-  kawaii: ['pinky', 'mint', 'sky'],
-  brutal: ['bvang', 'bhong', 'bcyan'],
-  kraft: ['kraft', 'kraftnavy', 'kraftink'],
+  leftbar: ['navy', 'indigo', 'burgundy', 'teal', 'forest', 'clay', 'mustard', 'olive', 'gold', 'coral', 'slate'],
+  split: ['indigo', 'navy', 'forest', 'clay', 'gold', 'coral', 'olive', 'teal', 'burgundy', 'mustard', 'slate'],
+  centered: ['slate', 'navy', 'gold', 'teal', 'coral', 'burgundy', 'clay', 'mustard', 'indigo', 'forest', 'olive'],
+  minimal: ['slate', 'navy', 'clay', 'burgundy', 'mustard', 'coral', 'gold', 'forest', 'indigo', 'teal', 'olive'],
+  corner: ['teal', 'indigo', 'clay', 'forest', 'coral', 'mustard', 'navy', 'burgundy', 'olive', 'gold', 'slate'],
+  dark: ['gold', 'navy', 'indigo', 'burgundy', 'teal', 'olive', 'forest', 'mustard', 'clay', 'coral', 'slate'],
+  rightband: ['teal', 'burgundy', 'navy', 'gold', 'clay', 'olive', 'mustard', 'slate', 'indigo', 'forest', 'coral'],
+  wave: ['indigo', 'teal', 'clay', 'navy', 'mustard', 'forest', 'slate', 'burgundy', 'olive', 'gold', 'coral'],
+  frame: ['gold', 'burgundy', 'slate', 'forest', 'navy', 'teal', 'indigo', 'coral', 'clay', 'mustard', 'olive'],
+  diagonal: ['navy', 'clay', 'indigo', 'teal', 'mustard', 'olive', 'burgundy', 'coral', 'forest', 'gold', 'slate'],
+  monogram: ['slate', 'burgundy', 'forest', 'gold', 'olive', 'teal', 'coral', 'mustard', 'navy', 'indigo', 'clay'],
+  footer: ['forest', 'navy', 'clay', 'indigo', 'olive', 'burgundy', 'coral', 'teal', 'mustard', 'gold', 'slate'],
+  thuphap: ['giay', 'mucden', 'tram', 'giayxanh'],
+  gachbong: ['tileblue', 'tilered', 'tileteal', 'tilemustard'],
+  retro: ['retro', 'retroteal', 'retroberry', 'retroolive'],
+  kawaii: ['pinky', 'mint', 'sky', 'lavender', 'peach'],
+  brutal: ['bvang', 'bhong', 'bcyan', 'blime'],
+  kraft: ['kraft', 'kraftnavy', 'kraftink', 'kraftred'],
 };
 const FONT_OF: Record<string, string> = { leftbar: 'bvp', split: 'montserrat', centered: 'playfair', minimal: 'manrope', corner: 'archivo', dark: 'playfair', rightband: 'montserrat', wave: 'bvp', frame: 'playfair', diagonal: 'archivo', monogram: 'playfair', footer: 'manrope', thuphap: 'brush', gachbong: 'playfair', retro: 'bungee', kawaii: 'baloo', brutal: 'archivo', kraft: 'cormorant' };
 export const CV_TEMPLATES: CVTemplate[] = CV_LAYOUTS.flatMap((l) =>
@@ -151,8 +161,56 @@ export const CV_TEMPLATES: CVTemplate[] = CV_LAYOUTS.flatMap((l) =>
     id: `${l.id}-${palette}`,
     name: `${l.name} · ${cvPalette(palette).name}`,
     spec: { layout: l.id, palette, font: FONT_OF[l.id] || 'bvp' },
-  })),
-);
+  })),).concat([
+  { id: 'leftbar-navy-baloo', name: 'Dải bên trái · Navy · chữ Tròn dễ thương', spec: { layout: 'leftbar', palette: 'navy', font: 'baloo' } },
+  { id: 'monogram-forest-manrope', name: 'Chữ cái lớn · Rừng · chữ Manrope', spec: { layout: 'monogram', palette: 'forest', font: 'manrope' } },
+  { id: 'footer-burgundy-bvp', name: 'Chân màu · Đỏ rượu · chữ Be Vietnam', spec: { layout: 'footer', palette: 'burgundy', font: 'bvp' } },
+  { id: 'minimal-clay-cormorant', name: 'Tối giản · Đất nung · chữ Cormorant', spec: { layout: 'minimal', palette: 'clay', font: 'cormorant' } },
+  { id: 'diagonal-gold-bvp', name: 'Mảng chéo · Đen vàng · chữ Be Vietnam', spec: { layout: 'diagonal', palette: 'gold', font: 'bvp' } },
+  { id: 'rightband-mustard-manrope', name: 'Dải phải · logo tròn · Mù tạt · chữ Manrope', spec: { layout: 'rightband', palette: 'mustard', font: 'manrope' } },
+  { id: 'frame-navy-cormorant', name: 'Khung viền · Navy · chữ Cormorant', spec: { layout: 'frame', palette: 'navy', font: 'cormorant' } },
+  { id: 'rightband-clay-manrope', name: 'Dải phải · logo tròn · Đất nung · chữ Manrope', spec: { layout: 'rightband', palette: 'clay', font: 'manrope' } },
+  { id: 'centered-clay-archivo', name: 'Căn giữa · Đất nung · chữ Archivo', spec: { layout: 'centered', palette: 'clay', font: 'archivo' } },
+  { id: 'centered-olive-manrope', name: 'Căn giữa · Ô liu · chữ Manrope', spec: { layout: 'centered', palette: 'olive', font: 'manrope' } },
+  { id: 'leftbar-teal-manrope', name: 'Dải bên trái · Xanh ngọc · chữ Manrope', spec: { layout: 'leftbar', palette: 'teal', font: 'manrope' } },
+  { id: 'frame-forest-cormorant', name: 'Khung viền · Rừng · chữ Cormorant', spec: { layout: 'frame', palette: 'forest', font: 'cormorant' } },
+  { id: 'split-gold-cormorant', name: 'Chia nửa · Đen vàng · chữ Cormorant', spec: { layout: 'split', palette: 'gold', font: 'cormorant' } },
+  { id: 'footer-olive-bvp', name: 'Chân màu · Ô liu · chữ Be Vietnam', spec: { layout: 'footer', palette: 'olive', font: 'bvp' } },
+  { id: 'minimal-olive-montserrat', name: 'Tối giản · Ô liu · chữ Montserrat', spec: { layout: 'minimal', palette: 'olive', font: 'montserrat' } },
+  { id: 'frame-navy-manrope', name: 'Khung viền · Navy · chữ Manrope', spec: { layout: 'frame', palette: 'navy', font: 'manrope' } },
+  { id: 'leftbar-indigo-playfair', name: 'Dải bên trái · Indigo · chữ Playfair', spec: { layout: 'leftbar', palette: 'indigo', font: 'playfair' } },
+  { id: 'centered-indigo-baloo', name: 'Căn giữa · Indigo · chữ Tròn dễ thương', spec: { layout: 'centered', palette: 'indigo', font: 'baloo' } },
+  { id: 'wave-coral-archivo', name: 'Sóng đáy · San hô · chữ Archivo', spec: { layout: 'wave', palette: 'coral', font: 'archivo' } },
+  { id: 'corner-coral-manrope', name: 'Góc màu · San hô · chữ Manrope', spec: { layout: 'corner', palette: 'coral', font: 'manrope' } },
+  { id: 'corner-clay-manrope', name: 'Góc màu · Đất nung · chữ Manrope', spec: { layout: 'corner', palette: 'clay', font: 'manrope' } },
+  { id: 'dark-indigo-manrope', name: 'Nền tối · Indigo · chữ Manrope', spec: { layout: 'dark', palette: 'indigo', font: 'manrope' } },
+  { id: 'frame-coral-baloo', name: 'Khung viền · San hô · chữ Tròn dễ thương', spec: { layout: 'frame', palette: 'coral', font: 'baloo' } },
+  { id: 'footer-slate-bvp', name: 'Chân màu · Ghi đá · chữ Be Vietnam', spec: { layout: 'footer', palette: 'slate', font: 'bvp' } },
+  { id: 'footer-navy-baloo', name: 'Chân màu · Navy · chữ Tròn dễ thương', spec: { layout: 'footer', palette: 'navy', font: 'baloo' } },
+  { id: 'centered-coral-manrope', name: 'Căn giữa · San hô · chữ Manrope', spec: { layout: 'centered', palette: 'coral', font: 'manrope' } },
+  { id: 'minimal-slate-baloo', name: 'Tối giản · Ghi đá · chữ Tròn dễ thương', spec: { layout: 'minimal', palette: 'slate', font: 'baloo' } },
+  { id: 'footer-teal-cormorant', name: 'Chân màu · Xanh ngọc · chữ Cormorant', spec: { layout: 'footer', palette: 'teal', font: 'cormorant' } },
+  { id: 'leftbar-mustard-baloo', name: 'Dải bên trái · Mù tạt · chữ Tròn dễ thương', spec: { layout: 'leftbar', palette: 'mustard', font: 'baloo' } },
+  { id: 'diagonal-indigo-montserrat', name: 'Mảng chéo · Indigo · chữ Montserrat', spec: { layout: 'diagonal', palette: 'indigo', font: 'montserrat' } },
+  { id: 'frame-burgundy-manrope', name: 'Khung viền · Đỏ rượu · chữ Manrope', spec: { layout: 'frame', palette: 'burgundy', font: 'manrope' } },
+  { id: 'wave-indigo-montserrat', name: 'Sóng đáy · Indigo · chữ Montserrat', spec: { layout: 'wave', palette: 'indigo', font: 'montserrat' } },
+  { id: 'footer-indigo-baloo', name: 'Chân màu · Indigo · chữ Tròn dễ thương', spec: { layout: 'footer', palette: 'indigo', font: 'baloo' } },
+  { id: 'leftbar-olive-baloo', name: 'Dải bên trái · Ô liu · chữ Tròn dễ thương', spec: { layout: 'leftbar', palette: 'olive', font: 'baloo' } },
+  { id: 'frame-gold-archivo', name: 'Khung viền · Đen vàng · chữ Archivo', spec: { layout: 'frame', palette: 'gold', font: 'archivo' } },
+  { id: 'frame-slate-baloo', name: 'Khung viền · Ghi đá · chữ Tròn dễ thương', spec: { layout: 'frame', palette: 'slate', font: 'baloo' } },
+  { id: 'split-clay-bvp', name: 'Chia nửa · Đất nung · chữ Be Vietnam', spec: { layout: 'split', palette: 'clay', font: 'bvp' } },
+  { id: 'footer-mustard-montserrat', name: 'Chân màu · Mù tạt · chữ Montserrat', spec: { layout: 'footer', palette: 'mustard', font: 'montserrat' } },
+  { id: 'footer-indigo-cormorant', name: 'Chân màu · Indigo · chữ Cormorant', spec: { layout: 'footer', palette: 'indigo', font: 'cormorant' } },
+  { id: 'diagonal-forest-baloo', name: 'Mảng chéo · Rừng · chữ Tròn dễ thương', spec: { layout: 'diagonal', palette: 'forest', font: 'baloo' } },
+  { id: 'frame-clay-archivo', name: 'Khung viền · Đất nung · chữ Archivo', spec: { layout: 'frame', palette: 'clay', font: 'archivo' } },
+  { id: 'footer-clay-cormorant', name: 'Chân màu · Đất nung · chữ Cormorant', spec: { layout: 'footer', palette: 'clay', font: 'cormorant' } },
+  { id: 'minimal-clay-baloo', name: 'Tối giản · Đất nung · chữ Tròn dễ thương', spec: { layout: 'minimal', palette: 'clay', font: 'baloo' } },
+  { id: 'split-olive-playfair', name: 'Chia nửa · Ô liu · chữ Playfair', spec: { layout: 'split', palette: 'olive', font: 'playfair' } },
+  { id: 'rightband-olive-manrope', name: 'Dải phải · logo tròn · Ô liu · chữ Manrope', spec: { layout: 'rightband', palette: 'olive', font: 'manrope' } },
+  { id: 'dark-coral-archivo', name: 'Nền tối · San hô · chữ Archivo', spec: { layout: 'dark', palette: 'coral', font: 'archivo' } },
+  { id: 'corner-burgundy-montserrat', name: 'Góc màu · Đỏ rượu · chữ Montserrat', spec: { layout: 'corner', palette: 'burgundy', font: 'montserrat' } },
+  { id: 'wave-slate-playfair', name: 'Sóng đáy · Ghi đá · chữ Playfair', spec: { layout: 'wave', palette: 'slate', font: 'playfair' } },
+]);
 
 // ---------- nội dung ----------
 export type CVData = Record<string, string>;
@@ -598,7 +656,7 @@ export function CardVisitSvg({ spec, data, side = 'front', bleed = false, style 
         {ttl && <rect x={60} y={H * 0.37 + 16} width={pw} height={tfs + 16} rx={(tfs + 16) / 2} fill={p.accent} />}
         {ttl && <text x={60 + 17} y={H * 0.37 + 16 + tfs + 3} fontFamily={`"${BODY}"`} fontWeight={700} fontSize={tfs} fill={p.onAccent}>{ttl}</text>}
         {data.company && <text x={62} y={H * 0.37 + 16 + tfs + 44} fontFamily={`"${BODY}"`} fontWeight={600} fontSize={fit(data.company, W * 0.56, 15)} fill={p.sub}>{data.company}</text>}
-        <ContactList x={62} y={H * 0.72} color={p.sub} iconColor={p.accent} />
+        <ContactList x={62} y={H * 0.62} color={p.sub} iconColor={p.accent} />
       </>
     );
   } else if (spec.layout === 'brutal') {
@@ -615,7 +673,7 @@ export function CardVisitSvg({ spec, data, side = 'front', bleed = false, style 
         <text x={bx + 22} y={by + bh * 0.66} fontFamily={disp} fontWeight={f.weight} fontSize={fitF(nm, bw - 44, 56)} fill="#111">{nm}</text>
         {data.title && <text x={46} y={by + bh + 52} fontFamily={`"${BODY}"`} fontWeight={800} fontSize={18} fill="#111" letterSpacing={1.5}>{(data.title || '').toUpperCase()}</text>}
         {data.company && <text x={46} y={by + bh + 78} fontFamily={`"${BODY}"`} fontWeight={600} fontSize={fit(data.company, W * 0.6, 15)} fill="#111">{data.company}</text>}
-        <ContactList x={46} y={H * 0.72} color="#111" iconColor="#111" />
+        <ContactList x={46} y={H * 0.66} color="#111" iconColor="#111" />
       </>
     );
   } else if (spec.layout === 'kraft') {

@@ -37,7 +37,7 @@ async function auditArt(page: Page, label: string) {
 }
 
 test('Bút bi in logo: mọi mẫu, nội dung dài, khắc tên, tải file, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(952_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });

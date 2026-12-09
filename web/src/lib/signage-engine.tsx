@@ -20,6 +20,7 @@ export const SIGN_FONTS: SignFont[] = [
   { id: 'montserrat', family: 'Montserrat', weight: 800, group: 'sans' },
   { id: 'oswald', family: 'Oswald', weight: 700, group: 'sans' },
   { id: 'bungee', family: 'Bungee', weight: 400, group: 'sans' },
+  { id: 'baloo', family: 'Baloo 2', weight: 800, group: 'sans' },
   { id: 'playfair', family: 'Playfair Display', weight: 800, group: 'serif' },
   { id: 'prata', family: 'Prata', weight: 400, group: 'serif' },
 ];
@@ -112,7 +113,7 @@ export const WALLS: { id: string; name: string; base: string }[] = [
 
 // ---------- mẫu ----------
 export type SignField = 'name' | 'sub' | 'number' | 'street' | 'icon';
-export interface SignTemplate { id: string; name: string; w: number; h: number; font: string; fields: SignField[]; shape?: 'rect' | 'arch' | 'circle' | 'oval' | 'chamfer' | 'shield' | 'hex' | 'ticket' | 'pill' | 'diamond' | 'ribbon' | 'arrow' }
+export interface SignTemplate { id: string; name: string; w: number; h: number; font: string; fields: SignField[]; base?: string; shape?: 'rect' | 'arch' | 'circle' | 'oval' | 'chamfer' | 'shield' | 'hex' | 'ticket' | 'pill' | 'diamond' | 'ribbon' | 'arrow' }
 // w/h: kích thước mặc định (mm)
 export const SIGN_TEMPLATES: SignTemplate[] = [
   { id: 'villa', name: 'Tên nhà / villa', w: 900, h: 400, font: 'greatvibes', fields: ['name', 'sub', 'icon'] },
@@ -138,9 +139,59 @@ export const SIGN_TEMPLATES: SignTemplate[] = [
   { id: 'ribbon', name: 'Băng rôn đuôi én', w: 1000, h: 280, font: 'playfair', fields: ['name', 'sub'], shape: 'ribbon' },
   { id: 'arrow', name: 'Mũi tên chỉ hướng', w: 900, h: 300, font: 'oswald', fields: ['icon', 'name', 'sub'], shape: 'arrow' },
   { id: 'family', name: 'Bảng tên gia đình', w: 800, h: 400, font: 'allura', fields: ['name', 'number', 'street'] },
+  { id: 'st-enso', name: 'Thư pháp · vòng ensō', w: 900, h: 400, font: 'mansalva', fields: ['name', 'sub'] },
+  { id: 'st-tile', name: 'Gạch bông · viền hoa văn', w: 800, h: 420, font: 'playfair', fields: ['name', 'sub'] },
+  { id: 'st-retro', name: 'Retro · cầu vồng 70s', w: 800, h: 440, font: 'bungee', fields: ['name', 'sub'] },
+  { id: 'st-cute', name: 'Dễ thương · viền sò + tim', w: 800, h: 420, font: 'baloo', fields: ['name', 'sub'] },
+  { id: 'st-enso-v', name: 'Thư pháp · bảng dọc ensō', w: 420, h: 760, font: 'mansalva', fields: ['name', 'sub'] },
+  { id: 'st-seal', name: 'Thư pháp · ấn son bên phải', w: 1000, h: 320, font: 'mansalva', fields: ['name', 'sub'] },
+  { id: 'st-tile-side', name: 'Gạch bông · hai cột hai bên', w: 900, h: 380, font: 'prata', fields: ['name', 'sub'] },
+  { id: 'st-tile-corner', name: 'Gạch bông · bốn góc', w: 600, h: 600, font: 'playfair', fields: ['name', 'sub'] },
+  { id: 'st-retro-stripe', name: 'Retro · ba sọc ngang', w: 1000, h: 340, font: 'bungee', fields: ['name', 'sub'] },
+  { id: 'st-retro-ring', name: 'Retro · vòng tròn 70s', w: 560, h: 560, font: 'bungee', fields: ['name', 'sub'], shape: 'circle' },
+  { id: 'st-cute-dots', name: 'Dễ thương · chấm bi + sao', w: 800, h: 420, font: 'baloo', fields: ['name', 'sub'] },
+  { id: 'st-mini', name: 'Tối giản · vạch mảnh', w: 900, h: 300, font: 'montserrat', fields: ['name', 'sub'] },
+  { id: 'st-brush-line', name: 'Thư pháp · nét bút gạch chân', w: 1000, h: 360, font: 'mansalva', fields: ['name', 'sub'] },
+  { id: 'st-tile-band', name: 'Gạch bông · dải gạch trên đầu', w: 800, h: 480, font: 'prata', fields: ['name', 'sub'] },
+  { id: 'st-retro-wave', name: 'Retro · sóng đôi trên dưới', w: 900, h: 400, font: 'bungee', fields: ['name', 'sub'] },
+  { id: 'st-cute-bubble', name: 'Dễ thương · bong bóng thoại', w: 800, h: 460, font: 'baloo', fields: ['name', 'sub'] },
+  { id: 'st-cute-hearts', name: 'Dễ thương · hàng tim trên đầu', w: 800, h: 420, font: 'baloo', fields: ['name', 'sub'] },
+  { id: 'st-mini-frame', name: 'Tối giản · khung đôi mảnh', w: 900, h: 360, font: 'montserrat', fields: ['name', 'sub'] },
+  { id: 'st-mini-pill', name: 'Tối giản · viên thuốc bo tròn', w: 1000, h: 300, font: 'montserrat', fields: ['name', 'sub'] },
+  { id: 'st-retro-sun', name: 'Retro · mặt trời toả tia', w: 800, h: 460, font: 'bungee', fields: ['name', 'sub'] },
   { id: 'medal', name: 'Huy hiệu tròn · icon giữa', w: 520, h: 520, font: 'prata', fields: ['icon', 'name', 'sub'], shape: 'circle' },
 ];
-export const tplById = (id: string) => SIGN_TEMPLATES.find((t) => t.id === id) || SIGN_TEMPLATES[0];
+export const SIGN_STYLES: { id: string; name: string; tpls: string[] }[] = [
+  { id: 'enso', name: 'Thư pháp', tpls: ['st-enso', 'st-enso-v', 'st-seal', 'st-brush-line'] }, { id: 'tile', name: 'Gạch bông', tpls: ['st-tile', 'st-tile-side', 'st-tile-corner', 'st-tile-band'] },
+  { id: 'retro', name: 'Retro', tpls: ['st-retro', 'st-retro-stripe', 'st-retro-ring', 'st-retro-wave', 'st-retro-sun'] }, { id: 'cute', name: 'Dễ thương', tpls: ['st-cute', 'st-cute-dots', 'st-cute-bubble', 'st-cute-hearts'] },
+  { id: 'mini', name: 'Tối giản', tpls: ['st-mini', 'split', 'st-mini-frame', 'st-mini-pill'] },
+];
+// biến thể: dùng lại bố cục gốc (base) với font khác + màu/cảnh khác (look theo vị trí trong danh sách)
+const V = (id: string, name: string, base: string, font: string): SignTemplate => {
+  const b = SIGN_TEMPLATES.find((t) => t.id === base)!; return { ...b, id, name, font, base };
+};
+SIGN_TEMPLATES.push(
+  V('m60-shop-script', 'Tên shop · chữ bay', 'shop', 'dancing'),
+  V('m60-long-bungee', 'Mặt tiền ngang · chữ khối', 'long', 'bungee'),
+  V('m60-long-playfair', 'Mặt tiền ngang · có chân', 'long', 'playfair'),
+  V('m60-hanging-baloo', 'Biển treo quán · tròn trịa', 'hanging', 'baloo'),
+  V('m60-hanging-prata', 'Biển treo quán · cổ điển', 'hanging', 'prata'),
+  V('m60-frame-montserrat', 'Khung viền góc · hiện đại', 'frame', 'montserrat'),
+  V('m60-pill-baloo', 'Viên thuốc · dễ thương', 'pill', 'baloo'),
+  V('m60-ribbon-bungee', 'Băng rôn đuôi én · đậm', 'ribbon', 'bungee'),
+  V('m60-arrow-bevietnam', 'Mũi tên chỉ đường · quán', 'arrow', 'bevietnam'),
+  V('m60-ticket-playfair', 'Biển vé · có chân', 'ticket', 'playfair'),
+  V('m60-oval-prata', 'Biển oval · cổ điển', 'oval', 'prata'),
+  V('m60-vertical-bungee', 'Bảng dọc cửa · chữ khối', 'vertical', 'bungee'),
+  V('m60-logo-baloo', 'Icon + tên · dễ thương', 'logo', 'baloo'),
+  V('m60-chamfer-oswald', 'Vát góc · chữ cao', 'chamfer', 'oswald'),
+  V('m60-st-mini-playfair', 'Tối giản · chữ có chân', 'st-mini', 'playfair'),
+  V('m60-medal-bungee', 'Huy hiệu tròn · chữ khối', 'medal', 'bungee'),
+);
+export const tplById = (id: string) => {
+  const t = SIGN_TEMPLATES.find((x) => x.id === id) || SIGN_TEMPLATES[0];
+  return t.base ? { ...t, id: t.base } : t;
+};
 
 export interface SignData { name: string; sub: string; number: string; street: string; icon: string }
 export type SignKind = 'cnc' | 'neon' | 'lightbox' | 'channel' | 'engrave' | 'chalk' | 'print';
@@ -460,6 +511,161 @@ function Content({ t, d, W, H, font, fill, arcId, accent }: { t: SignTemplate; d
     out.push(icon(W / 2 - s / 2, H / 2 - r * 0.72, s));
     const ny = Ic ? H / 2 + r * 0.2 : H / 2 + ns * 0.36;
     out.push(T(d.name.toUpperCase(), W / 2, ny, ns, main), bar(W / 2 - r * 0.3, ny + r * 0.12, r * 0.6), T(subUp, W / 2, ny + r * 0.12 + ss * 1.8, ss, SUB, 'middle', 0.3));
+  }
+  // ---- phong cách: thư pháp · gạch bông · retro · dễ thương ----
+  if (t.id === 'st-enso') {
+    const R = H * 0.32, cx = pad + R * 1.05, cy = H / 2, th = R * 0.17, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+    const P = (r: number, a: number, ox = 0) => `${cx + ox + r * Math.cos(a)} ${cy + r * Math.sin(a)}`;
+    out.push(<path d={`M ${P(R, a0)} A ${R} ${R} 0 1 1 ${P(R, a1)} L ${P(R - th, a1, th * 0.45)} A ${R - th} ${R - th} 0 1 0 ${P(R - th, a0, th * 0.45)} Z`} fill={fill} />);
+    const q = R * 0.3; out.push(<rect x={cx + R * 0.5} y={cy + R * 0.48} width={q} height={q} rx={q * 0.08} fill={acc} />);
+    const x0 = cx + R + pad * 0.7, tw = W - x0 - pad * 0.8;
+    const ns = fit(d.name, main, tw, H * 0.4); const ss = fit(d.sub, SUB, tw, H * 0.11, 0.15);
+    out.push(T(d.name, x0, d.sub ? H * 0.52 : H / 2 + ns * 0.3, ns, main, 'start'), T(d.sub, x0, H * 0.52 + ns * 0.22 + ss * 1.5, ss, SUB, 'start', 0.15));
+  } else if (t.id === 'st-tile') {
+    const band = H * 0.15, n = Math.max(4, Math.round((W - pad * 0.6) / band)), u = (W - pad * 0.6) / n, x00 = pad * 0.3;
+    for (const y0 of [pad * 0.3, H - pad * 0.3 - band]) for (let k = 0; k < n; k++) {
+      const x = x00 + k * u, cxx = x + u / 2, cyy = y0 + band / 2, e = u * 0.05, kk = Math.min(u, band) * 0.34;
+      out.push(<path fillRule="evenodd" d={`M ${x + e} ${y0 + e} H ${x + u - e} V ${y0 + band - e} H ${x + e} Z M ${cxx} ${cyy - kk} L ${cxx + kk} ${cyy} L ${cxx} ${cyy + kk} L ${cxx - kk} ${cyy} Z`} fill={fill} />);
+      out.push(<circle cx={cxx} cy={cyy} r={kk * 0.32} fill={acc} />);
+    }
+    const ns = fit(d.name, main, W - pad * 2.4, H * 0.26); const ss = fit(subUp, SUB, W * 0.6, H * 0.08, 0.3);
+    out.push(T(d.name, W / 2, d.sub ? H * 0.53 : H / 2 + ns * 0.34, ns, main), T(subUp, W / 2, H * 0.53 + ns * 0.26 + ss * 1.5, ss, SUB, 'middle', 0.3));
+  } else if (t.id === 'st-retro') {
+    const cx = W / 2, cy = H * 0.5, bw = H * 0.045, gap = H * 0.018;
+    [fill, acc, fill].forEach((c, i) => {
+      const ro = H * 0.37 - i * (bw + gap), ri = ro - bw;
+      out.push(<path d={`M ${cx - ro} ${cy} A ${ro} ${ro} 0 0 1 ${cx + ro} ${cy} L ${cx + ri} ${cy} A ${ri} ${ri} 0 0 0 ${cx - ri} ${cy} Z`} fill={c} />);
+      const yb = cy - i * (bw * 0.9 + gap) - bw * 0.45, hb = bw * 0.55;
+      out.push(<rect x={pad * 0.6} y={yb} width={cx - H * 0.37 - H * 0.03 - pad * 0.6} height={hb} fill={c} />, <rect x={cx + H * 0.37 + H * 0.03} y={yb} width={W - pad * 0.6 - (cx + H * 0.37 + H * 0.03)} height={hb} fill={c} />);
+    });
+    const rs = H * 0.37 - 3 * (bw + gap) + gap - H * 0.02;
+    out.push(<path d={`M ${cx - rs} ${cy} A ${rs} ${rs} 0 0 1 ${cx + rs} ${cy} Z`} fill={acc} />);
+    const ns = fit(d.name.toUpperCase(), main, W - pad * 2, H * 0.2); const ss = fit(subUp, SUB, W * 0.66, H * 0.075, 0.3);
+    out.push(T(d.name.toUpperCase(), W / 2, cy + H * 0.06 + ns * 0.78, ns, main), T(subUp, W / 2, cy + H * 0.06 + ns * 0.78 + ss * 1.9, ss, SUB, 'middle', 0.3));
+  } else if (t.id === 'st-cute') {
+    const n = 12, r = (W - pad * 0.8) / (2 * n), x00 = pad * 0.4;
+    for (let k = 0; k < n; k++) {
+      const x = x00 + k * 2 * r, c = k % 2 ? acc : fill;
+      out.push(<path d={`M ${x} ${pad * 0.35} A ${r} ${r} 0 0 0 ${x + 2 * r} ${pad * 0.35} Z`} fill={c} />);
+      out.push(<path d={`M ${x} ${H - pad * 0.35} A ${r} ${r} 0 0 1 ${x + 2 * r} ${H - pad * 0.35} Z`} fill={c} />);
+    }
+    const hs = H * 0.075, room = hs * 2 + pad * 0.9;
+    const ns = fit(d.name, main, W - pad * 1.6 - room * 2, H * 0.32); const ss = fit(d.sub, SUB, W * 0.6, H * 0.085, 0.15);
+    const ny = d.sub ? H * 0.53 : H / 2 + ns * 0.3, nw = Math.min(textW(d.name, main.family, main.weight, ns), W - pad * 1.6 - room * 2);
+    const heart = (hx: number, hy: number, rr: number, c: string) => <path d={`M ${hx} ${hy + rr * 0.9} C ${hx - rr * 1.5} ${hy - rr * 0.1} ${hx - rr * 0.7} ${hy - rr * 1.2} ${hx} ${hy - rr * 0.45} C ${hx + rr * 0.7} ${hy - rr * 1.2} ${hx + rr * 1.5} ${hy - rr * 0.1} ${hx} ${hy + rr * 0.9} Z`} fill={c} />;
+    const hy = ny - ns * 0.3;
+    out.push(heart(W / 2 - nw / 2 - pad * 0.45 - hs, hy, hs, acc), heart(W / 2 + nw / 2 + pad * 0.45 + hs, hy, hs, acc));
+    out.push(T(d.name, W / 2, ny, ns, main), T(d.sub, W / 2, ny + ns * 0.26 + ss * 1.5, ss, SUB, 'middle', 0.15));
+  }
+  // ---- phong cách đợt 2 ----
+  const ensoD = (cx: number, cy: number, R: number) => { const th = R * 0.17, a0 = -1.2, a1 = a0 + Math.PI * 1.74; const P = (r: number, a: number, ox = 0) => `${cx + ox + r * Math.cos(a)} ${cy + r * Math.sin(a)}`; return `M ${P(R, a0)} A ${R} ${R} 0 1 1 ${P(R, a1)} L ${P(R - th, a1, th * 0.45)} A ${R - th} ${R - th} 0 1 0 ${P(R - th, a0, th * 0.45)} Z`; };
+  const tileAt = (x: number, y: number, u: number) => { const e = u * 0.05, k = u * 0.34, cx = x + u / 2, cy = y + u / 2; return [<path fillRule="evenodd" d={`M ${x + e} ${y + e} H ${x + u - e} V ${y + u - e} H ${x + e} Z M ${cx} ${cy - k} L ${cx + k} ${cy} L ${cx} ${cy + k} L ${cx - k} ${cy} Z`} fill={fill} />, <circle cx={cx} cy={cy} r={k * 0.32} fill={acc} />]; };
+  if (t.id === 'st-enso-v') {
+    const R = W * 0.3, cy = pad + R;
+    out.push(<path d={ensoD(W / 2, cy, R)} fill={fill} />);
+    const words = (d.name || ' ').split(/\s+/).filter(Boolean);
+    const y0 = cy + R + pad * 0.9, y1 = H - pad - (d.sub ? H * 0.08 : 0), lh = (y1 - y0) / words.length;
+    const ws = Math.min(...words.map((w) => fit(w, main, W - pad * 2, lh * 0.8)));
+    words.forEach((w, i) => out.push(T(w, W / 2, y0 + lh * i + lh / 2 + ws * 0.3, ws, main)));
+    if (d.sub) { const ss = fit(d.sub, SUB, W - pad * 2.2, H * 0.03, 0.12); out.push(T(d.sub, W / 2, H - pad - ss * 0.3, ss, SUB, 'middle', 0.12)); }
+    const q = W * 0.1; out.push(<rect x={W / 2 + R * 0.45} y={cy + R * 0.45} width={q} height={q} rx={q * 0.08} fill={acc} />);
+  } else if (t.id === 'st-seal') {
+    const q = H * 0.42, sx = W - pad - q, sy = (H - q) / 2;
+    out.push(<rect x={sx} y={sy} width={q} height={q} rx={q * 0.06} fill={acc} />, <rect x={sx + q * 0.12} y={sy + q * 0.12} width={q * 0.76} height={q * 0.76} fill="none" stroke={fill} strokeWidth={q * 0.04} />);
+    const tw = sx - pad * 1.8; const ns = fit(d.name, main, tw, H * 0.42); const ss = fit(d.sub, SUB, tw, H * 0.11, 0.15);
+    out.push(T(d.name, pad, d.sub ? H * 0.52 : H / 2 + ns * 0.3, ns, main, 'start'), T(d.sub, pad, H * 0.52 + ns * 0.22 + ss * 1.5, ss, SUB, 'start', 0.15));
+  } else if (t.id === 'st-tile-side') {
+    const u = H * 0.2, n = Math.floor((H - pad * 0.6) / u), y00 = (H - n * u) / 2;
+    for (let k = 0; k < n; k++) for (const x of [pad * 0.3, W - pad * 0.3 - u]) out.push(...tileAt(x, y00 + k * u, u));
+    const tw = W - pad * 1.6 - u * 2; const ns = fit(d.name, main, tw, H * 0.3); const ss = fit(subUp, SUB, tw * 0.85, H * 0.085, 0.3);
+    out.push(T(d.name, W / 2, d.sub ? H * 0.52 : H / 2 + ns * 0.34, ns, main), T(subUp, W / 2, H * 0.52 + ns * 0.26 + ss * 1.5, ss, SUB, 'middle', 0.3));
+  } else if (t.id === 'st-tile-corner') {
+    const u = W * 0.13;
+    for (const [x, y] of [[pad * 0.3, pad * 0.3], [W - pad * 0.3 - u * 2, pad * 0.3], [pad * 0.3, H - pad * 0.3 - u * 2], [W - pad * 0.3 - u * 2, H - pad * 0.3 - u * 2]]) for (const [i, j] of [[0, 0], [1, 0], [0, 1], [1, 1]]) out.push(...tileAt(x + i * u, y + j * u, u));
+    const tw = W - pad * 2; const ns = fit(d.name, main, tw, H * 0.2); const ss = fit(subUp, SUB, tw * 0.7, H * 0.06, 0.3);
+    out.push(T(d.name, W / 2, d.sub ? H * 0.52 : H / 2 + ns * 0.34, ns, main), T(subUp, W / 2, H * 0.52 + ns * 0.28 + ss * 1.6, ss, SUB, 'middle', 0.3));
+  } else if (t.id === 'st-retro-stripe') {
+    const sh = H * 0.065, y0 = H * 0.7;
+    [fill, acc, fill].forEach((c, i) => out.push(<rect x={pad * 0.4} y={y0 + i * sh * 1.35} width={W - pad * 0.8} height={sh} fill={c} />));
+    const ns = fit(d.name.toUpperCase(), main, W - pad * 2, H * 0.3); const ss = fit(subUp, SUB, W * 0.6, H * 0.075, 0.3);
+    const ny = pad + ns * 0.85;
+    out.push(T(d.name.toUpperCase(), W / 2, ny, ns, main), T(subUp, W / 2, Math.min(ny + ss * 2, y0 - ss * 0.6), ss, SUB, 'middle', 0.3));
+  } else if (t.id === 'st-retro-ring') {
+    const r = Math.min(W, H) / 2, cx = W / 2, cy = H / 2, bw = r * 0.06;
+    [fill, acc, fill].forEach((c, i) => { const ro = r * 0.9 - i * bw * 1.5, ri = ro - bw; out.push(<path fillRule="evenodd" d={`M ${cx - ro} ${cy} A ${ro} ${ro} 0 1 0 ${cx + ro} ${cy} A ${ro} ${ro} 0 1 0 ${cx - ro} ${cy} Z M ${cx - ri} ${cy} A ${ri} ${ri} 0 1 1 ${cx + ri} ${cy} A ${ri} ${ri} 0 1 1 ${cx - ri} ${cy} Z`} fill={c} />); });
+    const inner = r * 0.9 - 3 * bw * 1.5;
+    const ns = fit(d.name.toUpperCase(), main, inner * 1.55, r * 0.22); const ss = fit(subUp, SUB, inner * 1.2, r * 0.08, 0.3);
+    out.push(T(d.name.toUpperCase(), cx, d.sub ? cy + ns * 0.2 : cy + ns * 0.36, ns, main), T(subUp, cx, cy + ns * 0.2 + ss * 1.9, ss, SUB, 'middle', 0.3));
+  } else if (t.id === 'st-cute-dots') {
+    const n = 14, gx = (W - pad * 0.8) / n;
+    for (let k = 0; k <= n; k++) for (const y of [pad * 0.55, H - pad * 0.55]) out.push(<circle cx={pad * 0.4 + k * gx} cy={y} r={k % 2 ? gx * 0.16 : gx * 0.26} fill={k % 2 ? acc : fill} />);
+    const star = (x: number, y: number, r: number) => <path d={Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r; return `${i ? 'L' : 'M'} ${x + rr * Math.cos(a)} ${y + rr * Math.sin(a)}`; }).join(' ') + ' Z'} fill={acc} />;
+    const ns = fit(d.name, main, W - pad * 3.4, H * 0.3); const ss = fit(d.sub, SUB, W * 0.6, H * 0.085, 0.15);
+    const ny = d.sub ? H * 0.53 : H / 2 + ns * 0.3;
+    out.push(star(pad * 1.1, H / 2, H * 0.07), star(W - pad * 1.1, H / 2, H * 0.07));
+    out.push(T(d.name, W / 2, ny, ns, main), T(d.sub, W / 2, ny + ns * 0.26 + ss * 1.5, ss, SUB, 'middle', 0.15));
+  } else if (t.id === 'st-mini') {
+    const bx = pad, bw = Math.max(3, H * 0.018);
+    out.push(<rect x={bx} y={H * 0.22} width={bw} height={H * 0.56} fill={acc} />);
+    const x0 = bx + bw + pad * 0.6, tw = W - x0 - pad; const ns = fit(d.name, main, tw, H * 0.3); const ss = fit(subUp, SUB, tw, H * 0.09, 0.35);
+    out.push(T(d.name, x0, d.sub ? H * 0.5 : H / 2 + ns * 0.36, ns, main, 'start'), T(subUp, x0, H * 0.5 + ss * 1.9, ss, SUB, 'start', 0.35));
+  } else if (t.id === 'st-brush-line') {
+    const ns = fit(d.name, main, W - pad * 2.4, H * 0.36); const ss = fit(d.sub, SUB, W * 0.6, H * 0.08, 0.15);
+    const ny = H * (d.sub ? 0.44 : 0.5), nw = Math.min(textW(d.name, main.family, main.weight, ns), W - pad * 2.4);
+    const x0 = W / 2 - nw / 2 - pad * 0.3, x1 = W / 2 + nw / 2 + pad * 0.3, by = ny + ns * 0.36, th = H * 0.045;
+    out.push(<path d={`M ${x0} ${by + th * 0.2} C ${x0 + (x1 - x0) * 0.3} ${by - th * 0.9} ${x0 + (x1 - x0) * 0.7} ${by - th * 0.6} ${x1} ${by - th * 0.5} C ${x0 + (x1 - x0) * 0.7} ${by + th * 0.4} ${x0 + (x1 - x0) * 0.3} ${by + th * 0.2} ${x0} ${by + th * 0.2} Z`} fill={acc} />);
+    out.push(T(d.name, W / 2, ny, ns, main), T(d.sub, W / 2, by + th + ss * 1.9, ss, SUB, 'middle', 0.15));
+  } else if (t.id === 'st-tile-band') {
+    const u = H * 0.17, n = Math.max(3, Math.floor((W - pad * 0.6) / u)), x00 = (W - n * u) / 2;
+    for (let k = 0; k < n; k++) out.push(...tileAt(x00 + k * u, pad * 0.3, u));
+    out.push(<rect x={x00} y={pad * 0.3 + u + H * 0.025} width={n * u} height={H * 0.012} fill={acc} />);
+    const top = pad * 0.3 + u + H * 0.06, tw = W - pad * 2; const ns = fit(d.name, main, tw, (H - top) * 0.42); const ss = fit(subUp, SUB, tw * 0.8, H * 0.07, 0.3);
+    const ny = top + (H - top) * (d.sub ? 0.46 : 0.5) + ns * 0.3;
+    out.push(T(d.name, W / 2, ny, ns, main), T(subUp, W / 2, ny + ss * 2, ss, SUB, 'middle', 0.3));
+  } else if (t.id === 'st-retro-wave') {
+    const amp = H * 0.03, sw = H * 0.03, per = W / 6;
+    const wave = (y: number) => { let p = `M ${pad * 0.4} ${y}`; for (let x = pad * 0.4; x < W - pad * 0.4; x += per / 2) { const xe = Math.min(x + per / 2, W - pad * 0.4); p += ` Q ${(x + xe) / 2} ${y + ((x / (per / 2)) % 2 < 1 ? -amp : amp) * 2} ${xe} ${y}`; } return p; };
+    [[pad * 0.75, fill], [pad * 0.75 + sw * 2.8, acc], [H - pad * 0.75 - sw * 2.8, acc], [H - pad * 0.75, fill]].forEach(([y, c]) => out.push(<path d={wave(y as number)} fill="none" stroke={c as string} strokeWidth={sw} strokeLinecap="round" />));
+    const ns = fit(d.name.toUpperCase(), main, W - pad * 2, H * 0.3); const ss = fit(subUp, SUB, W * 0.6, H * 0.07, 0.3);
+    const ny = d.sub ? H * 0.52 : H / 2 + ns * 0.34;
+    out.push(T(d.name.toUpperCase(), W / 2, ny, ns, main), T(subUp, W / 2, ny + ns * 0.24 + ss * 1.6, ss, SUB, 'middle', 0.3));
+  } else if (t.id === 'st-cute-bubble') {
+    const bx = pad * 0.6, by = pad * 0.5, bw = W - pad * 1.2, bh = H * 0.68, r = bh * 0.3, sw = H * 0.018;
+    out.push(<path d={`M ${bx + r} ${by} H ${bx + bw - r} A ${r} ${r} 0 0 1 ${bx + bw} ${by + r} V ${by + bh - r} A ${r} ${r} 0 0 1 ${bx + bw - r} ${by + bh} H ${bx + bw * 0.34} L ${bx + bw * 0.22} ${by + bh + H * 0.12} L ${bx + bw * 0.24} ${by + bh} H ${bx + r} A ${r} ${r} 0 0 1 ${bx} ${by + bh - r} V ${by + r} A ${r} ${r} 0 0 1 ${bx + r} ${by} Z`} fill="none" stroke={acc} strokeWidth={sw} strokeLinejoin="round" />);
+    const ns = fit(d.name, main, bw - r * 1.2, bh * 0.5); out.push(T(d.name, W / 2, by + bh / 2 + ns * 0.32, ns, main));
+    const ss = fit(d.sub, SUB, bw * 0.55, H * 0.08, 0.15); out.push(T(d.sub, bx + bw * 0.36, H - pad * 0.55, ss, SUB, 'start', 0.15));
+    for (const [hx, hy, rr] of [[bx + bw - pad * 0.2, by + bh + H * 0.08, H * 0.035], [bx + bw - pad * 0.75, by + bh + H * 0.12, H * 0.022]]) out.push(<path d={`M ${hx} ${hy + rr * 0.9} C ${hx - rr * 1.5} ${hy - rr * 0.1} ${hx - rr * 0.7} ${hy - rr * 1.2} ${hx} ${hy - rr * 0.45} C ${hx + rr * 0.7} ${hy - rr * 1.2} ${hx + rr * 1.5} ${hy - rr * 0.1} ${hx} ${hy + rr * 0.9} Z`} fill={fill} />);
+  } else if (t.id === 'st-cute-hearts') {
+    const heart = (hx: number, hy: number, rr: number, c: string) => <path d={`M ${hx} ${hy + rr * 0.9} C ${hx - rr * 1.5} ${hy - rr * 0.1} ${hx - rr * 0.7} ${hy - rr * 1.2} ${hx} ${hy - rr * 0.45} C ${hx + rr * 0.7} ${hy - rr * 1.2} ${hx + rr * 1.5} ${hy - rr * 0.1} ${hx} ${hy + rr * 0.9} Z`} fill={c} />;
+    const n = 7, rr = H * 0.045, gx = (W - pad * 3) / (n - 1);
+    for (let k = 0; k < n; k++) out.push(heart(pad * 1.5 + k * gx, pad * 0.5 + rr * (k % 2 ? 1.4 : 1), k === 3 ? rr * 1.5 : rr, k % 2 ? acc : fill));
+    out.push(<rect x={pad * 0.5} y={H - pad * 0.55} width={W - pad} height={H * 0.014} rx={H * 0.007} fill={acc} />);
+    const top = pad * 0.5 + rr * 3.2, tw = W - pad * 2; const ns = fit(d.name, main, tw, (H - top) * 0.45); const ss = fit(d.sub, SUB, tw * 0.75, H * 0.08, 0.15);
+    const ny = top + (H - top - pad * 0.6) * (d.sub ? 0.45 : 0.5) + ns * 0.3;
+    out.push(T(d.name, W / 2, ny, ns, main), T(d.sub, W / 2, ny + ns * 0.22 + ss * 1.6, ss, SUB, 'middle', 0.15));
+  } else if (t.id === 'st-mini-frame') {
+    const sw = Math.max(1.5, H * 0.008), g = H * 0.03;
+    out.push(<rect x={pad * 0.45} y={pad * 0.45} width={W - pad * 0.9} height={H - pad * 0.9} fill="none" stroke={acc} strokeWidth={sw} />);
+    out.push(<rect x={pad * 0.45 + g} y={pad * 0.45 + g} width={W - pad * 0.9 - g * 2} height={H - pad * 0.9 - g * 2} fill="none" stroke={acc} strokeWidth={sw * 0.6} />);
+    const tw = W - pad * 2.4; const ns = fit(d.name, main, tw, H * 0.3); const ss = fit(subUp, SUB, tw * 0.8, H * 0.075, 0.4);
+    const ny = d.sub ? H * 0.5 : H / 2 + ns * 0.34;
+    out.push(T(d.name, W / 2, ny, ns, main));
+    if (d.sub) { const ly = ny + ns * 0.28 + H * 0.02; out.push(<rect x={W / 2 - W * 0.05} y={ly} width={W * 0.1} height={sw} fill={acc} />, T(subUp, W / 2, ly + ss * 1.8, ss, SUB, 'middle', 0.4)); }
+  } else if (t.id === 'st-mini-pill') {
+    const sw = Math.max(2, H * 0.014), px = pad * 0.5, py = pad * 0.5, pw = W - pad, ph = H - pad, r = ph / 2;
+    out.push(<rect x={px} y={py} width={pw} height={ph} rx={r} fill="none" stroke={acc} strokeWidth={sw} />);
+    out.push(<circle cx={px + r * 0.62} cy={H / 2} r={H * 0.03} fill={acc} />, <circle cx={px + pw - r * 0.62} cy={H / 2} r={H * 0.03} fill={acc} />);
+    const tw = pw - r * 2.2; const ns = fit(d.name, main, tw, H * 0.32); const ss = fit(subUp, SUB, tw * 0.8, H * 0.08, 0.35);
+    const ny = d.sub ? H * 0.5 : H / 2 + ns * 0.34;
+    out.push(T(d.name, W / 2, ny, ns, main), T(subUp, W / 2, ny + ns * 0.2 + ss * 1.7, ss, SUB, 'middle', 0.35));
+  } else if (t.id === 'st-retro-sun') {
+    const cx = W / 2, cy = pad * 0.4 + H * 0.2, r0 = H * 0.07, r1 = H * 0.17;
+    for (let k = 0; k < 12; k++) { const a = Math.PI + (k + 0.5) * (Math.PI / 12), b = a + Math.PI / 30; out.push(<path d={`M ${cx + r0 * 1.25 * Math.cos(a)} ${cy + r0 * 1.25 * Math.sin(a)} L ${cx + r1 * Math.cos(a)} ${cy + r1 * Math.sin(a)} L ${cx + r1 * Math.cos(b)} ${cy + r1 * Math.sin(b)} Z`} fill={k % 2 ? acc : fill} />); }
+    out.push(<path d={`M ${cx - r0} ${cy} A ${r0} ${r0} 0 0 1 ${cx + r0} ${cy} Z`} fill={acc} />);
+    [fill, acc].forEach((c, i) => out.push(<rect x={pad * 0.4} y={cy + H * 0.015 + i * H * 0.03} width={W - pad * 0.8} height={H * 0.018} fill={c} />));
+    const top = cy + H * 0.08, tw = W - pad * 2; const ns = fit(d.name.toUpperCase(), main, tw, (H - top) * 0.42); const ss = fit(subUp, SUB, tw * 0.8, H * 0.07, 0.3);
+    const ny = top + (H - top - pad * 0.4) * (d.sub ? 0.42 : 0.5) + ns * 0.3;
+    out.push(T(d.name.toUpperCase(), W / 2, ny, ns, main), T(subUp, W / 2, ny + ns * 0.24 + ss * 1.7, ss, SUB, 'middle', 0.3));
   }
   return <>{out.map((n, i) => <Fragment key={i}>{n}</Fragment>)}</>;
 }

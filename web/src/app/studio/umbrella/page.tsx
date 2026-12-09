@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  GoreSvg, TopViewSvg, UMB_FIELDS, UMB_FONTS, UMB_FONT_CSS, UMB_KINDS, UMB_LAYOUTS, UMB_MATERIAL, UMB_PALETTES, UMB_PANEL_OPTS, UMB_TEMPLATES,
+  GoreSvg, TopViewSvg, UMB_FIELDS, UMB_FONTS, UMB_FONT_CSS, UMB_KINDS, UMB_LAYOUTS, UMB_MATERIAL, UMB_PALETTES, UMB_PANEL_OPTS, UMB_TEMPLATES, UMB_STYLES,
   ValanceSvg, goreWMax, loadLogo, printedPanels, tintLogo, umbGeo, umbPalette, valW, variantColors,
   defaultUmbData, useUmbFonts, type UmbData, type UmbKind, type UmbLogo, type UmbSpec,
 } from '@/lib/umbrella-engine';
@@ -59,7 +59,8 @@ export default function UmbrellaPage() {
   const [logo, setLogo] = useState<UmbLogo | null>(null);
   const [logoAlt, setLogoAlt] = useState<UmbLogo | null>(null);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const goreRef = useRef<HTMLDivElement | null>(null);
   const goreAltRef = useRef<HTMLDivElement | null>(null);
@@ -185,12 +186,17 @@ export default function UmbrellaPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${UMB_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="umb-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...UMB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {kindsFirst.map((t) => {
+                {kindsFirst.filter((t) => styleFilter === 'all' || UMB_STYLES.find((st) => st.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = JSON.stringify(t.spec) === JSON.stringify(spec);
                   const tSpec = { ...t.spec };
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="umb-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="umb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-[#EEF1F5] aspect-square">
                         <TopViewSvg spec={tSpec} data={dirty ? data : t.data} logo={null} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -285,9 +291,7 @@ export default function UmbrellaPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length, logoAlt?.href.length, fullColor])} refitKey={spec.kind} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length, logoAlt?.href.length, fullColor])} refitKey={spec.kind} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="umb-flat">
               <div>
                 <div className="text-[11px] text-slate-400 mb-1">Nhìn từ trên xuống · múi in: {printed.map((i) => i + 1).join(', ')}</div>

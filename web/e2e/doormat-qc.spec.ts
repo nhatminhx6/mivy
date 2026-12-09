@@ -43,7 +43,7 @@ async function audit(page: Page, label: string, minFs = 12) {
 }
 
 test('Thảm chùi chân: mọi mẫu × khổ, 1 màu, chữ dài, logo, khổ tuỳ chỉnh, tải file + 3D', async ({ page }) => {
-  test.setTimeout(600_000);
+  test.setTimeout(2372160);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('dialog', (d) => { errors.push('dialog: ' + d.message()); d.dismiss().catch(() => null); });

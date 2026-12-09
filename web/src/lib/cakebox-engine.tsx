@@ -59,11 +59,13 @@ export const CB_FONTS: CbFont[] = [
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const cbFont = (id: string) => CB_FONTS.find((f) => f.id === id) || CB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Dancing Script';
-export const CB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@600;800&family=Cormorant+Garamond:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Lobster&family=Montserrat:wght@800&family=Playfair+Display:wght@800&display=swap');`;
+export const CB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@600;800&family=Cormorant+Garamond:wght@700&family=Dancing+Script:wght@700&family=Great+Vibes&family=Lobster&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useCbFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -103,11 +105,22 @@ export const CB_PALETTES: CbPalette[] = [
   { id: 'berry', name: 'Dâu tây', bg: '#FFF4F4', ink: '#7A1F2B', accent: '#E23D4B', accent2: '#3E9B4F', onAccent: '#FFFFFF', cream: '#FFF6F4', deco: '#FFFFFF', sponge: '#F2D3A0' },
   { id: 'navy', name: 'Navy vàng', bg: '#1E2F55', ink: '#FDF4E3', accent: '#E3BF6A', accent2: '#FDF4E3', onAccent: '#1E2F55', cream: '#F7F1E6', deco: '#FFFFFF', sponge: '#EFD3A3' },
   { id: 'sky', name: 'Xanh bé yêu', bg: '#E4F2FD', ink: '#1D3557', accent: '#FF7F9E', accent2: '#FFC94D', onAccent: '#FFFFFF', cream: '#EAF4FE', deco: '#FF9FB5', drip: '#7CC3F2', sponge: '#F2D3A0' },
+  { id: 'peach', name: 'Đào cam', bg: '#FFEBDD', ink: '#6A2E1C', accent: '#F07B4F', accent2: '#FFC59E', onAccent: '#FFFFFF', cream: '#FFF1E6', deco: '#FFFFFF', drip: '#F28C61', sponge: '#F2D3A0' },
+  { id: 'matcha', name: 'Trà xanh', bg: '#E7F0DA', ink: '#2C3F1E', accent: '#6C8E3A', accent2: '#D9B98C', onAccent: '#FFFFFF', cream: '#EEF4E4', deco: '#FFFFFF', drip: '#7FA04A', sponge: '#E9CF9C' },
+  { id: 'noir', name: 'Đen ánh kim', bg: '#161616', ink: '#F3E7CF', accent: '#D4AF5F', accent2: '#F3E7CF', onAccent: '#161616', cream: '#2A2622', deco: '#D4AF5F', drip: '#0D0D0D', sponge: '#4B3424' },
+  { id: 'inkpaper', name: 'Giấy dó · mực tàu', bg: '#F3EBDA', ink: '#1E1A17', accent: '#A8262B', accent2: '#1E1A17', onAccent: '#FFFFFF', cream: '#F8F2E6', deco: '#FFFFFF', drip: '#7A1C20', sponge: '#E9C893' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F7F2E6', ink: '#1F3B5C', accent: '#1F4E79', accent2: '#D9A441', onAccent: '#FFFFFF', cream: '#FFFFFF', deco: '#D9A441', sponge: '#EFD3A3' },
+  { id: 'retro', name: 'Retro cam', bg: '#FFF3DE', ink: '#3B2A1E', accent: '#E8603C', accent2: '#2E8C83', onAccent: '#FFFFFF', cream: '#FFF8EC', deco: '#F2B33D', drip: '#E8603C', sponge: '#F2D3A0' },
+  { id: 'coral', name: 'San hô', bg: '#FFE9E2', ink: '#5E2418', accent: '#EF6F57', accent2: '#FFC2B0', onAccent: '#FFFFFF', cream: '#FFF1EC', deco: '#FFFFFF', drip: '#E8634B', sponge: '#F2D3A0' },
+  { id: 'sage', name: 'Xanh xô thơm', bg: '#E9EFE4', ink: '#2F3D2C', accent: '#7D9A73', accent2: '#E7C9A9', onAccent: '#FFFFFF', cream: '#F2F5EE', deco: '#FFFFFF', drip: '#8AA680', sponge: '#E9CF9C' },
+  { id: 'rosewood', name: 'Hồng đất', bg: '#F5E4DE', ink: '#4E2A26', accent: '#B8676A', accent2: '#E9C2B3', onAccent: '#FFFFFF', cream: '#FAEDE8', deco: '#FFFFFF', drip: '#A85C5F', sponge: '#E9C893' },
+  { id: 'ocean', name: 'Xanh biển', bg: '#E3F0F6', ink: '#123247', accent: '#2C7DA0', accent2: '#F6C177', onAccent: '#FFFFFF', cream: '#EEF6FA', deco: '#FFFFFF', drip: '#2C7DA0', sponge: '#F2D3A0' },
+  { id: 'lemon', name: 'Vàng chanh', bg: '#FFF7C9', ink: '#4A3A0B', accent: '#E7A915', accent2: '#5BB36A', onAccent: '#FFFFFF', cream: '#FFFBE3', deco: '#FFFFFF', drip: '#F2C230', sponge: '#F2D3A0' },
 ];
 export const cbPalette = (id: string) => CB_PALETTES.find((p) => p.id === id) || CB_PALETTES[0];
 
 export type Motif = 'cake' | 'cupcake' | 'whisk' | 'heart' | 'strawberry' | 'balloon' | 'macaron' | 'mai' | 'wheat';
-export type Pattern = 'scallop' | 'dots' | 'confetti' | 'lace' | 'stripes' | 'gingham' | 'drip' | 'line' | 'mai' | 'stars' | 'none';
+export type Pattern = 'scallop' | 'dots' | 'confetti' | 'lace' | 'stripes' | 'gingham' | 'drip' | 'line' | 'mai' | 'stars' | 'tile' | 'retro' | 'brush' | 'wave' | 'checker' | 'none';
 export type CbData = Record<string, string>;
 export interface CbLook { id: string; name: string; palette: string; font: string; motif: Motif; pattern: Pattern; candles: boolean; data: CbData }
 
@@ -126,8 +139,176 @@ export const CB_LOOKS: CbLook[] = [
   { id: 'berry', name: 'Dâu tây ca rô', palette: 'berry', font: 'lobster', motif: 'strawberry', pattern: 'gingham', candles: true, data: D('Dâu Xinh Bakery', 'Bánh kem dâu tây Đà Lạt', 'Tươi ngon mỗi ngày', 'dauxinhbakery.vn') },
   { id: 'navy', name: 'Navy cổ điển', palette: 'navy', font: 'cormorant', motif: 'cake', pattern: 'line', candles: false, data: D('GIA KHÁNH CAKE', 'Bánh kem cao cấp · đặt theo yêu cầu', 'Trao yêu thương', 'giakhanhcake.vn') },
   { id: 'kids', name: 'Bé yêu ngọt ngào', palette: 'sky', font: 'baloo', motif: 'cupcake', pattern: 'stars', candles: true, data: D('Bánh Kem Bé Bi', 'Bánh sinh nhật cho bé', 'Chúc bé tuổi mới thật vui!', 'banhkembebi.vn') },
+  { id: 'peach-scallop', name: 'Đào cam viền sò', palette: 'peach', font: 'dancing', motif: 'cake', pattern: 'scallop', candles: true, data: D('Peach Bakery', 'Bánh kem trái cây tươi', 'Ngọt dịu như mùa hè', 'peachbakery.vn') },
+  { id: 'matcha-wheat', name: 'Trà xanh mộc', palette: 'matcha', font: 'cormorant', motif: 'wheat', pattern: 'line', candles: false, data: D('Matcha Bảo An', 'Bánh trà xanh Uji · ít ngọt', 'Thanh mát từng miếng', 'matchabaoan.vn') },
+  { id: 'noir-gold', name: 'Đen ánh kim sang trọng', palette: 'noir', font: 'greatvibes', motif: 'cake', pattern: 'line', candles: false, data: D('Maison Gia Khánh', 'Entremet · bánh cưới · quà tặng', 'Tinh tế trong từng lớp bánh', 'maisongiakhanh.vn') },
+  { id: 'lemon-dots', name: 'Vàng chanh chấm bi', palette: 'lemon', font: 'baloo', motif: 'cupcake', pattern: 'dots', candles: true, data: D('Lemon Cake House', 'Cupcake · bông lan trứng muối', 'Vui như nắng sớm', 'lemoncakehouse.vn') },
+  { id: 'berry-heart', name: 'Dâu tây trái tim', palette: 'berry', font: 'greatvibes', motif: 'heart', pattern: 'scallop', candles: false, data: D('Dâu Tây Thu Hà', 'Bánh Valentine · bánh tình yêu', 'Gửi trọn yêu thương', 'dautaythuha.vn') },
+  { id: 'choco-stripes', name: 'Socola sọc kẻ', palette: 'choco', font: 'montserrat', motif: 'macaron', pattern: 'stripes', candles: false, data: D('COCOA LAB', 'Socola Bỉ · bánh nướng', 'Đậm vị cacao nguyên chất', 'cocoalab.vn') },
+  { id: 'party-stars', name: 'Tiệc sinh nhật ngôi sao', palette: 'party', font: 'lobster', motif: 'cake', pattern: 'stars', candles: true, data: D('Bánh Kem Vui Vẻ', 'Bánh sinh nhật · tạo hình theo yêu cầu', 'Chúc mừng sinh nhật!', 'banhkemvuive.vn') },
+  { id: 'pastel-gingham', name: 'Hồng ca rô dâu', palette: 'pastel', font: 'lobster', motif: 'strawberry', pattern: 'gingham', candles: true, data: D('Tiệm Bánh Nhà Na', 'Bánh kem bắp · dâu tây', 'Ngọt ngào mỗi ngày', 'fb.com/banhnhana') },
+  { id: 'mint-macaron', name: 'Bạc hà macaron', palette: 'mint', font: 'greatvibes', motif: 'macaron', pattern: 'lace', candles: false, data: D('Mint Pâtisserie', 'Macaron Pháp · tart trái cây', 'Sweet little moments', 'mintpatisserie.vn') },
+  { id: 'vanilla-whisk', name: 'Kem vani thủ công', palette: 'vanilla', font: 'montserrat', motif: 'whisk', pattern: 'dots', candles: false, data: D('BẾP BÁNH QUỐC BẢO', 'Làm thủ công · nguyên liệu sạch', 'Làm mới mỗi sáng', 'bepbanhquocbao.vn') },
+  { id: 'kraft-heart', name: 'Kraft trái tim', palette: 'kraft', font: 'dancing', motif: 'heart', pattern: 'scallop', candles: false, data: D('Bánh Nhà Làm An Khang', 'Bánh mộc · ít đường · không phẩm màu', 'Cảm ơn bạn đã ủng hộ tiệm', 'fb.com/banhankhang') },
+  { id: 'tet-gold', name: 'Tết hoa mai vàng', palette: 'tet', font: 'cormorant', motif: 'mai', pattern: 'line', candles: false, data: D('GIA KHÁNH BAKERY', 'Hộp bánh quà Tết', 'Vạn sự như ý', 'giakhanhbakery.vn') },
+  { id: 'lavender-balloon', name: 'Lavender bóng bay', palette: 'lavender', font: 'baloo', motif: 'balloon', pattern: 'confetti', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Chúc bé tuổi mới thật xinh!', 'banhkembena.vn') },
+  { id: 'brush-ink', name: 'Thư pháp mực tàu', palette: 'inkpaper', font: 'brush', motif: 'whisk', pattern: 'brush', candles: false, data: D('Tiệm Bánh Mộc An', 'Bánh truyền thống · làm tay', 'Tâm an · bánh ngon', 'banhmocan.vn') },
+  { id: 'brush-matcha', name: 'Thư pháp trà xanh', palette: 'matcha', font: 'brush', motif: 'wheat', pattern: 'brush', candles: false, data: D('Trà Bánh Thu Hà', 'Bánh trà xanh · ít ngọt', 'Một chén trà, một miếng bánh', 'trabanhthuha.vn') },
+  { id: 'tile-blue', name: 'Gạch bông Sài Gòn', palette: 'tile', font: 'playfair', motif: 'cake', pattern: 'tile', candles: false, data: D('Bánh Kem Sài Gòn Xưa', 'Bánh kem bơ · công thức xưa', 'Vị ngọt ngày cũ', 'saigonxua.vn') },
+  { id: 'tile-berry', name: 'Gạch bông dâu tây', palette: 'berry', font: 'cormorant', motif: 'strawberry', pattern: 'tile', candles: false, data: D('Dâu & Gạch Bakery', 'Bánh kem dâu · tart trái cây', 'Ngọt như nhà mình', 'dauvagach.vn') },
+  { id: 'retro-orange', name: 'Retro 70s cam', palette: 'retro', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('GROOVY CAKE', 'Cupcake · bánh kem vui vẻ', 'Stay sweet!', 'groovycake.vn') },
+  { id: 'retro-mint', name: 'Retro 70s bạc hà', palette: 'mint', font: 'bungee', motif: 'cake', pattern: 'retro', candles: true, data: D('BÁNH KEM VUI', 'Bánh sinh nhật · giao nhanh', 'Tuổi mới rực rỡ!', 'banhkemvui.vn') },
+  { id: 'sky-balloon', name: 'Xanh bé trai bóng bay', palette: 'sky', font: 'lobster', motif: 'balloon', pattern: 'dots', candles: true, data: D('Bánh Kem Bé Bo', 'Bánh sinh nhật cho bé trai', 'Chúc bé lớn nhanh, khoẻ mạnh!', 'banhkembebo.vn') },
+  { id: 'retro-lemon', name: 'Retro 70s vàng chanh', palette: 'lemon', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNNY CAKE', 'Cupcake · bông lan trứng muối', 'Good vibes only!', 'sunnycake.vn') },
+  { id: 'tile-peach', name: 'Gạch bông đào cam', palette: 'peach', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Bánh Kem Nhà Gạch', 'Bánh kem bơ · tart đào', 'Vị ngọt ngày cũ', 'nhagach.vn') },
+  { id: 'brush-noir', name: 'Thư pháp đen ánh kim', palette: 'noir', font: 'brush', motif: 'cake', pattern: 'brush', candles: false, data: D('Bánh Kem Quốc Bảo', 'Entremet · quà biếu', 'Tâm an · vị ngọt', 'banhkemquocbao.vn') },
+  { id: 'lavender-hearts', name: 'Dễ thương lavender tim', palette: 'lavender', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Thương bé nhiều nhiều!', 'banhkembena.vn') },
+  { id: 'brush-berry', name: 'Thư pháp đỏ dâu', palette: 'berry', font: 'brush', motif: 'cake', pattern: 'brush', candles: false, data: D('Bánh Kem An Nhiên', 'Bánh kem dâu tây', 'Ngọt lành mỗi ngày', 'banhkemannhien.vn') },
+  { id: 'tile-mint', name: 'Gạch bông bạc hà', palette: 'mint', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Tiệm Bánh Thu Hà', 'Macaron · bánh kem', 'Vị ngọt Sài Gòn xưa', 'tiembanhthuha.vn') },
+  { id: 'retro-berry', name: 'Retro 70s dâu', palette: 'berry', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('DISCO CAKE', 'Bánh kem tiệc tùng', 'Party all night', 'discocake.vn') },
+  { id: 'sky-hearts', name: 'Dễ thương xanh tim', palette: 'sky', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Bo', 'Bánh sinh nhật cho bé trai', 'Bé lớn thật nhanh nha!', 'banhkembebo.vn') },
+  { id: 'brush-choco', name: 'Thư pháp sô-cô-la', palette: 'choco', font: 'brush', motif: 'cake', pattern: 'brush', candles: false, data: D('Bánh Kem Quốc Bảo', 'Bánh kem sô-cô-la', 'Đậm vị yêu thương', 'banhkemquocbao.vn') },
+  { id: 'tile-lavender', name: 'Gạch bông tím', palette: 'lavender', font: 'playfair', motif: 'cake', pattern: 'tile', candles: false, data: D('Tiệm Bánh Thu Hà', 'Bánh kem việt quất', 'Ngọt dịu kiểu Sài Gòn', 'tiembanhthuha.vn') },
+  { id: 'retro-peach', name: 'Retro đào', palette: 'peach', font: 'bungee', motif: 'cake', pattern: 'retro', candles: true, data: D('Groovy Bakery', 'Bánh kem đào', 'Good vibes only', 'groovybakery.vn') },
+  { id: 'mint-hearts', name: 'Dễ thương bạc hà tim', palette: 'mint', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Bé luôn xinh xắn nha!', 'banhkembena.vn') },
+  { id: 'm60-coral-wave', name: 'San hô sóng kem', palette: 'coral', font: 'dancing', motif: 'cake', pattern: 'wave', candles: true, data: D('Coral Bakery', 'Bánh kem trái cây nhiệt đới', 'Ngọt mát như biển', 'coralbakery.vn') },
+  { id: 'm60-ocean-wave', name: 'Xanh biển sóng', palette: 'ocean', font: 'baloo', motif: 'cupcake', pattern: 'wave', candles: true, data: D('Bánh Kem Biển Xanh', 'Bánh sinh nhật bé trai', 'Ra khơi tuổi mới!', 'banhkembienxanh.vn') },
+  { id: 'm60-vanilla-wave', name: 'Vani sóng kem', palette: 'vanilla', font: 'cormorant', motif: 'whisk', pattern: 'wave', candles: false, data: D('Crème Gia Khánh', 'Bánh kem bơ Pháp · choux', 'Mềm mịn từng lớp kem', 'cremegiakhanh.vn') },
+  { id: 'm60-choco-wave', name: 'Socola sóng', palette: 'choco', font: 'lobster', motif: 'cake', pattern: 'wave', candles: true, data: D('Choco Quốc Bảo', 'Bánh socola chảy · brownie', 'Đậm vị cacao', 'chocoquocbao.vn') },
+  { id: 'm60-sage-wave', name: 'Xô thơm sóng', palette: 'sage', font: 'playfair', motif: 'wheat', pattern: 'wave', candles: false, data: D('Bánh Mộc Thu Hà', 'Bánh ít đường · nguyên cám', 'Lành từ nguyên liệu', 'banhmocthuha.vn') },
+  { id: 'm60-berry-checker', name: 'Dâu caro picnic', palette: 'berry', font: 'baloo', motif: 'strawberry', pattern: 'checker', candles: true, data: D('Picnic Bakery', 'Bánh kem dâu · sandwich ngọt', 'Đi picnic thôi!', 'picnicbakery.vn') },
+  { id: 'm60-sage-checker', name: 'Xô thơm caro', palette: 'sage', font: 'montserrat', motif: 'macaron', pattern: 'checker', candles: false, data: D('GREEN OVEN', 'Bánh healthy · keto · ít ngọt', 'Ăn ngon, sống khoẻ', 'greenoven.vn') },
+  { id: 'm60-ocean-checker', name: 'Biển caro', palette: 'ocean', font: 'bungee', motif: 'cupcake', pattern: 'checker', candles: true, data: D('BLUE CAKE', 'Cupcake · bánh kem bắp', 'Cool & sweet', 'bluecake.vn') },
+  { id: 'm60-lemon-checker', name: 'Chanh caro', palette: 'lemon', font: 'lobster', motif: 'cake', pattern: 'checker', candles: true, data: D('Tiệm Bánh Nắng', 'Bông lan trứng muối · tart chanh', 'Ngọt như nắng sớm', 'tiembanhnang.vn') },
+  { id: 'm60-coral-dots', name: 'San hô chấm bi', palette: 'coral', font: 'baloo', motif: 'heart', pattern: 'dots', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Thương bé thật nhiều!', 'banhkembena.vn') },
+  { id: 'm60-rosewood-lace', name: 'Hồng đất ren', palette: 'rosewood', font: 'greatvibes', motif: 'heart', pattern: 'lace', candles: false, data: D('Maison Bảo Ngọc', 'Bánh cưới · bánh kỷ niệm', 'Trọn đời bên nhau', 'maisonbaongoc.vn') },
+  { id: 'm60-rosewood-line', name: 'Hồng đất viền kép', palette: 'rosewood', font: 'cormorant', motif: 'cake', pattern: 'line', candles: false, data: D('ATELIER AN KHANG', 'Entremet · mousse · tart', 'Ngọt vừa đủ', 'atelierankhang.vn') },
+  { id: 'm60-sage-brush', name: 'Thư pháp xô thơm', palette: 'sage', font: 'brush', motif: 'wheat', pattern: 'brush', candles: false, data: D('Bánh Quê Gia Khánh', 'Bánh truyền thống · làm tay', 'Vị quê nhà', 'banhquegiakhanh.vn') },
+  { id: 'm60-ocean-stars', name: 'Biển ngôi sao', palette: 'ocean', font: 'lobster', motif: 'balloon', pattern: 'stars', candles: true, data: D('Bánh Kem Bé Bo', 'Bánh sinh nhật cho bé trai', 'Bé là ngôi sao!', 'banhkembebo.vn') },
+  { id: 'm60-coral-retro', name: 'Retro san hô', palette: 'coral', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNSET CAKE', 'Cupcake · bánh kem tiệc', 'Stay groovy!', 'sunsetcake.vn') },
+  { id: 'm60-rosewood-tile', name: 'Gạch bông hồng đất', palette: 'rosewood', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Tiệm Bánh Nhà Xưa', 'Bánh bơ · bánh tart', 'Vị ngọt ngày cũ', 'nhaxuabakery.vn') },
+  { id: 'm76-bmi-kraft', name: 'Bánh mì ngọt kraft', palette: 'kraft', font: 'lobster', motif: 'wheat', pattern: 'gingham', candles: false, data: D('Lò Bánh Bảo An', 'Bánh mì ngọt · bánh bông lan', 'Nướng mới mỗi sáng', 'fb.com/lobanhbaoan') },
+  { id: 'm76-bonglan-lemon', name: 'Bông lan trứng muối', palette: 'lemon', font: 'baloo', motif: 'cake', pattern: 'scallop', candles: false, data: D('Bông Lan Thu Hà', 'Bông lan trứng muối · phô mai', 'Mềm xốp tan trong miệng', 'fb.com/bonglanthuha') },
+  { id: 'm76-tiramisu-choco', name: 'Tiramisu socola', palette: 'choco', font: 'playfair', motif: 'macaron', pattern: 'line', candles: false, data: D('Tiramisu House', 'Tiramisu · mousse · panna cotta', 'Đậm vị cà phê', 'tiramisuhouse.vn') },
+  { id: 'm76-cookie-sage', name: 'Cookie thảo mộc', palette: 'sage', font: 'cormorant', motif: 'wheat', pattern: 'dots', candles: false, data: D('Gia Khánh Cookies', 'Cookie bơ · bánh quy yến mạch', 'Giòn thơm tự nhiên', 'giakhanhcookies.vn') },
+  { id: 'm76-bento-peach', name: 'Bánh bento đào', palette: 'peach', font: 'baloo', motif: 'heart', pattern: 'dots', candles: true, data: D('Bento Cake Mochi', 'Bánh kem mini bento', 'Xinh xắn tặng người thương', 'fb.com/bentomochi') },
+  { id: 'm76-sinhnhat-sky', name: 'Sinh nhật bé trai', palette: 'sky', font: 'bungee', motif: 'balloon', pattern: 'confetti', candles: true, data: D('Bánh Kem Bảo Ngọc', 'Bánh kem sinh nhật bé', 'Chúc bé tuổi mới thật vui', 'baongocbakery.vn') },
+  { id: 'm76-sinhnhat-berry', name: 'Sinh nhật bé gái', palette: 'berry', font: 'dancing', motif: 'strawberry', pattern: 'stars', candles: true, data: D('Tiệm Bánh Thu Hà', 'Bánh kem dâu tươi', 'Sinh nhật ngọt ngào', 'fb.com/banhthuha') },
+  { id: 'm76-macaron-lav', name: 'Macaron tím', palette: 'lavender', font: 'greatvibes', motif: 'macaron', pattern: 'dots', candles: false, data: D('Maison An Khang', 'Macaron · bánh Pháp', 'Bonne journée', 'maisonankhang.vn') },
+  { id: 'm76-matcha-mint', name: 'Matcha cupcake', palette: 'matcha', font: 'montserrat', motif: 'cupcake', pattern: 'checker', candles: false, data: D('Matcha Corner', 'Cupcake matcha · bánh trà xanh', 'Thơm vị trà Nhật', 'matchacorner.vn') },
+  { id: 'm76-noir-gold', name: 'Bánh cao cấp đen', palette: 'noir', font: 'cormorant', motif: 'whisk', pattern: 'lace', candles: false, data: D('QUỐC BẢO PÂTISSERIE', 'Entremet · bánh Pháp cao cấp', 'Tinh tế từng lớp', 'quocbaopatisserie.vn') },
+  { id: 'm76-coral-strawberry', name: 'Dâu tây san hô', palette: 'coral', font: 'lobster', motif: 'strawberry', pattern: 'scallop', candles: true, data: D('Dâu Tây Bakery', 'Bánh kem dâu Đà Lạt', 'Tươi ngon mỗi ngày', 'dautaybakery.vn') },
+  { id: 'm76-ocean-cake', name: 'Bánh kem biển xanh', palette: 'ocean', font: 'baloo', motif: 'cake', pattern: 'dots', candles: true, data: D('Bánh Kem Biển Xanh', 'Bánh kem rau câu · flan', 'Mát lạnh ngày hè', 'fb.com/banhbienxanh') },
+  { id: 'm76-rosewood-cake', name: 'Bánh kem hồng gỗ', palette: 'rosewood', font: 'dancing', motif: 'cake', pattern: 'gingham', candles: true, data: D('Rose Bakery', 'Bánh kem hoa · bánh tặng', 'Gửi trọn yêu thương', 'rosebakery.vn') },
+  { id: 'm76-tet-cake', name: 'Bánh Tết đỏ', palette: 'tet', font: 'playfair', motif: 'cake', pattern: 'mai', candles: false, data: D('Tiệm Bánh An Khang', 'Bánh Tết · hộp quà biếu', 'Xuân an khang', 'ankhangbakery.vn') },
+  { id: 'm76-inkpaper-mochi', name: 'Bánh truyền thống thư pháp', palette: 'inkpaper', font: 'brush', motif: 'heart', pattern: 'brush', candles: false, data: D('Bánh Xưa Gia Khánh', 'Bánh pía · bánh in · bánh khảo', 'Hương vị ngày xưa', 'banhxuagiakhanh.vn') },
+  { id: 'm76-white-cupcake', name: 'Cupcake trắng tối giản', palette: 'white', font: 'montserrat', motif: 'cupcake', pattern: 'line', candles: false, data: D('CUPCAKE STUDIO', 'Cupcake · bánh mini', 'Simple & sweet', 'cupcakestudio.vn') },
+  { id: 'm92-vanilla-whisk-lemon-1', name: 'Vàng chanh thủ công', palette: 'lemon', font: 'montserrat', motif: 'whisk', pattern: 'dots', candles: false, data: D('BẾP BÁNH QUỐC BẢO', 'Làm thủ công · nguyên liệu sạch', 'Làm mới mỗi sáng', 'bepbanhquocbao.vn') },
+  { id: 'm92-tile-mint-pastel-2', name: 'Gạch bông hồng pastel', palette: 'pastel', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Tiệm Bánh Thu Hà', 'Macaron · bánh kem', 'Vị ngọt Sài Gòn xưa', 'tiembanhthuha.vn') },
+  { id: 'm92-coral-retro-tile-3', name: 'Retro gạch bông lam', palette: 'tile', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNSET CAKE', 'Cupcake · bánh kem tiệc', 'Stay groovy!', 'sunsetcake.vn') },
+  { id: 'm92-choco-wave-coral-4', name: 'San hô sóng', palette: 'coral', font: 'lobster', motif: 'cake', pattern: 'wave', candles: true, data: D('Choco Quốc Bảo', 'Bánh socola chảy · brownie', 'Đậm vị cacao', 'chocoquocbao.vn') },
+  { id: 'm92-coral-retro-kraft-5', name: 'Retro kraft mộc', palette: 'kraft', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNSET CAKE', 'Cupcake · bánh kem tiệc', 'Stay groovy!', 'sunsetcake.vn') },
+  { id: 'm92-berry-party-6', name: 'Sinh nhật ca rô', palette: 'party', font: 'lobster', motif: 'strawberry', pattern: 'gingham', candles: true, data: D('Dâu Xinh Bakery', 'Bánh kem dâu tây Đà Lạt', 'Tươi ngon mỗi ngày', 'dauxinhbakery.vn') },
+  { id: 'm92-rosewood-line-vanilla-7', name: 'Kem vani viền kép', palette: 'vanilla', font: 'cormorant', motif: 'cake', pattern: 'line', candles: false, data: D('ATELIER AN KHANG', 'Entremet · mousse · tart', 'Ngọt vừa đủ', 'atelierankhang.vn') },
+  { id: 'm92-mint-retro-8', name: 'Retro cam chấm bi', palette: 'retro', font: 'baloo', motif: 'cupcake', pattern: 'dots', candles: true, data: D('Bảo Ngọc Bakery', 'Cupcake · bánh kem bắp', 'Ngọt ngào mỗi ngày', 'baongocbakery.vn') },
+  { id: 'm92-brush-noir-rosewood-9', name: 'Thư pháp hồng đất', palette: 'rosewood', font: 'brush', motif: 'cake', pattern: 'brush', candles: false, data: D('Bánh Kem Quốc Bảo', 'Entremet · quà biếu', 'Tâm an · vị ngọt', 'banhkemquocbao.vn') },
+  { id: 'm92-rosewood-lace-party-10', name: 'Sinh nhật ren', palette: 'party', font: 'greatvibes', motif: 'heart', pattern: 'lace', candles: false, data: D('Maison Bảo Ngọc', 'Bánh cưới · bánh kỷ niệm', 'Trọn đời bên nhau', 'maisonbaongoc.vn') },
+  { id: 'm92-retro-lemon-retro-11', name: 'Retro 70s retro cam', palette: 'retro', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNNY CAKE', 'Cupcake · bông lan trứng muối', 'Good vibes only!', 'sunnycake.vn') },
+  { id: 'm92-choco-berry-12', name: 'Dâu tây chảy', palette: 'berry', font: 'playfair', motif: 'cake', pattern: 'drip', candles: true, data: D('Choco An Khang', 'Bánh socola · tiramisu', 'Đậm vị — ngọt ngào', 'chocoankhang.vn') },
+  { id: 'm92-matcha-wheat-choco-13', name: 'Socola mộc', palette: 'choco', font: 'cormorant', motif: 'wheat', pattern: 'line', candles: false, data: D('Matcha Bảo An', 'Bánh trà xanh Uji · ít ngọt', 'Thanh mát từng miếng', 'matchabaoan.vn') },
+  { id: 'm92-lavender-noir-14', name: 'Đen ánh kim macaron', palette: 'noir', font: 'greatvibes', motif: 'macaron', pattern: 'stripes', candles: false, data: D('Lavender Bảo Ngọc', 'Macaron · mousse · cupcake', 'Sweet little moments', 'lavenderbaongoc.vn') },
+  { id: 'm92-coral-wave-pastel-15', name: 'Hồng pastel sóng kem', palette: 'pastel', font: 'dancing', motif: 'cake', pattern: 'wave', candles: true, data: D('Coral Bakery', 'Bánh kem trái cây nhiệt đới', 'Ngọt mát như biển', 'coralbakery.vn') },
+  { id: 'm92-choco-stripes-matcha-16', name: 'Trà xanh sọc kẻ', palette: 'matcha', font: 'montserrat', motif: 'macaron', pattern: 'stripes', candles: false, data: D('COCOA LAB', 'Socola Bỉ · bánh nướng', 'Đậm vị cacao nguyên chất', 'cocoalab.vn') },
+  { id: 'm108-choco-berry-12-retro-1', name: 'Retro cam chảy', palette: 'retro', font: 'playfair', motif: 'cake', pattern: 'drip', candles: true, data: D('Choco An Khang', 'Bánh socola · tiramisu', 'Đậm vị — ngọt ngào', 'chocoankhang.vn') },
+  { id: 'm108-brush-noir-rosewood-9-navy-2', name: 'Thư pháp navy vàng', palette: 'navy', font: 'brush', motif: 'cake', pattern: 'brush', candles: false, data: D('Bánh Kem Quốc Bảo', 'Entremet · quà biếu', 'Tâm an · vị ngọt', 'banhkemquocbao.vn') },
+  { id: 'm108-berry-tet-3', name: 'Đỏ Tết ca rô', palette: 'tet', font: 'lobster', motif: 'strawberry', pattern: 'gingham', candles: true, data: D('Dâu Xinh Bakery', 'Bánh kem dâu tây Đà Lạt', 'Tươi ngon mỗi ngày', 'dauxinhbakery.vn') },
+  { id: 'm108-matcha-wheat-choco-13-mint-4', name: 'Bạc hà mộc', palette: 'mint', font: 'cormorant', motif: 'wheat', pattern: 'line', candles: false, data: D('Matcha Bảo An', 'Bánh trà xanh Uji · ít ngọt', 'Thanh mát từng miếng', 'matchabaoan.vn') },
+  { id: 'm108-mint-inkpaper-5', name: 'Giấy dó · mực tàu chấm bi', palette: 'inkpaper', font: 'baloo', motif: 'cupcake', pattern: 'dots', candles: true, data: D('Bảo Ngọc Bakery', 'Cupcake · bánh kem bắp', 'Ngọt ngào mỗi ngày', 'baongocbakery.vn') },
+  { id: 'm108-mint-hearts-ocean-6', name: 'Dễ thương xanh biển tim', palette: 'ocean', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Bé luôn xinh xắn nha!', 'banhkembena.vn') },
+  { id: 'm108-retro-lemon-retro-11-kraft-7', name: 'Retro 70s kraft mộc', palette: 'kraft', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNNY CAKE', 'Cupcake · bông lan trứng muối', 'Good vibes only!', 'sunnycake.vn') },
+  { id: 'm108-tile-berry-white-8', name: 'Gạch bông trắng vàng', palette: 'white', font: 'cormorant', motif: 'strawberry', pattern: 'tile', candles: false, data: D('Dâu & Gạch Bakery', 'Bánh kem dâu · tart trái cây', 'Ngọt như nhà mình', 'dauvagach.vn') },
+  { id: 'm108-coral-wave-sage-9', name: 'Xanh xô thơm sóng kem', palette: 'sage', font: 'dancing', motif: 'cake', pattern: 'wave', candles: true, data: D('Coral Bakery', 'Bánh kem trái cây nhiệt đới', 'Ngọt mát như biển', 'coralbakery.vn') },
+  { id: 'm108-choco-wave-coral-4-navy-10', name: 'Navy vàng sóng', palette: 'navy', font: 'lobster', motif: 'cake', pattern: 'wave', candles: true, data: D('Choco Quốc Bảo', 'Bánh socola chảy · brownie', 'Đậm vị cacao', 'chocoquocbao.vn') },
+  { id: 'm108-lavender-hearts-coral-11', name: 'Dễ thương san hô tim', palette: 'coral', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Thương bé nhiều nhiều!', 'banhkembena.vn') },
+  { id: 'm108-choco-wave-noir-12', name: 'Đen ánh kim sóng', palette: 'noir', font: 'lobster', motif: 'cake', pattern: 'wave', candles: true, data: D('Choco Quốc Bảo', 'Bánh socola chảy · brownie', 'Đậm vị cacao', 'chocoquocbao.vn') },
+  { id: 'm108-rosewood-tile-tet-13', name: 'Gạch bông đỏ Tết', palette: 'tet', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Tiệm Bánh Nhà Xưa', 'Bánh bơ · bánh tart', 'Vị ngọt ngày cũ', 'nhaxuabakery.vn') },
+  { id: 'm108-coral-retro-peach-14', name: 'Retro đào cam', palette: 'peach', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNSET CAKE', 'Cupcake · bánh kem tiệc', 'Stay groovy!', 'sunsetcake.vn') },
+  { id: 'm108-mint-hearts-kraft-15', name: 'Dễ thương kraft mộc tim', palette: 'kraft', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Bé luôn xinh xắn nha!', 'banhkembena.vn') },
+  { id: 'm108-vanilla-whisk-lemon-1-matcha-16', name: 'Trà xanh thủ công', palette: 'matcha', font: 'montserrat', motif: 'whisk', pattern: 'dots', candles: false, data: D('BẾP BÁNH QUỐC BẢO', 'Làm thủ công · nguyên liệu sạch', 'Làm mới mỗi sáng', 'bepbanhquocbao.vn') },
+  { id: 'm124-tile-berry-white-8-noir-1', name: 'Gạch bông đen ánh kim', palette: 'noir', font: 'cormorant', motif: 'strawberry', pattern: 'tile', candles: false, data: D('Dâu & Gạch Bakery', 'Bánh kem dâu · tart trái cây', 'Ngọt như nhà mình', 'dauvagach.vn') },
+  { id: 'm124-brush-matcha-vanilla-2', name: 'Thư pháp kem vani', palette: 'vanilla', font: 'brush', motif: 'wheat', pattern: 'brush', candles: false, data: D('Trà Bánh Thu Hà', 'Bánh trà xanh · ít ngọt', 'Một chén trà, một miếng bánh', 'trabanhthuha.vn') },
+  { id: 'm124-coral-retro-peach-14-navy-3', name: 'Retro navy vàng', palette: 'navy', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNSET CAKE', 'Cupcake · bánh kem tiệc', 'Stay groovy!', 'sunsetcake.vn') },
+  { id: 'm124-matcha-wheat-choco-13-mint-4-berry-4', name: 'Dâu tây mộc', palette: 'berry', font: 'cormorant', motif: 'wheat', pattern: 'line', candles: false, data: D('Matcha Bảo An', 'Bánh trà xanh Uji · ít ngọt', 'Thanh mát từng miếng', 'matchabaoan.vn') },
+  { id: 'm124-coral-wave-pastel-15-lavender-5', name: 'Lavender sóng kem', palette: 'lavender', font: 'dancing', motif: 'cake', pattern: 'wave', candles: true, data: D('Coral Bakery', 'Bánh kem trái cây nhiệt đới', 'Ngọt mát như biển', 'coralbakery.vn') },
+  { id: 'm124-retro-lemon-retro-11-kraft-7-rosewood-6', name: 'Retro 70s hồng đất', palette: 'rosewood', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNNY CAKE', 'Cupcake · bông lan trứng muối', 'Good vibes only!', 'sunnycake.vn') },
+  { id: 'm124-rosewood-tile-tet-13-coral-7', name: 'Gạch bông san hô', palette: 'coral', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Tiệm Bánh Nhà Xưa', 'Bánh bơ · bánh tart', 'Vị ngọt ngày cũ', 'nhaxuabakery.vn') },
+  { id: 'm124-tiramisu-choco-peach-8', name: 'Tiramisu đào cam', palette: 'peach', font: 'playfair', motif: 'macaron', pattern: 'line', candles: false, data: D('Tiramisu House', 'Tiramisu · mousse · panna cotta', 'Đậm vị cà phê', 'tiramisuhouse.vn') },
+  { id: 'm124-rosewood-tile-party-9', name: 'Gạch bông sinh nhật', palette: 'party', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Tiệm Bánh Nhà Xưa', 'Bánh bơ · bánh tart', 'Vị ngọt ngày cũ', 'nhaxuabakery.vn') },
+  { id: 'm124-vanilla-whisk-noir-10', name: 'Đen ánh kim thủ công', palette: 'noir', font: 'montserrat', motif: 'whisk', pattern: 'dots', candles: false, data: D('BẾP BÁNH QUỐC BẢO', 'Làm thủ công · nguyên liệu sạch', 'Làm mới mỗi sáng', 'bepbanhquocbao.vn') },
+  { id: 'm124-berry-heart-white-11', name: 'Trắng vàng trái tim', palette: 'white', font: 'greatvibes', motif: 'heart', pattern: 'scallop', candles: false, data: D('Dâu Tây Thu Hà', 'Bánh Valentine · bánh tình yêu', 'Gửi trọn yêu thương', 'dautaythuha.vn') },
+  { id: 'm124-vanilla-whisk-berry-12', name: 'Dâu tây thủ công', palette: 'berry', font: 'montserrat', motif: 'whisk', pattern: 'dots', candles: false, data: D('BẾP BÁNH QUỐC BẢO', 'Làm thủ công · nguyên liệu sạch', 'Làm mới mỗi sáng', 'bepbanhquocbao.vn') },
+  { id: 'm124-berry-party-6-retro-13', name: 'Retro cam ca rô', palette: 'retro', font: 'lobster', motif: 'strawberry', pattern: 'gingham', candles: true, data: D('Dâu Xinh Bakery', 'Bánh kem dâu tây Đà Lạt', 'Tươi ngon mỗi ngày', 'dauxinhbakery.vn') },
+  { id: 'm124-brush-matcha-tet-14', name: 'Thư pháp đỏ Tết', palette: 'tet', font: 'brush', motif: 'wheat', pattern: 'brush', candles: false, data: D('Trà Bánh Thu Hà', 'Bánh trà xanh · ít ngọt', 'Một chén trà, một miếng bánh', 'trabanhthuha.vn') },
+  { id: 'm124-rosewood-lace-inkpaper-15', name: 'Giấy dó · mực tàu ren', palette: 'inkpaper', font: 'greatvibes', motif: 'heart', pattern: 'lace', candles: false, data: D('Maison Bảo Ngọc', 'Bánh cưới · bánh kỷ niệm', 'Trọn đời bên nhau', 'maisonbaongoc.vn') },
+  { id: 'm124-rosewood-lace-noir-16', name: 'Đen ánh kim ren', palette: 'noir', font: 'greatvibes', motif: 'heart', pattern: 'lace', candles: false, data: D('Maison Bảo Ngọc', 'Bánh cưới · bánh kỷ niệm', 'Trọn đời bên nhau', 'maisonbaongoc.vn') },
+  { id: 'm140-berry-heart-white-11-ocean-1', name: 'Xanh biển trái tim', palette: 'ocean', font: 'greatvibes', motif: 'heart', pattern: 'scallop', candles: false, data: D('Dâu Tây Thu Hà', 'Bánh Valentine · bánh tình yêu', 'Gửi trọn yêu thương', 'dautaythuha.vn') },
+  { id: 'm140-lavender-peach-2', name: 'Đào cam macaron', palette: 'peach', font: 'greatvibes', motif: 'macaron', pattern: 'stripes', candles: false, data: D('Lavender Bảo Ngọc', 'Macaron · mousse · cupcake', 'Sweet little moments', 'lavenderbaongoc.vn') },
+  { id: 'm140-lavender-hearts-coral-11-vanilla-3', name: 'Dễ thương kem vani tim', palette: 'vanilla', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Thương bé nhiều nhiều!', 'banhkembena.vn') },
+  { id: 'm140-rosewood-tile-party-9-retro-4', name: 'Gạch bông retro cam', palette: 'retro', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Tiệm Bánh Nhà Xưa', 'Bánh bơ · bánh tart', 'Vị ngọt ngày cũ', 'nhaxuabakery.vn') },
+  { id: 'm140-choco-wave-coral-4-navy-10-party-5', name: 'Sinh nhật sóng', palette: 'party', font: 'lobster', motif: 'cake', pattern: 'wave', candles: true, data: D('Choco Quốc Bảo', 'Bánh socola chảy · brownie', 'Đậm vị cacao', 'chocoquocbao.vn') },
+  { id: 'm140-coral-retro-peach-14-retro-6', name: 'Retro retro cam', palette: 'retro', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNSET CAKE', 'Cupcake · bánh kem tiệc', 'Stay groovy!', 'sunsetcake.vn') },
+  { id: 'm140-vanilla-whisk-berry-12-kraft-7', name: 'Kraft mộc thủ công', palette: 'kraft', font: 'montserrat', motif: 'whisk', pattern: 'dots', candles: false, data: D('BẾP BÁNH QUỐC BẢO', 'Làm thủ công · nguyên liệu sạch', 'Làm mới mỗi sáng', 'bepbanhquocbao.vn') },
+  { id: 'm140-mint-hearts-kraft-15-tet-8', name: 'Dễ thương đỏ Tết tim', palette: 'tet', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Bé luôn xinh xắn nha!', 'banhkembena.vn') },
+  { id: 'm140-coral-retro-tile-3-pastel-9', name: 'Retro hồng pastel', palette: 'pastel', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNSET CAKE', 'Cupcake · bánh kem tiệc', 'Stay groovy!', 'sunsetcake.vn') },
+  { id: 'm140-mint-hearts-navy-10', name: 'Dễ thương navy vàng tim', palette: 'navy', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Bé luôn xinh xắn nha!', 'banhkembena.vn') },
+  { id: 'm140-coral-dots-lavender-11', name: 'Lavender chấm bi', palette: 'lavender', font: 'baloo', motif: 'heart', pattern: 'dots', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Thương bé thật nhiều!', 'banhkembena.vn') },
+  { id: 'm140-party-ocean-12', name: 'Xanh biển bóng bay', palette: 'ocean', font: 'baloo', motif: 'balloon', pattern: 'confetti', candles: true, data: D('Bánh Kem Quốc Bảo', 'Bánh sinh nhật · giao trong 2 giờ', 'Happy Birthday!', 'banhkemquocbao.vn') },
+  { id: 'm140-lemon-dots-ocean-13', name: 'Xanh biển chấm bi', palette: 'ocean', font: 'baloo', motif: 'cupcake', pattern: 'dots', candles: true, data: D('Lemon Cake House', 'Cupcake · bông lan trứng muối', 'Vui như nắng sớm', 'lemoncakehouse.vn') },
+  { id: 'm140-choco-berry-12-retro-1-white-14', name: 'Trắng vàng chảy', palette: 'white', font: 'playfair', motif: 'cake', pattern: 'drip', candles: true, data: D('Choco An Khang', 'Bánh socola · tiramisu', 'Đậm vị — ngọt ngào', 'chocoankhang.vn') },
+  { id: 'm140-coral-wave-matcha-15', name: 'Trà xanh sóng kem', palette: 'matcha', font: 'dancing', motif: 'cake', pattern: 'wave', candles: true, data: D('Coral Bakery', 'Bánh kem trái cây nhiệt đới', 'Ngọt mát như biển', 'coralbakery.vn') },
+  { id: 'm140-tile-berry-white-8-noir-1-sky-16', name: 'Gạch bông xanh bé yêu', palette: 'sky', font: 'cormorant', motif: 'strawberry', pattern: 'tile', candles: false, data: D('Dâu & Gạch Bakery', 'Bánh kem dâu · tart trái cây', 'Ngọt như nhà mình', 'dauvagach.vn') },
+  { id: 'm156-rosewood-line-navy-1', name: 'Navy vàng viền kép', palette: 'navy', font: 'cormorant', motif: 'cake', pattern: 'line', candles: false, data: D('ATELIER AN KHANG', 'Entremet · mousse · tart', 'Ngọt vừa đủ', 'atelierankhang.vn') },
+  { id: 'm156-rosewood-lace-inkpaper-15-ocean-2', name: 'Xanh biển ren', palette: 'ocean', font: 'greatvibes', motif: 'heart', pattern: 'lace', candles: false, data: D('Maison Bảo Ngọc', 'Bánh cưới · bánh kỷ niệm', 'Trọn đời bên nhau', 'maisonbaongoc.vn') },
+  { id: 'm156-berry-party-6-lemon-3', name: 'Vàng chanh ca rô', palette: 'lemon', font: 'lobster', motif: 'strawberry', pattern: 'gingham', candles: true, data: D('Dâu Xinh Bakery', 'Bánh kem dâu tây Đà Lạt', 'Tươi ngon mỗi ngày', 'dauxinhbakery.vn') },
+  { id: 'm156-rosewood-lace-inkpaper-15-vanilla-4', name: 'Kem vani ren', palette: 'vanilla', font: 'greatvibes', motif: 'heart', pattern: 'lace', candles: false, data: D('Maison Bảo Ngọc', 'Bánh cưới · bánh kỷ niệm', 'Trọn đời bên nhau', 'maisonbaongoc.vn') },
+  { id: 'm156-vanilla-whisk-lemon-1-coral-5', name: 'San hô thủ công', palette: 'coral', font: 'montserrat', motif: 'whisk', pattern: 'dots', candles: false, data: D('BẾP BÁNH QUỐC BẢO', 'Làm thủ công · nguyên liệu sạch', 'Làm mới mỗi sáng', 'bepbanhquocbao.vn') },
+  { id: 'm156-rosewood-tile-party-9-retro-4-vanilla-6', name: 'Gạch bông kem vani', palette: 'vanilla', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Tiệm Bánh Nhà Xưa', 'Bánh bơ · bánh tart', 'Vị ngọt ngày cũ', 'nhaxuabakery.vn') },
+  { id: 'm156-vanilla-whisk-noir-10-tile-7', name: 'Gạch bông lam thủ công', palette: 'tile', font: 'montserrat', motif: 'whisk', pattern: 'dots', candles: false, data: D('BẾP BÁNH QUỐC BẢO', 'Làm thủ công · nguyên liệu sạch', 'Làm mới mỗi sáng', 'bepbanhquocbao.vn') },
+  { id: 'm156-mint-macaron-ocean-8', name: 'Xanh biển macaron', palette: 'ocean', font: 'greatvibes', motif: 'macaron', pattern: 'lace', candles: false, data: D('Mint Pâtisserie', 'Macaron Pháp · tart trái cây', 'Sweet little moments', 'mintpatisserie.vn') },
+  { id: 'm156-choco-stripes-peach-9', name: 'Đào cam sọc kẻ', palette: 'peach', font: 'montserrat', motif: 'macaron', pattern: 'stripes', candles: false, data: D('COCOA LAB', 'Socola Bỉ · bánh nướng', 'Đậm vị cacao nguyên chất', 'cocoalab.vn') },
+  { id: 'm156-tiramisu-choco-lemon-10', name: 'Tiramisu vàng chanh', palette: 'lemon', font: 'playfair', motif: 'macaron', pattern: 'line', candles: false, data: D('Tiramisu House', 'Tiramisu · mousse · panna cotta', 'Đậm vị cà phê', 'tiramisuhouse.vn') },
+  { id: 'm156-rosewood-tile-party-9-kraft-11', name: 'Gạch bông kraft mộc', palette: 'kraft', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Tiệm Bánh Nhà Xưa', 'Bánh bơ · bánh tart', 'Vị ngọt ngày cũ', 'nhaxuabakery.vn') },
+  { id: 'm156-matcha-wheat-choco-13-mint-4-berry-4-vanilla-12', name: 'Kem vani mộc', palette: 'vanilla', font: 'cormorant', motif: 'wheat', pattern: 'line', candles: false, data: D('Matcha Bảo An', 'Bánh trà xanh Uji · ít ngọt', 'Thanh mát từng miếng', 'matchabaoan.vn') },
+  { id: 'm156-peach-scallop-berry-13', name: 'Dâu tây viền sò', palette: 'berry', font: 'dancing', motif: 'cake', pattern: 'scallop', candles: true, data: D('Peach Bakery', 'Bánh kem trái cây tươi', 'Ngọt dịu như mùa hè', 'peachbakery.vn') },
+  { id: 'm156-retro-lemon-retro-11-kraft-7-berry-14', name: 'Retro 70s dâu tây', palette: 'berry', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNNY CAKE', 'Cupcake · bông lan trứng muối', 'Good vibes only!', 'sunnycake.vn') },
+  { id: 'm156-choco-stripes-noir-15', name: 'Đen ánh kim sọc kẻ', palette: 'noir', font: 'montserrat', motif: 'macaron', pattern: 'stripes', candles: false, data: D('COCOA LAB', 'Socola Bỉ · bánh nướng', 'Đậm vị cacao nguyên chất', 'cocoalab.vn') },
+  { id: 'm156-lavender-noir-14-pastel-16', name: 'Hồng pastel macaron', palette: 'pastel', font: 'greatvibes', motif: 'macaron', pattern: 'stripes', candles: false, data: D('Lavender Bảo Ngọc', 'Macaron · mousse · cupcake', 'Sweet little moments', 'lavenderbaongoc.vn') },
+  { id: 'm172-matcha-wheat-choco-13-mint-4-coral-1', name: 'San hô mộc', palette: 'coral', font: 'cormorant', motif: 'wheat', pattern: 'line', candles: false, data: D('Matcha Bảo An', 'Bánh trà xanh Uji · ít ngọt', 'Thanh mát từng miếng', 'matchabaoan.vn') },
+  { id: 'm172-matcha-wheat-choco-13-mint-4-berry-4-vanilla-12-tile-2', name: 'Gạch bông lam mộc', palette: 'tile', font: 'cormorant', motif: 'wheat', pattern: 'line', candles: false, data: D('Matcha Bảo An', 'Bánh trà xanh Uji · ít ngọt', 'Thanh mát từng miếng', 'matchabaoan.vn') },
+  { id: 'm172-coral-wave-rosewood-3', name: 'Hồng đất sóng kem', palette: 'rosewood', font: 'dancing', motif: 'cake', pattern: 'wave', candles: true, data: D('Coral Bakery', 'Bánh kem trái cây nhiệt đới', 'Ngọt mát như biển', 'coralbakery.vn') },
+  { id: 'm172-mint-hearts-navy-10-choco-4', name: 'Dễ thương socola tim', palette: 'choco', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Bé luôn xinh xắn nha!', 'banhkembena.vn') },
+  { id: 'm172-coral-strawberry-matcha-5', name: 'Dâu tây trà xanh', palette: 'matcha', font: 'lobster', motif: 'strawberry', pattern: 'scallop', candles: true, data: D('Dâu Tây Bakery', 'Bánh kem dâu Đà Lạt', 'Tươi ngon mỗi ngày', 'dautaybakery.vn') },
+  { id: 'm172-coral-dots-berry-6', name: 'Dâu tây chấm bi', palette: 'berry', font: 'baloo', motif: 'heart', pattern: 'dots', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Thương bé thật nhiều!', 'banhkembena.vn') },
+  { id: 'm172-rosewood-lace-inkpaper-15-ocean-2-tet-7', name: 'Đỏ Tết ren', palette: 'tet', font: 'greatvibes', motif: 'heart', pattern: 'lace', candles: false, data: D('Maison Bảo Ngọc', 'Bánh cưới · bánh kỷ niệm', 'Trọn đời bên nhau', 'maisonbaongoc.vn') },
+  { id: 'm172-rosewood-lace-inkpaper-15-mint-8', name: 'Bạc hà ren', palette: 'mint', font: 'greatvibes', motif: 'heart', pattern: 'lace', candles: false, data: D('Maison Bảo Ngọc', 'Bánh cưới · bánh kỷ niệm', 'Trọn đời bên nhau', 'maisonbaongoc.vn') },
+  { id: 'm172-rosewood-tile-party-9-retro-4-ocean-9', name: 'Gạch bông xanh biển', palette: 'ocean', font: 'playfair', motif: 'macaron', pattern: 'tile', candles: false, data: D('Tiệm Bánh Nhà Xưa', 'Bánh bơ · bánh tart', 'Vị ngọt ngày cũ', 'nhaxuabakery.vn') },
+  { id: 'm172-mint-retro-8-peach-10', name: 'Đào cam chấm bi', palette: 'peach', font: 'baloo', motif: 'cupcake', pattern: 'dots', candles: true, data: D('Bảo Ngọc Bakery', 'Cupcake · bánh kem bắp', 'Ngọt ngào mỗi ngày', 'baongocbakery.vn') },
+  { id: 'm172-retro-lemon-retro-11-kraft-7-berry-14-coral-11', name: 'Retro 70s san hô', palette: 'coral', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNNY CAKE', 'Cupcake · bông lan trứng muối', 'Good vibes only!', 'sunnycake.vn') },
+  { id: 'm172-berry-heart-white-11-ocean-1-peach-12', name: 'Đào cam trái tim', palette: 'peach', font: 'greatvibes', motif: 'heart', pattern: 'scallop', candles: false, data: D('Dâu Tây Thu Hà', 'Bánh Valentine · bánh tình yêu', 'Gửi trọn yêu thương', 'dautaythuha.vn') },
+  { id: 'm172-berry-heart-white-11-party-13', name: 'Sinh nhật trái tim', palette: 'party', font: 'greatvibes', motif: 'heart', pattern: 'scallop', candles: false, data: D('Dâu Tây Thu Hà', 'Bánh Valentine · bánh tình yêu', 'Gửi trọn yêu thương', 'dautaythuha.vn') },
+  { id: 'm172-party-rosewood-14', name: 'Hồng đất bóng bay', palette: 'rosewood', font: 'baloo', motif: 'balloon', pattern: 'confetti', candles: true, data: D('Bánh Kem Quốc Bảo', 'Bánh sinh nhật · giao trong 2 giờ', 'Happy Birthday!', 'banhkemquocbao.vn') },
+  { id: 'm172-mint-hearts-navy-10-peach-15', name: 'Dễ thương đào cam tim', palette: 'peach', font: 'baloo', motif: 'heart', pattern: 'scallop', candles: true, data: D('Bánh Kem Bé Na', 'Bánh sinh nhật cho bé gái', 'Bé luôn xinh xắn nha!', 'banhkembena.vn') },
+  { id: 'm172-retro-lemon-white-16', name: 'Retro 70s trắng vàng', palette: 'white', font: 'bungee', motif: 'cupcake', pattern: 'retro', candles: true, data: D('SUNNY CAKE', 'Cupcake · bông lan trứng muối', 'Good vibes only!', 'sunnycake.vn') },
 ];
 export const cbLook = (id: string) => CB_LOOKS.find((l) => l.id === id) || CB_LOOKS[0];
+export const CB_STYLES: { id: string; name: string; patterns: Pattern[] }[] = [
+  { id: 'brush', name: 'Thư pháp', patterns: ['brush'] },
+  { id: 'tile', name: 'Gạch bông', patterns: ['tile'] },
+  { id: 'retro', name: 'Retro', patterns: ['retro', 'stripes'] },
+  { id: 'cute', name: 'Dễ thương', patterns: ['dots', 'confetti', 'stars', 'scallop', 'gingham', 'checker'] },
+  { id: 'wave', name: 'Sóng kem', patterns: ['wave'] },
+  { id: 'classic', name: 'Sang trọng · mộc', patterns: ['lace', 'line', 'none', 'drip', 'mai'] },
+];
 
 export interface CbSpec { kind: CbKind; look: string; palette: string; font: string; size: string; win: WinShape }
 export const cbSpecFor = (kind: CbKind, look?: CbLook, win?: WinShape): CbSpec => {
@@ -310,7 +491,8 @@ const ALL: Edges = { t: true, b: true, l: true, r: true };
 const TB: Edges = { t: true, b: true, l: false, r: false };
 // phần lề mà hoạ tiết chiếm (để chữ tránh)
 export function padOf(p: Pattern, b: number) {
-  if (p === 'scallop' || p === 'gingham' || p === 'stripes') return b * 1.05;
+  if (p === 'scallop' || p === 'gingham' || p === 'stripes' || p === 'tile' || p === 'retro' || p === 'wave' || p === 'checker') return b * 1.05;
+  if (p === 'brush') return b * 0.95;
   if (p === 'drip') return b * 1.25;
   if (p === 'lace' || p === 'line' || p === 'confetti' || p === 'stars' || p === 'mai') return b * 0.95;
   return b * 0.55;
@@ -384,6 +566,30 @@ function pattern(p: Pattern, w: number, h: number, pal: CbPalette, b: number, e:
     if (e.t) it.push({ t: 'p', d: rect(0, 0, w, band), fill: pal.accent2, op: 0.55 });
     if (e.b) it.push({ t: 'p', d: rect(0, h - band, w, band), fill: pal.accent2, op: 0.55 });
     it.push({ t: 'p', d, fill: pal.accent });
+  } else if (p === 'wave') {
+    // dải sóng kem: nền màu nhấn, mép lượn sóng + đường sóng mảnh màu phụ
+    const band = b * 0.55, a = b * 0.16, n = Math.max(2, Math.round(w / (b * 1.1))), q = w / n;
+    const edge = (top: boolean) => {
+      const y = top ? band : h - band, sg = top ? 1 : -1;
+      let d = top ? `M0 0H${r2(w)}V${r2(y)}` : `M0 ${r2(h)}H${r2(w)}V${r2(y)}`;
+      for (let i = n; i > 0; i--) d += `Q${r2(i * q - q / 4)} ${r2(y + sg * a * 2)} ${r2(i * q - q / 2)} ${r2(y)}T${r2((i - 1) * q)} ${r2(y)}`;
+      d += 'Z';
+      it.push({ t: 'p', d, fill: pal.accent });
+      let l = `M0 ${r2(y + sg * a * 2.6)}`;
+      for (let i = 0; i < n; i++) l += `Q${r2(i * q + q / 4)} ${r2(y + sg * a * 3.6)} ${r2(i * q + q / 2)} ${r2(y + sg * a * 2.6)}T${r2((i + 1) * q)} ${r2(y + sg * a * 2.6)}`;
+      it.push({ t: 'p', d: l, stroke: pal.accent2 === bgc ? pal.accent : pal.accent2, sw: Math.max(0.35, b * 0.05) });
+    };
+    if (e.t) edge(true);
+    if (e.b) edge(false);
+  } else if (p === 'checker') {
+    // caro bàn cờ 2 hàng (picnic) + chỉ mảnh
+    const q = b * 0.36; let d = '';
+    const rows = (y0: number) => { for (let r = 0; r < 2; r++) for (let x = 0, i = 0; x < w; x += q, i++) if ((i + r) % 2 === 0) d += rect(x, y0 + r * q, q, q); };
+    if (e.t) rows(0);
+    if (e.b) rows(h - 2 * q);
+    it.push({ t: 'p', d, fill: pal.accent });
+    const ln = (e.t ? `M0 ${r2(2 * q + b * 0.12)}H${r2(w)}` : '') + (e.b ? `M0 ${r2(h - 2 * q - b * 0.12)}H${r2(w)}` : '');
+    if (ln) it.push({ t: 'p', d: ln, stroke: pal.accent, sw: Math.max(0.3, b * 0.03) });
   } else if (p === 'gingham') {
     // ca rô gingham: sọc dọc + sọc ngang mờ chồng nhau
     const band = b * 0.85, q = band / 3; let v = '', hz = '';
@@ -418,6 +624,47 @@ function pattern(p: Pattern, w: number, h: number, pal: CbPalette, b: number, e:
     } else {
       if (e.t) it.push({ t: 'p', d: `M0 ${r2(i1)}H${r2(w)}M0 ${r2(i2)}H${r2(w)}`, stroke: pal.accent2, sw: b * 0.05 });
       if (e.b) it.push({ t: 'p', d: `M0 ${r2(h - i1)}H${r2(w)}M0 ${r2(h - i2)}H${r2(w)}`, stroke: pal.accent2, sw: b * 0.05 });
+    }
+  } else if (p === 'tile') {
+    // dải gạch bông: ô màu đậm, 4 góc khoét tròn, thoi giữa
+    const c = b * 0.82; let sq = '', hole = '', dia = '';
+    const row = (y0: number) => {
+      for (let x = 0; x < w; x += c) {
+        sq += rect(x, y0, Math.min(c, w - x), c);
+        for (const [dx, dy] of [[0, 0], [c, 0], [0, c], [c, c]]) hole += circ(x + dx, y0 + dy, c * 0.3);
+        dia += `M${r2(x + c / 2)} ${r2(y0 + c * 0.2)}L${r2(x + c * 0.8)} ${r2(y0 + c / 2)}L${r2(x + c / 2)} ${r2(y0 + c * 0.8)}L${r2(x + c * 0.2)} ${r2(y0 + c / 2)}Z`;
+      }
+    };
+    if (e.t) row(0);
+    if (e.b) row(h - c);
+    it.push({ t: 'p', d: sq, fill: pal.accent }, { t: 'p', d: hole, fill: bgc }, { t: 'p', d: dia, fill: pal.accent2 });
+    const ly = c + b * 0.1;
+    if (e.t) it.push({ t: 'p', d: rect(0, ly, w, b * 0.05), fill: pal.accent });
+    if (e.b) it.push({ t: 'p', d: rect(0, h - ly - b * 0.05, w, b * 0.05), fill: pal.accent });
+  } else if (p === 'retro') {
+    // 3 sọc 70s + cầu vồng nhỏ ở góc dưới phải
+    const sh = b * 0.2, gap = b * 0.08, cols = [pal.accent, '#F2B33D', pal.accent2];
+    cols.forEach((cl, i) => {
+      let d = '';
+      if (e.t) d += rect(0, b * 0.1 + i * (sh + gap), w, sh);
+      if (e.b) d += rect(0, h - b * 0.1 - sh - i * (sh + gap), w, sh);
+      it.push({ t: 'p', d, fill: cl });
+    });
+  } else if (p === 'brush') {
+    // nét bút lông trên/dưới + mộc son ở góc
+    const stroke = (y: number, flip: boolean) => {
+      const x0 = b * 0.35, x1 = w - b * 0.35, t = b * 0.16, s = flip ? -1 : 1;
+      return `M${r2(x0)} ${r2(y)}Q${r2(x0 + (x1 - x0) * 0.3)} ${r2(y - s * t * 0.9)} ${r2(x1 - (x1 - x0) * 0.08)} ${r2(y - s * t * 0.2)}L${r2(x1)} ${r2(y + s * t * 0.15)}Q${r2(x0 + (x1 - x0) * 0.45)} ${r2(y + s * t * 0.7)} ${r2(x0 + t)} ${r2(y + s * t * 0.55)}Z`;
+    };
+    let d = '';
+    if (e.t) d += stroke(b * 0.5, false);
+    if (e.b) d += stroke(h - b * 0.5, true);
+    if (d) it.push({ t: 'p', d, fill: pal.ink, op: 0.9 });
+    if (e.t && e.r && w > b * 4) {
+      const sz = b * 0.62, x = w - b * 0.4 - sz, y = b * 0.75;
+      it.push({ t: 'p', d: rrect(x, y, sz, sz, sz * 0.08), fill: pal.accent });
+      it.push({ t: 'p', d: rect(x + sz * 0.12, y + sz * 0.12, sz * 0.76, sz * 0.76), stroke: '#FFFFFF', sw: sz * 0.05 });
+      it.push({ t: 'p', d: `M${r2(x + sz * 0.28)} ${r2(y + sz * 0.38)}H${r2(x + sz * 0.72)}M${r2(x + sz * 0.5)} ${r2(y + sz * 0.24)}V${r2(y + sz * 0.76)}M${r2(x + sz * 0.28)} ${r2(y + sz * 0.64)}H${r2(x + sz * 0.72)}`, stroke: '#FFFFFF', sw: sz * 0.07 });
     }
   } else if (p === 'mai') {
     // chùm hoa mai ở góc
@@ -507,7 +754,7 @@ function pill(cx: number, cy: number, s: string, size: number, max: number, c: C
 
 const NONE: Edges = { t: false, b: false, l: false, r: false };
 // hoạ tiết dải (vỏ sò, ca rô, sọc, kem chảy) đã chạy quanh các THÀNH hộp → mặt nắp để trơn cho khỏi 2 dải chồng ở nếp gấp
-const BAND: Pattern[] = ['scallop', 'gingham', 'stripes', 'drip'];
+const BAND: Pattern[] = ['scallop', 'gingham', 'stripes', 'drip', 'tile', 'retro', 'wave', 'checker'];
 const edgesFor = (p: Pattern, top: boolean): Edges => {
   if (top) return BAND.includes(p) ? NONE : ALL;
   if (p === 'drip') return { t: true, b: true, l: false, r: false };

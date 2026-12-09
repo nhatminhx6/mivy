@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  WW_FIELDS, WW_FONTS, WW_FONT_CSS, WW_ICONS, WW_LAYOUTS, WW_MODES, WW_PALETTES, WW_PAPERS, WW_SCENTS, WW_SIZES, WW_TEMPLATES,
+  WW_FIELDS, WW_FONTS, WW_FONT_CSS, WW_ICONS, WW_LAYOUTS, WW_MODES, WW_PALETTES, WW_PAPERS, WW_SCENTS, WW_SIZES, WW_STYLES, WW_TEMPLATES,
   WW_BLEED, WW_FIN, WW_LEGEND, WWFaceSvg, WWPrintSvg, sampleWWData, useWWFonts, wwMatName, wwPalette, wwPaper, wwSize,
   type WWData, type WWLogo, type WWMode, type WWSpec,
 } from '@/lib/wetwipe-engine';
@@ -28,7 +28,8 @@ export default function WetwipePage() {
   const [data, setData] = useState<WWData>(sampleWWData(FIRST_USE));
   const [dirty, setDirty] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [logoSrc, setLogoSrc] = useState('');
   const [logo, setLogo] = useState<WWLogo | null>(null);
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -133,13 +134,19 @@ export default function WetwipePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${WW_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="ww-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...WW_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
-                {WW_TEMPLATES.map((t) => {
+                {WW_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const on = (Object.keys(t.spec) as (keyof WWSpec)[]).every((k) => spec[k] === t.spec[k as keyof typeof t.spec]);
                   const ts: WWSpec = { ...spec, ...t.spec };
                   const td = dirty ? data : sampleWWData(t.use, sz.kind);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="ww-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="ww-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden px-2 py-3" style={{ background: tableBg }}>
                         <div className="shadow-[0_3px_8px_rgba(0,0,0,0.4)]" style={{ aspectRatio: `${sz.L} / ${sz.W}` }}>
@@ -255,9 +262,7 @@ export default function WetwipePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length])} refitKey={spec.size} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length])} refitKey={spec.size} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="ww-flat">
               <div className="rounded-lg p-3 space-y-2.5" style={{ background: tableBg }}>
                 <div className="text-[10px] uppercase tracking-wider text-white/60">Mặt trước</div>

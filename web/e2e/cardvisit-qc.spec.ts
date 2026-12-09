@@ -35,14 +35,14 @@ async function audit(page: Page, label: string) {
 }
 
 test('Danh thiếp: mọi mẫu sạch, chữ dài không tràn', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(560_000);
   fs.mkdirSync(OUT, { recursive: true });
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/studio/cardvisit');
   const tpls = page.getByTestId('cv-tpl');
   await expect(tpls.first()).toBeVisible({ timeout: 60_000 });
   const n = await tpls.count();
-  expect(n).toBeGreaterThanOrEqual(66);
+  expect(n).toBeGreaterThanOrEqual(76);
   await page.getByTestId('tab-flat').click();
   for (let i = 0; i < n; i++) {
     await tpls.nth(i).click();

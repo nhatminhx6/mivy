@@ -7,7 +7,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'r
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
   DM_BLEED_MM, DM_COIR_INKS, DM_FIELDS, DM_FONTS, DM_FONT_CSS, DM_LAYOUTS, DM_MATERIALS, DM_PALETTES, DM_PURPOSES, DM_RUBBER_BASES, DM_RUBBER_INKS,
-  DM_SAMPLES, DM_SIZES, DM_TEMPLATES, DoormatSvg, applyTpl, defaultDmSpec, dmDims, dmMaterial, dmRubberBase, useDmFonts,
+  DM_SAMPLES, DM_SIZES, DM_STYLES, DM_TEMPLATES, DoormatSvg, applyTpl, defaultDmSpec, dmDims, dmMaterial, dmRubberBase, useDmFonts,
   type DmData, type DmPattern, type DmPurpose, type DmSpec,
 } from '@/lib/doormat-engine';
 import { logoToMask, type TPLogo } from '@/lib/tape-engine';
@@ -46,7 +46,8 @@ export default function DoormatPage() {
   const [logo, setLogo] = useState('');
   const [logoMask, setLogoMask] = useState<TPLogo | null>(null);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const texRef = useRef<HTMLDivElement | null>(null);
   const maskRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
@@ -142,14 +143,20 @@ export default function DoormatPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${DM_TEMPLATES.length})`}>
+              <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="dm-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...DM_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {DM_TEMPLATES.map((t) => {
+                {DM_TEMPLATES.filter((t) => styleFilter === 'all' || DM_STYLES.find((st) => st.id === styleFilter)?.layout === t.spec.layout).map((t) => {
                   const ts = applyTpl(spec, t);
                   const on = spec.layout === ts.layout && spec.palette === ts.palette && spec.material === ts.material && spec.purpose === ts.purpose && spec.font === ts.font;
                   const td = t.spec.purpose === spec.purpose ? data : switchData(data, spec.purpose, t.spec.purpose);
                   const d2 = dmDims(ts);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="dm-tpl" data-mat={t.spec.material}
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="dm-tpl" data-mau={t.id} data-mat={t.spec.material}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg grid place-items-center p-3 aspect-[4/3] bg-[#E4E1DA]">
                         <div style={{ width: '100%', aspectRatio: `${d2.W} / ${d2.H}` }}>
@@ -276,9 +283,7 @@ export default function DoormatPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, !!logoMask])} refitKey={`${dims.W}x${dims.H}|${spec.material}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, !!logoMask])} refitKey={`${dims.W}x${dims.H}|${spec.material}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : ''}>
               <div className="rounded-lg p-4 bg-[#E4E1DA]">
                 <div ref={previewRef} data-testid="dm-preview" style={{ width: '100%', aspectRatio: `${dims.W} / ${dims.H}` }}>

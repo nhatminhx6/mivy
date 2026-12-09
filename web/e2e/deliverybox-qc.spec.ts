@@ -39,7 +39,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Thùng giao hàng: mọi mẫu × khổ × 4 mặt, chữ dài, logo, tải file, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(2151520);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('dialog', (d) => { errors.push('dialog: ' + d.message()); void d.dismiss(); });

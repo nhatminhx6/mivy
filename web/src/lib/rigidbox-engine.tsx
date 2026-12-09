@@ -41,11 +41,14 @@ export const RB_FONTS: RBFont[] = [
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Tròn dễ thương', family: 'Baloo 2', weight: 800 },
 ];
 export const rbFont = (id: string) => RB_FONTS.find((f) => f.id === id) || RB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
-export const RB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Montserrat:wght@800&family=Great+Vibes&display=swap');`;
+export const RB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Montserrat:wght@800&family=Great+Vibes&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useRBFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -78,7 +81,15 @@ export const RB_PALETTES: RBPalette[] = [
   { id: 'kraft', name: 'Kraft mộc', paper: '#A27A50', ink: '#3B2716', sub: '#5C4128', band: '#8F6640', pattern: '#96704A', branch: '#3E2814', tray: '#F1E8D6', kraft: true },
   { id: 'pink', name: 'Pastel hồng', paper: '#F0D3CE', ink: '#5B2C2F', sub: '#8A5A5C', band: '#E2B5AE', pattern: '#E8C3BD', branch: '#7A4A44', tray: '#FFF5F1' },
   { id: 'teal', name: 'Xanh ngọc', paper: '#0F5C57', ink: '#F3EAD3', sub: '#BFD8D2', band: '#0A403D', pattern: '#156B65', branch: '#062B29', tray: '#0A403D' },
+  { id: 'inkpaper', name: 'Giấy dó · mực tàu', paper: '#F3EBDA', ink: '#1E1A17', sub: '#5A4A3A', band: '#E6D9BF', pattern: '#EAE0CB', branch: '#A8262B', tray: '#1E1A17' },
+  { id: 'tileblue', name: 'Gạch bông · lam', paper: '#F4EEE0', ink: '#1F4E79', sub: '#4A6A8A', band: '#1F4E79', pattern: '#E8DFCB', branch: '#D9A441', tray: '#1F4E79' },
+  { id: 'retro70', name: 'Retro 70s', paper: '#F3E6CF', ink: '#3A2418', sub: '#E8603C', band: '#F2B33D', pattern: '#EBD9B8', branch: '#2E8C83', tray: '#3A2418' },
+  { id: 'candy', name: 'Kẹo ngọt', paper: '#FDE7EE', ink: '#5B2340', sub: '#E2557A', band: '#F9C9D8', pattern: '#F7D5E0', branch: '#F29E1F', tray: '#FFF5F8' },
   { id: 'cream', name: 'Trắng kem', paper: '#F3EDE1', ink: '#2B2A28', sub: '#6B655C', band: '#E2D6BF', pattern: '#EAE1CF', branch: '#5A4A38', tray: '#8E1B20' },
+  { id: 'sage', name: 'Xanh sage', paper: '#DCE5D6', ink: '#24392A', sub: '#56705C', band: '#B9CBB2', pattern: '#CFDCC8', branch: '#5B7A4E', tray: '#F4F1E8' },
+  { id: 'plum', name: 'Tím mận', paper: '#4A1F3D', ink: '#F6E7EE', sub: '#D7B3C6', band: '#33142A', pattern: '#57284A', branch: '#22091A', tray: '#33142A' },
+  { id: 'ocean', name: 'Xanh biển sâu', paper: '#0E3B5C', ink: '#F1EADB', sub: '#B5C9D9', band: '#082840', pattern: '#164A70', branch: '#061C2E', tray: '#082840' },
+  { id: 'mustard', name: 'Vàng mù tạt', paper: '#E2B13C', ink: '#2E1F0E', sub: '#5B3F1C', band: '#C9962A', pattern: '#D9A631', branch: '#6B3A12', tray: '#2E1F0E' },
 ];
 export const rbPalette = (id: string) => RB_PALETTES.find((p) => p.id === id) || RB_PALETTES[0];
 
@@ -100,7 +111,7 @@ export const RB_TRAYS: { id: string; name: string; color: string }[] = [
   { id: 'champagne', name: 'Champagne', color: '#CDB58A' },
 ];
 
-export type RBLayout = 'tet' | 'center' | 'frame' | 'band' | 'pattern' | 'minimal';
+export type RBLayout = 'tet' | 'center' | 'frame' | 'band' | 'pattern' | 'minimal' | 'enso' | 'tile' | 'retro' | 'cute';
 export const RB_LAYOUTS: { id: RBLayout; name: string }[] = [
   { id: 'tet', name: 'Cành mai Tết' },
   { id: 'center', name: 'Monogram giữa' },
@@ -108,6 +119,13 @@ export const RB_LAYOUTS: { id: RBLayout; name: string }[] = [
   { id: 'band', name: 'Dải ruy băng' },
   { id: 'pattern', name: 'Hoạ tiết lưới' },
   { id: 'minimal', name: 'Tối giản' },
+  { id: 'enso', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const RB_STYLES: { id: string; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
 
 export interface RBSpec { kind: RBKind; size: string; palette: string; layout: RBLayout; font: string; foil: string; tray: string; ribbon: boolean; logoFoil: boolean }
@@ -139,6 +157,152 @@ export const RB_TEMPLATES: RBTemplate[] = [
   { id: 'cream-minimal', name: 'Kem tối giản', spec: { layout: 'minimal', palette: 'cream', font: 'montserrat', foil: 'none' } },
   { id: 'black-minimal', name: 'Đen tối giản nhũ', spec: { layout: 'minimal', palette: 'black', font: 'bvp', foil: 'silver' } },
   { id: 'pink-minimal', name: 'Hồng tối giản', spec: { layout: 'minimal', palette: 'pink', font: 'cormorant', foil: 'rose' } },
+  { id: 'st-enso-paper', name: 'Thư pháp · giấy dó mực tàu', spec: { layout: 'enso', palette: 'inkpaper', font: 'brush', foil: 'none' } },
+  { id: 'st-enso-red', name: 'Thư pháp · đỏ ép kim', spec: { layout: 'enso', palette: 'red', font: 'brush', foil: 'gold' } },
+  { id: 'st-tile-blue', name: 'Gạch bông · lam kim vàng', spec: { layout: 'tile', palette: 'tileblue', font: 'playfair', foil: 'gold' } },
+  { id: 'st-tile-teal', name: 'Gạch bông · xanh ngọc', spec: { layout: 'tile', palette: 'teal', font: 'cormorant', foil: 'gold' } },
+  { id: 'st-retro-70', name: 'Retro 70s · kem cam', spec: { layout: 'retro', palette: 'retro70', font: 'bungee', foil: 'none' } },
+  { id: 'st-retro-navy', name: 'Retro 70s · navy kim', spec: { layout: 'retro', palette: 'navy', font: 'bungee', foil: 'gold' } },
+  { id: 'st-cute-candy', name: 'Dễ thương · kẹo ngọt', spec: { layout: 'cute', palette: 'candy', font: 'baloo', foil: 'rose' } },
+  { id: 'st-cute-pink', name: 'Dễ thương · pastel hồng', spec: { layout: 'cute', palette: 'pink', font: 'baloo', foil: 'rose' } },
+  { id: 'st-enso-navy', name: 'Thư pháp · navy ép kim', spec: { layout: 'enso', palette: 'navy', font: 'brush', foil: 'gold' } },
+  { id: 'st-tile-red', name: 'Gạch bông · đỏ ép kim', spec: { layout: 'tile', palette: 'red', font: 'playfair', foil: 'gold' } },
+  { id: 'st-enso-black', name: 'Thư pháp · đen ép vàng', spec: { layout: 'enso', palette: 'black', font: 'brush', foil: 'gold' } },
+  { id: 'st-tile-cream', name: 'Gạch bông · kem', spec: { layout: 'tile', palette: 'cream', font: 'playfair', foil: 'none' } },
+  { id: 'st-retro-teal', name: 'Retro · xanh ngọc', spec: { layout: 'retro', palette: 'teal', font: 'bungee', foil: 'none' } },
+  { id: 'st-cute-cream', name: 'Dễ thương · kem', spec: { layout: 'cute', palette: 'cream', font: 'baloo', foil: 'none' } },
+  { id: 'st-enso-kraft', name: 'Thư pháp · kraft', spec: { layout: 'enso', palette: 'kraft', font: 'brush', foil: 'none' } },
+  { id: 'st-tile-burgundy', name: 'Gạch bông · đỏ đô ép kim', spec: { layout: 'tile', palette: 'burgundy', font: 'playfair', foil: 'gold' } },
+  { id: 'st-retro-red', name: 'Retro · đỏ ép kim', spec: { layout: 'retro', palette: 'red', font: 'bungee', foil: 'gold' } },
+  { id: 'st-cute-teal', name: 'Dễ thương · xanh ngọc', spec: { layout: 'cute', palette: 'teal', font: 'baloo', foil: 'none' } },
+  { id: 'm60-tet-sage', name: 'Tết · xanh sage kim vàng', spec: { layout: 'tet', palette: 'sage', font: 'playfair', foil: 'gold' } },
+  { id: 'm60-center-plum', name: 'Monogram · tím mận nhũ hồng', spec: { layout: 'center', palette: 'plum', font: 'cormorant', foil: 'rose' } },
+  { id: 'm60-frame-ocean', name: 'Khung góc · biển sâu bạc', spec: { layout: 'frame', palette: 'ocean', font: 'playfair', foil: 'silver' } },
+  { id: 'm60-band-mustard', name: 'Dải · vàng mù tạt', spec: { layout: 'band', palette: 'mustard', font: 'montserrat', foil: 'none' } },
+  { id: 'm60-pattern-plum', name: 'Hoạ tiết · tím mận vàng', spec: { layout: 'pattern', palette: 'plum', font: 'playfair', foil: 'gold' } },
+  { id: 'm60-minimal-sage', name: 'Tối giản · sage', spec: { layout: 'minimal', palette: 'sage', font: 'montserrat', foil: 'none' } },
+  { id: 'm60-enso-ocean', name: 'Thư pháp · biển sâu kim', spec: { layout: 'enso', palette: 'ocean', font: 'brush', foil: 'gold' } },
+  { id: 'm60-tile-mustard', name: 'Gạch bông · mù tạt', spec: { layout: 'tile', palette: 'mustard', font: 'playfair', foil: 'none' } },
+  { id: 'm60-retro-sage', name: 'Retro · sage', spec: { layout: 'retro', palette: 'sage', font: 'bungee', foil: 'none' } },
+  { id: 'm60-cute-mustard', name: 'Dễ thương · vàng nắng', spec: { layout: 'cute', palette: 'mustard', font: 'baloo', foil: 'none' } },
+  { id: 'm60-tet-plum', name: 'Tết · tím mận kim', spec: { layout: 'tet', palette: 'plum', font: 'cormorant', foil: 'gold' } },
+  { id: 'm60-center-ocean', name: 'Monogram · biển sâu vàng', spec: { layout: 'center', palette: 'ocean', font: 'playfair', foil: 'gold' } },
+  { id: 'm60-frame-sage', name: 'Khung góc · sage vàng', spec: { layout: 'frame', palette: 'sage', font: 'cormorant', foil: 'gold' } },
+  { id: 'm60-pattern-mustard', name: 'Hoạ tiết · mù tạt', spec: { layout: 'pattern', palette: 'mustard', font: 'bvp', foil: 'none' } },
+  { id: 'm60-enso-plum', name: 'Thư pháp · tím mận hồng', spec: { layout: 'enso', palette: 'plum', font: 'brush', foil: 'rose' } },
+  { id: 'm60-tile-ocean', name: 'Gạch bông · biển sâu bạc', spec: { layout: 'tile', palette: 'ocean', font: 'cormorant', foil: 'silver' } },
+  { id: 'm76-cute-burgundy', name: 'Dễ thương · đỏ đô', spec: { layout: 'cute', palette: 'burgundy', font: 'baloo', foil: 'none' } },
+  { id: 'm76-minimal-burgundy', name: 'Tối giản · đỏ đô', spec: { layout: 'minimal', palette: 'burgundy', font: 'cormorant', foil: 'silver' } },
+  { id: 'm76-center-candy', name: 'Căn giữa · kẹo ngọt', spec: { layout: 'center', palette: 'candy', font: 'cormorant', foil: 'none' } },
+  { id: 'm76-frame-candy', name: 'Khung · kẹo ngọt', spec: { layout: 'frame', palette: 'candy', font: 'cormorant', foil: 'none' } },
+  { id: 'm76-retro-candy', name: 'Retro · kẹo ngọt', spec: { layout: 'retro', palette: 'candy', font: 'bungee', foil: 'none' } },
+  { id: 'm76-enso-cream', name: 'Thư pháp · kem', spec: { layout: 'enso', palette: 'cream', font: 'brush', foil: 'none' } },
+  { id: 'm76-pattern-cream', name: 'Hoạ tiết · kem', spec: { layout: 'pattern', palette: 'cream', font: 'playfair', foil: 'none' } },
+  { id: 'm76-tet-cream', name: 'Tết · kem', spec: { layout: 'tet', palette: 'cream', font: 'playfair', foil: 'none' } },
+  { id: 'm76-cute-inkpaper', name: 'Dễ thương · giấy mực', spec: { layout: 'cute', palette: 'inkpaper', font: 'baloo', foil: 'none' } },
+  { id: 'm76-minimal-inkpaper', name: 'Tối giản · giấy mực', spec: { layout: 'minimal', palette: 'inkpaper', font: 'cormorant', foil: 'none' } },
+  { id: 'm76-tile-inkpaper', name: 'Gạch bông · giấy mực', spec: { layout: 'tile', palette: 'inkpaper', font: 'playfair', foil: 'none' } },
+  { id: 'm76-center-kraft', name: 'Căn giữa · kraft', spec: { layout: 'center', palette: 'kraft', font: 'cormorant', foil: 'rose' } },
+  { id: 'm76-frame-kraft', name: 'Khung · kraft', spec: { layout: 'frame', palette: 'kraft', font: 'cormorant', foil: 'gold' } },
+  { id: 'm76-retro-kraft', name: 'Retro · kraft', spec: { layout: 'retro', palette: 'kraft', font: 'bungee', foil: 'none' } },
+  { id: 'm76-enso-mustard', name: 'Thư pháp · mù tạt', spec: { layout: 'enso', palette: 'mustard', font: 'brush', foil: 'none' } },
+  { id: 'm76-tet-mustard', name: 'Tết · mù tạt', spec: { layout: 'tet', palette: 'mustard', font: 'playfair', foil: 'none' } },
+  { id: 'm108-cute-red-1', name: 'Dễ thương · Đỏ nhung', spec: { layout: 'cute', palette: 'red', font: 'baloo', foil: 'rose' } },
+  { id: 'm108-band-kraft-2', name: 'Dải ngang · Kraft mộc', spec: { layout: 'band', palette: 'kraft', font: 'cormorant', foil: 'none' } },
+  { id: 'm108-pattern-sage-3', name: 'Hoạ tiết · Xanh sage', spec: { layout: 'pattern', palette: 'sage', font: 'bvp', foil: 'none' } },
+  { id: 'm108-center-retro70-4', name: 'Monogram · Retro 70s', spec: { layout: 'center', palette: 'retro70', font: 'playfair', foil: 'none' } },
+  { id: 'm108-frame-inkpaper-5', name: 'Khung · Giấy dó · mực tàu', spec: { layout: 'frame', palette: 'inkpaper', font: 'cormorant', foil: 'none' } },
+  { id: 'm108-enso-sage-6', name: 'Thư pháp · Xanh sage', spec: { layout: 'enso', palette: 'sage', font: 'brush', foil: 'none' } },
+  { id: 'm108-tile-kraft-7', name: 'Gạch bông · Kraft mộc', spec: { layout: 'tile', palette: 'kraft', font: 'playfair', foil: 'none' } },
+  { id: 'm108-retro-pink-8', name: 'Retro · Pastel hồng', spec: { layout: 'retro', palette: 'pink', font: 'bungee', foil: 'none' } },
+  { id: 'm108-tet-candy-9', name: 'Tết · Kẹo ngọt', spec: { layout: 'tet', palette: 'candy', font: 'cormorant', foil: 'none' } },
+  { id: 'm108-minimal-ocean-10', name: 'Tối giản · Xanh biển sâu', spec: { layout: 'minimal', palette: 'ocean', font: 'cormorant', foil: 'rose' } },
+  { id: 'm108-cute-tileblue-11', name: 'Dễ thương · Gạch bông · lam', spec: { layout: 'cute', palette: 'tileblue', font: 'baloo', foil: 'none' } },
+  { id: 'm108-band-pink-12', name: 'Dải ngang · Pastel hồng', spec: { layout: 'band', palette: 'pink', font: 'cormorant', foil: 'none' } },
+  { id: 'm108-pattern-pink-13', name: 'Hoạ tiết · Pastel hồng', spec: { layout: 'pattern', palette: 'pink', font: 'bvp', foil: 'none' } },
+  { id: 'm108-center-navy-14', name: 'Monogram · Navy nhung', spec: { layout: 'center', palette: 'navy', font: 'cormorant', foil: 'gold' } },
+  { id: 'm108-frame-teal-15', name: 'Khung góc · Xanh ngọc', spec: { layout: 'frame', palette: 'teal', font: 'playfair', foil: 'silver' } },
+  { id: 'm108-enso-candy-16', name: 'Thư pháp · Kẹo ngọt', spec: { layout: 'enso', palette: 'candy', font: 'brush', foil: 'none' } },
+  { id: 'm92-band-ocean-1', name: 'Dải ngang · Xanh biển sâu', spec: { layout: 'band', palette: 'ocean', font: 'cormorant', foil: 'gold' } },
+  { id: 'm92-center-inkpaper-2', name: 'Căn giữa · Giấy dó mực tàu', spec: { layout: 'center', palette: 'inkpaper', font: 'cormorant', foil: 'none' } },
+  { id: 'm92-tile-plum-3', name: 'Gạch bông · Tím mận', spec: { layout: 'tile', palette: 'plum', font: 'playfair', foil: 'none' } },
+  { id: 'm92-cute-kraft-4', name: 'Dễ thương · Kraft mộc', spec: { layout: 'cute', palette: 'kraft', font: 'baloo', foil: 'none' } },
+  { id: 'm92-retro-black-5', name: 'Retro · Đen nhung', spec: { layout: 'retro', palette: 'black', font: 'bungee', foil: 'none' } },
+  { id: 'm92-frame-retro70-6', name: 'Khung · Retro 70s', spec: { layout: 'frame', palette: 'retro70', font: 'cormorant', foil: 'none' } },
+  { id: 'm92-enso-tileblue-7', name: 'Thư pháp · Gạch bông lam', spec: { layout: 'enso', palette: 'tileblue', font: 'brush', foil: 'none' } },
+  { id: 'm92-tet-inkpaper-8', name: 'Tết · Giấy dó mực tàu', spec: { layout: 'tet', palette: 'inkpaper', font: 'playfair', foil: 'none' } },
+  { id: 'm92-pattern-red-9', name: 'Hoạ tiết · Đỏ nhung', spec: { layout: 'pattern', palette: 'red', font: 'playfair', foil: 'none' } },
+  { id: 'm92-minimal-retro70-10', name: 'Tối giản · Retro 70s', spec: { layout: 'minimal', palette: 'retro70', font: 'montserrat', foil: 'none' } },
+  { id: 'm92-band-inkpaper-11', name: 'Dải ngang · Giấy dó mực tàu', spec: { layout: 'band', palette: 'inkpaper', font: 'montserrat', foil: 'none' } },
+  { id: 'm92-center-sage-12', name: 'Monogram · Xanh sage', spec: { layout: 'center', palette: 'sage', font: 'playfair', foil: 'none' } },
+  { id: 'm92-tile-navy-13', name: 'Gạch bông · Navy nhung', spec: { layout: 'tile', palette: 'navy', font: 'playfair', foil: 'none' } },
+  { id: 'm92-cute-black-14', name: 'Dễ thương · Đen nhung', spec: { layout: 'cute', palette: 'black', font: 'baloo', foil: 'rose' } },
+  { id: 'm92-retro-plum-15', name: 'Retro · Tím mận', spec: { layout: 'retro', palette: 'plum', font: 'bungee', foil: 'gold' } },
+  { id: 'm92-frame-plum-16', name: 'Khung bạc · Tím mận', spec: { layout: 'frame', palette: 'plum', font: 'playfair', foil: 'silver' } },
+  { id: 'm124-minimal-burgundy-red-1', name: 'Tối giản · đỏ Tết', spec: { layout: 'minimal', palette: 'red', font: 'cormorant', foil: 'silver' } },
+  { id: 'm124-tet-candy-9-pink-2', name: 'Tết · Pastel hồng', spec: { layout: 'tet', palette: 'pink', font: 'cormorant', foil: 'none' } },
+  { id: 'm124-navy-pattern-pink-3', name: 'Pastel hồng lưới', spec: { layout: 'pattern', palette: 'pink', font: 'bvp', foil: 'none' } },
+  { id: 'm124-minimal-ocean-10-teal-4', name: 'Tối giản · Xanh ngọc', spec: { layout: 'minimal', palette: 'teal', font: 'cormorant', foil: 'rose' } },
+  { id: 'm124-band-mustard-candy-5', name: 'Dải · kẹo ngọt', spec: { layout: 'band', palette: 'candy', font: 'montserrat', foil: 'none' } },
+  { id: 'm124-pattern-plum-sage-6', name: 'Hoạ tiết · xanh sage', spec: { layout: 'pattern', palette: 'sage', font: 'playfair', foil: 'none' } },
+  { id: 'm124-burgundy-pattern-black-7', name: 'Đen nhũ hoạ tiết', spec: { layout: 'pattern', palette: 'black', font: 'playfair', foil: 'gold' } },
+  { id: 'm124-st-enso-navy-sage-8', name: 'Thư pháp · xanh sage', spec: { layout: 'enso', palette: 'sage', font: 'brush', foil: 'none' } },
+  { id: 'm124-center-candy-burgundy-9', name: 'Căn giữa · đỏ đô', spec: { layout: 'center', palette: 'burgundy', font: 'cormorant', foil: 'none' } },
+  { id: 'm124-black-mono-retro70-10', name: 'Retro 70s monogram', spec: { layout: 'center', palette: 'retro70', font: 'cormorant', foil: 'none' } },
+  { id: 'm124-cute-kraft-4-black-11', name: 'Dễ thương · Đen nhũ', spec: { layout: 'cute', palette: 'black', font: 'baloo', foil: 'none' } },
+  { id: 'm124-tet-navy-burgundy-12', name: 'Tết đỏ đô vàng', spec: { layout: 'tet', palette: 'burgundy', font: 'cormorant', foil: 'gold' } },
+  { id: 'm124-cream-frame-plum-13', name: 'Tím mận khung', spec: { layout: 'frame', palette: 'plum', font: 'playfair', foil: 'gold' } },
+  { id: 'm124-st-tile-blue-kraft-14', name: 'Kraft mộc kim vàng', spec: { layout: 'tile', palette: 'kraft', font: 'playfair', foil: 'gold' } },
+  { id: 'm124-tet-sage-pink-15', name: 'Tết · pastel hồng chữ đậm', spec: { layout: 'tet', palette: 'pink', font: 'playfair', foil: 'none' } },
+  { id: 'm124-st-retro-teal-ocean-16', name: 'Retro · xanh biển sâu', spec: { layout: 'retro', palette: 'ocean', font: 'bungee', foil: 'none' } },
+  { id: 'm140-navy-pattern-pink-1', name: 'Pastel hồng hoạ tiết', spec: { layout: 'pattern', palette: 'pink', font: 'bvp', foil: 'none' } },
+  { id: 'm140-frame-candy-teal-2', name: 'Khung · xanh ngọc', spec: { layout: 'frame', palette: 'teal', font: 'cormorant', foil: 'none' } },
+  { id: 'm140-cute-kraft-4-black-11-red-3', name: 'Dễ thương · Đỏ Tết', spec: { layout: 'cute', palette: 'red', font: 'baloo', foil: 'none' } },
+  { id: 'm140-cream-frame-teal-4', name: 'Xanh ngọc khung', spec: { layout: 'frame', palette: 'teal', font: 'playfair', foil: 'gold' } },
+  { id: 'm140-pattern-plum-sage-5', name: 'Hoạ tiết · xanh sage vàng', spec: { layout: 'pattern', palette: 'sage', font: 'playfair', foil: 'none' } },
+  { id: 'm140-st-enso-navy-sage-6', name: 'Thư pháp vòng · sage', spec: { layout: 'enso', palette: 'sage', font: 'brush', foil: 'none' } },
+  { id: 'm140-center-candy-burgundy-9-tileblue-7', name: 'Căn giữa · gạch bông · lam', spec: { layout: 'center', palette: 'tileblue', font: 'cormorant', foil: 'none' } },
+  { id: 'm140-pink-mono-black-8', name: 'Đen nhũ', spec: { layout: 'center', palette: 'black', font: 'cormorant', foil: 'rose' } },
+  { id: 'm140-tet-sage-pink-9', name: 'Tết · pastel hồng', spec: { layout: 'tet', palette: 'pink', font: 'playfair', foil: 'none' } },
+  { id: 'm140-band-mustard-plum-10', name: 'Dải · tím mận', spec: { layout: 'band', palette: 'plum', font: 'montserrat', foil: 'none' } },
+  { id: 'm140-center-candy-teal-11', name: 'Căn giữa · xanh ngọc', spec: { layout: 'center', palette: 'teal', font: 'cormorant', foil: 'none' } },
+  { id: 'm140-tet-navy-burgundy-12-inkpaper-12', name: 'Tết giấy dó · mực tàu vàng', spec: { layout: 'tet', palette: 'inkpaper', font: 'cormorant', foil: 'none' } },
+  { id: 'm140-center-navy-14-kraft-13', name: 'Monogram · Kraft mộc nhung', spec: { layout: 'center', palette: 'kraft', font: 'cormorant', foil: 'gold' } },
+  { id: 'm140-black-mono-tileblue-14', name: 'Gạch bông · lam monogram', spec: { layout: 'center', palette: 'tileblue', font: 'cormorant', foil: 'none' } },
+  { id: 'm140-tet-sage-pink-15-sage-15', name: 'Tết · xanh sage chữ đậm', spec: { layout: 'tet', palette: 'sage', font: 'playfair', foil: 'none' } },
+  { id: 'm140-pattern-plum-sage-6-plum-16', name: 'Hoạ tiết · tím mận', spec: { layout: 'pattern', palette: 'plum', font: 'playfair', foil: 'none' } },
+  { id: 'm156-tet-sage-pink-15-red-1', name: 'Tết · đỏ Tết chữ đậm', spec: { layout: 'tet', palette: 'red', font: 'playfair', foil: 'none' } },
+  { id: 'm156-navy-band-pink-2', name: 'Pastel hồng dải bạc', spec: { layout: 'band', palette: 'pink', font: 'montserrat', foil: 'none' } },
+  { id: 'm156-navy-pattern-pink-3-tileblue-3', name: 'Gạch bông · lam lưới', spec: { layout: 'pattern', palette: 'tileblue', font: 'bvp', foil: 'none' } },
+  { id: 'm156-cute-kraft-4-candy-4', name: 'Dễ thương · Kẹo ngọt', spec: { layout: 'cute', palette: 'candy', font: 'baloo', foil: 'none' } },
+  { id: 'm156-burgundy-pattern-black-7-navy-5', name: 'Navy hoạ tiết', spec: { layout: 'pattern', palette: 'navy', font: 'playfair', foil: 'gold' } },
+  { id: 'm156-pattern-plum-teal-6', name: 'Hoạ tiết · xanh ngọc vàng', spec: { layout: 'pattern', palette: 'teal', font: 'playfair', foil: 'gold' } },
+  { id: 'm156-frame-retro70-6-sage-7', name: 'Khung · Xanh sage', spec: { layout: 'frame', palette: 'sage', font: 'cormorant', foil: 'none' } },
+  { id: 'm156-navy-frame-tileblue-8', name: 'Gạch bông · lam khung góc', spec: { layout: 'frame', palette: 'tileblue', font: 'playfair', foil: 'none' } },
+  { id: 'm156-teal-pattern-candy-9', name: 'Kẹo ngọt hoạ tiết', spec: { layout: 'pattern', palette: 'candy', font: 'bvp', foil: 'none' } },
+  { id: 'm156-center-sage-12-ocean-10', name: 'Monogram · Xanh biển sâu', spec: { layout: 'center', palette: 'ocean', font: 'playfair', foil: 'none' } },
+  { id: 'm156-frame-candy-teal-2-burgundy-11', name: 'Khung · đỏ đô', spec: { layout: 'frame', palette: 'burgundy', font: 'cormorant', foil: 'none' } },
+  { id: 'm156-teal-band-retro70-12', name: 'Retro 70s dải', spec: { layout: 'band', palette: 'retro70', font: 'montserrat', foil: 'none' } },
+  { id: 'm156-tet-sage-pink-9-burgundy-13', name: 'Tết · đỏ đô', spec: { layout: 'tet', palette: 'burgundy', font: 'playfair', foil: 'none' } },
+  { id: 'm156-navy-pattern-pink-1-red-14', name: 'Đỏ Tết hoạ tiết', spec: { layout: 'pattern', palette: 'red', font: 'bvp', foil: 'none' } },
+  { id: 'm156-center-retro70-4-pink-15', name: 'Monogram · Pastel hồng', spec: { layout: 'center', palette: 'pink', font: 'playfair', foil: 'none' } },
+  { id: 'm156-tet-navy-burgundy-12-candy-16', name: 'Tết kẹo ngọt', spec: { layout: 'tet', palette: 'candy', font: 'cormorant', foil: 'none' } },
+  { id: 'm172-tet-navy-burgundy-12-candy-1', name: 'Tết kẹo ngọt vàng', spec: { layout: 'tet', palette: 'candy', font: 'cormorant', foil: 'none' } },
+  { id: 'm172-cute-kraft-4-black-11-retro70-2', name: 'Dễ thương · Retro 70s', spec: { layout: 'cute', palette: 'retro70', font: 'baloo', foil: 'none' } },
+  { id: 'm172-st-cute-candy-kraft-3', name: 'Dễ thương · kraft mộc', spec: { layout: 'cute', palette: 'kraft', font: 'baloo', foil: 'rose' } },
+  { id: 'm172-pink-mono-tileblue-4', name: 'Gạch bông · lam', spec: { layout: 'center', palette: 'tileblue', font: 'cormorant', foil: 'none' } },
+  { id: 'm172-tet-candy-9-pink-2-cream-5', name: 'Tết · Trắng kem', spec: { layout: 'tet', palette: 'cream', font: 'cormorant', foil: 'none' } },
+  { id: 'm172-center-candy-burgundy-9-tileblue-7-sage-6', name: 'Căn giữa · xanh sage', spec: { layout: 'center', palette: 'sage', font: 'cormorant', foil: 'none' } },
+  { id: 'm172-retro-plum-15-kraft-7', name: 'Retro · Kraft mộc', spec: { layout: 'retro', palette: 'kraft', font: 'bungee', foil: 'gold' } },
+  { id: 'm172-center-navy-14-kraft-13-burgundy-8', name: 'Monogram · Đỏ đô nhung', spec: { layout: 'center', palette: 'burgundy', font: 'cormorant', foil: 'gold' } },
+  { id: 'm172-center-candy-red-9', name: 'Căn giữa · đỏ Tết', spec: { layout: 'center', palette: 'red', font: 'cormorant', foil: 'none' } },
+  { id: 'm172-center-candy-burgundy-9-tileblue-7-mustard-10', name: 'Căn giữa · vàng mù tạt', spec: { layout: 'center', palette: 'mustard', font: 'cormorant', foil: 'none' } },
+  { id: 'm172-tile-navy-13-red-11', name: 'Gạch bông · Đỏ Tết nhung', spec: { layout: 'tile', palette: 'red', font: 'playfair', foil: 'none' } },
+  { id: 'm172-tet-plum-pink-12', name: 'Tết · pastel hồng kim', spec: { layout: 'tet', palette: 'pink', font: 'cormorant', foil: 'none' } },
+  { id: 'm172-band-kraft-2-burgundy-13', name: 'Dải ngang · Đỏ đô', spec: { layout: 'band', palette: 'burgundy', font: 'cormorant', foil: 'none' } },
+  { id: 'm172-teal-band-pink-14', name: 'Pastel hồng dải', spec: { layout: 'band', palette: 'pink', font: 'montserrat', foil: 'none' } },
+  { id: 'm172-cute-kraft-4-black-11-red-3-plum-15', name: 'Dễ thương · Tím mận', spec: { layout: 'cute', palette: 'plum', font: 'baloo', foil: 'none' } },
+  { id: 'm172-navy-band-pink-2-sage-16', name: 'Xanh sage dải bạc', spec: { layout: 'band', palette: 'sage', font: 'montserrat', foil: 'none' } },
 ];
 
 export type RBData = Record<string, string>;
@@ -418,7 +582,8 @@ function FaceBody({ role: role0, w, h, c }: { role: RBRole; w: number; h: number
       const bx = wide ? w * 0.4 : w * 0.22, bw = wide ? w * 0.5 : w * 0.64;
       const by = wide ? h * 0.1 : h * 0.37, bh = wide ? h * 0.66 : h * 0.43;
       out.push(<Stack key="st" x={bx} y={by} w={bw} h={bh} c={c} items={[
-        { t: 'text', text: g1, fam: SCRIPT, wt: 400, size: S * 0.2, foil: true },
+        ...(c.logo ? [{ t: 'mono', r: S * 0.06 } as Item] : []),
+        { t: 'text', text: g1, fam: SCRIPT, wt: 400, size: S * 0.2, foil: true, gap: c.logo ? S * 0.02 : undefined },
         { t: 'text', text: g2, fam: disp, wt: dw, size: S * 0.12, ls: 0.18, foil: true, gap: S * 0.005 },
         { t: 'rule', w: S * 0.22, gap: S * 0.04 },
         { t: 'text', text: brand.toUpperCase(), fam: disp, wt: dw, size: S * 0.085, ls: 0.12, foil: true, gap: S * 0.04 },
@@ -463,6 +628,60 @@ function FaceBody({ role: role0, w, h, c }: { role: RBRole; w: number; h: number
         { t: 'text', text: tag, fam: BODY, wt: 600, size: S * 0.042, color: p.ink, gap: S * 0.03 },
         { t: 'text', text: data.greeting || '', fam: SCRIPT, wt: 400, size: S * 0.075, foil: true, gap: S * 0.05 },
       ]} />);
+    } else if (lay === 'enso' || lay === 'tile' || lay === 'retro' || lay === 'cute') {
+      const items: Item[] = [
+        ...(c.logo ? [{ t: 'mono', r: S * 0.07 } as Item] : []),
+        { t: 'text', text: brand, fam: disp, wt: dw, size: S * 0.13, ls: 0.04, foil: true, gap: S * 0.03 },
+        { t: 'rule', w: S * 0.14, gap: S * 0.03 },
+        { t: 'text', text: tag, fam: BODY, wt: 600, size: S * 0.042, color: p.ink, gap: S * 0.03 },
+        { t: 'text', text: data.greeting || '', fam: disp, wt: dw, size: S * 0.06, color: p.sub, gap: S * 0.03 },
+      ];
+      if (lay === 'enso') {
+        const R = S * 0.42, cx = w / 2, cy = h / 2, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+        const P = (a: number) => `${(cx + R * Math.cos(a)).toFixed(2)} ${(cy + R * Math.sin(a)).toFixed(2)}`;
+        out.push(<path key="enso" d={`M${P(a0)}A${R} ${R} 0 1 1 ${P(a1)}`} fill="none" stroke={foilFill(c)} strokeWidth={S * 0.035} strokeLinecap="round" />);
+        const q = S * 0.08;
+        out.push(<rect key="seal" x={cx + R * 0.62} y={cy + R * 0.56} width={q} height={q} fill={ink(c, p.branch === p.ink ? '#A8262B' : (lay === 'enso' && p.id === 'inkpaper' ? '#A8262B' : p.sub))} />);
+        out.push(<Stack key="st" x={cx - R * 0.68} y={cy - R * 0.6} w={R * 1.36} h={R * 1.2} c={c} items={items} />);
+      } else if (lay === 'tile') {
+        const t = S * 0.1;
+        const tile = (x: number, y: number, k: string) => {
+          const m2 = t / 2, gg = t * 0.06;
+          return (<g key={k}>
+            <path fillRule="evenodd" d={`M${x + gg} ${y + gg}h${t - 2 * gg}v${t - 2 * gg}h${-t + 2 * gg}Z M${x + m2} ${y + t * 0.16}L${x + t * 0.84} ${y + m2}L${x + m2} ${y + t * 0.84}L${x + t * 0.16} ${y + m2}Z`} fill={ink(c, p.band === p.paper ? p.ink : p.band)} />
+            <circle cx={x + m2} cy={y + m2} r={t * 0.13} fill={foilFill(c)} />
+          </g>);
+        };
+        const nx = Math.ceil(w / t), ny = Math.ceil(h / t);
+        for (let i = 0; i < nx; i++) { out.push(tile(i * t, 0, `t${i}`)); out.push(tile(i * t, h - t, `b${i}`)); }
+        for (let j = 1; j < ny - 1; j++) { out.push(tile(0, j * t, `l${j}`)); out.push(tile(w - t, j * t, `r${j}`)); }
+        out.push(<rect key="fr" x={t * 1.35} y={t * 1.35} width={w - t * 2.7} height={h - t * 2.7} fill="none" stroke={foilFill(c)} strokeWidth={Math.max(0.35, S * 0.005)} />);
+        out.push(<Stack key="st" x={t * 2} y={t * 2} w={w - t * 4} h={h - t * 4} c={c} items={items} />);
+      } else if (lay === 'retro') {
+        const sw2 = S * 0.03;
+        [p.sub, p.band, p.branch].forEach((col, i) => out.push(<rect key={`s${i}`} x={-2} y={m * 0.5 + i * sw2 * 1.5} width={w + 4} height={sw2} fill={ink(c, col)} />));
+        const R = S * 0.36, by = h - m * 0.6;
+        [p.sub, p.band, p.branch].forEach((col, i) => { const rr = R - i * R * 0.22; out.push(<path key={`a${i}`} d={`M${w / 2 - rr} ${by}A${rr} ${rr} 0 0 1 ${w / 2 + rr} ${by}`} fill="none" stroke={ink(c, col)} strokeWidth={R * 0.16} />); });
+        out.push(<path key="sun" d={`M${w / 2 - R * 0.3} ${by}A${R * 0.3} ${R * 0.3} 0 0 1 ${w / 2 + R * 0.3} ${by}Z`} fill={foilFill(c)} />);
+        out.push(<Stack key="st" x={m * 1.5} y={m * 0.5 + sw2 * 5} w={w - m * 3} h={by - R - (m * 0.5 + sw2 * 5) - S * 0.03} c={c} items={items} />);
+      } else {
+        const r = S * 0.03, inset = m * 0.8;
+        const edge = (y0: number, up: boolean, k: string) => {
+          const n = Math.floor((w - inset * 2) / (2 * r));
+          let d = `M${w / 2 - n * r} ${y0}`;
+          for (let i = 0; i < n; i++) d += `a${r} ${r} 0 0 ${up ? 1 : 0} ${2 * r} 0`;
+          return <path key={k} d={d} fill="none" stroke={foilFill(c)} strokeWidth={Math.max(0.4, S * 0.01)} strokeLinecap="round" />;
+        };
+        out.push(edge(inset + r, true, 'e1'));
+        out.push(edge(h - inset - r, false, 'e2'));
+        const hrt = (x: number, y: number, z: number, col: string, k: string) => <path key={k} d={`M${x} ${y + z * 0.35} C ${x - z * 0.9} ${y - z * 0.35} ${x - z * 0.35} ${y - z * 0.95} ${x} ${y - z * 0.4} C ${x + z * 0.35} ${y - z * 0.95} ${x + z * 0.9} ${y - z * 0.35} ${x} ${y + z * 0.35} Z`} fill={col} />;
+        const z = S * 0.07;
+        out.push(hrt(inset + z, inset + r * 3 + z, z, ink(c, p.sub), 'h1'));
+        out.push(hrt(w - inset - z, inset + r * 3 + z, z, ink(c, p.sub), 'h2'));
+        out.push(hrt(inset + z, h - inset - r * 3 - z * 0.6, z * 0.7, ink(c, p.branch), 'h3'));
+        out.push(hrt(w - inset - z, h - inset - r * 3 - z * 0.6, z * 0.7, ink(c, p.branch), 'h4'));
+        out.push(<Stack key="st" x={inset + z * 2.4} y={inset + r * 4} w={w - (inset + z * 2.4) * 2} h={h - (inset + r * 4) * 2} c={c} items={items} />);
+      }
     } else if (lay === 'pattern') {
       const pw = Math.min(w * 0.7, S * 0.95 * (wide ? 1.9 : 1)), ph = Math.min(h * 0.62, S * 0.62);
       const px = (w - pw) / 2, py = (h - ph) / 2;
@@ -493,6 +712,11 @@ function FaceBody({ role: role0, w, h, c }: { role: RBRole; w: number; h: number
     if (lay === 'frame' || lay === 'center') {
       const sw = Math.max(0.35, S * 0.012);
       out.push(<rect key="ln" x={0} y={h - S * 0.12} width={w} height={sw} fill={foilFill(c)} />);
+    }
+    if (lay === 'retro') [p.sub, p.band, p.branch].forEach((col, i) => out.push(<rect key={`rs${i}`} x={-2} y={h - S * 0.2 + i * S * 0.05} width={w + 4} height={S * 0.03} fill={ink(c, col)} />));
+    if (lay === 'tile' || lay === 'cute' || lay === 'enso') {
+      const sw = Math.max(0.35, S * 0.012);
+      out.push(<rect key="ln2" x={0} y={h - S * 0.12} width={w} height={sw} fill={foilFill(c)} />);
     }
   } else if (role === 'end') {
     if (lay === 'frame' || lay === 'center' || lay === 'tet') {

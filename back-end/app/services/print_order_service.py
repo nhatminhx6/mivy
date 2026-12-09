@@ -20,7 +20,7 @@ MAX_MESSAGE = 4000
 
 log = logging.getLogger(__name__)
 
-PRODUCTS = {"card": "Thiệp", "sticker": "Sticker", "keychain": "Móc khoá", "hashtag": "Hashtag cầm tay", "cardvisit": "Card visit", "standee": "Standee", "packaging": "Hộp / túi giấy", "flyer": "Tờ rơi", "calendar": "Lịch", "envelope": "Lì xì / phong bì", "banner": "Banner / backdrop", "brochure": "Brochure", "seal": "Tem bảo hành / niêm phong", "pouch": "Túi zip / bao bì", "stationery": "Bộ văn phòng", "cup": "Ly in logo", "tape": "Băng keo in logo", "tote": "Túi vải", "hangtag": "Tag treo", "voucher": "Voucher / thẻ tích điểm", "badge": "Thẻ đeo", "notebook": "Sổ tay", "foodbox": "Hộp đồ ăn", "tableware": "Bộ bàn ăn F&B", "qrstand": "Kệ mica QR", "magnet": "Nam châm tủ lạnh", "mug": "Ly sứ in hình", "tshirt": "Áo thun đồng phục", "pin": "Huy hiệu cài áo", "fan": "Quạt cầm tay", "canvas": "Tranh canvas", "pillow": "Gối in hình", "umbrella": "Ô dù in logo", "receiptbook": "Hoá đơn / phiếu liên", "giftwrap": "Giấy gói quà", "aframe": "Bảng chữ A", "plasticbag": "Túi xốp in logo", "plaque": "Biển công ty", "cap": "Mũ lưỡi trai", "greeting": "Thiệp chúc mừng", "flag": "Cờ phướn / cờ dây", "rigidbox": "Hộp quà cứng", "label": "Nhãn chai / hũ", "tumbler": "Bình giữ nhiệt", "pen": "Bút in logo", "certificate": "Giấy khen / chứng nhận", "booklet": "Catalogue nhiều trang", "photobook": "Photobook", "tabletent": "Tent card để bàn", "windowdecal": "Decal dán kính", "menubook": "Menu dạng sổ", "wetwipe": "Khăn lạnh in logo", "cakebox": "Hộp bánh kem", "coaster": "Lót ly", "mousepad": "Lót chuột", "bookmark": "Bookmark", "postcard": "Postcard", "ticket": "Vé sự kiện", "lightbox": "Hộp đèn", "shelftalker": "Tem kệ / wobbler", "foodbag": "Túi giấy đồ ăn", "selfieframe": "Khung check-in", "wallmural": "Tranh dán tường", "signboard": "Biển báo chỉ dẫn", "tube": "Hộp ống tròn", "sash": "Băng đeo chéo", "nametag": "Bảng tên cài áo", "luggagetag": "Thẻ hành lý", "drawstring": "Túi rút", "menuboard": "Bảng menu treo tường", "tissuebox": "Hộp khăn giấy", "deliverybox": "Thùng giao hàng", "apron": "Tạp dề", "helmet": "Mũ bảo hiểm", "scratchcard": "Thẻ cào", "puzzle": "Puzzle ghép hình", "phonecase": "Ốp lưng", "playingcards": "Bộ bài", "clock": "Đồng hồ", "invitation": "Thiệp mời", "signage": "Bảng hiệu", "pricelist": "Menu / bảng giá", "seating": "Sơ đồ chỗ ngồi", "welcomesign": "Bảng chào mừng", "wovenlabel": "Mác áo dệt", "doormat": "Thảm chùi chân", "awning": "Mái hiên in logo", "namelabel": "Nhãn tên học sinh", "favorbox": "Hộp quà cưới", "poster": "Poster in", "notepad": "Giấy note", "ribbon": "Ruy băng in logo", "patch": "Patch thêu", "acrylicstand": "Standee mica mini", "carton": "Thùng carton in logo", "cupcarrier": "Túi đựng ly", "ricebag": "Bao gạo", "nonla": "Nón lá in logo", "cardecal": "Decal dán xe", "mooncakebox": "Hộp bánh trung thu", "custom": "Đặt theo yêu cầu"}
+PRODUCTS = {"card": "Thiệp", "sticker": "Sticker", "keychain": "Móc khoá", "hashtag": "Hashtag cầm tay", "cardvisit": "Card visit", "standee": "Standee", "packaging": "Hộp / túi giấy", "flyer": "Tờ rơi", "calendar": "Lịch", "envelope": "Lì xì / phong bì", "banner": "Banner / backdrop", "brochure": "Brochure", "seal": "Tem bảo hành / niêm phong", "pouch": "Túi zip / bao bì", "stationery": "Bộ văn phòng", "cup": "Ly in logo", "tape": "Băng keo in logo", "tote": "Túi vải", "hangtag": "Tag treo", "voucher": "Voucher / thẻ tích điểm", "badge": "Thẻ đeo", "notebook": "Sổ tay", "foodbox": "Hộp đồ ăn", "tableware": "Bộ bàn ăn F&B", "qrstand": "Kệ mica QR", "magnet": "Nam châm tủ lạnh", "mug": "Ly sứ in hình", "tshirt": "Áo thun đồng phục", "pin": "Huy hiệu cài áo", "fan": "Quạt cầm tay", "canvas": "Tranh canvas", "thuphap": "Tranh thư pháp", "pillow": "Gối in hình", "umbrella": "Ô dù in logo", "receiptbook": "Hoá đơn / phiếu liên", "giftwrap": "Giấy gói quà", "aframe": "Bảng chữ A", "plasticbag": "Túi xốp in logo", "plaque": "Biển công ty", "cap": "Mũ lưỡi trai", "greeting": "Thiệp chúc mừng", "flag": "Cờ phướn / cờ dây", "rigidbox": "Hộp quà cứng", "label": "Nhãn chai / hũ", "tumbler": "Bình giữ nhiệt", "pen": "Bút in logo", "certificate": "Giấy khen / chứng nhận", "booklet": "Catalogue nhiều trang", "photobook": "Photobook", "tabletent": "Tent card để bàn", "windowdecal": "Decal dán kính", "menubook": "Menu dạng sổ", "wetwipe": "Khăn lạnh in logo", "cakebox": "Hộp bánh kem", "coaster": "Lót ly", "mousepad": "Lót chuột", "bookmark": "Bookmark", "postcard": "Postcard", "ticket": "Vé sự kiện", "lightbox": "Hộp đèn", "shelftalker": "Tem kệ / wobbler", "foodbag": "Túi giấy đồ ăn", "selfieframe": "Khung check-in", "wallmural": "Tranh dán tường", "signboard": "Biển báo chỉ dẫn", "tube": "Hộp ống tròn", "sash": "Băng đeo chéo", "nametag": "Bảng tên cài áo", "luggagetag": "Thẻ hành lý", "drawstring": "Túi rút", "menuboard": "Bảng menu treo tường", "tissuebox": "Hộp khăn giấy", "deliverybox": "Thùng giao hàng", "apron": "Tạp dề", "helmet": "Mũ bảo hiểm", "scratchcard": "Thẻ cào", "puzzle": "Puzzle ghép hình", "phonecase": "Ốp lưng", "playingcards": "Bộ bài", "clock": "Đồng hồ", "invitation": "Thiệp mời", "signage": "Bảng hiệu", "pricelist": "Menu / bảng giá", "seating": "Sơ đồ chỗ ngồi", "welcomesign": "Bảng chào mừng", "wovenlabel": "Mác áo dệt", "doormat": "Thảm chùi chân", "awning": "Mái hiên in logo", "namelabel": "Nhãn tên học sinh", "favorbox": "Hộp quà cưới", "poster": "Poster in", "notepad": "Giấy note", "ribbon": "Ruy băng in logo", "patch": "Patch thêu", "acrylicstand": "Standee mica mini", "carton": "Thùng carton in logo", "cupcarrier": "Túi đựng ly", "ricebag": "Bao gạo", "nonla": "Nón lá in logo", "cardecal": "Decal dán xe", "mooncakebox": "Hộp bánh trung thu", "custom": "Đặt theo yêu cầu"}
 STATUS_LABEL = {
     OrderStatus.NEW: "Mới gửi",
     OrderStatus.QUOTED: "Đã báo giá",
@@ -68,6 +68,9 @@ class PrintOrderService:
     def file_path(self, o: PrintOrder) -> Path:
         return self.folder(o.id) / f"print{Path(o.file_name).suffix.lower()}"
 
+    def alt_path(self, o: PrintOrder) -> Path:
+        return self.folder(o.id) / "print-alt.pdf"
+
     def preview_path(self, o: PrintOrder) -> Path:
         return self.folder(o.id) / "preview.jpg"
 
@@ -88,6 +91,8 @@ class PrintOrderService:
         file_name: str,
         file_bytes: bytes,
         preview: bytes | None,
+        alt_name: str = "",
+        alt_bytes: bytes | None = None,
     ) -> PrintOrder:
         if product not in PRODUCTS:
             raise AccountError("bad_product", "Loại sản phẩm không hợp lệ.")
@@ -109,6 +114,11 @@ class PrintOrderService:
             raise AccountError("bad_file", f"File phải là {kinds}, tối đa 40MB.")
         if preview and len(preview) > MAX_PREVIEW:
             preview = None
+        # file phụ chỉ nhận PDF thật, đi kèm file chính; sai thì bỏ qua (không chặn đơn)
+        if not (alt_bytes and file_bytes and alt_bytes[:5] == b"%PDF-" and len(alt_bytes) <= MAX_FILE):
+            alt_bytes, alt_name = None, ""
+        elif Path(alt_name).suffix.lower() != ".pdf":
+            alt_name = "file-cat-cutcontour.pdf"
         try:
             json.loads(design or "{}")
         except ValueError:
@@ -127,6 +137,7 @@ class PrintOrderService:
                 note=note.strip()[:2000],
                 design=design[:200_000],
                 file_name=Path(file_name).name[:200],
+                alt_file_name=Path(alt_name).name[:200] if alt_bytes else "",
                 status=OrderStatus.NEW,
             )
             s.add(o)
@@ -142,6 +153,8 @@ class PrintOrderService:
                 self.file_path(o).write_bytes(file_bytes)
             if preview and file_bytes:
                 self.preview_path(o).write_bytes(preview)
+            if alt_bytes:
+                self.alt_path(o).write_bytes(alt_bytes)
         return o
 
     async def mine(self, user_id: int) -> list[PrintOrder]:
@@ -300,6 +313,8 @@ class PrintOrderService:
     async def notify_message(self, o: PrintOrder, body: str) -> None:
         """Khách nhắn tin mới trong đơn → báo Telegram cho admin."""
         if not self.telegram_token or not self.telegram_chat:
+            log.warning("Telegram chưa cấu hình (TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID) — bỏ qua báo tin nhắn %s",
+                        order_code(o.id))
             return
         lines = [
             f"💬 Tin nhắn mới · {order_code(o.id)}",
@@ -322,6 +337,8 @@ class PrintOrderService:
 
     async def notify_new(self, o: PrintOrder, email: str) -> None:
         if not self.telegram_token or not self.telegram_chat:
+            log.warning("Telegram chưa cấu hình (TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID) — đơn mới %s KHÔNG được báo",
+                        order_code(o.id))
             return
         lines = [
             f"🆕 Đơn in {order_code(o.id)}",

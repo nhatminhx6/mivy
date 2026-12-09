@@ -197,6 +197,12 @@ export const WS_TEMPLATES: WsTemplate[] = [
   T('open-dongduong-red', 'Khai trương · gạch bông đỏ', 'opening', 'dongduong', 'tilered', 'montserrat', 'dancing'),
   T('bd-groovy', 'Sinh nhật · retro groovy', 'birthday', 'groovy', 'groovy', 'bungee', 'dancing'),
   T('open-groovy', 'Khai trương · retro 70s', 'opening', 'groovy', 'groovy', 'bungee', 'dancing'),
+  T('wed-groovy', 'Cưới · retro groovy', 'wedding', 'groovy', 'groovy', 'bungee', 'dancing'),
+  T('baby-thuphap-giay', 'Thôi nôi · thư pháp', 'baby', 'thuphap', 'giay', 'bevietnam', 'mansalva'),
+  T('conf-dongduong-blue', 'Hội nghị · Đông Dương gạch xanh', 'conference', 'dongduong', 'tileblue', 'bevietnam', 'allura'),
+  T('yep-groovy', 'Tất niên · retro groovy', 'yep', 'groovy', 'groovy', 'bungee', 'dancing'),
+  T('bd-dongduong-red', 'Sinh nhật · gạch bông đỏ', 'birthday', 'dongduong', 'tilered', 'playfair', 'dancing'),
+  T('open-thuphap-giay', 'Khai trương · thư pháp', 'opening', 'thuphap', 'giay', 'playfair', 'mansalva'),
 ];
 export const defaultWsSpec = (): WsSpec => ({ material: 'formex', size: '50x70', ...WS_TEMPLATES[0].spec });
 export const wsLayoutNeedsPhoto = (l: WsLayout) => l === 'photo';

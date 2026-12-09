@@ -43,6 +43,8 @@ export const SC_FONTS: SCFont[] = [
   { id: 'oswald', name: 'Oswald', family: 'Oswald', weight: 700 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const scFont = (id: string) => SC_FONTS.find((f) => f.id === id) || SC_FONTS[0];
 
@@ -57,7 +59,19 @@ export const SC_PALETTES: SCPalette[] = [
   { id: 'navy', name: 'Navy', bg: '#14285A', bg2: '#25448F', accent: '#F5B82E', onBg: '#F1F5FF', paper: '#F7F9FF', prize: '#14285A', back: '#F6F8FD', backInk: '#14285A' },
   { id: 'pink', name: 'Hồng', bg: '#DB2777', bg2: '#F472B6', accent: '#FFF1A8', onBg: '#FFF5FA', paper: '#FFF7FB', prize: '#BE185D', back: '#FFF7FB', backInk: '#5B1033' },
   { id: 'orange', name: 'Cam', bg: '#EA580C', bg2: '#FB923C', accent: '#FFF3B0', onBg: '#FFF8F1', paper: '#FFFBF5', prize: '#C2410C', back: '#FFF9F3', backInk: '#4A1D05' },
+  { id: 'inkpaper', name: 'Giấy dó', bg: '#F3EBDA', bg2: '#F3EBDA', accent: '#A8262B', onBg: '#1E1A17', paper: '#FFFDF7', prize: '#A8262B', back: '#FBF6EC', backInk: '#1E1A17' },
+  { id: 'sontham', name: 'Son thắm', bg: '#A8262B', bg2: '#A8262B', accent: '#F2C14E', onBg: '#FFF3E0', paper: '#FFF8EC', prize: '#A8262B', back: '#FBF4EA', backInk: '#3A1012' },
+  { id: 'tileblue', name: 'Gạch bông lam', bg: '#F4EEE0', bg2: '#F4EEE0', accent: '#B8862A', onBg: '#1F4E79', paper: '#FFFDF6', prize: '#1F4E79', back: '#FAF6EC', backInk: '#1F4E79' },
+  { id: 'tileteal', name: 'Gạch bông lục', bg: '#0F5257', bg2: '#0F5257', accent: '#E0B354', onBg: '#F4EEE0', paper: '#FFFCF3', prize: '#0F5257', back: '#F6F4EC', backInk: '#0F3A3D' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', bg2: '#F3E6CF', accent: '#E8603C', onBg: '#3A2418', paper: '#FFFBF2', prize: '#C2471F', back: '#FBF4E6', backInk: '#3A2418' },
+  { id: 'retronavy', name: 'Retro navy', bg: '#1B2A4A', bg2: '#1B2A4A', accent: '#F2B33D', onBg: '#F3E6CF', paper: '#FFFBF2', prize: '#1B2A4A', back: '#F7F2E8', backInk: '#1B2A4A' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', bg2: '#FDE7EE', accent: '#E2557A', onBg: '#5B2340', paper: '#FFFAFC', prize: '#C2405F', back: '#FFF6F9', backInk: '#5B2340' },
+  { id: 'mint', name: 'Bạc hà', bg: '#DFF3EC', bg2: '#DFF3EC', accent: '#E2557A', onBg: '#1F4D44', paper: '#FBFFFD', prize: '#1F4D44', back: '#F4FBF8', backInk: '#1F4D44' },
   { id: 'black', name: 'Đen vàng', bg: '#151515', bg2: '#2C2C2C', accent: '#E8C26A', onBg: '#F7F0DC', paper: '#FFFCF2', prize: '#151515', back: '#FBF8EF', backInk: '#1C1C1C' },
+  { id: 'coral', name: 'San hô', bg: '#E8553A', bg2: '#F2785E', accent: '#FFD27A', onBg: '#FFF6EE', paper: '#FFF7F2', prize: '#C2391F', back: '#FFF6F1', backInk: '#4A1A10' },
+  { id: 'ocean', name: 'Biển sâu', bg: '#0E3B5C', bg2: '#165A88', accent: '#F2B544', onBg: '#F1F6FA', paper: '#F3F7FB', prize: '#0E3B5C', back: '#F3F7FB', backInk: '#0B2A42' },
+  { id: 'lavender', name: 'Oải hương', bg: '#7D5BB8', bg2: '#9C7BD4', accent: '#FFD166', onBg: '#FBF8FF', paper: '#FAF7FF', prize: '#5A3D8F', back: '#F8F5FE', backInk: '#2E2147' },
+  { id: 'mustard', name: 'Mù tạt', bg: '#D99A1C', bg2: '#F2B544', accent: '#7A2E16', onBg: '#2B1B05', paper: '#FFFBEE', prize: '#7A2E16', back: '#FFFBEE', backInk: '#3A2A08' },
 ];
 export const scPalette = (id: string) => SC_PALETTES.find((p) => p.id === id) || SC_PALETTES[0];
 
@@ -72,9 +86,13 @@ export const SC_LAYOUTS: { id: SCLayout; name: string }[] = [
   { id: 'banner', name: 'Tiêu đề trên · ô cào dưới' }, { id: 'side', name: 'Chữ trái · ô cào phải' }, { id: 'center', name: 'Ô cào giữa' },
 ];
 
-export interface SCSpec { layout: SCLayout; theme: SCTheme; palette: string; font: string; size: string; zone: SCZone; ink: SCInk }
+export type SCStyle = '' | 'enso' | 'tile' | 'retro' | 'cute';
+export const SC_STYLES: { id: Exclude<SCStyle, ''>; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
+];
+export interface SCSpec { layout: SCLayout; theme: SCTheme; palette: string; font: string; size: string; zone: SCZone; ink: SCInk; style?: SCStyle }
 export interface SCTemplate { id: string; name: string; spec: Omit<SCSpec, 'size'> }
-const T = (id: string, name: string, theme: SCTheme, layout: SCLayout, palette: string, font: string, zone: SCZone, ink: SCInk = 'silver'): SCTemplate => ({ id, name, spec: { theme, layout, palette, font, zone, ink } });
+const T = (id: string, name: string, theme: SCTheme, layout: SCLayout, palette: string, font: string, zone: SCZone, ink: SCInk = 'silver', style: SCStyle = ''): SCTemplate => ({ id, name, spec: { theme, layout, palette, font, zone, ink, style } });
 export const SC_TEMPLATES: SCTemplate[] = [
   T('kt-do', 'Khai trương · đỏ', 'khaitruong', 'banner', 'tet', 'montserrat', 'rect'),
   T('kt-tim', 'Khai trương · tím', 'khaitruong', 'side', 'purple', 'baloo', 'star', 'gold'),
@@ -102,6 +120,152 @@ export const SC_TEMPLATES: SCTemplate[] = [
   T('tet-hong', 'Lì xì cào · hồng', 'tet', 'center', 'pink', 'playfair', 'star', 'gold'),
   T('st-den', 'Siêu thị · đen vàng', 'sieuthi', 'banner', 'black', 'oswald', 'circle', 'gold'),
   T('kt-xanh', 'Khai trương · xanh', 'khaitruong', 'center', 'green', 'baloo', 'star'),
+  T('st-enso-giay', 'Thư pháp · giấy dó', 'tet', 'banner', 'inkpaper', 'brush', 'rect', 'gold', 'enso'),
+  T('st-enso-son', 'Thư pháp · son thắm', 'nhahang', 'side', 'sontham', 'brush', 'circle', 'gold', 'enso'),
+  T('st-tile-lam', 'Gạch bông · lam', 'nhahang', 'center', 'tileblue', 'playfair', 'rect', 'silver', 'tile'),
+  T('st-tile-luc', 'Gạch bông · lục', 'khaitruong', 'banner', 'tileteal', 'playfair', 'ticket', 'gold', 'tile'),
+  T('st-retro-kem', 'Retro 70s · kem', 'sieuthi', 'side', 'retro70', 'bungee', 'rect', 'silver', 'retro'),
+  T('st-retro-navy', 'Retro 70s · navy', 'sukien', 'banner', 'retronavy', 'bungee', 'circle', 'gold', 'retro'),
+  T('st-cute-hong', 'Dễ thương · hồng', 'thoitrang', 'center', 'candy', 'baloo', 'star', 'silver', 'cute'),
+  T('st-cute-mint', 'Dễ thương · bạc hà', 'sukien', 'side', 'mint', 'baloo', 'circle', 'silver', 'cute'),
+  T('st-enso-spa', 'Thư pháp · spa', 'thoitrang', 'center', 'inkpaper', 'brush', 'circle', 'gold', 'enso'),
+  T('st-tile-tet', 'Gạch bông · Tết', 'tet', 'side', 'tileblue', 'playfair', 'ticket', 'silver', 'tile'),
+  T('st-enso-tet', 'Thư pháp · Tết', 'tet', 'center', 'sontham', 'brush', 'circle', 'gold', 'enso'),
+  T('st-tile-nh', 'Gạch bông · nhà hàng', 'nhahang', 'banner', 'tileteal', 'playfair', 'rect', 'gold', 'tile'),
+  T('st-retro-kt', 'Retro · khai trương', 'khaitruong', 'side', 'retronavy', 'bungee', 'star', 'gold', 'retro'),
+  T('st-cute-st', 'Dễ thương · siêu thị', 'sieuthi', 'center', 'candy', 'baloo', 'star', 'silver', 'cute'),
+  T('st-enso-kt', 'Thư pháp · khai trương', 'khaitruong', 'center', 'inkpaper', 'brush', 'circle', 'gold', 'enso'),
+  T('st-tile-st', 'Gạch bông · siêu thị', 'sieuthi', 'side', 'tileblue', 'playfair', 'rect', 'silver', 'tile'),
+  T('st-retro-nh', 'Retro · nhà hàng', 'nhahang', 'center', 'retro70', 'bungee', 'circle', 'gold', 'retro'),
+  T('st-cute-tet', 'Dễ thương · Tết', 'tet', 'banner', 'pink', 'baloo', 'star', 'silver', 'cute'),
+  T('m60-khaitruong-coral-0', 'Khai trương · san hô', 'khaitruong', 'banner', 'coral', 'montserrat', 'rect', 'silver', ''),
+  T('m60-khaitruong-ocean-1', 'Khai trương · biển sâu', 'khaitruong', 'center', 'ocean', 'oswald', 'star', 'gold', ''),
+  T('m60-sieuthi-mustard-2', 'Siêu thị · mù tạt', 'sieuthi', 'side', 'mustard', 'baloo', 'rect', 'silver', ''),
+  T('m60-sieuthi-ocean-3', 'Siêu thị · biển sâu', 'sieuthi', 'banner', 'ocean', 'montserrat', 'ticket', 'silver', ''),
+  T('m60-nhahang-coral-4', 'Nhà hàng · san hô', 'nhahang', 'side', 'coral', 'playfair', 'circle', 'gold', ''),
+  T('m60-nhahang-lavender-5', 'Nhà hàng · oải hương', 'nhahang', 'center', 'lavender', 'playfair', 'rect', 'silver', ''),
+  T('m60-sukien-lavender-6', 'Sự kiện · oải hương', 'sukien', 'banner', 'lavender', 'baloo', 'star', 'gold', ''),
+  T('m60-sukien-mustard-7', 'Sự kiện · mù tạt', 'sukien', 'center', 'mustard', 'oswald', 'ticket', 'silver', ''),
+  T('m60-thoitrang-ocean-8', 'Thời trang · biển sâu', 'thoitrang', 'side', 'ocean', 'playfair', 'rect', 'silver', ''),
+  T('m60-thoitrang-coral-9', 'Thời trang · san hô', 'thoitrang', 'banner', 'coral', 'montserrat', 'circle', 'gold', ''),
+  T('m60-tet-mustard-10', 'Tết · mù tạt', 'tet', 'center', 'mustard', 'playfair', 'star', 'gold', ''),
+  T('m60-tet-ocean-11', 'Thư pháp · biển sâu', 'tet', 'center', 'ocean', 'brush', 'circle', 'gold', 'enso'),
+  T('m60-nhahang-coral-12', 'Gạch bông · san hô', 'nhahang', 'banner', 'coral', 'playfair', 'rect', 'silver', 'tile'),
+  T('m60-sieuthi-mustard-13', 'Retro · mù tạt', 'sieuthi', 'side', 'mustard', 'bungee', 'ticket', 'silver', 'retro'),
+  T('m60-thoitrang-lavender-14', 'Dễ thương · oải hương', 'thoitrang', 'center', 'lavender', 'baloo', 'star', 'silver', 'cute'),
+  T('m60-sukien-ocean-15', 'Retro · biển sâu', 'sukien', 'banner', 'ocean', 'bungee', 'rect', 'gold', 'retro'),
+  T('m76-nhahang-mint-0', 'Quán ăn · bạc hà', 'nhahang', 'banner', 'mint', 'baloo', 'circle', 'silver', ''),
+  T('m76-nhahang-mustard-1', 'Cơm tấm · mù tạt', 'nhahang', 'side', 'mustard', 'oswald', 'rect', 'gold', ''),
+  T('m76-nhahang-inkpaper-2', 'Thư pháp · quán phở', 'nhahang', 'center', 'inkpaper', 'brush', 'circle', 'gold', 'enso'),
+  T('m76-sieuthi-tileblue-3', 'Gạch bông · tạp hoá', 'sieuthi', 'banner', 'tileblue', 'playfair', 'rect', 'silver', 'tile'),
+  T('m76-sieuthi-coral-4', 'Dễ thương · tạp hoá san hô', 'sieuthi', 'center', 'coral', 'baloo', 'star', 'silver', 'cute'),
+  T('m76-sieuthi-ocean-5', 'Tạp hoá · xanh biển', 'sieuthi', 'side', 'ocean', 'montserrat', 'ticket', 'silver', ''),
+  T('m76-khaitruong-mustard-6', 'Retro · khai trương vàng', 'khaitruong', 'banner', 'mustard', 'bungee', 'rect', 'gold', 'retro'),
+  T('m76-khaitruong-candy-7', 'Dễ thương · khai trương kẹo', 'khaitruong', 'side', 'candy', 'baloo', 'star', 'silver', 'cute'),
+  T('m76-khaitruong-black-8', 'Khai trương · đen vàng', 'khaitruong', 'center', 'black', 'playfair', 'ticket', 'gold', ''),
+  T('m76-thoitrang-mint-9', 'Shop thời trang · bạc hà', 'thoitrang', 'banner', 'mint', 'montserrat', 'ticket', 'silver', ''),
+  T('m76-thoitrang-tileteal-10', 'Gạch bông · shop ngọc', 'thoitrang', 'side', 'tileteal', 'playfair', 'rect', 'silver', 'tile'),
+  T('m76-sukien-coral-11', 'Retro · tri ân san hô', 'sukien', 'center', 'coral', 'bungee', 'circle', 'gold', 'retro'),
+  T('m76-sukien-inkpaper-12', 'Thư pháp · tri ân khách', 'sukien', 'side', 'inkpaper', 'brush', 'rect', 'gold', 'enso'),
+  T('m76-tet-coral-13', 'Tết · dễ thương san hô', 'tet', 'banner', 'coral', 'baloo', 'star', 'gold', 'cute'),
+  T('m76-tet-sontham-14', 'Tết · son thắm', 'tet', 'side', 'sontham', 'playfair', 'ticket', 'gold', ''),
+  T('m76-nhahang-lavender-15', 'Trà sữa · oải hương', 'nhahang', 'banner', 'lavender', 'baloo', 'star', 'silver', 'cute'),
+  T('m92-sukien-mustard-1', 'Sự kiện · mù tạt ô sao', 'sukien', 'banner', 'mustard', 'baloo', 'star', 'silver', ''),
+  T('m92-khaitruong-coral-2', 'Khai trương · san hô ô sao', 'khaitruong', 'banner', 'coral', 'montserrat', 'star', 'silver', ''),
+  T('m92-thoitrang-ocean-3', 'Thời trang · biển sâu ô chữ nhật', 'thoitrang', 'center', 'ocean', 'baloo', 'rect', 'gold', ''),
+  T('m92-sukien-purple-4', 'Sự kiện · tím ô sao', 'sukien', 'banner', 'purple', 'baloo', 'star', 'gold', ''),
+  T('m92-thoitrang-green-5', 'Thời trang · xanh lá ô sao', 'thoitrang', 'center', 'green', 'baloo', 'star', 'silver', ''),
+  T('m92-sukien-ocean-6', 'Sự kiện · biển sâu ô sao', 'sukien', 'center', 'ocean', 'baloo', 'star', 'gold', ''),
+  T('m92-khaitruong-purple-7', 'Khai trương · tím ô chữ nhật', 'khaitruong', 'side', 'purple', 'bvp', 'rect', 'silver', ''),
+  T('m92-thoitrang-coral-8', 'Thời trang · san hô ô vé', 'thoitrang', 'banner', 'coral', 'montserrat', 'ticket', 'gold', ''),
+  T('m92-khaitruong-mustard-9', 'Khai trương · mù tạt ô sao', 'khaitruong', 'center', 'mustard', 'montserrat', 'star', 'silver', ''),
+  T('m92-sukien-pink-10', 'Sự kiện · hồng ô chữ nhật', 'sukien', 'side', 'pink', 'bvp', 'rect', 'gold', ''),
+  T('m92-nhahang-orange-11', 'Nhà hàng · cam ô tròn', 'nhahang', 'banner', 'orange', 'baloo', 'circle', 'silver', ''),
+  T('m92-sukien-ocean-12', 'Sự kiện · biển sâu ô chữ nhật', 'sukien', 'center', 'ocean', 'playfair', 'rect', 'silver', ''),
+  T('m92-khaitruong-navy-13', 'Khai trương · navy ô chữ nhật', 'khaitruong', 'banner', 'navy', 'montserrat', 'rect', 'gold', ''),
+  T('m92-sieuthi-mint-14', 'Siêu thị · bạc hà ô sao', 'sieuthi', 'center', 'mint', 'playfair', 'star', 'silver', ''),
+  T('m92-nhahang-orange-15', 'Nhà hàng · cam ô chữ nhật', 'nhahang', 'banner', 'orange', 'montserrat', 'rect', 'silver', ''),
+  T('m92-nhahang-orange-16', 'Nhà hàng · cam ô sao', 'nhahang', 'center', 'orange', 'montserrat', 'star', 'silver', ''),
+  T('m108-sukien-tileblue-1', 'Sự kiện · gạch bông lam ô chữ nhật', 'sukien', 'center', 'tileblue', 'baloo', 'rect', 'gold', ''),
+  T('m108-tet-tileteal-2', 'Lì xì cào · gạch bông lục ô sao', 'tet', 'banner', 'tileteal', 'baloo', 'star', 'gold', ''),
+  T('m108-khaitruong-mustard-3', 'Khai trương · mù tạt ô vé', 'khaitruong', 'center', 'mustard', 'baloo', 'ticket', 'silver', ''),
+  T('m108-nhahang-navy-4', 'Nhà hàng · navy ô vé', 'nhahang', 'center', 'navy', 'brush', 'ticket', 'silver', ''),
+  T('m108-nhahang-gold-5', 'Nhà hàng · vàng kim ô sao', 'nhahang', 'banner', 'gold', 'montserrat', 'star', 'silver', ''),
+  T('m108-nhahang-sontham-6', 'Nhà hàng · son thắm ô sao', 'nhahang', 'side', 'sontham', 'bungee', 'star', 'gold', ''),
+  T('m108-sieuthi-lavender-7', 'Siêu thị · oải hương ô sao', 'sieuthi', 'side', 'lavender', 'montserrat', 'star', 'gold', ''),
+  T('m108-thoitrang-navy-8', 'Thời trang · navy ô tròn', 'thoitrang', 'banner', 'navy', 'brush', 'circle', 'gold', ''),
+  T('m108-khaitruong-retronavy-9', 'Khai trương · retro navy ô tròn', 'khaitruong', 'side', 'retronavy', 'montserrat', 'circle', 'silver', ''),
+  T('m108-sieuthi-coral-10', 'Siêu thị · san hô ô chữ nhật', 'sieuthi', 'center', 'coral', 'montserrat', 'rect', 'gold', ''),
+  T('m108-tet-navy-11', 'Lì xì cào · navy ô tròn', 'tet', 'center', 'navy', 'oswald', 'circle', 'silver', ''),
+  T('m108-tet-black-12', 'Lì xì cào · đen vàng ô tròn', 'tet', 'banner', 'black', 'oswald', 'circle', 'gold', ''),
+  T('m108-khaitruong-pink-13', 'Khai trương · hồng ô chữ nhật', 'khaitruong', 'side', 'pink', 'oswald', 'rect', 'gold', ''),
+  T('m108-thoitrang-mustard-14', 'Thời trang · mù tạt ô tròn', 'thoitrang', 'side', 'mustard', 'bvp', 'circle', 'silver', ''),
+  T('m108-thoitrang-tet-15', 'Thời trang · đỏ tết ô chữ nhật', 'thoitrang', 'center', 'tet', 'montserrat', 'rect', 'gold', ''),
+  T('m108-sieuthi-inkpaper-16', 'Siêu thị · giấy dó ô vé', 'sieuthi', 'banner', 'inkpaper', 'montserrat', 'ticket', 'gold', ''),
+  T('m124-st-enso-son-navy-1', 'Thư pháp · navy', 'nhahang', 'side', 'navy', 'brush', 'circle', 'gold', 'enso'),
+  T('m124-nhahang-mustard-1-orange-2', 'Cơm tấm · cam', 'nhahang', 'side', 'orange', 'oswald', 'rect', 'gold', ''),
+  T('m124-thoitrang-navy-8-ocean-3', 'Thời trang · biển sâu ô tròn', 'thoitrang', 'banner', 'ocean', 'brush', 'circle', 'gold', ''),
+  T('m124-st-enso-giay-retronavy-4', 'Thư pháp · retro navy', 'tet', 'banner', 'retronavy', 'brush', 'rect', 'gold', 'enso'),
+  T('m124-khaitruong-mustard-9-navy-5', 'Khai trương · navy ô sao', 'khaitruong', 'center', 'navy', 'montserrat', 'star', 'silver', ''),
+  T('m124-tt-hong-tileteal-6', 'Thời trang · gạch bông lục', 'thoitrang', 'center', 'tileteal', 'montserrat', 'rect'),
+  T('m124-thoitrang-coral-8-tileblue-7', 'Thời trang · gạch bông lam ô vé', 'thoitrang', 'banner', 'tileblue', 'montserrat', 'ticket', 'gold', ''),
+  T('m124-thoitrang-navy-8-mint-8', 'Thời trang · bạc hà ô tròn', 'thoitrang', 'banner', 'mint', 'brush', 'circle', 'gold', ''),
+  T('m124-st-den-retro70-9', 'Siêu thị · retro 70s', 'sieuthi', 'banner', 'retro70', 'oswald', 'circle', 'gold'),
+  T('m124-sk-navy-coral-10', 'Sự kiện · san hô', 'sukien', 'side', 'coral', 'montserrat', 'ticket', 'gold'),
+  T('m124-nhahang-coral-4-purple-11', 'Nhà hàng · tím', 'nhahang', 'side', 'purple', 'playfair', 'circle', 'gold', ''),
+  T('m124-tet-navy-11-coral-12', 'Lì xì cào · san hô ô tròn', 'tet', 'center', 'coral', 'oswald', 'circle', 'silver', ''),
+  T('m124-thoitrang-navy-8-retronavy-13', 'Thời trang · retro navy ô tròn', 'thoitrang', 'banner', 'retronavy', 'brush', 'circle', 'gold', ''),
+  T('m124-nhahang-lavender-15-purple-14', 'Trà sữa · tím', 'nhahang', 'banner', 'purple', 'baloo', 'star', 'silver', 'cute'),
+  T('m124-nhahang-navy-4-black-15', 'Nhà hàng · đen vàng ô vé', 'nhahang', 'center', 'black', 'brush', 'ticket', 'silver', ''),
+  T('m124-kt-cam-candy-16', 'Khai trương · kẹo hồng', 'khaitruong', 'side', 'candy', 'montserrat', 'ticket'),
+  T('m140-nhahang-lavender-15-purple-14-retronavy-1', 'Trà sữa · retro navy', 'nhahang', 'banner', 'retronavy', 'baloo', 'star', 'silver', 'cute'),
+  T('m140-st-den-retro70-9-retronavy-2', 'Siêu thị · retro navy', 'sieuthi', 'banner', 'retronavy', 'oswald', 'circle', 'gold'),
+  T('m140-sk-tim-black-3', 'Sự kiện · đen vàng', 'sukien', 'center', 'black', 'oswald', 'star'),
+  T('m140-sieuthi-coral-10-pink-4', 'Siêu thị · hồng ô chữ nhật', 'sieuthi', 'center', 'pink', 'montserrat', 'rect', 'gold', ''),
+  T('m140-sieuthi-lavender-7-sontham-5', 'Siêu thị · son thắm ô sao', 'sieuthi', 'side', 'sontham', 'montserrat', 'star', 'gold', ''),
+  T('m140-khaitruong-purple-7-sontham-6', 'Khai trương · son thắm ô chữ nhật', 'khaitruong', 'side', 'sontham', 'bvp', 'rect', 'silver', ''),
+  T('m140-thoitrang-navy-8-retronavy-13-black-7', 'Thời trang · đen vàng ô tròn', 'thoitrang', 'banner', 'black', 'brush', 'circle', 'gold', ''),
+  T('m140-khaitruong-coral-0-tet-8', 'Khai trương · đỏ Tết', 'khaitruong', 'banner', 'tet', 'montserrat', 'rect', 'silver', ''),
+  T('m140-sukien-purple-4-navy-9', 'Sự kiện · navy ô sao', 'sukien', 'banner', 'navy', 'baloo', 'star', 'gold', ''),
+  T('m140-khaitruong-black-8-retronavy-10', 'Khai trương · retro navy', 'khaitruong', 'center', 'retronavy', 'playfair', 'ticket', 'gold', ''),
+  T('m140-sukien-ocean-15-tileteal-11', 'Retro · gạch bông lục', 'sukien', 'banner', 'tileteal', 'bungee', 'rect', 'gold', 'retro'),
+  T('m140-khaitruong-pink-13-coral-12', 'Khai trương · san hô ô chữ nhật', 'khaitruong', 'side', 'coral', 'oswald', 'rect', 'gold', ''),
+  T('m140-sukien-ocean-15-pink-13', 'Retro · hồng', 'sukien', 'banner', 'pink', 'bungee', 'rect', 'gold', 'retro'),
+  T('m140-st-cam-sontham-14', 'Siêu thị · son thắm', 'sieuthi', 'side', 'sontham', 'baloo', 'rect'),
+  T('m140-tet-navy-11-coral-12-green-15', 'Lì xì cào · xanh lá ô tròn', 'tet', 'center', 'green', 'oswald', 'circle', 'silver', ''),
+  T('m140-sieuthi-mint-14-inkpaper-16', 'Siêu thị · giấy dó ô sao', 'sieuthi', 'center', 'inkpaper', 'playfair', 'star', 'silver', ''),
+  T('m156-nhahang-navy-4-black-15-orange-1', 'Nhà hàng · cam ô vé', 'nhahang', 'center', 'orange', 'brush', 'ticket', 'silver', ''),
+  T('m156-sukien-ocean-6-lavender-2', 'Sự kiện · oải hương ô sao', 'sukien', 'center', 'lavender', 'baloo', 'star', 'gold', ''),
+  T('m156-sieuthi-coral-10-pink-4-retro70-3', 'Siêu thị · retro 70s ô chữ nhật', 'sieuthi', 'center', 'retro70', 'montserrat', 'rect', 'gold', ''),
+  T('m156-tt-tim-orange-4', 'Thời trang · cam', 'thoitrang', 'banner', 'orange', 'montserrat', 'star'),
+  T('m156-st-den-retro70-9-green-5', 'Siêu thị · xanh lá', 'sieuthi', 'banner', 'green', 'oswald', 'circle', 'gold'),
+  T('m156-st-enso-giay-retronavy-4-coral-6', 'Thư pháp · san hô', 'tet', 'banner', 'coral', 'brush', 'rect', 'gold', 'enso'),
+  T('m156-st-den-retro70-9-retronavy-2-coral-7', 'Siêu thị · san hô', 'sieuthi', 'banner', 'coral', 'oswald', 'circle', 'gold'),
+  T('m156-tet-cam-mustard-8', 'Lì xì cào · mù tạt', 'tet', 'side', 'mustard', 'baloo', 'rect', 'gold'),
+  T('m156-khaitruong-black-8-retronavy-10-tileblue-9', 'Khai trương · gạch bông lam', 'khaitruong', 'center', 'tileblue', 'playfair', 'ticket', 'gold', ''),
+  T('m156-st-enso-son-navy-1-pink-10', 'Thư pháp · hồng', 'nhahang', 'side', 'pink', 'brush', 'circle', 'gold', 'enso'),
+  T('m156-sieuthi-lavender-7-black-11', 'Siêu thị · đen vàng ô sao', 'sieuthi', 'side', 'black', 'montserrat', 'star', 'gold', ''),
+  T('m156-st-enso-son-candy-12', 'Thư pháp · kẹo hồng', 'nhahang', 'side', 'candy', 'brush', 'circle', 'gold', 'enso'),
+  T('m156-sieuthi-mint-14-purple-13', 'Siêu thị · tím ô sao', 'sieuthi', 'center', 'purple', 'playfair', 'star', 'silver', ''),
+  T('m156-khaitruong-coral-0-sontham-14', 'Khai trương · son thắm', 'khaitruong', 'banner', 'sontham', 'montserrat', 'rect', 'silver', ''),
+  T('m156-thoitrang-coral-9-black-15', 'Thời trang · đen vàng', 'thoitrang', 'banner', 'black', 'montserrat', 'circle', 'gold', ''),
+  T('m156-nhahang-lavender-15-purple-14-retronavy-1-orange-16', 'Trà sữa · cam', 'nhahang', 'banner', 'orange', 'baloo', 'star', 'silver', 'cute'),
+  T('m172-sieuthi-lavender-7-black-11-coral-1', 'Siêu thị · san hô ô sao', 'sieuthi', 'side', 'coral', 'montserrat', 'star', 'gold', ''),
+  T('m172-nhahang-navy-4-coral-2', 'Nhà hàng · san hô ô vé', 'nhahang', 'center', 'coral', 'brush', 'ticket', 'silver', ''),
+  T('m172-thoitrang-coral-8-tileblue-7-mint-3', 'Thời trang · bạc hà ô vé', 'thoitrang', 'banner', 'mint', 'montserrat', 'ticket', 'gold', ''),
+  T('m172-nhahang-coral-4-retro70-4', 'Nhà hàng · retro 70s', 'nhahang', 'side', 'retro70', 'playfair', 'circle', 'gold', ''),
+  T('m172-nhahang-sontham-6-purple-5', 'Nhà hàng · tím ô sao', 'nhahang', 'side', 'purple', 'bungee', 'star', 'gold', ''),
+  T('m172-tet-hong-candy-6', 'Lì xì cào · kẹo hồng', 'tet', 'center', 'candy', 'playfair', 'star', 'gold'),
+  T('m172-tet-cam-coral-7', 'Lì xì cào · san hô', 'tet', 'side', 'coral', 'baloo', 'rect', 'gold'),
+  T('m172-st-enso-son-candy-12-purple-8', 'Thư pháp · tím', 'nhahang', 'side', 'purple', 'brush', 'circle', 'gold', 'enso'),
+  T('m172-tet-black-12-mustard-9', 'Lì xì cào · mù tạt ô tròn', 'tet', 'banner', 'mustard', 'oswald', 'circle', 'gold', ''),
+  T('m172-st-den-retro70-9-retronavy-2-candy-10', 'Siêu thị · kẹo hồng', 'sieuthi', 'banner', 'candy', 'oswald', 'circle', 'gold'),
+  T('m172-st-cam-gold-11', 'Siêu thị · vàng kim', 'sieuthi', 'side', 'gold', 'baloo', 'rect'),
+  T('m172-thoitrang-mustard-14-tileblue-12', 'Thời trang · gạch bông lam ô tròn', 'thoitrang', 'side', 'tileblue', 'bvp', 'circle', 'silver', ''),
+  T('m172-sukien-ocean-6-lavender-2-tileteal-13', 'Sự kiện · gạch bông lục ô sao', 'sukien', 'center', 'tileteal', 'baloo', 'star', 'gold', ''),
+  T('m172-nhahang-navy-4-black-15-mustard-14', 'Nhà hàng · mù tạt ô vé', 'nhahang', 'center', 'mustard', 'brush', 'ticket', 'silver', ''),
+  T('m172-tet-cam-tet-15', 'Lì xì cào · đỏ Tết', 'tet', 'side', 'tet', 'baloo', 'rect', 'gold'),
+  T('m172-sieuthi-coral-10-pink-4-orange-16', 'Siêu thị · cam ô chữ nhật', 'sieuthi', 'center', 'orange', 'montserrat', 'rect', 'gold', ''),
 ];
 
 // ---------- dữ liệu ----------
@@ -366,6 +530,48 @@ function Motif({ theme, P, x, y, r, k }: { theme: SCTheme; P: SCPalette; x: numb
   );
   return <g>{flower(x, y, r * 0.62, 1)}{flower(x - r * 0.62, y + r * 0.62, r * 0.42, 2)}{flower(x + r * 0.5, y - r * 0.72, r * 0.36, 3)}</g>;
 }
+const heartD = (x: number, y: number, r: number) => `M${f1(x)} ${f1(y + r * 0.9)}C${f1(x - r * 1.3)} ${f1(y + r * 0.1)} ${f1(x - r * 0.9)} ${f1(y - r * 0.95)} ${f1(x)} ${f1(y - r * 0.35)}C${f1(x + r * 0.9)} ${f1(y - r * 0.95)} ${f1(x + r * 1.3)} ${f1(y + r * 0.1)} ${f1(x)} ${f1(y + r * 0.9)}Z`;
+/** trang trí theo phong cách: dải sát mép trên (trong lề 4mm) + hình ở khe trống — không đè chữ */
+function StyleArt({ st, P, L }: { st: Exclude<SCStyle, ''>; P: SCPalette; L: ReturnType<typeof frontLayout> }) {
+  const { W } = L; const sl = artSlots(L).filter((p) => p.r > 1.5 * U);
+  const bl = SC_BLEED_MM * U;
+  const band: ReactNode[] = [];
+  if (st === 'tile') {
+    const t = 2.4 * U; const n = Math.ceil((W + 2 * bl) / t);
+    for (let i = 0; i < n; i++) {
+      const x = -bl + i * t, y = 0.2 * U;
+      band.push(<path key={i} fillRule="evenodd" fill={P.onBg} d={`M${f1(x)} ${f1(y)}h${f1(t)}v${f1(t)}h${f1(-t)}Z M${f1(x + t / 2)} ${f1(y + t * 0.18)}L${f1(x + t * 0.82)} ${f1(y + t / 2)}L${f1(x + t / 2)} ${f1(y + t * 0.82)}L${f1(x + t * 0.18)} ${f1(y + t / 2)}Z`} />);
+      band.push(<circle key={`d${i}`} cx={f1(x + t / 2)} cy={f1(y + t / 2)} r={f1(t * 0.12)} fill={P.accent} />);
+    }
+  } else if (st === 'retro') {
+    const cs = [P.accent, '#F2B33D', '#2E8C83'];
+    cs.forEach((c, i) => band.push(<rect key={i} x={-bl} y={f1(-bl + i * 1.1 * U)} width={f1(W + 2 * bl)} height={f1(0.8 * U + (i ? 0 : bl))} fill={c} />));
+  } else if (st === 'cute') {
+    const r = 1.1 * U; const n = Math.ceil((W + 2 * bl) / (2 * r));
+    let d = `M${f1(-bl)} ${f1(-bl)}V${f1(1.4 * U)}`;
+    for (let i = 0; i < n; i++) d += `a${f1(r)} ${f1(r)} 0 0 0 ${f1(2 * r)} 0`;
+    d += `V${f1(-bl)}Z`;
+    band.push(<path key="sc" d={d} fill={P.accent} />);
+  }
+  const motif = (p: { x: number; y: number; r: number }, k: number) => {
+    const { x, y, r } = p;
+    if (st === 'enso') {
+      const R = r * 0.85; const a0 = -1.2, a1 = a0 + 1.74 * Math.PI; const P0 = [x + Math.cos(a0) * R, y + Math.sin(a0) * R], P1 = [x + Math.cos(a1) * R, y + Math.sin(a1) * R];
+      return <g key={k}><path d={`M${f1(P0[0])} ${f1(P0[1])}A${f1(R)} ${f1(R)} 0 1 1 ${f1(P1[0])} ${f1(P1[1])}`} fill="none" stroke={P.onBg} strokeWidth={f1(r * 0.16)} strokeLinecap="round" />
+        <rect x={f1(x + R * 0.45)} y={f1(y + R * 0.45)} width={f1(r * 0.42)} height={f1(r * 0.42)} fill={P.accent === '#F2C14E' ? P.accent : '#A8262B'} /></g>;
+    }
+    if (st === 'tile') {
+      const t = r * 1.4;
+      return <g key={k}><path fillRule="evenodd" fill={P.onBg} d={`M${f1(x - t / 2)} ${f1(y - t / 2)}h${f1(t)}v${f1(t)}h${f1(-t)}Z M${f1(x)} ${f1(y - t * 0.34)}L${f1(x + t * 0.34)} ${f1(y)}L${f1(x)} ${f1(y + t * 0.34)}L${f1(x - t * 0.34)} ${f1(y)}Z`} /><circle cx={f1(x)} cy={f1(y)} r={f1(t * 0.13)} fill={P.accent} /></g>;
+    }
+    if (st === 'retro') {
+      const cs = [P.accent, '#F2B33D', '#2E8C83']; const w = r * 0.22;
+      return <g key={k} fill="none" strokeWidth={f1(w)}>{cs.map((c, i) => { const rr = r * 0.95 - i * w * 1.05; return <path key={i} d={`M${f1(x - rr)} ${f1(y + r * 0.45)}A${f1(rr)} ${f1(rr)} 0 0 1 ${f1(x + rr)} ${f1(y + r * 0.45)}`} stroke={c} />; })}</g>;
+    }
+    return <g key={k}><path d={heartD(x, y, r * 0.7)} fill={P.accent} /><path d={heartD(x + r * 0.75, y - r * 0.7, r * 0.3)} fill={P.onBg} opacity={0.7} /></g>;
+  };
+  return <g data-style={st}>{band}{sl.map(motif)}</g>;
+}
 function Art({ theme, P, L }: { theme: SCTheme; P: SCPalette; L: ReturnType<typeof frontLayout> }) {
   const { W, H } = L; const sl = artSlots(L);
   // giấy kim tuyến nhỏ sát mép thẻ (khai trương / sự kiện)
@@ -439,7 +645,7 @@ export function ScratchSvg({ spec, data, side, card, mode = 'reveal', bleed = fa
             <pattern id={`${uid}-sec`} width={1.6 * U} height={1.6 * U} patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1={0} y1={0} x2={0} y2={1.6 * U} stroke={P.prize} strokeOpacity={0.08} strokeWidth={0.5 * U} /></pattern>
           </defs>
           <rect x={-b} y={-b} width={W + 2 * b} height={H + 2 * b} fill={`url(#${uid}-bg)`} />
-          <Art theme={spec.theme} P={P} L={L} />
+          {spec.style ? <StyleArt st={spec.style} P={P} L={L} /> : <Art theme={spec.theme} P={P} L={L} />}
           {items}
           {/* nền ô giải (in sẵn, nằm DƯỚI lớp cào): giấy sáng + hoa văn chống soi */}
           <path d={zp} fill={P.paper} stroke={P.accent} strokeWidth={0.5 * U} data-zone="1" />

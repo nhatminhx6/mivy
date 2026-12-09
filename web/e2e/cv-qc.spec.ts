@@ -29,10 +29,10 @@ test('Tạo CV: 10 bố cục sạch, đổi màu, nội dung dài, ảnh, tải
   await page.evaluate(() => localStorage.removeItem('mivy-cv-v1'));
   await page.reload();
   const tpls = page.getByTestId('cv-tpl');
-  await expect(tpls).toHaveCount(10, { timeout: 60_000 });
+  await expect(tpls).toHaveCount(14, { timeout: 60_000 });
   await page.evaluate(() => document.fonts.ready);
 
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 14; i++) {
     await tpls.nth(i).click(); await page.waitForTimeout(150);
     expect(await clipped(page), `mẫu ${i + 1}: chữ lòi khỏi tờ`).toEqual([]);
     await expect(page.getByTestId('cv-overflow')).toHaveCount(0);
@@ -64,7 +64,7 @@ test('Tạo CV: 10 bố cục sạch, đổi màu, nội dung dài, ảnh, tải
   expect(seen.size, 'mỗi bảng màu phải đổi nền cột').toBe(9);
   await page.getByTestId('cv-color').fill('#c2410c');
   expect(await bgOf()).toBe('rgb(126, 42, 8)');
-  for (let i = 0; i < 10; i++) { await tpls.nth(i).click(); await page.waitForTimeout(120); await page.getByTestId('cv-preview').screenshot({ path: path.join(OUT, `cv-custom-${i + 1}.png`) }); }
+  for (let i = 0; i < 14; i++) { await tpls.nth(i).click(); await page.waitForTimeout(120); await page.getByTestId('cv-preview').screenshot({ path: path.join(OUT, `cv-custom-${i + 1}.png`) }); }
   await page.getByTestId('cv-preview').screenshot({ path: path.join(OUT, 'cv-long.png') });
 
   // ảnh đại diện

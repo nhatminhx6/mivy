@@ -14,7 +14,7 @@ export interface CvData {
   name: string; title: string; phone: string; email: string; address: string; link: string; summary: string; photo?: string;
   jobs: CvJob[]; edus: CvEdu[]; skills: string; langs: string; hobbies: string;
 }
-export type CvLayout = 'sidebar' | 'classic' | 'banner' | 'timeline' | 'split' | 'gutter' | 'cards' | 'centered' | 'bold' | 'ats';
+export type CvLayout = 'sidebar' | 'classic' | 'banner' | 'timeline' | 'split' | 'gutter' | 'cards' | 'centered' | 'bold' | 'ats' | 'rightbar' | 'frame' | 'diagonal' | 'rail';
 export interface CvSpec { layout: CvLayout; palette: string; font: string; color?: string } // palette 'custom' → dùng color
 
 export const CV_LAYOUTS: { id: CvLayout; name: string }[] = [
@@ -28,6 +28,10 @@ export const CV_LAYOUTS: { id: CvLayout; name: string }[] = [
   { id: 'centered', name: 'Ảnh ở giữa' },
   { id: 'bold', name: 'Tên cỡ lớn' },
   { id: 'ats', name: 'Gọn, chuẩn ATS' },
+  { id: 'rightbar', name: 'Cột nhạt bên phải' },
+  { id: 'frame', name: 'Khung viền thanh lịch' },
+  { id: 'diagonal', name: 'Đầu trang dải chéo' },
+  { id: 'rail', name: 'Tối giản viền dọc' },
 ];
 export const CV_PALETTES: { id: string; name: string; accent: string; dark: string; soft: string }[] = [
   { id: 'navy', name: 'Navy', accent: '#1f3a68', dark: '#16243f', soft: '#e8edf5' },
@@ -380,6 +384,104 @@ function Layout({ c, layout }: { c: Ctx; layout: CvLayout }) {
               </div>
             )}
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (layout === 'rightbar') return ( // nội dung chính bên trái, cột nền nhạt bên phải có ảnh vuông
+    <div style={{ display: 'flex', minHeight: CV_H }}>
+      <div style={{ flex: 1, minWidth: 0, padding: `${px(48)} ${px(36)} ${px(40)} ${px(46)}` }}>
+        <Block gap={24}><Name c={c} color={p.dark} size={36} /><Role c={c} color={p.accent} /></Block>
+        {d.summary.trim() && <Block><Title c={c}>Giới thiệu</Title><Summary c={c} /></Block>}
+        {hasJob && <Block><Title c={c}>Kinh nghiệm làm việc</Title><Jobs c={c} /></Block>}
+        {hasEdu && <Block><Title c={c}>Học vấn</Title><Edus c={c} /></Block>}
+      </div>
+      <div style={{ width: 250, flexShrink: 0, background: p.soft, padding: `${px(48)} ${px(24)}`, borderLeft: `4px solid ${p.accent}` }}>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: px(24) }}><Photo c={c} size={128} square bg="#fff" /></div>
+        <Block><Title c={c} color={p.dark}>Liên hệ</Title><Contacts c={c} color="#2c3138" iconColor={p.accent} /></Block>
+        {skills.length > 0 && <Block><Title c={c} color={p.dark}>Kỹ năng</Title><Chips c={c} items={skills} bg="#fff" color={p.dark} /></Block>}
+        {langs.length > 0 && <Block><Title c={c} color={p.dark}>Ngoại ngữ</Title><Bullets items={langs} color="#2c3138" /></Block>}
+        {hobbies.length > 0 && <Block><Title c={c} color={p.dark}>Sở thích</Title><Bullets items={hobbies} color="#2c3138" /></Block>}
+      </div>
+    </div>
+  );
+
+  if (layout === 'frame') return ( // khung viền đôi, tên giữa + hoa văn kẻ, thân 2 cột
+    <div style={{ padding: px(22), minHeight: CV_H, boxSizing: 'border-box' }}>
+      <div style={{ border: `2px solid ${p.accent}`, padding: px(5), minHeight: `calc(${CV_H}px - ${px(44)})`, boxSizing: 'border-box' }}>
+        <div style={{ border: `1px solid ${p.accent}66`, padding: `${px(36)} ${px(38)}`, minHeight: `calc(${CV_H}px - ${px(58)})`, boxSizing: 'border-box' }}>
+          <div style={{ textAlign: 'center' }}>
+            <Name c={c} color={p.dark} size={34} /><Role c={c} color={p.accent} />
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: px(10), margin: `${px(12)} 0` }}>
+              <div style={{ width: px(70), height: 1, background: p.accent }} /><div style={{ width: px(7), height: px(7), background: p.accent, transform: 'rotate(45deg)' }} /><div style={{ width: px(70), height: 1, background: p.accent }} />
+            </div>
+            <div style={{ display: 'flex', justifyContent: 'center', marginBottom: px(22) }}><ContactsInline c={c} color="#4a515c" /></div>
+          </div>
+          {d.summary.trim() && <Block><Title c={c}>Giới thiệu</Title><Summary c={c} /></Block>}
+          <div style={{ display: 'flex', gap: px(30) }}>
+            <div style={{ flex: 1, minWidth: 0 }}>
+              {hasJob && <Block><Title c={c}>Kinh nghiệm làm việc</Title><Jobs c={c} /></Block>}
+            </div>
+            <div style={{ width: 200, flexShrink: 0 }}>
+              {hasEdu && <Block><Title c={c}>Học vấn</Title><Edus c={c} /></Block>}
+              {skills.length > 0 && <Block><Title c={c}>Kỹ năng</Title><Bullets items={skills} color="#2c3138" /></Block>}
+              {langs.length > 0 && <Block><Title c={c}>Ngoại ngữ</Title><Bullets items={langs} color="#2c3138" /></Block>}
+              {hobbies.length > 0 && <Block><Title c={c}>Sở thích</Title><Bullets items={hobbies} color="#2c3138" /></Block>}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  if (layout === 'diagonal') return ( // đầu trang dải màu cắt chéo, ảnh tròn bên phải đè mép dải
+    <div>
+      <div style={{ position: 'relative', height: px(200) }}>
+        <div style={{ position: 'absolute', inset: 0, background: p.dark, clipPath: 'polygon(0 0, 100% 0, 100% 62%, 0 100%)' }} />
+        <div style={{ position: 'absolute', inset: 0, background: p.accent, opacity: 0.55, clipPath: 'polygon(0 100%, 100% 62%, 100% 70%, 0 100%)' }} />
+        <div style={{ position: 'absolute', left: px(48), top: px(42), right: px(220) }}><Name c={c} color="#fff" /><Role c={c} color="rgba(255,255,255,0.82)" /></div>
+        <div style={{ position: 'absolute', right: px(56), top: px(56) }}><Photo c={c} size={132} ring="#fff" /></div>
+      </div>
+      <div style={{ padding: `${px(18)} ${px(48)} 0` }}><ContactsInline c={c} color="#4a515c" /></div>
+      <div style={{ display: 'flex', gap: px(34), padding: `${px(26)} ${px(48)}` }}>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          {d.summary.trim() && <Block><Title c={c}>Giới thiệu</Title><Summary c={c} /></Block>}
+          {hasJob && <Block><Title c={c}>Kinh nghiệm làm việc</Title><Jobs c={c} /></Block>}
+        </div>
+        <div style={{ width: 205, flexShrink: 0 }}>
+          {hasEdu && <Block><Title c={c}>Học vấn</Title><Edus c={c} /></Block>}
+          {skills.length > 0 && <Block><Title c={c}>Kỹ năng</Title><Chips c={c} items={skills} bg={p.soft} color={p.dark} /></Block>}
+          {langs.length > 0 && <Block><Title c={c}>Ngoại ngữ</Title><Bullets items={langs} color="#2c3138" /></Block>}
+          {hobbies.length > 0 && <Block><Title c={c}>Sở thích</Title><Bullets items={hobbies} color="#2c3138" /></Block>}
+        </div>
+      </div>
+    </div>
+  );
+
+  if (layout === 'rail') { // viền dọc màu nhấn bên trái, mỗi mục có chấm tròn trên viền
+    const Sec = ({ t, children }: { t: string; children: ReactNode }) => (
+      <div style={{ position: 'relative', paddingLeft: px(30), marginBottom: px(20) }}>
+        <div style={{ position: 'absolute', left: px(-7), top: px(3), width: px(12), height: px(12), borderRadius: '50%', background: '#fff', border: `3px solid ${p.accent}` }} />
+        <Title c={c} line={false}>{t}</Title>{children}
+      </div>
+    );
+    return (
+      <div style={{ padding: `${px(50)} ${px(56)}` }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: px(22), marginBottom: px(28) }}>
+          <Photo c={c} size={96} />
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontFamily: c.f.head, fontWeight: c.f.headW, fontSize: px(30), letterSpacing: '0.08em', textTransform: 'uppercase', color: p.dark, lineHeight: 1.1 }}>{d.name}</div>
+            <Role c={c} color={p.accent} />
+            <div style={{ marginTop: px(10) }}><ContactsInline c={c} color="#4a515c" /></div>
+          </div>
+        </div>
+        <div style={{ borderLeft: `2px solid ${p.accent}55`, marginLeft: px(4) }}>
+          {d.summary.trim() && <Sec t="Giới thiệu"><Summary c={c} /></Sec>}
+          {hasJob && <Sec t="Kinh nghiệm làm việc"><Jobs c={c} /></Sec>}
+          {hasEdu && <Sec t="Học vấn"><Edus c={c} /></Sec>}
+          {skills.length > 0 && <Sec t="Kỹ năng"><Chips c={c} items={skills} bg={p.soft} color={p.dark} /></Sec>}
+          {(langs.length > 0 || hobbies.length > 0) && <Sec t="Ngoại ngữ · Sở thích"><Bullets items={[...langs, ...hobbies]} color="#2c3138" /></Sec>}
         </div>
       </div>
     );

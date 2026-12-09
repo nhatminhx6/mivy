@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { Box, Download, FileDown, ImagePlus, Loader2, TriangleAlert, X } from 'lucide-react';
 import {
-  HM_FIELDS, HM_FONTS, HM_FONT_CSS, HM_INKS, HM_KINDS, HM_LAYOUTS, HM_POS, HM_SHELLS, HM_TEMPLATES, HmArtSvg, HmMockSvg, HmSummarySvg,
+  HM_FIELDS, HM_FONTS, HM_FONT_CSS, HM_INKS, HM_KINDS, HM_LAYOUTS, HM_STYLES, HM_POS, HM_SHELLS, HM_TEMPLATES, HmArtSvg, HmMockSvg, HmSummarySvg,
   defaultHmData, hmInk, hmInkColors, hmPositions, hmShell, hmWarnings, useHmFonts, type HmData, type HmPos, type HmSpec,
 } from '@/lib/helmet-engine';
 import { logoToMask } from '@/lib/tape-engine';
@@ -63,7 +63,8 @@ export default function HelmetPage() {
   const [logo, setLogo] = useState('');
   const [logoMask, setLogoMask] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [qty, setQty] = useState(100);
   const [dlPos, setDlPos] = useState<HmPos | ''>('');
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -164,12 +165,18 @@ export default function HelmetPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${HM_TEMPLATES.length})`}>
+              <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="hm-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...HM_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {HM_TEMPLATES.map((t) => {
+                {HM_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.shell === t.spec.shell && spec.ink === t.spec.ink;
                   const tdata = dirty ? switchLayoutData(data, spec.layout, t.spec.layout) : defaultHmData(t.spec.layout);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="hm-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="hm-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#EEEBE5] aspect-[34/26] overflow-hidden">
                         <HmMockSvg spec={t.spec} data={tdata} logo={lg} logoMask={lm} idp={`t${t.id}`} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -302,9 +309,7 @@ export default function HelmetPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, logoMask.length])} refitKey={`${spec.kind}|${spec.visor}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, logoMask.length])} refitKey={`${spec.kind}|${spec.visor}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             {tab === 'flat' && (
               <div className="grid grid-cols-2 gap-2" data-testid="hm-flat">
                 <div className="rounded-lg bg-[#EEEBE5]"><HmMockSvg spec={spec} data={data} logo={lg} logoMask={lm} idp="flat1" view="side" style={{ width: '100%', display: 'block' }} /><div className="text-[11px] text-slate-500 text-center pb-1">Nhìn hông</div></div>

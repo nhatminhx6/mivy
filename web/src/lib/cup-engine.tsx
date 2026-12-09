@@ -45,10 +45,12 @@ export const CUP_FONTS: CupFont[] = [
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400 },
   { id: 'dancing', name: 'Dancing', family: 'Dancing Script', weight: 700 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const cupFont = (id: string) => CUP_FONTS.find((f) => f.id === id) || CUP_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const CUP_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Lobster&family=Dancing+Script:wght@700&display=swap');`;
+export const CUP_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Lobster&family=Dancing+Script:wght@700&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useCupFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -83,7 +85,19 @@ export const CUP_PALETTES: CupPalette[] = [
   { id: 'pastel', name: 'Hồng bánh', bg: '#FFF4F1', ink: '#5A2E2A', accent: '#EFA9A0', accent2: '#C96F5F', onAccent: '#5A2E2A', pet1: '#5A2E2A', pet2: '#D4776A' },
   { id: 'cream', name: 'Kem bơ', bg: '#FBF3E4', ink: '#4B3423', accent: '#B8834F', accent2: '#E7D1AF', onAccent: '#FFFFFF', pet1: '#4B3423', pet2: '#B8834F' },
   { id: 'mono', name: 'Đen trắng', bg: '#FFFFFF', ink: '#141414', accent: '#141414', accent2: '#D9D9D9', onAccent: '#FFFFFF', pet1: '#141414', pet2: '#141414' },
+  { id: 'inkpaper', name: 'Mực tàu giấy dó', bg: '#F3EBDA', ink: '#1E1A17', accent: '#A8262B', accent2: '#1E1A17', onAccent: '#FFFFFF', pet1: '#1E1A17', pet2: '#A8262B' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F7EFDF', ink: '#16324F', accent: '#1F4E79', accent2: '#D9A441', onAccent: '#FFFFFF', pet1: '#16324F', pet2: '#1F4E79' },
+  { id: 'tilered', name: 'Gạch bông đỏ', bg: '#F7EEDC', ink: '#3A1712', accent: '#A8322B', accent2: '#1F6F6A', onAccent: '#FFFFFF', pet1: '#3A1712', pet2: '#A8322B' },
+  { id: 'retro', name: 'Retro 70s cam', bg: '#FFF1D6', ink: '#3A1F14', accent: '#E8603C', accent2: '#2E8C83', onAccent: '#FFFFFF', pet1: '#3A1F14', pet2: '#E8603C' },
+  { id: 'retroteal', name: 'Retro 70s ngọc', bg: '#F6EAD0', ink: '#1E3532', accent: '#2E7D75', accent2: '#C8452F', onAccent: '#FFFFFF', pet1: '#1E3532', pet2: '#2E7D75' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FFE6EE', ink: '#4A2338', accent: '#FF6F91', accent2: '#FFC94D', onAccent: '#FFFFFF', pet1: '#4A2338', pet2: '#FF6F91' },
+  { id: 'cutemint', name: 'Kẹo bạc hà', bg: '#E0F5EC', ink: '#173D33', accent: '#2BAE88', accent2: '#FFB547', onAccent: '#FFFFFF', pet1: '#173D33', pet2: '#2BAE88' },
   { id: 'navy', name: 'Navy vàng', bg: '#1E2A4A', ink: '#FFFFFF', accent: '#E0B04A', accent2: '#34446E', onAccent: '#1E2A4A', pet1: '#1E2A4A', pet2: '#C9962E' },
+  { id: 'coral', name: 'San hô', bg: '#F27A5E', ink: '#FFF6EF', accent: '#2B2A4A', accent2: '#FFD6C9', onAccent: '#FFF6EF', pet1: '#E2553A', pet2: '#2B2A4A' },
+  { id: 'lavender', name: 'Tím oải hương', bg: '#E3DAF3', ink: '#3A2D5C', accent: '#7B5BC4', accent2: '#E2557A', onAccent: '#FFFFFF', pet1: '#7B5BC4', pet2: '#E2557A' },
+  { id: 'mustard', name: 'Vàng mù tạt', bg: '#E9B949', ink: '#2B2116', accent: '#B5121B', accent2: '#FFF1C9', onAccent: '#FFF6E0', pet1: '#B5121B', pet2: '#2B2116' },
+  { id: 'sky', name: 'Xanh trời', bg: '#D8ECF7', ink: '#163A5C', accent: '#F07B3F', accent2: '#7FB8DA', onAccent: '#FFFFFF', pet1: '#1D5D8C', pet2: '#F07B3F' },
+  { id: 'choco', name: 'Socola', bg: '#4A2C21', ink: '#F6E7D2', accent: '#E3A857', accent2: '#7A4A35', onAccent: '#2A1810', pet1: '#4A2C21', pet2: '#E3A857' },
 ];
 export const cupPalette = (id: string) => CUP_PALETTES.find((p) => p.id === id) || CUP_PALETTES[0];
 
@@ -96,8 +110,19 @@ export const CUP_LAYOUTS = [
   { id: 'stripe', name: 'Sọc kẹo' },
   { id: 'wave', name: 'Sóng trà sữa' },
   { id: 'minimal', name: 'Tối giản' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
 ] as const;
 export type CupLayout = (typeof CUP_LAYOUTS)[number]['id'];
+export const CUP_STYLES: { id: string; name: string; layouts: CupLayout[] }[] = [
+  { id: 'classic', name: 'Quán hiện đại', layouts: ['badge', 'band', 'pattern', 'stripe', 'wave', 'minimal'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro 70s', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
+];
 export type CupIndustry = 'cafe' | 'tea' | 'juice' | 'bakery' | 'minimal';
 
 export interface CupSpec {
@@ -142,6 +167,142 @@ export const CUP_TEMPLATES: CupTemplate[] = [
   { id: 'minimal-espresso', name: 'Tối giản · nâu đậm', spec: { layout: 'minimal', palette: 'espresso', font: 'montserrat', motif: 'dot', industry: 'minimal' } },
   { id: 'wave-navy', name: 'Sóng navy', spec: { layout: 'wave', palette: 'navy', font: 'oswald', motif: 'dot', industry: 'minimal' } },
   { id: 'band-milktea', name: 'Dải trà sữa', spec: { layout: 'band', palette: 'milktea', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'brush-tea', name: 'Trà · thư pháp mực tàu', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush', motif: 'leaf', industry: 'tea' } },
+  { id: 'brush-cafe', name: 'Cà phê · thư pháp kraft', spec: { layout: 'brush', palette: 'kraft', font: 'brush', motif: 'bean', industry: 'cafe' } },
+  { id: 'tile-cafe', name: 'Cà phê · gạch bông lam', spec: { layout: 'tile', palette: 'tile', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'tile-tea', name: 'Trà · gạch bông đỏ', spec: { layout: 'tile', palette: 'tilered', font: 'playfair', motif: 'leaf', industry: 'tea' } },
+  { id: 'retro-juice', name: 'Nước ép · retro 70s', spec: { layout: 'retro', palette: 'retro', font: 'bungee', motif: 'citrus', industry: 'juice' } },
+  { id: 'retro-cafe', name: 'Cà phê · retro ngọc', spec: { layout: 'retro', palette: 'retroteal', font: 'bungee', motif: 'bean', industry: 'cafe' } },
+  { id: 'cute-tea', name: 'Trà sữa · mèo hồng', spec: { layout: 'cute', palette: 'candy', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'cute-juice', name: 'Nước ép · mèo bạc hà', spec: { layout: 'cute', palette: 'cutemint', font: 'baloo', motif: 'citrus', industry: 'juice' } },
+  { id: 'm60-1', name: 'Nước ép · huy hiệu san hô', spec: { layout: 'badge', palette: 'coral', font: 'montserrat', motif: 'citrus', industry: 'juice' } },
+  { id: 'm60-2', name: 'Trà sữa khoai môn · sóng', spec: { layout: 'wave', palette: 'lavender', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm60-3', name: 'Tiệm bánh · sọc vàng', spec: { layout: 'stripe', palette: 'mustard', font: 'bungee', motif: 'wheat', industry: 'bakery' } },
+  { id: 'm60-4', name: 'Tối giản · xanh trời', spec: { layout: 'band', palette: 'sky', font: 'montserrat', motif: 'dot', industry: 'minimal' } },
+  { id: 'm60-5', name: 'Cà phê · huy hiệu socola', spec: { layout: 'badge', palette: 'choco', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm60-6', name: 'Cà phê · hạt socola', spec: { layout: 'pattern', palette: 'choco', font: 'oswald', motif: 'bean', industry: 'cafe' } },
+  { id: 'm60-7', name: 'Trà · tối giản tím', spec: { layout: 'minimal', palette: 'lavender', font: 'dancing', motif: 'pearl', industry: 'tea' } },
+  { id: 'm60-8', name: 'Nước ép · lát cam san hô', spec: { layout: 'pattern', palette: 'coral', font: 'baloo', motif: 'citrus', industry: 'juice' } },
+  { id: 'm60-9', name: 'Cà phê · retro vàng', spec: { layout: 'retro', palette: 'mustard', font: 'bungee', motif: 'bean', industry: 'cafe' } },
+  { id: 'm60-10', name: 'Trà sữa · dễ thương xanh', spec: { layout: 'cute', palette: 'sky', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm60-11', name: 'Nước ép · gạch bông', spec: { layout: 'tile', palette: 'tile', font: 'oswald', motif: 'citrus', industry: 'juice' } },
+  { id: 'm60-12', name: 'Cà phê · thư pháp', spec: { layout: 'brush', palette: 'inkpaper', font: 'brush', motif: 'bean', industry: 'cafe' } },
+  { id: 'm60-13', name: 'Nước ép · sóng san hô', spec: { layout: 'wave', palette: 'coral', font: 'baloo', motif: 'citrus', industry: 'juice' } },
+  { id: 'm60-14', name: 'Tiệm bánh · dải socola', spec: { layout: 'band', palette: 'choco', font: 'lobster', motif: 'wheat', industry: 'bakery' } },
+  { id: 'm60-15', name: 'Sọc · xanh trời', spec: { layout: 'stripe', palette: 'sky', font: 'dancing', motif: 'dot', industry: 'minimal' } },
+  { id: 'm60-16', name: 'Tiệm bánh · huy hiệu tím', spec: { layout: 'badge', palette: 'lavender', font: 'playfair', motif: 'wheat', industry: 'bakery' } },
+  { id: 'm76-tea-cute-lav', name: 'Trà sữa · mèo tím', spec: { layout: 'cute', palette: 'lavender', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm76-tea-retro-coral', name: 'Trà sữa · retro san hô', spec: { layout: 'retro', palette: 'coral', font: 'bungee', motif: 'pearl', industry: 'tea' } },
+  { id: 'm76-tea-brush-matcha', name: 'Trà xanh · thư pháp', spec: { layout: 'brush', palette: 'matcha', font: 'brush', motif: 'leaf', industry: 'tea' } },
+  { id: 'm76-tea-tile-milk', name: 'Trà sữa · gạch bông', spec: { layout: 'tile', palette: 'milktea', font: 'playfair', motif: 'pearl', industry: 'tea' } },
+  { id: 'm76-cafe-retro-choco', name: 'Cà phê · retro socola', spec: { layout: 'retro', palette: 'choco', font: 'bungee', motif: 'bean', industry: 'cafe' } },
+  { id: 'm76-cafe-tile-espresso', name: 'Cà phê muối · gạch bông', spec: { layout: 'tile', palette: 'espresso', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm76-cafe-wave-kraft', name: 'Cà phê · sóng kraft', spec: { layout: 'wave', palette: 'kraft', font: 'oswald', motif: 'bean', industry: 'cafe' } },
+  { id: 'm76-cafe-cute-cream', name: 'Cà phê · dễ thương kem', spec: { layout: 'cute', palette: 'cream', font: 'baloo', motif: 'bean', industry: 'cafe' } },
+  { id: 'm76-juice-cute-coral', name: 'Nước ép · dễ thương', spec: { layout: 'cute', palette: 'coral', font: 'baloo', motif: 'citrus', industry: 'juice' } },
+  { id: 'm76-juice-minimal-mustard', name: 'Nước chanh · tối giản vàng', spec: { layout: 'minimal', palette: 'mustard', font: 'montserrat', motif: 'citrus', industry: 'juice' } },
+  { id: 'm76-juice-retro-orange', name: 'Nước cam · retro', spec: { layout: 'retro', palette: 'orange', font: 'bungee', motif: 'citrus', industry: 'juice' } },
+  { id: 'm76-juice-badge-sky', name: 'Sinh tố · huy hiệu xanh', spec: { layout: 'badge', palette: 'sky', font: 'baloo', motif: 'citrus', industry: 'juice' } },
+  { id: 'm76-bakery-tile-coral', name: 'Tiệm bánh · gạch hồng', spec: { layout: 'tile', palette: 'tilered', font: 'dancing', motif: 'wheat', industry: 'bakery' } },
+  { id: 'm76-bakery-badge-mustard', name: 'Tiệm bánh · huy hiệu vàng', spec: { layout: 'badge', palette: 'mustard', font: 'lobster', motif: 'wheat', industry: 'bakery' } },
+  { id: 'm76-mini-band-mono', name: 'Quán nhỏ · dải đen trắng', spec: { layout: 'band', palette: 'mono', font: 'bvp', motif: 'dot', industry: 'minimal' } },
+  { id: 'm76-mini-brush-mono', name: 'Quán nhỏ · thư pháp đen', spec: { layout: 'brush', palette: 'mono', font: 'brush', motif: 'dot', industry: 'minimal' } },
+  { id: 'm108-brush-pastel-1', name: 'Quán nhỏ · Hồng bánh', spec: { layout: 'brush', palette: 'pastel', font: 'brush', motif: 'dot', industry: 'minimal' } },
+  { id: 'm108-badge-lavender-2', name: 'Trà · Tím oải hương', spec: { layout: 'badge', palette: 'lavender', font: 'baloo', motif: 'leaf', industry: 'tea' } },
+  { id: 'm108-retro-tile-3', name: 'Nước ép retro · Đông Dương', spec: { layout: 'retro', palette: 'tile', font: 'bungee', motif: 'citrus', industry: 'juice' } },
+  { id: 'm108-band-navy-4', name: 'Quán nhỏ · Navy vàng', spec: { layout: 'band', palette: 'navy', font: 'bvp', motif: 'dot', industry: 'minimal' } },
+  { id: 'm108-minimal-inkpaper-5', name: 'Cà phê · Mực tàu giấy dó', spec: { layout: 'minimal', palette: 'inkpaper', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm108-cute-berry-6', name: 'Trà sữa · Dâu', spec: { layout: 'cute', palette: 'berry', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm108-wave-cream-7', name: 'Nước ép · Kem bơ', spec: { layout: 'wave', palette: 'cream', font: 'baloo', motif: 'citrus', industry: 'juice' } },
+  { id: 'm108-stripe-berry-8', name: 'Sọc · Dâu', spec: { layout: 'stripe', palette: 'berry', font: 'dancing', motif: 'dot', industry: 'minimal' } },
+  { id: 'm108-tile-retroteal-9', name: 'Nước ép · Retro 70s ngọc', spec: { layout: 'tile', palette: 'retroteal', font: 'oswald', motif: 'citrus', industry: 'juice' } },
+  { id: 'm108-pattern-tile-10', name: 'Hoạ tiết chấm · Đông Dương', spec: { layout: 'pattern', palette: 'tile', font: 'bvp', motif: 'dot', industry: 'minimal' } },
+  { id: 'm108-brush-milktea-11', name: 'Trà · Trà sữa', spec: { layout: 'brush', palette: 'milktea', font: 'brush', motif: 'leaf', industry: 'tea' } },
+  { id: 'm108-badge-mustard-12', name: 'Nước ép · Vàng mù tạt', spec: { layout: 'badge', palette: 'mustard', font: 'montserrat', motif: 'citrus', industry: 'juice' } },
+  { id: 'm108-retro-kraft-13', name: 'Nước cam · Kraft', spec: { layout: 'retro', palette: 'kraft', font: 'bungee', motif: 'citrus', industry: 'juice' } },
+  { id: 'm108-band-sky-14', name: 'Nước ép · Xanh trời', spec: { layout: 'band', palette: 'sky', font: 'montserrat', motif: 'citrus', industry: 'juice' } },
+  { id: 'm108-minimal-candy-15', name: 'Tối giản · Kẹo hồng', spec: { layout: 'minimal', palette: 'candy', font: 'playfair', motif: 'dot', industry: 'minimal' } },
+  { id: 'm108-cute-tilered-16', name: 'Cà phê · Gạch bông đỏ', spec: { layout: 'cute', palette: 'tilered', font: 'baloo', motif: 'bean', industry: 'cafe' } },
+  { id: 'm92-retro-milktea-1', name: 'Trà sữa · Retro nâu sữa', spec: { layout: 'retro', palette: 'milktea', font: 'bungee', motif: 'pearl', industry: 'tea' } },
+  { id: 'm92-tile-matcha-2', name: 'Trà sữa · Matcha', spec: { layout: 'tile', palette: 'matcha', font: 'playfair', motif: 'pearl', industry: 'tea' } },
+  { id: 'm92-cute-retro-3', name: 'Trà sữa · Retro 70s', spec: { layout: 'cute', palette: 'retro', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm92-pattern-retroteal-4', name: 'Trà sữa · Retro 70s ngọc', spec: { layout: 'pattern', palette: 'retroteal', font: 'lobster', motif: 'pearl', industry: 'tea' } },
+  { id: 'm92-band-cutemint-5', name: 'Quán nhỏ · Kẹo bạc hà', spec: { layout: 'band', palette: 'cutemint', font: 'bvp', motif: 'dot', industry: 'minimal' } },
+  { id: 'm92-minimal-tilered-6', name: 'Trà · Gạch bông đỏ', spec: { layout: 'minimal', palette: 'tilered', font: 'dancing', motif: 'pearl', industry: 'tea' } },
+  { id: 'm92-badge-orange-7', name: 'Cà phê · Cam tươi', spec: { layout: 'badge', palette: 'orange', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm92-wave-matcha-8', name: 'Trà sữa khoai môn · Matcha', spec: { layout: 'wave', palette: 'matcha', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm92-brush-coral-9', name: 'Cà phê · San hô', spec: { layout: 'brush', palette: 'coral', font: 'brush', motif: 'bean', industry: 'cafe' } },
+  { id: 'm92-stripe-tile-10', name: 'Nước ép · Đông Dương', spec: { layout: 'stripe', palette: 'tile', font: 'montserrat', motif: 'citrus', industry: 'juice' } },
+  { id: 'm92-retro-espresso-11', name: 'Nước cam · Espresso', spec: { layout: 'retro', palette: 'espresso', font: 'bungee', motif: 'citrus', industry: 'juice' } },
+  { id: 'm92-tile-cream-12', name: 'Cà phê · Kem bơ', spec: { layout: 'tile', palette: 'cream', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm92-cute-milktea-13', name: 'Cà phê · Dễ thương nâu sữa', spec: { layout: 'cute', palette: 'milktea', font: 'baloo', motif: 'bean', industry: 'cafe' } },
+  { id: 'm92-pattern-pastel-14', name: 'Hoạ tiết chấm · Hồng bánh', spec: { layout: 'pattern', palette: 'pastel', font: 'bvp', motif: 'dot', industry: 'minimal' } },
+  { id: 'm92-band-lavender-15', name: 'Quán nhỏ · Tím oải hương', spec: { layout: 'band', palette: 'lavender', font: 'bvp', motif: 'dot', industry: 'minimal' } },
+  { id: 'm92-minimal-milktea-16', name: 'Cà phê · Tối giản nâu sữa', spec: { layout: 'minimal', palette: 'milktea', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm124-tea-badge-matcha-cutemint-1', name: 'Trà · huy hiệu kẹo bạc hà', spec: { layout: 'badge', palette: 'cutemint', font: 'baloo', motif: 'leaf', industry: 'tea' } },
+  { id: 'm124-tea-retro-coral-tilered-2', name: 'Trà sữa · retro gạch bông đỏ', spec: { layout: 'retro', palette: 'tilered', font: 'bungee', motif: 'pearl', industry: 'tea' } },
+  { id: 'm124-pattern-pastel-14-lavender-3', name: 'Hoạ tiết chấm · Tím oải hương', spec: { layout: 'pattern', palette: 'lavender', font: 'bvp', motif: 'dot', industry: 'minimal' } },
+  { id: 'm124-brush-cafe-mustard-4', name: 'Cà phê · thư pháp vàng mù tạt', spec: { layout: 'brush', palette: 'mustard', font: 'brush', motif: 'bean', industry: 'cafe' } },
+  { id: 'm124-tea-tile-milk-tilered-5', name: 'Gạch bông đỏ · hoạ tiết gạch', spec: { layout: 'tile', palette: 'tilered', font: 'playfair', motif: 'pearl', industry: 'tea' } },
+  { id: 'm124-15-tile-6', name: 'Sọc · gạch bông lam', spec: { layout: 'stripe', palette: 'tile', font: 'dancing', motif: 'dot', industry: 'minimal' } },
+  { id: 'm124-4-choco-7', name: 'Tối giản · socola', spec: { layout: 'band', palette: 'choco', font: 'montserrat', motif: 'dot', industry: 'minimal' } },
+  { id: 'm124-14-inkpaper-8', name: 'Tiệm bánh · dải mực tàu giấy dó', spec: { layout: 'band', palette: 'inkpaper', font: 'lobster', motif: 'wheat', industry: 'bakery' } },
+  { id: 'm124-cafe-stripe-navy-9', name: 'Cà phê · sọc navy vàng', spec: { layout: 'stripe', palette: 'navy', font: 'oswald', motif: 'bean', industry: 'cafe' } },
+  { id: 'm124-5-mustard-10', name: 'Cà phê · huy hiệu vàng mù tạt', spec: { layout: 'badge', palette: 'mustard', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm124-retro-espresso-11-tilered-11', name: 'Nước cam · Gạch bông đỏ', spec: { layout: 'retro', palette: 'tilered', font: 'bungee', motif: 'citrus', industry: 'juice' } },
+  { id: 'm124-cafe-pattern-orange-12', name: 'Cà phê · cam tươi hạt', spec: { layout: 'pattern', palette: 'orange', font: 'oswald', motif: 'bean', industry: 'cafe' } },
+  { id: 'm124-tea-band-mono-13', name: 'Đen trắng · dải lá', spec: { layout: 'band', palette: 'mono', font: 'baloo', motif: 'leaf', industry: 'tea' } },
+  { id: 'm124-cafe-minimal-candy-14', name: 'Cà phê · kẹo hồng tối giản', spec: { layout: 'minimal', palette: 'candy', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm124-minimal-mono-matcha-15', name: 'Tối giản · matcha', spec: { layout: 'minimal', palette: 'matcha', font: 'montserrat', motif: 'dot', industry: 'minimal' } },
+  { id: 'm124-tea-wave-berry-inkpaper-16', name: 'Trà mực tàu giấy dó · sóng', spec: { layout: 'wave', palette: 'inkpaper', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm140-tea-retro-coral-tilered-2-lavender-1', name: 'Trà sữa · retro tím oải hương', spec: { layout: 'retro', palette: 'lavender', font: 'bungee', motif: 'pearl', industry: 'tea' } },
+  { id: 'm140-retro-espresso-11-tilered-11-milktea-2', name: 'Nước cam · Trà sữa', spec: { layout: 'retro', palette: 'milktea', font: 'bungee', motif: 'citrus', industry: 'juice' } },
+  { id: 'm140-minimal-mono-navy-3', name: 'Tối giản · navy vàng', spec: { layout: 'minimal', palette: 'navy', font: 'montserrat', motif: 'dot', industry: 'minimal' } },
+  { id: 'm140-cafe-stripe-navy-9-orange-4', name: 'Cà phê · sọc cam tươi', spec: { layout: 'stripe', palette: 'orange', font: 'oswald', motif: 'bean', industry: 'cafe' } },
+  { id: 'm140-minimal-candy-15-cutemint-5', name: 'Tối giản · Kẹo bạc hà', spec: { layout: 'minimal', palette: 'cutemint', font: 'playfair', motif: 'dot', industry: 'minimal' } },
+  { id: 'm140-badge-orange-7-pastel-6', name: 'Cà phê · Hồng bánh', spec: { layout: 'badge', palette: 'pastel', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm140-wave-cream-7-pastel-7', name: 'Nước ép · Hồng bánh', spec: { layout: 'wave', palette: 'pastel', font: 'baloo', motif: 'citrus', industry: 'juice' } },
+  { id: 'm140-bakery-badge-kraft-8', name: 'Tiệm bánh · kraft', spec: { layout: 'badge', palette: 'kraft', font: 'playfair', motif: 'wheat', industry: 'bakery' } },
+  { id: 'm140-tea-band-mono-13-berry-9', name: 'Dâu · dải lá', spec: { layout: 'band', palette: 'berry', font: 'baloo', motif: 'leaf', industry: 'tea' } },
+  { id: 'm140-pattern-pastel-14-orange-10', name: 'Hoạ tiết chấm · Cam tươi', spec: { layout: 'pattern', palette: 'orange', font: 'bvp', motif: 'dot', industry: 'minimal' } },
+  { id: 'm140-1-retro-11', name: 'Nước ép · huy hiệu retro 70s cam', spec: { layout: 'badge', palette: 'retro', font: 'montserrat', motif: 'citrus', industry: 'juice' } },
+  { id: 'm140-tile-cafe-kraft-12', name: 'Cà phê · kraft', spec: { layout: 'tile', palette: 'kraft', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm140-band-milktea-choco-13', name: 'Dải socola', spec: { layout: 'band', palette: 'choco', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm140-tea-wave-pastel-14', name: 'Hồng bánh · sóng', spec: { layout: 'wave', palette: 'pastel', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm140-cafe-wave-kraft-navy-15', name: 'Cà phê · sóng navy vàng', spec: { layout: 'wave', palette: 'navy', font: 'oswald', motif: 'bean', industry: 'cafe' } },
+  { id: 'm140-cafe-pattern-orange-12-cream-16', name: 'Cà phê · kem bơ hạt', spec: { layout: 'pattern', palette: 'cream', font: 'oswald', motif: 'bean', industry: 'cafe' } },
+  { id: 'm156-minimal-mono-matcha-15-milktea-1', name: 'Tối giản · trà sữa', spec: { layout: 'minimal', palette: 'milktea', font: 'montserrat', motif: 'dot', industry: 'minimal' } },
+  { id: 'm156-cute-berry-6-espresso-2', name: 'Trà sữa · Espresso', spec: { layout: 'cute', palette: 'espresso', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm156-minimal-mono-matcha-15-tilered-3', name: 'Tối giản · gạch bông đỏ', spec: { layout: 'minimal', palette: 'tilered', font: 'montserrat', motif: 'dot', industry: 'minimal' } },
+  { id: 'm156-brush-pastel-1-choco-4', name: 'Quán nhỏ · Socola', spec: { layout: 'brush', palette: 'choco', font: 'brush', motif: 'dot', industry: 'minimal' } },
+  { id: 'm156-cafe-stripe-navy-9-orange-4-tilered-5', name: 'Cà phê · sọc gạch bông đỏ', spec: { layout: 'stripe', palette: 'tilered', font: 'oswald', motif: 'bean', industry: 'cafe' } },
+  { id: 'm156-5-mustard-10-tile-6', name: 'Cà phê · huy hiệu gạch bông lam', spec: { layout: 'badge', palette: 'tile', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm156-tea-wave-berry-navy-7', name: 'Trà navy vàng · sóng', spec: { layout: 'wave', palette: 'navy', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm156-cafe-stripe-navy-9-cream-8', name: 'Cà phê · sọc kem bơ', spec: { layout: 'stripe', palette: 'cream', font: 'oswald', motif: 'bean', industry: 'cafe' } },
+  { id: 'm156-juice-minimal-mono-9', name: 'Nước ép · tối giản đen trắng', spec: { layout: 'minimal', palette: 'mono', font: 'bvp', motif: 'citrus', industry: 'juice' } },
+  { id: 'm156-brush-cafe-mustard-4-tilered-10', name: 'Cà phê · thư pháp gạch bông đỏ', spec: { layout: 'brush', palette: 'tilered', font: 'brush', motif: 'bean', industry: 'cafe' } },
+  { id: 'm156-stripe-mono-candy-11', name: 'Sọc kẹo hồng', spec: { layout: 'stripe', palette: 'candy', font: 'oswald', motif: 'dot', industry: 'minimal' } },
+  { id: 'm156-tea-wave-orange-12', name: 'Cam tươi · sóng', spec: { layout: 'wave', palette: 'orange', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm156-tea-badge-matcha-cutemint-1-mono-13', name: 'Trà · huy hiệu đen trắng', spec: { layout: 'badge', palette: 'mono', font: 'baloo', motif: 'leaf', industry: 'tea' } },
+  { id: 'm156-badge-orange-7-berry-14', name: 'Cà phê · Dâu', spec: { layout: 'badge', palette: 'berry', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm156-tea-badge-matcha-candy-15', name: 'Trà · huy hiệu kẹo hồng', spec: { layout: 'badge', palette: 'candy', font: 'baloo', motif: 'leaf', industry: 'tea' } },
+  { id: 'm156-1-pastel-16', name: 'Nước ép · huy hiệu hồng bánh', spec: { layout: 'badge', palette: 'pastel', font: 'montserrat', motif: 'citrus', industry: 'juice' } },
+  { id: 'm172-stripe-mono-candy-11-choco-1', name: 'Sọc socola', spec: { layout: 'stripe', palette: 'choco', font: 'oswald', motif: 'dot', industry: 'minimal' } },
+  { id: 'm172-pattern-retroteal-4-choco-2', name: 'Trà sữa · Socola', spec: { layout: 'pattern', palette: 'choco', font: 'lobster', motif: 'pearl', industry: 'tea' } },
+  { id: 'm172-4-choco-7-inkpaper-3', name: 'Tối giản · mực tàu giấy dó', spec: { layout: 'band', palette: 'inkpaper', font: 'montserrat', motif: 'dot', industry: 'minimal' } },
+  { id: 'm172-minimal-tilered-6-mustard-4', name: 'Trà · Vàng mù tạt', spec: { layout: 'minimal', palette: 'mustard', font: 'dancing', motif: 'pearl', industry: 'tea' } },
+  { id: 'm172-tea-wave-orange-12-tile-5', name: 'Gạch bông lam · sóng', spec: { layout: 'wave', palette: 'tile', font: 'baloo', motif: 'pearl', industry: 'tea' } },
+  { id: 'm172-5-mustard-10-tile-6-tilered-6', name: 'Cà phê · huy hiệu gạch bông đỏ', spec: { layout: 'badge', palette: 'tilered', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm172-pattern-pastel-14-orange-10-candy-7', name: 'Hoạ tiết chấm · Kẹo hồng', spec: { layout: 'pattern', palette: 'candy', font: 'bvp', motif: 'dot', industry: 'minimal' } },
+  { id: 'm172-minimal-kraft-retro-8', name: 'Tối giản · retro 70s cam', spec: { layout: 'minimal', palette: 'retro', font: 'oswald', motif: 'dot', industry: 'minimal' } },
+  { id: 'm172-cafe-stripe-navy-9-orange-4-milktea-9', name: 'Cà phê · sọc trà sữa', spec: { layout: 'stripe', palette: 'milktea', font: 'oswald', motif: 'bean', industry: 'cafe' } },
+  { id: 'm172-stripe-berry-8-navy-10', name: 'Sọc · Navy vàng', spec: { layout: 'stripe', palette: 'navy', font: 'dancing', motif: 'dot', industry: 'minimal' } },
+  { id: 'm172-tea-retro-coral-tilered-2-lavender-1-navy-11', name: 'Trà sữa · retro navy vàng', spec: { layout: 'retro', palette: 'navy', font: 'bungee', motif: 'pearl', industry: 'tea' } },
+  { id: 'm172-retro-espresso-11-tilered-11-mono-12', name: 'Nước cam · Đen trắng', spec: { layout: 'retro', palette: 'mono', font: 'bungee', motif: 'citrus', industry: 'juice' } },
+  { id: 'm172-juice-band-pastel-13', name: 'Nước ép · hồng bánh', spec: { layout: 'band', palette: 'pastel', font: 'montserrat', motif: 'citrus', industry: 'juice' } },
+  { id: 'm172-bakery-minimal-cutemint-14', name: 'Tiệm bánh · tối giản kẹo bạc hà', spec: { layout: 'minimal', palette: 'cutemint', font: 'playfair', motif: 'wheat', industry: 'bakery' } },
+  { id: 'm172-cafe-minimal-candy-14-espresso-15', name: 'Cà phê · espresso tối giản', spec: { layout: 'minimal', palette: 'espresso', font: 'playfair', motif: 'bean', industry: 'cafe' } },
+  { id: 'm172-band-navy-4-mustard-16', name: 'Quán nhỏ · Vàng mù tạt', spec: { layout: 'band', palette: 'mustard', font: 'bvp', motif: 'dot', industry: 'minimal' } },
 ];
 
 // ---------- nội dung ----------
@@ -485,6 +646,101 @@ export function CupArtSvg({ spec, data, logo, bleed = false, style, kind: kindOv
       els.push(<g key={`wt${i}`}>{T(second, x, top + bs.h + 3 + sS * 0.75, sS, i === 0 ? body : disp, ik.accent, { maxW: fw, ls: i === 0 ? tagS * 0.16 : 0 })}</g>);
     });
     els.push(<g key="wct">{T(data.contact || '', cx[1], y1 - 1.5, Math.min(zh * 0.042, 3.2), body, ik.solid ? ik.onAccent : ik.ink, { maxW: fw })}</g>);
+  } else if (spec.layout === 'brush' || spec.layout === 'tile' || spec.layout === 'retro' || spec.layout === 'cute') {
+    const L = spec.layout;
+    const x0 = cx[0], x1 = cx[1];
+    // mặt 2 dùng chung: slogan + (vạch trang trí) + liên hệ, canh giữa vùng [ya, yb]
+    const face2 = (ya: number, yb: number, deco: (y: number) => ReactNode, maxW: number) => {
+      const zz = yb - ya;
+      const s0 = Math.min(zz * 0.17, 10);
+      const sl = wrap2(data.slogan || '', maxW, s0, disp);
+      const ss = Math.min(s0, ...sl.map((ln) => fit(ln, maxW, s0, disp)));
+      const cS = Math.min(zz * 0.06, 3.2);
+      const dH = 5;
+      const total = ss * (1 + (sl.length - 1) * 1.2) + 3 + dH + 3 + cS;
+      let yy = ya + (zz - total) / 2;
+      sl.forEach((ln, k) => els.push(<g key={`f2s${k}`}>{T(ln, x1, yy + ss * 0.88 + k * ss * 1.2, ss, disp, ik.ink)}</g>));
+      yy += ss * (1 + (sl.length - 1) * 1.2) + 3;
+      els.push(<g key="f2d">{deco(yy + dH / 2)}</g>);
+      yy += dH + 3;
+      els.push(<g key="f2c">{T(data.contact || '', x1, yy + cS * 0.8, cS, bodyLight, ik.ink, { maxW })}</g>);
+    };
+    if (L === 'brush') {
+      const r = Math.min(zh * 0.44, fw * 0.48), ecy = y0 + zh / 2, C = 2 * Math.PI * r;
+      els.push(<circle key="en" cx={x0} cy={ecy} r={r} fill="none" stroke={ik.ink} strokeWidth={r * 0.12} strokeLinecap="round" strokeDasharray={`${(C * 0.84).toFixed(2)} ${C.toFixed(2)}`} transform={`rotate(-58 ${x0} ${ecy})`} />);
+      els.push(<circle key="en2" cx={x0} cy={ecy} r={r * 1.1} fill="none" stroke={ik.ink} strokeWidth={r * 0.025} strokeDasharray={`${(C * 0.3).toFixed(2)} ${(C * 2).toFixed(2)}`} transform={`rotate(-30 ${x0} ${ecy})`} />);
+      const sk = r * 0.26, sx = x0 + r * 0.62, sy = ecy + r * 0.48, sc = ik.solid ? ik.onAccent : ik.accent;
+      els.push(<g key="seal" transform={`translate(${sx} ${sy})`}><rect width={sk} height={sk * 1.25} rx={sk * 0.08} {...area(ik.accent, 0.4)} /><path d={`M${sk * 0.3} ${sk * 0.38}H${sk * 0.7}M${sk * 0.5} ${sk * 0.28}V${sk * 1.0}M${sk * 0.3} ${sk * 0.7}H${sk * 0.7}`} stroke={sc} strokeWidth={sk * 0.08} strokeLinecap="round" /></g>);
+      const bw = r * 1.3, bS = Math.min(r * 0.42, 16);
+      const bs = brandH(bw, bS), tagS = Math.min(r * 0.12, 3.4);
+      const total = bs.h + 2.5 + tagS, top = ecy - total / 2 - r * 0.06;
+      els.push(<g key="bb"><BrandBlock x={x0} y={top + bs.s * 0.9} maxW={bw} size={bS} fill={ik.ink} /></g>);
+      els.push(<g key="bt">{T(data.tagline || '', x0, top + bs.h + 2.5 + tagS * 0.8, tagS, body, ik.accent, { maxW: r * 1.2, ls: tagS * 0.16 })}</g>);
+      face2(y0, y1, (y) => <path d={`M${x1 - fw * 0.3} ${y}C${x1 - fw * 0.1} ${y - 1.4} ${x1 + fw * 0.1} ${y + 0.8} ${x1 + fw * 0.3} ${y - 0.6}L${x1 + fw * 0.29} ${y + 0.6}C${x1 + fw * 0.1} ${y + 1.8} ${x1 - fw * 0.1} ${y - 0.2} ${x1 - fw * 0.3} ${y + 1.0}Z`} fill={ik.ink} />, fw * 0.9);
+    } else if (L === 'tile') {
+      const n = Math.max(8, Math.round(W / Math.min(zh * 0.17, 10))), k = W / n;
+      const cell = (x: number, y: number, key: string) => ik.solid ? (
+        <g key={key}>
+          <rect x={x} y={y} width={k} height={k} fill={ik.accent} />
+          {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([fx, fy], j) => <circle key={j} cx={x + fx * k} cy={y + fy * k} r={k * 0.3} fill={ik.bg!} />)}
+          <path d={`M${x + k / 2} ${y + k * 0.22}L${x + k * 0.78} ${y + k / 2}L${x + k / 2} ${y + k * 0.78}L${x + k * 0.22} ${y + k / 2}Z`} fill={ik.accent2} />
+        </g>
+      ) : (
+        <g key={key}>
+          <rect x={x + 0.2} y={y + 0.2} width={k - 0.4} height={k - 0.4} fill="none" stroke={ik.accent} strokeWidth={0.35} />
+          <path d={`M${x + k / 2} ${y + k * 0.2}L${x + k * 0.8} ${y + k / 2}L${x + k / 2} ${y + k * 0.8}L${x + k * 0.2} ${y + k / 2}Z`} fill={ik.accent} />
+          <circle cx={x + k / 2} cy={y + k / 2} r={k * 0.08} fill={ik.ink} />
+        </g>
+      );
+      const ta = y0, tb = y1 - k;
+      els.push(<clipPath key="tc" id={`${uid}-tc`}><rect x={-1} y={ta} width={W + 2} height={k} /><rect x={-1} y={tb} width={W + 2} height={k} /></clipPath>);
+      els.push(<g key="tiles" clipPath={`url(#${uid}-tc)`}>{Array.from({ length: n }, (_, i) => [cell(i * k, ta, `t${i}`), cell(i * k, tb, `b${i}`)])}</g>);
+      els.push(<line key="tl1" x1={-1} x2={W + 1} y1={ta + k * 1.15} y2={ta + k * 1.15} stroke={ik.accent} strokeWidth={0.4} />);
+      els.push(<line key="tl2" x1={-1} x2={W + 1} y1={tb - k * 0.15} y2={tb - k * 0.15} stroke={ik.accent} strokeWidth={0.4} />);
+      const za = ta + k * 1.4, zb = tb - k * 0.4, zz = zb - za;
+      const bS = Math.min(zz * 0.3, 14), bs = brandH(fw, bS), tagS = Math.min(zz * 0.08, 3.4), dS = 2.4;
+      const total = bs.h + 2.5 + dS * 2 + 2.5 + tagS, top = za + (zz - total) / 2;
+      els.push(<g key="tb"><BrandBlock x={x0} y={top + bs.s * 0.9} maxW={fw} size={bS} fill={ik.accent} /></g>);
+      const dy = top + bs.h + 2.5 + dS;
+      els.push(<path key="td" d={`M${x0} ${dy - dS}L${x0 + dS} ${dy}L${x0} ${dy + dS}L${x0 - dS} ${dy}Z`} fill={ik.solid ? ik.accent2 : ik.accent} />);
+      els.push(<g key="tt">{T(data.tagline || '', x0, dy + dS + 2.5 + tagS * 0.8, tagS, body, ik.ink, { maxW: fw, ls: tagS * 0.16 })}</g>);
+      face2(za, zb, (y) => <g>{[-1, 0, 1].map((d) => <path key={d} d={`M${x1 + d * 6} ${y - 1.6}L${x1 + d * 6 + 1.6} ${y}L${x1 + d * 6} ${y + 1.6}L${x1 + d * 6 - 1.6} ${y}Z`} fill={ik.accent} />)}</g>, fw * 0.9);
+    } else if (L === 'retro') {
+      const cols = ik.solid ? [ik.accent, '#F2B33D', ik.accent2] : [ik.accent, ik.ink, ik.accent];
+      const st = Math.min(zh * 0.045, 3);
+      cols.forEach((c, i) => els.push(<rect key={`rs${i}`} x={-1} y={y1 - st * (3 - i)} width={W + 2} height={st} fill={c} />));
+      cols.forEach((c, i) => els.push(<rect key={`rt${i}`} x={-1} y={y0 + st * i * 0.6} width={W + 2} height={st * 0.6} fill={c} />));
+      const za = y0 + st * 1.8 + 2, zb = y1 - st * 3 - 2, zz = zb - za;
+      const ar = Math.min(zz * 0.34, fw * 0.42), ay = za + ar + 1, sw = ar * 0.16;
+      cols.forEach((c, i) => { const r = ar - sw / 2 - i * sw; els.push(<path key={`ra${i}`} d={`M${x0 - r} ${ay}A${r} ${r} 0 0 1 ${x0 + r} ${ay}`} fill="none" stroke={c} strokeWidth={sw} />); });
+      const ba = ay + 2.5, bz = zb - ba;
+      const bS = Math.min(bz * 0.36, 12), bs = brandH(fw, bS), tagS = Math.min(bz * 0.11, 3.4);
+      const total = bs.h + 2.5 + tagS, top = ba + (bz - total) / 2;
+      els.push(<g key="rb"><BrandBlock x={x0} y={top + bs.s * 0.9} maxW={fw} size={bS} fill={ik.ink} /></g>);
+      els.push(<g key="rtg">{T(data.tagline || '', x0, top + bs.h + 2.5 + tagS * 0.8, tagS, body, ik.accent, { maxW: fw, ls: tagS * 0.16 })}</g>);
+      face2(za, zb, (y) => <g>{cols.map((c, i) => <rect key={i} x={x1 - 9 + i * 6} y={y - 1} width={5} height={2} rx={1} fill={c} />)}</g>, fw * 0.9);
+    } else {
+      const r = Math.min(zh * 0.15, fw * 0.18), fy = y0 + r * 1.55;
+      const face = ik.accent;
+      els.push(<g key="cat">
+        <path d={`M${x0 - r * 0.85} ${fy - r * 0.45}L${x0 - r * 0.7} ${fy - r * 1.25}L${x0 - r * 0.15} ${fy - r * 0.85}Z M${x0 + r * 0.85} ${fy - r * 0.45}L${x0 + r * 0.7} ${fy - r * 1.25}L${x0 + r * 0.15} ${fy - r * 0.85}Z`} {...area(face, 0.5)} strokeLinejoin="round" />
+        <circle cx={x0} cy={fy} r={r} {...area(face, 0.6)} />
+        <ellipse cx={x0 - r * 0.36} cy={fy - r * 0.05} rx={r * 0.1} ry={r * 0.14} fill={ik.ink} />
+        <ellipse cx={x0 + r * 0.36} cy={fy - r * 0.05} rx={r * 0.1} ry={r * 0.14} fill={ik.ink} />
+        {ik.solid && <ellipse cx={x0 - r * 0.6} cy={fy + r * 0.25} rx={r * 0.16} ry={r * 0.1} fill="#FFFFFF" opacity={0.5} />}
+        {ik.solid && <ellipse cx={x0 + r * 0.6} cy={fy + r * 0.25} rx={r * 0.16} ry={r * 0.1} fill="#FFFFFF" opacity={0.5} />}
+        <path d={`M${x0 - r * 0.16} ${fy + r * 0.2}Q${x0 - r * 0.08} ${fy + r * 0.32} ${x0} ${fy + r * 0.2}Q${x0 + r * 0.08} ${fy + r * 0.32} ${x0 + r * 0.16} ${fy + r * 0.2}`} fill="none" stroke={ik.ink} strokeWidth={r * 0.06} strokeLinecap="round" />
+      </g>);
+      const star = (x: number, y: number, q: number, c: string, key: string) => <path key={key} d={`M${x} ${y - q}Q${x} ${y} ${x + q} ${y}Q${x} ${y} ${x} ${y + q}Q${x} ${y} ${x - q} ${y}Q${x} ${y} ${x} ${y - q}Z`} fill={c} />;
+      const sc2 = ik.solid ? ik.accent2 : ik.accent;
+      [[x0 - r * 1.8, fy - r * 0.6, r * 0.3], [x0 + r * 1.7, fy - r * 0.9, r * 0.24], [x0 + r * 1.6, fy + r * 0.5, r * 0.18], [x1 - fw * 0.42, y0 + 5, 2.2], [x1 + fw * 0.42, y1 - 5, 2.2], [x1 + fw * 0.4, y0 + 6, 1.6], [x1 - fw * 0.4, y1 - 6, 1.6]].forEach(([x, y, q], i) => els.push(star(x, y, q, i % 2 ? face : sc2, `cs${i}`)));
+      const ba = fy + r * 1.25, bz = y1 - ba;
+      const bS = Math.min(bz * 0.36, 13), bs = brandH(fw, bS), tagS = Math.min(bz * 0.11, 3.4);
+      const total = bs.h + 2.5 + tagS, top = ba + (bz - total) / 2;
+      els.push(<g key="cb"><BrandBlock x={x0} y={top + bs.s * 0.9} maxW={fw} size={bS} fill={ik.ink} /></g>);
+      els.push(<g key="ctg">{T(data.tagline || '', x0, top + bs.h + 2.5 + tagS * 0.8, tagS, body, face, { maxW: fw, ls: tagS * 0.1 })}</g>);
+      face2(y0, y1, (y) => <g fill={face}>{[-1, 0, 1].map((d) => { const x = x1 + d * 5, yy = y + (d === 0 ? -0.8 : 0.4), q = 1.3; return <g key={d}><ellipse cx={x} cy={yy + 0.6} rx={q} ry={q * 0.85} />{[-1, -0.35, 0.35, 1].map((t, j) => <circle key={j} cx={x + t * q * 0.95} cy={yy + 0.6 - q * (1.05 - Math.abs(t) * 0.25)} r={q * 0.32} />)}</g>; })}</g>, fw * 0.9);
+    }
   } else { // minimal
     const words = brand.trim().split(/\s+/).filter(Boolean);
     const lines = words.length > 2 ? [words.slice(0, Math.ceil(words.length / 2)).join(' '), words.slice(Math.ceil(words.length / 2)).join(' ')] : words.length === 2 && textW(brand, 12, disp) > fw * 0.9 ? words : [brand];

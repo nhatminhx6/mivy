@@ -55,7 +55,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Bookmark: mọi mẫu × khổ × kiểu đầu, file in, 3D', async ({ page }) => {
-  test.setTimeout(480_000);
+  test.setTimeout(1_900_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

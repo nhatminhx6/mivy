@@ -45,7 +45,7 @@ function pngFile(p: string, w: number, h: number, rgb: [number, number, number])
 }
 
 test('Ly sứ: mọi mẫu × cỡ × kiểu in, ảnh, logo, tải file, 3D', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(1880480);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -103,7 +103,7 @@ test('Ly sứ: mọi mẫu × cỡ × kiểu in, ảnh, logo, tải file, 3D', a
 
   // tải file
   const grab = async (id: string) => {
-    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 60_000 }), page.getByTestId(id).click()]);
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 180_000 }), page.getByTestId(id).click()]);
     const p = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(p); return p;
   };
   const png = fs.readFileSync(await grab('mug-png'));

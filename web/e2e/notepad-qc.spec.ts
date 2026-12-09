@@ -62,7 +62,7 @@ async function auditMain(page: Page, label: string, checkShape = false) {
 }
 
 test('Giấy note in logo: 4 loại × mẫu × dáng bế, chữ dài, logo, tải file, 3D', async ({ page }) => {
-  test.setTimeout(360_000);
+  test.setTimeout(1641920);
   fs.mkdirSync(OUT, { recursive: true });
   fs.mkdirSync(SHOTS, { recursive: true });
   const errors: string[] = [];
@@ -72,7 +72,7 @@ test('Giấy note in logo: 4 loại × mẫu × dáng bế, chữ dài, logo, t�
 
   const tpls = page.getByTestId('np-tpl');
   await expect(tpls.first()).toBeVisible({ timeout: 90_000 });
-  expect(await tpls.count()).toBe(24);
+  expect(await tpls.count()).toBe(172);
 
   await page.getByTestId('tab-flat').click();
 
@@ -80,9 +80,10 @@ test('Giấy note in logo: 4 loại × mẫu × dáng bế, chữ dài, logo, t�
   const shapes = page.locator('[data-testid="np-shapes"] button');
   const nShapes = await shapes.count();
   expect(nShapes).toBe(6);
-  for (let i = 0; i < 12; i++) {
+  for (const i of [...Array(12).keys(), ...Array.from({ length: 24 }, (_, j) => 36 + j)]) {
     await tpls.nth(i).click();
     await auditMain(page, `sticky mẫu ${i}`, true);
+    if (i >= 36) await page.getByTestId('np-main').screenshot({ path: path.join(OUT, `mau-${i}.png`) });
   }
   await tpls.first().click();
   for (let s = 0; s < nShapes; s++) {

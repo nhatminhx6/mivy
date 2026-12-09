@@ -7,7 +7,7 @@ import { flushSync } from 'react-dom';
 import { useSearchParams } from 'next/navigation';
 import { Download, FileDown, Loader2 } from 'lucide-react';
 import {
-  SEAL_BLEED_MM, SEAL_FIELDS, SEAL_FONTS, SEAL_FONT_CSS, SEAL_MATERIALS, SEAL_PALETTES, SEAL_TEMPLATES, SHEET,
+  SEAL_BLEED_MM, SEAL_FIELDS, SEAL_FONTS, SEAL_FONT_CSS, SEAL_MATERIALS, SEAL_PALETTES, SEAL_STYLES, SEAL_TEMPLATES, sealStyleOf, SHEET,
   SealSheetSvg, SealSvg, defaultSealData, sealCount, sealLayout, sealSize, serialOf, sheetFit, sheetPages, useSealFonts, zipStore,
   type SealData, type SealKind, type SealSpec,
 } from '@/lib/seal-engine';
@@ -34,7 +34,8 @@ function SealStudio() {
   const [spec, setSpec] = useState<SealSpec>(() => firstOf(qs.get('kind') === 'seal' ? 'seal' : 'warranty'));
   const [data, setData] = useState<SealData>(defaultSealData());
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [sheetPage, setSheetPage] = useState(0);
   const previewRef = useRef<HTMLDivElement | null>(null);
   const inkRef = useRef<HTMLDivElement | null>(null);
@@ -136,7 +137,7 @@ function SealStudio() {
   const matName = SEAL_MATERIALS.find((m) => m.id === spec.material)?.name || '';
   const orderTitle = `${spec.kind === 'seal' ? 'Tem niêm phong' : 'Tem bảo hành'} ${sz.name} · ${matName} · ${count} con`;
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
-  const tpls = SEAL_TEMPLATES.filter((t) => t.spec.kind === spec.kind);
+  const tpls = SEAL_TEMPLATES.filter((t) => t.spec.kind === spec.kind && (styleFilter === 'all' || sealStyleOf(t.spec.layout) === styleFilter));
   const fields = SEAL_FIELDS.filter((f) => f.kinds.includes(spec.kind));
   const busyLabel = (k: string, txt: string) => (busy.startsWith(k) ? (busy.includes(' ') ? busy.split(' ')[1] : '') : txt);
 
@@ -155,6 +156,12 @@ function SealStudio() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${tpls.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="seal-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...SEAL_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className={`grid gap-2.5 ${spec.kind === 'seal' ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 xl:grid-cols-4'}`}>
                 {tpls.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette;
@@ -162,7 +169,7 @@ function SealStudio() {
                   const tsize = l.sizes.includes(spec.size) ? spec.size : t.spec.size;
                   const ts = sealSize(tsize);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="seal-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="seal-tpl" data-mau={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#EEF0F4] grid place-items-center p-3" style={{ aspectRatio: spec.kind === 'seal' ? '3 / 1' : ts.shape === 'round' ? '1 / 1' : '2 / 1' }}>
                         <SealSvg spec={{ ...t.spec, size: tsize }} data={data} style={{ width: '100%', height: '100%', display: 'block', filter: 'drop-shadow(0 2px 4px rgba(15,23,42,0.18))' }} />
@@ -253,9 +260,7 @@ function SealStudio() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data.shop, data.months, data.hotline, data.voidText, data.brand, data.warn, data.prefix, data.start])} refitKey={`${spec.kind}|${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data.shop, data.months, data.hotline, data.voidText, data.brand, data.warn, data.prefix, data.start])} refitKey={`${spec.kind}|${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="rounded-lg bg-[#EEF0F4] grid place-items-center p-6" style={{ aspectRatio: sz.shape === 'round' ? '4 / 3' : spec.kind === 'seal' ? '5 / 2' : '2 / 1' }}>
                 <div ref={previewRef} data-testid="seal-preview" style={{ width: sz.shape === 'round' ? '62%' : '100%', aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>

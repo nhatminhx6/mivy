@@ -8,7 +8,12 @@ import type { CSSProperties, ReactNode } from 'react';
 import { coverRect, photoDpi, CV_FONTS, CV_FONT_CSS, type CVPhoto } from './canvas-engine';
 
 export const PZ_FONT_CSS = CV_FONT_CSS;
-export const PZ_FONTS = CV_FONTS;
+export const PZ_FONTS = [
+  ...CV_FONTS,
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Tròn dễ thương', family: 'Baloo 2', weight: 800 },
+] as typeof CV_FONTS;
 export const pzFont = (id: string) => PZ_FONTS.find((f) => f.id === id) || PZ_FONTS[0];
 export const PZ_BLEED = 3;
 
@@ -44,10 +49,17 @@ export const PZ_PALETTES: PZPalette[] = [
   { id: 'sage', name: 'Xanh lá nhạt', bg: '#E3EBDD', ink: '#2F4A33', sub: '#5E7A60', accent: '#7FA36F', band: '#F7FAF4' },
   { id: 'sunny', name: 'Vàng tươi', bg: '#FFE48A', ink: '#3A2A00', sub: '#7A5A00', accent: '#FF7A59', band: '#FFF8DC' },
   { id: 'dark', name: 'Đen sang', bg: '#141414', ink: '#F5EBDD', sub: '#BFB2A0', accent: '#D4AF6A', band: '#0E0E0E' },
+  { id: 'sky', name: 'Xanh trời', bg: '#DDEBF7', ink: '#1C3553', sub: '#4F6B8A', accent: '#3E86C9', band: '#F5FAFE' },
+  { id: 'terra', name: 'Đất nung', bg: '#F1DFD0', ink: '#5A2A17', sub: '#8E5A40', accent: '#C2603A', band: '#FFF7F0' },
+  { id: 'inkpaper', name: 'Giấy dó · mực tàu', bg: '#F3EBDA', ink: '#1E1A17', sub: '#5A4A3A', accent: '#A8262B', band: '#FBF6EA' },
+  { id: 'tileblue', name: 'Gạch bông · lam', bg: '#F4EEE0', ink: '#1F4E79', sub: '#4A6A8A', accent: '#D9A441', band: '#FFFFFF' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', ink: '#3A2418', sub: '#6B4A30', accent: '#E8603C', band: '#FFF7E8' },
+  { id: 'candy', name: 'Kẹo ngọt', bg: '#FDE7EE', ink: '#5B2340', sub: '#8E4A63', accent: '#E2557A', band: '#FFFFFF' },
+  { id: 'lavender', name: 'Tím oải hương', bg: '#E8E1F5', ink: '#3A2C5C', sub: '#6E6290', accent: '#8C6FD0', band: '#FAF8FE' },
 ];
 export const pzPalette = (id: string) => PZ_PALETTES.find((p) => p.id === id) || PZ_PALETTES[0];
 
-export type PZLayout = 'full' | 'caption' | 'polaroid' | 'title' | 'birthday' | 'kids' | 'love' | 'travel';
+export type PZLayout = 'full' | 'caption' | 'polaroid' | 'title' | 'birthday' | 'kids' | 'love' | 'travel' | 'enso' | 'tile' | 'retro' | 'cute';
 export const PZ_LAYOUTS: { id: PZLayout; name: string }[] = [
   { id: 'full', name: 'Ảnh tràn' },
   { id: 'caption', name: 'Ảnh + dòng chữ' },
@@ -57,6 +69,13 @@ export const PZ_LAYOUTS: { id: PZLayout; name: string }[] = [
   { id: 'kids', name: 'Bé yêu' },
   { id: 'love', name: 'Cặp đôi' },
   { id: 'travel', name: 'Du lịch' },
+  { id: 'enso', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const PZ_STYLES: { id: string; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
 
 export interface PZSpec { layout: PZLayout; palette: string; font: string; size: string; shape: PZShape; material: PZMaterial; lines: boolean }
@@ -86,15 +105,39 @@ export const PZ_TEMPLATES: PZTemplate[] = [
   { id: 'love-dark', name: 'Cặp đôi · trái tim đen vàng', sample: 0, spec: { layout: 'love', palette: 'dark', font: 'greatvibes', shape: 'heart' } },
   { id: 'travel-sage', name: 'Du lịch · xanh lá', sample: 1, spec: { layout: 'travel', palette: 'sage', font: 'playfair' } },
   { id: 'travel-sunny', name: 'Du lịch · vàng tươi', sample: 2, spec: { layout: 'travel', palette: 'sunny', font: 'playfair' } },
+  { id: 'full-sky', name: 'Ảnh tràn · xanh trời', sample: 1, spec: { layout: 'full', palette: 'sky', font: 'montserrat' } },
+  { id: 'cap-terra', name: 'Ảnh + dòng chữ · đất nung', sample: 2, spec: { layout: 'caption', palette: 'terra', font: 'playfair' } },
+  { id: 'pol-lavender', name: 'Polaroid oải hương', sample: 3, spec: { layout: 'polaroid', palette: 'lavender', font: 'dancing' } },
+  { id: 'pol-terra', name: 'Polaroid đất nung', sample: 1, spec: { layout: 'polaroid', palette: 'terra', font: 'cormorant' } },
+  { id: 'title-sky', name: 'Chữ lớn · xanh trời', sample: 1, spec: { layout: 'title', palette: 'sky', font: 'bvp' } },
+  { id: 'bday-lavender', name: 'Sinh nhật oải hương', sample: 3, spec: { layout: 'birthday', palette: 'lavender', font: 'montserrat' } },
+  { id: 'bday-sky', name: 'Sinh nhật xanh trời', sample: 2, spec: { layout: 'birthday', palette: 'sky', font: 'bvp' } },
+  { id: 'kids-sky', name: 'Bé trai xanh trời 30 mảnh', sample: 2, spec: { layout: 'kids', palette: 'sky', font: 'montserrat', size: '30' } },
+  { id: 'kids-lavender', name: 'Bé gái oải hương 30 mảnh', sample: 3, spec: { layout: 'kids', palette: 'lavender', font: 'montserrat', size: '30' } },
+  { id: 'love-lavender', name: 'Cặp đôi · trái tim tím', sample: 0, spec: { layout: 'love', palette: 'lavender', font: 'greatvibes', shape: 'heart' } },
+  { id: 'travel-terra', name: 'Du lịch · đất nung', sample: 1, spec: { layout: 'travel', palette: 'terra', font: 'playfair' } },
+  { id: 'travel-sky', name: 'Du lịch · biển xanh', sample: 1, spec: { layout: 'travel', palette: 'sky', font: 'playfair' } },
+  { id: 'st-enso-paper', name: 'Thư pháp · giấy dó', sample: 1, spec: { layout: 'enso', palette: 'inkpaper', font: 'brush' } },
+  { id: 'st-enso-dark', name: 'Thư pháp · đen vàng', sample: 2, spec: { layout: 'enso', palette: 'dark', font: 'brush' } },
+  { id: 'st-tile-blue', name: 'Gạch bông · lam', sample: 2, spec: { layout: 'tile', palette: 'tileblue', font: 'playfair' } },
+  { id: 'st-tile-terra', name: 'Gạch bông · đất nung', sample: 1, spec: { layout: 'tile', palette: 'terra', font: 'cormorant' } },
+  { id: 'st-retro-70', name: 'Retro 70s · kem cam', sample: 1, spec: { layout: 'retro', palette: 'retro70', font: 'bungee' } },
+  { id: 'st-retro-navy', name: 'Retro 70s · navy', sample: 0, spec: { layout: 'retro', palette: 'navy', font: 'bungee' } },
+  { id: 'st-cute-candy', name: 'Dễ thương · kẹo ngọt', sample: 3, spec: { layout: 'cute', palette: 'candy', font: 'baloo' } },
+  { id: 'st-cute-sky', name: 'Dễ thương · xanh trời', sample: 2, spec: { layout: 'cute', palette: 'sky', font: 'baloo' } },
+  { id: 'st-enso-sage', name: 'Thư pháp · xô thơm', sample: 1, spec: { layout: 'enso', palette: 'sage', font: 'brush' } },
+  { id: 'st-tile-lavender', name: 'Gạch bông · oải hương', sample: 2, spec: { layout: 'tile', palette: 'lavender', font: 'playfair' } },
+  { id: 'st-retro-terra', name: 'Retro 70s · đất nung', sample: 1, spec: { layout: 'retro', palette: 'terra', font: 'bungee' } },
+  { id: 'st-cute-sunny', name: 'Dễ thương · nắng vàng', sample: 3, spec: { layout: 'cute', palette: 'sunny', font: 'baloo' } },
 ];
 
 export type PZData = Record<string, string>;
 export interface PZField { key: string; label: string; ph?: string; layouts: PZLayout[] }
 export const PZ_FIELDS: PZField[] = [
-  { key: 'title', label: 'Dòng chính (tên / lời chúc)', layouts: ['caption', 'polaroid', 'title', 'birthday', 'kids', 'love', 'travel'] },
-  { key: 'sub', label: 'Dòng phụ (ngày / câu ngắn)', layouts: ['caption', 'polaroid', 'title', 'birthday', 'kids', 'love', 'travel'] },
+  { key: 'title', label: 'Dòng chính (tên / lời chúc)', layouts: ['caption', 'polaroid', 'title', 'birthday', 'kids', 'love', 'travel', 'enso', 'tile', 'retro', 'cute'] },
+  { key: 'sub', label: 'Dòng phụ (ngày / câu ngắn)', layouts: ['caption', 'polaroid', 'title', 'birthday', 'kids', 'love', 'travel', 'enso', 'tile', 'retro', 'cute'] },
   { key: 'badge', label: 'Chữ trong huy hiệu (tuổi / năm / địa điểm)', layouts: ['birthday', 'kids', 'travel'] },
-  { key: 'box', label: 'Tên trên nắp hộp', layouts: ['full', 'caption', 'polaroid', 'title', 'birthday', 'kids', 'love', 'travel'] },
+  { key: 'box', label: 'Tên trên nắp hộp', layouts: ['full', 'caption', 'polaroid', 'title', 'birthday', 'kids', 'love', 'travel', 'enso', 'tile', 'retro', 'cute'] },
 ];
 export const PZ_SAMPLES: Record<PZLayout, PZData> = {
   full: { title: '', sub: '', badge: '', box: 'Kỷ niệm mùa hè' },
@@ -105,6 +148,10 @@ export const PZ_SAMPLES: Record<PZLayout, PZData> = {
   kids: { title: 'Bé Bảo Ngọc', sub: 'Ghép hình cùng bé nhé!', badge: '5 tuổi', box: 'Bé Bảo Ngọc' },
   love: { title: 'Quốc Bảo & Thu Hà', sub: '14 · 02 · 2027', badge: '', box: 'Quốc Bảo & Thu Hà' },
   travel: { title: 'Phú Quốc', sub: 'Mùa hè rực rỡ nhất', badge: '2026', box: 'Chuyến đi Phú Quốc' },
+  enso: { title: 'Bình an ở nhà mình', sub: 'Gia đình Quốc Bảo · Xuân 2027', badge: '', box: 'Bình an' },
+  tile: { title: 'Nhà là nơi để về', sub: 'Gia đình Thu Hà · 2027', badge: '', box: 'Nhà là nơi để về' },
+  retro: { title: 'Mùa hè năm ấy', sub: 'Vũng Tàu · 2026', badge: '', box: 'Mùa hè năm ấy' },
+  cute: { title: 'Bé Bảo Ngọc', sub: 'Ghép hình cùng bé nhé!', badge: '', box: 'Bé Bảo Ngọc' },
 };
 export const defaultPZData = (layout: PZLayout = 'caption'): PZData => ({ ...PZ_SAMPLES[layout] });
 
@@ -354,6 +401,9 @@ export function photoSlot(layout: PZLayout, W: number, H: number): Rect {
     case 'polaroid': { const g = m * 0.06; return { x: g, y: g, w: W - g * 2, h: H * 0.76 - g }; }
     case 'birthday': { const g = m * 0.07; return { x: g, y: H * 0.27, w: W - g * 2, h: H * 0.73 - g }; }
     case 'kids': { const g = m * 0.09; return { x: g * 1.2, y: g, w: W - g * 2.4, h: H * 0.7 - g }; }
+    case 'enso': { const r = H * 0.35; return { x: W * 0.33 - r, y: H * 0.5 - r, w: r * 2, h: r * 2 }; }
+    case 'tile': { const g = m * 0.13; return { x: g, y: g, w: W * 0.6 - g, h: H - g * 2 }; }
+    case 'retro': case 'cute': { const g = m * 0.07; return { x: g, y: g, w: W * 0.6 - g, h: H - g * 2 }; }
     default: return { x: 0, y: 0, w: W, h: H };
   }
 }
@@ -534,6 +584,79 @@ function Design({ spec, data, photo, W, H, uid, bl = 0 }: { spec: PZSpec; data: 
           {tt.lines.map((l, i) => <g key={i}>{T(W / 2, cy - (tt.lines.length - 1 - i) * tt.size * 1.12, l, tt.size, '#FFFFFF')}</g>)}
           {heartIcon(W / 2, cy + tt.size * 0.3, m * 0.035, p.accent)}
           {ss.lines.map((l, i) => <g key={`s${i}`}>{T(W / 2, sy + ss.size * 1.35 + i * ss.size * 1.25, l, ss.size, '#FFFFFF', `'${body}'`, 600, { letterSpacing: f1(ss.size * 0.06) })}</g>)}
+        </g>
+      );
+      break;
+    }
+    case 'enso': case 'tile': case 'retro': case 'cute': {
+      // ảnh bên trái, cột chữ bên phải (tên 1–3 dòng + dòng phụ), trang trí theo phong cách
+      const sr = slot.x + slot.w;
+      const cx0 = sr + (layout === 'enso' ? slot.w * 0.05 + m * 0.07 : m * 0.05), cx1 = W - m * (layout === 'tile' ? 0.13 : 0.07);
+      const cx = (cx0 + cx1) / 2, cw = cx1 - cx0;
+      const t0 = multi(cx, 0, cw, H * 0.34, title, m * 0.11, p.ink, fam, f.family, f.weight, !!f.italic, 3);
+      const s0 = multi(cx, 0, cw, H * 0.12, sub, m * 0.042, p.sub, `'${body}'`, body, 600, false, 2);
+      const gap = m * 0.04, blockH = t0.h + (s0.h ? gap + s0.h : 0);
+      const ty = H * (layout === 'retro' ? 0.56 : 0.5) - blockH / 2;
+      const tt = multi(cx, ty, cw, H * 0.34, title, m * 0.11, p.ink, fam, f.family, f.weight, !!f.italic, 3);
+      const ss = multi(cx, ty + t0.h + gap, cw, H * 0.12, sub, m * 0.042, p.sub, `'${body}'`, body, 600, false, 2);
+      const deco: ReactNode[] = [];
+      let rx = m * 0.03;
+      if (layout === 'enso') {
+        const r = slot.w / 2, ox = slot.x + r, oy = slot.y + r, R = r * 1.1, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+        const P = (a: number) => `${f1(ox + R * Math.cos(a))} ${f1(oy + R * Math.sin(a))}`;
+        rx = r;
+        deco.push(<path key="enso" d={`M${P(a0)}A${f1(R)} ${f1(R)} 0 1 1 ${P(a1)}`} fill="none" stroke={p.ink} strokeWidth={f1(m * 0.03)} strokeLinecap="round" />);
+        const q = m * 0.07, qy = ty + blockH + m * 0.05;
+        deco.push(<rect key="seal" x={f1(cx - q / 2)} y={f1(Math.min(qy, H - q - m * 0.05))} width={f1(q)} height={f1(q)} fill={p.accent} />);
+        deco.push(<rect key="seal2" x={f1(cx - q * 0.3)} y={f1(Math.min(qy, H - q - m * 0.05) + q * 0.2)} width={f1(q * 0.6)} height={f1(q * 0.6)} fill="none" stroke={p.bg} strokeWidth={f1(q * 0.07)} />);
+        deco.push(<path key="bs" d={`M${f1(cx - cw * 0.35)} ${f1(ty - m * 0.05)} Q${f1(cx)} ${f1(ty - m * 0.075)} ${f1(cx + cw * 0.35)} ${f1(ty - m * 0.05)}`} fill="none" stroke={p.ink} strokeWidth={f1(m * 0.012)} strokeLinecap="round" />);
+      } else if (layout === 'tile') {
+        // viền gạch bông 4 cạnh
+        const t = m * 0.09, n = Math.ceil((W + bl * 2) / t) + 1, nr = Math.ceil((H + bl * 2) / t) + 1;
+        const tile = (x: number, y: number, k: string) => {
+          const h2 = t / 2, gg = t * 0.06;
+          return (<g key={k}>
+            <path fillRule="evenodd" d={`M${f1(x + gg)} ${f1(y + gg)}h${f1(t - 2 * gg)}v${f1(t - 2 * gg)}h${f1(-t + 2 * gg)}Z M${f1(x + h2)} ${f1(y + t * 0.16)}L${f1(x + t * 0.84)} ${f1(y + h2)}L${f1(x + h2)} ${f1(y + t * 0.84)}L${f1(x + t * 0.16)} ${f1(y + h2)}Z`} fill={p.ink} />
+            <circle cx={f1(x + h2)} cy={f1(y + h2)} r={f1(t * 0.12)} fill={p.accent} />
+          </g>);
+        };
+        for (let i = 0; i < n; i++) { deco.push(tile(-bl + i * t, -bl, `t${i}`)); deco.push(tile(-bl + i * t, H + bl - t, `b${i}`)); }
+        for (let j = 1; j < nr - 1; j++) { deco.push(tile(-bl, -bl + j * t, `l${j}`)); deco.push(tile(W + bl - t, -bl + j * t, `r${j}`)); }
+        deco.push(<line key="ln" x1={f1(cx - cw * 0.2)} y1={f1(ty - m * 0.04)} x2={f1(cx + cw * 0.2)} y2={f1(ty - m * 0.04)} stroke={p.accent} strokeWidth={f1(m * 0.008)} />);
+        rx = m * 0.01;
+      } else if (layout === 'retro') {
+        // mặt trời cầu vồng trên cột chữ + 3 sọc dưới
+        const cols = [p.accent, '#F2B33D', '#2E8C83'];
+        const sr0 = Math.min(cw * 0.3, H * 0.14), by = ty - m * 0.05;
+        cols.forEach((c, i) => { const rr = sr0 - i * sr0 * 0.28; deco.push(<path key={`a${i}`} d={`M${f1(cx - rr)} ${f1(by)}A${f1(rr)} ${f1(rr)} 0 0 1 ${f1(cx + rr)} ${f1(by)}`} fill="none" stroke={c} strokeWidth={f1(sr0 * 0.2)} />); });
+        cols.forEach((c, i) => deco.push(<rect key={`s${i}`} x={f1(sr)} y={f1(H - m * 0.16 + i * m * 0.035)} width={f1(W + bl - sr)} height={f1(m * 0.022)} fill={c} />));
+        rx = m * 0.05;
+      } else {
+        // viền vỏ sò quanh bảng + tim rải cột phải
+        const r = m * 0.025;
+        const edge = (x0: number, y0: number, len: number, dir: 'h' | 'v', flip: boolean, k: string) => {
+          const n = Math.ceil(len / (2 * r));
+          let d = `M${f1(x0)} ${f1(y0)}`;
+          for (let i = 0; i < n; i++) d += dir === 'h' ? `a${f1(r)} ${f1(r)} 0 0 ${flip ? 0 : 1} ${f1(2 * r)} 0` : `a${f1(r)} ${f1(r)} 0 0 ${flip ? 0 : 1} 0 ${f1(2 * r)}`;
+          return <path key={k} d={d} fill="none" stroke={p.accent} strokeWidth={f1(m * 0.01)} />;
+        };
+        deco.push(edge(m * 0.02, m * 0.035, W - m * 0.04, 'h', true, 'et'));
+        deco.push(edge(m * 0.02, H - m * 0.035, W - m * 0.04, 'h', false, 'eb'));
+        const rr = mulberry(9);
+        for (let i = 0; i < 7; i++) {
+          const x = cx0 + rr() * cw, y = i % 2 ? m * (0.09 + rr() * 0.08) : H - m * (0.12 + rr() * 0.08);
+          deco.push(<g key={`h${i}`}>{heartIcon(x, y, m * (0.03 + rr() * 0.025), i % 3 ? p.accent : p.sub)}</g>);
+        }
+        rx = m * 0.08;
+      }
+      content = (
+        <g>
+          {BG(p.bg)}
+          {deco}
+          {layout === 'cute' && <rect x={f1(slot.x - m * 0.015)} y={f1(slot.y - m * 0.015)} width={f1(slot.w + m * 0.03)} height={f1(slot.h + m * 0.03)} rx={f1(rx + m * 0.015)} fill="#FFFFFF" />}
+          {photoEl(slot, rx)}
+          {tt.el}
+          {ss.el}
         </g>
       );
       break;

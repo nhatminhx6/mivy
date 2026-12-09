@@ -16,7 +16,7 @@ import { downloadBlob, embedFontCss } from '@/lib/html-export';
 import { PRINT_SIZES, exportPrintPdf } from '@/lib/print-export';
 import { slugify } from '@/lib/image-utils';
 import {
-  FIT_STEPS, PL_ASPECTS, PL_FONT_CSS, PL_LAYOUTS, PriceBoard, fitStart, parsePriceText, serializePriceText,
+  FIT_STEPS, PL_ASPECTS, PL_FONT_CSS, PL_GU, PL_LAYOUTS, PriceBoard, fitStart, parsePriceText, serializePriceText,
   type PLAspect, type PLItem, type PLLayout, type PLSection, type PriceData,
 } from '@/components/PriceBoard';
 import { Scaled } from '@/components/BrandAssets';
@@ -89,6 +89,213 @@ const PRESETS: { name: string; layout: PLLayout; theme: PosterThemeId; illus: st
       ],
     },
   },
+  {
+    name: 'Trà quán thư pháp', layout: 'enso', theme: 'red', illus: [],
+    data: {
+      title: 'Trà Thất', subtitle: 'Một chén trà · một khoảng lặng', note: 'Nước trà châm thêm miễn phí',
+      sections: [
+        { title: 'Trà', cols: ['Ấm nhỏ', 'Ấm lớn'], items: [
+          { name: 'Trà Thái Nguyên', price: '45.000đ', price2: '70.000đ' }, { name: 'Trà sen Tây Hồ', price: '65.000đ', price2: '110.000đ', badge: 'hot' },
+          { name: 'Trà ô long', price: '55.000đ', price2: '90.000đ' }, { name: 'Bạch trà', price: '75.000đ', price2: '120.000đ', badge: 'new' },
+        ] },
+        { title: 'Bánh trà', items: [
+          { name: 'Bánh đậu xanh', price: '25.000đ', desc: 'Hải Dương, ít ngọt' }, { name: 'Chè lam', price: '20.000đ' }, { name: 'Mứt gừng', price: '20.000đ' },
+        ] },
+      ],
+    },
+  },
+  {
+    name: 'Cơm nhà gạch bông', layout: 'tile', theme: 'blue', illus: [],
+    data: {
+      title: 'Cơm Nhà Thu Hà', subtitle: 'Vị Sài Gòn xưa', note: 'Cơm thêm miễn phí',
+      sections: [
+        { title: 'Món mặn', items: [
+          { name: 'Cá kho tộ', price: '69.000đ', badge: 'hot' }, { name: 'Thịt kho trứng', price: '59.000đ' },
+          { name: 'Sườn ram mặn', price: '65.000đ' }, { name: 'Gà kho gừng', price: '62.000đ' },
+        ] },
+        { title: 'Canh & rau', items: [
+          { name: 'Canh chua cá lóc', price: '79.000đ', desc: 'Nồi 2–3 người' }, { name: 'Canh khổ qua nhồi thịt', price: '55.000đ' }, { name: 'Rau muống xào tỏi', price: '35.000đ' },
+        ] },
+        { title: 'Nước', items: [{ name: 'Trà đá', price: '3.000đ' }, { name: 'Nước sâm', price: '15.000đ', badge: 'new' }] },
+      ],
+    },
+  },
+  {
+    name: 'Diner retro', layout: 'retro', theme: 'orange', illus: [],
+    data: {
+      title: 'Quốc Bảo Diner', subtitle: 'Burger · khoai · milkshake', note: 'Have a groovy day!',
+      sections: [
+        { title: 'Burger', items: [
+          { name: 'Burger bò khói', price: '79.000đ', badge: 'hot' }, { name: 'Burger gà giòn', price: '69.000đ' }, { name: 'Hotdog phô mai', price: '49.000đ' },
+        ] },
+        { title: 'Ăn kèm', items: [{ name: 'Khoai tây lốc xoáy', price: '35.000đ' }, { name: 'Hành tây chiên', price: '39.000đ', badge: 'new' }] },
+        { title: 'Milkshake', cols: ['M', 'L'], items: [
+          { name: 'Dâu', price: '45.000đ', price2: '55.000đ' }, { name: 'Socola', price: '45.000đ', price2: '55.000đ' }, { name: 'Vani', price: '42.000đ', price2: '52.000đ' },
+        ] },
+      ],
+    },
+  },
+  {
+    name: 'Tiệm chè dễ thương', layout: 'cute', theme: 'pink', illus: [],
+    data: {
+      title: 'Chè Bảo Ngọc', subtitle: 'Ngọt ngào mỗi ngày', note: 'Thêm topping 5.000đ',
+      sections: [
+        { title: 'Chè', items: [
+          { name: 'Chè khúc bạch', price: '35.000đ', badge: 'hot' }, { name: 'Chè Thái sầu riêng', price: '39.000đ' },
+          { name: 'Chè bưởi', price: '25.000đ' }, { name: 'Sương sa hạt lựu', price: '25.000đ', badge: 'new' },
+        ] },
+        { title: 'Tàu hũ & sữa chua', items: [{ name: 'Tàu hũ trân châu', price: '25.000đ' }, { name: 'Sữa chua nếp cẩm', price: '25.000đ' }] },
+      ],
+    },
+  },
+  {
+    name: 'Bánh mì mộc', layout: 'kraft', theme: 'coffee', illus: [],
+    data: { title: 'Bánh Mì', subtitle: 'Nướng lò mỗi sáng', note: 'Đặt trước 10 ổ giảm 10%', sections: [
+      { title: 'Bánh mì kẹp', items: [{ name: 'Thịt nguội pa-tê', price: '25.000đ', badge: 'hot' }, { name: 'Xíu mại', price: '22.000đ' }, { name: 'Gà xé', price: '25.000đ' }, { name: 'Trứng ốp la', price: '18.000đ' }, { name: 'Chả cá', price: '22.000đ', badge: 'new' }] },
+      { title: 'Bánh ngọt', items: [{ name: 'Bánh mì bơ tỏi', price: '15.000đ' }, { name: 'Bánh mì sữa', price: '12.000đ' }, { name: 'Bánh su kem (hộp 6)', price: '35.000đ' }] },
+      { title: 'Uống kèm', items: [{ name: 'Sữa đậu nành', price: '10.000đ' }, { name: 'Cà phê sữa', price: '20.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Cà phê rang xay', layout: 'kraft', theme: 'amber', illus: [],
+    data: { title: 'Cà Phê Hạt', subtitle: 'Rang mộc · Xay tại chỗ', note: 'Miễn phí xay theo máy pha', sections: [
+      { title: 'Hạt rang', cols: ['250g', '500g'], items: [{ name: 'Robusta Buôn Ma Thuột', price: '75.000đ', price2: '140.000đ', badge: 'hot' }, { name: 'Arabica Cầu Đất', price: '120.000đ', price2: '230.000đ' }, { name: 'Culi đậm', price: '85.000đ', price2: '160.000đ' }, { name: 'Phối blend nhà làm', price: '95.000đ', price2: '180.000đ', badge: 'new' }] },
+      { title: 'Dụng cụ', items: [{ name: 'Phin nhôm', price: '35.000đ' }, { name: 'Phin inox cao cấp', price: '120.000đ' }, { name: 'Giấy lọc (100 tờ)', price: '45.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Bar cocktail', layout: 'neon', theme: 'pink', illus: [],
+    data: { title: 'Cocktails', subtitle: 'Happy hour 18h – 20h', note: 'Chỉ phục vụ khách trên 18 tuổi', sections: [
+      { title: 'Signature', items: [{ name: 'Sài Gòn Sunset', price: '149.000đ', desc: 'Rum, chanh dây, sả', badge: 'hot' }, { name: 'Lotus Sour', price: '139.000đ', desc: 'Gin, trà sen, lòng trắng trứng' }, { name: 'Phố Đêm', price: '159.000đ', badge: 'new' }] },
+      { title: 'Classic', items: [{ name: 'Mojito', price: '119.000đ' }, { name: 'Margarita', price: '129.000đ' }, { name: 'Negroni', price: '139.000đ' }, { name: 'Old Fashioned', price: '149.000đ' }] },
+      { title: 'Bia', items: [{ name: 'Bia thủ công tap', price: '79.000đ' }, { name: 'Bia chai nhập', price: '65.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Trà sữa đêm', layout: 'neon', theme: 'violet', illus: [],
+    data: { title: 'Trà Sữa', subtitle: 'Mở cửa tới 23h', note: 'Thêm topping 8k', sections: [
+      { title: 'Trà sữa', cols: ['M', 'L'], items: [{ name: 'Trà sữa trân châu đường đen', price: '35.000đ', price2: '42.000đ', badge: 'hot' }, { name: 'Trà sữa khoai môn', price: '35.000đ', price2: '42.000đ' }, { name: 'Trà sữa matcha', price: '38.000đ', price2: '45.000đ' }, { name: 'Sữa tươi kem cheese', price: '39.000đ', price2: '46.000đ', badge: 'new' }] },
+      { title: 'Trà trái cây', cols: ['M', 'L'], items: [{ name: 'Trà đào', price: '32.000đ', price2: '39.000đ' }, { name: 'Trà vải', price: '32.000đ', price2: '39.000đ' }, { name: 'Trà chanh dây', price: '30.000đ', price2: '37.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Quán ốc', layout: 'band', theme: 'red', illus: [],
+    data: { title: 'Ốc Ngon', subtitle: 'Tươi sống mỗi ngày · Giá theo đĩa', note: 'Có phục vụ mang về', sections: [
+      { title: 'Ốc', items: [{ name: 'Ốc hương rang muối ớt', price: '120.000đ', badge: 'hot' }, { name: 'Ốc len xào dừa', price: '85.000đ' }, { name: 'Ốc móng tay xào bơ tỏi', price: '95.000đ' }, { name: 'Ốc bươu nhồi thịt', price: '90.000đ' }] },
+      { title: 'Nghêu · Sò', items: [{ name: 'Nghêu hấp sả', price: '65.000đ' }, { name: 'Sò điệp nướng mỡ hành', price: '110.000đ', badge: 'new' }, { name: 'Sò huyết cháy tỏi', price: '95.000đ' }] },
+      { title: 'Ăn kèm', items: [{ name: 'Bánh mì', price: '5.000đ' }, { name: 'Rau muống xào tỏi', price: '45.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Gà rán', layout: 'band', theme: 'orange', illus: [],
+    data: { title: 'Gà Giòn', subtitle: 'Giòn rụm · Nóng hổi', note: 'Giao tận nơi bán kính 3km', sections: [
+      { title: 'Gà rán', cols: ['1 miếng', '3 miếng'], items: [{ name: 'Gà rán truyền thống', price: '35.000đ', price2: '99.000đ', badge: 'hot' }, { name: 'Gà sốt cay Hàn', price: '39.000đ', price2: '109.000đ' }, { name: 'Gà mắm tỏi', price: '39.000đ', price2: '109.000đ', badge: 'new' }] },
+      { title: 'Combo', items: [{ name: 'Combo 1 người', price: '69.000đ', desc: '2 miếng gà + khoai + nước' }, { name: 'Combo gia đình', price: '219.000đ', desc: '6 miếng gà + 2 khoai lớn + 4 nước' }] },
+      { title: 'Món phụ', items: [{ name: 'Khoai tây chiên', price: '25.000đ' }, { name: 'Salad bắp cải', price: '20.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Phở · Bún', layout: 'bold', theme: 'red', illus: [],
+    data: { title: 'Phở Bò', subtitle: 'Nước dùng ninh 12 giờ', note: 'Thêm bánh / thêm thịt 15k', sections: [
+      { title: 'Phở', cols: ['Thường', 'Đặc biệt'], items: [{ name: 'Phở tái', price: '50.000đ', price2: '65.000đ' }, { name: 'Phở tái nạm gầu', price: '55.000đ', price2: '70.000đ', badge: 'hot' }, { name: 'Phở bò viên', price: '50.000đ', price2: '65.000đ' }, { name: 'Phở gà', price: '45.000đ', price2: '60.000đ' }] },
+      { title: 'Bún', cols: ['Thường', 'Đặc biệt'], items: [{ name: 'Bún bò Huế', price: '50.000đ', price2: '65.000đ' }, { name: 'Bún chả Hà Nội', price: '50.000đ', price2: '65.000đ', badge: 'new' }] },
+      { title: 'Thêm', items: [{ name: 'Quẩy', price: '5.000đ' }, { name: 'Trứng chần', price: '8.000đ' }, { name: 'Trà đá', price: '3.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Tiệm giặt sấy', layout: 'bold', theme: 'blue', illus: [],
+    data: { title: 'Giặt Sấy', subtitle: 'Lấy trong ngày', note: 'Giao nhận miễn phí từ 5kg', sections: [
+      { title: 'Giặt theo ký', items: [{ name: 'Giặt sấy gấp', price: '18.000đ/kg', badge: 'hot' }, { name: 'Giặt hấp đồ trắng', price: '25.000đ/kg' }, { name: 'Giặt nhanh 3 giờ', price: '28.000đ/kg', badge: 'new' }] },
+      { title: 'Giặt riêng', items: [{ name: 'Chăn mền', price: '60.000đ' }, { name: 'Áo vest', price: '80.000đ' }, { name: 'Giày thể thao', price: '50.000đ' }, { name: 'Gấu bông lớn', price: '70.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Bún bò Huế', layout: 'tile', theme: 'red', illus: [],
+    data: { title: 'Bún Bò Huế', subtitle: 'Chuẩn vị cố đô', note: 'Thêm chả cua 15k', sections: [
+      { title: 'Bún', cols: ['Nhỏ', 'Lớn'], items: [{ name: 'Bún bò tái', price: '40.000đ', price2: '50.000đ' }, { name: 'Bún bò giò heo', price: '45.000đ', price2: '55.000đ', badge: 'hot' }, { name: 'Bún bò đặc biệt', price: '55.000đ', price2: '65.000đ' }, { name: 'Bún bò chả cua', price: '45.000đ', price2: '55.000đ', badge: 'new' }] },
+      { title: 'Ăn kèm', items: [{ name: 'Giò heo thêm', price: '20.000đ' }, { name: 'Huyết', price: '5.000đ' }, { name: 'Rau sống', price: 'Miễn phí' }] },
+      { title: 'Uống', items: [{ name: 'Trà đá', price: '3.000đ' }, { name: 'Nước sâm', price: '12.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Bánh xèo miền Tây', layout: 'retro', theme: 'orange', illus: [],
+    data: { title: 'Bánh Xèo', subtitle: 'Giòn rụm · Đổ tại chỗ', note: 'Mở cửa 15h – 22h', sections: [
+      { title: 'Bánh xèo', items: [{ name: 'Bánh xèo tôm thịt', price: '45.000đ', badge: 'hot' }, { name: 'Bánh xèo hải sản', price: '60.000đ' }, { name: 'Bánh xèo chay', price: '35.000đ' }, { name: 'Bánh khọt (10 cái)', price: '50.000đ', badge: 'new' }] },
+      { title: 'Món thêm', items: [{ name: 'Gỏi cuốn (2 cuốn)', price: '20.000đ' }, { name: 'Chả giò (5 cuốn)', price: '35.000đ' }] },
+      { title: 'Uống', items: [{ name: 'Nước mía', price: '15.000đ' }, { name: 'Sữa đậu nành', price: '12.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Kem · sinh tố', layout: 'cute', theme: 'pink', illus: [],
+    data: { title: 'Kem Tươi', subtitle: 'Mát lạnh mùa hè', note: 'Mua 5 tặng 1', sections: [
+      { title: 'Kem ly', cols: ['1 viên', '2 viên'], items: [{ name: 'Kem dâu', price: '20.000đ', price2: '35.000đ' }, { name: 'Kem socola', price: '20.000đ', price2: '35.000đ' }, { name: 'Kem dừa sầu riêng', price: '25.000đ', price2: '45.000đ', badge: 'hot' }, { name: 'Kem matcha', price: '25.000đ', price2: '45.000đ' }] },
+      { title: 'Sinh tố', items: [{ name: 'Sinh tố bơ', price: '35.000đ', badge: 'hot' }, { name: 'Sinh tố xoài', price: '30.000đ' }, { name: 'Sinh tố mãng cầu', price: '30.000đ', badge: 'new' }] },
+    ] },
+  },
+  {
+    name: 'Tiệm tóc nam', layout: 'bold', theme: 'ink', illus: [],
+    data: { title: 'Barber', subtitle: 'Cắt · Gội · Cạo', note: 'Đặt lịch qua Zalo', sections: [
+      { title: 'Cắt tóc', items: [{ name: 'Cắt tóc nam', price: '80.000đ', badge: 'hot' }, { name: 'Cắt + gội + sấy', price: '120.000đ' }, { name: 'Cắt cho bé', price: '60.000đ' }] },
+      { title: 'Dịch vụ', items: [{ name: 'Cạo mặt khăn nóng', price: '50.000đ' }, { name: 'Uốn con sâu', price: '350.000đ', badge: 'new' }, { name: 'Nhuộm thời trang', price: '400.000đ' }, { name: 'Ráy tai', price: '40.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Lẩu nướng', layout: 'chalk', theme: 'red', illus: ['fire', 'pizza'],
+    data: { title: 'Lẩu Nướng', subtitle: 'Ăn thả ga', note: 'Phụ thu nước lẩu 30k', sections: [
+      { title: 'Lẩu', cols: ['Nhỏ', 'Lớn'], items: [{ name: 'Lẩu Thái hải sản', price: '199.000đ', price2: '299.000đ', badge: 'hot' }, { name: 'Lẩu bò nhúng giấm', price: '219.000đ', price2: '319.000đ' }, { name: 'Lẩu nấm chay', price: '159.000đ', price2: '229.000đ' }] },
+      { title: 'Nướng', items: [{ name: 'Ba chỉ bò Mỹ', price: '129.000đ' }, { name: 'Sườn heo nướng mật ong', price: '119.000đ', badge: 'new' }, { name: 'Mực nướng sa tế', price: '139.000đ' }, { name: 'Rau củ nướng', price: '49.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Sushi', layout: 'enso', theme: 'ink', illus: [],
+    data: { title: 'Sushi', subtitle: 'Tươi mỗi ngày', note: 'Combo trưa giảm 15%', sections: [
+      { title: 'Sushi', cols: ['2 miếng', 'Đĩa 6'], items: [{ name: 'Cá hồi', price: '45.000đ', price2: '120.000đ', badge: 'hot' }, { name: 'Cá ngừ', price: '50.000đ', price2: '135.000đ' }, { name: 'Lươn nướng', price: '55.000đ', price2: '150.000đ' }] },
+      { title: 'Maki', items: [{ name: 'California', price: '89.000đ' }, { name: 'Cuộn cá hồi bơ', price: '99.000đ', badge: 'new' }, { name: 'Cuộn tempura tôm', price: '109.000đ' }] },
+      { title: 'Canh · Uống', items: [{ name: 'Súp miso', price: '25.000đ' }, { name: 'Trà xanh Nhật', price: '20.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Nước ép', layout: 'cards', theme: 'amber', illus: ['bubble_tea'],
+    data: { title: 'Nước Ép', subtitle: 'Tươi nguyên chất', note: 'Không đường theo yêu cầu', sections: [
+      { title: 'Nước ép', cols: ['M', 'L'], items: [{ name: 'Cam vắt', price: '30.000đ', price2: '38.000đ', badge: 'hot' }, { name: 'Dưa hấu', price: '28.000đ', price2: '35.000đ' }, { name: 'Cà rốt táo', price: '32.000đ', price2: '40.000đ' }, { name: 'Thơm cần tây', price: '35.000đ', price2: '42.000đ', badge: 'new' }] },
+      { title: 'Detox', items: [{ name: 'Xanh detox', price: '45.000đ' }, { name: 'Đỏ năng lượng', price: '45.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Tiệm hoa', layout: 'elegant', theme: 'rose', illus: [],
+    data: { title: 'Tiệm Hoa', subtitle: 'Giao hoa tận nơi', note: 'Thiệp viết tay miễn phí', sections: [
+      { title: 'Bó hoa', items: [{ name: 'Bó hồng 10 bông', price: '250.000đ', badge: 'hot' }, { name: 'Bó hồng 20 bông', price: '450.000đ' }, { name: 'Bó hướng dương', price: '300.000đ' }, { name: 'Bó tulip', price: '550.000đ', badge: 'new' }] },
+      { title: 'Lẵng · Kệ', items: [{ name: 'Lẵng khai trương', price: '800.000đ' }, { name: 'Kệ chúc mừng 2 tầng', price: '1.200.000đ' }, { name: 'Hộp hoa sáp', price: '350.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Bò bít tết đường phố', layout: 'kraft', theme: 'coffee', illus: [],
+    data: { title: 'Bít Tết', subtitle: 'Chảo gang nóng hổi', note: 'Thêm bánh mì 5k', sections: [
+      { title: 'Bít tết', items: [{ name: 'Bò bít tết trứng', price: '59.000đ', badge: 'hot' }, { name: 'Bò + pa-tê + xúc xích', price: '75.000đ' }, { name: 'Thăn bò Úc 200g', price: '149.000đ', badge: 'new' }, { name: 'Gà áp chảo', price: '55.000đ' }] },
+      { title: 'Món phụ', items: [{ name: 'Khoai tây chiên', price: '25.000đ' }, { name: 'Salad dầu giấm', price: '20.000đ' }, { name: 'Nước ngọt', price: '15.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Karaoke', layout: 'neon', theme: 'violet', illus: [],
+    data: { title: 'Karaoke', subtitle: 'Âm thanh chuẩn · Phòng cách âm', note: 'Giá đã gồm VAT', sections: [
+      { title: 'Phòng', cols: ['Trước 18h', 'Sau 18h'], items: [{ name: 'Phòng nhỏ (6 người)', price: '99.000đ', price2: '149.000đ' }, { name: 'Phòng vừa (12 người)', price: '149.000đ', price2: '229.000đ', badge: 'hot' }, { name: 'Phòng VIP (20 người)', price: '249.000đ', price2: '359.000đ', badge: 'new' }] },
+      { title: 'Đồ uống', items: [{ name: 'Bia lon', price: '25.000đ' }, { name: 'Nước ngọt', price: '15.000đ' }, { name: 'Đĩa trái cây', price: '99.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Phòng gym', layout: 'band', theme: 'navy', illus: [],
+    data: { title: 'Gym & Fitness', subtitle: 'Mở cửa 5h – 22h', note: 'Tặng 1 buổi PT khi đăng ký 6 tháng', sections: [
+      { title: 'Gói tập', items: [{ name: 'Vé ngày', price: '50.000đ' }, { name: '1 tháng', price: '450.000đ', badge: 'hot' }, { name: '3 tháng', price: '1.200.000đ' }, { name: '12 tháng', price: '3.900.000đ', badge: 'new' }] },
+      { title: 'Huấn luyện viên', cols: ['10 buổi', '20 buổi'], items: [{ name: 'PT 1 kèm 1', price: '2.500.000đ', price2: '4.500.000đ' }, { name: 'Yoga nhóm', price: '800.000đ', price2: '1.500.000đ' }] },
+    ] },
+  },
+  {
+    name: 'Bông lan trứng muối', layout: 'menu', theme: 'amber', illus: ['birthday_cake', 'wrapped_gift'],
+    data: { title: 'Bông Lan', subtitle: 'Trứng muối · Chà bông', note: 'Đặt trước 1 ngày', sections: [
+      { title: 'Bánh', cols: ['Hộp nhỏ', 'Hộp lớn'], items: [{ name: 'Bông lan trứng muối', price: '65.000đ', price2: '120.000đ', badge: 'hot' }, { name: 'Bông lan phô mai', price: '70.000đ', price2: '130.000đ' }, { name: 'Bông lan cuộn', price: '60.000đ', price2: '110.000đ', badge: 'new' }] },
+      { title: 'Bánh khác', items: [{ name: 'Bánh flan (hộp 6)', price: '45.000đ' }, { name: 'Su kem (hộp 10)', price: '55.000đ' }, { name: 'Bánh bò thốt nốt', price: '35.000đ' }] },
+    ] },
+  },
 ];
 
 const chip = (on: boolean) => `px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors ${on ? 'bg-mv-accent text-white border-mv-accent' : 'border-mv-hair text-slate-300 hover:text-mv-fg hover:border-mv-hair-strong'}`;
@@ -127,10 +334,11 @@ export default function PriceListPage() {
   const [pasteText, setPasteText] = useState('');
   const [titleIdx, setTitleIdx] = useState(0);
   const [busy, setBusy] = useState(false);
+  const [gu, setGu] = useState('all');
   const nodeRef = useRef<HTMLDivElement | null>(null);
   const bodyRef = useRef<HTMLDivElement | null>(null);
   const view3d = useRef<Mockup3DHandle | null>(null);
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [scene3d, setScene3d] = useState<PL3DScene | null>(null); // null = tự theo khổ (A4 để bàn, còn lại treo tường)
   const [frame3d, setFrame3d] = useState<PL3DFrame>('black');
 
@@ -247,8 +455,14 @@ export default function PriceListPage() {
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
         <div className="space-y-4 min-w-0">
           <CollapsibleSection title="1 · Mẫu">
+            <div className="flex flex-wrap gap-1.5 mb-3" data-testid="pl-gu">
+              {[{ id: 'all', name: 'Tất cả' }, ...PL_GU].map((g) => (
+                <button key={g.id} type="button" onClick={() => setGu(g.id)}
+                  className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${gu === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+              ))}
+            </div>
             <div className="flex flex-wrap gap-2">
-              {PRESETS.map((p) => <button key={p.name} type="button" onClick={() => loadPreset(p)} className={chip(data === p.data)}>{p.name}</button>)}
+              {PRESETS.filter((p) => gu === 'all' || PL_GU.find((g) => g.id === gu)?.layouts.includes(p.layout)).map((p) => <button key={p.name} type="button" data-mau={p.layout} onClick={() => loadPreset(p)} className={chip(data === p.data)}>{p.name}</button>)}
             </div>
           </CollapsibleSection>
 
@@ -376,6 +590,7 @@ export default function PriceListPage() {
               </div>
             )}
           </div>
+          {tab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d} rebuildKey={JSON.stringify([fitKey, idx, themeId, scene, frame3d])} refitKey={`${aspect}|${scene}`} debounce={600} className="rounded-lg aspect-[4/5] w-full" />}
           {tab === '3d' && (
             <div className="glass-panel rounded-2xl p-3 border border-mv-hair space-y-2.5" data-testid="pl-3d">
               <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([fitKey, idx, themeId, scene, frame3d])} refitKey={`${aspect}|${scene}`} debounce={600} className="rounded-lg aspect-[4/5] w-full" />

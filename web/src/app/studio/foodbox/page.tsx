@@ -9,6 +9,7 @@ import {
   FB_FIELDS, FB_FONTS, FB_FONT_CSS, FB_KINDS, FB_PALETTES, FoodboxDieline, HeroThumb,
   fbDieline, fbLook, fbLooksFor, fbSize, fbSizesFor, fbSpecFor, useFbFonts,
   type FbData, type FbKind, type FbSpec,
+  FB_STYLES,
 } from '@/lib/foodbox-engine';
 import { svgFileBlob, svgToSizedPdf } from '@/lib/svg-export';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
@@ -46,7 +47,8 @@ function FoodboxStudio() {
   const [logo, setLogo] = useState('');
   const [touched, setTouched] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
+  const [styleFilter, setStyleFilter] = useState('all');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
 
@@ -128,12 +130,18 @@ function FoodboxStudio() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${looks.length})`}>
+              <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="fb-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...FB_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {looks.map((l) => {
+                {looks.filter((l) => styleFilter === 'all' || l.pattern === styleFilter).map((l) => {
                   const on = spec.look === l.id;
                   const tSpec: FbSpec = { ...spec, look: l.id, palette: l.palette, font: l.font };
                   return (
-                    <button key={l.id} type="button" onClick={() => pickLook(l.id)} data-testid="fb-tpl" data-active={on}
+                    <button key={l.id} type="button" onClick={() => pickLook(l.id)} data-testid="fb-tpl" data-mau={l.id} data-active={on}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm aspect-[4/3] bg-white grid place-items-center">
                         <HeroThumb spec={tSpec} data={touched ? data : l.data} logo={logo || undefined} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -211,6 +219,7 @@ function FoodboxStudio() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
+            {tab !== '3d' && <Mockup3DView hidden ref={view3d} build={build3d(spec, data, logo)} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={300} className="rounded-lg aspect-[4/3] w-full" />}
             {tab === '3d' ? (
               <Mockup3DView ref={view3d} build={build3d(spec, data, logo)} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={300} className="rounded-lg aspect-[4/3] w-full" />
             ) : die && (

@@ -54,6 +54,8 @@ export const CT_INKS: CtInk[] = [
   { id: 'brown', name: 'Nâu đậm', hex: '#5A3519' },
   { id: 'orange', name: 'Cam', hex: '#E0661B' },
   { id: 'pink', name: 'Hồng', hex: '#D63A78' },
+  { id: 'teal', name: 'Xanh ngọc', hex: '#0F7C78' },
+  { id: 'purple', name: 'Tím', hex: '#5B2C8F' },
 ];
 export const ctInk = (id: string) => CT_INKS.find((i) => i.id === id) || CT_INKS[0];
 
@@ -66,6 +68,10 @@ export const CT_PALETTES: CtPalette[] = [
   { id: 'yellow', name: 'Vàng vui', bg: '#F7C833', ink: '#2B1A10', accent: '#E0462B', onAccent: '#FFFFFF', inside: '#E0462B' },
   { id: 'mint', name: 'Xanh bạc hà', bg: '#CFEBDD', ink: '#174A35', accent: '#1F7A55', onAccent: '#FFFFFF', inside: '#1F7A55' },
   { id: 'lilac', name: 'Tím lilac', bg: '#E2D8F2', ink: '#3A2560', accent: '#7A4CC2', onAccent: '#FFFFFF', inside: '#7A4CC2' },
+  { id: 'coral', name: 'San hô', bg: '#FFD9CC', ink: '#5A1E12', accent: '#E8553A', onAccent: '#FFFFFF', inside: '#E8553A' },
+  { id: 'sky', name: 'Xanh trời', bg: '#D6E9FA', ink: '#16365A', accent: '#2C7BC9', onAccent: '#FFFFFF', inside: '#2C7BC9' },
+  { id: 'sage', name: 'Xanh sage', bg: '#DCE5D6', ink: '#24392A', accent: '#5B7A4E', onAccent: '#FFFFFF', inside: '#5B7A4E' },
+  { id: 'cream', name: 'Kem · nâu', bg: '#F3EAD8', ink: '#3B2716', accent: '#8E5A2B', onAccent: '#FFFFFF', inside: '#8E5A2B' },
 ];
 export const ctPalette = (id: string) => CT_PALETTES.find((p) => p.id === id) || CT_PALETTES[0];
 
@@ -78,11 +84,13 @@ export const CT_FONTS: CtFont[] = [
   { id: 'stencil', name: 'Stencil', family: 'Saira Stencil One', weight: 400 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const ctFont = (id: string) => CT_FONTS.find((f) => f.id === id) || CT_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Dancing Script';
-export const CT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Saira+Stencil+One&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&display=swap');`;
+export const CT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Saira+Stencil+One&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&display=swap');`;
 
 export function useCtFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -114,6 +122,14 @@ export const CT_LAYOUTS: { id: string; name: string }[] = [
   { id: 'stripe', name: 'Sọc chéo' },
   { id: 'pattern', name: 'Hoạ tiết' },
   { id: 'minimal', name: 'Tối giản' },
+  { id: 'enso', name: 'Thư pháp · ensō' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro cầu vồng' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const CT_GU: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'enso', name: 'Thư pháp', layouts: ['enso'] }, { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] }, { id: 'cute', name: 'Dễ thương', layouts: ['cute'] }, { id: 'mini', name: 'Tối giản', layouts: ['minimal'] },
 ];
 export type CtIcon = 'fragile' | 'up' | 'dry' | 'stack';
 export const CT_ICONS: { id: CtIcon; name: string }[] = [
@@ -163,7 +179,176 @@ export const CT_TEMPLATES: CtTemplate[] = [
   { id: 'm-navy-corner', name: 'Đồng hồ · navy góc', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'navy', layout: 'corner', font: 'playfair', icons: [] } },
   { id: 'm-black-band', name: 'Nước hoa · đen dải', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'black', layout: 'band', font: 'montserrat', icons: [] } },
   { id: 'm-yellow-center', name: 'Đồ chơi · vàng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'yellow', layout: 'center', font: 'baloo', icons: [] } },
+  { id: 'rsc-enso', name: 'Thư pháp · trà đạo kraft', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'pink', layout: 'enso', font: 'brush', icons: ['fragile', 'up'] } },
+  { id: 'm-enso', name: 'Thư pháp · mailer đen son', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'black', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'rsc-tile', name: 'Gạch bông · gốm sứ', spec: { style: 'rsc', board: 'white', print: '2', inks: ['navy', 'orange'], palette: 'pink', layout: 'tile', font: 'playfair', icons: ['fragile', 'up'] } },
+  { id: 'm-tile', name: 'Gạch bông · mailer navy', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'navy', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'rsc-retro', name: 'Retro · cầu vồng kraft', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'orange'], palette: 'pink', layout: 'retro', font: 'bungee', icons: ['up', 'dry'] } },
+  { id: 'm-retro', name: 'Retro · mailer vàng vui', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'yellow', layout: 'retro', font: 'bungee', icons: [] } },
+  { id: 'rsc-cute', name: 'Dễ thương · trắng hồng', spec: { style: 'rsc', board: 'white', print: '2', inks: ['brown', 'pink'], palette: 'pink', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm-cute', name: 'Dễ thương · mailer bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['green', 'green'], palette: 'mint', layout: 'cute', font: 'baloo', icons: [] } },
   { id: 'm-kraft-red', name: 'Mailer kraft · chữ đỏ', spec: { style: 'mailer', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'pink', layout: 'band', font: 'oswald', icons: ['fragile'] } },
+  { id: 'rsc-cute-kraft', name: 'Dễ thương · kraft hồng', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'pink'], palette: 'pink', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm-enso-kraft', name: 'Thư pháp · mailer kraft', spec: { style: 'mailer', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'pink', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'rsc-retro-white', name: 'Retro · trắng đỏ navy', spec: { style: 'rsc', board: 'white', print: '2', inks: ['red', 'navy'], palette: 'pink', layout: 'retro', font: 'bungee', icons: ['up'] } },
+  { id: 'm-tile-kraft', name: 'Gạch bông · mailer kraft', spec: { style: 'mailer', board: 'kraft', print: '2', inks: ['navy', 'navy'], palette: 'navy', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'rsc-enso-white', name: 'Thư pháp · trắng son', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'red'], palette: 'pink', layout: 'enso', font: 'brush', icons: ['fragile', 'up'] } },
+  { id: 'm-cute-pink', name: 'Dễ thương · mailer hồng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'pink', layout: 'cute', font: 'baloo', icons: [] } },
+  { id: 'rsc-enso-kraft', name: 'Thư pháp · kraft son', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'pink', layout: 'enso', font: 'brush', icons: ['fragile', 'up'] } },
+  { id: 'm-tile-mint', name: 'Gạch bông · mailer bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'mint', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm-retro-yellow', name: 'Retro · mailer vàng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'orange'], palette: 'yellow', layout: 'retro', font: 'bungee', icons: [] } },
+  { id: 'rsc-cute-white', name: 'Dễ thương · thùng trắng', spec: { style: 'rsc', board: 'white', print: '2', inks: ['red', 'navy'], palette: 'pink', layout: 'cute', font: 'baloo', icons: ['up'] } },
+  { id: 'm60-rsc-band-pink-0', name: 'Mỹ phẩm sỉ · dải xanh ngọc', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'teal'], palette: 'pink', layout: 'band', font: 'oswald', icons: ['up','dry'] } },
+  { id: 'm60-rsc-minimal-pink-1', name: 'Nước hoa · trắng tím', spec: { style: 'rsc', board: 'white', print: '2', inks: ['purple', 'purple'], palette: 'pink', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm60-rsc-corner-pink-2', name: 'Thuỷ sản · kraft xanh', spec: { style: 'rsc', board: 'kraft', print: '1', inks: ['teal', 'teal'], palette: 'pink', layout: 'corner', font: 'montserrat', icons: ['up','stack'] } },
+  { id: 'm60-rsc-stripe-pink-3', name: 'Thiết bị y tế · sọc ngọc', spec: { style: 'rsc', board: 'white', print: '2', inks: ['navy', 'teal'], palette: 'pink', layout: 'stripe', font: 'montserrat', icons: IC_ALL } },
+  { id: 'm60-rsc-tile-pink-4', name: 'Gạch bông · kraft tím', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'purple'], palette: 'pink', layout: 'tile', font: 'playfair', icons: ['fragile','up'] } },
+  { id: 'm60-rsc-cute-pink-5', name: 'Dễ thương · tím hồng', spec: { style: 'rsc', board: 'white', print: '2', inks: ['purple', 'pink'], palette: 'pink', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm60-rsc-retro-pink-6', name: 'Retro · kraft xanh ngọc', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'teal'], palette: 'pink', layout: 'retro', font: 'bungee', icons: ['up'] } },
+  { id: 'm60-rsc-center-pink-7', name: 'Nước uống · trắng ngọc', spec: { style: 'rsc', board: 'white', print: '1', inks: ['teal', 'teal'], palette: 'pink', layout: 'center', font: 'oswald', icons: ['up','dry'] } },
+  { id: 'm60-mailer-pattern-coral-8', name: 'Bánh kẹo · san hô', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'coral', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm60-mailer-band-sky-9', name: 'Đồ bé · xanh trời', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'sky', layout: 'band', font: 'montserrat', icons: [] } },
+  { id: 'm60-mailer-minimal-sage-10', name: 'Organic · sage', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['green', 'green'], palette: 'sage', layout: 'minimal', font: 'playfair', icons: [] } },
+  { id: 'm60-mailer-corner-cream-11', name: 'Gốm handmade · kem', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'cream', layout: 'corner', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm60-mailer-cute-coral-12', name: 'Dễ thương · san hô', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'coral', layout: 'cute', font: 'baloo', icons: [] } },
+  { id: 'm60-mailer-retro-sky-13', name: 'Retro · xanh trời', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'sky', layout: 'retro', font: 'bungee', icons: [] } },
+  { id: 'm60-mailer-enso-sage-14', name: 'Thư pháp · trà sage', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['green', 'green'], palette: 'sage', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'm60-mailer-tile-cream-15', name: 'Gạch bông · kem nâu', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'cream', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm76-rsc-band-coral-0', name: 'Shop online · kraft đỏ dải', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'coral', layout: 'band', font: 'oswald', icons: ['fragile', 'up'] } },
+  { id: 'm76-rsc-stencil-pink-1', name: 'Đồ gốm · kraft dễ vỡ', spec: { style: 'rsc', board: 'kraft', print: '1', inks: ['red', 'red'], palette: 'pink', layout: 'stencil', font: 'stencil', icons: IC_ALL } },
+  { id: 'm76-rsc-center-sage-2', name: 'Nông sản · kraft xanh lá', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'green'], palette: 'sage', layout: 'center', font: 'montserrat', icons: ['up', 'dry'] } },
+  { id: 'm76-mailer-cute-pink-3', name: 'Mỹ phẩm · trắng hồng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'pink', layout: 'cute', font: 'baloo', icons: [] } },
+  { id: 'm76-mailer-minimal-sky-4', name: 'Thời trang · trắng tối giản navy', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'sky', layout: 'minimal', font: 'montserrat', icons: [] } },
+  { id: 'm76-mailer-pattern-yellow-5', name: 'Tiệm bánh · trắng hoạ tiết vàng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'yellow', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm76-mailer-corner-cream-6', name: 'Cà phê hạt · kraft nâu góc', spec: { style: 'mailer', board: 'kraft', print: '1', inks: ['brown', 'brown'], palette: 'cream', layout: 'corner', font: 'playfair', icons: ['dry'] } },
+  { id: 'm76-mailer-enso-cream-7', name: 'Trà · kraft thư pháp', spec: { style: 'mailer', board: 'kraft', print: '1', inks: ['black', 'black'], palette: 'cream', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'm76-mailer-tile-mint-8', name: 'Đặc sản · trắng gạch bông', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['teal', 'teal'], palette: 'mint', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm76-mailer-retro-mint-9', name: 'Đồ chơi · trắng retro bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['teal', 'teal'], palette: 'mint', layout: 'retro', font: 'bungee', icons: [] } },
+  { id: 'm76-rsc-stripe-sky-10', name: 'Tạp hoá · kraft sọc', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'navy'], palette: 'sky', layout: 'stripe', font: 'oswald', icons: ['up', 'stack'] } },
+  { id: 'm76-mailer-minimal-lilac-11', name: 'Nến thơm · trắng tím', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['purple', 'purple'], palette: 'lilac', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm76-mailer-cute-mint-12', name: 'Phụ kiện · trắng dễ thương bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['teal', 'teal'], palette: 'mint', layout: 'cute', font: 'baloo', icons: [] } },
+  { id: 'm76-rsc-band-mint-13', name: 'Rau củ · kraft dải xanh', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'green'], palette: 'mint', layout: 'band', font: 'bvp', icons: ['up', 'dry'] } },
+  { id: 'm76-rsc-corner-coral-14', name: 'Thực phẩm khô · trắng góc đỏ', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'red'], palette: 'coral', layout: 'corner', font: 'montserrat', icons: ['dry', 'stack'] } },
+  { id: 'm76-mailer-retro-coral-15', name: 'Quà tặng · trắng san hô retro', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'coral', layout: 'retro', font: 'bungee', icons: [] } },
+  { id: 'm108-band-sage-1', name: 'Shop online · Xanh sage', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'sage', layout: 'band', font: 'montserrat', icons: ['fragile', 'up'] } },
+  { id: 'm108-cute-cream-2', name: 'Mỹ phẩm · Kem · nâu', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'cream', layout: 'cute', font: 'baloo', icons: [] } },
+  { id: 'm108-stripe-black-3', name: 'Tạp hoá · Đen sang', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'navy'], palette: 'black', layout: 'stripe', font: 'oswald', icons: ['up', 'stack'] } },
+  { id: 'm108-tile-black-4', name: 'Đặc sản · Đen sang', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['teal', 'teal'], palette: 'black', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm108-corner-yellow-5', name: 'Rau sạch · Vàng vui', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'green'], palette: 'yellow', layout: 'corner', font: 'baloo', icons: ['up', 'dry'] } },
+  { id: 'm108-center-black-6', name: 'Thực phẩm · Đen sang', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'red'], palette: 'black', layout: 'center', font: 'montserrat', icons: ['up', 'dry'] } },
+  { id: 'm108-enso-coral-7', name: 'Trà · San hô', spec: { style: 'mailer', board: 'kraft', print: '1', inks: ['black', 'black'], palette: 'coral', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'm108-pattern-sky-8', name: 'Mỹ phẩm · Xanh trời', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'sky', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm108-retro-navy-9', name: 'Retro · Navy', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'orange'], palette: 'navy', layout: 'retro', font: 'bungee', icons: [] } },
+  { id: 'm108-stencil-cream-10', name: 'Đồ gốm · Kem · nâu', spec: { style: 'rsc', board: 'kraft', print: '1', inks: ['red', 'red'], palette: 'cream', layout: 'stencil', font: 'stencil', icons: IC_ALL } },
+  { id: 'm108-minimal-yellow-11', name: 'Tối giản · Vàng vui', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'yellow', layout: 'minimal', font: 'playfair', icons: [] } },
+  { id: 'm108-band-cream-12', name: 'Rau củ · Kem · nâu', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'green'], palette: 'cream', layout: 'band', font: 'bvp', icons: ['up', 'dry'] } },
+  { id: 'm108-cute-sky-13', name: 'Dễ thương · Xanh trời', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['green', 'green'], palette: 'sky', layout: 'cute', font: 'baloo', icons: [] } },
+  { id: 'm108-stripe-mint-14', name: 'Phụ tùng · Xanh bạc hà', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'orange'], palette: 'mint', layout: 'stripe', font: 'oswald', icons: IC_ALL } },
+  { id: 'm108-tile-lilac-15', name: 'Gạch bông · Tím lilac', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'lilac', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm108-corner-sage-16', name: 'Gốm handmade · Xanh sage', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'sage', layout: 'corner', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm92-minimal-coral-1', name: 'Nước hoa · San hô', spec: { style: 'rsc', board: 'white', print: '2', inks: ['purple', 'purple'], palette: 'coral', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm92-retro-lilac-2', name: 'Retro · Tím lilac', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'orange'], palette: 'lilac', layout: 'retro', font: 'bungee', icons: ['up', 'dry'] } },
+  { id: 'm92-stripe-yellow-3', name: 'Thiết bị y tế · Vàng vui', spec: { style: 'rsc', board: 'white', print: '2', inks: ['navy', 'teal'], palette: 'yellow', layout: 'stripe', font: 'montserrat', icons: IC_ALL } },
+  { id: 'm92-pattern-navy-4', name: 'Bánh kẹo · Navy', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'navy', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm92-enso-yellow-5', name: 'Trà · Vàng vui', spec: { style: 'mailer', board: 'kraft', print: '1', inks: ['black', 'black'], palette: 'yellow', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'm92-stencil-sky-6', name: 'Đồ gốm · Xanh trời', spec: { style: 'rsc', board: 'kraft', print: '1', inks: ['red', 'red'], palette: 'sky', layout: 'stencil', font: 'stencil', icons: IC_ALL } },
+  { id: 'm92-band-yellow-7', name: 'Shop online · Vàng vui', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'yellow', layout: 'band', font: 'montserrat', icons: ['fragile', 'up'] } },
+  { id: 'm92-tile-sky-8', name: 'Đặc sản · Xanh trời', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['teal', 'teal'], palette: 'sky', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm92-center-mint-9', name: 'Đồ chơi · Xanh bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'mint', layout: 'center', font: 'baloo', icons: [] } },
+  { id: 'm92-corner-lilac-10', name: 'Gốm handmade · Tím lilac', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'lilac', layout: 'corner', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm92-cute-lilac-11', name: 'Dễ thương · Tím lilac', spec: { style: 'rsc', board: 'white', print: '2', inks: ['brown', 'pink'], palette: 'lilac', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm92-minimal-cream-12', name: 'Nến thơm · Kem · nâu', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'cream', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm92-retro-sage-13', name: 'Retro · Xanh sage', spec: { style: 'rsc', board: 'white', print: '2', inks: ['red', 'navy'], palette: 'sage', layout: 'retro', font: 'bungee', icons: ['up'] } },
+  { id: 'm92-stripe-lilac-14', name: 'Thiết bị y tế · Tím lilac', spec: { style: 'rsc', board: 'white', print: '2', inks: ['navy', 'teal'], palette: 'lilac', layout: 'stripe', font: 'montserrat', icons: IC_ALL } },
+  { id: 'm92-pattern-cream-15', name: 'Tiệm bánh · Kem · nâu', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'cream', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm92-enso-mint-16', name: 'Thư pháp · Xanh bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['green', 'green'], palette: 'mint', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'm124-tile-sky-8-navy-1', name: 'Đặc sản · Xanh navy', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['teal', 'teal'], palette: 'navy', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm124-m-enso-sage-2', name: 'Thư pháp · mailer xanh sage son', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'sage', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'm124-mailer-cute-pink-3-sage-3', name: 'Mỹ phẩm · trắng xanh sage', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'sage', layout: 'cute', font: 'baloo', icons: [] } },
+  { id: 'm124-pattern-sky-8-yellow-4', name: 'Mỹ phẩm · Vàng vui', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'yellow', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm124-m-black-navy-5', name: 'Sang trọng · xanh navy vàng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'navy', layout: 'minimal', font: 'playfair', icons: [] } },
+  { id: 'm124-tile-sky-8-lilac-6', name: 'Đặc sản · Tím lilac', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['teal', 'teal'], palette: 'lilac', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm124-tile-sky-8-sage-8', name: 'Đặc sản · Xanh sage', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['teal', 'teal'], palette: 'sage', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm124-m-snack-coral-9', name: 'Ăn vặt · san hô', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'coral', layout: 'pattern', font: 'baloo', icons: ['up'] } },
+  { id: 'm124-rsc-cute-kraft-sky-10', name: 'Dễ thương · kraft xanh trời', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'pink'], palette: 'sky', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm124-mailer-retro-coral-15-pink-11', name: 'Quà tặng · trắng hồng retro', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'pink', layout: 'retro', font: 'bungee', icons: [] } },
+  { id: 'm124-band-yellow-7-sky-12', name: 'Shop online · Xanh trời', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'sky', layout: 'band', font: 'montserrat', icons: ['fragile', 'up'] } },
+  { id: 'm124-enso-coral-7-sky-13', name: 'Trà · Xanh trời', spec: { style: 'mailer', board: 'kraft', print: '1', inks: ['black', 'black'], palette: 'sky', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'm124-m-pink-mint-14', name: 'Mỹ phẩm · xanh bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'mint', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm124-retro-sage-13-coral-15', name: 'Retro · San hô', spec: { style: 'rsc', board: 'white', print: '2', inks: ['red', 'navy'], palette: 'coral', layout: 'retro', font: 'bungee', icons: ['up'] } },
+  { id: 'm124-rsc-pink-minimal-cream-16', name: 'Shop quà · trắng kem · nâu', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'pink'], palette: 'cream', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm140-cute-lilac-11-coral-1', name: 'Dễ thương · San hô', spec: { style: 'rsc', board: 'white', print: '2', inks: ['brown', 'pink'], palette: 'coral', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm140-rsc-cute-kraft-sky-10-sage-2', name: 'Dễ thương · kraft xanh sage', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'pink'], palette: 'sage', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm140-corner-lilac-10-pink-3', name: 'Gốm handmade · Hồng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'pink', layout: 'corner', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm140-m-pink-mint-14-black-4', name: 'Mỹ phẩm · đen', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'black', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm140-stripe-lilac-14-sage-5', name: 'Thiết bị y tế · Xanh sage', spec: { style: 'rsc', board: 'white', print: '2', inks: ['navy', 'teal'], palette: 'sage', layout: 'stripe', font: 'montserrat', icons: IC_ALL } },
+  { id: 'm140-stripe-mint-14-cream-6', name: 'Phụ tùng · Kem · nâu', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'orange'], palette: 'cream', layout: 'stripe', font: 'oswald', icons: IC_ALL } },
+  { id: 'm140-m-enso-yellow-7', name: 'Thư pháp · mailer vàng vui son', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'yellow', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'm140-rsc-cute-yellow-8', name: 'Dễ thương · trắng vàng vui', spec: { style: 'rsc', board: 'white', print: '2', inks: ['brown', 'pink'], palette: 'yellow', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm140-stripe-black-3-pink-9', name: 'Tạp hoá · Hồng sang', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'navy'], palette: 'pink', layout: 'stripe', font: 'oswald', icons: ['up', 'stack'] } },
+  { id: 'm140-mailer-band-sky-9-cream-10', name: 'Đồ bé · kem · nâu', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'cream', layout: 'band', font: 'montserrat', icons: [] } },
+  { id: 'm140-rsc-cute-navy-11', name: 'Dễ thương · trắng xanh navy', spec: { style: 'rsc', board: 'white', print: '2', inks: ['brown', 'pink'], palette: 'navy', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm140-tile-sky-8-lilac-6-yellow-12', name: 'Đặc sản · Vàng vui', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['teal', 'teal'], palette: 'yellow', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm140-band-sage-1-black-13', name: 'Shop online · Đen', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'black', layout: 'band', font: 'montserrat', icons: ['fragile', 'up'] } },
+  { id: 'm140-m-black-lilac-14', name: 'Sang trọng · tím lilac vàng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'lilac', layout: 'minimal', font: 'playfair', icons: [] } },
+  { id: 'm140-cute-lilac-11-cream-15', name: 'Dễ thương · Kem · nâu', spec: { style: 'rsc', board: 'white', print: '2', inks: ['brown', 'pink'], palette: 'cream', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm140-m-enso-coral-16', name: 'Thư pháp · mailer san hô son', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'coral', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'm156-rsc-pink-minimal-cream-16-navy-1', name: 'Shop quà · trắng xanh navy', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'pink'], palette: 'navy', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm156-center-black-6-lilac-2', name: 'Thực phẩm · Tím lilac sang', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'red'], palette: 'lilac', layout: 'center', font: 'montserrat', icons: ['up', 'dry'] } },
+  { id: 'm156-rsc-pink-minimal-cream-16-mint-3', name: 'Shop quà · trắng xanh bạc hà', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'pink'], palette: 'mint', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm156-m-lilac-navy-4', name: 'Nến thơm · xanh navy', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'navy', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm156-rsc-cute-kraft-sky-10-cream-5', name: 'Dễ thương · kraft kem · nâu', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'pink'], palette: 'cream', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm156-pattern-sky-8-yellow-4-coral-6', name: 'Mỹ phẩm · San hô', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'coral', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm156-corner-lilac-10-pink-3-coral-7', name: 'Gốm handmade · San hô', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'coral', layout: 'corner', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm156-tile-sky-8-navy-1-pink-8', name: 'Đặc sản · Hồng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['teal', 'teal'], palette: 'pink', layout: 'tile', font: 'playfair', icons: [] } },
+  { id: 'm156-rsc-cute-kraft-lilac-9', name: 'Dễ thương · kraft tím lilac', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'pink'], palette: 'lilac', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm156-rsc-cute-navy-11-black-10', name: 'Dễ thương · trắng đen', spec: { style: 'rsc', board: 'white', print: '2', inks: ['brown', 'pink'], palette: 'black', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm156-mailer-band-sky-9-black-11', name: 'Đồ bé · đen', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'black', layout: 'band', font: 'montserrat', icons: [] } },
+  { id: 'm156-rsc-cute-kraft-sky-10-sage-2-navy-12', name: 'Dễ thương · kraft xanh navy', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'pink'], palette: 'navy', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm156-stripe-lilac-14-sage-5-navy-13', name: 'Thiết bị y tế · Xanh navy', spec: { style: 'rsc', board: 'white', print: '2', inks: ['navy', 'teal'], palette: 'navy', layout: 'stripe', font: 'montserrat', icons: IC_ALL } },
+  { id: 'm156-pattern-sky-8-sage-14', name: 'Mỹ phẩm · Xanh sage', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'sage', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm156-corner-lilac-10-black-15', name: 'Gốm handmade · Đen', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'black', layout: 'corner', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm156-rsc-cute-yellow-8-sky-16', name: 'Dễ thương · trắng xanh trời', spec: { style: 'rsc', board: 'white', print: '2', inks: ['brown', 'pink'], palette: 'sky', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm172-rsc-cute-kraft-sky-10-sage-2-navy-12-coral-1', name: 'Dễ thương · kraft san hô', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'pink'], palette: 'coral', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm172-minimal-cream-12-mint-2', name: 'Nến thơm · Xanh bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'mint', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm172-rsc-pink-minimal-cream-16-mint-3-yellow-3', name: 'Shop quà · trắng vàng vui', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'pink'], palette: 'yellow', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm172-rsc-cute-navy-11-sage-4', name: 'Dễ thương · trắng xanh sage', spec: { style: 'rsc', board: 'white', print: '2', inks: ['brown', 'pink'], palette: 'sage', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm172-mailer-pattern-coral-8-yellow-5', name: 'Bánh kẹo · vàng vui', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'yellow', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm172-m-snack-cream-6', name: 'Ăn vặt · kem · nâu', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'cream', layout: 'pattern', font: 'baloo', icons: ['up'] } },
+  { id: 'm172-stripe-yellow-3-sky-7', name: 'Thiết bị y tế · Xanh trời', spec: { style: 'rsc', board: 'white', print: '2', inks: ['navy', 'teal'], palette: 'sky', layout: 'stripe', font: 'montserrat', icons: IC_ALL } },
+  { id: 'm172-m-cute-pink-lilac-8', name: 'Dễ thương · mailer tím lilac', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'lilac', layout: 'cute', font: 'baloo', icons: [] } },
+  { id: 'm172-mailer-band-sky-9-cream-10-coral-9', name: 'Đồ bé · san hô', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'coral', layout: 'band', font: 'montserrat', icons: [] } },
+  { id: 'm172-m-black-band-mint-10', name: 'Nước hoa · xanh bạc hà dải', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'mint', layout: 'band', font: 'montserrat', icons: [] } },
+  { id: 'm172-enso-coral-7-black-11', name: 'Trà · Đen', spec: { style: 'mailer', board: 'kraft', print: '1', inks: ['black', 'black'], palette: 'black', layout: 'enso', font: 'brush', icons: [] } },
+  { id: 'm172-rsc-pink-minimal-cream-16-mint-3-sky-12', name: 'Shop quà · trắng xanh trời', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'pink'], palette: 'sky', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm172-corner-yellow-5-mint-13', name: 'Rau sạch · Xanh bạc hà', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'green'], palette: 'mint', layout: 'corner', font: 'baloo', icons: ['up', 'dry'] } },
+  { id: 'm172-center-black-6-lilac-2-sky-14', name: 'Thực phẩm · Xanh trời sang', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'red'], palette: 'sky', layout: 'center', font: 'montserrat', icons: ['up', 'dry'] } },
+  { id: 'm172-corner-lilac-10-navy-15', name: 'Gốm handmade · Xanh navy', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'navy', layout: 'corner', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm172-rsc-pink-minimal-cream-16-mint-3-lilac-16', name: 'Shop quà · trắng tím lilac', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'pink'], palette: 'lilac', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm189-stripe-mint-14-sky-1', name: 'Phụ tùng · Xanh trời', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'orange'], palette: 'sky', layout: 'stripe', font: 'oswald', icons: IC_ALL } },
+  { id: 'm189-mailer-pattern-coral-8-yellow-5-mint-2', name: 'Bánh kẹo · xanh bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'mint', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm189-band-sage-1-mint-3', name: 'Shop online · Xanh bạc hà', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['black', 'red'], palette: 'mint', layout: 'band', font: 'montserrat', icons: ['fragile', 'up'] } },
+  { id: 'm189-m-black-navy-5-cream-4', name: 'Sang trọng · kem · nâu vàng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'cream', layout: 'minimal', font: 'playfair', icons: [] } },
+  { id: 'm189-mailer-band-sky-9-cream-10-coral-9-sage-5', name: 'Đồ bé · xanh sage', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'sage', layout: 'band', font: 'montserrat', icons: [] } },
+  { id: 'm189-m-snack-sky-6', name: 'Ăn vặt · xanh trời', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'sky', layout: 'pattern', font: 'baloo', icons: ['up'] } },
+  { id: 'm189-m-pink-mint-14-black-4-navy-7', name: 'Mỹ phẩm · xanh navy', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'navy', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm189-retro-sage-13-cream-8', name: 'Retro · Kem · nâu', spec: { style: 'rsc', board: 'white', print: '2', inks: ['red', 'navy'], palette: 'cream', layout: 'retro', font: 'bungee', icons: ['up'] } },
+  { id: 'm189-m-snack-cream-6-navy-9', name: 'Ăn vặt · xanh navy', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'navy', layout: 'pattern', font: 'baloo', icons: ['up'] } },
+  { id: 'm189-m-snack-cream-6-sage-10', name: 'Ăn vặt · xanh sage', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'sage', layout: 'pattern', font: 'baloo', icons: ['up'] } },
+  { id: 'm189-mailer-retro-coral-15-pink-11-black-11', name: 'Quà tặng · trắng đen retro', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'black', layout: 'retro', font: 'bungee', icons: [] } },
+  { id: 'm189-pattern-cream-15-mint-12', name: 'Tiệm bánh · Xanh bạc hà', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['brown', 'brown'], palette: 'mint', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm189-m-snack-pink-13', name: 'Ăn vặt · hồng', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'pink', layout: 'pattern', font: 'baloo', icons: ['up'] } },
+  { id: 'm189-center-black-6-lilac-2-sky-14-navy-14', name: 'Thực phẩm · Xanh navy sang', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'red'], palette: 'navy', layout: 'center', font: 'montserrat', icons: ['up', 'dry'] } },
+  { id: 'm189-m-black-band-coral-15', name: 'Nước hoa · san hô dải', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'coral', layout: 'band', font: 'montserrat', icons: [] } },
+  { id: 'm189-pattern-sky-8-lilac-16', name: 'Mỹ phẩm · Tím lilac', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['pink', 'pink'], palette: 'lilac', layout: 'pattern', font: 'baloo', icons: [] } },
+  { id: 'm189-mailer-cute-coral-12-sage-17', name: 'Dễ thương · xanh sage', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'sage', layout: 'cute', font: 'baloo', icons: [] } },
+  { id: 'm189-rsc-cute-kraft-sky-10-sage-2-navy-12-coral-1-yellow-18', name: 'Dễ thương · kraft vàng vui', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'pink'], palette: 'yellow', layout: 'cute', font: 'baloo', icons: ['fragile'] } },
+  { id: 'm189-m-snack-coral-9-black-19', name: 'Ăn vặt · đen', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'black', layout: 'pattern', font: 'baloo', icons: ['up'] } },
+  { id: 'm189-minimal-cream-12-mint-2-yellow-20', name: 'Nến thơm · Vàng vui', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['navy', 'navy'], palette: 'yellow', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm189-mailer-cute-coral-12-sky-21', name: 'Dễ thương · xanh trời', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['red', 'red'], palette: 'sky', layout: 'cute', font: 'baloo', icons: [] } },
+  { id: 'm189-rsc-pink-minimal-cream-16-mint-3-lilac-16-sage-22', name: 'Shop quà · trắng xanh sage', spec: { style: 'rsc', board: 'white', print: '2', inks: ['black', 'pink'], palette: 'sage', layout: 'minimal', font: 'playfair', icons: ['fragile'] } },
+  { id: 'm189-corner-yellow-5-mint-13-navy-23', name: 'Rau sạch · Xanh navy', spec: { style: 'rsc', board: 'kraft', print: '2', inks: ['brown', 'green'], palette: 'navy', layout: 'corner', font: 'baloo', icons: ['up', 'dry'] } },
+  { id: 'm189-m-enso-sage-2-pink-24', name: 'Thư pháp · mailer hồng son', spec: { style: 'mailer', board: 'white', print: 'full', inks: ['black', 'black'], palette: 'pink', layout: 'enso', font: 'brush', icons: [] } },
 ];
 export const ctTemplatesFor = (st: CtStyle) => CT_TEMPLATES.filter((t) => t.spec.style === st);
 export const ctSpecFor = (t: CtTemplate, size?: string, flute?: string): CtSpec => ({
@@ -382,6 +567,62 @@ export function heroArt(w: number, h: number, c: Ctx): Art {
     ];
     if (c.full) items.push({ t: 'p', d: plate, fill: c.accent }, ...texts.map((x) => ({ ...x, color: c.onAccent })));
     else items.push({ t: 'k', d: plate, fill: c.accent, texts });
+  } else if (L === 'enso' || L === 'tile' || L === 'retro' || L === 'cute') {
+    const sm = Math.min(w, h);
+    let top = m, bot = h - m;
+    if (L === 'tile' || L === 'cute') {
+      const band = sm * 0.13, n = Math.max(5, Math.round(w / band)), u = w / n;
+      [0, h - band].forEach((y0, row) => {
+        for (let k = 0; k < n; k++) {
+          const x = k * u, cx = x + u / 2, cy = y0 + band / 2;
+          if (L === 'tile') {
+            const e = u * 0.05, kk = Math.min(u, band) * 0.33;
+            items.push({ t: 'p', d: `${rect(x + e, y0 + e, u - 2 * e, band - 2 * e)}M${r2(cx)} ${r2(cy - kk)}L${r2(cx + kk)} ${r2(cy)}L${r2(cx)} ${r2(cy + kk)}L${r2(cx - kk)} ${r2(cy)}Z`, fill: c.ink, eo: true });
+            items.push({ t: 'p', d: circ(cx, cy, kk * 0.34), fill: c.accent });
+          } else {
+            const rr = u / 2, yb = row === 0 ? band * 0.5 : h - band * 0.5;
+            items.push({ t: 'p', d: row === 0 ? `M${r2(x)} 0H${r2(x + u)}V${r2(yb)}A${r2(rr)} ${r2(rr * 0.8)} 0 0 1 ${r2(x)} ${r2(yb)}Z` : `M${r2(x)} ${r2(h)}H${r2(x + u)}V${r2(yb)}A${r2(rr)} ${r2(rr * 0.8)} 0 0 0 ${r2(x)} ${r2(yb)}Z`, fill: k % 2 ? c.accent : c.ink });
+          }
+        }
+      });
+      top = band + sm * 0.06; bot = h - band - sm * 0.05;
+    }
+    // biểu tượng phong cách + logo
+    const avail = bot - top;
+    const r = Math.min(avail * 0.17, w * 0.08);
+    const cy = top + avail * 0.28;
+    if (L === 'enso') {
+      const R = r * 1.45, th = R * 0.16, a0 = -1.2, a1 = a0 + Math.PI * 1.74, cx = w / 2;
+      const P = (rad: number, a: number, ox = 0) => `${r2(cx + ox + rad * Math.cos(a))} ${r2(cy + rad * Math.sin(a))}`;
+      items.push({ t: 'p', d: `M${P(R, a0)}A${r2(R)} ${r2(R)} 0 1 1 ${P(R, a1)}L${P(R - th, a1, th * 0.45)}A${r2(R - th)} ${r2(R - th)} 0 1 0 ${P(R - th, a0, th * 0.45)}Z`, fill: c.ink });
+      const q = R * 0.3; items.push({ t: 'p', d: rect(cx + R * 0.52, cy + R * 0.5, q, q), fill: c.accent });
+      items.push(...badge(w / 2, cy, r * 0.95, c, c.accent));
+    } else if (L === 'retro') {
+      const bw2 = r * 0.24, gap = r * 0.12, base = cy + r * 1.05;
+      [c.accent, c.ink, c.accent].forEach((col, i) => {
+        const ro = r * 2.2 - i * (bw2 + gap), ri = ro - bw2;
+        items.push({ t: 'p', d: `M${r2(w / 2 - ro)} ${r2(base)}A${r2(ro)} ${r2(ro)} 0 0 1 ${r2(w / 2 + ro)} ${r2(base)}L${r2(w / 2 + ri)} ${r2(base)}A${r2(ri)} ${r2(ri)} 0 0 0 ${r2(w / 2 - ri)} ${r2(base)}Z`, fill: col });
+        const yb = base - bw2 * 0.8 - i * (bw2 * 0.9 + gap), x1 = w / 2 - r * 2.2 - gap * 1.5, x2 = w / 2 + r * 2.2 + gap * 1.5;
+        items.push({ t: 'p', d: rect(m * 0.5, yb, x1 - m * 0.5, bw2 * 0.6), fill: col }, { t: 'p', d: rect(x2, yb, w - m * 0.5 - x2, bw2 * 0.6), fill: col });
+      });
+      items.push(...badge(w / 2, base - r * 0.6, r * 0.55, c));
+    } else {
+      items.push(...badge(w / 2, cy, r, c));
+    }
+    const yStart = L === 'retro' ? cy + r * 1.05 : L === 'enso' ? cy + r * 1.45 : cy + r;
+    const tmax = L === 'cute' ? w * 0.64 : w * 0.76;
+    const bl = brandLines(brand, f.family, f.weight, Math.min(base, (bot - yStart) * 0.42), tmax);
+    const lh = bl.size * 1.06;
+    const yb = yStart + bl.size * 1.12;
+    bl.lines.forEach((ln, i) => items.push(...T(L === 'retro' ? ln.toUpperCase() : ln, w / 2, yb + i * lh, bl.size, tmax, f.family, f.weight, c.ink)));
+    const yl = yb + (bl.lines.length - 1) * lh;
+    if (L === 'cute') {
+      const hs = Math.min(bl.size * 0.28, w * 0.035), nw = Math.min(tmax, Math.max(...bl.lines.map((x) => textW(x, f.family, f.weight, bl.size))));
+      const heart = (hx: number, hy: number, rr: number) => `M${r2(hx)} ${r2(hy + rr * 0.9)}C${r2(hx - rr * 1.5)} ${r2(hy - rr * 0.1)} ${r2(hx - rr * 0.7)} ${r2(hy - rr * 1.2)} ${r2(hx)} ${r2(hy - rr * 0.45)}C${r2(hx + rr * 0.7)} ${r2(hy - rr * 1.2)} ${r2(hx + rr * 1.5)} ${r2(hy - rr * 0.1)} ${r2(hx)} ${r2(hy + rr * 0.9)}Z`;
+      const hx = w / 2 + nw / 2 + hs * 2.4;
+      items.push({ t: 'p', d: heart(w - hx, yb - bl.size * 0.3, hs) + heart(hx, yb - bl.size * 0.3, hs), fill: c.accent });
+    }
+    items.push(...T(c.data.slogan, w / 2, Math.min(bot - sm * 0.01, yl + Math.min(h * 0.1, w * 0.06)), Math.min(h * 0.06, w * 0.036), w * 0.72, BODY, 600, c.ink));
   } else if (L === 'minimal') {
     const r = Math.min(h * 0.1, w * 0.06);
     items.push(...badge(w / 2, h * 0.34, r, c, c.accent));

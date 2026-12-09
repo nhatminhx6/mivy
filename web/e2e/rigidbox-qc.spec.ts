@@ -36,7 +36,7 @@ async function auditTop(page: Page, label: string) {
 }
 
 test('Hộp quà cứng: mọi kiểu × khổ × mẫu, khuôn, file in, 3D', async ({ page }) => {
-  test.setTimeout(600_000);
+  test.setTimeout(1880480);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
@@ -92,7 +92,7 @@ test('Hộp quà cứng: mọi kiểu × khổ × mẫu, khuôn, file in, 3D', a
   await tpls.first().click();
   await page.locator('[data-testid="rb-sizes"] button').nth(0).click();
   const grab = async (id: string) => {
-    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 180_000 }), page.getByTestId(id).click()]);
+    const [dl] = await Promise.all([page.waitForEvent('download', { timeout: 360_000 }), page.getByTestId(id).click()]);
     const p = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(p); return p;
   };
   const pages = Number(await page.getByTestId('rb-pdf').getAttribute('data-pages'));

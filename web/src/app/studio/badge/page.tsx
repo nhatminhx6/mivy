@@ -45,7 +45,7 @@ export default function BadgePage() {
   const [logo, setLogo] = useState('');
   const [sel, setSel] = useState(0);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [bdStyle, setBdStyle] = useState('all');
   const frontRef = useRef<HTMLDivElement | null>(null);
   const texFrontRef = useRef<HTMLDivElement | null>(null);
@@ -169,7 +169,7 @@ export default function BadgePage() {
                 {tpls.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette;
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="bd-tpl"
+                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="bd-tpl" data-mau={t.id}
                       className={`${thumbW} rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden shadow-sm" style={{ aspectRatio: ratio }}>
                         <BadgeSvg spec={{ ...spec, ...t.spec }} data={data} person={person} photo={photos[cur]} logo={logo} showSlot style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -290,9 +290,7 @@ export default function BadgePage() {
               <span className="text-sm font-bold text-mv-fg truncate">Xem trước · {person.name}</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, cur, photos[cur]?.length || 0, logo.length])} refitKey={`${spec.size}|${spec.holder}|${spec.lanyardW}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, cur, photos[cur]?.length || 0, logo.length])} refitKey={`${spec.size}|${spec.holder}|${spec.lanyardW}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className={`grid ${sz.wMm > sz.hMm ? 'grid-cols-1' : 'grid-cols-2'} gap-2`}>
                 <div>

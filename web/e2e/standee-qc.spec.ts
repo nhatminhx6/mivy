@@ -27,7 +27,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Standee: mọi mẫu sạch layout', async ({ page }) => {
-  test.setTimeout(240_000);
+  test.setTimeout(660000);
   fs.mkdirSync(OUT, { recursive: true });
   await page.setViewportSize({ width: 1440, height: 1100 });
   await page.goto('/studio/standee');

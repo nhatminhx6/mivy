@@ -5,13 +5,28 @@
 // Mặt trước (tên SP) ở 1/4 chu vi, mặt sau (thành phần, mã vạch) ở 3/4 chu vi → mối dán nằm ở cạnh bên.
 // Ép kim: các chi tiết "kim" vẽ riêng ra khuôn (foil3d = trắng/đen cho 3D, foilPrint = đen/trắng cho xưởng).
 
-import { useId, type CSSProperties, type ReactNode } from 'react';
+import { useEffect, useId, useState, type CSSProperties, type ReactNode } from 'react';
 import { LB_FONTS, LB_FONT_CSS, useLBFonts } from './label-engine';
 import { ean13 } from './pouch-engine';
 
-export const TB_FONT_CSS = LB_FONT_CSS;
-export const useTBFonts = useLBFonts;
-export const TB_FONTS = LB_FONTS;
+export const TB_FONT_CSS = LB_FONT_CSS.replace('css2?', 'css2?family=Mansalva&family=Bungee&');
+export const TB_FONTS = [...LB_FONTS, { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 }, { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 }];
+/** font nhãn + 2 font phong cách (bút lông, Bungee) */
+export function useTBFonts(): boolean {
+  const base = useLBFonts();
+  const [extra, setExtra] = useState(false);
+  useEffect(() => {
+    let on = true;
+    let link = document.getElementById('mivy-tube-fonts') as HTMLLinkElement | null;
+    if (!link) {
+      link = document.createElement('link'); link.id = 'mivy-tube-fonts'; link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Mansalva&family=Bungee&display=swap'; document.head.appendChild(link);
+    }
+    Promise.all(['400 40px "Mansalva"', '400 40px "Bungee"'].map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa'))).catch(() => null).then(() => { if (on) setExtra(true); });
+    return () => { on = false; };
+  }, []);
+  return base && extra;
+}
 export const tbFont = (id: string) => TB_FONTS.find((f) => f.id === id) || TB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Dancing Script';
@@ -83,6 +98,10 @@ export const TB_PALETTES: TBPalette[] = [
   { id: 'sky', name: 'Xanh biển', bg: '#DDEBF3', fg: '#163A55', sub: '#45657D', accent: '#2C74A6', onAccent: '#FFFFFF', plate: '#FFFFFF', foil: '#B7C0CA', foilName: 'bạc' },
   { id: 'citrus', name: 'Cam tươi', bg: '#FFB347', fg: '#3A1F00', sub: '#5E3406', accent: '#B83C17', onAccent: '#FFFFFF', plate: '#FFF8EC', foil: '#C9A24A', foilName: 'vàng' },
   { id: 'plum', name: 'Tím mận', bg: '#3E1F3D', fg: '#F7E8F1', sub: '#D6B3C9', accent: '#D9A6C4', onAccent: '#3E1F3D', plate: '#FBF4F8', foil: '#D8B56E', foilName: 'vàng' },
+  { id: 'ocean', name: 'Biển đêm', bg: '#0E3B5C', fg: '#F3EEDD', sub: '#BFD3E3', accent: '#E2B66B', onAccent: '#0E3B5C', plate: '#F3F7FB', foil: '#D6B56A', foilName: 'vàng' },
+  { id: 'terra', name: 'Đất nung', bg: '#A4482A', fg: '#FFF1E2', sub: '#F3CDB8', accent: '#F2C38A', onAccent: '#5A220F', plate: '#FFF6EE', foil: '#EBC872', foilName: 'vàng' },
+  { id: 'lavender', name: 'Oải hương', bg: '#E9E1F5', fg: '#3A2B5C', sub: '#6B5C8A', accent: '#7D5BB8', onAccent: '#FFFFFF', plate: '#FBF8FF', foil: '#C9CED6', foilName: 'bạc' },
+  { id: 'mustard', name: 'Mù tạt', bg: '#D99A1C', fg: '#2B1B05', sub: '#5A3A08', accent: '#7A2E16', onAccent: '#FFF4D6', plate: '#FFFBEE', foil: '#EBC872', foilName: 'vàng' },
 ];
 export const tbPalette = (id: string) => TB_PALETTES.find((p) => p.id === id) || TB_PALETTES[0];
 const lum = (hex: string) => { const s = hex.replace('#', ''); const [r, g, b] = [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16)); return 0.299 * r + 0.587 * g + 0.114 * b; };
@@ -106,7 +125,7 @@ export function inkOf(spec: TBSpec): Ink {
 }
 
 // ---------- bố cục + mẫu ----------
-export type TBLayout = 'tet' | 'botanical' | 'minimal' | 'vintage' | 'pattern' | 'stripe';
+export type TBLayout = 'tet' | 'botanical' | 'minimal' | 'vintage' | 'pattern' | 'stripe' | 'enso' | 'tile' | 'retro' | 'cute';
 export const TB_LAYOUTS: { id: TBLayout; name: string }[] = [
   { id: 'tet', name: 'Tết · cành mai' },
   { id: 'botanical', name: 'Lá cây' },
@@ -114,6 +133,14 @@ export const TB_LAYOUTS: { id: TBLayout; name: string }[] = [
   { id: 'vintage', name: 'Cổ điển khung' },
   { id: 'pattern', name: 'Hoạ tiết' },
   { id: 'stripe', name: 'Sọc ngang' },
+  { id: 'enso', name: 'Thư pháp · ensō' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro cầu vồng' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const TB_GU: { id: string; name: string; layouts: TBLayout[] }[] = [
+  { id: 'enso', name: 'Thư pháp', layouts: ['enso'] }, { id: 'tile', name: 'Gạch bông', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro', layouts: ['retro'] }, { id: 'cute', name: 'Dễ thương', layouts: ['cute'] }, { id: 'mini', name: 'Tối giản', layouts: ['minimal'] },
 ];
 
 export interface TBSpec { industry: TBIndustry; size: string; style: TBStyle; layout: TBLayout; palette: string; font: string; finish: TBFinish; foil: boolean }
@@ -146,7 +173,153 @@ export const TB_TEMPLATES: TBTemplate[] = [
   { id: 'candle-cream', name: 'Nến kem cổ điển', spec: { industry: 'candle', size: 'c60', style: 'neck', layout: 'vintage', palette: 'cream', font: 'playfair', finish: 'print', foil: false } },
   { id: 'poster-navy', name: 'Ống poster navy', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'minimal', palette: 'navy', font: 'montserrat', finish: 'print', foil: false } },
   { id: 'poster-kraft', name: 'Ống poster kraft', spec: { industry: 'poster', size: 'p70', style: 'neck', layout: 'vintage', palette: 'noir', font: 'oswald', finish: 'kraft', foil: false } },
+  { id: 'st-enso-tea', name: 'Thư pháp · trà kem', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'enso', palette: 'cream', font: 'brush', finish: 'print', foil: false } },
+  { id: 'st-enso-coffee', name: 'Thư pháp · cà phê kraft', spec: { industry: 'coffee', size: 't90', style: 'neck', layout: 'enso', palette: 'noir', font: 'brush', finish: 'kraft', foil: false } },
+  { id: 'st-tile-tea', name: 'Gạch bông · trà navy', spec: { industry: 'tea', size: 't90', style: 'lid', layout: 'tile', palette: 'navy', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'st-tile-candle', name: 'Gạch bông · nến xanh biển', spec: { industry: 'candle', size: 'c60', style: 'neck', layout: 'tile', palette: 'sky', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'st-retro-coffee', name: 'Retro · cà phê cam', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'retro', palette: 'citrus', font: 'bungee', finish: 'print', foil: false } },
+  { id: 'st-retro-poster', name: 'Retro · ống poster kem', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'retro', palette: 'cream', font: 'bungee', finish: 'print', foil: false } },
+  { id: 'st-cute-candle', name: 'Dễ thương · nến hồng', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'cute', palette: 'blush', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'st-cute-shirt', name: 'Dễ thương · khăn xanh trà', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'cute', palette: 'sage', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'st-enso-candle', name: 'Thư pháp · nến kem', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'enso', palette: 'cream', font: 'brush', finish: 'print', foil: false } },
+  { id: 'st-tile-coffee', name: 'Gạch bông · cà phê navy', spec: { industry: 'coffee', size: 't90', style: 'neck', layout: 'tile', palette: 'navy', font: 'playfair', finish: 'print', foil: true } },
   { id: 'tea-tet-jade', name: 'Trà Tết ngọc bích', spec: { industry: 'tea', size: 't90', style: 'lid', layout: 'tet', palette: 'jade', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'st-enso-wine', name: 'Thư pháp · rượu đỏ mận', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'enso', palette: 'plum', font: 'brush', finish: 'print', foil: true } },
+  { id: 'st-tile-shirt', name: 'Gạch bông · áo xanh', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'tile', palette: 'sky', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'st-retro-tea', name: 'Retro · trà cam', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'retro', palette: 'citrus', font: 'bungee', finish: 'print', foil: false } },
+  { id: 'st-cute-tea', name: 'Dễ thương · trà hồng', spec: { industry: 'tea', size: 't75', style: 'neck', layout: 'cute', palette: 'blush', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'st-enso-navy', name: 'Thư pháp · trà navy', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'enso', palette: 'navy', font: 'brush', finish: 'print', foil: false } },
+  { id: 'st-tile-sky', name: 'Gạch bông · nến xanh', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'tile', palette: 'sky', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'st-retro-plum', name: 'Retro · poster tím', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'retro', palette: 'plum', font: 'bungee', finish: 'print', foil: false } },
+  { id: 'st-cute-sky', name: 'Dễ thương · áo xanh', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'cute', palette: 'sky', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm60-tea-tet-terra-0', name: 'Trà Tết · đất nung', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'tet', palette: 'terra', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm60-tea-botanical-lavender-1', name: 'Trà hoa · oải hương', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'botanical', palette: 'lavender', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm60-tea-enso-ocean-2', name: 'Trà · thư pháp biển đêm', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'enso', palette: 'ocean', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm60-coffee-minimal-ocean-3', name: 'Cà phê · biển đêm', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'minimal', palette: 'ocean', font: 'montserrat', finish: 'print', foil: true } },
+  { id: 'm60-coffee-vintage-mustard-4', name: 'Cà phê · cổ điển mù tạt', spec: { industry: 'coffee', size: 't90', style: 'neck', layout: 'vintage', palette: 'mustard', font: 'prata', finish: 'print', foil: false } },
+  { id: 'm60-coffee-retro-terra-5', name: 'Cà phê · retro đất', spec: { industry: 'coffee', size: 't90', style: 'neck', layout: 'retro', palette: 'terra', font: 'bungee', finish: 'print', foil: false } },
+  { id: 'm60-wine-vintage-ocean-6', name: 'Rượu vang · biển đêm', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'vintage', palette: 'ocean', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm60-wine-pattern-terra-7', name: 'Rượu · hoạ tiết đất', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'pattern', palette: 'terra', font: 'cormorant', finish: 'print', foil: true } },
+  { id: 'm60-shirt-stripe-mustard-8', name: 'Áo thun · sọc mù tạt', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'stripe', palette: 'mustard', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm60-shirt-minimal-lavender-9', name: 'Áo · oải hương', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'minimal', palette: 'lavender', font: 'montserrat', finish: 'print', foil: false } },
+  { id: 'm60-candle-botanical-lavender-10', name: 'Nến thơm · oải hương', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'botanical', palette: 'lavender', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm60-candle-cute-mustard-11', name: 'Nến · dễ thương vàng', spec: { industry: 'candle', size: 'c60', style: 'neck', layout: 'cute', palette: 'mustard', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm60-candle-tile-terra-12', name: 'Nến · gạch bông đất', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'tile', palette: 'terra', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm60-poster-stripe-ocean-13', name: 'Ống tranh · biển đêm', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'stripe', palette: 'ocean', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm60-tea-tile-mustard-14', name: 'Trà · gạch bông mù tạt', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'tile', palette: 'mustard', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm60-coffee-enso-terra-15', name: 'Cà phê · thư pháp kraft', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'enso', palette: 'terra', font: 'brush', finish: 'kraft', foil: false } },
+  { id: 'm76-tile-crimson-1', name: 'Gạch bông · Đỏ Tết', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'tile', palette: 'crimson', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm76-minimal-citrus-2', name: 'Cà phê đen nhũ · Cam tươi', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'minimal', palette: 'citrus', font: 'montserrat', finish: 'print', foil: true } },
+  { id: 'm76-cute-mustard-3', name: 'Dễ thương · Mù tạt', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'cute', palette: 'mustard', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm76-pattern-crimson-4', name: 'Khăn lụa hoạ tiết · Đỏ Tết', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'pattern', palette: 'crimson', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm76-tet-noir-5', name: 'Trà sen Tết · Đen nhũ', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'tet', palette: 'noir', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm76-botanical-blush-6', name: 'Trà hoa · Hồng phấn', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'botanical', palette: 'blush', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm76-vintage-crimson-7', name: 'Vang navy kim · Đỏ Tết', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'vintage', palette: 'crimson', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm76-stripe-blush-8', name: 'Ống tranh · Hồng phấn', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'stripe', palette: 'blush', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm76-enso-blush-9', name: 'Thư pháp · Hồng phấn', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'enso', palette: 'blush', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm76-retro-blush-10', name: 'Retro · Hồng phấn', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'retro', palette: 'blush', font: 'bungee', finish: 'print', foil: false } },
+  { id: 'm76-tile-jade-11', name: 'Gạch bông · Ngọc bích', spec: { industry: 'candle', size: 'c60', style: 'neck', layout: 'tile', palette: 'jade', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm76-minimal-cream-12', name: 'Cà phê · Kem tối giản', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'minimal', palette: 'cream', font: 'montserrat', finish: 'print', foil: true } },
+  { id: 'm76-cute-citrus-13', name: 'Nến · Cam tươi', spec: { industry: 'candle', size: 'c60', style: 'neck', layout: 'cute', palette: 'citrus', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm76-pattern-jade-14', name: 'Rượu · Ngọc bích', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'pattern', palette: 'jade', font: 'cormorant', finish: 'print', foil: true } },
+  { id: 'm76-tet-citrus-15', name: 'Rượu quà Tết · Cam tươi', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'tet', palette: 'citrus', font: 'cormorant', finish: 'print', foil: true }, data: { name: 'Vang Đỏ Xuân 2027', greeting: 'Xuân Đinh Mùi' } },
+  { id: 'm76-botanical-ocean-16', name: 'Nến thơm · Biển đêm', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'botanical', palette: 'ocean', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm108-enso-noir-1', name: 'Thư pháp · Đen nhũ', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'enso', palette: 'noir', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm108-botanical-jade-2', name: 'Trà hoa · Ngọc bích', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'botanical', palette: 'jade', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm108-stripe-plum-3', name: 'Áo thời trang sọc · Tím mận', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'stripe', palette: 'plum', font: 'oswald', finish: 'print', foil: false }, data: { name: 'Áo Thun Cotton Organic', desc: 'Form rộng · 100% cotton hữu cơ', weight: 'Size M' } },
+  { id: 'm108-cute-navy-4', name: 'Nến dễ thương · Navy kim', spec: { industry: 'tea', size: 't75', style: 'neck', layout: 'cute', palette: 'navy', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm108-pattern-sage-5', name: 'Trà hoa · Xanh trà', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'pattern', palette: 'sage', font: 'cormorant', finish: 'print', foil: true } },
+  { id: 'm108-minimal-mustard-6', name: 'Tối giản · Mù tạt', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'minimal', palette: 'mustard', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm108-vintage-sage-7', name: 'Cà phê kraft · Xanh trà', spec: { industry: 'coffee', size: 't90', style: 'neck', layout: 'vintage', palette: 'sage', font: 'prata', finish: 'kraft', foil: false } },
+  { id: 'm108-tet-plum-8', name: 'Rượu quà Tết · Tím mận', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'tet', palette: 'plum', font: 'cormorant', finish: 'print', foil: true }, data: { name: 'Vang Đỏ Xuân 2027', greeting: 'Xuân Đinh Mùi' } },
+  { id: 'm108-tile-blush-9', name: 'Trà · Hồng phấn', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'tile', palette: 'blush', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm108-retro-ocean-10', name: 'Retro · Biển đêm', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'retro', palette: 'ocean', font: 'bungee', finish: 'print', foil: false } },
+  { id: 'm108-enso-plum-11', name: 'Thư pháp · Tím mận', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'enso', palette: 'plum', font: 'brush', finish: 'print', foil: false } },
+  { id: 'm108-botanical-terra-12', name: 'Trà thảo mộc · Đất nung', spec: { industry: 'tea', size: 't75', style: 'neck', layout: 'botanical', palette: 'terra', font: 'cormorant', finish: 'print', foil: false }, data: { name: 'Trà Xanh Thái Nguyên', desc: 'Búp non hái tay · Sao suốt thủ công' } },
+  { id: 'm108-stripe-mustard-13', name: 'Ống tranh · Mù tạt', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'stripe', palette: 'mustard', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm108-cute-ocean-14', name: 'Nến · Biển đêm', spec: { industry: 'candle', size: 'c60', style: 'neck', layout: 'cute', palette: 'ocean', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm108-pattern-ocean-15', name: 'Hộp quà Tết hoạ tiết · Biển đêm', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'pattern', palette: 'ocean', font: 'playfair', finish: 'print', foil: true }, data: { name: 'Trà Quà Tết An Khang', greeting: 'An khang thịnh vượng' } },
+  { id: 'm108-minimal-terra-16', name: 'Áo · Đất nung', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'minimal', palette: 'terra', font: 'montserrat', finish: 'print', foil: false } },
+  { id: 'm92-stripe-noir-1', name: 'Ống poster sọc · Đen nhũ', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'stripe', palette: 'noir', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm92-tile-blush-2', name: 'Gạch bông · Hồng phấn', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'tile', palette: 'blush', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm92-retro-noir-3', name: 'Retro · Đen nhũ', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'retro', palette: 'noir', font: 'bungee', finish: 'print', foil: false } },
+  { id: 'm92-enso-mustard-4', name: 'Thư pháp · Mù tạt', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'enso', palette: 'mustard', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm92-cute-terra-5', name: 'Dễ thương · Đất nung', spec: { industry: 'tea', size: 't75', style: 'neck', layout: 'cute', palette: 'terra', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm92-tet-citrus-6', name: 'Trà sen Tết · Đỏ Tết', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'tet', palette: 'crimson', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm92-vintage-citrus-7', name: 'Áo kraft cổ điển · Cam tươi', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'vintage', palette: 'citrus', font: 'prata', finish: 'kraft', foil: false } },
+  { id: 'm92-botanical-blush-8', name: 'Nến thơm · Hồng phấn', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'botanical', palette: 'blush', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm92-pattern-jade-9', name: 'Khăn lụa hoạ tiết · Ngọc bích', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'pattern', palette: 'jade', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm92-minimal-navy-10', name: 'Cà phê · Navy kim', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'minimal', palette: 'navy', font: 'montserrat', finish: 'print', foil: true } },
+  { id: 'm92-stripe-ocean-11', name: 'Áo thun · Biển đêm', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'stripe', palette: 'ocean', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm92-tile-mustard-12', name: 'Gạch bông · Mù tạt', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'tile', palette: 'mustard', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm92-retro-crimson-13', name: 'Retro · Đỏ Tết', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'retro', palette: 'crimson', font: 'bungee', finish: 'print', foil: false } },
+  { id: 'm92-enso-mustard-14', name: 'Trà · Đen nhũ', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'enso', palette: 'noir', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm92-cute-navy-15', name: 'Dễ thương · Navy kim', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'cute', palette: 'navy', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm92-tet-navy-16', name: 'Rượu quà Tết · Navy kim', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'tet', palette: 'navy', font: 'cormorant', finish: 'print', foil: true }, data: { name: 'Vang Đỏ Xuân 2027', greeting: 'Xuân Đinh Mùi' } },
+  { id: 'm124-minimal-citrus-2-lavender-1', name: 'Cà phê đen nhũ · Oải hương', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'minimal', palette: 'lavender', font: 'montserrat', finish: 'print', foil: true } },
+  { id: 'm124-minimal-citrus-2-plum-2', name: 'Cà phê đen nhũ · Tím mận', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'minimal', palette: 'plum', font: 'montserrat', finish: 'print', foil: true } },
+  { id: 'm124-enso-mustard-14-jade-3', name: 'Trà · Ngọc bích', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'enso', palette: 'jade', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm124-pattern-crimson-4-plum-4', name: 'Khăn lụa hoạ tiết · Tím mận', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'pattern', palette: 'plum', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm124-tea-tile-mustard-14-plum-5', name: 'Trà · gạch bông tím mận', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'tile', palette: 'plum', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm124-botanical-ocean-16-citrus-6', name: 'Nến thơm · Cam tươi', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'botanical', palette: 'citrus', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm124-poster-stripe-ocean-13-sky-7', name: 'Ống tranh · xanh biển', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'stripe', palette: 'sky', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm124-pattern-ocean-15-crimson-8', name: 'Hộp quà Tết hoạ tiết · Đỏ Tết', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'pattern', palette: 'crimson', font: 'playfair', finish: 'print', foil: true }, data: { name: 'Trà Quà Tết An Khang', greeting: 'An khang thịnh vượng' } },
+  { id: 'm124-stripe-ocean-11-plum-9', name: 'Áo thun · Tím mận', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'stripe', palette: 'plum', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm124-botanical-ocean-16-terra-10', name: 'Nến thơm · Đất nung', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'botanical', palette: 'terra', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm124-tet-plum-8-mustard-11', name: 'Rượu quà Tết · Mù tạt', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'tet', palette: 'mustard', font: 'cormorant', finish: 'print', foil: true }, data: { name: 'Vang Đỏ Xuân 2027', greeting: 'Xuân Đinh Mùi' } },
+  { id: 'm124-st-cute-shirt-navy-12', name: 'Dễ thương · khăn navy kim', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'cute', palette: 'navy', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm124-minimal-navy-10-mustard-13', name: 'Cà phê · Mù tạt', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'minimal', palette: 'mustard', font: 'montserrat', finish: 'print', foil: true } },
+  { id: 'm124-st-tile-candle-sage-14', name: 'Gạch bông · nến xanh trà', spec: { industry: 'candle', size: 'c60', style: 'neck', layout: 'tile', palette: 'sage', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm124-tile-mustard-12-noir-15', name: 'Gạch bông · Đen nhũ', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'tile', palette: 'noir', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm124-coffee-noir-terra-16', name: 'Cà phê đất nung', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'minimal', palette: 'terra', font: 'montserrat', finish: 'print', foil: true } },
+  { id: 'm140-cute-navy-4-jade-1', name: 'Nến dễ thương · Ngọc bích', spec: { industry: 'tea', size: 't75', style: 'neck', layout: 'cute', palette: 'jade', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm140-tet-plum-8-mustard-11-lavender-2', name: 'Rượu quà Tết · Oải hương', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'tet', palette: 'lavender', font: 'cormorant', finish: 'print', foil: true }, data: { name: 'Vang Đỏ Xuân 2027', greeting: 'Xuân Đinh Mùi' } },
+  { id: 'm140-botanical-blush-8-sage-3', name: 'Nến thơm · Xanh trà', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'botanical', palette: 'sage', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm140-tea-tile-mustard-14-cream-4', name: 'Trà · gạch bông kem tối giản', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'tile', palette: 'cream', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm140-poster-stripe-ocean-13-sky-7-citrus-5', name: 'Ống tranh · cam tươi', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'stripe', palette: 'citrus', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm140-minimal-navy-10-mustard-13-blush-6', name: 'Cà phê · Hồng phấn', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'minimal', palette: 'blush', font: 'montserrat', finish: 'print', foil: true } },
+  { id: 'm140-enso-mustard-14-terra-7', name: 'Trà · Đất nung', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'enso', palette: 'terra', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm140-cute-mustard-3-lavender-8', name: 'Dễ thương · Oải hương', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'cute', palette: 'lavender', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm140-tet-plum-8-mustard-11-noir-9', name: 'Rượu quà Tết · Đen nhũ', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'tet', palette: 'noir', font: 'cormorant', finish: 'print', foil: true }, data: { name: 'Vang Đỏ Xuân 2027', greeting: 'Xuân Đinh Mùi' } },
+  { id: 'm140-enso-blush-9-navy-10', name: 'Thư pháp · Navy kim', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'enso', palette: 'navy', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm140-tea-tet-jade-citrus-11', name: 'Trà Tết cam tươi', spec: { industry: 'tea', size: 't90', style: 'lid', layout: 'tet', palette: 'citrus', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm140-enso-noir-1-terra-12', name: 'Thư pháp · Đất nung', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'enso', palette: 'terra', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm140-tea-tile-mustard-14-navy-13', name: 'Trà · gạch bông navy kim', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'tile', palette: 'navy', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm140-wine-vintage-ocean-6-blush-14', name: 'Rượu vang · hồng phấn', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'vintage', palette: 'blush', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm140-botanical-blush-6-noir-15', name: 'Trà hoa · Đen nhũ', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'botanical', palette: 'noir', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm140-cute-ocean-14-cream-16', name: 'Nến · Kem tối giản', spec: { industry: 'candle', size: 'c60', style: 'neck', layout: 'cute', palette: 'cream', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm156-tile-mustard-12-noir-15-lavender-1', name: 'Gạch bông · Oải hương', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'tile', palette: 'lavender', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm156-minimal-mustard-6-crimson-2', name: 'Tối giản · Đỏ Tết', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'minimal', palette: 'crimson', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm156-tile-mustard-12-noir-15-plum-3', name: 'Gạch bông · Tím mận', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'tile', palette: 'plum', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm156-enso-noir-1-citrus-4', name: 'Thư pháp · Cam tươi', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'enso', palette: 'citrus', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm156-botanical-ocean-16-mustard-5', name: 'Nến thơm · Mù tạt', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'botanical', palette: 'mustard', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm156-botanical-ocean-16-terra-10-plum-6', name: 'Nến thơm · Tím mận', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'botanical', palette: 'plum', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm156-cute-mustard-3-crimson-7', name: 'Dễ thương · Đỏ Tết', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'cute', palette: 'crimson', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm156-stripe-ocean-11-plum-9-cream-8', name: 'Áo thun · Kem tối giản', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'stripe', palette: 'cream', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm156-pattern-crimson-4-plum-4-sky-9', name: 'Khăn lụa hoạ tiết · Xanh biển', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'pattern', palette: 'sky', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm156-enso-blush-9-navy-10-ocean-10', name: 'Thư pháp · Biển đêm', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'enso', palette: 'ocean', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm156-botanical-blush-6-navy-11', name: 'Trà hoa · Navy kim', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'botanical', palette: 'navy', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm156-vintage-citrus-7-sage-12', name: 'Áo kraft cổ điển · Xanh trà', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'vintage', palette: 'sage', font: 'prata', finish: 'kraft', foil: false } },
+  { id: 'm156-enso-plum-11-lavender-13', name: 'Thư pháp · Oải hương', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'enso', palette: 'lavender', font: 'brush', finish: 'print', foil: false } },
+  { id: 'm156-tea-tet-terra-0-sky-14', name: 'Trà Tết · xanh biển', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'tet', palette: 'sky', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm156-shirt-minimal-lavender-9-blush-15', name: 'Áo · hồng phấn', spec: { industry: 'shirt', size: 's80', style: 'lid', layout: 'minimal', palette: 'blush', font: 'montserrat', finish: 'print', foil: false } },
+  { id: 'm156-cute-navy-4-jade-1-lavender-16', name: 'Nến dễ thương · Oải hương', spec: { industry: 'tea', size: 't75', style: 'neck', layout: 'cute', palette: 'lavender', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm172-botanical-blush-6-navy-11-citrus-1', name: 'Trà hoa · Cam tươi', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'botanical', palette: 'citrus', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm172-minimal-mustard-6-crimson-2-ocean-2', name: 'Tối giản · Biển đêm', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'minimal', palette: 'ocean', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm172-tea-tile-mustard-14-cream-4-lavender-3', name: 'Trà · gạch bông oải hương', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'tile', palette: 'lavender', font: 'playfair', finish: 'print', foil: false } },
+  { id: 'm172-stripe-ocean-11-plum-9-navy-4', name: 'Áo thun · Navy kim', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'stripe', palette: 'navy', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm172-st-tile-candle-sage-14-crimson-5', name: 'Gạch bông · nến đỏ Tết', spec: { industry: 'candle', size: 'c60', style: 'neck', layout: 'tile', palette: 'crimson', font: 'cormorant', finish: 'print', foil: false } },
+  { id: 'm172-cute-navy-4-mustard-6', name: 'Nến dễ thương · Mù tạt', spec: { industry: 'tea', size: 't75', style: 'neck', layout: 'cute', palette: 'mustard', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm172-enso-mustard-4-sage-7', name: 'Thư pháp · Xanh trà', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'enso', palette: 'sage', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm172-stripe-mustard-13-crimson-8', name: 'Ống tranh · Đỏ Tết', spec: { industry: 'poster', size: 'p70', style: 'lid', layout: 'stripe', palette: 'crimson', font: 'oswald', finish: 'print', foil: false } },
+  { id: 'm172-enso-mustard-14-terra-7-sky-9', name: 'Trà · Xanh biển', spec: { industry: 'tea', size: 't75', style: 'lid', layout: 'enso', palette: 'sky', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm172-retro-crimson-13-terra-10', name: 'Retro · Đất nung', spec: { industry: 'coffee', size: 't90', style: 'lid', layout: 'retro', palette: 'terra', font: 'bungee', finish: 'print', foil: false } },
+  { id: 'm172-st-cute-shirt-blush-11', name: 'Dễ thương · khăn hồng phấn', spec: { industry: 'shirt', size: 's80', style: 'neck', layout: 'cute', palette: 'blush', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm172-cute-navy-4-ocean-12', name: 'Nến dễ thương · Biển đêm', spec: { industry: 'tea', size: 't75', style: 'neck', layout: 'cute', palette: 'ocean', font: 'baloo', finish: 'print', foil: false } },
+  { id: 'm172-enso-mustard-4-sky-13', name: 'Thư pháp · Xanh biển', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'enso', palette: 'sky', font: 'brush', finish: 'print', foil: true } },
+  { id: 'm172-enso-plum-11-jade-14', name: 'Thư pháp · Ngọc bích', spec: { industry: 'candle', size: 'c60', style: 'lid', layout: 'enso', palette: 'jade', font: 'brush', finish: 'print', foil: false } },
+  { id: 'm172-minimal-mustard-6-crimson-2-blush-15', name: 'Tối giản · Hồng phấn', spec: { industry: 'wine', size: 'w90', style: 'lid', layout: 'minimal', palette: 'blush', font: 'playfair', finish: 'print', foil: true } },
+  { id: 'm172-tea-tile-mustard-14-cream-4-noir-16', name: 'Trà · gạch bông đen nhũ', spec: { industry: 'tea', size: 't90', style: 'neck', layout: 'tile', palette: 'noir', font: 'playfair', finish: 'print', foil: false } },
 ];
 
 export interface TBField { key: string; label: string; ph?: string; multiline?: boolean; half?: boolean; back?: boolean }
@@ -495,9 +668,11 @@ export function bodyZones(spec: TBSpec) {
   const g = tubeGeom(spec);
   const W = g.C * 0.27;
   const stripeH = spec.layout === 'stripe' ? Math.max(9, (g.bodyH - g.hidden) * 0.12) : 0;
-  const top = g.hidden + Math.max(5, g.d * 0.06) + (spec.layout === 'stripe' && spec.style === 'neck' ? stripeH * 0.55 : 0);
-  const bottom = g.bodyH - Math.max(5, g.d * 0.06) - stripeH;
-  return { W, top, bottom, front: g.C * FRONT_U, back: g.C * BACK_U, stripeH };
+  const styled = ['enso', 'tile', 'retro', 'cute'].includes(spec.layout);
+  const bandH = styled ? Math.max(8, (g.bodyH - g.hidden) * 0.1) : 0;
+  const top = g.hidden + Math.max(5, g.d * 0.06) + (spec.layout === 'stripe' && spec.style === 'neck' ? stripeH * 0.55 : 0) + bandH;
+  const bottom = g.bodyH - Math.max(5, g.d * 0.06) - stripeH - bandH;
+  return { W, top, bottom, front: g.C * FRONT_U, back: g.C * BACK_U, stripeH, bandH };
 }
 
 export function BodyArt({ spec, data, logo, bare, mode = 'art' }: TBRender & { mode?: TBMode }) {
@@ -614,6 +789,40 @@ export function BodyArt({ spec, data, logo, bare, mode = 'art' }: TBRender & { m
       deco.push(<line key={`t${cx}`} x1={cx - z.W * 0.3} y1={z.top - 1.5} x2={cx + z.W * 0.3} y2={z.top - 1.5} stroke={st} strokeWidth={0.35} />);
       deco.push(<line key={`b${cx}`} x1={cx - z.W * 0.3} y1={z.bottom + 1.5} x2={cx + z.W * 0.3} y2={z.bottom + 1.5} stroke={st} strokeWidth={0.35} />);
     }
+  }
+  if (spec.layout === 'enso' || spec.layout === 'tile' || spec.layout === 'retro' || spec.layout === 'cute') {
+    // dải trang trí trên + dưới thân (quấn quanh ống → nhìn thấy ở mặt trước) — vùng chữ đã chừa bandH
+    const st = col(c, acc, true), st2 = col(c, c.ink.fg);
+    const bh = z.bandH, gap0 = Math.max(2, g.d * 0.025);
+    const bands = [g.hidden + gap0 * 0.6, g.bodyH - z.stripeH - bh - gap0 * 0.6];
+    bands.forEach((y0, row) => {
+      const u = bh, n = Math.max(6, Math.round(g.C / u)), w1 = g.C / n;
+      if (spec.layout === 'tile') {
+        for (let k2 = 0; k2 < n; k2++) {
+          const x0 = k2 * w1, cxx = x0 + w1 / 2, cyy = y0 + bh / 2, e = w1 * 0.06, kk = Math.min(w1, bh) * 0.32;
+          if (st2) deco.push(<path key={`tl${row}-${k2}`} fillRule="evenodd" d={`M${x0 + e} ${y0 + e}H${x0 + w1 - e}V${y0 + bh - e}H${x0 + e}Z M${cxx} ${cyy - kk}L${cxx + kk} ${cyy}L${cxx} ${cyy + kk}L${cxx - kk} ${cyy}Z`} fill={st2} />);
+          if (st) deco.push(<circle key={`td${row}-${k2}`} cx={cxx} cy={cyy} r={kk * 0.34} fill={st} />);
+        }
+      } else if (spec.layout === 'cute') {
+        for (let k2 = 0; k2 < n; k2++) {
+          const x0 = k2 * w1, rr = w1 / 2, colr = k2 % 2 ? st : st2;
+          if (!colr) continue;
+          const yb = row === 0 ? y0 + bh * 0.45 : y0 + bh * 0.55;
+          deco.push(<path key={`sc${row}-${k2}`} d={row === 0 ? `M${x0} ${y0}H${x0 + w1}V${yb}A${rr} ${rr * 0.8} 0 0 1 ${x0} ${yb}Z` : `M${x0} ${y0 + bh}H${x0 + w1}V${yb}A${rr} ${rr * 0.8} 0 0 0 ${x0} ${yb}Z`} fill={colr} />);
+        }
+      } else if (spec.layout === 'retro') {
+        [st, st2, st].forEach((colr, j2) => { if (colr) deco.push(<rect key={`rs${row}-${j2}`} x={0} y={y0 + j2 * bh * 0.36} width={g.C} height={bh * 0.22} fill={colr} />); });
+      } else {
+        // thư pháp: dải vòng ensō nhỏ + ấn son
+        const m2 = Math.max(4, Math.round(g.C / (bh * 2.2))), w2 = g.C / m2;
+        for (let k2 = 0; k2 < m2; k2++) {
+          const cx2 = k2 * w2 + w2 / 2, cy2 = y0 + bh / 2, R = bh * 0.42, th = R * 0.2, a0 = -1.2 + k2 * 0.7, a1 = a0 + Math.PI * 1.7;
+          const P = (r: number, a: number, ox = 0) => `${(cx2 + ox + r * Math.cos(a)).toFixed(2)} ${(cy2 + r * Math.sin(a)).toFixed(2)}`;
+          if (st2) deco.push(<path key={`en${row}-${k2}`} d={`M${P(R, a0)}A${R} ${R} 0 1 1 ${P(R, a1)}L${P(R - th, a1, th * 0.4)}A${R - th} ${R - th} 0 1 0 ${P(R - th, a0, th * 0.4)}Z`} fill={st2} />);
+          if (st && k2 % 2 === 0) { const q = R * 0.36; deco.push(<rect key={`se${row}-${k2}`} x={cx2 + R * 0.45} y={cy2 + R * 0.35} width={q} height={q} fill={st} />); }
+        }
+      }
+    });
   }
   if (spec.layout === 'stripe') {
     const a = col(c, c.ink.accent), b2 = col(c, c.ink.sub, true);

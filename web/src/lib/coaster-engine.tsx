@@ -83,7 +83,21 @@ export const CO_PALETTES: CoPalette[] = [
   { id: 'navy', name: 'Navy', bg: '#F3F5FA', ink: '#16233B', accent: '#1F3A68', accent2: '#C8A24A', soft: '#DFE5F0' },
   { id: 'wedding', name: 'Ngà & xanh xô thơm', bg: '#FBF7EF', ink: '#3E4A3C', accent: '#7E9A7A', accent2: '#C2A15A', soft: '#ECE6D6' },
   { id: 'opening', name: 'Đỏ vàng khai trương', bg: '#C62828', ink: '#FFF8E1', accent: '#FFC93C', accent2: '#FFFFFF', soft: '#B71C1C' },
+  { id: 'inkpaper', name: 'Mực tàu giấy dó', bg: '#F3EBDA', ink: '#1E1A17', accent: '#A8262B', accent2: '#1E1A17', soft: '#E6D9BE' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F7EFDF', ink: '#16324F', accent: '#1F4E79', accent2: '#D9A441', soft: '#E9DDC4' },
+  { id: 'tilered', name: 'Gạch bông đỏ', bg: '#F7EEDC', ink: '#3A1712', accent: '#A8322B', accent2: '#1F6F6A', soft: '#EAD9BC' },
+  { id: 'retro', name: 'Retro 70s cam', bg: '#FFF1D6', ink: '#3A1F14', accent: '#E8603C', accent2: '#2E8C83', soft: '#F2B33D' },
+  { id: 'retroteal', name: 'Retro 70s ngọc', bg: '#F6EAD0', ink: '#1E3532', accent: '#2E7D75', accent2: '#C8452F', soft: '#F2B33D' },
+  { id: 'pastel', name: 'Kẹo hồng', bg: '#FFE6EE', ink: '#4A2338', accent: '#FF6F91', accent2: '#FFC94D', soft: '#FFF6F9' },
+  { id: 'cutemint', name: 'Kẹo bạc hà', bg: '#E0F5EC', ink: '#173D33', accent: '#2BAE88', accent2: '#FFB547', soft: '#F4FCF8' },
   { id: 'teal', name: 'Xanh ngọc', bg: '#E8F5F3', ink: '#10302C', accent: '#0F766E', accent2: '#F2A541', soft: '#CFE9E4' },
+  { id: 'coral', name: 'San hô', bg: '#FFF1EC', ink: '#4A1A10', accent: '#E8553A', accent2: '#F2B544', soft: '#FFD9CC' },
+  { id: 'ocean', name: 'Biển đêm', bg: '#0E2F4A', ink: '#F3EEDD', accent: '#F2B544', accent2: '#7CC6E8', soft: '#163F60' },
+  { id: 'lavender', name: 'Oải hương', bg: '#F3EEFA', ink: '#2E2147', accent: '#7D5BB8', accent2: '#E7A33E', soft: '#E0D5F2' },
+  { id: 'mustard', name: 'Mù tạt', bg: '#FFF4D6', ink: '#3A2A08', accent: '#D99A1C', accent2: '#7A2E16', soft: '#F6E2A0' },
+  { id: 'indigo-porcelain', name: 'Sứ chàm', bg: '#FAF5E8', ink: '#192E53', accent: '#31568A', accent2: '#B96C48', soft: '#E3E7E8' },
+  { id: 'plum-citrus', name: 'Mận & chanh vàng', bg: '#F8EACA', ink: '#44233F', accent: '#954064', accent2: '#CC6B24', soft: '#F3D6A1' },
+  { id: 'eucalyptus', name: 'Bạch đàn', bg: '#ECF2EA', ink: '#243E38', accent: '#52776B', accent2: '#9A654D', soft: '#D6E3DB' },
 ];
 export const coPalette = (id: string) => CO_PALETTES.find((p) => p.id === id) || CO_PALETTES[0];
 
@@ -95,12 +109,14 @@ export const CO_FONTS: CoFont[] = [
   { id: 'playfair', name: 'Playfair (cổ điển)', family: 'Playfair Display', weight: 800 },
   { id: 'baloo', name: 'Baloo (tròn)', family: 'Baloo 2', weight: 800 },
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee (retro)', family: 'Bungee', weight: 400 },
 ];
 export const coFont = (id: string) => CO_FONTS.find((f) => f.id === id) || CO_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
 const HAND = 'Lobster';
-export const CO_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Great+Vibes&family=Lobster&display=swap');`;
+export const CO_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Great+Vibes&family=Lobster&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useCoFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -131,7 +147,7 @@ export const CO_MATERIALS: { id: CoMaterial; name: string; note: string; tMm: nu
   { id: 'rubber', name: 'Cao su / silicon 1 màu', note: 'Dày 3mm, chống trượt, đúc 1 màu mực trên nền màu', tMm: 3 },
 ];
 export const coMaterial = (id: string) => CO_MATERIALS.find((m) => m.id === id) || CO_MATERIALS[0];
-export type CoLayout = 'badge' | 'stamp' | 'minimal' | 'pattern' | 'wedding' | 'opening';
+export type CoLayout = 'badge' | 'stamp' | 'minimal' | 'pattern' | 'wedding' | 'opening' | 'brush' | 'tile' | 'retro' | 'cute';
 export const CO_LAYOUTS: { id: CoLayout; name: string }[] = [
   { id: 'badge', name: 'Huy hiệu' },
   { id: 'stamp', name: 'Tem bia cổ điển' },
@@ -139,6 +155,17 @@ export const CO_LAYOUTS: { id: CoLayout; name: string }[] = [
   { id: 'pattern', name: 'Hoạ tiết lặp' },
   { id: 'wedding', name: 'Đám cưới' },
   { id: 'opening', name: 'Khai trương' },
+  { id: 'brush', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const CO_STYLES: { id: string; name: string; layouts: CoLayout[] }[] = [
+  { id: 'classic', name: 'Quán xá cổ điển', layouts: ['badge', 'stamp', 'minimal', 'pattern', 'wedding', 'opening'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['brush'] },
+  { id: 'tile', name: 'Đông Dương', layouts: ['tile'] },
+  { id: 'retro', name: 'Retro 70s', layouts: ['retro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['cute'] },
 ];
 export interface CoSpec { purpose: CoPurpose; layout: CoLayout; shape: CoShapeId; palette: string; font: string; material: CoMaterial }
 export interface CoTemplate { id: string; name: string; spec: Omit<CoSpec, 'material'> }
@@ -146,6 +173,9 @@ const T = (name: string, purpose: CoPurpose, layout: CoLayout, shape: CoShapeId,
   ({ id: `${purpose}-${layout}-${shape}-${palette}`, name, spec: { purpose, layout, shape, palette, font } });
 export const CO_TEMPLATES: CoTemplate[] = [
   T('Cà phê · huy hiệu', 'cafe', 'badge', 'r90', 'espresso', 'playfair'),
+  T('Bếp Việt · Sứ chàm', 'restaurant', 'tile', 'sq90', 'indigo-porcelain', 'playfair'),
+  T('Trà sữa · Mận & chanh vàng', 'milktea', 'cute', 'r90', 'plum-citrus', 'baloo'),
+  T('Đám cưới · Bạch đàn', 'wedding', 'wedding', 'r100', 'eucalyptus', 'playfair'),
   T('Cà phê · hạt cà phê', 'cafe', 'minimal', 'bean', 'espresso', 'montserrat'),
   T('Cà phê · ly', 'cafe', 'pattern', 'cup', 'teal', 'baloo'),
   T('Bia · tem cổ điển', 'beer', 'stamp', 'r100', 'stout', 'oswald'),
@@ -181,6 +211,179 @@ export const CO_TEMPLATES: CoTemplate[] = [
   T('Đám cưới · ly', 'wedding', 'wedding', 'cup', 'wedding', 'playfair'),
   T('Khai trương · ly đỏ', 'opening', 'opening', 'cup', 'red', 'montserrat'),
   T('Khai trương · lá xanh ngọc', 'opening', 'opening', 'leaf', 'teal', 'playfair'),
+  T('Cà phê · thư pháp mực tàu', 'cafe', 'brush', 'r90', 'inkpaper', 'brush'),
+  T('Nhà hàng · thư pháp vuông', 'restaurant', 'brush', 'sq100', 'inkpaper', 'brush'),
+  T('Cà phê · gạch bông lam', 'cafe', 'tile', 'r100', 'tile', 'playfair'),
+  T('Nhà hàng · gạch bông đỏ', 'restaurant', 'tile', 'sq90', 'tilered', 'playfair'),
+  T('Bia · retro 70s', 'beer', 'retro', 'r100', 'retro', 'bungee'),
+  T('Cà phê · retro ngọc vuông', 'cafe', 'retro', 'sq90', 'retroteal', 'bungee'),
+  T('Trà sữa · mèo hồng', 'milktea', 'cute', 'r90', 'pastel', 'baloo'),
+  T('Trà sữa · ly bạc hà', 'milktea', 'cute', 'cup', 'cutemint', 'baloo'),
+  T('Cà phê · huy hiệu san hô', 'cafe', 'badge', 'r90', 'coral', 'playfair'),
+  T('Cà phê · tem biển đêm', 'cafe', 'stamp', 'r100', 'ocean', 'oswald'),
+  T('Bia · mù tạt', 'beer', 'badge', 'r100', 'mustard', 'oswald'),
+  T('Bia · retro biển', 'beer', 'retro', 'sq90', 'ocean', 'bungee'),
+  T('Trà sữa · oải hương', 'milktea', 'pattern', 'cup', 'lavender', 'baloo'),
+  T('Trà sữa · dễ thương san hô', 'milktea', 'cute', 'r90', 'coral', 'baloo'),
+  T('Nhà hàng · tối giản mù tạt', 'restaurant', 'minimal', 'sq100', 'mustard', 'montserrat'),
+  T('Nhà hàng · gạch bông biển', 'restaurant', 'tile', 'sq90', 'ocean', 'playfair'),
+  T('Tiệc cưới · oải hương', 'wedding', 'wedding', 'r90', 'lavender', 'playfair'),
+  T('Tiệc cưới · san hô', 'wedding', 'wedding', 'leaf', 'coral', 'playfair'),
+  T('Khai trương · mù tạt', 'opening', 'opening', 'r100', 'mustard', 'montserrat'),
+  T('Khai trương · biển đêm', 'opening', 'opening', 'sq90', 'ocean', 'oswald'),
+  T('Cà phê · thư pháp mù tạt', 'cafe', 'brush', 'r90', 'mustard', 'brush'),
+  T('Trà sữa · gạch bông tím', 'milktea', 'tile', 'r100', 'lavender', 'playfair'),
+  T('Bia · tem san hô', 'beer', 'stamp', 'r90', 'coral', 'oswald'),
+  T('Cà phê · hạt oải hương', 'cafe', 'minimal', 'bean', 'lavender', 'montserrat'),
+  T('Cà phê · gạch bông đỏ', 'cafe', 'tile', 'sq90', 'tilered', 'playfair'),
+  T('Cà phê · dễ thương bạc hà', 'cafe', 'cute', 'r90', 'cutemint', 'baloo'),
+  T('Cà phê · retro mù tạt', 'cafe', 'retro', 'r100', 'mustard', 'bungee'),
+  T('Cà phê · hoạ tiết hạt', 'cafe', 'pattern', 'bean', 'espresso', 'baloo'),
+  T('Bia · thư pháp', 'beer', 'brush', 'r100', 'inkpaper', 'brush'),
+  T('Bia · gạch bông biển', 'beer', 'tile', 'sq100', 'ocean', 'playfair'),
+  T('Bia · tối giản hổ phách', 'beer', 'minimal', 'sq90', 'amber', 'oswald'),
+  T('Trà sữa · retro ngọc', 'milktea', 'retro', 'r90', 'retroteal', 'bungee'),
+  T('Trà sữa · thư pháp matcha', 'milktea', 'brush', 'leaf', 'matcha', 'brush'),
+  T('Trà sữa · huy hiệu san hô', 'milktea', 'badge', 'r100', 'coral', 'baloo'),
+  T('Quán ăn · retro cam', 'restaurant', 'retro', 'r100', 'retro', 'bungee'),
+  T('Quán ăn · dễ thương pastel', 'restaurant', 'cute', 'r90', 'pastel', 'baloo'),
+  T('Quán ăn · hoạ tiết đỏ', 'restaurant', 'pattern', 'r90', 'red', 'montserrat'),
+  T('Nhà hàng · huy hiệu oải hương', 'restaurant', 'badge', 'leaf', 'lavender', 'playfair'),
+  T('Khai trương · lá đỏ', 'opening', 'opening', 'leaf', 'red', 'montserrat'),
+  T('Khai trương · cốc san hô', 'opening', 'opening', 'cup', 'coral', 'baloo'),
+  T('Trà sữa · huy hiệu tròn navy', 'milktea', 'badge', 'r90', 'navy', 'baloo'),
+  T('Trà sữa · tối giản chiếc lá mù tạt', 'milktea', 'minimal', 'leaf', 'mustard', 'baloo'),
+  T('Nhà hàng · tối giản vuông matcha', 'restaurant', 'minimal', 'sq100', 'matcha', 'montserrat'),
+  T('Trà sữa · hoạ tiết tròn espresso', 'milktea', 'pattern', 'r90', 'espresso', 'baloo'),
+  T('Cà phê · tối giản hạt cà phê mù tạt', 'cafe', 'minimal', 'bean', 'mustard', 'montserrat'),
+  T('Trà sữa · huy hiệu tròn lớn navy', 'milktea', 'badge', 'r100', 'navy', 'baloo'),
+  T('Bia · tem tròn lớn đỏ nhà hàng', 'beer', 'stamp', 'r100', 'red', 'oswald'),
+  T('Cà phê · hoạ tiết hạt cà phê xanh ngọc', 'cafe', 'pattern', 'bean', 'teal', 'baloo'),
+  T('Trà sữa · tem tròn navy', 'milktea', 'stamp', 'r90', 'navy', 'baloo'),
+  T('Cà phê · tối giản tròn espresso', 'cafe', 'minimal', 'r90', 'espresso', 'montserrat'),
+  T('Cà phê · tối giản hạt cà phê navy', 'cafe', 'minimal', 'bean', 'navy', 'montserrat'),
+  T('Nhà hàng · hoạ tiết vuông đỏ nhà hàng', 'restaurant', 'pattern', 'sq100', 'red', 'montserrat'),
+  T('Cà phê · huy hiệu hạt cà phê biển đêm', 'cafe', 'badge', 'bean', 'ocean', 'playfair'),
+  T('Trà sữa · hoạ tiết tròn vàng hổ phách', 'milktea', 'pattern', 'r90', 'amber', 'baloo'),
+  T('Bia · huy hiệu vuông mù tạt', 'beer', 'badge', 'sq100', 'mustard', 'oswald'),
+  T('Cà phê · tối giản hạt cà phê đỏ nhà hàng', 'cafe', 'minimal', 'bean', 'red', 'montserrat'),
+  // m108
+  T('Khai trương · chiếc lá kẹo hồng', 'opening', 'opening', 'leaf', 'pastel', 'montserrat'),
+  T('Cà phê · retro vuông san hô', 'cafe', 'retro', 'sq90', 'coral', 'bungee'),
+  T('Khai trương · vuông retro ngọc', 'opening', 'opening', 'sq90', 'retroteal', 'montserrat'),
+  T('Quán ăn · hoạ tiết navy', 'restaurant', 'pattern', 'r90', 'navy', 'montserrat'),
+  T('Cà phê · gạch bông san hô', 'cafe', 'tile', 'r100', 'coral', 'playfair'),
+  T('Quán ăn · dễ thương xanh ngọc', 'restaurant', 'cute', 'r90', 'teal', 'baloo'),
+  T('Nhà hàng · lá retro 70s ngọc', 'restaurant', 'minimal', 'leaf', 'retroteal', 'playfair'),
+  T('Cà phê · huy hiệu vuông đen', 'cafe', 'badge', 'sq90', 'stout', 'playfair'),
+  T('Tiệc cưới · navy', 'wedding', 'wedding', 'r90', 'navy', 'playfair'),
+  T('Tiệc cưới · xanh ngọc', 'wedding', 'wedding', 'leaf', 'teal', 'playfair'),
+  T('Trà sữa · tối giản chiếc lá espresso', 'milktea', 'minimal', 'leaf', 'espresso', 'baloo'),
+  T('Trà sữa · ly trân châu xanh ngọc', 'milktea', 'badge', 'cup', 'teal', 'baloo'),
+  T('Đám cưới · chiếc lá đỏ', 'wedding', 'wedding', 'leaf', 'red', 'playfair'),
+  T('Trà sữa · gạch bông hồng', 'milktea', 'tile', 'r100', 'boba', 'playfair'),
+  T('Khai trương · cốc vàng hổ phách', 'opening', 'opening', 'cup', 'amber', 'baloo'),
+  T('Nhà hàng · lá gạch bông lam', 'restaurant', 'minimal', 'leaf', 'tile', 'playfair'),
+  // m140
+  T('Trà sữa · huy hiệu ngà & xanh xô thơm', 'milktea', 'badge', 'r90', 'wedding', 'baloo'),
+  T('Khai trương · retro 70s ngọc', 'opening', 'opening', 'r100', 'retroteal', 'playfair'),
+  T('Quán ăn · hoạ tiết kẹo bạc hà', 'restaurant', 'pattern', 'r90', 'cutemint', 'montserrat'),
+  T('Cà phê · vuông hồng trà sữa', 'cafe', 'badge', 'sq90', 'boba', 'playfair'),
+  T('Cà phê · tối giản hạt cà phê vàng hổ phách', 'cafe', 'minimal', 'bean', 'amber', 'montserrat'),
+  T('Trà sữa · huy hiệu tròn lớn retro 70s cam', 'milktea', 'badge', 'r100', 'retro', 'baloo'),
+  T('Cà phê · xanh ngọc', 'cafe', 'tile', 'r100', 'teal', 'playfair'),
+  T('Nhà hàng · vàng hổ phách', 'restaurant', 'tile', 'sq90', 'amber', 'playfair'),
+  T('Cà phê · huy hiệu hạt cà phê vàng hổ phách', 'cafe', 'badge', 'bean', 'amber', 'playfair'),
+  T('Trà sữa · ly trân châu matcha', 'milktea', 'badge', 'cup', 'matcha', 'baloo'),
+  T('Quán ăn · dễ thương mù tạt', 'restaurant', 'cute', 'r90', 'mustard', 'baloo'),
+  T('Cà phê · thư pháp xanh ngọc', 'cafe', 'brush', 'r90', 'teal', 'brush'),
+  T('Cà phê · biển đêm', 'cafe', 'tile', 'r100', 'ocean', 'playfair'),
+  T('Cà phê · huy hiệu mù tạt', 'cafe', 'badge', 'r90', 'mustard', 'playfair'),
+  T('Cà phê · espresso', 'cafe', 'tile', 'r100', 'espresso', 'playfair'),
+  T('Cà phê · hạt đen bia đen', 'cafe', 'minimal', 'bean', 'stout', 'montserrat'),
+  // m156
+  T('Cà phê · huy hiệu hồng trà sữa', 'cafe', 'badge', 'r90', 'boba', 'playfair'),
+  T('Trà sữa · huy hiệu tròn lớn oải hương', 'milktea', 'badge', 'r100', 'lavender', 'baloo'),
+  T('Cà phê · huy hiệu retro 70s cam', 'cafe', 'badge', 'r90', 'retro', 'playfair'),
+  T('Trà sữa · dễ thương mù tạt', 'milktea', 'cute', 'r90', 'mustard', 'baloo'),
+  T('Trà sữa · kẹo bạc hà', 'milktea', 'pattern', 'cup', 'cutemint', 'baloo'),
+  T('Cà phê · huy hiệu hạt cà phê matcha', 'cafe', 'badge', 'bean', 'matcha', 'playfair'),
+  T('Nhà hàng · huy hiệu đen bia đen', 'restaurant', 'badge', 'leaf', 'stout', 'playfair'),
+  T('Nhà hàng · lá oải hương', 'restaurant', 'minimal', 'leaf', 'lavender', 'playfair'),
+  T('Nhà hàng · xanh ngọc', 'restaurant', 'tile', 'sq90', 'teal', 'playfair'),
+  T('Cà phê · hạt kẹo bạc hà', 'cafe', 'minimal', 'bean', 'cutemint', 'montserrat'),
+  T('Nhà hàng · tối giản vuông retro 70s cam', 'restaurant', 'minimal', 'sq100', 'retro', 'montserrat'),
+  T('Khai trương · kẹo bạc hà', 'opening', 'opening', 'r100', 'cutemint', 'montserrat'),
+  T('Cà phê · vuông gạch bông lam', 'cafe', 'badge', 'sq90', 'tile', 'playfair'),
+  T('Tiệc cưới · đen bia đen', 'wedding', 'wedding', 'r90', 'stout', 'playfair'),
+  T('Khai trương · đỏ vàng khai trương', 'opening', 'opening', 'r100', 'opening', 'playfair'),
+  T('Quán ăn · dễ thương đỏ nhà hàng', 'restaurant', 'cute', 'r90', 'red', 'baloo'),
+  // m172
+  T('Nhà hàng · lá retro 70s cam', 'restaurant', 'minimal', 'leaf', 'retro', 'playfair'),
+  T('Cà phê · hoạ tiết hạt cà phê đỏ nhà hàng', 'cafe', 'pattern', 'bean', 'red', 'baloo'),
+  T('Trà sữa · tối giản chiếc lá mực tàu giấy dó', 'milktea', 'minimal', 'leaf', 'inkpaper', 'baloo'),
+  T('Trà sữa · tem retro 70s ngọc', 'milktea', 'stamp', 'r90', 'retroteal', 'baloo'),
+  T('Cà phê · vuông retro 70s ngọc', 'cafe', 'badge', 'sq90', 'retroteal', 'playfair'),
+  T('Trà sữa · huy hiệu đỏ vàng khai trương', 'milktea', 'badge', 'r90', 'opening', 'baloo'),
+  T('Trà sữa · ly trân châu mực tàu giấy dó', 'milktea', 'badge', 'cup', 'inkpaper', 'baloo'),
+  T('Trà sữa · dễ thương đỏ nhà hàng', 'milktea', 'cute', 'r90', 'red', 'baloo'),
+  T('Cà phê · tem san hô', 'cafe', 'stamp', 'sq90', 'coral', 'oswald'),
+  T('Trà sữa · huy hiệu tròn lớn mù tạt', 'milktea', 'badge', 'r100', 'mustard', 'baloo'),
+  T('Cà phê · huy hiệu hạt cà phê navy', 'cafe', 'badge', 'bean', 'navy', 'playfair'),
+  T('Trà sữa · huy hiệu biển đêm', 'milktea', 'badge', 'r90', 'ocean', 'baloo'),
+  T('Cà phê · huy hiệu hạt cà phê đen bia đen', 'cafe', 'badge', 'bean', 'stout', 'playfair'),
+  T('Bia · matcha', 'beer', 'badge', 'r100', 'matcha', 'oswald'),
+  T('Tiệc cưới · hồng trà sữa', 'wedding', 'wedding', 'leaf', 'boba', 'playfair'),
+  T('Trà sữa · tối giản chiếc lá hồng trà sữa', 'milktea', 'minimal', 'leaf', 'boba', 'baloo'),
+  // m190: đổi bảng màu trên mẫu có sẵn
+  T('Quán cà phê · huy hiệu hồng trà sữa', 'cafe', 'badge', 'bean', 'boba', 'playfair'),
+  T('Khai trương · retro 70s cam', 'opening', 'opening', 'leaf', 'retro', 'playfair'),
+  T('Trà sữa · huy hiệu mù tạt', 'milktea', 'badge', 'cup', 'mustard', 'baloo'),
+  T('Đám cưới · retro 70s cam', 'wedding', 'wedding', 'sq90', 'retro', 'playfair'),
+  T('Khai trương · kẹo hồng', 'opening', 'opening', 'r100', 'pastel', 'montserrat'),
+  T('Đám cưới · gạch bông đỏ', 'wedding', 'wedding', 'r90', 'tilered', 'playfair'),
+  T('Quán cà phê · huy hiệu retro 70s ngọc', 'cafe', 'badge', 'bean', 'retroteal', 'playfair'),
+  T('Quán cà phê · tối giản mực tàu giấy dó', 'cafe', 'minimal', 'bean', 'inkpaper', 'montserrat'),
+  T('Nhà hàng · gạch bông kẹo hồng', 'restaurant', 'tile', 'sq90', 'pastel', 'playfair'),
+  T('Nhà hàng · tối giản gạch bông lam', 'restaurant', 'minimal', 'sq100', 'tile', 'montserrat'),
+  T('Quán cà phê · gạch bông vàng hổ phách', 'cafe', 'tile', 'r100', 'amber', 'playfair'),
+  T('Nhà hàng · huy hiệu đỏ nhà hàng', 'restaurant', 'badge', 'leaf', 'red', 'playfair'),
+  T('Khai trương · espresso', 'opening', 'opening', 'r100', 'espresso', 'montserrat'),
+  T('Quán cà phê · tối giản ngà & xanh xô thơm', 'cafe', 'minimal', 'bean', 'wedding', 'montserrat'),
+  T('Nhà hàng · huy hiệu kẹo bạc hà', 'restaurant', 'badge', 'r100', 'cutemint', 'montserrat'),
+  T('Bar · bia · huy hiệu đỏ vàng khai trương', 'beer', 'badge', 'r100', 'opening', 'oswald'),
+  T('Trà sữa · huy hiệu kẹo hồng', 'milktea', 'badge', 'cup', 'pastel', 'baloo'),
+  T('Bar · bia · retro 70s vàng hổ phách', 'beer', 'retro', 'sq90', 'amber', 'bungee'),
+  T('Quán cà phê · tối giản san hô', 'cafe', 'minimal', 'bean', 'coral', 'montserrat'),
+  T('Trà sữa · dễ thương oải hương', 'milktea', 'cute', 'r90', 'lavender', 'baloo'),
+  T('Nhà hàng · tối giản xanh ngọc', 'restaurant', 'minimal', 'leaf', 'teal', 'playfair'),
+  T('Bar · bia · huy hiệu matcha', 'beer', 'badge', 'sq100', 'matcha', 'oswald'),
+  T('Bar · bia · retro 70s retro 70s ngọc', 'beer', 'retro', 'r100', 'retroteal', 'bungee'),
+  T('Trà sữa · thư pháp gạch bông đỏ', 'milktea', 'brush', 'leaf', 'tilered', 'brush'),
+  T('Quán cà phê · huy hiệu navy', 'cafe', 'badge', 'r90', 'navy', 'playfair'),
+  T('Đám cưới · đám cưới kẹo bạc hà', 'wedding', 'wedding', 'leaf', 'cutemint', 'playfair'),
+  T('Quán cà phê · huy hiệu xanh ngọc', 'cafe', 'badge', 'sq90', 'teal', 'playfair'),
+  T('Nhà hàng · huy hiệu xanh ngọc', 'restaurant', 'badge', 'leaf', 'teal', 'playfair'),
+  T('Đám cưới · đám cưới oải hương', 'wedding', 'wedding', 'leaf', 'lavender', 'playfair'),
+  T('Quán cà phê · huy hiệu biển đêm', 'cafe', 'badge', 'r90', 'ocean', 'playfair'),
+  T('Khai trương · khai trương oải hương', 'opening', 'opening', 'cup', 'lavender', 'montserrat'),
+  T('Quán cà phê · huy hiệu oải hương', 'cafe', 'badge', 'r90', 'lavender', 'playfair'),
+  T('Quán cà phê · retro 70s gạch bông đỏ', 'cafe', 'retro', 'sq90', 'tilered', 'bungee'),
+  T('Quán cà phê · gạch bông ngà & xanh xô thơm', 'cafe', 'tile', 'r100', 'wedding', 'playfair'),
+  T('Trà sữa · hoạ tiết lặp ngà & xanh xô thơm', 'milktea', 'pattern', 'r90', 'wedding', 'baloo'),
+  T('Trà sữa · tem bia cổ điển đen bia đen', 'milktea', 'stamp', 'r90', 'stout', 'baloo'),
+  T('Trà sữa · dễ thương đỏ vàng khai trương', 'milktea', 'cute', 'r90', 'opening', 'baloo'),
+  T('Nhà hàng · retro 70s xanh ngọc', 'restaurant', 'retro', 'r100', 'teal', 'bungee'),
+  T('Khai trương · khai trương mực tàu giấy dó', 'opening', 'opening', 'r90', 'inkpaper', 'montserrat'),
+  T('Quán cà phê · huy hiệu gạch bông lam', 'cafe', 'badge', 'bean', 'tile', 'playfair'),
+  T('Quán cà phê · gạch bông retro 70s ngọc', 'cafe', 'tile', 'r100', 'retroteal', 'playfair'),
+  T('Khai trương · khai trương đỏ nhà hàng', 'opening', 'opening', 'sq90', 'red', 'montserrat'),
+  T('Nhà hàng · thư pháp đen bia đen', 'restaurant', 'brush', 'sq100', 'stout', 'brush'),
+  T('Nhà hàng · huy hiệu gạch bông lam', 'restaurant', 'badge', 'leaf', 'tile', 'playfair'),
+  T('Nhà hàng · hoạ tiết lặp kẹo hồng', 'restaurant', 'pattern', 'r90', 'pastel', 'montserrat'),
+  T('Khai trương · khai trương gạch bông đỏ', 'opening', 'opening', 'r100', 'tilered', 'montserrat'),
+  T('Bar · bia · tem bia cổ điển oải hương', 'beer', 'stamp', 'r90', 'lavender', 'oswald'),
+  T('Đám cưới · đám cưới gạch bông đỏ', 'wedding', 'wedding', 'leaf', 'tilered', 'playfair'),
 ];
 export const defaultCoSpec = (): CoSpec => ({ ...CO_TEMPLATES[0].spec, material: 'pulp' });
 
@@ -534,6 +737,104 @@ function front(spec: CoSpec, data: CoData, logo?: string): ReactNode {
       }
     }
     out.push(<g key="laurel">{leaves}</g>);
+  } else if (spec.layout === 'brush') {
+    const sf = inRing(0.8);
+    const erx = rx * 1.02, ery = ry * 1.02;
+    const per = Math.PI * (3 * (erx + ery) - Math.sqrt((3 * erx + ery) * (erx + 3 * ery)));
+    out.push(<ellipse key="wash" cx={f1(cx)} cy={f1(cy)} rx={f1(erx * 0.97)} ry={f1(ery * 0.97)} fill={c.soft} opacity={0.55} />);
+    out.push(<ellipse key="enso" cx={f1(cx)} cy={f1(cy)} rx={f1(erx)} ry={f1(ery)} fill="none" stroke={c.ink} strokeWidth={f1(R * 0.11)} strokeLinecap="round" strokeDasharray={`${f1(per * 0.84)} ${f1(per)}`} transform={`rotate(-58 ${f1(cx)} ${f1(cy)})`} />);
+    out.push(<ellipse key="enso2" cx={f1(cx)} cy={f1(cy)} rx={f1(erx * 0.9)} ry={f1(ery * 0.9)} fill="none" stroke={c.ink} strokeWidth={f1(R * 0.018)} strokeDasharray={`${f1(per * 0.25)} ${f1(per)}`} transform={`rotate(150 ${f1(cx)} ${f1(cy)})`} opacity={0.7} />);
+    const sk = R * 0.16, sx = cx + rx * 0.5, sy = cy + ry * 0.5;
+    const sealLine = spec.material === 'rubber' ? c.bg : '#FFFFFF';
+    out.push(<g key="seal" transform={`translate(${f1(sx)} ${f1(sy)})`}>
+      <rect width={f1(sk)} height={f1(sk * 1.2)} rx={f1(sk * 0.08)} fill={A(c, 'accent')} />
+      <rect x={f1(sk * 0.12)} y={f1(sk * 0.12)} width={f1(sk * 0.76)} height={f1(sk * 0.96)} fill="none" stroke={sealLine} strokeWidth={f1(sk * 0.05)} />
+      <path d={`M${f1(sk * 0.3)} ${f1(sk * 0.38)}H${f1(sk * 0.7)}M${f1(sk * 0.5)} ${f1(sk * 0.28)}V${f1(sk * 0.95)}M${f1(sk * 0.3)} ${f1(sk * 0.68)}H${f1(sk * 0.7)}`} stroke={sealLine} strokeWidth={f1(sk * 0.08)} strokeLinecap="round" />
+    </g>);
+    const yEst = cy - ry * 0.5, yBrand = cy - ry * 0.06, yTag = cy + ry * 0.34;
+    const sEst = fitAt(sf, (data.est || '').toUpperCase(), BODY, 800, yEst, R * 0.075, 0.25);
+    out.push(<Txt key="est" x={cx} cy={yEst} text={(data.est || '').toUpperCase()} size={sEst} family={BODY} weight={800} fill={A(c, 'accent')} ls={0.25} sf={sf} role="est" />);
+    const b = fit2(sf, data.brand || '', disp, dw, yBrand, R * 0.26, R * 0.14, 0, 1.15);
+    out.push(<Txt key="brand" x={cx} cy={yBrand} text={b.lines} size={b.size} family={disp} weight={dw} fill={c.ink} role="brand" gap={1.15} />);
+    const sTag = fitAt(sf, data.tagline || '', BODY, 600, yTag, R * 0.07, 0.12);
+    out.push(<Txt key="tag" x={cx} cy={yTag} text={data.tagline || ''} size={sTag} family={BODY} weight={600} fill={c.ink} ls={0.12} sf={sf} role="tagline" />);
+  } else if (spec.layout === 'tile') {
+    const k = Math.max(R * 0.4, 120);
+    const ac = A(c, 'accent'), a2 = A(c, 'accent2'), hole = c.bg === 'none' ? '#F3E6CF' : c.bg;
+    const cells: ReactNode[] = [];
+    for (let yy = -k; yy < H + k; yy += k) for (let xx = -k; xx < W + k; xx += k) {
+      cells.push(<g key={`${f1(xx)}-${f1(yy)}`}>
+        <rect x={f1(xx)} y={f1(yy)} width={f1(k)} height={f1(k)} fill={ac} />
+        {[[0, 0], [1, 0], [0, 1], [1, 1]].map(([fx, fy], j) => <circle key={j} cx={f1(xx + fx * k)} cy={f1(yy + fy * k)} r={f1(k * 0.3)} fill={hole} />)}
+        <path d={`M${f1(xx + k / 2)} ${f1(yy + k * 0.22)}L${f1(xx + k * 0.78)} ${f1(yy + k / 2)}L${f1(xx + k / 2)} ${f1(yy + k * 0.78)}L${f1(xx + k * 0.22)} ${f1(yy + k / 2)}Z`} fill={spec.material === 'rubber' ? hole : a2} />
+      </g>);
+    }
+    out.push(<g key="tiles">{cells}</g>);
+    const isRect = sf.kind === 'rect';
+    const drx = rx * 0.86, dry = ry * (isRect ? 0.7 : 0.8);
+    const dfill = c.bg === 'none' ? c.disc : c.bg;
+    if (isRect) out.push(<rect key="disc" x={f1(cx - drx)} y={f1(cy - dry)} width={f1(drx * 2)} height={f1(dry * 2)} rx={f1(R * 0.1)} fill={dfill} stroke={ac} strokeWidth={f1(R * 0.025)} />);
+    else out.push(<ellipse key="disc" cx={f1(cx)} cy={f1(cy)} rx={f1(drx)} ry={f1(dry)} fill={dfill} stroke={ac} strokeWidth={f1(R * 0.025)} />);
+    const pad = R * 0.1;
+    const inner: CoSafe = { kind: sf.kind, cx: sf.cx, cy: sf.cy, rx: (drx - pad) / U, ry: (dry - pad) / U };
+    const iry = inner.ry * U;
+    const yEst = cy - iry * 0.55, yBrand = cy - iry * 0.02, yTag = cy + iry * 0.55;
+    const sEst = fitAt(inner, (data.est || '').toUpperCase(), BODY, 800, yEst, R * 0.065, 0.25);
+    out.push(<Txt key="est" x={cx} cy={yEst} text={(data.est || '').toUpperCase()} size={sEst} family={BODY} weight={800} fill={ac} ls={0.25} sf={inner} role="est" />);
+    const b = fit2(inner, data.brand || '', disp, dw, yBrand, R * 0.2, R * 0.11, 0.01);
+    out.push(<Txt key="brand" x={cx} cy={yBrand} text={b.lines} size={b.size} family={disp} weight={dw} fill={c.ink} ls={0.01} role="brand" />);
+    const sTag = fitAt(inner, data.tagline || '', BODY, 600, yTag, R * 0.065, 0.12);
+    out.push(<Txt key="tag" x={cx} cy={yTag} text={data.tagline || ''} size={sTag} family={BODY} weight={600} fill={c.ink} ls={0.12} sf={inner} role="tagline" />);
+  } else if (spec.layout === 'retro') {
+    const sf = inRing(0.92);
+    const pulp = spec.material === 'pulp';
+    const cols = [A(c, 'accent'), pulp ? c.soft : A(c, 'accent2'), A(c, 'accent2')];
+    const ay = cy - ry * 0.08, ar = Math.min(rx, ry) * 0.95;
+    const core = c.bg === 'none' ? '#F3E6CF' : c.bg;
+    cols.forEach((col, i) => { const r = ar * (1 - i * 0.16); out.push(<path key={`a${i}`} d={`M${f1(cx - r)} ${f1(ay)}A${f1(r)} ${f1(r)} 0 0 1 ${f1(cx + r)} ${f1(ay)}Z`} fill={col} />); });
+    const cr = ar * 0.52;
+    out.push(<path key="core" d={`M${f1(cx - cr)} ${f1(ay)}A${f1(cr)} ${f1(cr)} 0 0 1 ${f1(cx + cr)} ${f1(ay)}Z`} fill={core} />);
+    const st = R * 0.07, sy0 = cy + ry * 0.58;
+    cols.forEach((col, i) => out.push(<rect key={`s${i}`} x={-200} y={f1(sy0 + i * st)} width={W + 400} height={f1(st)} fill={col} />));
+    out.push(<rect key="s3" x={-200} y={f1(sy0 + 3 * st)} width={W + 400} height={H + 400} fill={cols[0]} />);
+    const yEst = ay - cr * 0.38, yBrand = cy + ry * 0.16, yTag = cy + ry * 0.42;
+    const ce: CoSafe = { kind: 'ellipse', cx: sf.cx, cy: ay / U, rx: cr * 0.82 / U, ry: cr * 0.82 / U };
+    const sEst = fitAt(ce, (data.est || '').toUpperCase(), BODY, 800, yEst, R * 0.06, 0.15);
+    out.push(<Txt key="est" x={cx} cy={yEst} text={(data.est || '').toUpperCase()} size={sEst} family={BODY} weight={800} fill={c.ink} ls={0.15} sf={ce} role="est" />);
+    const b = fit2(sf, (data.brand || '').toUpperCase(), disp, dw, yBrand, R * 0.17, R * 0.1, 0.01, 1.05);
+    out.push(<Txt key="brand" x={cx} cy={yBrand} text={b.lines} size={b.size} family={disp} weight={dw} fill={c.ink} ls={0.01} role="brand" gap={1.05} />);
+    const sTag = fitAt(sf, data.tagline || '', BODY, 800, yTag, R * 0.065, 0.12);
+    out.push(<Txt key="tag" x={cx} cy={yTag} text={data.tagline || ''} size={sTag} family={BODY} weight={800} fill={A(c, 'accent')} ls={0.12} sf={sf} role="tagline" />);
+  } else if (spec.layout === 'cute') {
+    const sf = inRing(0.92);
+    const gap = R * 0.26;
+    const dots: ReactNode[] = [];
+    if (spec.material === 'pulp') for (let j = -1, yy = -gap; yy < H + gap; j++, yy += gap) for (let xx = -gap + (j % 2 ? gap / 2 : 0); xx < W + gap; xx += gap) dots.push(<circle key={`${j}-${f1(xx)}`} cx={f1(xx)} cy={f1(yy)} r={f1(R * 0.035)} fill={c.soft} />);
+    out.push(<g key="dots">{dots}</g>);
+    out.push(border(10, A(c, 'accent'), 0.93, 'b1', '1 26'));
+    const r = R * 0.24, fx = cx, fy = cy - ry * 0.36;
+    const face = A(c, 'accent'), dark = spec.material === 'rubber' ? c.bg : c.ink;
+    const cheek = spec.material === 'pulp' ? '#FFFFFF' : face;
+    out.push(<g key="cat">
+      <path d={`M${f1(fx - r * 0.85)} ${f1(fy - r * 0.45)}L${f1(fx - r * 0.7)} ${f1(fy - r * 1.25)}L${f1(fx - r * 0.15)} ${f1(fy - r * 0.85)}Z M${f1(fx + r * 0.85)} ${f1(fy - r * 0.45)}L${f1(fx + r * 0.7)} ${f1(fy - r * 1.25)}L${f1(fx + r * 0.15)} ${f1(fy - r * 0.85)}Z`} fill={face} stroke={face} strokeWidth={f1(r * 0.12)} strokeLinejoin="round" />
+      <circle cx={f1(fx)} cy={f1(fy)} r={f1(r)} fill={face} />
+      <ellipse cx={f1(fx - r * 0.36)} cy={f1(fy - r * 0.05)} rx={f1(r * 0.1)} ry={f1(r * 0.14)} fill={dark} />
+      <ellipse cx={f1(fx + r * 0.36)} cy={f1(fy - r * 0.05)} rx={f1(r * 0.1)} ry={f1(r * 0.14)} fill={dark} />
+      <ellipse cx={f1(fx - r * 0.6)} cy={f1(fy + r * 0.25)} rx={f1(r * 0.16)} ry={f1(r * 0.1)} fill={cheek} opacity={0.45} />
+      <ellipse cx={f1(fx + r * 0.6)} cy={f1(fy + r * 0.25)} rx={f1(r * 0.16)} ry={f1(r * 0.1)} fill={cheek} opacity={0.45} />
+      <path d={`M${f1(fx - r * 0.16)} ${f1(fy + r * 0.2)}Q${f1(fx - r * 0.08)} ${f1(fy + r * 0.32)} ${f1(fx)} ${f1(fy + r * 0.2)}Q${f1(fx + r * 0.08)} ${f1(fy + r * 0.32)} ${f1(fx + r * 0.16)} ${f1(fy + r * 0.2)}`} fill="none" stroke={dark} strokeWidth={f1(r * 0.06)} strokeLinecap="round" />
+    </g>);
+    for (const [k, sx, sy, ss] of [[0, -1.5, -0.6, 0.28], [1, 1.45, -0.9, 0.22], [2, 1.35, 0.35, 0.16]] as const) {
+      const x = fx + sx * r, y = fy + sy * r, q = ss * r;
+      out.push(<path key={`star${k}`} d={`M${f1(x)} ${f1(y - q)}Q${f1(x)} ${f1(y)} ${f1(x + q)} ${f1(y)}Q${f1(x)} ${f1(y)} ${f1(x)} ${f1(y + q)}Q${f1(x)} ${f1(y)} ${f1(x - q)} ${f1(y)}Q${f1(x)} ${f1(y)} ${f1(x)} ${f1(y - q)}Z`} fill={k === 1 ? face : A(c, 'accent2')} />);
+    }
+    const yBrand = cy + ry * 0.16, yTag = cy + ry * 0.46, yEst = cy + ry * 0.66;
+    const b = fit2(sf, data.brand || '', disp, dw, yBrand, R * 0.18, R * 0.11, 0.01, 1.1);
+    out.push(<Txt key="brand" x={cx} cy={yBrand} text={b.lines} size={b.size} family={disp} weight={dw} fill={c.ink} ls={0.01} role="brand" gap={1.1} />);
+    const sTag = fitAt(sf, data.tagline || '', BODY, 800, yTag, R * 0.07, 0.08);
+    out.push(<Txt key="tag" x={cx} cy={yTag} text={data.tagline || ''} size={sTag} family={BODY} weight={800} fill={A(c, 'accent')} ls={0.08} sf={sf} role="tagline" />);
+    const sEst = fitAt(sf, data.est || '', BODY, 600, yEst, R * 0.055, 0.2);
+    out.push(<Txt key="est" x={cx} cy={yEst} text={data.est || ''} size={sEst} family={BODY} weight={600} fill={c.ink} ls={0.2} sf={sf} role="est" />);
   } else { // opening
     out.push(border(14, A(c, 'accent'), 1, 'b1'));
     // pháo giấy

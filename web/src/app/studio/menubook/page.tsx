@@ -7,7 +7,7 @@ import { useMemo, useRef, useState, type ReactNode } from 'react';
 import { AlertTriangle, ChevronLeft, ChevronRight, Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
   CoverSvg, MB_BINDS, MB_BLEED_MM, MB_COVERS, MB_CUISINES, MB_FIELDS, MB_FIRST, MB_FOILS, MB_FONTS, MB_FONT_CSS, MB_LEATHERS,
-  MB_PAGE_OPTS, MB_PRICES, MB_SAMPLES, MB_SIZES, MB_STYLES, MB_WRAP_MM, PageSvg, applyStyle, defaultMBData, featuredItems,
+  MB_PAGE_OPTS, MB_PRICES, MB_SAMPLES, MB_SIZES, MB_STYLES, MB_WRAP_MM, PageSvg, applyStyle, defaultMBData, featuredItems, MB_EDITOR,
   layoutMenu, mbFoil, mbLeather, mbPdf, mbSize, mbStyle, switchMBData, useMBFonts,
   type MBCover, type MBData, type MBLogo, type MBPdfPage, type MBPhotos, type MBSpec, type MBStyle,
 } from '@/lib/menubook-engine';
@@ -18,13 +18,12 @@ import { slugify } from '@/lib/image-utils';
 import { CollapsibleSection } from '@/components/CollapsibleSection';
 import { PageHeader } from '@/components/PageHeader';
 import { PrintRequest } from '@/components/PrintRequest';
+import { MenuEditor } from '@/components/MenuEditor';
 import { Mockup3DView, PreviewTabs, type Mockup3DHandle } from '@/components/Mockup3D';
 
 const MATERIAL: Record<MBCover, string> = {
   leather: 'Menu bìa da ép logo + ruột cán màng', hard: 'Menu bìa cứng in màu', pvc: 'Menu nhựa PVC chống nước',
 };
-const SYNTAX = `## Tên mục | Tên tiếng Anh
-Tên món | Giá | Mô tả ngắn | Tên tiếng Anh | cay chay best dacbiet`;
 
 async function readImage(file: File, max: number): Promise<{ href: string; w: number; h: number }> {
   const bmp = await createImageBitmap(file);
@@ -47,7 +46,7 @@ export default function MenubookPage() {
   const [photos, setPhotos] = useState<MBPhotos>({});
   const [spreadIdx, setSpreadIdx] = useState(0);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [flat, setFlat] = useState<'spread' | 'cover'>('spread');
   const hidden = useRef<HTMLDivElement | null>(null);
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -185,7 +184,7 @@ export default function MenubookPage() {
             <CollapsibleSection title={`1 · Chọn phong cách (${MB_STYLES.length})`}>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2.5">
                 {thumbs.map(({ t, spec: ts, data: td, model }) => (
-                  <button key={t.id} type="button" onClick={() => pick(t)} data-testid="mb-tpl" data-style={t.id}
+                  <button key={t.id} type="button" onClick={() => pick(t)} data-testid="mb-tpl" data-style={t.id} data-mau={t.id}
                     className={`rounded-xl border p-1.5 text-left transition-all ${spec.style === t.id ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                     <div className="rounded-lg overflow-hidden shadow-sm bg-white" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>
                       {model && <PageSvg spec={ts} data={td} model={model} pageNo={1} logo={logo} style={{ width: '100%', height: '100%', display: 'block' }} />}
@@ -197,12 +196,8 @@ export default function MenubookPage() {
             </CollapsibleSection>
 
             <CollapsibleSection title="2 · Thực đơn">
-              <label className="block">
-                <span className="mv-label block mb-1.5">Dán thực đơn (mỗi dòng 1 món)</span>
-                <textarea className="mv-input font-mono !text-xs min-h-[260px]" value={data.menu || ''} onChange={(e) => setField('menu', e.target.value)} data-testid="mb-menu" spellCheck={false} />
-              </label>
-              <pre className="mt-2 text-[11px] leading-relaxed text-slate-500 whitespace-pre-wrap">{SYNTAX}</pre>
-              <p className="text-[11px] text-slate-500 mt-1">Giá gõ 65k, 65 hoặc 65000 đều được. Nhãn: <b className="text-slate-400">cay</b>, <b className="text-slate-400">chay</b>, <b className="text-slate-400">best</b> (bán chạy), <b className="text-slate-400">dacbiet</b> (món đặc biệt — khung ảnh lớn). Không cần tiếng Anh thì bỏ trống cột 4.</p>
+              <MenuEditor value={data.menu || ''} onChange={(v) => setField('menu', v)} config={MB_EDITOR} testId="mb-menu" />
+              <p className="text-[11px] text-slate-500 mt-2">Giá gõ 65k, 65 hoặc 65000 đều được. Bấm <b className="text-slate-400">Đặc biệt</b> để món có khung ảnh lớn.</p>
               {feats.length > 0 && (
                 <div className="mt-4 space-y-2" data-testid="mb-feats">
                   <div className="mv-label">Ảnh món đặc biệt ({feats.length})</div>
@@ -337,9 +332,7 @@ export default function MenubookPage() {
               <span className="text-xs text-slate-300 tabular-nums" data-testid="mb-spread-label">Trang {leftI + 1}–{Math.min(rightI + 1, pages.length)} / {pages.length}</span>
               <button type="button" className="mv-btn mv-btn-ghost !p-1.5" disabled={si >= spreads - 1} onClick={() => setSpreadIdx(si + 1)} aria-label="Trang sau" data-testid="mb-next"><ChevronRight className="w-4 h-4" /></button>
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.size}|${spec.cover}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={`${spec.size}|${spec.cover}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             {tab === 'flat' && (
               <div className="space-y-2" data-testid="mb-flat">
                 <div className="mv-seg !p-0.5 text-xs inline-flex">

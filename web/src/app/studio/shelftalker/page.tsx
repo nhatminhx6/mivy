@@ -52,7 +52,7 @@ export default function ShelfTalkerPage() {
   const [spec, setSpec] = useState<StSpec>(defaultStSpec);
   const [data, setData] = useState<StData>({ ...ST_SAMPLES.grocery });
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [tagIdx, setTagIdx] = useState(0);
   const [style, setStyle] = useState('all');
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -182,7 +182,7 @@ export default function ShelfTalkerPage() {
                   const on = spec.kind === t.spec.kind && spec.palette === t.spec.palette && spec.industry === t.spec.industry
                     && (t.spec.kind !== 'wobbler' || spec.wob === t.spec.wob) && (t.spec.kind !== 'dangler' || spec.dan === t.spec.dan);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="st-tpl" data-kind={t.spec.kind} data-tpl={t.id}
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="st-tpl" data-mau={t.id} data-kind={t.spec.kind} data-tpl={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#E9ECF1] grid place-items-center p-3 aspect-square">{thumb(t)}</div>
                       <div className="text-[11px] font-medium text-slate-300 mt-1.5 px-0.5 truncate">{t.name}</div>
@@ -289,9 +289,7 @@ export default function ShelfTalkerPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={spec.kind} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={spec.kind} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="rounded-lg bg-[#E9ECF1] grid place-items-center p-5 min-h-[220px]" data-testid="st-preview">
                 {spec.kind === 'strip' ? (

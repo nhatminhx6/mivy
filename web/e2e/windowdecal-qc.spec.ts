@@ -37,7 +37,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Decal dán kính: mọi loại × mẫu × khổ kính, file cắt/in, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1839040);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

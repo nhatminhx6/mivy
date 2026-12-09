@@ -33,11 +33,13 @@ export const PW_FONTS: PWFont[] = [
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const pwFont = (id: string) => PW_FONTS.find((f) => f.id === id) || PW_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 
-export const PW_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Dancing+Script:wght@700&family=Great+Vibes&family=Lobster&family=Baloo+2:wght@800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&display=swap');`;
+export const PW_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Dancing+Script:wght@700&family=Great+Vibes&family=Lobster&family=Baloo+2:wght@800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Mansalva&family=Bungee&display=swap');`;
 
 export function usePWFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -75,6 +77,9 @@ export const PW_PALETTES: PWPalette[] = [
   { id: 'navy', name: 'Navy', bg: '#1E2C4A', bg2: '#2C3E63', ink: '#F7F2E8', sub: '#C2CBDD', accent: '#E3B55A', accent2: '#E7837A', onAccent: '#1E2C4A', piping: '#3A4D76' },
   { id: 'noel', name: 'Đỏ Noel', bg: '#B3242E', bg2: '#8F1820', ink: '#FFF8EE', sub: '#F6D9C9', accent: '#F2C35B', accent2: '#2E7D52', onAccent: '#5A1015', piping: '#E9D9C4' },
   { id: 'coffee', name: 'Nâu cà phê', bg: '#3B2A20', bg2: '#4C372A', ink: '#F5E9D8', sub: '#CDB89D', accent: '#D7A15E', accent2: '#8FB08A', onAccent: '#2B1D15', piping: '#6A4E3B' },
+  { id: 'inkpaper', name: 'Giấy dó · mực tàu', bg: '#F3EBDA', bg2: '#E6D9BF', ink: '#1E1A17', sub: '#6B5E50', accent: '#A8262B', accent2: '#1E1A17', onAccent: '#FFFFFF', piping: '#1E1A17' },
+  { id: 'tile', name: 'Gạch bông lam', bg: '#F7F2E6', bg2: '#E9E0CB', ink: '#1F3B5C', sub: '#4F6B88', accent: '#1F4E79', accent2: '#D9A441', onAccent: '#FFFFFF', piping: '#1F4E79' },
+  { id: 'retro', name: 'Retro cam', bg: '#FFF3DE', bg2: '#F8E2BE', ink: '#3B2A1E', sub: '#7A5A40', accent: '#E8603C', accent2: '#2E8C83', onAccent: '#FFFFFF', piping: '#E8603C' },
   { id: 'black', name: 'Đen tối giản', bg: '#1B1B1D', bg2: '#2A2A2E', ink: '#F4F2EE', sub: '#B9B6B0', accent: '#E8D3A8', accent2: '#E8D3A8', onAccent: '#1B1B1D', piping: '#3A3A3F' },
 ];
 export const pwPalette = (id: string) => PW_PALETTES.find((p) => p.id === id) || PW_PALETTES[0];
@@ -136,9 +141,29 @@ export const PW_LAYOUTS: PWLayout[] = [
   { id: 'noel', name: 'Giáng sinh', use: 'Mùa lễ', photos: [{ id: 'p1', label: 'Ảnh', sample: 'person' }], pattern: 'snow',
     fields: [F.title('Lời chúc'), F.name(), F.sub(), F.back()],
     sample: { title: 'Merry Christmas', name: 'Gia Khánh', sub: 'Giáng sinh 2026', backText: 'Ho ho ho!' } },
+  { id: 'sbrush', name: 'Thư pháp', use: 'Phong cách', photos: [], pattern: 'leaves',
+    fields: [{ key: 'title', label: 'Câu chữ', type: 'area' }, F.sub('Dòng nhỏ'), F.back()],
+    sample: { title: 'Tâm an vạn sự an', sub: 'Gửi Thu Hà', backText: 'Bình an' } },
+  { id: 'stile', name: 'Gạch bông', use: 'Phong cách', photos: [], pattern: 'dots',
+    fields: [{ key: 'title', label: 'Câu chữ', type: 'area' }, F.sub('Dòng nhỏ'), F.back()],
+    sample: { title: 'Nhà là nơi để thương', sub: 'Nhà Bảo Ngọc', backText: 'Home' } },
+  { id: 'sretro', name: 'Retro 70s', use: 'Phong cách', photos: [], pattern: 'stars',
+    fields: [{ key: 'title', label: 'Câu chữ', type: 'area' }, F.sub('Dòng nhỏ'), F.back()],
+    sample: { title: 'Good vibes only', sub: 'Quốc Bảo · 2027', backText: 'Chill thôi' } },
+  { id: 'scute', name: 'Dễ thương', use: 'Phong cách', photos: [], pattern: 'hearts',
+    fields: [{ key: 'title', label: 'Câu chữ', type: 'area' }, F.sub('Dòng nhỏ'), F.back()],
+    sample: { title: 'Ôm gối ngủ ngon nha', sub: 'Gửi Gia Khánh', backText: 'Meo meo' } },
   { id: 'baby', name: 'Bé chào đời', use: 'Em bé', photos: [{ id: 'p1', label: 'Ảnh bé', sample: 'baby' }], pattern: 'stars',
     fields: [F.name('Tên bé', 'Bé Na'), F.title('Dòng chữ'), F.sub('Ngày sinh · cân nặng · chiều dài'), F.back()],
     sample: { name: 'Bé Na', title: 'Chào đời', sub: '08.08.2025 · 3,2kg · 50cm', backText: 'Ngủ ngoan nhé con' } },
+];
+export const PW_STYLES: { id: string; name: string; layouts: string[] }[] = [
+  { id: 'photo', name: 'Ảnh kỷ niệm', layouts: ['bday', 'bdayfull', 'couple', 'polaroid', 'family', 'pet', 'petbone', 'noel', 'baby'] },
+  { id: 'text', name: 'Câu chữ · decor', layouts: ['quote', 'floral', 'cafe', 'homestay'] },
+  { id: 'brush', name: 'Thư pháp', layouts: ['sbrush'] },
+  { id: 'tile', name: 'Gạch bông', layouts: ['stile'] },
+  { id: 'retro', name: 'Retro', layouts: ['sretro'] },
+  { id: 'cute', name: 'Dễ thương', layouts: ['scute'] },
 ];
 export const pwLayout = (id: string) => PW_LAYOUTS.find((l) => l.id === id) || PW_LAYOUTS[0];
 
@@ -153,6 +178,10 @@ export const PW_TEMPLATES: PWTemplate[] = [
   ['family', 'cream', 'playfair'], ['pet', 'mint', 'lobster'], ['petbone', 'coffee', 'baloo'], ['quote', 'rose', 'vibes'],
   ['floral', 'lavender', 'vibes'], ['cafe', 'cream', 'playfair'], ['homestay', 'navy', 'montserrat'], ['noel', 'cream', 'dancing'],
   ['baby', 'sky', 'baloo'], ['quote', 'sun', 'montserrat'],
+  ['sbrush', 'inkpaper', 'brush'], ['sbrush', 'cream', 'brush'], ['stile', 'tile', 'playfair'], ['stile', 'noel', 'playfair'],
+  ['sretro', 'retro', 'bungee'], ['sretro', 'mint', 'bungee'], ['scute', 'rose', 'baloo'], ['scute', 'sky', 'baloo'],
+  ['sbrush', 'sky', 'brush'], ['stile', 'navy', 'playfair'], ['sretro', 'sun', 'bungee'], ['scute', 'lavender', 'baloo'],
+  ['sbrush', 'rose', 'brush'], ['stile', 'mint', 'playfair'], ['sretro', 'navy', 'bungee'], ['scute', 'cream', 'baloo'],
 ].map(([layout, palette, font]) => ({ id: `${layout}-${palette}`, name: `${pwLayout(layout).name} · ${pwPalette(palette).name}`, spec: { layout, palette, font } }));
 
 export const defaultPWData = (layout = 'bday'): PWData => ({ ...pwLayout(layout).sample });
@@ -738,7 +767,64 @@ export function PillowSvg({ spec, data, photos, face, print = false, style }: Pi
           ) : (
             <rect x={m * 0.55} y={m * 0.55} width={W - m * 1.1} height={H - m * 1.1} fill="none" stroke={acc} strokeWidth={s0 * 0.004} rx={round ? W : 0} opacity={0.6} />
           )}
-          {stack(blocks, m + s0 * (floral && !wide ? 0.1 : 0.04), W - m - s0 * (floral && !wide ? 0.1 : 0.04), m + s0 * (floral ? 0.1 : 0.02), H - m - s0 * (floral ? 0.1 : 0.02))}
+          {stack(blocks, m + s0 * (floral && !wide ? 0.1 : 0.04), W - m - s0 * (floral && !wide ? 0.1 : 0.04), m + s0 * (floral ? 0.1 : 0.06), H - m - s0 * (floral ? 0.1 : 0.02))}
+        </>
+      );
+    } else if (L1 === 'sbrush' || L1 === 'stile' || L1 === 'sretro' || L1 === 'scute') {
+      const RY = '#F2B33D';
+      const deco: ReactNode[] = [];
+      let y0 = m + s0 * 0.02, y1 = H - m - s0 * 0.02;
+      const ic = s0 * (wide ? 0.26 : 0.3);
+      const icy = round ? cy - Rs * 0.55 : m + ic * 0.45;
+      if (L1 === 'stile') {
+        const c = s0 * 0.09;
+        for (const top of [true, false]) {
+          const yy = top ? (round ? cy - Rs - c * 0.2 : m * 0.5) : (round ? cy + Rs - c * 0.8 : H - m * 0.5 - c);
+          for (let x = -ext - c; x < W + ext; x += c) deco.push(<g key={`${top}${x}`}><rect x={x} y={yy} width={c} height={c} fill={acc} />
+            {[[0, 0], [c, 0], [0, c], [c, c]].map(([dx, dy], j) => <circle key={j} cx={x + dx} cy={yy + dy} r={c * 0.3} fill={p.bg} />)}
+            <path d={`M${x + c / 2} ${yy + c * 0.2}L${x + c * 0.8} ${yy + c / 2}L${x + c / 2} ${yy + c * 0.8}L${x + c * 0.2} ${yy + c / 2}Z`} fill={p.accent2} /></g>);
+        }
+        y0 = (round ? cy - Rs + s0 * 0.1 : m * 0.5 + c) + s0 * 0.05; y1 = (round ? cy + Rs - s0 * 0.1 : H - m * 0.5 - c) - s0 * 0.05;
+        const r = s0 * 0.05, yc = y0 + r;
+        deco.push(<path key="dia" d={`M${cx} ${yc - r}L${cx + r} ${yc}L${cx} ${yc + r}L${cx - r} ${yc}Z`} fill={acc} />, <circle key="dc" cx={cx} cy={yc} r={r * 0.25} fill={p.accent2} />);
+        y0 = yc + r + s0 * 0.03;
+      } else if (L1 === 'sbrush') {
+        const r = ic * 0.42, C = 2 * Math.PI * r;
+        deco.push(<circle key="en" cx={cx} cy={icy} r={r} fill="none" stroke={ink} strokeWidth={r * 0.16} strokeLinecap="round" strokeDasharray={`${C * 0.84} ${C}`} transform={`rotate(-58 ${cx} ${icy})`} />);
+        const sz = r * 0.55;
+        deco.push(<g key="seal"><rect x={cx + r * 0.6} y={icy + r * 0.4} width={sz} height={sz} rx={sz * 0.08} fill={acc} />
+          <path d={`M${cx + r * 0.6 + sz * 0.28} ${icy + r * 0.4 + sz * 0.38}h${sz * 0.44}M${cx + r * 0.6 + sz * 0.5} ${icy + r * 0.4 + sz * 0.24}v${sz * 0.52}M${cx + r * 0.6 + sz * 0.28} ${icy + r * 0.4 + sz * 0.64}h${sz * 0.44}`} stroke="#FFFFFF" strokeWidth={sz * 0.08} /></g>);
+        y0 = icy + r * 1.15 + s0 * 0.03;
+      } else if (L1 === 'sretro') {
+        const R = ic * 0.55, by = icy + R * 0.45;
+        [acc, RY, p.accent2].forEach((cl, i) => { const rr = R - i * R * 0.25; deco.push(<path key={`rb${i}`} d={`M${cx - rr} ${by}A${rr} ${rr} 0 0 1 ${cx + rr} ${by}Z`} fill={cl} />); });
+        deco.push(<path key="rbc" d={`M${cx - R * 0.25} ${by}A${R * 0.25} ${R * 0.25} 0 0 1 ${cx + R * 0.25} ${by}Z`} fill={p.bg} />);
+        const sh = s0 * 0.022, sy = round ? cy + Rs * 0.62 : H - m - sh * 3.6;
+        [acc, RY, p.accent2].forEach((cl, i) => deco.push(<rect key={`st${i}`} x={-ext} y={sy + i * sh * 1.3} width={W + ext * 2} height={sh} fill={cl} />));
+        y0 = by + s0 * 0.04; y1 = sy - s0 * 0.03;
+      } else {
+        const e = ic * 0.36, ccy = icy + e * 0.15;
+        deco.push(<g key="cat">
+          <path d={`M${cx - e * 0.92} ${ccy - e * 0.2}L${cx - e * 0.78} ${ccy - e * 1.05}L${cx - e * 0.28} ${ccy - e * 0.72}Z M${cx + e * 0.92} ${ccy - e * 0.2}L${cx + e * 0.78} ${ccy - e * 1.05}L${cx + e * 0.28} ${ccy - e * 0.72}Z`} fill={acc} />
+          <ellipse cx={cx} cy={ccy} rx={e} ry={e * 0.82} fill={acc} />
+          <circle cx={cx - e * 0.36} cy={ccy - e * 0.08} r={e * 0.11} fill="#FFFFFF" /><circle cx={cx + e * 0.36} cy={ccy - e * 0.08} r={e * 0.11} fill="#FFFFFF" />
+          <circle cx={cx - e * 0.58} cy={ccy + e * 0.24} r={e * 0.13} fill={p.accent2} /><circle cx={cx + e * 0.58} cy={ccy + e * 0.24} r={e * 0.13} fill={p.accent2} />
+          <path d={`M${cx - e * 0.18} ${ccy + e * 0.18}q${e * 0.09} ${e * 0.13} ${e * 0.18} 0q${e * 0.09} ${e * 0.13} ${e * 0.18} 0`} stroke="#FFFFFF" strokeWidth={e * 0.07} fill="none" strokeLinecap="round" /></g>);
+        const st = (x: number, y: number, r: number, k: string) => <path key={k} d={`M${x} ${y - r}Q${x} ${y} ${x + r} ${y}Q${x} ${y} ${x} ${y + r}Q${x} ${y} ${x - r} ${y}Q${x} ${y} ${x} ${y - r}Z`} fill={p.accent2} />;
+        deco.push(st(cx + e * 1.7, ccy - e * 0.5, e * 0.34, 's1'), st(cx - e * 1.6, ccy + e * 0.25, e * 0.24, 's2'));
+        y0 = ccy + e * 0.9 + s0 * 0.03;
+      }
+      const blocks: Block[] = [
+        { k: 'text', text: d.title, ts: disp, size: s0 * (L1 === 'sretro' ? 0.09 : 0.105), fill: L1 === 'scute' || L1 === 'sretro' ? acc : ink, lines: 3, lh: 1.14, upper: L1 === 'sretro' },
+        { k: 'gap', h: s0 * 0.03 },
+        { k: 'text', text: d.sub, ts: bodyR, size: s0 * 0.034, fill: sub, ls: s0 * 0.004 },
+      ];
+      body = (
+        <>
+          {bgRect(p.bg)}
+          {L1 === 'scute' && <PatternLayer kind="hearts" W={W} H={H} ext={ext} fill={acc} opacity={0.12} step={s0 * 0.12} />}
+          {deco}
+          {stack(blocks, m + s0 * 0.04, W - m - s0 * 0.04, y0, y1)}
         </>
       );
     } else if (L1 === 'cafe') {

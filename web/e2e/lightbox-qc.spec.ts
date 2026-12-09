@@ -42,7 +42,7 @@ async function audit(page: Page, sel: string, label: string) {
 }
 
 test('Hộp đèn: mọi loại × mẫu × khổ, file in, 3D', async ({ page }) => {
-  test.setTimeout(900_000);
+  test.setTimeout(3594080);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

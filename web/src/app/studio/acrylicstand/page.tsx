@@ -10,7 +10,7 @@ import { downloadBlob } from '@/lib/html-export';
 import { scaleImage } from '@/lib/image-utils';
 import { selfContainedSvg, svgToJpeg, svgToSizedPdf } from '@/lib/svg-export';
 import {
-  AS_FONT_CSS as FONT_CSS, AS_TEMPLATES as TEMPLATES, AS_HEIGHTS, AS_BASES, AS_FONTS, AS_PALETTES, AS_CHARS,
+  AS_FONT_CSS as FONT_CSS, AS_TEMPLATES as TEMPLATES, AS_HEIGHTS, AS_BASES, AS_FONTS, AS_PALETTES, AS_CHARS, AS_STYLES,
   buildStand, charDataUrl, useAsFonts, StandSheetSvg, StandFrontSvg, BaseTopSvg,
   type AsSpec, type AsData, type StandResult,
 } from '@/lib/acrylicstand-engine';
@@ -44,12 +44,13 @@ export default function StudioPage() {
   const [spec, setSpec] = useState(() => templateSpec(TEMPLATES[0]));
   const [data, setData] = useState<AsData>(() => ({...TEMPLATES[0].data}));
   const [selected, setSelected] = useState(TEMPLATES[0].id);
+  const [styleFilter, setStyleFilter] = useState('all');
   const [uploads, setUploads] = useState<(HTMLImageElement | null)[]>([null, null]);
   const [tolerance, setTolerance] = useState(0);
   const [geometry, setGeometry] = useState<{key: string; model: StandResult} | null>(null);
   const [geometryError, setGeometryError] = useState('');
   const ready = useAsFonts();
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const view = useRef<Mockup3DHandle>(null);
@@ -159,8 +160,14 @@ export default function StudioPage() {
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)]">
         <div className="min-w-0 space-y-4">
           <CollapsibleSection title="Mẫu thiết kế">
+            <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="as-styles">
+              {[{ id: 'all', name: 'Tất cả' }, ...AS_STYLES].map((st) => (
+                <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                  className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+              ))}
+            </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-              {TEMPLATES.map((t) => <button key={t.id} type="button" data-testid="as-tpl" data-mau={t.id} aria-pressed={selected === t.id}
+              {TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.chars.some((c) => AS_STYLES.find((st) => st.id === styleFilter)?.chars.includes(c))).map((t) => <button key={t.id} type="button" data-testid="as-tpl" data-mau={t.id} aria-pressed={selected === t.id}
                 className={`rounded-lg border p-2 text-sm ${selected === t.id ? 'border-indigo-400 bg-indigo-500/15' : 'border-mv-hair'}`}
                 onClick={() => {
                   setData((current) => {
@@ -231,6 +238,7 @@ export default function StudioPage() {
           <div className="flex justify-between"><span className="font-bold">Xem trước</span><PreviewTabs value={tab} onChange={setTab} /></div>
           {!model && !geometryError && <p role="status">Đang dựng đường cắt mica…</p>}
           {geometryError && <p role="alert">{geometryError}</p>}
+          {tab !== '3d' && <Mockup3DView hidden ref={view} build={build} rebuildKey={key} refitKey={`${spec.tpl}-${spec.height}-${spec.base}`} className="aspect-[4/3] rounded-lg" />}
           {tab === '3d' && model && <Mockup3DView ref={view} build={build} rebuildKey={key} refitKey={`${spec.tpl}-${spec.height}-${spec.base}`} className="aspect-[4/3] rounded-lg" />}
           <div ref={flatRef} data-testid="as-preview" className={tab === '3d' ? 'hidden' : 'rounded-lg bg-stone-100 p-4 [&>svg]:w-full'}>
             {art && <StandFrontSvg {...art} />}

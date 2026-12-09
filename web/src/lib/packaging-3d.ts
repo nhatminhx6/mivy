@@ -5,9 +5,10 @@
 // Chỉ import động (await import) từ component client → không vào bundle SSR / bundle đầu trang.
 
 import * as THREE from 'three';
+import { isValidElement, type ReactNode } from 'react';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { S, isDark, type Builder, type View } from './mockup3d';
-import { carryArt, carryDims, drawArt, pkgFont, pkgPalette, pkgSize, type Art, type CarryPanel, type PkgData, type PkgFont, type PkgPalette, type PkgSpec } from './packaging-engine';
+import { carryArt, carryDims, drawArt, styleDeco, pkgFont, pkgPalette, pkgSize, type Art, type CarryPanel, type PkgData, type PkgFont, type PkgPalette, type PkgSpec, type PkgStyle } from './packaging-engine';
 
 const BODY = 'Be Vietnam Pro';
 
@@ -71,10 +72,104 @@ function txt(ctx: CanvasRenderingContext2D, s: string | undefined, x: number, y:
 
 const initials = (s: string) => (s || '').trim().split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]?.toUpperCase() || '').join('') || 'M';
 
+
+// Vẽ lại các phần tử SVG (circle/rect/path/ellipse/line/text) của hoạ tiết phong cách lên canvas — để 3D giống hệt bản phẳng.
+function drawSvgNodes(ctx: CanvasRenderingContext2D, nodes: ReactNode[]) {
+  const num = (v: unknown, d = 0) => (v === undefined || v === null ? d : Number(v));
+  for (const n of nodes) {
+    if (!isValidElement(n)) continue;
+    const t = n.type as string, a = n.props as Record<string, unknown>;
+    ctx.save();
+    ctx.globalAlpha *= num(a.opacity, 1);
+    if (typeof a.transform === 'string') {
+      for (const m of a.transform.matchAll(/(rotate|translate|scale)\(([^)]*)\)/g)) {
+        const v = m[2].split(/[\s,]+/).filter(Boolean).map(Number);
+        if (m[1] === 'translate') ctx.translate(v[0], v[1] || 0);
+        else if (m[1] === 'scale') ctx.scale(v[0], v[1] ?? v[0]);
+        else { const r = (v[0] * Math.PI) / 180; if (v.length >= 3) { ctx.translate(v[1], v[2]); ctx.rotate(r); ctx.translate(-v[1], -v[2]); } else ctx.rotate(r); }
+      }
+    }
+    let path: Path2D | null = new Path2D();
+    if (t === 'circle') path.arc(num(a.cx), num(a.cy), num(a.r), 0, Math.PI * 2);
+    else if (t === 'ellipse') path.ellipse(num(a.cx), num(a.cy), num(a.rx), num(a.ry), 0, 0, Math.PI * 2);
+    else if (t === 'rect') path.roundRect(num(a.x), num(a.y), num(a.width), num(a.height), num(a.rx));
+    else if (t === 'line') { path.moveTo(num(a.x1), num(a.y1)); path.lineTo(num(a.x2), num(a.y2)); }
+    else if (t === 'path') path = new Path2D(String(a.d));
+    else if (t === 'text') {
+      path = null;
+      const size = num(a.fontSize, 16);
+      ctx.font = `${a.fontWeight || 400} ${size}px ${String(a.fontFamily || 'sans-serif')}`;
+      ctx.letterSpacing = a.letterSpacing ? `${a.letterSpacing}px` : '0px';
+      ctx.textAlign = 'center'; ctx.fillStyle = String(a.fill || '#000');
+      ctx.fillText(String(a.children ?? ''), num(a.x), num(a.y));
+    }
+    if (path) {
+      const fill = a.fill === undefined ? (t === 'line' ? 'none' : '#000') : String(a.fill);
+      if (fill !== 'none') { ctx.fillStyle = fill; ctx.fill(path, a.fillRule === 'evenodd' ? 'evenodd' : 'nonzero'); }
+      if (a.stroke && a.stroke !== 'none') {
+        ctx.strokeStyle = String(a.stroke); ctx.lineWidth = num(a.strokeWidth, 1);
+        ctx.lineCap = (a.strokeLinecap as CanvasLineCap) || 'butt';
+        if (a.strokeDasharray) ctx.setLineDash(String(a.strokeDasharray).split(/[\s,]+/).map(Number));
+        ctx.stroke(path);
+      }
+    }
+    ctx.restore();
+  }
+}
+
 // mảng thương hiệu chính (logo vòng + tên + mô tả + web) trong khung (rx,ry,rw,rh)
-function hero(f: Face, rx: number, ry: number, rw: number, rh: number, p: PkgPalette, font: PkgFont, d: PkgData) {
+function styleHero(f: Face, rx: number, ry: number, rw: number, rh: number, p: PkgPalette, font: PkgFont, d: PkgData, style: PkgStyle) {
+  const { ctx } = f, cx = rx + rw / 2, m = Math.min(rw, rh);
+  if (style !== 'enso' && style !== 'tile' && style !== 'retro' && style !== 'cute') {
+    // phong cách mới: lấy đúng hoạ tiết bản phẳng (đơn vị mm) → vẽ lên canvas theo tỉ lệ k px/mm
+    const k = f.k, { deco, yb } = styleDeco({ x: rx / k, y: ry / k, w: rw / k, h: rh / k, p, f: font, data: d, style });
+    ctx.save(); ctx.scale(k, k); drawSvgNodes(ctx, deco); ctx.restore();
+    const ybPx = yb * k, narrow = style === 'line' || style === 'stripe' ? 0.66 : style === 'arch' ? 0.6 : 0.8;
+    txt(ctx, d.brand, cx, ybPx, { size: Math.min(rw * 0.15, rh * 0.1), max: rw * narrow, family: font.family, weight: font.weight, color: p.faceInk });
+    txt(ctx, d.tagline, cx, ybPx + rh * 0.1, { size: Math.min(rw * 0.06, rh * 0.045), max: rw * 0.78, family: BODY, weight: 600, color: p.faceInk, alpha: 0.85 });
+    if (style !== 'wave' && style !== 'gingham' && style !== 'arch') txt(ctx, d.website, cx, ry + rh * 0.9, { size: Math.min(rw * 0.052, rh * 0.035), max: rw * 0.7, family: BODY, weight: 600, color: p.accent });
+    return;
+  }
+  ctx.save();
+  if (style === 'enso') {
+    const R = m * 0.17, my = ry + rh * 0.3, a0 = -1.2;
+    ctx.strokeStyle = p.faceInk; ctx.lineWidth = R * 0.14; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(cx, my, R, a0, a0 + Math.PI * 1.74); ctx.stroke();
+    ctx.fillStyle = p.accent; ctx.fillRect(cx + R * 0.6, my + R * 0.55, R * 0.32, R * 0.32);
+    txt(ctx, initials(d.brand), cx, my + R * 0.32, { size: R * 0.85, max: R * 1.5, family: font.family, weight: font.weight, color: p.faceInk });
+  } else if (style === 'tile') {
+    const t = Math.min(rh * 0.1, rw / 7), n = Math.floor((rw * 0.94) / (t * 1.1)), x0 = cx - (n * t * 1.1 - t * 0.1) / 2;
+    for (const yy of [ry + rh * 0.05, ry + rh * 0.95 - t]) for (let i = 0; i < n; i++) {
+      const tx = x0 + i * t * 1.1, mm = t / 2;
+      ctx.fillStyle = p.faceInk; ctx.beginPath(); ctx.rect(tx, yy, t, t);
+      ctx.moveTo(tx + mm, yy + t * 0.13); ctx.lineTo(tx + t * 0.87, yy + mm); ctx.lineTo(tx + mm, yy + t * 0.87); ctx.lineTo(tx + t * 0.13, yy + mm); ctx.closePath(); ctx.fill('evenodd');
+      ctx.fillStyle = p.accent; ctx.beginPath(); ctx.arc(tx + mm, yy + mm, t * 0.13, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.strokeStyle = p.faceInk; ctx.lineWidth = m * 0.008; ctx.beginPath(); ctx.arc(cx, ry + rh * 0.36, m * 0.1, 0, Math.PI * 2); ctx.stroke();
+    txt(ctx, initials(d.brand), cx, ry + rh * 0.36 + m * 0.045, { size: m * 0.11, max: m * 0.17, family: font.family, weight: font.weight, color: p.faceInk });
+  } else if (style === 'retro') {
+    const R = m * 0.2, by = ry + rh * 0.44, cols = [p.accent, '#F2B33D', '#2E8C83'];
+    ctx.lineWidth = R * 0.14;
+    cols.forEach((c, i) => { ctx.strokeStyle = c; ctx.beginPath(); ctx.arc(cx, by, R - i * R * 0.27, Math.PI, 0); ctx.stroke(); });
+    cols.forEach((c, i) => { ctx.fillStyle = c; ctx.fillRect(rx, ry + rh * 0.04 + i * rh * 0.03, rw, rh * 0.018); });
+  } else {
+    const rr = m * 0.035, n = Math.floor((rw * 0.9) / (rr * 2)), x0 = cx - n * rr;
+    ctx.strokeStyle = p.accent; ctx.lineWidth = rr * 0.5; ctx.lineCap = 'round';
+    for (const [yy, up] of [[ry + rh * 0.07, false], [ry + rh * 0.95, true]] as const) { ctx.beginPath(); for (let i = 0; i < n; i++) ctx.arc(x0 + rr + i * rr * 2, yy, rr, up ? Math.PI : 0, up ? 0 : Math.PI, false); ctx.stroke(); }
+    const heart = (hx: number, hy: number, s2: number, c: string) => { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(hx, hy + s2 * 0.35); ctx.bezierCurveTo(hx - s2 * 0.9, hy - s2 * 0.2, hx - s2 * 0.45, hy - s2 * 0.85, hx, hy - s2 * 0.35); ctx.bezierCurveTo(hx + s2 * 0.45, hy - s2 * 0.85, hx + s2 * 0.9, hy - s2 * 0.2, hx, hy + s2 * 0.35); ctx.fill(); };
+    heart(cx, ry + rh * 0.33, m * 0.2, p.accent); heart(cx + m * 0.17, ry + rh * 0.24, m * 0.08, '#F29E1F');
+  }
+  ctx.restore();
+  const yb = ry + rh * (style === 'tile' ? 0.6 : 0.62);
+  txt(ctx, d.brand, cx, yb, { size: Math.min(rw * 0.15, rh * 0.1), max: rw * 0.8, family: font.family, weight: font.weight, color: p.faceInk });
+  txt(ctx, d.tagline, cx, yb + rh * 0.1, { size: Math.min(rw * 0.06, rh * 0.045), max: rw * 0.78, family: BODY, weight: 600, color: p.faceInk, alpha: 0.85 });
+  txt(ctx, d.website, cx, ry + rh * (style === 'tile' || style === 'cute' ? 0.8 : 0.9), { size: Math.min(rw * 0.052, rh * 0.035), max: rw * 0.7, family: BODY, weight: 600, color: p.accent });
+}
+
+function hero(f: Face, rx: number, ry: number, rw: number, rh: number, p: PkgPalette, font: PkgFont, d: PkgData, style?: PkgStyle) {
   const { ctx, k } = f;
   const cx = rx + rw / 2;
+  if (style && rw / rh <= 1.8) return styleHero(f, rx, ry, rw, rh, p, font, d, style);
   if (rw / rh > 1.8) { // dải ngang thấp (mặt trước hộp dẹp): 1 dòng tên + mô tả
     txt(ctx, d.brand, cx, ry + rh * 0.58, { size: rh * 0.34, max: rw * 0.86, family: font.family, weight: font.weight, color: p.faceInk });
     txt(ctx, d.tagline, cx, ry + rh * 0.84, { size: rh * 0.12, max: rw * 0.8, family: BODY, weight: 600, color: p.faceInk, alpha: 0.8 });
@@ -134,7 +229,7 @@ function buildBox(spec: PkgSpec, data: PkgData, aniso: number): THREE.Group {
       front.ctx.save(); front.ctx.globalAlpha = 0.45; front.ctx.strokeStyle = p.accent; front.ctx.lineWidth = Math.max(1, 0.3 * front.k);
       front.ctx.strokeRect(ins, ins, front.W - ins * 2, front.H - ins * 2); front.ctx.restore();
     }
-    hero(front, 0, 0, front.W, front.H, p, font, flat ? { ...data, website: '' } : data);
+    hero(front, 0, 0, front.W, front.H, p, font, flat ? { ...data, website: '' } : data, spec.style);
     // khấc ngón tay ở mép trên (nắp gài)
     front.ctx.fillStyle = 'rgba(0,0,0,0.16)';
     front.ctx.beginPath(); front.ctx.arc(front.W / 2, 0, Math.min(6 * front.k, front.W * 0.08), 0, Math.PI); front.ctx.fill();
@@ -165,7 +260,7 @@ function buildBox(spec: PkgSpec, data: PkgData, aniso: number): THREE.Group {
   const right = sideFace(), left = sideFace();
   // nắp trên
   const top = paper(s.w, s.d, p.face, kraft);
-  if (flat) hero(top, 0, 0, top.W, top.H, p, font, data);
+  if (flat) hero(top, 0, 0, top.W, top.H, p, font, data, spec.style);
   else {
     const r = Math.min(top.W, top.H) * 0.26;
     top.ctx.save(); top.ctx.strokeStyle = p.accent; top.ctx.lineWidth = Math.max(1, r * 0.07);
@@ -229,7 +324,7 @@ function buildBag(spec: PkgSpec, data: PkgData, aniso: number): THREE.Group {
   // mặt trước: chừa phần trên cho quai, thương hiệu ở giữa-dưới
   const front = paper(s.w, s.h, p.face, kraft);
   holes(front);
-  hero(front, 0, front.H * 0.16, front.W, front.H * 0.8, p, font, data);
+  hero(front, 0, front.H * 0.16, front.W, front.H * 0.8, p, font, data, spec.style);
   const back = paper(s.w, s.h, p.face, kraft);
   holes(back);
   txt(back.ctx, data.brand, back.W / 2, back.H * 0.55, { size: back.W * 0.09, max: back.W * 0.7, family: font.family, weight: font.weight, color: p.faceInk, alpha: 0.9 });

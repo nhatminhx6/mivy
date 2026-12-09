@@ -92,7 +92,7 @@ function CalendarStudio() {
   const [page, setPage] = useState(0);
   const [photos, setPhotos] = useState<Record<number, string>>({});
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [doy, setDoy] = useState(TET_DOY);
   const [blocMonth, setBlocMonth] = useState(0);        // 0 = cả năm
   const [progress, setProgress] = useState('');
@@ -242,7 +242,7 @@ function CalendarStudio() {
                 {templates.map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
-                    <button key={t.id} type="button" onClick={() => set({ ...t.spec, sheets: spec.sheets })} data-testid="cal-tpl"
+                    <button key={t.id} type="button" onClick={() => set({ ...t.spec, sheets: spec.sheets })} data-testid="cal-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-ink/[0.04] shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>
                         {bloc
@@ -350,9 +350,7 @@ function CalendarStudio() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, bloc ? doy : page, photos[photoKey]?.length || 0, logo.length])} refitKey={`${kind}|${spec.size}`} debounce={400} className={`rounded-lg w-full ${wall || bloc ? 'aspect-[4/5] max-h-[68vh]' : 'aspect-[4/3]'}`} />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, bloc ? doy : page, photos[photoKey]?.length || 0, logo.length])} refitKey={`${kind}|${spec.size}`} debounce={400} className={`rounded-lg w-full ${wall || bloc ? 'aspect-[4/5] max-h-[68vh]' : 'aspect-[4/3]'}`} />
             <div className={tab === '3d' ? 'hidden' : ''}>
               <div ref={viewRef} className={`rounded-lg overflow-hidden shadow-[0_10px_30px_-10px_rgba(15,23,42,0.35)] ${bloc && page === 1 ? 'mx-auto max-w-[300px]' : ''}`} style={{ aspectRatio: bloc && page === 1 ? `${bsz.blocW} / ${bsz.blocH}` : `${sz.wMm} / ${sz.hMm}` }} data-testid="cal-view">
                 {bloc

@@ -196,6 +196,10 @@ export const FAN_PALETTES: FanPalette[] = [
   { id: 'teal', name: 'Xanh ngọc y tế', bg: '#EFFAF8', ink: '#0B2F2A', sub: '#3F6B64', accent: '#0F8A7E', onAccent: '#FFFFFF', deco: '#7FD8CC', soft: '#CFEEE9' },
   { id: 'navygold', name: 'Navy ánh vàng', bg: '#0F2340', ink: '#FFFFFF', sub: '#C8D3E6', accent: '#C9A24A', onAccent: '#0F2340', deco: '#E8D19A', soft: '#1C3660', dark: true },
   { id: 'blackyellow', name: 'Đen vàng', bg: '#151515', ink: '#FFFFFF', sub: '#CFCFCF', accent: '#FFD400', onAccent: '#151515', deco: '#FFD400', soft: '#2A2A2A', dark: true },
+  { id: 'inkpaper', name: 'Giấy dó · mực son', bg: '#F3EBDA', ink: '#1E1A17', sub: '#5E544A', accent: '#A8262B', onAccent: '#FFFFFF', deco: '#1E1A17', soft: '#EADFC8' },
+  { id: 'tileblue', name: 'Gạch bông lam', bg: '#F4EEE0', ink: '#1F4E79', sub: '#4A6E8F', accent: '#D9A441', onAccent: '#1F4E79', deco: '#1F4E79', soft: '#ECE3CF' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', ink: '#3A2418', sub: '#7A5236', accent: '#E8603C', onAccent: '#FFFFFF', deco: '#F2B33D', soft: '#2E8C83' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', ink: '#5B2340', sub: '#9A5677', accent: '#E2557A', onAccent: '#FFFFFF', deco: '#F29E1F', soft: '#F9D3E0' },
   { id: 'redyellow', name: 'Đỏ cờ – vàng', bg: '#D7141A', ink: '#FFFFFF', sub: '#FFE3A3', accent: '#FFD21F', onAccent: '#A80E13', deco: '#FFD21F', soft: '#E63A3F', dark: true },
 ];
 export const fanPalette = (id: string) => FAN_PALETTES.find((p) => p.id === id) || FAN_PALETTES[0];
@@ -209,11 +213,12 @@ export const FAN_FONTS: FanFont[] = [
   { id: 'oswald', name: 'Oswald (cao)', family: 'Oswald', weight: 700 },
   { id: 'bungee', name: 'Bungee (khối)', family: 'Bungee', weight: 400 },
   { id: 'playfair', name: 'Playfair (sang)', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
 ];
 export const fanFont = (id: string) => FAN_FONTS.find((f) => f.id === id) || FAN_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const NUM = 'Oswald';
-export const FAN_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Bungee&family=Playfair+Display:wght@800&display=swap');`;
+export const FAN_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Bungee&family=Playfair+Display:wght@800&family=Mansalva&display=swap');`;
 
 export function useFanFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -229,7 +234,7 @@ export function useFanFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = ['800 40px "Montserrat"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '700 40px "Oswald"', '800 40px "Baloo 2"', '400 40px "Bungee"', '800 40px "Playfair Display"'];
+    const probe = ['800 40px "Montserrat"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '700 40px "Oswald"', '800 40px "Baloo 2"', '400 40px "Bungee"', '800 40px "Playfair Display"', '400 40px "Mansalva"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -237,7 +242,12 @@ export function useFanFonts(): boolean {
 }
 
 // ---------- spec + mẫu ----------
-export interface FanSpec { purpose: FanPurpose; shape: FanShapeId; handle: FanHandle; palette: string; font: string }
+export type FanStyle = 'enso' | 'tile' | 'retro' | 'cute';
+export interface FanSpec { purpose: FanPurpose; shape: FanShapeId; handle: FanHandle; palette: string; font: string; style?: FanStyle }
+export const FAN_STYLES: { id: string; name: string; style: FanStyle }[] = [
+  { id: 'thuphap', name: 'Thư pháp', style: 'enso' }, { id: 'gachbong', name: 'Gạch bông', style: 'tile' },
+  { id: 'retro', name: 'Retro 70s', style: 'retro' }, { id: 'cute', name: 'Dễ thương', style: 'cute' },
+];
 export interface FanTemplate { id: string; name: string; spec: FanSpec }
 const T = (purpose: FanPurpose, shape: FanShapeId, handle: FanHandle, palette: string, font: string): FanTemplate => ({
   id: `${purpose}-${shape}-${handle}-${palette}`,
@@ -273,6 +283,50 @@ export const FAN_TEMPLATES: FanTemplate[] = [
   T('realty', 'square', 'stick', 'navygold', 'montserrat'),
   T('sport', 'square', 'integrated', 'blackyellow', 'oswald'),
   T('sport', 'heart', 'integrated', 'red', 'bungee'),
+  { id: 'st-enso-opening', name: 'Thư pháp · khai trương', spec: { purpose: 'opening', shape: 'round', handle: 'integrated', palette: 'inkpaper', font: 'brush', style: 'enso' } },
+  { id: 'st-enso-fold', name: 'Thư pháp · quạt xoè', spec: { purpose: 'campaign', shape: 'fold', handle: 'stick', palette: 'inkpaper', font: 'brush', style: 'enso' } },
+  { id: 'st-tile-realty', name: 'Gạch bông · nhà đất', spec: { purpose: 'realty', shape: 'square', handle: 'integrated', palette: 'tileblue', font: 'playfair', style: 'tile' } },
+  { id: 'st-tile-opening', name: 'Gạch bông · khai trương', spec: { purpose: 'opening', shape: 'round', handle: 'stick', palette: 'tileblue', font: 'oswald', style: 'tile' } },
+  { id: 'st-retro-music', name: 'Retro · đêm nhạc', spec: { purpose: 'music', shape: 'round', handle: 'integrated', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'st-retro-sport', name: 'Retro · cổ vũ', spec: { purpose: 'sport', shape: 'square', handle: 'stick', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'st-cute-school', name: 'Dễ thương · tuyển sinh', spec: { purpose: 'school', shape: 'heart', handle: 'integrated', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'st-cute-clinic', name: 'Dễ thương · nha khoa', spec: { purpose: 'clinic', shape: 'round', handle: 'integrated', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'st-enso-campaign', name: 'Thư pháp · chiến dịch', spec: { purpose: 'campaign', shape: 'round', handle: 'stick', palette: 'inkpaper', font: 'brush', style: 'enso' } },
+  { id: 'st-tile-clinic', name: 'Gạch bông · phòng khám', spec: { purpose: 'clinic', shape: 'round', handle: 'integrated', palette: 'tileblue', font: 'playfair', style: 'tile' } },
+  { id: 'st-retro-opening', name: 'Retro · khai trương', spec: { purpose: 'opening', shape: 'square', handle: 'stick', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'st-cute-music', name: 'Dễ thương · đêm nhạc', spec: { purpose: 'music', shape: 'heart', handle: 'stick', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'st-enso-music', name: 'Thư pháp · đêm nhạc', spec: { purpose: 'music', shape: 'round', handle: 'integrated', palette: 'inkpaper', font: 'brush', style: 'enso' } },
+  { id: 'st-tile-school', name: 'Gạch bông · trường học', spec: { purpose: 'school', shape: 'square', handle: 'stick', palette: 'tileblue', font: 'playfair', style: 'tile' } },
+  { id: 'st-retro-campaign', name: 'Retro · chiến dịch', spec: { purpose: 'campaign', shape: 'round', handle: 'stick', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'st-cute-opening', name: 'Dễ thương · khai trương', spec: { purpose: 'opening', shape: 'heart', handle: 'stick', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'm191-st-cute-opening-sport-1', name: 'Dễ thương · cổ vũ thể thao', spec: { purpose: 'sport', shape: 'heart', handle: 'stick', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'm191-st-cute-opening-clinic-2', name: 'Dễ thương · phòng khám', spec: { purpose: 'clinic', shape: 'heart', handle: 'stick', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'm191-st-tile-opening-campaign-3', name: 'Gạch bông · chiến dịch · bầu chọn', spec: { purpose: 'campaign', shape: 'round', handle: 'stick', palette: 'tileblue', font: 'oswald', style: 'tile' } },
+  { id: 'm191-st-tile-opening-sport-4', name: 'Gạch bông · cổ vũ thể thao', spec: { purpose: 'sport', shape: 'round', handle: 'stick', palette: 'tileblue', font: 'oswald', style: 'tile' } },
+  { id: 'm191-st-cute-school-stick-5', name: 'Dễ thương · tay cầm rời (que)', spec: { purpose: 'stick', shape: 'heart', handle: 'integrated', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'm191-st-tile-clinic-music-6', name: 'Gạch bông · sự kiện âm nhạc', spec: { purpose: 'music', shape: 'round', handle: 'integrated', palette: 'tileblue', font: 'playfair', style: 'tile' } },
+  { id: 'm191-st-retro-opening-realty-7', name: 'Retro · bất động sản', spec: { purpose: 'realty', shape: 'square', handle: 'stick', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'm191-st-cute-opening-integrated-8', name: 'Dễ thương · tay cầm liền', spec: { purpose: 'integrated', shape: 'heart', handle: 'stick', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'm191-st-retro-opening-campaign-9', name: 'Retro · chiến dịch · bầu chọn', spec: { purpose: 'campaign', shape: 'square', handle: 'stick', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'm191-st-tile-opening-realty-10', name: 'Gạch bông · bất động sản', spec: { purpose: 'realty', shape: 'round', handle: 'stick', palette: 'tileblue', font: 'oswald', style: 'tile' } },
+  { id: 'm191-st-tile-clinic-stick-11', name: 'Gạch bông · tay cầm rời (que)', spec: { purpose: 'stick', shape: 'round', handle: 'integrated', palette: 'tileblue', font: 'playfair', style: 'tile' } },
+  { id: 'm191-st-enso-opening-school-12', name: 'Thư pháp · tuyển sinh', spec: { purpose: 'school', shape: 'round', handle: 'integrated', palette: 'inkpaper', font: 'brush', style: 'enso' } },
+  { id: 'm191-st-retro-opening-clinic-13', name: 'Retro · phòng khám', spec: { purpose: 'clinic', shape: 'square', handle: 'stick', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'm191-st-enso-opening-campaign-14', name: 'Thư pháp · chiến dịch · bầu chọn', spec: { purpose: 'campaign', shape: 'round', handle: 'integrated', palette: 'inkpaper', font: 'brush', style: 'enso' } },
+  { id: 'm191-st-enso-opening-realty-15', name: 'Thư pháp · bất động sản', spec: { purpose: 'realty', shape: 'round', handle: 'integrated', palette: 'inkpaper', font: 'brush', style: 'enso' } },
+  { id: 'm191-st-cute-opening-realty-16', name: 'Dễ thương · bất động sản', spec: { purpose: 'realty', shape: 'heart', handle: 'stick', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'm191-st-enso-opening-stick-17', name: 'Thư pháp · tay cầm rời (que)', spec: { purpose: 'stick', shape: 'round', handle: 'integrated', palette: 'inkpaper', font: 'brush', style: 'enso' } },
+  { id: 'm191-st-enso-opening-clinic-18', name: 'Thư pháp · phòng khám', spec: { purpose: 'clinic', shape: 'round', handle: 'integrated', palette: 'inkpaper', font: 'brush', style: 'enso' } },
+  { id: 'm191-st-retro-opening-integrated-19', name: 'Retro · tay cầm liền', spec: { purpose: 'integrated', shape: 'square', handle: 'stick', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'm191-st-retro-opening-stick-20', name: 'Retro · tay cầm rời (que)', spec: { purpose: 'stick', shape: 'square', handle: 'stick', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'm191-st-tile-clinic-integrated-21', name: 'Gạch bông · tay cầm liền', spec: { purpose: 'integrated', shape: 'round', handle: 'integrated', palette: 'tileblue', font: 'playfair', style: 'tile' } },
+  { id: 'm191-st-cute-school-campaign-22', name: 'Dễ thương · chiến dịch · bầu chọn', spec: { purpose: 'campaign', shape: 'heart', handle: 'integrated', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'm191-st-tile-clinic-school-23', name: 'Gạch bông · tuyển sinh', spec: { purpose: 'school', shape: 'round', handle: 'integrated', palette: 'tileblue', font: 'playfair', style: 'tile' } },
+  { id: 'm191-st-cute-school-music-24', name: 'Dễ thương · sự kiện âm nhạc', spec: { purpose: 'music', shape: 'heart', handle: 'integrated', palette: 'candy', font: 'baloo', style: 'cute' } },
+  { id: 'm191-st-retro-opening-school-25', name: 'Retro · tuyển sinh', spec: { purpose: 'school', shape: 'square', handle: 'stick', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'm191-st-retro-opening-music-26', name: 'Retro · sự kiện âm nhạc', spec: { purpose: 'music', shape: 'square', handle: 'stick', palette: 'retro70', font: 'bungee', style: 'retro' } },
+  { id: 'm191-st-enso-opening-integrated-27', name: 'Thư pháp · tay cầm liền', spec: { purpose: 'integrated', shape: 'round', handle: 'integrated', palette: 'inkpaper', font: 'brush', style: 'enso' } },
+  { id: 'm191-st-enso-opening-sport-28', name: 'Thư pháp · cổ vũ thể thao', spec: { purpose: 'sport', shape: 'round', handle: 'integrated', palette: 'inkpaper', font: 'brush', style: 'enso' } },
 ];
 export const defaultFanSpec = (): FanSpec => ({ ...FAN_TEMPLATES[0].spec });
 
@@ -346,6 +400,43 @@ const note = (x: number, y: number, s: number, fill: string, key: string) => (
     <path d="M43 10Q60 22 66 44Q56 34 43 32Z" fill={fill} />
   </g>
 );
+
+function StyleBackdrop({ style, p, bw, bh }: { style: FanStyle; p: FanPalette; bw: number; bh: number }) {
+  const big = <rect x={u(-60)} y={u(-60)} width={u(bw + 120)} height={u(bh + 200)} fill={p.bg} />;
+  if (style === 'enso') {
+    const wide = bw > bh * 1.3;
+    const R = wide ? bh * 0.16 : Math.min(bw, bh) * 0.44, cx = wide ? bw * 0.13 : bw / 2, cy = wide ? bh * 0.74 : bh * 0.5, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+    const Pt = (a: number) => `${u(cx + R * Math.cos(a))} ${u(cy + R * Math.sin(a))}`;
+    return (<>{big}
+      <path d={`M${Pt(a0)}A${u(R)} ${u(R)} 0 1 1 ${Pt(a1)}`} fill="none" stroke={p.ink} strokeWidth={u(R * 0.07)} strokeLinecap="round" opacity={0.9} />
+      <rect x={u(cx + R * 0.55)} y={u(cy + R * 0.6)} width={u(R * 0.16)} height={u(R * 0.16)} rx={u(R * 0.02)} fill={p.accent} />
+    </>);
+  }
+  if (style === 'tile') {
+    const t = bw / 7, n = 8;
+    const tiles: ReactNode[] = [];
+    for (const y0 of [-t * 0.35, bh - t * 0.65]) for (let i = -1; i < n; i++) {
+      const x = i * t, mx = x + t / 2, my = y0 + t / 2, r = t * 0.38;
+      tiles.push(<g key={`${y0}-${i}`}><path fillRule="evenodd" d={`M${u(x)} ${u(y0)}h${u(t + 0.3)}v${u(t)}h${u(-t - 0.3)}Z M${u(mx)} ${u(my - r)}L${u(mx + r)} ${u(my)}L${u(mx)} ${u(my + r)}L${u(mx - r)} ${u(my)}Z`} fill={p.ink} /><circle cx={u(mx)} cy={u(my)} r={u(t * 0.12)} fill={p.accent} /></g>);
+    }
+    return <>{big}{tiles}</>;
+  }
+  if (style === 'retro') {
+    const cols = [p.accent, p.deco, p.soft], sw = bh * 0.034;
+    return (<>{big}
+      {cols.map((c, i) => <rect key={`t${i}`} x={u(-10)} y={u(bh * 0.012 + i * sw * 0.95)} width={u(bw + 20)} height={u(sw * 0.8)} fill={c} />)}
+      {cols.map((c, i) => { const r = Math.min(bw, bh) * 0.27 - i * sw * 1.5; return <path key={`a${i}`} d={`M${u(bw / 2 - r)} ${u(bh + 5)}A${u(r)} ${u(r)} 0 0 1 ${u(bw / 2 + r)} ${u(bh + 5)}`} fill="none" stroke={c} strokeWidth={u(sw)} />; })}
+    </>);
+  }
+  // cute
+  const g = Math.min(bw, bh) * 0.11, dots: ReactNode[] = [];
+  for (let y = g / 2, j = 0; y < bh; y += g, j++) for (let x = j % 2 ? g : g / 2; x < bw; x += g) dots.push(<circle key={`${j}-${Math.round(x)}`} cx={u(x)} cy={u(y)} r={u(g * 0.1)} fill={p.soft} />);
+  const heart = (hx: number, hy: number, s2: number, fill: string, key: string) => <path key={key} d={`M${u(hx)} ${u(hy + s2 * 0.35)}C${u(hx - s2 * 0.9)} ${u(hy - s2 * 0.2)} ${u(hx - s2 * 0.45)} ${u(hy - s2 * 0.85)} ${u(hx)} ${u(hy - s2 * 0.35)}C${u(hx + s2 * 0.45)} ${u(hy - s2 * 0.85)} ${u(hx + s2 * 0.9)} ${u(hy - s2 * 0.2)} ${u(hx)} ${u(hy + s2 * 0.35)}Z`} fill={fill} />;
+  return (<>{big}{dots}
+    {heart(bw * 0.16, bh * 0.2, bw * 0.08, p.accent, 'h1')}{heart(bw * 0.86, bh * 0.24, bw * 0.06, p.deco, 'h2')}
+    {heart(bw * 0.12, bh * 0.8, bw * 0.06, p.deco, 'h3')}{heart(bw * 0.86, bh * 0.82, bw * 0.08, p.accent, 'h4')}
+  </>);
+}
 
 function Backdrop({ purpose, p, bw, bh, cx }: { purpose: FanPurpose; p: FanPalette; bw: number; bh: number; cx: number }) {
   seed = 7 + purpose.length * 13;
@@ -674,7 +765,7 @@ export function FanSvg({ spec, data, side, logo, photo, bleed = false, cut = fal
             <image href={photo} x={0} y={0} width={u(g.W)} height={u(g.bh)} preserveAspectRatio="xMidYMid slice" data-role="photo" />
             <rect x={u(-60)} y={u(-60)} width={u(g.W + 120)} height={u(g.bh + 120)} fill={p.bg} opacity={0.58} />
           </>
-        ) : <Backdrop purpose={spec.purpose} p={p} bw={g.W} bh={g.bh} cx={g.cx} />}
+        ) : spec.style ? <StyleBackdrop style={spec.style} p={p} bw={g.W} bh={g.bh} /> : <Backdrop purpose={spec.purpose} p={p} bw={g.W} bh={g.bh} cx={g.cx} />}
         {g.fold && <Pleats fold={g.fold} />}
       </>
     );

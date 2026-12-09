@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Box, Download, FileDown, ImagePlus, Loader2, TriangleAlert, X } from 'lucide-react';
 import {
-  AP_FABRICS, AP_FIELDS, AP_FONTS, AP_FONT_CSS, AP_INDUSTRIES, AP_INKS, AP_LAYOUTS, AP_MATERIALS, AP_POCKETS, AP_SAMPLES, AP_STYLES, AP_TEMPLATES,
+  AP_FABRICS, AP_FIELDS, AP_FONTS, AP_FONT_CSS, AP_GU, AP_INDUSTRIES, AP_INKS, AP_LAYOUTS, AP_MATERIALS, AP_POCKETS, AP_SAMPLES, AP_STYLES, AP_TEMPLATES,
   ApronMockup, ApronSvg, apFabric, apMapInk, apNames, apLowContrast, apStyle, apUsedInks, apronGeom, defaultAPData, useAPFonts,
   type APData, type APMaterial, type APMethod, type APSpec,
 } from '@/lib/apron-engine';
@@ -95,7 +95,8 @@ export default function ApronPage() {
   const [dirty, setDirty] = useState(false);
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [gu, setGu] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [pi, setPi] = useState(0);
   const [minText, setMinText] = useState(99);
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -219,13 +220,19 @@ export default function ApronPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${AP_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="ap-gu">
+                {[{ id: 'all', name: 'Tất cả' }, ...AP_GU].map((g) => (
+                  <button key={g.id} type="button" onClick={() => setGu(g.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${gu === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {AP_TEMPLATES.map((t) => {
+                {AP_TEMPLATES.filter((t) => gu === 'all' || AP_GU.find((g) => g.id === gu)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.industry === t.spec.industry && spec.layout === t.spec.layout && spec.fabric === t.spec.fabric && spec.inks === t.spec.inks;
                   const tspec: APSpec = { ...spec, ...t.spec, method: t.spec.method || (spec.method === 'embroider' ? 'screen' : spec.method) };
                   const tdata = dirty ? switchIndustryData(data, spec.industry, t.spec.industry) : AP_SAMPLES[t.spec.industry];
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="ap-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="ap-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#EEE9E0] aspect-square p-1">
                         <ApronMockup spec={tspec} data={tdata} logo={logo || undefined} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -373,9 +380,7 @@ export default function ApronPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data.brand, data.tagline, data.since, person, logo.length])} refitKey={`${spec.style}|${spec.pocket}`} debounce={400} className="rounded-lg aspect-[4/5] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data.brand, data.tagline, data.since, person, logo.length])} refitKey={`${spec.style}|${spec.pocket}`} debounce={400} className="rounded-lg aspect-[4/5] w-full" />
             {tab === 'flat' && (
               <div className="space-y-2" data-testid="ap-flat">
                 <div className="rounded-lg bg-[#EEE9E0] p-2" style={{ aspectRatio: '4 / 5' }}>

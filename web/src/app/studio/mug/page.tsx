@@ -5,7 +5,7 @@
 import { useRef, useState, type RefObject } from 'react';
 import { Box, Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  MUG_COLORS, MUG_FIELDS, MUG_FONTS, MUG_FONT_CSS, MUG_KINDS, MUG_LAYOUTS, MUG_MODES, MUG_PALETTES, MUG_SAMPLES, MUG_SIZES, MUG_TEMPLATES,
+  MUG_COLORS, MUG_FIELDS, MUG_FONTS, MUG_FONT_CSS, MUG_KINDS, MUG_LAYOUTS, MUG_MODES, MUG_PALETTES, MUG_SAMPLES, MUG_SIZES, MUG_TEMPLATES, MUG_STYLES,
   MugSvg, defaultMugData, mugColor, mugLayout, mugSize, switchMugData, useMugFonts, type MugData, type MugSpec,
 } from '@/lib/mug-engine';
 import { svgToPng, svgToSizedPdf, svgToJpeg } from '@/lib/svg-export';
@@ -38,7 +38,7 @@ export default function MugPage() {
   const [logo, setLogo] = useState('');
   const [mirror, setMirror] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const view3d = useRef<Mockup3DHandle | null>(null);
@@ -102,6 +102,7 @@ export default function MugPage() {
   const kind = MUG_KINDS.find((k) => k.id === spec.kind)!;
   const orderTitle = `Ly sứ ${sz.name} · ${kind.name}${spec.kind === 'color' ? ` ${mugColor(spec.color).name}` : ''} · ${MUG_TEMPLATES.find((t) => t.spec.layout === spec.layout)?.name || L.name}`;
   const material = spec.kind === 'magic' ? 'Ly sứ đổi màu (gặp nóng hiện hình)' : spec.kind === 'color' ? 'Ly sứ quai màu / lòng màu' : 'Ly sứ trắng 11oz in chuyển nhiệt';
+  const [styleFilter, setStyleFilter] = useState('all');
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
   const fields = MUG_FIELDS[spec.layout] || [];
   const tplData = (layout: string) => (dirty ? switchMugData(data, spec.layout, layout) : MUG_SAMPLES[layout]);
@@ -111,16 +112,20 @@ export default function MugPage() {
       <PageHeader title="Ly sứ in hình" sub="In ảnh, tên, lời chúc hay logo lên ly sứ — quà sinh nhật, ngày của mẹ, 20/11, Valentine, quà doanh nghiệp. Làm từ 1 ly, xem thành phẩm 3D trước khi đặt." />
 
       {!ready ? (
-        <div className="h-60 flex items-center justify-center gap-2 text-sm text-slate-400"><Loader2 className="w-4 h-4 animate-spin" /> Đang tải font…</div>
+        <div className="min-h-screen flex items-start pt-24 justify-center gap-2 text-sm text-slate-400"><Loader2 className="w-4 h-4 animate-spin" /> Đang tải font…</div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${MUG_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="mug-styles">
+                <button type="button" className={chip(styleFilter === 'all')} onClick={() => setStyleFilter('all')}>Mọi phong cách</button>
+                {MUG_STYLES.map((x) => <button key={x.id} type="button" className={chip(styleFilter === x.id)} onClick={() => setStyleFilter(x.id)}>{x.name}</button>)}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {MUG_TEMPLATES.map((t) => {
+                {MUG_TEMPLATES.filter((t) => styleFilter === 'all' || MUG_STYLES.find((x) => x.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.mode === t.spec.mode;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="mug-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="mug-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-white shadow-sm" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }}>
                         <MugSvg spec={{ ...spec, ...t.spec }} data={tplData(t.spec.layout)} art={art} style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -232,9 +237,7 @@ export default function MugPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, photos.map((p) => p.length), logo.length])} refitKey={`${spec.size}|${spec.mode}|${spec.kind}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, photos.map((p) => p.length), logo.length])} refitKey={`${spec.size}|${spec.mode}|${spec.kind}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'space-y-1.5'}>
               <div className="flex justify-between text-[10px] text-slate-400 px-0.5"><span>← sát quai</span><span>giữa = đối diện quai</span><span>sát quai →</span></div>
               <div ref={wrapRef} className="rounded-lg overflow-hidden shadow-[0_10px_30px_-10px_rgba(15,23,42,0.35)] bg-white" style={{ aspectRatio: `${sz.wMm} / ${sz.hMm}` }} data-testid="mug-wrap">

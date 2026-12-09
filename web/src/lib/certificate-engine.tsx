@@ -259,6 +259,17 @@ export const CT_TEMPLATES: CTTemplate[] = [
   T('cn-retro-port', 'Khoá học · retro dọc', 'course', { kind: 'course', layout: 'retro', palette: 'retro', font: 'bungee', nameFont: 'sans', orient: 'port' }),
   T('cn-brush', 'Khoá học · thư pháp', 'course', { kind: 'course', layout: 'brush', palette: 'ink', font: 'brush', nameFont: 'brush', frame3d: 'wood' }),
   T('nv-brush-port', 'Nhân viên xuất sắc · thư pháp dọc', 'company', { kind: 'khen', layout: 'brush', palette: 'ink', font: 'brush', nameFont: 'brush', orient: 'port', quochieu: false, frame3d: 'black' }),
+  T('sk-brush', 'Sự kiện · thư pháp mực tàu', 'event', { kind: 'event', layout: 'brush', palette: 'ink', font: 'brush', nameFont: 'brush', frame3d: 'wood' }),
+  T('hsg-tile-port', 'Học sinh giỏi · gạch bông dọc', 'school', { kind: 'khen', layout: 'tile', palette: 'tile', font: 'prata', nameFont: 'serif', orient: 'port' }),
+  T('bk-kids-mint', 'Bé chăm ngoan · bạc hà', 'school2', { kind: 'khen', layout: 'kids', palette: 'kidsmint', font: 'baloo', nameFont: 'baloo' }),
+  T('hstt-brush', 'Học sinh tiên tiến · thư pháp', 'school2', { kind: 'khen', layout: 'brush', palette: 'ink', font: 'brush', nameFont: 'brush', frame3d: 'wood' }),
+  T('bk-tile', 'Bằng khen · gạch bông', 'bangkhen', { kind: 'bangkhen', layout: 'tile', palette: 'tile', font: 'playfair', nameFont: 'serif', frame3d: 'gold' }),
+  T('nv-retro', 'Nhân viên xuất sắc · retro', 'company', { kind: 'khen', layout: 'retro', palette: 'retro', font: 'bungee', nameFont: 'baloo', quochieu: false, frame3d: 'black' }),
+  T('sk-kids', 'Sự kiện · thiếu nhi', 'event', { kind: 'event', layout: 'kids', palette: 'kids', font: 'baloo', nameFont: 'baloo' }),
+  T('bk-brush', 'Bằng khen · thư pháp', 'bangkhen', { kind: 'bangkhen', layout: 'brush', palette: 'ink', font: 'brush', nameFont: 'brush', frame3d: 'wood' }),
+  T('hsg-retro', 'Học sinh giỏi · retro', 'school', { kind: 'khen', layout: 'retro', palette: 'retro', font: 'bungee', nameFont: 'baloo' }),
+  T('cn-tile-red-port', 'Khoá học · gạch bông đỏ dọc', 'course', { kind: 'course', layout: 'tile', palette: 'tilered', font: 'prata', nameFont: 'serif', orient: 'port' }),
+  T('nv-kids', 'Nhân viên · vui tươi', 'company', { kind: 'khen', layout: 'kids', palette: 'kidsmint', font: 'baloo', nameFont: 'baloo', quochieu: false }),
 ];
 
 // ---------- danh sách người nhận ----------

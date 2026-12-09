@@ -6,7 +6,7 @@
 import { useRef, useState, type RefObject } from 'react';
 import { Box, Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  PW_FONTS, PW_FONT_CSS, PW_LAYOUTS, PW_MATERIALS, PW_PALETTES, PW_SA_MM, PW_SIZES, PW_TEMPLATES,
+  PW_FONTS, PW_FONT_CSS, PW_LAYOUTS, PW_MATERIALS, PW_PALETTES, PW_SA_MM, PW_SIZES, PW_STYLES, PW_TEMPLATES,
   PillowSvg, defaultPWData, pwLayout, pwPalette, pwSize, usePWFonts, type PWData, type PWPhotos, type PWSpec,
 } from '@/lib/pillow-engine';
 import { selfContainedSvg, svgFileBlob, svgToCanvas, svgToJpeg, svgToPng } from '@/lib/svg-export';
@@ -62,7 +62,8 @@ export default function PillowPage() {
   const [dirty, setDirty] = useState(false);
   const [photos, setPhotos] = useState<PWPhotos>({});
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const frontRef = useRef<HTMLDivElement | null>(null);
   const backRef = useRef<HTMLDivElement | null>(null);
   const printFrontRef = useRef<HTMLDivElement | null>(null);
@@ -150,11 +151,14 @@ export default function PillowPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${PW_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="pw-styles">
+                {[{ id: 'all', name: 'Tất cả', layouts: [] as string[] }, ...PW_STYLES].map((st) => <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>)}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {PW_TEMPLATES.map((t) => {
+                {PW_TEMPLATES.filter((t) => styleFilter === 'all' || !!PW_STYLES.find((st) => st.id === styleFilter)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.palette === t.spec.palette && spec.font === t.spec.font;
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pw-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="pw-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className={`overflow-hidden bg-ink/[0.04] shadow-sm ${sz.shape === 'round' ? 'rounded-full' : 'rounded-lg'}`} style={{ aspectRatio: aspect }}>
                         <PillowSvg spec={{ ...spec, ...t.spec }} data={tplData(t.spec.layout)} photos={t.spec.layout === spec.layout ? photos : {}} face="front" style={{ width: '100%', height: '100%', display: 'block' }} />
@@ -267,10 +271,8 @@ export default function PillowPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, Object.values(photos).map((p) => p ? `${p.src.length}:${p.zoom}:${p.x}:${p.y}` : '')])}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, Object.values(photos).map((p) => p ? `${p.src.length}:${p.zoom}:${p.x}:${p.y}` : '')])}
                 refitKey={spec.size} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
             <div className={`grid grid-cols-2 gap-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="pw-flat">
               <div>
                 <div className="text-[11px] text-slate-400 mb-1">Mặt trước</div>

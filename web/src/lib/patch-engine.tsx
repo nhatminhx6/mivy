@@ -113,6 +113,9 @@ export const PT_PALETTES: PtPalette[] = [
   { id: 'orange', name: 'Cam năng động', bg: '#E8762B', c1: '#FFFFFF', c2: '#2A2A2A', c3: '#FFD166', border: '#2A2A2A' },
   { id: 'maroon', name: 'Đỏ đô', bg: '#6B1E2E', c1: '#F2D27A', c2: '#FFFFFF', c3: '#C9A0A8', border: '#F2D27A' },
   { id: 'mocha', name: 'Nâu cà phê', bg: '#4A3326', c1: '#F1DFC4', c2: '#C8884A', c3: '#FFFFFF', border: '#F1DFC4' },
+  { id: 'inkpaper', name: 'Giấy dó mực', bg: '#F3EBDA', c1: '#1E1A17', c2: '#A8262B', c3: '#6B5E50', border: '#1E1A17' },
+  { id: 'tileblue', name: 'Gạch bông xanh', bg: '#F4EEE0', c1: '#1F4E79', c2: '#D9A441', c3: '#5A6680', border: '#1F4E79' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', c1: '#E8603C', c2: '#F2B33D', c3: '#2E8C83', border: '#3A2418' },
 ];
 export const ptPalette = (id: string) => PT_PALETTES.find((p) => p.id === id) || PT_PALETTES[0];
 
@@ -124,11 +127,12 @@ export const PT_FONTS: PtFont[] = [
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
 ];
 export const ptFont = (id: string) => PT_FONTS.find((f) => f.id === id) || PT_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Lobster';
-export const PT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Bungee&family=Lobster&display=swap');`;
+export const PT_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Bungee&family=Lobster&family=Mansalva&display=swap');`;
 
 export function usePtFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -144,7 +148,7 @@ export function usePtFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = ['700 40px "Oswald"', '800 40px "Montserrat"', '800 40px "Baloo 2"', '800 40px "Playfair Display"', '400 40px "Bungee"', '400 40px "Lobster"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"'];
+    const probe = ['700 40px "Oswald"', '800 40px "Montserrat"', '800 40px "Baloo 2"', '800 40px "Playfair Display"', '400 40px "Bungee"', '400 40px "Lobster"', '400 40px "Mansalva"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123 &')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -152,7 +156,7 @@ export function usePtFonts(): boolean {
 }
 
 // ---------- bố cục + dữ liệu + mẫu ----------
-export type PtLayout = 'club' | 'company' | 'school' | 'outdoor' | 'cute' | 'script';
+export type PtLayout = 'club' | 'company' | 'school' | 'outdoor' | 'cute' | 'script' | 'enso' | 'tile' | 'retro';
 export const PT_LAYOUTS: { id: PtLayout; name: string }[] = [
   { id: 'club', name: 'CLB · đội nhóm' },
   { id: 'company', name: 'Đồng phục công ty' },
@@ -160,6 +164,13 @@ export const PT_LAYOUTS: { id: PtLayout; name: string }[] = [
   { id: 'outdoor', name: 'Du lịch · leo núi' },
   { id: 'cute', name: 'Icon dễ thương' },
   { id: 'script', name: 'Chữ ký thương hiệu' },
+  { id: 'enso', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+];
+/** phong cách = bố cục riêng; "dễ thương" dùng bố cục cute sẵn có */
+export const PT_STYLES: { id: PtLayout; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export type PtIcon = 'ball' | 'star' | 'book' | 'peaks' | 'cup' | 'cat' | 'heart' | 'bolt';
 export const PT_ICONS: { id: PtIcon; name: string }[] = [
@@ -181,6 +192,9 @@ export const PT_SAMPLES: Record<PtLayout, PtData> = {
   outdoor: { title: 'ĐÀ LẠT', center: '1.500M', year: '2026', sub: 'ADVENTURE CLUB' },
   cute: { title: 'Thu Hà', center: '', year: '', sub: 'Meow meow' },
   script: { title: 'Gia Khánh', center: '', year: 'HANDMADE · SÀI GÒN', sub: 'Since 2020' },
+  enso: { title: 'Trà Quán Gia Khánh', center: 'Trà', year: '', sub: 'Tĩnh tâm · thưởng trà' },
+  tile: { title: 'Sài Gòn Xưa', center: '', year: 'SINCE 1975', sub: 'Cà phê · bánh mì' },
+  retro: { title: 'QUỐC BẢO', center: '', year: '', sub: 'GROOVY SINCE 1985' },
 };
 export type PtCoverage = 'twill' | 'full';
 export interface PtSpec {
@@ -217,6 +231,24 @@ export const PT_TEMPLATES: PtTemplate[] = [
   T('Trà sữa · tròn hồng', 'cute', 'r70', 'pink', 'baloo', 'cup', undefined, { title: 'Trà Sữa Thu Hà', sub: 'Ngọt ngào từng ngụm' }),
   T('Chữ ký · ô van đen', 'script', 'oval', 'black', 'playfair', 'heart'),
   T('Chữ ký · chữ nhật nâu', 'script', 'rect', 'mocha', 'montserrat', 'star'),
+  { ...T('Thư pháp · tròn giấy dó', 'enso', 'r90', 'inkpaper', 'brush', 'star'), id: 'st-enso-tron' },
+  { ...T('Thư pháp · chữ nhật đen', 'enso', 'rect', 'black', 'brush', 'star', undefined, { title: 'Bảo An Tea House', center: 'An' }), id: 'st-enso-cn' },
+  { ...T('Gạch bông · chữ nhật', 'tile', 'rect', 'tileblue', 'playfair', 'star'), id: 'st-tile-cn' },
+  { ...T('Gạch bông · ô van đỏ', 'tile', 'oval', 'tileblue', 'playfair', 'star', undefined, { title: 'Phở Gia Truyền', year: 'HÀ NỘI 1954' }), id: 'st-tile-oval' },
+  { ...T('Retro · tròn kem', 'retro', 'r90', 'retro70', 'bungee', 'star'), id: 'st-retro-tron' },
+  { ...T('Retro · chữ nhật navy', 'retro', 'rect', 'navy', 'bungee', 'star', undefined, { title: 'AN KHANG', sub: 'SURF CLUB · 1979' }), id: 'st-retro-cn' },
+  { ...T('Dễ thương · mây hồng', 'cute', 'cloud', 'pink', 'baloo', 'heart', { border: 'hotcut' }, { title: 'Bé Thu Hà', sub: 'Thương thương' }), id: 'st-cute-may' },
+  { ...T('Dễ thương · tròn kem', 'cute', 'r70', 'cream', 'baloo', 'cat', undefined, { title: 'Gia Khánh', sub: 'Meo meo' }), id: 'st-cute-tron' },
+  { ...T('Thư pháp · tròn kem', 'enso', 'r90', 'cream', 'brush', 'star', undefined, { title: 'Trà Quán An Nhiên', center: 'An' }), id: 'st-enso-kem' },
+  { ...T('Retro · tròn kem', 'retro', 'r90', 'cream', 'bungee', 'star', undefined, { title: 'QUỐC BẢO', sub: 'BIKE CLUB · 1975' }), id: 'st-retro-tron' },
+  { ...T('Thư pháp · khiên đỏ', 'enso', 'shield', 'maroon', 'brush', 'star', undefined, { title: 'Võ đường Quốc Bảo', center: 'Võ' }), id: 'st-enso-khien' },
+  { ...T('Gạch bông · tròn lam', 'tile', 'r90', 'tileblue', 'playfair', 'cup', undefined, { title: 'Cà phê Gạch Bông' }), id: 'st-tile-tron' },
+  { ...T('Retro · núi cam', 'retro', 'mountain', 'orange', 'bungee', 'peaks', undefined, { title: 'ĐÀ LẠT TREK', sub: '2026' }), id: 'st-retro-nui' },
+  { ...T('Dễ thương · sao xanh', 'cute', 'star', 'sky', 'baloo', 'heart', { border: 'hotcut' }, { title: 'Gia Khánh', sub: '' }), id: 'st-cute-sao' },
+  { ...T('Thư pháp · oval mực', 'enso', 'oval', 'inkpaper', 'brush', 'book', undefined, { title: 'Thư quán An Khang', center: 'Thư' }), id: 'st-enso-oval' },
+  { ...T('Gạch bông · khiên navy', 'tile', 'shield', 'navy', 'playfair', 'cup', undefined, { title: 'Quán Gạch Xưa' }), id: 'st-tile-khien' },
+  { ...T('Retro · chữ nhật mocha', 'retro', 'rect', 'mocha', 'bungee', 'bolt', undefined, { title: 'QUỐC BẢO GARAGE', sub: '1987' }), id: 'st-retro-rect' },
+  { ...T('Dễ thương · tròn hồng', 'cute', 'r70', 'pink', 'baloo', 'cat', { border: 'hotcut' }, { title: 'Bảo Ngọc', sub: '' }), id: 'st-cute-hong' },
 ];
 export const defaultPtSpec = (): PtSpec => ({ ...(PT_TEMPLATES[0].spec as PtSpec), kind: 'emb', border: 'merrow', backing: 'iron', coverage: 'twill' });
 export const sampleOf = (t: PtTemplate): PtData => ({ ...PT_SAMPLES[t.spec.layout], ...(t.data || {}) } as PtData);
@@ -502,6 +534,41 @@ function compose(spec: PtSpec, data: PtData, logo: string | undefined, mode: PtM
     else els.push(<Icon key="ic" c={c} kind={spec.icon} x={cx} y={at(data.title ? 0.36 : 0.5)} s={ic} c1={p.c1} c2={p.c3} />);
     els.push(<Line key="t" c={c} role="title" text={data.title} cy={at(0.77)} sMax={AH * 0.17} sMin={AH * 0.1} family={SCRIPT} weight={400} fill={p.c1} />);
     els.push(<Line key="s" c={c} role="sub" text={data.sub} cy={at(0.93)} sMax={AH * 0.07} sMin={2.4} family={BODY} weight={600} fill={p.c3} />);
+  } else if (L === 'enso') {
+    // vòng ensō thêu chỉ + ấn son + chữ lông
+    const r = Math.min(AH * 0.27, W * 0.22), my = at(0.36), a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+    const P = (a: number) => `${f2(cx + r * Math.cos(a))} ${f2(my + r * Math.sin(a))}`;
+    ink(c, p.c1); ink(c, p.c2);
+    els.push(<path key="enso" d={`M${P(a0)}A${f2(r)} ${f2(r)} 0 1 1 ${P(a1)}`} fill="none" stroke={p.c1} strokeWidth={f2(Math.max(1.2, r * 0.16))} strokeLinecap="round" data-stitch={stitchAttr(c, 'satin')} data-role="deco" />);
+    const q = r * 0.34;
+    els.push(<rect key="seal" x={f2(cx + r * 0.6)} y={f2(my + r * 0.52)} width={f2(q)} height={f2(q)} fill={p.c2} data-stitch={stitchAttr(c, 'fill')} data-role="deco" />);
+    if (logo) els.push(<g key="lg">{logoEl(cx, my, r * 1.1)}</g>);
+    else els.push(<Line key="c" c={c} role="center" text={data.center || initials(data.title)} cy={my} sMax={r * 0.7} family={disp} weight={dw} fill={p.c1} />);
+    els.push(<Line key="t" c={c} role="title" text={data.title} cy={at(round ? 0.74 : 0.77)} sMax={AH * 0.15} sMin={AH * 0.08} family={disp} weight={dw} fill={p.c1} />);
+    els.push(<Line key="s" c={c} role="sub" text={data.sub} cy={at(round ? 0.88 : 0.93)} sMax={AH * 0.065} sMin={2.4} family={BODY} weight={600} fill={p.c3} />);
+  } else if (L === 'tile') {
+    // dải gạch bông trên + dưới, chữ giữa
+    const t = AH * 0.14, n = Math.max(3, Math.floor((W * 0.86) / (t * 1.12))), x0 = cx - (n * t * 1.12 - t * 0.12) / 2;
+    ink(c, p.c1); ink(c, p.c2);
+    const rowY = round ? [at(0.12), at(0.88) - t] : [at(0.04), at(0.96) - t];
+    rowY.forEach((yy, ri) => { for (let i = 0; i < n; i++) {
+      const tx = x0 + i * t * 1.12, mm = t / 2;
+      els.push(<path key={`t${ri}-${i}`} fillRule="evenodd" d={`M${f2(tx)} ${f2(yy)}h${f2(t)}v${f2(t)}h${f2(-t)}Z M${f2(tx + mm)} ${f2(yy + t * 0.14)}L${f2(tx + t * 0.86)} ${f2(yy + mm)}L${f2(tx + mm)} ${f2(yy + t * 0.86)}L${f2(tx + t * 0.14)} ${f2(yy + mm)}Z`} fill={p.c1} data-stitch={stitchAttr(c, 'fill')} data-role="deco" />);
+      els.push(<circle key={`d${ri}-${i}`} cx={f2(tx + mm)} cy={f2(yy + mm)} r={f2(t * 0.14)} fill={p.c2} data-stitch={stitchAttr(c, 'fill')} data-role="deco" />);
+    } });
+    if (logo) els.push(<g key="lg">{logoEl(cx, at(0.36), AH * 0.2)}</g>);
+    els.push(<Line key="t" c={c} role="title" text={data.title} cy={at(logo ? 0.56 : 0.46)} sMax={AH * 0.17} sMin={AH * 0.09} family={disp} weight={dw} fill={p.c1} />);
+    els.push(<Line key="y" c={c} role="year" text={data.year} cy={at(logo ? 0.68 : 0.6)} sMax={AH * 0.07} sMin={2.4} family={BODY} weight={800} fill={p.c2} ls={0.12} />);
+    if (!logo) els.push(<Line key="s" c={c} role="sub" text={data.sub} cy={at(0.71)} sMax={AH * 0.065} sMin={2.4} family={BODY} weight={600} fill={p.c3} />);
+  } else if (L === 'retro') {
+    // mặt trời sọc 70s + chữ Bungee
+    const r = Math.min(AH * 0.3, W * 0.26), by = at(0.48), cols = [p.c1, p.c2, p.c3];
+    cols.forEach((col) => ink(c, col));
+    if (logo) els.push(<g key="lg">{logoEl(cx, at(0.3), r * 1.1)}</g>);
+    else cols.forEach((col, i) => { const rr = r - i * r * 0.28; els.push(<path key={`a${i}`} d={`M${f2(cx - rr)} ${f2(by)}A${f2(rr)} ${f2(rr)} 0 0 1 ${f2(cx + rr)} ${f2(by)}`} fill="none" stroke={col} strokeWidth={f2(r * 0.15)} data-stitch={stitchAttr(c, 'satin')} data-role="deco" />); });
+    els.push(<Line key="t" c={c} role="title" text={data.title} cy={at(0.66)} sMax={AH * 0.16} sMin={AH * 0.08} family={disp} weight={dw} fill={p.c1} />);
+    els.push(<Line key="s" c={c} role="sub" text={data.sub} cy={at(round ? 0.8 : 0.82)} sMax={AH * 0.065} sMin={2.4} family={BODY} weight={800} fill={p.c3} ls={0.08} />);
+    if (!round) [p.c2, p.c3].forEach((col, i) => els.push(<rect key={`st${i}`} x={f2(cx - W * 0.3)} y={f2(at(0.9) + i * AH * 0.04)} width={f2(W * 0.6)} height={f2(AH * 0.022)} fill={col} data-stitch={stitchAttr(c, 'fill')} data-role="deco" />));
   } else { // script
     els.push(<Line key="t" c={c} role="title" text={data.title} cy={at(0.42)} sMax={AH * 0.34} sMin={AH * 0.2} family={SCRIPT} weight={400} fill={p.c1} />);
     ink(c, p.c2);

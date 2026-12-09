@@ -36,6 +36,10 @@ export const RB_COLORS: RBColor[] = [
   { id: 'sage', name: 'Xanh rêu', hex: '#7E906A' },
   { id: 'mocha', name: 'Nâu mocha', hex: '#6B4A35' },
   { id: 'black', name: 'Đen', hex: '#161616' },
+  { id: 'coral', name: 'San hô', hex: '#E8735A' },
+  { id: 'mustard', name: 'Vàng mù tạt', hex: '#D9A21C' },
+  { id: 'teal', name: 'Xanh ngọc', hex: '#1F7A75' },
+  { id: 'terra', name: 'Đất nung', hex: '#A4482A' }
 ];
 export const rbColor = (id: string) => RB_COLORS.find((c) => c.id === id) || RB_COLORS[0];
 
@@ -76,13 +80,16 @@ export const RB_FONTS: RBFont[] = [
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700 },
   { id: 'lobster', name: 'Lobster', family: 'Lobster', weight: 400 },
   { id: 'dancing', name: 'Dancing Script', family: 'Dancing Script', weight: 700 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Tròn dễ thương', family: 'Baloo 2', weight: 800 },
 ];
 export const rbFont = (id: string) => RB_FONTS.find((f) => f.id === id) || RB_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT_VIBES = { fam: 'Great Vibes', wt: 400 };
 const SCRIPT_DANCE = { fam: 'Dancing Script', wt: 700 };
 
-export const RB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Lobster&family=Dancing+Script:wght@700&family=Great+Vibes&display=swap');`;
+export const RB_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Cormorant+Garamond:wght@700&family=Lobster&family=Dancing+Script:wght@700&family=Great+Vibes&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function useRBFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -116,6 +123,13 @@ export const RB_LAYOUTS: RBLayout[] = [
   { id: 'tet', name: 'Quà Tết' },
   { id: 'birthday', name: 'Sinh nhật' },
   { id: 'social', name: 'Shop online' },
+  { id: 'enso', name: 'Thư pháp' },
+  { id: 'tile', name: 'Gạch bông' },
+  { id: 'retro', name: 'Retro 70s' },
+  { id: 'cute', name: 'Dễ thương' },
+];
+export const RB_STYLES: { id: string; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export const rbLayout = (id: string) => RB_LAYOUTS.find((l) => l.id === id) || RB_LAYOUTS[0];
 
@@ -160,7 +174,152 @@ export const RB_TEMPLATES: RBTemplate[] = [
   { id: 'mypham-satin-rose', name: 'Mỹ phẩm · satin hồng đậm', spec: { layout: 'brand', type: 'satin', color: 'rose', print: 'foil', foil: 'rosegold', inks: ['white'], font: 'playfair' }, data: { brand: 'THU HÀ BEAUTY' } },
   { id: 'shop-satin-navy', name: 'Shop quà · satin navy', spec: { layout: 'social', type: 'satin', color: 'navy', print: 'ink', foil: 'gold', inks: ['white'], font: 'bvp' }, data: { brand: 'GÁC NHỎ GIFT', social: '@gacnho.gift', phone: '0911 222 333' } },
   { id: 'shop-grosgrain-red', name: 'Shop · grosgrain đỏ', spec: { layout: 'social', type: 'grosgrain', color: 'red', print: 'ink', foil: 'gold', inks: ['white'], font: 'montserrat' }, data: { brand: 'AN KHANG STORE', social: '@ankhang.store', phone: '0909 123 456' } },
+  { id: 'st-enso-ivory', name: 'Thư pháp · satin ngà mực đen', spec: { layout: 'enso', type: 'satin', color: 'ivory', print: 'ink', foil: 'gold', inks: ['black', 'red'], font: 'brush' }, data: { brand: 'Trà Quán Thu Hà', message: 'An nhiên' } },
+  { id: 'st-enso-red', name: 'Thư pháp · satin đỏ nhũ vàng', spec: { layout: 'enso', type: 'satin', color: 'red', print: 'foil', foil: 'gold', inks: ['white'], font: 'brush' }, data: { brand: 'AN KHANG GIFT', message: 'Phúc Lộc' } },
+  { id: 'st-tile-cream', name: 'Gạch bông · grosgrain kem navy', spec: { layout: 'tile', type: 'grosgrain', color: 'cream', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'playfair' }, data: { brand: 'NHÀ XƯA BẢO NGỌC', message: 'Since 2019' } },
+  { id: 'st-tile-navy', name: 'Gạch bông · satin navy trắng', spec: { layout: 'tile', type: 'satin', color: 'navy', print: 'ink', foil: 'gold', inks: ['white', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'st-retro-cream', name: 'Retro 70s · grosgrain kem cam', spec: { layout: 'retro', type: 'grosgrain', color: 'cream', print: 'ink', foil: 'gold', inks: ['red', 'brown'], font: 'bungee' }, data: { brand: 'AN KHANG VINTAGE', message: 'Groovy' } },
+  { id: 'st-retro-mocha', name: 'Retro 70s · satin mocha', spec: { layout: 'retro', type: 'satin', color: 'mocha', print: 'ink', foil: 'gold', inks: ['yellow', 'white'], font: 'bungee' }, data: { brand: 'ĂN VẶT 1975', message: 'Hương vị xưa' } },
+  { id: 'st-cute-pink', name: 'Dễ thương · satin hồng phấn', spec: { layout: 'cute', type: 'satin', color: 'pink', print: 'ink', foil: 'gold', inks: ['white', 'red'], font: 'baloo' }, data: { brand: 'Tiệm Xinh Thu Hà', message: 'Cảm ơn bạn nha' } },
+  { id: 'st-cute-sky', name: 'Dễ thương · grosgrain xanh baby', spec: { layout: 'cute', type: 'grosgrain', color: 'sky', print: 'ink', foil: 'gold', inks: ['white', 'navy'], font: 'baloo' }, data: { brand: 'BAKERY BẢO NGỌC', message: 'Ngọt ngào mỗi ngày' } },
+  { id: 'st-enso-black', name: 'Thư pháp · satin đen nhũ vàng', spec: { layout: 'enso', type: 'satin', color: 'black', print: 'foil', foil: 'gold', inks: ['white'], font: 'brush' }, data: { brand: 'TRÀ QUÁN AN NHIÊN', message: 'Tĩnh tâm' } },
+  { id: 'st-retro-ivory', name: 'Retro 70s · satin ngà', spec: { layout: 'retro', type: 'satin', color: 'ivory', print: 'ink', foil: 'gold', inks: ['red', 'brown'], font: 'bungee' }, data: { brand: 'QUỐC BẢO BAKERY', message: 'Since 1985' } },
   { id: 'camon-satin-sky', name: 'Cảm ơn · satin xanh baby', spec: { layout: 'thanks', type: 'satin', color: 'sky', print: 'foil', foil: 'silver', inks: ['white'], font: 'cormorant' }, data: { brand: 'GIA KHÁNH SHOP', message: 'Thank you' } },
+  { id: 'st-enso-sage', name: 'Thư pháp · grosgrain xanh lá mạ', spec: { layout: 'enso', type: 'grosgrain', color: 'sage', print: 'ink', foil: 'gold', inks: ['white'], font: 'brush' }, data: { brand: 'TRÀ QUÁN AN NHIÊN', message: 'An yên' } },
+  { id: 'st-tile-wine', name: 'Gạch bông · satin đỏ rượu', spec: { layout: 'tile', type: 'satin', color: 'wine', print: 'foil', foil: 'gold', inks: ['white'], font: 'playfair' }, data: { brand: 'GẠCH BÔNG BAKERY', message: 'Bánh nhà làm' } },
+  { id: 'st-retro-peach', name: 'Retro 70s · satin đào', spec: { layout: 'retro', type: 'satin', color: 'peach', print: 'ink', foil: 'gold', inks: ['brown', 'red'], font: 'bungee' }, data: { brand: 'GROOVY STORE', message: 'Good vibes' } },
+  { id: 'st-cute-lavender', name: 'Dễ thương · satin tím', spec: { layout: 'cute', type: 'satin', color: 'lavender', print: 'ink', foil: 'silver', inks: ['white'], font: 'baloo' }, data: { brand: 'MÈO MOCHI SHOP', message: 'Cảm ơn bạn' } },
+  { id: 'st-enso-champagne', name: 'Thư pháp · satin sâm panh', spec: { layout: 'enso', type: 'satin', color: 'champagne', print: 'ink', foil: 'gold', inks: ['black', 'red'], font: 'brush' }, data: { brand: 'TRÀ QUÁN AN NHIÊN', message: 'An' } },
+  { id: 'st-tile-mint', name: 'Gạch bông · satin bạc hà', spec: { layout: 'tile', type: 'satin', color: 'mint', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'NHÀ XƯA BẢO NGỌC', message: 'Đông Dương' } },
+  { id: 'st-retro-black', name: 'Retro 70s · satin đen', spec: { layout: 'retro', type: 'satin', color: 'black', print: 'ink', foil: 'gold', inks: ['yellow', 'red'], font: 'bungee' }, data: { brand: 'GROOVY STORE', message: 'Stay groovy' } },
+  { id: 'st-cute-mint', name: 'Dễ thương · satin bạc hà', spec: { layout: 'cute', type: 'satin', color: 'mint', print: 'ink', foil: 'silver', inks: ['pink', 'navy'], font: 'baloo' }, data: { brand: 'MÈO MOCHI SHOP', message: 'Yêu bạn' } },
+  { id: 'm60-thanks-coral-0', name: 'Shop quần áo · satin san hô', spec: { layout: 'thanks', type: 'satin', color: 'coral', print: 'ink', foil: 'gold', inks: ['black'], font: 'montserrat' }, data: { brand: 'AN KHANG STORE', message: 'Thank you' } },
+  { id: 'm60-thanks-teal-1', name: 'Trang sức · xanh ngọc', spec: { layout: 'thanks', type: 'grosgrain', color: 'teal', print: 'ink', foil: 'gold', inks: ['white'], font: 'playfair' }, data: { brand: 'BẢO NGỌC JEWELRY', message: 'Cảm ơn bạn' } },
+  { id: 'm60-handmade-natural-2', name: 'Gốm handmade · bố mộc', spec: { layout: 'handmade', type: 'canvas', color: 'natural', print: 'ink', foil: 'gold', inks: ['brown'], font: 'dancing' }, data: { brand: 'Gốm Thu Hà', message: 'Làm bằng tay' } },
+  { id: 'm60-handmade-mustard-3', name: 'Nến thơm · mù tạt', spec: { layout: 'handmade', type: 'grosgrain', color: 'mustard', print: 'ink', foil: 'gold', inks: ['brown'], font: 'lobster' }, data: { brand: 'Nến Thơm An Nhiên', message: 'Handmade with love' } },
+  { id: 'm60-brand-terra-4', name: 'Đồ da · đất nung nhũ vàng', spec: { layout: 'brand', type: 'satin', color: 'terra', print: 'foil', foil: 'gold', inks: ['white'], font: 'cormorant' }, data: { brand: 'GIA KHÁNH LEATHER' } },
+  { id: 'm60-brand-teal-5', name: 'Trà · xanh ngọc', spec: { layout: 'brand', type: 'grosgrain', color: 'teal', print: 'ink', foil: 'gold', inks: ['white'], font: 'montserrat' }, data: { brand: 'QUỐC BẢO TEA' } },
+  { id: 'm60-brand-black-6', name: 'Nước hoa · đen nhũ hồng', spec: { layout: 'brand', type: 'satin', color: 'black', print: 'foil', foil: 'rosegold', inks: ['white'], font: 'playfair' }, data: { brand: 'THU HÀ PARFUM' } },
+  { id: 'm60-flower-coral-7', name: 'Tiệm hoa · organza san hô', spec: { layout: 'flower', type: 'organza', color: 'coral', print: 'ink', foil: 'gold', inks: ['black'], font: 'dancing' }, data: { brand: 'An Nhiên Florist', message: 'Gửi trao yêu thương' } },
+  { id: 'm60-flower-sage-8', name: 'Hoa tươi · rêu', spec: { layout: 'flower', type: 'satin', color: 'sage', print: 'ink', foil: 'gold', inks: ['black'], font: 'playfair' }, data: { brand: 'Thu Hà Garden', message: 'Fresh flowers' } },
+  { id: 'm60-social-mustard-9', name: 'Shop online · mù tạt', spec: { layout: 'social', type: 'grosgrain', color: 'mustard', print: 'ink', foil: 'gold', inks: ['black'], font: 'bvp' }, data: { brand: 'BẢO NGỌC SHOP', message: 'Cảm ơn bạn', social: '@shop.cuaban', phone: '0909 123 456' } },
+  { id: 'm60-social-teal-10', name: 'Mỹ phẩm · xanh ngọc', spec: { layout: 'social', type: 'satin', color: 'teal', print: 'ink', foil: 'gold', inks: ['white'], font: 'montserrat' }, data: { brand: 'AN KHANG COSMETIC', message: 'Thank you', social: '@shop.cuaban', phone: '0909 123 456' } },
+  { id: 'm60-tet-mustard-11', name: 'Quà Tết · mù tạt', spec: { layout: 'tet', type: 'satin', color: 'mustard', print: 'ink', foil: 'gold', inks: ['black'], font: 'playfair' }, data: { brand: 'AN KHANG GIFT', message: 'Vạn Sự Như Ý' } },
+  { id: 'm60-enso-terra-12', name: 'Thư pháp · đất nung', spec: { layout: 'enso', type: 'grosgrain', color: 'terra', print: 'ink', foil: 'gold', inks: ['white'], font: 'brush' }, data: { brand: 'TRÀ QUÁN AN NHIÊN', message: 'Tĩnh tâm' } },
+  { id: 'm60-tile-teal-13', name: 'Gạch bông · xanh ngọc', spec: { layout: 'tile', type: 'satin', color: 'teal', print: 'ink', foil: 'gold', inks: ['white'], font: 'playfair' }, data: { brand: 'CÀ PHÊ GẠCH BÔNG', message: 'Sài Gòn xưa' } },
+  { id: 'm60-retro-coral-14', name: 'Retro · san hô', spec: { layout: 'retro', type: 'grosgrain', color: 'coral', print: 'ink', foil: 'gold', inks: ['black'], font: 'bungee' }, data: { brand: 'GÀ RÁN 1975', message: 'Giòn rụm' } },
+  { id: 'm60-cute-mustard-15', name: 'Dễ thương · mù tạt', spec: { layout: 'cute', type: 'satin', color: 'mustard', print: 'ink', foil: 'gold', inks: ['brown'], font: 'baloo' }, data: { brand: 'TIỆM BÁNH MOCHI', message: 'Ngọt ngào' } },
+  { id: 'm76-flower-navy-1', name: 'Tiệm hoa · Navy', spec: { layout: 'flower', type: 'organza', color: 'navy', print: 'ink', foil: 'gold', inks: ['white'], font: 'playfair' }, data: { brand: 'Thu Hà Florist', message: 'Gửi trao yêu thương' } },
+  { id: 'm76-enso-coral-2', name: 'Thư pháp · San hô', spec: { layout: 'enso', type: 'grosgrain', color: 'coral', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'TRÀ QUÁN AN NHIÊN', message: 'Tĩnh tâm' } },
+  { id: 'm76-tile-sky-3', name: 'Gạch bông · Xanh baby', spec: { layout: 'tile', type: 'satin', color: 'sky', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm76-tet-sky-4', name: 'Quà Tết · Xanh baby', spec: { layout: 'tet', type: 'satin', color: 'sky', print: 'ink', foil: 'gold', inks: ['brown'], font: 'playfair' }, data: { brand: 'AN KHANG GIFT', message: 'An Khang Thịnh Vượng' } },
+  { id: 'm76-thanks-champagne-5', name: 'Tiệm hoa · Champagne', spec: { layout: 'thanks', type: 'satin', color: 'champagne', print: 'ink', foil: 'gold', inks: ['brown'], font: 'playfair' }, data: { brand: 'AN KHANG FLOWER', message: 'Thank you' } },
+  { id: 'm76-wedding-mocha-6', name: 'Cưới · Nâu mocha', spec: { layout: 'wedding', type: 'organza', color: 'mocha', print: 'foil', foil: 'silver', inks: ['white'], font: 'playfair' }, data: { message: 'Save the date', names: 'Gia Khánh & Bảo Ngọc', date: '08.03.2027' } },
+  { id: 'm76-handmade-terra-7', name: 'Tiệm bánh · Đất nung', spec: { layout: 'handmade', type: 'satin', color: 'terra', print: 'foil', foil: 'gold', inks: ['white'], font: 'lobster' }, data: { brand: 'Tiệm Bánh Gia Khánh', message: 'Freshly baked' } },
+  { id: 'm76-cute-cream-8', name: 'Dễ thương · Vàng kem', spec: { layout: 'cute', type: 'satin', color: 'cream', print: 'ink', foil: 'gold', inks: ['brown'], font: 'baloo' }, data: { brand: 'TIỆM BÁNH MOCHI', message: 'Ngọt ngào' } },
+  { id: 'm76-retro-cream-9', name: 'Retro 70s · Vàng kem', spec: { layout: 'retro', type: 'satin', color: 'cream', print: 'ink', foil: 'gold', inks: ['red', 'brown'], font: 'bungee' }, data: { brand: 'QUỐC BẢO BAKERY', message: 'Since 1985' } },
+  { id: 'm76-brand-ivory-10', name: 'Tối giản · Trắng ngà', spec: { layout: 'brand', type: 'grosgrain', color: 'ivory', print: 'ink', foil: 'silver', inks: ['brown'], font: 'montserrat' }, data: { brand: 'AN KHANG' } },
+  { id: 'm76-social-red-11', name: 'Shop quà · Đỏ', spec: { layout: 'social', type: 'satin', color: 'red', print: 'ink', foil: 'gold', inks: ['white'], font: 'bvp' }, data: { brand: 'GÁC NHỎ GIFT', social: '@gacnho.gift', phone: '0911 222 333' } },
+  { id: 'm76-birthday-sky-12', name: 'Sinh nhật · Xanh baby', spec: { layout: 'birthday', type: 'satin', color: 'sky', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'dancing' }, data: { message: 'Happy Birthday', names: 'Thu Hà' } },
+  { id: 'm76-flower-mustard-13', name: 'Tiệm hoa · Vàng mù tạt', spec: { layout: 'flower', type: 'satin', color: 'mustard', print: 'ink', foil: 'gold', inks: ['brown'], font: 'dancing' }, data: { brand: 'Bảo Ngọc Flower', message: 'For you' } },
+  { id: 'm76-enso-teal-14', name: 'Thư pháp · Xanh ngọc', spec: { layout: 'enso', type: 'satin', color: 'teal', print: 'ink', foil: 'gold', inks: ['white'], font: 'brush' }, data: { brand: 'TRÀ QUÁN AN NHIÊN', message: 'Tĩnh tâm' } },
+  { id: 'm76-tile-pink-15', name: 'Gạch bông · Hồng', spec: { layout: 'tile', type: 'satin', color: 'pink', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm76-tet-navy-16', name: 'Quà Tết · Navy', spec: { layout: 'tet', type: 'satin', color: 'navy', print: 'foil', foil: 'gold', inks: ['white'], font: 'playfair' }, data: { brand: 'AN KHANG GIFT', message: 'An Khang Thịnh Vượng' } },
+  { id: 'm92-enso-coral-2-peach-1', name: 'Thư pháp · Cam đào', spec: { layout: 'enso', type: 'grosgrain', color: 'peach', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'TRÀ QUÁN AN NHIÊN', message: 'Tĩnh tâm' } },
+  { id: 'm92-thoitrang-grosgrain-black-mint-2', name: 'Thời trang · grosgrain xanh mint chữ navy', spec: { layout: 'brand', type: 'grosgrain', color: 'mint', print: 'ink', foil: 'gold', inks: ['navy'], font: 'montserrat' }, data: { brand: 'GIA KHÁNH STUDIO' } },
+  { id: 'm92-enso-coral-2-natural-3', name: 'Thư pháp · Bố mộc', spec: { layout: 'enso', type: 'grosgrain', color: 'natural', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'TRÀ QUÁN AN NHIÊN', message: 'Tĩnh tâm' } },
+  { id: 'm92-tet-sky-4-rose-4', name: 'Quà Tết · Hồng đậm', spec: { layout: 'tet', type: 'satin', color: 'rose', print: 'ink', foil: 'gold', inks: ['white'], font: 'playfair' }, data: { brand: 'AN KHANG GIFT', message: 'An Khang Thịnh Vượng' } },
+  { id: 'm92-tile-teal-13-mocha-5', name: 'Gạch bông · nâu mocha', spec: { layout: 'tile', type: 'satin', color: 'mocha', print: 'ink', foil: 'gold', inks: ['white'], font: 'playfair' }, data: { brand: 'CÀ PHÊ GẠCH BÔNG', message: 'Sài Gòn xưa' } },
+  { id: 'm92-shop-grosgrain-red-rose-6', name: 'Shop · grosgrain hồng đậm', spec: { layout: 'social', type: 'grosgrain', color: 'rose', print: 'ink', foil: 'gold', inks: ['white'], font: 'montserrat' }, data: { brand: 'AN KHANG STORE', social: '@ankhang.store', phone: '0909 123 456' } },
+  { id: 'm92-brand-terra-4-red-7', name: 'Đồ da · đỏ nhũ vàng', spec: { layout: 'brand', type: 'satin', color: 'red', print: 'foil', foil: 'gold', inks: ['white'], font: 'cormorant' }, data: { brand: 'GIA KHÁNH LEATHER' } },
+  { id: 'm92-flower-coral-7-mustard-8', name: 'Tiệm hoa · organza vàng mù tạt', spec: { layout: 'flower', type: 'organza', color: 'mustard', print: 'ink', foil: 'gold', inks: ['brown'], font: 'dancing' }, data: { brand: 'An Nhiên Florist', message: 'Gửi trao yêu thương' } },
+  { id: 'm92-tile-sky-3-champagne-9', name: 'Gạch bông · Champagne', spec: { layout: 'tile', type: 'satin', color: 'champagne', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm92-sinhnhat-grosgrain-xanh-coral-10', name: 'Sinh nhật · grosgrain san hô', spec: { layout: 'birthday', type: 'grosgrain', color: 'coral', print: 'ink', foil: 'gold', inks: ['black'], font: 'bvp' }, data: { message: 'Happy Birthday', names: 'Bảo Ngọc' } },
+  { id: 'm92-mypham-satin-rose-sky-11', name: 'Mỹ phẩm · satin xanh baby', spec: { layout: 'brand', type: 'satin', color: 'sky', print: 'ink', foil: 'rosegold', inks: ['navy'], font: 'playfair' }, data: { brand: 'THU HÀ BEAUTY' } },
+  { id: 'm92-handmade-terra-7-champagne-12', name: 'Tiệm bánh · Champagne', spec: { layout: 'handmade', type: 'satin', color: 'champagne', print: 'ink', foil: 'gold', inks: ['brown'], font: 'lobster' }, data: { brand: 'Tiệm Bánh Gia Khánh', message: 'Freshly baked' } },
+  { id: 'm92-camon-satin-sky-mocha-13', name: 'Cảm ơn · satin nâu mocha', spec: { layout: 'thanks', type: 'satin', color: 'mocha', print: 'foil', foil: 'silver', inks: ['white'], font: 'cormorant' }, data: { brand: 'GIA KHÁNH SHOP', message: 'Thank you' } },
+  { id: 'm92-tile-sky-3-peach-14', name: 'Gạch bông · Cam đào', spec: { layout: 'tile', type: 'satin', color: 'peach', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm92-social-red-11-wine-15', name: 'Shop quà · Đỏ đô', spec: { layout: 'social', type: 'satin', color: 'wine', print: 'ink', foil: 'gold', inks: ['white'], font: 'bvp' }, data: { brand: 'GÁC NHỎ GIFT', social: '@gacnho.gift', phone: '0911 222 333' } },
+  { id: 'm92-enso-coral-2-mustard-16', name: 'Thư pháp · Vàng mù tạt', spec: { layout: 'enso', type: 'grosgrain', color: 'mustard', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'TRÀ QUÁN AN NHIÊN', message: 'Tĩnh tâm' } },
+  { id: 'm108-handmade-terra-7-champagne-12-sage-1', name: 'Tiệm bánh · Xanh rêu', spec: { layout: 'handmade', type: 'satin', color: 'sage', print: 'ink', foil: 'gold', inks: ['white'], font: 'lobster' }, data: { brand: 'Tiệm Bánh Gia Khánh', message: 'Freshly baked' } },
+  { id: 'm108-tile-sky-3-champagne-9-natural-2', name: 'Gạch bông · Bố mộc', spec: { layout: 'tile', type: 'satin', color: 'natural', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm108-flower-coral-7-mustard-8-terra-3', name: 'Tiệm hoa · organza đất nung', spec: { layout: 'flower', type: 'organza', color: 'terra', print: 'ink', foil: 'gold', inks: ['white'], font: 'dancing' }, data: { brand: 'An Nhiên Florist', message: 'Gửi trao yêu thương' } },
+  { id: 'm108-shopqua-vaibo-rose-4', name: 'Shop quà · vải hồng đậm', spec: { layout: 'social', type: 'canvas', color: 'rose', print: 'ink', foil: 'gold', inks: ['black'], font: 'montserrat' }, data: { brand: 'AN KHANG GIFT SHOP', social: '@ankhang.gift', phone: '0909 123 456' } },
+  { id: 'm108-social-red-11-wine-15-mocha-5', name: 'Shop quà · Nâu mocha', spec: { layout: 'social', type: 'satin', color: 'mocha', print: 'ink', foil: 'gold', inks: ['white'], font: 'bvp' }, data: { brand: 'GÁC NHỎ GIFT', social: '@gacnho.gift', phone: '0911 222 333' } },
+  { id: 'm108-handmade-terra-7-champagne-12-coral-6', name: 'Tiệm bánh · San hô', spec: { layout: 'handmade', type: 'satin', color: 'coral', print: 'ink', foil: 'gold', inks: ['black'], font: 'lobster' }, data: { brand: 'Tiệm Bánh Gia Khánh', message: 'Freshly baked' } },
+  { id: 'm108-tet-satin-do-black-7', name: 'Quà Tết · satin đen nhũ vàng', spec: { layout: 'tet', type: 'satin', color: 'black', print: 'foil', foil: 'gold', inks: ['white'], font: 'playfair' }, data: { brand: 'AN KHANG GIFT', message: 'An Khang Thịnh Vượng' } },
+  { id: 'm108-tile-sky-3-coral-8', name: 'Gạch bông · San hô', spec: { layout: 'tile', type: 'satin', color: 'coral', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm108-flower-coral-7-mustard-8-red-9', name: 'Tiệm hoa · organza đỏ', spec: { layout: 'flower', type: 'organza', color: 'red', print: 'ink', foil: 'gold', inks: ['white'], font: 'dancing' }, data: { brand: 'An Nhiên Florist', message: 'Gửi trao yêu thương' } },
+  { id: 'm108-mypham-satin-rose-sky-11-ivory-10', name: 'Mỹ phẩm · satin trắng ngà', spec: { layout: 'brand', type: 'satin', color: 'ivory', print: 'ink', foil: 'rosegold', inks: ['brown'], font: 'playfair' }, data: { brand: 'THU HÀ BEAUTY' } },
+  { id: 'm108-handmade-terra-7-sky-11', name: 'Tiệm bánh · Xanh baby', spec: { layout: 'handmade', type: 'satin', color: 'sky', print: 'ink', foil: 'gold', inks: ['navy'], font: 'lobster' }, data: { brand: 'Tiệm Bánh Gia Khánh', message: 'Freshly baked' } },
+  { id: 'm108-sinhnhat-grosgrain-xanh-mustard-12', name: 'Sinh nhật · grosgrain vàng mù tạt', spec: { layout: 'birthday', type: 'grosgrain', color: 'mustard', print: 'ink', foil: 'gold', inks: ['black'], font: 'bvp' }, data: { message: 'Happy Birthday', names: 'Bảo Ngọc' } },
+  { id: 'm108-st-cute-pink-mint-13', name: 'Dễ thương · satin xanh mint', spec: { layout: 'cute', type: 'satin', color: 'mint', print: 'ink', foil: 'gold', inks: ['black', 'red'], font: 'baloo' }, data: { brand: 'Tiệm Xinh Thu Hà', message: 'Cảm ơn bạn nha' } },
+  { id: 'm108-thanks-coral-0-teal-14', name: 'Shop quần áo · satin xanh ngọc', spec: { layout: 'thanks', type: 'satin', color: 'teal', print: 'ink', foil: 'gold', inks: ['white'], font: 'montserrat' }, data: { brand: 'AN KHANG STORE', message: 'Thank you' } },
+  { id: 'm108-tet-sky-4-rose-4-natural-15', name: 'Quà Tết · Bố mộc', spec: { layout: 'tet', type: 'satin', color: 'natural', print: 'ink', foil: 'gold', inks: ['brown'], font: 'playfair' }, data: { brand: 'AN KHANG GIFT', message: 'An Khang Thịnh Vượng' } },
+  { id: 'm108-retro-cream-9-sage-16', name: 'Retro 70s · Xanh rêu', spec: { layout: 'retro', type: 'satin', color: 'sage', print: 'ink', foil: 'gold', inks: ['black', 'brown'], font: 'bungee' }, data: { brand: 'QUỐC BẢO BAKERY', message: 'Since 1985' } },
+  { id: 'm124-tile-sky-3-coral-8-navy-1', name: 'Gạch bông · Xanh navy', spec: { layout: 'tile', type: 'satin', color: 'navy', print: 'ink', foil: 'gold', inks: ['white', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm124-st-enso-red-sage-2', name: 'Thư pháp · satin xanh rêu chữ navy', spec: { layout: 'enso', type: 'satin', color: 'sage', print: 'ink', foil: 'gold', inks: ['navy'], font: 'brush' }, data: { brand: 'AN KHANG GIFT', message: 'Phúc Lộc' } },
+  { id: 'm124-tile-sky-3-coral-8-sage-4', name: 'Gạch bông · Xanh rêu', spec: { layout: 'tile', type: 'satin', color: 'sage', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm124-shopqua-vaibo-rose-4-black-5', name: 'Shop quà · vải đen', spec: { layout: 'social', type: 'canvas', color: 'black', print: 'ink', foil: 'gold', inks: ['white'], font: 'montserrat' }, data: { brand: 'AN KHANG GIFT SHOP', social: '@ankhang.gift', phone: '0909 123 456' } },
+  { id: 'm124-shopqua-vaibo-navy-6', name: 'Shop quà · vải xanh navy', spec: { layout: 'social', type: 'canvas', color: 'navy', print: 'ink', foil: 'gold', inks: ['white'], font: 'montserrat' }, data: { brand: 'AN KHANG GIFT SHOP', social: '@ankhang.gift', phone: '0909 123 456' } },
+  { id: 'm124-thanks-coral-0-red-7', name: 'Shop quần áo · satin đỏ', spec: { layout: 'thanks', type: 'satin', color: 'red', print: 'ink', foil: 'gold', inks: ['white'], font: 'montserrat' }, data: { brand: 'AN KHANG STORE', message: 'Thank you' } },
+  { id: 'm124-flower-mustard-13-ivory-8', name: 'Tiệm hoa · Trắng ngà', spec: { layout: 'flower', type: 'satin', color: 'ivory', print: 'ink', foil: 'gold', inks: ['brown'], font: 'dancing' }, data: { brand: 'Bảo Ngọc Flower', message: 'For you' } },
+  { id: 'm124-tet-satin-do-black-7-sky-9', name: 'Quà Tết · satin xanh baby chữ navy', spec: { layout: 'tet', type: 'satin', color: 'sky', print: 'ink', foil: 'gold', inks: ['navy'], font: 'playfair' }, data: { brand: 'AN KHANG GIFT', message: 'An Khang Thịnh Vượng' } },
+  { id: 'm124-brand-terra-4-red-7-sky-10', name: 'Đồ da · xanh baby chữ navy', spec: { layout: 'brand', type: 'satin', color: 'sky', print: 'ink', foil: 'gold', inks: ['navy'], font: 'cormorant' }, data: { brand: 'GIA KHÁNH LEATHER' } },
+  { id: 'm124-camon-satin-sky-coral-11', name: 'Cảm ơn · satin san hô', spec: { layout: 'thanks', type: 'satin', color: 'coral', print: 'ink', foil: 'silver', inks: ['navy'], font: 'cormorant' }, data: { brand: 'GIA KHÁNH SHOP', message: 'Thank you' } },
+  { id: 'm124-st-cute-pink-mint-13-coral-12', name: 'Dễ thương · satin san hô', spec: { layout: 'cute', type: 'satin', color: 'coral', print: 'ink', foil: 'gold', inks: ['black'], font: 'baloo' }, data: { brand: 'Tiệm Xinh Thu Hà', message: 'Cảm ơn bạn nha' } },
+  { id: 'm124-tile-sky-3-rose-13', name: 'Gạch bông · Hồng đậm', spec: { layout: 'tile', type: 'satin', color: 'rose', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm124-handmade-terra-7-rose-14', name: 'Tiệm bánh · Hồng đậm', spec: { layout: 'handmade', type: 'satin', color: 'rose', print: 'ink', foil: 'gold', inks: ['white'], font: 'lobster' }, data: { brand: 'Tiệm Bánh Gia Khánh', message: 'Freshly baked' } },
+  { id: 'm124-thoitrang-grosgrain-black-navy-15', name: 'Thời trang · grosgrain xanh navy bạc', spec: { layout: 'brand', type: 'grosgrain', color: 'navy', print: 'foil', foil: 'silver', inks: ['white'], font: 'montserrat' }, data: { brand: 'GIA KHÁNH STUDIO' } },
+  { id: 'm124-st-enso-red-wine-16', name: 'Thư pháp · satin đỏ đô nhũ vàng', spec: { layout: 'enso', type: 'satin', color: 'wine', print: 'foil', foil: 'gold', inks: ['white'], font: 'brush' }, data: { brand: 'AN KHANG GIFT', message: 'Phúc Lộc' } },
+  { id: 'm140-st-enso-red-sage-1', name: 'Thư pháp · satin xanh rêu', spec: { layout: 'enso', type: 'satin', color: 'sage', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'AN KHANG GIFT', message: 'Phúc Lộc' } },
+  { id: 'm140-tile-sky-3-coral-8-mocha-2', name: 'Gạch bông · Nâu mocha', spec: { layout: 'tile', type: 'satin', color: 'mocha', print: 'ink', foil: 'gold', inks: ['white', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm140-thoitrang-grosgrain-black-navy-15-sage-3', name: 'Thời trang · grosgrain xanh rêu bạc', spec: { layout: 'brand', type: 'grosgrain', color: 'sage', print: 'ink', foil: 'silver', inks: ['black'], font: 'montserrat' }, data: { brand: 'GIA KHÁNH STUDIO' } },
+  { id: 'm140-brand-terra-4-red-7-sky-10-sage-4', name: 'Đồ da · xanh rêu chữ navy', spec: { layout: 'brand', type: 'satin', color: 'sage', print: 'ink', foil: 'gold', inks: ['navy'], font: 'cormorant' }, data: { brand: 'GIA KHÁNH LEATHER' } },
+  { id: 'm140-mypham-satin-champagne-black-5', name: 'Mỹ phẩm · đen nhũ hồng', spec: { layout: 'flower', type: 'satin', color: 'black', print: 'foil', foil: 'rosegold', inks: ['white'], font: 'playfair' }, data: { brand: 'Gia Khánh Beauty', message: 'Love your skin' } },
+  { id: 'm140-mypham-satin-rose-sky-11-ivory-10-pink-6', name: 'Mỹ phẩm · satin hồng phấn', spec: { layout: 'brand', type: 'satin', color: 'pink', print: 'ink', foil: 'rosegold', inks: ['brown'], font: 'playfair' }, data: { brand: 'THU HÀ BEAUTY' } },
+  { id: 'm140-tet-satin-do-black-7-sky-7', name: 'Quà Tết · satin xanh baby', spec: { layout: 'tet', type: 'satin', color: 'sky', print: 'ink', foil: 'gold', inks: ['black'], font: 'playfair' }, data: { brand: 'AN KHANG GIFT', message: 'An Khang Thịnh Vượng' } },
+  { id: 'm140-brand-terra-4-red-7-sky-8', name: 'Đồ da · xanh baby', spec: { layout: 'brand', type: 'satin', color: 'sky', print: 'ink', foil: 'gold', inks: ['black'], font: 'cormorant' }, data: { brand: 'GIA KHÁNH LEATHER' } },
+  { id: 'm140-handmade-terra-7-rose-14-black-9', name: 'Tiệm bánh · Đen', spec: { layout: 'handmade', type: 'satin', color: 'black', print: 'ink', foil: 'gold', inks: ['white'], font: 'lobster' }, data: { brand: 'Tiệm Bánh Gia Khánh', message: 'Freshly baked' } },
+  { id: 'm140-thanks-coral-0-teal-14-sage-10', name: 'Shop quần áo · satin xanh rêu', spec: { layout: 'thanks', type: 'satin', color: 'sage', print: 'ink', foil: 'gold', inks: ['white'], font: 'montserrat' }, data: { brand: 'AN KHANG STORE', message: 'Thank you' } },
+  { id: 'm140-tile-sky-3-rose-13-ivory-11', name: 'Gạch bông · Trắng ngà', spec: { layout: 'tile', type: 'satin', color: 'ivory', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm140-tile-sky-3-peach-14-lavender-12', name: 'Gạch bông · Tím lavender', spec: { layout: 'tile', type: 'satin', color: 'lavender', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm140-st-cute-pink-wine-13', name: 'Dễ thương · satin đỏ đô', spec: { layout: 'cute', type: 'satin', color: 'wine', print: 'ink', foil: 'gold', inks: ['white', 'red'], font: 'baloo' }, data: { brand: 'Tiệm Xinh Thu Hà', message: 'Cảm ơn bạn nha' } },
+  { id: 'm140-social-teal-10-cream-14', name: 'Mỹ phẩm · vàng kem', spec: { layout: 'social', type: 'satin', color: 'cream', print: 'ink', foil: 'gold', inks: ['black'], font: 'montserrat' }, data: { brand: 'AN KHANG COSMETIC', message: 'Thank you', social: '@shop.cuaban', phone: '0909 123 456' } },
+  { id: 'm140-thanks-coral-0-red-7-sky-15', name: 'Shop quần áo · satin xanh baby', spec: { layout: 'thanks', type: 'satin', color: 'sky', print: 'ink', foil: 'gold', inks: ['black'], font: 'montserrat' }, data: { brand: 'AN KHANG STORE', message: 'Thank you' } },
+  { id: 'm140-enso-coral-2-natural-3-red-16', name: 'Thư pháp · Đỏ', spec: { layout: 'enso', type: 'grosgrain', color: 'red', print: 'ink', foil: 'gold', inks: ['white'], font: 'brush' }, data: { brand: 'TRÀ QUÁN AN NHIÊN', message: 'Tĩnh tâm' } },
+  { id: 'm156-st-enso-red-wine-16-peach-1', name: 'Thư pháp · satin cam đào', spec: { layout: 'enso', type: 'satin', color: 'peach', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'AN KHANG GIFT', message: 'Phúc Lộc' } },
+  { id: 'm156-shop-grosgrain-red-rose-6-mint-2', name: 'Shop · grosgrain xanh mint', spec: { layout: 'social', type: 'grosgrain', color: 'mint', print: 'ink', foil: 'gold', inks: ['black'], font: 'montserrat' }, data: { brand: 'AN KHANG STORE', social: '@ankhang.store', phone: '0909 123 456' } },
+  { id: 'm156-st-retro-black-mint-3', name: 'Retro 70s · satin xanh mint', spec: { layout: 'retro', type: 'satin', color: 'mint', print: 'ink', foil: 'gold', inks: ['black', 'red'], font: 'bungee' }, data: { brand: 'GROOVY STORE', message: 'Stay groovy' } },
+  { id: 'm156-st-enso-red-wine-16-natural-4', name: 'Thư pháp · satin bố mộc', spec: { layout: 'enso', type: 'satin', color: 'natural', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'AN KHANG GIFT', message: 'Phúc Lộc' } },
+  { id: 'm156-mypham-satin-champagne-black-5-rose-5', name: 'Mỹ phẩm · hồng đậm', spec: { layout: 'flower', type: 'satin', color: 'rose', print: 'ink', foil: 'rosegold', inks: ['white'], font: 'playfair' }, data: { brand: 'Gia Khánh Beauty', message: 'Love your skin' } },
+  { id: 'm156-tile-sky-3-mint-6', name: 'Gạch bông · Xanh mint', spec: { layout: 'tile', type: 'satin', color: 'mint', print: 'ink', foil: 'gold', inks: ['navy', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm156-brand-terra-4-red-7-sky-10-ivory-7', name: 'Đồ da · trắng ngà chữ navy', spec: { layout: 'brand', type: 'satin', color: 'ivory', print: 'ink', foil: 'gold', inks: ['navy'], font: 'cormorant' }, data: { brand: 'GIA KHÁNH LEATHER' } },
+  { id: 'm156-shopqua-vaibo-rose-4-black-5-coral-8', name: 'Shop quà · vải san hô', spec: { layout: 'social', type: 'canvas', color: 'coral', print: 'ink', foil: 'gold', inks: ['black'], font: 'montserrat' }, data: { brand: 'AN KHANG GIFT SHOP', social: '@ankhang.gift', phone: '0909 123 456' } },
+  { id: 'm156-thoitrang-grosgrain-black-navy-15-sage-3-coral-9', name: 'Thời trang · grosgrain san hô bạc', spec: { layout: 'brand', type: 'grosgrain', color: 'coral', print: 'ink', foil: 'silver', inks: ['black'], font: 'montserrat' }, data: { brand: 'GIA KHÁNH STUDIO' } },
+  { id: 'm156-mypham-satin-rose-mustard-10', name: 'Mỹ phẩm · satin vàng mù tạt', spec: { layout: 'brand', type: 'satin', color: 'mustard', print: 'ink', foil: 'rosegold', inks: ['black'], font: 'playfair' }, data: { brand: 'THU HÀ BEAUTY' } },
+  { id: 'm156-tile-sky-3-rose-13-ivory-11-terra-11', name: 'Gạch bông · Đất nung', spec: { layout: 'tile', type: 'satin', color: 'terra', print: 'ink', foil: 'gold', inks: ['white', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm156-tile-sky-3-coral-8-navy-1-pink-12', name: 'Gạch bông · Hồng phấn', spec: { layout: 'tile', type: 'satin', color: 'pink', print: 'ink', foil: 'gold', inks: ['black'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm156-wedding-mocha-6-sage-13', name: 'Cưới · Xanh rêu', spec: { layout: 'wedding', type: 'organza', color: 'sage', print: 'ink', foil: 'silver', inks: ['black'], font: 'playfair' }, data: { message: 'Save the date', names: 'Gia Khánh & Bảo Ngọc', date: '08.03.2027' } },
+  { id: 'm156-tile-sky-3-peach-14-red-14', name: 'Gạch bông · Đỏ', spec: { layout: 'tile', type: 'satin', color: 'red', print: 'ink', foil: 'gold', inks: ['white', 'yellow'], font: 'montserrat' }, data: { brand: 'CÀ PHÊ GIA KHÁNH', message: 'Sài Gòn xưa' } },
+  { id: 'm156-retro-cream-9-teal-15', name: 'Retro 70s · Xanh ngọc', spec: { layout: 'retro', type: 'satin', color: 'teal', print: 'ink', foil: 'gold', inks: ['white'], font: 'bungee' }, data: { brand: 'QUỐC BẢO BAKERY', message: 'Since 1985' } },
+  { id: 'm156-st-enso-red-wine-16-mustard-16', name: 'Thư pháp · satin vàng mù tạt', spec: { layout: 'enso', type: 'satin', color: 'mustard', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'AN KHANG GIFT', message: 'Phúc Lộc' } },
+  { id: 'm172-st-enso-red-wine-16-peach-1', name: 'Thư pháp · satin cam đào', spec: { layout: 'enso', type: 'satin', color: 'peach', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'AN KHANG GIFT', message: 'Phúc Lộc' } },
+  { id: 'm172-st-enso-red-wine-16-natural-2', name: 'Thư pháp · satin bố mộc', spec: { layout: 'enso', type: 'satin', color: 'natural', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'AN KHANG GIFT', message: 'Phúc Lộc' } },
+  { id: 'm172-mypham-satin-champagne-black-5-rose-3', name: 'Mỹ phẩm · hồng đậm', spec: { layout: 'flower', type: 'satin', color: 'rose', print: 'ink', foil: 'rosegold', inks: ['white'], font: 'playfair' }, data: { brand: 'Gia Khánh Beauty', message: 'Love your skin' } },
+  { id: 'm172-flower-mustard-13-ivory-8-mocha-4', name: 'Tiệm hoa · Nâu mocha', spec: { layout: 'flower', type: 'satin', color: 'mocha', print: 'ink', foil: 'gold', inks: ['white'], font: 'dancing' }, data: { brand: 'Bảo Ngọc Flower', message: 'For you' } },
+  { id: 'm172-brand-terra-4-rose-5', name: 'Đồ da · hồng đậm', spec: { layout: 'brand', type: 'satin', color: 'rose', print: 'ink', foil: 'gold', inks: ['white'], font: 'cormorant' }, data: { brand: 'GIA KHÁNH LEATHER' } },
+  { id: 'm172-handmade-terra-7-champagne-12-coral-6-red-6', name: 'Tiệm bánh · Đỏ', spec: { layout: 'handmade', type: 'satin', color: 'red', print: 'ink', foil: 'gold', inks: ['white'], font: 'lobster' }, data: { brand: 'Tiệm Bánh Gia Khánh', message: 'Freshly baked' } },
+  { id: 'm172-mypham-satin-rose-coral-7', name: 'Mỹ phẩm · satin san hô', spec: { layout: 'brand', type: 'satin', color: 'coral', print: 'ink', foil: 'rosegold', inks: ['black'], font: 'playfair' }, data: { brand: 'THU HÀ BEAUTY' } },
+  { id: 'm172-retro-cream-9-sky-8', name: 'Retro 70s · Xanh baby', spec: { layout: 'retro', type: 'satin', color: 'sky', print: 'ink', foil: 'gold', inks: ['red', 'brown'], font: 'bungee' }, data: { brand: 'QUỐC BẢO BAKERY', message: 'Since 1985' } },
+  { id: 'm172-wedding-mocha-6-sage-13-red-9', name: 'Cưới · Đỏ', spec: { layout: 'wedding', type: 'organza', color: 'red', print: 'ink', foil: 'silver', inks: ['white'], font: 'playfair' }, data: { message: 'Save the date', names: 'Gia Khánh & Bảo Ngọc', date: '08.03.2027' } },
+  { id: 'm172-thoitrang-grosgrain-black-navy-15-sage-3-champagne-10', name: 'Thời trang · grosgrain champagne bạc', spec: { layout: 'brand', type: 'grosgrain', color: 'champagne', print: 'ink', foil: 'silver', inks: ['black'], font: 'montserrat' }, data: { brand: 'GIA KHÁNH STUDIO' } },
+  { id: 'm172-sinhnhat-grosgrain-xanh-pink-11', name: 'Sinh nhật · grosgrain hồng phấn', spec: { layout: 'birthday', type: 'grosgrain', color: 'pink', print: 'ink', foil: 'gold', inks: ['black'], font: 'bvp' }, data: { message: 'Happy Birthday', names: 'Bảo Ngọc' } },
+  { id: 'm172-tet-grosgrain-wine-coral-12', name: 'Quà Tết · grosgrain san hô', spec: { layout: 'tet', type: 'grosgrain', color: 'coral', print: 'ink', foil: 'gold', inks: ['black'], font: 'playfair' }, data: { brand: 'GIA KHÁNH GIFT', message: 'Vạn Sự Như Ý' } },
+  { id: 'm172-mypham-satin-rose-sky-11-peach-13', name: 'Mỹ phẩm · satin cam đào', spec: { layout: 'brand', type: 'satin', color: 'peach', print: 'ink', foil: 'rosegold', inks: ['navy'], font: 'playfair' }, data: { brand: 'THU HÀ BEAUTY' } },
+  { id: 'm172-thanks-coral-0-teal-14-terra-14', name: 'Shop quần áo · satin đất nung', spec: { layout: 'thanks', type: 'satin', color: 'terra', print: 'ink', foil: 'gold', inks: ['white'], font: 'montserrat' }, data: { brand: 'AN KHANG STORE', message: 'Thank you' } },
+  { id: 'm172-st-retro-black-mint-3-wine-15', name: 'Retro 70s · satin đỏ đô', spec: { layout: 'retro', type: 'satin', color: 'wine', print: 'ink', foil: 'gold', inks: ['white'], font: 'bungee' }, data: { brand: 'GROOVY STORE', message: 'Stay groovy' } },
+  { id: 'm172-st-enso-red-wine-16-mustard-16', name: 'Thư pháp · satin vàng mù tạt', spec: { layout: 'enso', type: 'satin', color: 'mustard', print: 'ink', foil: 'gold', inks: ['black'], font: 'brush' }, data: { brand: 'AN KHANG GIFT', message: 'Phúc Lộc' } },
 ];
 
 export interface RBField { key: string; label: string; ph?: string; half?: boolean }
@@ -325,6 +484,27 @@ function logoBlock(logo: TPLogo | null, fill: string, c: Ctx, uid: string, monoW
 }
 
 /** khối nội dung theo bố cục (chưa kể khoảng cách) */
+// hoạ tiết phong cách
+const ensoIc = (c1: string, c2: string) => (x: number, y: number, s: number) => {
+  const r = s * 0.4, cx = x + s / 2, cy = y + s / 2, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+  const P = (a: number) => `${cx + r * Math.cos(a)} ${cy + r * Math.sin(a)}`;
+  return (<g><path d={`M${P(a0)}A${r} ${r} 0 1 1 ${P(a1)}`} fill="none" stroke={c1} strokeWidth={s * 0.11} strokeLinecap="round" /><rect x={cx - s * 0.09} y={cy - s * 0.09} width={s * 0.18} height={s * 0.18} fill={c2} /></g>);
+};
+const sealIc = (fill: string) => (x: number, y: number, s: number) => (
+  <rect x={x + s * 0.2} y={y + s * 0.2} width={s * 0.6} height={s * 0.6} fill={fill} />
+);
+const tileIc = (c1: string, c2: string) => (x: number, y: number, s: number) => {
+  const m = s / 2;
+  return (<g><path fillRule="evenodd" d={`M${x} ${y}h${s}v${s}h${-s}Z M${x + m} ${y + s * 0.16}L${x + s * 0.84} ${y + m}L${x + m} ${y + s * 0.84}L${x + s * 0.16} ${y + m}Z`} fill={c1} /><circle cx={x + m} cy={y + m} r={s * 0.12} fill={c2} /></g>);
+};
+const sunIc = (c1: string, c2: string) => (x: number, y: number, s: number) => {
+  const cx = x + s / 2, by = y + s * 0.78;
+  return (<g>{[0, 1, 2].map((i) => { const r = s * (0.48 - i * 0.14); return <path key={i} d={`M${cx - r} ${by}A${r} ${r} 0 0 1 ${cx + r} ${by}`} fill="none" stroke={i % 2 ? c2 : c1} strokeWidth={s * 0.09} />; })}</g>);
+};
+const barsIc = (c1: string, c2: string) => (x: number, y: number, s: number) => (
+  <g>{[0, 1, 2].map((i) => <rect key={i} x={x + i * s * 0.36} y={y} width={s * 0.22} height={s} fill={i === 1 ? c2 : c1} />)}</g>
+);
+
 function blocksFor(spec: RBSpec, data: RBData, logo: TPLogo | null, c: Ctx, uid: string, monoWhite: boolean): Block[] {
   const f = rbFont(spec.font);
   const disp: TS = { fam: f.family, wt: f.weight, ls: f.family === 'Montserrat' || f.family === 'Be Vietnam Pro' ? 0.05 : 0.02 };
@@ -353,6 +533,10 @@ function blocksFor(spec: RBSpec, data: RBData, logo: TPLogo | null, c: Ctx, uid:
         : textBlock([data.social, data.phone].filter(Boolean).join(' · '), body, c1, c, 0.7, 'info');
       return [lg, brand(0.84), icon(s * 0.7, c, sparkle(c2)), info, icon(s * 0.7, c, sparkle(c2))];
     }
+    case 'enso': return [icon(s * 1.1, c, ensoIc(c1, c2)), lg, brand(0.9), icon(s * 0.55, c, sealIc(c2)), textBlock(data.message || '', disp, c1, c, 0.9, 'msg')];
+    case 'tile': return [icon(s * 0.85, c, tileIc(c1, c2)), lg, brand(0.8), icon(s * 0.85, c, tileIc(c1, c2)), textBlock(data.message || '', body, c1, c, 0.62, 'msg'), icon(s * 0.85, c, tileIc(c1, c2))];
+    case 'retro': return [icon(s * 1.1, c, sunIc(c1, c2)), lg, brand(0.82), icon(s * 0.8, c, barsIc(c1, c2)), textBlock(data.message || '', disp, c2, c, 0.7, 'msg')];
+    case 'cute': return [icon(s * 0.75, c, heart(c2)), lg, brand(0.86), icon(s * 0.5, c, dot(c2)), textBlock(data.message || '', disp, c1, c, 0.8, 'msg'), icon(s * 0.75, c, heart(c2))];
     default: return [lg, brand()];
   }
 }

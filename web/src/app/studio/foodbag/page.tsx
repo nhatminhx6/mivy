@@ -5,7 +5,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { AlertTriangle, Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  FBG_FIELDS, FBG_FONTS, FBG_FONT_CSS, FBG_INKS, FBG_KINDS, FBG_LAYOUTS, FBG_MARGIN, FBG_PAPERS, FBG_TEMPLATES,
+  FBG_FIELDS, FBG_FONTS, FBG_FONT_CSS, FBG_INKS, FBG_KINDS, FBG_LAYOUTS, FBG_STYLES, FBG_MARGIN, FBG_PAPERS, FBG_TEMPLATES,
   FoodBagSvg, defaultFBGData, fbgDie, fbgInk, fbgLayout, fbgLowContrast, fbgPaper, fbgSize, fbgSizesOf, logoToMask, sampleFBGData, useFBGFonts,
   type FBGData, type FBGKind, type FBGLogo, type FBGSpec,
 } from '@/lib/foodbag-engine';
@@ -28,7 +28,7 @@ export default function FoodBagPage() {
   const [data, setData] = useState<FBGData>(defaultFBGData());
   const [edited, setEdited] = useState(false);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const [logoSrc, setLogoSrc] = useState('');
   const [thr, setThr] = useState(150);
   const [invert, setInvert] = useState(false);
@@ -49,6 +49,7 @@ export default function FoodBagPage() {
   }, [logoSrc, thr, invert]);
 
   const lay = fbgLayout(spec.layout);
+  const [styleFilter, setStyleFilter] = useState('all');
   const nInk = Math.min(spec.inks.length, lay.inks);
   const usedInks = spec.inks.slice(0, nInk);
   const sz = fbgSize(spec.size);
@@ -146,14 +147,20 @@ export default function FoodBagPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${FBG_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="fbg-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...FBG_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {FBG_TEMPLATES.map((t) => {
+                {FBG_TEMPLATES.filter((t) => styleFilter === 'all' || t.spec.layout === styleFilter).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.paper === t.spec.paper && spec.font === t.spec.font && spec.inks.join() === t.spec.inks.join() && spec.kind === t.spec.kind && spec.pattern === t.spec.pattern;
                   const ts: FBGSpec = { ...spec, ...t.spec, size: DEF_SIZE[t.spec.kind] };
                   const td = edited ? data : sampleFBGData(t.spec.layout, t.data);
                   const s = fbgSize(ts.size);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="fbg-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="fbg-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden p-3" style={{ background: SCENE_BG }}>
                         <div className="mx-auto" style={{ aspectRatio: `${s.w} / ${s.h * (s.kind === 'handle' ? 1.3 : 1)}`, maxHeight: 190, filter: 'drop-shadow(0 3px 5px rgba(0,0,0,0.18))' }}>
@@ -263,9 +270,7 @@ export default function FoodBagPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length])} refitKey={`${spec.kind}|${spec.size}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`${tab === '3d' ? 'hidden' : ''}`} data-testid="fbg-flat">
               <div className="grid grid-cols-2 gap-3 rounded-lg p-4" style={{ background: SCENE_BG }}>
                 <div>

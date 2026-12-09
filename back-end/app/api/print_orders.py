@@ -54,6 +54,7 @@ def out(o: PrintOrder, admin: bool = False, email: str = "", unread: int = 0) ->
         "price": o.price,
         "deposit": o.deposit,
         "file_name": o.file_name,
+        "alt_file_name": o.alt_file_name or "",
         "unread": unread,
         "created_at": iso(o.created_at),
         "updated_at": iso(o.updated_at),
@@ -93,6 +94,7 @@ async def create_order(
     design: str = Form(""),
     file: UploadFile | None = File(None),
     preview: UploadFile | None = File(None),
+    alt_file: UploadFile | None = File(None),
     user: User | None = Depends(optional_user),
 ) -> dict:
     svc = orders(request)
@@ -112,6 +114,8 @@ async def create_order(
             file_name=(file.filename or "") if file else "",
             file_bytes=await file.read(MAX_FILE + 1) if file else b"",
             preview=await preview.read(MAX_PREVIEW + 1) if preview and file else None,
+            alt_name=(alt_file.filename or "") if alt_file else "",
+            alt_bytes=await alt_file.read(MAX_FILE + 1) if alt_file and file else None,
         )
     except AccountError as e:
         raise fail(e) from e
@@ -179,6 +183,17 @@ async def order_file(
     if not o.file_name or not p.is_file():
         raise HTTPException(404, {"code": "no_file", "message": "File in không còn."})
     return FileResponse(p, filename=f"{order_code(o.id)}-{o.file_name}")
+
+
+@router.get("/print-orders/{order_id}/file/alt")
+async def order_alt_file(
+    order_id: int, request: Request, user: User = Depends(current_user)
+) -> FileResponse:
+    o = await owned(request, order_id, user)
+    p = orders(request).alt_path(o)
+    if not o.alt_file_name or not p.is_file():
+        raise HTTPException(404, {"code": "no_file", "message": "Không có file PDF phụ."})
+    return FileResponse(p, filename=f"{order_code(o.id)}-{o.alt_file_name}", media_type="application/pdf")
 
 
 @router.get("/print-orders/{order_id}/preview")

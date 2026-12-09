@@ -6,9 +6,9 @@ import path from 'path';
 // menu dài tự chia cột (9:16/A4 vừa, 1:1 báo tràn), xuất đúng pixel (A4 = 2480×3508), áp bộ nhận diện.
 
 const OUT = process.env.QC_OUT || path.join(__dirname, '..', 'test-results', 'pricelist');
-const PRESETS = ['Quán cà phê', 'Spa / Nail', 'Bảng giá sỉ shop', 'Tiệm bánh'];
+const PRESETS = ['Quán cà phê', 'Spa / Nail', 'Bảng giá sỉ shop', 'Tiệm bánh', 'Trà quán thư pháp', 'Cơm nhà gạch bông', 'Diner retro', 'Tiệm chè dễ thương', 'Bánh mì mộc', 'Cà phê rang xay', 'Bar cocktail', 'Trà sữa đêm', 'Quán ốc', 'Gà rán', 'Phở · Bún', 'Tiệm giặt sấy', 'Bún bò Huế', 'Bánh xèo miền Tây', 'Kem · sinh tố', 'Tiệm tóc nam', 'Lẩu nướng', 'Sushi', 'Nước ép', 'Tiệm hoa', 'Bò bít tết đường phố', 'Karaoke', 'Phòng gym', 'Bông lan trứng muối'];
 const ASPECTS = ['Dọc 4:5', 'Story 9:16', 'Vuông 1:1', 'A4 in'];
-const LAYOUTS = ['Menu quán', 'Bảng đen', 'Thẻ', 'Tối giản sang'];
+const LAYOUTS = ['Menu quán', 'Bảng đen', 'Thẻ', 'Tối giản sang', 'Thư pháp ensō', 'Gạch bông SG', 'Retro 70s', 'Kẹo ngọt', 'Giấy kraft', 'Neon đêm', 'Dải chéo', 'Kẻ đậm'];
 const pngWH = (b: Buffer) => [b.readUInt32BE(16), b.readUInt32BE(20)];
 
 async function check(page: Page, tag: string, allowOverflow = false) {
@@ -52,7 +52,7 @@ async function check(page: Page, tag: string, allowOverflow = false) {
 }
 
 test('Bảng giá: mọi mẫu × khổ vừa khổ + mọi bố cục', async ({ page }) => {
-  test.setTimeout(300_000);
+  test.setTimeout(600_000);
   fs.mkdirSync(OUT, { recursive: true });
   await page.goto('/studio/pricelist');
   await page.getByTestId('tab-flat').click(); // mặc định tab 3D → soi bản thiết kế phẳng
@@ -68,9 +68,10 @@ test('Bảng giá: mọi mẫu × khổ vừa khổ + mọi bố cục', async (
       await page.getByRole('button', { name: l, exact: true }).click();
       await check(page, `${p} · bố cục ${l}`);
     }
-    const preset = { 'Quán cà phê': 'Bảng đen', 'Spa / Nail': 'Tối giản sang', 'Bảng giá sỉ shop': 'Thẻ', 'Tiệm bánh': 'Menu quán' }[p]!;
+    const preset = { 'Quán cà phê': 'Bảng đen', 'Spa / Nail': 'Tối giản sang', 'Bảng giá sỉ shop': 'Thẻ', 'Tiệm bánh': 'Menu quán', 'Trà quán thư pháp': 'Thư pháp ensō', 'Cơm nhà gạch bông': 'Gạch bông SG', 'Diner retro': 'Retro 70s', 'Tiệm chè dễ thương': 'Kẹo ngọt', 'Bánh mì mộc': 'Giấy kraft', 'Cà phê rang xay': 'Giấy kraft', 'Bar cocktail': 'Neon đêm', 'Trà sữa đêm': 'Neon đêm', 'Quán ốc': 'Dải chéo', 'Gà rán': 'Dải chéo', 'Phở · Bún': 'Kẻ đậm', 'Tiệm giặt sấy': 'Kẻ đậm', 'Bún bò Huế': 'Gạch bông SG', 'Bánh xèo miền Tây': 'Retro 70s', 'Kem · sinh tố': 'Kẹo ngọt', 'Tiệm tóc nam': 'Kẻ đậm', 'Lẩu nướng': 'Bảng đen', 'Sushi': 'Thư pháp ensō', 'Nước ép': 'Thẻ', 'Tiệm hoa': 'Tối giản sang', 'Bò bít tết đường phố': 'Giấy kraft', 'Karaoke': 'Neon đêm', 'Phòng gym': 'Dải chéo', 'Bông lan trứng muối': 'Menu quán' }[p]!;
     await page.getByRole('button', { name: preset, exact: true }).click();
     await page.waitForTimeout(200);
+    if (PRESETS.indexOf(p) >= 4) await page.locator('[data-testid="pl-preview"] [data-asset]').screenshot({ path: path.join(OUT, `st-${p.replace(/\W+/g, '-')}.png`) });
     const [dl] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Tải ảnh PNG/ }).click()]);
     const f = path.join(OUT, dl.suggestedFilename()); await dl.saveAs(f);
     expect(pngWH(fs.readFileSync(f)), p).toEqual([2160, 2700]);

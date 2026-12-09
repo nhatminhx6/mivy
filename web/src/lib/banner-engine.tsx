@@ -50,12 +50,14 @@ export const BN_FONTS: BNFont[] = [
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 800 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
 ];
 export const bnFont = (id: string) => BN_FONTS.find((f) => f.id === id) || BN_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const SCRIPT = 'Great Vibes';
 
-export const BN_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Cormorant+Garamond:wght@700&family=Great+Vibes&display=swap');`;
+export const BN_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Playfair+Display:wght@800&family=Baloo+2:wght@800&family=Cormorant+Garamond:wght@700&family=Great+Vibes&family=Mansalva&family=Bungee&display=swap');`;
 
 const mcache = new Map<string, number>();
 let mctx: CanvasRenderingContext2D | null = null;
@@ -125,7 +127,15 @@ export const BN_PALETTES: BNPalette[] = [
   { id: 'teal', name: 'Xanh ngọc', paper: '#F1FAF8', ink: '#0C2F2B', sub: '#49706A', accent: '#0F766E', accent2: '#F2A541', onAccent: '#FFFFFF' },
   { id: 'blush', name: 'Hồng pastel', paper: '#FBF1EE', ink: '#4A2C2A', sub: '#8A6A64', accent: '#B9766C', accent2: '#B08D57', onAccent: '#FFFFFF' },
   { id: 'ivory', name: 'Trắng ngà', paper: '#FBF8F1', ink: '#2F2A22', sub: '#7C7466', accent: '#3A332A', accent2: '#B8935A', onAccent: '#FBF8F1' },
+  { id: 'inkpaper', name: 'Mực tàu ấn son', paper: '#F3EBDA', ink: '#1E1A17', sub: '#5E544A', accent: '#1E1A17', accent2: '#E04A4F', onAccent: '#F3EBDA' },
+  { id: 'tileblue', name: 'Gạch bông lam', paper: '#F4EEE0', ink: '#1F3550', sub: '#4A6E8F', accent: '#1F4E79', accent2: '#E7B85A', onAccent: '#FFFFFF' },
+  { id: 'retro70', name: 'Retro 70s', paper: '#F3E6CF', ink: '#3A2418', sub: '#7A5238', accent: '#2E6F68', accent2: '#F2B33D', onAccent: '#FFF4E2' },
+  { id: 'candy', name: 'Kẹo hồng', paper: '#FDE7EE', ink: '#5B2340', sub: '#9A5677', accent: '#E2557A', accent2: '#F29E1F', onAccent: '#FFFFFF' },
   { id: 'burgundy', name: 'Đỏ rượu', paper: '#FBF5F1', ink: '#3B0D16', sub: '#7A4E55', accent: '#6D1A2A', accent2: '#D9B26F', onAccent: '#FFFFFF' },
+  { id: 'mint', name: 'Bạc hà', paper: '#F1FAF6', ink: '#123D33', sub: '#4A7468', accent: '#17876B', accent2: '#FFC857', onAccent: '#FFFFFF' },
+  { id: 'coral', name: 'San hô', paper: '#FFF4EF', ink: '#4A1A10', sub: '#8A5A4C', accent: '#E8553A', accent2: '#2E6F8E', onAccent: '#FFFFFF' },
+  { id: 'ocean', name: 'Biển sâu', paper: '#EEF4F9', ink: '#0B2A42', sub: '#46627A', accent: '#0E4C75', accent2: '#F2B544', onAccent: '#FFFFFF' },
+  { id: 'mustard', name: 'Mù tạt', paper: '#FFF8E6', ink: '#3A2A08', sub: '#6E5A30', accent: '#D99A1C', accent2: '#7A2E16', onAccent: '#2B1B05' },
 ];
 export const bnPalette = (id: string) => BN_PALETTES.find((p) => p.id === id) || BN_PALETTES[0];
 
@@ -141,12 +151,16 @@ export const BN_LAYOUTS: { id: BNLayoutId; name: string }[] = [
   { id: 'hiring', name: 'Tuyển dụng' },
 ];
 
-export interface BNSpec { kind: BNKind; layout: BNLayoutId; palette: string; font: string; size: string; pattern: boolean; grommets: boolean }
-export interface BNTemplate { id: string; name: string; spec: Pick<BNSpec, 'layout' | 'palette' | 'font' | 'pattern'> }
-const T = (layout: BNLayoutId, palette: string, font: string, pattern = false): BNTemplate => ({
-  id: `${layout}-${palette}-${font}`,
+export type BNMotif = 'none' | 'enso' | 'tile' | 'retro' | 'cute';
+export const BN_STYLES: { id: BNMotif; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
+];
+export interface BNSpec { kind: BNKind; layout: BNLayoutId; palette: string; font: string; size: string; pattern: boolean; grommets: boolean; motif?: BNMotif }
+export interface BNTemplate { id: string; name: string; spec: Pick<BNSpec, 'layout' | 'palette' | 'font' | 'pattern' | 'motif'> }
+const T = (layout: BNLayoutId, palette: string, font: string, pattern = false, motif: BNMotif = 'none'): BNTemplate => ({
+  id: `${layout}-${palette}-${font}${motif !== 'none' ? `-${motif}` : ''}`,
   name: `${BN_LAYOUTS.find((l) => l.id === layout)!.name} · ${bnPalette(palette).name}`,
-  spec: { layout, palette, font, pattern },
+  spec: { layout, palette, font, pattern, motif },
 });
 export const BN_TEMPLATES: BNTemplate[] = [
   T('grand', 'red', 'montserrat'), T('grand', 'black', 'playfair'),
@@ -170,6 +184,126 @@ export const BN_TEMPLATES: BNTemplate[] = [
   T('birthday', 'blush', 'baloo', true),
   T('birthday', 'orange', 'baloo'),
   T('hiring', 'red', 'montserrat'),
+  T('grand', 'inkpaper', 'brush', false, 'enso'), T('yep', 'inkpaper', 'brush', false, 'enso'),
+  T('grand', 'tileblue', 'playfair', false, 'tile'), T('welcome', 'tileblue', 'playfair', false, 'tile'),
+  T('promo', 'retro70', 'bungee', false, 'retro'), T('birthday', 'retro70', 'bungee', false, 'retro'),
+  T('birthday', 'candy', 'baloo', false, 'cute'), T('promo', 'candy', 'baloo', false, 'cute'),
+  T('wedding', 'inkpaper', 'brush', false, 'enso'), T('yep', 'tileblue', 'playfair', false, 'tile'),
+  T('welcome', 'retro70', 'bungee', false, 'retro'), T('yep', 'candy', 'baloo', false, 'cute'),
+  T('birthday', 'inkpaper', 'brush', false, 'enso'), T('hiring', 'tileblue', 'playfair', false, 'tile'),
+  T('hiring', 'retro70', 'bungee', false, 'retro'), T('welcome', 'candy', 'baloo', false, 'cute'),
+  T('grand', 'mint', 'montserrat', false),
+  T('promo', 'coral', 'oswald', false),
+  T('welcome', 'ocean', 'playfair', true),
+  T('yep', 'mustard', 'bungee', false),
+  T('wedding', 'coral', 'playfair', true),
+  T('birthday', 'mint', 'baloo', false),
+  T('hiring', 'ocean', 'montserrat', false),
+  T('grand', 'mustard', 'playfair', true),
+  T('promo', 'ocean', 'montserrat', false),
+  T('welcome', 'mint', 'bvp', false),
+  T('grand', 'coral', 'baloo', false, 'cute'),
+  T('yep', 'ocean', 'brush', false, 'enso'),
+  T('welcome', 'mustard', 'playfair', false, 'tile'),
+  T('promo', 'mustard', 'bungee', false, 'retro'),
+  T('birthday', 'coral', 'baloo', false, 'cute'),
+  T('hiring', 'mint', 'playfair', false, 'tile'),
+  T('birthday', 'teal', 'baloo'), T('grand', 'purple', 'playfair'), T('hiring', 'mustard', 'montserrat'),
+  T('promo', 'indigo', 'oswald'), T('wedding', 'tileblue', 'playfair'), T('welcome', 'ivory', 'playfair'),
+  T('yep', 'orange', 'playfair'), T('birthday', 'navy', 'baloo'), T('grand', 'orange', 'playfair'),
+  T('hiring', 'coral', 'montserrat'), T('promo', 'tileblue', 'oswald'), T('wedding', 'navy', 'playfair'),
+  T('welcome', 'purple', 'playfair'), T('yep', 'teal', 'playfair'), T('birthday', 'black', 'baloo'),
+  T('grand', 'ocean', 'playfair'),
+  // m172
+  T('hiring', 'burgundy', 'baloo', false, 'cute'), T('welcome', 'teal', 'baloo', false, 'cute'), T('promo', 'indigo', 'playfair', false, 'tile'),
+  T('welcome', 'red', 'playfair', false, 'tile'), T('promo', 'red', 'playfair', false, 'tile'), T('promo', 'red', 'brush', false, 'enso'),
+  T('promo', 'orange', 'playfair', false, 'tile'), T('hiring', 'orange', 'brush', false, 'enso'), T('welcome', 'purple', 'brush', false, 'enso'),
+  T('hiring', 'black', 'bvp', true), T('promo', 'burgundy', 'bungee', false, 'retro'), T('welcome', 'purple', 'bungee', false, 'retro'),
+  T('welcome', 'teal', 'brush', false, 'enso'), T('promo', 'navy', 'bungee', false, 'retro'), T('hiring', 'purple', 'baloo', false, 'cute'),
+  T('promo', 'orange', 'bungee', false, 'retro'), T('grand', 'black', 'playfair', false, 'tile'), T('grand', 'mint', 'playfair', false, 'tile'),
+  T('promo', 'navy', 'brush', false, 'enso'), T('welcome', 'indigo', 'brush', false, 'enso'), T('grand', 'ocean', 'bungee', false, 'retro'),
+  T('grand', 'coral', 'bungee', false, 'retro'), T('promo', 'purple', 'bungee', false, 'retro'), T('grand', 'purple', 'playfair', false, 'tile'),
+  // m188
+  T('welcome', 'retro70', 'playfair', false, 'tile'), T('promo', 'teal', 'brush', false, 'enso'), T('grand', 'blush', 'bungee', false, 'retro'),
+  T('welcome', 'indigo', 'bungee', false, 'retro'), T('grand', 'red', 'bungee', false, 'retro'), T('promo', 'ivory', 'brush', false, 'enso'),
+  T('grand', 'ivory', 'playfair'), T('grand', 'indigo', 'playfair'), T('hiring', 'purple', 'bungee', false, 'retro'),
+  T('grand', 'burgundy', 'bungee', false, 'retro'), T('promo', 'mustard', 'playfair'), T('welcome', 'retro70', 'brush', false, 'enso'),
+  T('promo', 'mint', 'playfair', false, 'tile'), T('hiring', 'inkpaper', 'bungee', false, 'retro'), T('promo', 'candy', 'playfair'),
+  T('hiring', 'mint', 'brush', false, 'enso'), T('hiring', 'black', 'baloo', false, 'cute'), T('welcome', 'candy', 'playfair', false, 'tile'),
+  T('grand', 'tileblue', 'playfair'), T('promo', 'red', 'bungee', false, 'retro'), T('welcome', 'black', 'playfair', false, 'tile'),
+  T('promo', 'ivory', 'montserrat'), T('promo', 'burgundy', 'oswald'), T('grand', 'purple', 'bungee', false, 'retro'),
+  T('hiring', 'black', 'oswald', false),
+  T('welcome', 'candy', 'playfair', false),
+  T('hiring', 'coral', 'bvp', true),
+  T('yep', 'red', 'playfair', false),
+  T('hiring', 'retro70', 'montserrat', false),
+  T('promo', 'ocean', 'brush', false, 'enso'),
+  T('promo', 'candy', 'brush', false, 'enso'),
+  T('welcome', 'inkpaper', 'brush', false, 'enso'),
+  T('welcome', 'inkpaper', 'playfair', false),
+  T('hiring', 'indigo', 'oswald', false),
+  T('yep', 'indigo', 'brush', false, 'enso'),
+  T('grand', 'mint', 'bungee', false, 'retro'),
+  T('grand', 'teal', 'playfair', false),
+  T('wedding', 'blush', 'cormorant', true),
+  T('wedding', 'mustard', 'playfair', true),
+  T('welcome', 'purple', 'montserrat', true),
+  T('promo', 'inkpaper', 'brush', false, 'enso'),
+  T('grand', 'coral', 'cormorant', true),
+  T('promo', 'tileblue', 'playfair', false, 'tile'),
+  T('welcome', 'tileblue', 'brush', false, 'enso'),
+  T('birthday', 'retro70', 'baloo', false),
+  T('welcome', 'coral', 'bungee', false, 'retro'),
+  T('welcome', 'indigo', 'playfair', false),
+  T('promo', 'inkpaper', 'oswald', false),
+  T('birthday', 'burgundy', 'baloo', false),
+  T('hiring', 'retro70', 'baloo', false, 'cute'),
+  T('yep', 'ivory', 'brush', false, 'enso'),
+  T('promo', 'burgundy', 'playfair', false, 'tile'),
+  T('welcome', 'black', 'brush', false, 'enso'),
+  T('promo', 'mint', 'brush', false, 'enso'),
+  T('hiring', 'mint', 'bungee', false, 'retro'),
+  T('promo', 'inkpaper', 'playfair', false, 'tile'),
+  T('grand', 'retro70', 'montserrat', false),
+  T('yep', 'black', 'baloo', false, 'cute'),
+  T('welcome', 'tileblue', 'bungee', false, 'retro'),
+  T('grand', 'retro70', 'playfair', false),
+  T('hiring', 'navy', 'bungee', false, 'retro'),
+  T('promo', 'burgundy', 'brush', false, 'enso'),
+  T('promo', 'tileblue', 'bungee', false, 'retro'),
+  T('grand', 'retro70', 'cormorant', true),
+  T('welcome', 'candy', 'bungee', false, 'retro'),
+  T('promo', 'red', 'montserrat', false),
+  T('promo', 'black', 'brush', false, 'enso'),
+  T('grand', 'inkpaper', 'playfair', false),
+  T('promo', 'orange', 'brush', false, 'enso'),
+  T('hiring', 'mustard', 'oswald', false),
+  T('promo', 'navy', 'montserrat', false),
+  T('grand', 'purple', 'baloo', false, 'cute'),
+  T('welcome', 'ivory', 'brush', false, 'enso'),
+  T('yep', 'teal', 'montserrat', true),
+  T('yep', 'inkpaper', 'playfair', false),
+  T('grand', 'mustard', 'bungee', false, 'retro'),
+  T('welcome', 'orange', 'bungee', false, 'retro'),
+  T('yep', 'retro70', 'brush', false, 'enso'),
+  T('grand', 'black', 'bungee', false, 'retro'),
+  T('promo', 'black', 'bungee', false, 'retro'),
+  T('promo', 'coral', 'brush', false, 'enso'),
+  T('birthday', 'red', 'brush', false, 'enso'),
+  T('yep', 'red', 'baloo', false, 'cute'),
+  T('grand', 'blush', 'playfair', false, 'tile'),
+  T('promo', 'teal', 'oswald', false),
+  T('welcome', 'ocean', 'bungee', false, 'retro'),
+  T('grand', 'indigo', 'playfair', false, 'tile'),
+  T('wedding', 'coral', 'cormorant', false),
+  T('hiring', 'indigo', 'bungee', false, 'retro'),
+  T('welcome', 'red', 'brush', false, 'enso'),
+  T('grand', 'burgundy', 'montserrat', false),
+  T('wedding', 'ocean', 'brush', false, 'enso'),
+  T('welcome', 'indigo', 'playfair', false, 'tile'),
+  T('grand', 'inkpaper', 'playfair', false, 'tile'),
+  T('birthday', 'red', 'baloo', false),
+  T('hiring', 'navy', 'baloo', false, 'cute'),
 ];
 
 export type BNData = Record<string, string>;
@@ -804,8 +938,62 @@ function hiring(c: Ctx): ReactNode {
 }
 
 // ---------- component ----------
+
+// hoạ tiết phong cách ở viền/góc (nằm trong lề, không đè chữ)
+function motifEl(c: Ctx, motif: BNMotif): ReactNode {
+  const { W, H, m, S, p } = c;
+  if (motif === 'enso') {
+    const R = S * 0.42, a0 = -0.35, a1 = a0 + Math.PI * 1.7, P = (a: number, cx: number, cy: number) => `${cx + R * Math.cos(a)} ${cy + R * Math.sin(a)}`;
+    const s = S * 0.085;
+    return (
+      <g data-deco="1">
+        <path d={`M${P(a0, W + S * 0.06, -S * 0.06)}A${R} ${R} 0 1 1 ${P(a1, W + S * 0.06, -S * 0.06)}`} fill="none" stroke={p.accent2} strokeWidth={R * 0.14} strokeLinecap="round" opacity={0.9} />
+        <rect x={m * 0.3} y={H - m * 0.3 - s} width={s} height={s} rx={s * 0.1} fill={p.accent2} />
+        <path d={`M${m * 0.3 + s * 0.22} ${H - m * 0.3 - s * 0.68}h${s * 0.56}M${m * 0.3 + s * 0.5} ${H - m * 0.3 - s * 0.86}v${s * 0.72}M${m * 0.3 + s * 0.22} ${H - m * 0.3 - s * 0.32}h${s * 0.56}`} stroke={p.onAccent} strokeWidth={s * 0.08} strokeLinecap="round" />
+      </g>
+    );
+  }
+  if (motif === 'tile') {
+    const t = Math.min(m * 0.9, S * 0.065), out: ReactNode[] = [];
+    const tile = (x: number, y: number, k: string) => {
+      const cx = x + t / 2, cy = y + t / 2, h = t / 2;
+      out.push(<g key={k}><rect x={x} y={y} width={t + 0.3} height={t + 0.3} fill={p.accent2} />
+        <path d={`M${cx} ${cy - h * 0.86}L${cx + h * 0.86} ${cy}L${cx} ${cy + h * 0.86}L${cx - h * 0.86} ${cy}Z`} fill={p.onAccent} />
+        <path d={`M${cx} ${cy - h * 0.46}L${cx + h * 0.46} ${cy}L${cx} ${cy + h * 0.46}L${cx - h * 0.46} ${cy}Z`} fill={p.accent} />
+      </g>);
+    };
+    const nx = Math.ceil(W / t), ny = Math.ceil(H / t);
+    for (let i = 0; i < nx; i++) { tile(i * t, 0, `t${i}`); tile(i * t, H - t, `b${i}`); }
+    for (let j = 1; j < ny - 1; j++) { tile(0, j * t, `l${j}`); tile(W - t, j * t, `r${j}`); }
+    return <g data-deco="1">{out}</g>;
+  }
+  if (motif === 'retro') {
+    const cols = ['#E8603C', p.accent2, '#F3E6CF'], sw = S * 0.035, R0 = S * 0.17;
+    const arcs = (cx: number, cy: number, k: string) => cols.map((cl, i) => <circle key={`${k}${i}`} cx={cx} cy={cy} r={R0 - i * sw} fill="none" stroke={cl} strokeWidth={sw} />);
+    return (
+      <g data-deco="1">
+        {arcs(W, 0, 'b')}
+        {cols.map((cl, i) => <rect key={`s${i}`} x={0} y={S * (0.008 + i * 0.016)} width={W - R0 * 1.05} height={S * 0.01} fill={cl} />)}
+      </g>
+    );
+  }
+  if (motif === 'cute') {
+    const r = S * 0.03, n = Math.ceil(W / (2 * r));
+    let top = `M0 0`, bot = `M0 ${H}`;
+    for (let i = 0; i < n; i++) { top += `L${i * 2 * r} 0A${r} ${r} 0 0 0 ${(i + 1) * 2 * r} 0`; bot += `L${i * 2 * r} ${H}A${r} ${r} 0 0 1 ${(i + 1) * 2 * r} ${H}`; }
+    const heart = (x: number, y: number, s2: number, col: string) => <path d={`M${x} ${y + s2 * 0.9}C${x - s2 * 1.1} ${y + s2 * 0.2} ${x - s2 * 0.6} ${y - s2 * 0.6} ${x} ${y - s2 * 0.1}C${x + s2 * 0.6} ${y - s2 * 0.6} ${x + s2 * 1.1} ${y + s2 * 0.2} ${x} ${y + s2 * 0.9}Z`} fill={col} />;
+    return (
+      <g data-deco="1">
+        <path d={`${top}L${W} 0Z`} fill={p.accent2} /><path d={`${bot}L${W} ${H}Z`} fill={p.accent2} />
+        {heart(S * 0.09, S * 0.13, S * 0.04, p.accent)}{heart(W - S * 0.09, H - S * 0.14, S * 0.04, p.accent)}
+        {[[W - S * 0.09, S * 0.12], [S * 0.09, H - S * 0.13]].map(([x, y], i) => <path key={i} d={`M${x} ${y - S * 0.035}L${x + S * 0.01} ${y - S * 0.01}L${x + S * 0.035} ${y}L${x + S * 0.01} ${y + S * 0.01}L${x} ${y + S * 0.035}L${x - S * 0.01} ${y + S * 0.01}L${x - S * 0.035} ${y}L${x - S * 0.01} ${y - S * 0.01}Z`} fill={p.accent2} />)}
+      </g>
+    );
+  }
+  return null;
+}
 export function BannerSvg({ spec, data, photo, bleed = false, marks = false, style }: {
-  spec: Pick<BNSpec, 'layout' | 'palette' | 'font' | 'size' | 'pattern'>; data: BNData; photo?: string; bleed?: boolean; marks?: boolean; style?: CSSProperties;
+  spec: Pick<BNSpec, 'layout' | 'palette' | 'font' | 'size' | 'pattern' | 'motif'>; data: BNData; photo?: string; bleed?: boolean; marks?: boolean; style?: CSSProperties;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const sz = bnSize(spec.size);
@@ -822,6 +1010,7 @@ export function BannerSvg({ spec, data, photo, bleed = false, marks = false, sty
   return (
     <svg viewBox={`${-b} ${-b} ${W + 2 * b} ${H + 2 * b}`} xmlns="http://www.w3.org/2000/svg" style={style} preserveAspectRatio="xMidYMid meet" data-layout={L}>
       {body}
+      {spec.motif && spec.motif !== 'none' && motifEl(c, spec.motif)}
       {marks && (
         // dấu vị trí đóng khoen (nằm trong vùng gấp mép, khoen đóng đè lên)
         <g data-deco="1" fill="none" stroke="#7A7A7A" strokeWidth={0.8} opacity={0.9}>

@@ -6,7 +6,7 @@ import { useRef, useState, type RefObject } from 'react';
 import { Box, Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
   BuntingRow, BuntingSheet, FG_BLEED, FG_DEFAULT_SPEC, FG_FIELDS, FG_FONTS, FG_FONT_CSS, FG_KINDS, FG_LAYOUTS, FG_MOTIFS, FG_PALETTES,
-  FG_TEMPLATES, FlagPiece, HAND_SIZES, PENNANT_SIZES, PHUON_SIZES, PennantSvg, buntingSheetSize, fgDpi, fgMaterial, fgTitle, pennantList,
+  FG_TEMPLATES, FG_STYLES, FlagPiece, HAND_SIZES, PENNANT_SIZES, PHUON_SIZES, PennantSvg, buntingSheetSize, fgDpi, fgMaterial, fgTitle, pennantList,
   pieceSize, useFGFonts, type FGData, type FGKind, type FGSpec, type FGTemplate,
 } from '@/lib/flag-engine';
 import { svgFileBlob, svgToPng, svgToPrintPdf, svgsToPrintPdf } from '@/lib/svg-export';
@@ -46,7 +46,8 @@ export default function FlagPage() {
   const [dirty, setDirty] = useState(false);
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const frontRef = useRef<HTMLDivElement | null>(null);   // nguồn texture 3D + PNG
   const backRef = useRef<HTMLDivElement | null>(null);
@@ -125,7 +126,7 @@ export default function FlagPage() {
     return { file, fileName: `${slug}-file-in.pdf`, preview };
   };
 
-  const tpls = FG_TEMPLATES.filter((t) => t.spec.kind === spec.kind);
+  const tpls = FG_TEMPLATES.filter((t) => t.spec.kind === spec.kind && (styleFilter === 'all' || !!FG_STYLES.find((st) => st.id === styleFilter)?.motifs.includes(t.spec.motif || 'none')));
   const chip = (on: boolean) => `rounded-lg border px-2.5 py-1.5 text-xs font-medium transition-colors ${on ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`;
   const pennants = isBunting ? pennantList(spec, data, logo || undefined) : [];
   const tall = spec.kind === 'phuon';
@@ -151,12 +152,17 @@ export default function FlagPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${tpls.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-2.5" data-testid="fg-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...FG_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)} className={chip(styleFilter === st.id)}>{st.name}</button>
+                ))}
+              </div>
               <div className={`grid gap-2.5 ${isBunting ? 'grid-cols-1 sm:grid-cols-2' : spec.kind === 'hand' ? 'grid-cols-2 sm:grid-cols-3' : 'grid-cols-3 sm:grid-cols-6'}`}>
                 {tpls.map((t) => {
                   const ts = thumbSpec(t);
                   const on = spec.layout === ts.layout && spec.palette === ts.palette && spec.font === ts.font && (t.spec.shape ? spec.shape === t.spec.shape : true) && (t.spec.pennant ? spec.pennant === t.spec.pennant : true);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="fg-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="fg-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden bg-[#EFEDE8] flex items-center justify-center" style={{ aspectRatio: isBunting ? '3 / 1' : tall ? '1 / 2' : '3 / 2' }}>
                         {isBunting
@@ -297,9 +303,7 @@ export default function FlagPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={refitKey} debounce={450} className={`rounded-lg w-full ${box3d}`} />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={rebuildKey} refitKey={refitKey} debounce={450} className={`rounded-lg w-full ${box3d}`} />
             <div className={tab === '3d' ? 'hidden' : ''} data-testid="fg-flat">
               {isBunting ? (
                 <BuntingRow spec={spec} data={data} logo={logo || undefined} testid="fg-row" style={{ width: '100%', display: 'block' }} />

@@ -6,7 +6,7 @@
 import { useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  FAN_BLEED_MM, FAN_FIELDS, FAN_FONTS, FAN_FONT_CSS, FAN_HANDLES, FAN_PALETTES, FAN_PURPOSES, FAN_SAMPLES, FAN_SHAPES, FAN_TEMPLATES,
+  FAN_BLEED_MM, FAN_FIELDS, FAN_FONTS, FAN_FONT_CSS, FAN_HANDLES, FAN_PALETTES, FAN_PURPOSES, FAN_SAMPLES, FAN_SHAPES, FAN_STYLES, FAN_TEMPLATES,
   FanSheetSvg, FanSvg, defaultFanSpec, fanGeom, fanPalette, fanSheetFit, useFanFonts,
   type FanData, type FanPurpose, type FanSpec,
 } from '@/lib/fan-engine';
@@ -44,7 +44,8 @@ export default function FanPage() {
   const [logo, setLogo] = useState('');
   const [photo, setPhoto] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const frontRef = useRef<HTMLDivElement | null>(null);
   const backRef = useRef<HTMLDivElement | null>(null);
   const frontBleedRef = useRef<HTMLDivElement | null>(null);
@@ -158,13 +159,19 @@ export default function FanPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${FAN_TEMPLATES.length})`}>
+              <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="fan-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...FAN_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {FAN_TEMPLATES.map((t) => {
-                  const on = spec.shape === t.spec.shape && spec.palette === t.spec.palette && spec.purpose === t.spec.purpose && spec.handle === t.spec.handle;
+                {FAN_TEMPLATES.filter((t) => styleFilter === 'all' || FAN_STYLES.find((st) => st.id === styleFilter)?.style === t.spec.style).map((t) => {
+                  const on = spec.shape === t.spec.shape && spec.palette === t.spec.palette && spec.purpose === t.spec.purpose && spec.handle === t.spec.handle && spec.style === t.spec.style;
                   const tg = fanGeom(t.spec.shape, t.spec.handle);
                   const td = t.spec.purpose === spec.purpose ? data : switchData(data, spec.purpose, t.spec.purpose);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="fan-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTpl(t)} data-testid="fan-tpl" data-mau={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#E9ECF1] grid place-items-center p-3 aspect-square">
                         <div style={tg.W >= tg.H ? { width: '100%', aspectRatio: `${tg.W} / ${tg.H}` } : { height: '100%', aspectRatio: `${tg.W} / ${tg.H}` }}>
@@ -259,9 +266,7 @@ export default function FanPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, photo.length])} refitKey={`${spec.shape}|${spec.handle}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, photo.length])} refitKey={`${spec.shape}|${spec.handle}`} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`}>
               <div className="rounded-lg bg-[#E9ECF1] grid grid-cols-2 gap-3 p-4 items-center">
                 {(['front', 'back'] as const).map((side) => (

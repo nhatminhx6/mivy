@@ -42,7 +42,7 @@ export default function PostcardPage() {
   const [logo, setLogo] = useState('');
   const [styleFilter, setStyleFilter] = useState('all');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const frontRef = useRef<HTMLDivElement | null>(null);
   const backRef = useRef<HTMLDivElement | null>(null);
   const demoRef = useRef<HTMLDivElement | null>(null);
@@ -313,9 +313,7 @@ export default function PostcardPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, photo.length, logo.length])} refitKey={`${spec.size}|${spec.orient}|${spec.set}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, photo.length, logo.length])} refitKey={`${spec.size}|${spec.orient}|${spec.set}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-2 ${tab === '3d' ? 'hidden' : ''}`}>
               <div>
                 <div className="text-[11px] text-slate-400 mb-1">Mặt trước{spec.set ? ` · tấm 1/${scenes.length}` : ''}</div>

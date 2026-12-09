@@ -81,6 +81,15 @@ const PICKS: [string, string, string][] = [
   ['retro', 'orange', 'oswald'], ['retro', 'red', 'oswald'], ['retro', 'teal', 'montserrat'],
   ['brush', 'red', 'brush'], ['brush', 'dark', 'brush'], ['brush', 'forest', 'brush'],
   ['cute', 'purple', 'baloo'], ['cute', 'teal', 'baloo'], ['cute', 'red', 'baloo'],
+  ['cute', 'orange', 'baloo'],
+  ['tile', 'orange', 'playfair'], ['retro', 'navy', 'oswald'], ['brush', 'navy', 'brush'], ['cute', 'forest', 'baloo'],
+  ['bold', 'orange', 'bvp'], ['brush', 'indigo', 'brush'], ['cute', 'indigo', 'baloo'], ['geo', 'purple', 'oswald'],
+  ['header', 'purple', 'bvp'], ['hero', 'orange', 'montserrat'], ['minimal', 'red', 'bvp'], ['retro', 'purple', 'oswald'],
+  ['side', 'teal', 'oswald'], ['tile', 'indigo', 'playfair'], ['wave', 'forest', 'montserrat'], ['bold', 'indigo', 'bvp'],
+  ['brush', 'purple', 'brush'], ['cute', 'navy', 'baloo'], ['geo', 'red', 'oswald'], ['header', 'indigo', 'bvp'],
+  ['brush', 'orange', 'brush'], ['cute', 'dark', 'baloo'], ['bold', 'teal', 'bvp'], ['retro', 'forest', 'oswald'], ['wave', 'orange', 'montserrat'], ['hero', 'indigo', 'oswald'], ['minimal', 'purple', 'playfair'], ['wave', 'dark', 'bvp'], ['hero', 'dark', 'montserrat'], ['geo', 'navy', 'montserrat'], ['minimal', 'forest', 'playfair'], ['retro', 'indigo', 'montserrat'], ['side', 'dark', 'oswald'], ['geo', 'forest', 'bvp'], ['side', 'purple', 'montserrat'], ['tile', 'forest', 'bvp'],
+  // m188
+  ['header', 'forest', 'bvp'], ['header', 'orange', 'bvp'], ['wave', 'navy', 'montserrat'], ['side', 'indigo', 'oswald'], ['side', 'red', 'oswald'], ['minimal', 'indigo', 'bvp'], ['hero', 'forest', 'montserrat'], ['dark', 'teal', 'playfair'], ['dark', 'indigo', 'playfair'], ['dark', 'red', 'playfair'], ['dark', 'forest', 'playfair'], ['dark', 'orange', 'playfair'], ['dark', 'purple', 'playfair'], ['tile', 'purple', 'playfair'], ['brush', 'teal', 'brush'],
 ];
 export const BD_STYLES = [
   { id: 'modern', name: 'Hiện đại', layouts: ['header', 'wave', 'side', 'minimal', 'bold', 'hero', 'dark', 'geo'] },

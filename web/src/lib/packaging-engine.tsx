@@ -38,10 +38,13 @@ export const PKG_FONTS: PkgFont[] = [
   { id: 'montserrat', name: 'Montserrat', family: 'Montserrat', weight: 800 },
   { id: 'playfair', name: 'Playfair', family: 'Playfair Display', weight: 700 },
   { id: 'cormorant', name: 'Cormorant', family: 'Cormorant Garamond', weight: 700 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
 ];
 export const pkgFont = (id: string) => PKG_FONTS.find((f) => f.id === id) || PKG_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const PKG_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;800&family=Montserrat:wght@600;800&family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@600;700&display=swap');`;
+export const PKG_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;800&family=Montserrat:wght@600;800&family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@600;700&family=Mansalva&family=Bungee&family=Baloo+2:wght@800&display=swap');`;
 
 export function usePkgFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -73,10 +76,100 @@ export const PKG_PALETTES: PkgPalette[] = [
   { id: 'clay', name: 'Đất nung', face: '#B4553A', faceInk: '#FFF4EF', side: '#C2684E', accent: '#F2C94C' },
   { id: 'tetred', name: 'Đỏ Tết', face: '#B5121B', faceInk: '#FFF1D6', side: '#C21F27', accent: '#E9B949' },
   { id: 'cream', name: 'Kem cam', face: '#FFF6E8', faceInk: '#5B2A10', side: '#FBEBD3', accent: '#EF7A1A' },
+  { id: 'inkpaper', name: 'Giấy dó mực', face: '#F3EBDA', faceInk: '#1E1A17', side: '#E8DDC6', accent: '#A8262B' },
+  { id: 'tileblue', name: 'Gạch bông xanh', face: '#F4EEE0', faceInk: '#1F4E79', side: '#E9E1CE', accent: '#D9A441' },
+  { id: 'retro70', name: 'Retro 70s', face: '#F3E6CF', faceInk: '#3A2418', side: '#E9D7B8', accent: '#E8603C' },
+  { id: 'candy', name: 'Kẹo ngọt', face: '#FDE7EE', faceInk: '#5B2340', side: '#F8D5E0', accent: '#E2557A' },
+  { id: 'mustard', name: 'Vàng mù tạt', face: '#E9B949', faceInk: '#2B2116', side: '#EFC665', accent: '#B5121B' },
+  { id: 'lavender', name: 'Tím oải hương', face: '#DCD3EE', faceInk: '#3A2D5C', side: '#E6DFF4', accent: '#E2557A' },
+  { id: 'coral', name: 'San hô', face: '#F27A5E', faceInk: '#FFF6EF', side: '#F48C73', accent: '#2B2A4A' },
+  { id: 'choco', name: 'Socola', face: '#4A2C21', faceInk: '#F6E7D2', side: '#5A372A', accent: '#E3A857' },
+  { id: 'ocean', name: 'Xanh biển', face: '#1D5D8C', faceInk: '#FFFFFF', side: '#246CA0', accent: '#F6C445' },
+  { id: 'sky', name: 'Xanh trời nhạt', face: '#D8ECF7', faceInk: '#163A5C', side: '#E4F2FA', accent: '#F07B3F' },
 ];
 export const pkgPalette = (id: string) => PKG_PALETTES.find((p) => p.id === id) || PKG_PALETTES[0];
 
-export interface PkgSpec { kind: PkgKind; palette: string; font: string; size: string; look?: CarryLook }
+export type PkgStyle = 'enso' | 'tile' | 'retro' | 'cute' | 'stamp' | 'botanic' | 'stripe' | 'line' | 'seal' | 'wave' | 'gingham' | 'confetti' | 'diagonal' | 'arch';
+/** phong cách = bố cục mặt chính riêng (hình + font + màu) */
+export const PKG_STYLES: { id: PkgStyle; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
+  { id: 'stamp', name: 'Con dấu cổ điển' }, { id: 'botanic', name: 'Lá cây' }, { id: 'stripe', name: 'Sọc dọc' }, { id: 'line', name: 'Tối giản' },
+  { id: 'seal', name: 'Tem tròn' }, { id: 'wave', name: 'Sóng nước' }, { id: 'gingham', name: 'Caro picnic' }, { id: 'confetti', name: 'Confetti' },
+  { id: 'diagonal', name: 'Góc chéo' }, { id: 'arch', name: 'Cổng vòm' },
+];
+const STYLE_PICKS: { style: PkgStyle; palette: string; font: string; name: string }[] = [
+  { style: 'enso', palette: 'inkpaper', font: 'brush', name: 'Thư pháp · giấy dó' },
+  { style: 'tile', palette: 'tileblue', font: 'playfair', name: 'Gạch bông · xanh' },
+  { style: 'retro', palette: 'retro70', font: 'bungee', name: 'Retro 70s' },
+  { style: 'cute', palette: 'candy', font: 'baloo', name: 'Dễ thương · hồng' },
+  { style: 'enso', palette: 'black', font: 'brush', name: 'Thư pháp · đen' },
+  { style: 'tile', palette: 'tetred', font: 'playfair', name: 'Gạch bông · đỏ' },
+  { style: 'retro', palette: 'cream', font: 'bungee', name: 'Retro · kem' },
+  { style: 'cute', palette: 'cream', font: 'baloo', name: 'Dễ thương · kem' },
+  { style: 'stamp', palette: 'kraft', font: 'playfair', name: 'Con dấu · kraft' },
+  { style: 'stamp', palette: 'navy', font: 'cormorant', name: 'Con dấu · navy' },
+  { style: 'botanic', palette: 'forest', font: 'cormorant', name: 'Lá cây · rừng' },
+  { style: 'botanic', palette: 'white', font: 'playfair', name: 'Lá cây · trắng' },
+  { style: 'stripe', palette: 'cream', font: 'bungee', name: 'Sọc dọc · kem' },
+  { style: 'stripe', palette: 'teal', font: 'montserrat', name: 'Sọc dọc · ngọc' },
+  { style: 'line', palette: 'white', font: 'cormorant', name: 'Tối giản · trắng' },
+  { style: 'line', palette: 'black', font: 'montserrat', name: 'Tối giản · đen' },
+  { style: 'seal', palette: 'kraft', font: 'playfair', name: 'Tem tròn · kraft' },
+  { style: 'seal', palette: 'coral', font: 'bvp', name: 'Tem tròn · san hô' },
+  { style: 'seal', palette: 'choco', font: 'cormorant', name: 'Tem tròn · socola' },
+  { style: 'wave', palette: 'ocean', font: 'montserrat', name: 'Sóng nước · biển' },
+  { style: 'wave', palette: 'sky', font: 'baloo', name: 'Sóng nước · trời' },
+  { style: 'wave', palette: 'white', font: 'playfair', name: 'Sóng nước · trắng' },
+  { style: 'gingham', palette: 'cream', font: 'baloo', name: 'Caro picnic · kem' },
+  { style: 'gingham', palette: 'candy', font: 'baloo', name: 'Caro picnic · hồng' },
+  { style: 'gingham', palette: 'sky', font: 'bvp', name: 'Caro picnic · xanh' },
+  { style: 'confetti', palette: 'lavender', font: 'baloo', name: 'Confetti · tím' },
+  { style: 'confetti', palette: 'mustard', font: 'bungee', name: 'Confetti · vàng' },
+  { style: 'confetti', palette: 'black', font: 'montserrat', name: 'Confetti · đen' },
+  { style: 'diagonal', palette: 'navy', font: 'montserrat', name: 'Góc chéo · navy' },
+  { style: 'diagonal', palette: 'coral', font: 'bvp', name: 'Góc chéo · san hô' },
+  { style: 'diagonal', palette: 'mustard', font: 'bungee', name: 'Góc chéo · vàng' },
+  { style: 'arch', palette: 'blush', font: 'cormorant', name: 'Cổng vòm · hồng nude' },
+  { style: 'arch', palette: 'choco', font: 'playfair', name: 'Cổng vòm · socola' },
+  { style: 'arch', palette: 'cream', font: 'cormorant', name: 'Cổng vòm · kem' },
+  { style: 'enso', palette: 'white', font: 'brush', name: 'Thư pháp · trắng' },
+  { style: 'retro', palette: 'mustard', font: 'bungee', name: 'Retro · vàng' },
+  { style: 'stamp', palette: 'choco', font: 'playfair', name: 'Con dấu · socola' },
+  { style: 'botanic', palette: 'clay', font: 'cormorant', name: 'Lá cây · đất nung' },
+  { style: 'tile', palette: 'mustard', font: 'playfair', name: 'Gạch bông · vàng' },
+  { style: 'tile', palette: 'forest', font: 'cormorant', name: 'Gạch bông · rừng' },
+  { style: 'retro', palette: 'coral', font: 'bungee', name: 'Retro · san hô' },
+  { style: 'retro', palette: 'teal', font: 'baloo', name: 'Retro · ngọc' },
+  { style: 'cute', palette: 'sky', font: 'baloo', name: 'Dễ thương · trời' },
+  { style: 'cute', palette: 'lavender', font: 'baloo', name: 'Dễ thương · tím' },
+  { style: 'stamp', palette: 'tetred', font: 'bvp', name: 'Con dấu · đỏ Tết' },
+  { style: 'botanic', palette: 'blush', font: 'playfair', name: 'Lá cây · hồng nude' },
+  { style: 'stripe', palette: 'navy', font: 'montserrat', name: 'Sọc dọc · navy' },
+  { style: 'stripe', palette: 'candy', font: 'baloo', name: 'Sọc dọc · hồng' },
+  { style: 'line', palette: 'kraft', font: 'playfair', name: 'Tối giản · kraft' },
+  { style: 'seal', palette: 'forest', font: 'cormorant', name: 'Tem tròn · rừng' },
+  { style: 'wave', palette: 'teal', font: 'montserrat', name: 'Sóng nước · ngọc' },
+  { style: 'gingham', palette: 'tetred', font: 'bvp', name: 'Caro picnic · đỏ' },
+  { style: 'diagonal', palette: 'black', font: 'bungee', name: 'Góc chéo · đen' },
+  { style: 'arch', palette: 'forest', font: 'cormorant', name: 'Cổng vòm · rừng' },
+  { style: 'enso', palette: 'tetred', font: 'brush', name: 'Thư pháp · đỏ Tết' },
+  { style: 'enso', palette: 'choco', font: 'brush', name: 'Thư pháp · socola' },
+  { style: 'tile', palette: 'navy', font: 'playfair', name: 'Gạch bông · navy' },
+  { style: 'tile', palette: 'teal', font: 'playfair', name: 'Gạch bông · ngọc' },
+  { style: 'retro', palette: 'choco', font: 'bungee', name: 'Retro · socola' },
+  { style: 'cute', palette: 'mustard', font: 'baloo', name: 'Dễ thương · vàng' },
+  { style: 'stamp', palette: 'forest', font: 'playfair', name: 'Con dấu · rừng' },
+  { style: 'botanic', palette: 'cream', font: 'cormorant', name: 'Lá cây · kem' },
+  { style: 'stripe', palette: 'tetred', font: 'montserrat', name: 'Sọc dọc · đỏ Tết' },
+  { style: 'line', palette: 'navy', font: 'cormorant', name: 'Tối giản · navy' },
+  { style: 'seal', palette: 'ocean', font: 'playfair', name: 'Tem tròn · biển' },
+  { style: 'wave', palette: 'navy', font: 'montserrat', name: 'Sóng nước · navy' },
+  { style: 'gingham', palette: 'forest', font: 'baloo', name: 'Caro picnic · rừng' },
+  { style: 'confetti', palette: 'teal', font: 'bungee', name: 'Confetti · ngọc' },
+  { style: 'diagonal', palette: 'forest', font: 'montserrat', name: 'Góc chéo · rừng' },
+  { style: 'arch', palette: 'teal', font: 'cormorant', name: 'Cổng vòm · ngọc' },
+];
+export interface PkgSpec { kind: PkgKind; palette: string; font: string; size: string; look?: CarryLook; style?: PkgStyle }
 export interface PkgTemplate { id: string; name: string; spec: Omit<PkgSpec, 'size'> }
 const BOX_PICKS = ['kraft', 'navy', 'black', 'white', 'teal', 'blush'];
 const BAG_PICKS = ['kraft', 'black', 'white', 'forest', 'clay', 'navy'];
@@ -84,7 +177,7 @@ export const pkgTemplates = (kind: PkgKind): PkgTemplate[] => kind === 'carry' ?
   (kind === 'box' ? BOX_PICKS : BAG_PICKS).map((palette) => ({
     id: `${kind}-${palette}`, name: pkgPalette(palette).name,
     spec: { kind, palette, font: kind === 'box' ? 'bvp' : 'montserrat' },
-  }));
+  } as PkgTemplate)).concat(STYLE_PICKS.map((t, i) => ({ id: i < 4 ? `st-${kind}-${t.style}` : `st-${kind}-${t.style}-${t.palette}`, name: t.name, spec: { kind, palette: t.palette, font: t.font, style: t.style } })));
 
 export type PkgData = Record<string, string>;
 export interface PkgField { key: string; label: string; ph?: string; half?: boolean }
@@ -123,7 +216,136 @@ const fit = (text: string, maxPx: number, size: number, factor = 0.6) => {
 const Fold = ({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) =>
   <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={FOLD} strokeWidth={1.4} strokeDasharray="7 6" />;
 
-function BrandFace({ x, y, w, h, p, f, data, small }: { x: number; y: number; w: number; h: number; p: PkgPalette; f: PkgFont; data: PkgData; small?: boolean }) {
+/** hoạ tiết mặt chính theo phong cách (đơn vị = đơn vị bản vẽ, mm) + toạ độ dòng tên. Dùng chung cho bản phẳng (SVG) và 3D (vẽ lại lên canvas). */
+export function styleDeco({ x, y, w, h, p, f, data, style }: { x: number; y: number; w: number; h: number; p: PkgPalette; f: PkgFont; data: PkgData; style: PkgStyle }): { deco: ReactNode[]; yb: number } {
+  const cx = x + w / 2, m = Math.min(w, h), disp = `"${f.family}"`;
+  const deco: ReactNode[] = [];
+  if (style === 'enso') {
+    const R = m * 0.17, my = y + h * 0.3, a0 = -1.2, a1 = a0 + Math.PI * 1.74;
+    const P = (a: number) => `${(cx + R * Math.cos(a)).toFixed(1)} ${(my + R * Math.sin(a)).toFixed(1)}`;
+    deco.push(<path key="e" d={`M${P(a0)}A${R} ${R} 0 1 1 ${P(a1)}`} fill="none" stroke={p.faceInk} strokeWidth={R * 0.14} strokeLinecap="round" />);
+    deco.push(<text key="i" x={cx} y={my + R * 0.32} fontFamily={disp} fontWeight={f.weight} fontSize={R * 0.85} fill={p.faceInk}>{brandInitial(data.brand)}</text>);
+    deco.push(<rect key="s" x={cx + R * 0.6} y={my + R * 0.55} width={R * 0.32} height={R * 0.32} fill={p.accent} />);
+  } else if (style === 'tile') {
+    const t = Math.min(h * 0.1, w / 7), n = Math.floor((w * 0.94) / (t * 1.1)), x0 = cx - (n * t * 1.1 - t * 0.1) / 2;
+    for (const yy of [y + h * 0.05, y + h * 0.95 - t]) for (let i = 0; i < n; i++) {
+      const tx = x0 + i * t * 1.1, mm = t / 2;
+      deco.push(<path key={`t${yy}-${i}`} fillRule="evenodd" d={`M${tx} ${yy}h${t}v${t}h${-t}Z M${tx + mm} ${yy + t * 0.13}L${tx + t * 0.87} ${yy + mm}L${tx + mm} ${yy + t * 0.87}L${tx + t * 0.13} ${yy + mm}Z`} fill={p.faceInk} />, <circle key={`d${yy}-${i}`} cx={tx + mm} cy={yy + mm} r={t * 0.13} fill={p.accent} />);
+    }
+    deco.push(<circle key="c" cx={cx} cy={y + h * 0.36} r={m * 0.1} fill="none" stroke={p.faceInk} strokeWidth={2.2} />, <text key="i" x={cx} y={y + h * 0.36 + m * 0.045} fontFamily={disp} fontWeight={f.weight} fontSize={m * 0.11} fill={p.faceInk}>{brandInitial(data.brand)}</text>);
+  } else if (style === 'retro') {
+    const R = m * 0.2, by = y + h * 0.44, cols = [p.accent, '#F2B33D', '#2E8C83'];
+    cols.forEach((c, i) => { const r = R - i * R * 0.27; deco.push(<path key={`a${i}`} d={`M${cx - r} ${by}A${r} ${r} 0 0 1 ${cx + r} ${by}`} fill="none" stroke={c} strokeWidth={R * 0.14} />); });
+    cols.forEach((c, i) => deco.push(<rect key={`s${i}`} x={x} y={y + h * 0.04 + i * h * 0.03} width={w} height={h * 0.018} fill={c} />));
+  } else if (style === 'stamp') {
+    // con dấu tròn cổ điển: 2 vòng + chấm quanh + chữ cái giữa
+    const R = m * 0.2, sy = y + h * 0.32;
+    deco.push(<circle key="o" cx={cx} cy={sy} r={R} fill="none" stroke={p.faceInk} strokeWidth={R * 0.07} />, <circle key="i" cx={cx} cy={sy} r={R * 0.78} fill="none" stroke={p.faceInk} strokeWidth={R * 0.03} />);
+    for (let i = 0; i < 24; i++) { const a = (Math.PI * 2 * i) / 24; deco.push(<circle key={`d${i}`} cx={cx + Math.cos(a) * R * 0.89} cy={sy + Math.sin(a) * R * 0.89} r={R * 0.025} fill={p.accent} />); }
+    deco.push(<text key="t" x={cx} y={sy + R * 0.2} fontFamily={disp} fontWeight={f.weight} fontSize={R * 0.62} fill={p.faceInk}>{brandInitial(data.brand)}</text>);
+  } else if (style === 'botanic') {
+    // vòng nguyệt quế: 2 cung lá ôm chữ cái đầu
+    const R = m * 0.15, wy = y + h * 0.28;
+    for (const sgn of [-1, 1]) {
+      const a0 = Math.PI * 0.62, a1 = Math.PI * 1.38; // cung từ trên qua mép ngoài xuống dưới (lật theo sgn)
+      const arc = (t: number) => { const a = a0 + (a1 - a0) * t; return [cx - sgn * Math.cos(a) * R, wy - Math.sin(a) * R] as [number, number]; };
+      const [sx, sy] = arc(0), [ex, ey] = arc(1);
+      deco.push(<path key={`b${sgn}`} d={`M${sx.toFixed(1)} ${sy.toFixed(1)}A${R} ${R} 0 0 ${sgn > 0 ? 1 : 0} ${ex.toFixed(1)} ${ey.toFixed(1)}`} fill="none" stroke={p.faceInk} strokeWidth={R * 0.045} />);
+      for (let k2 = 0; k2 <= 6; k2++) {
+        const [px, py] = arc(k2 / 6 * 0.92 + 0.04), [qx, qy] = arc(Math.min(1, k2 / 6 * 0.92 + 0.08));
+        const ang = (Math.atan2(qy - py, qx - px) * 180) / Math.PI;
+        for (const side of [-1, 1]) deco.push(<ellipse key={`l${sgn}${k2}${side}`} cx={px} cy={py} rx={R * 0.2} ry={R * 0.075} fill={k2 % 2 ? p.accent : p.faceInk} transform={`rotate(${ang + side * 38} ${px} ${py}) translate(${R * 0.14} 0)`} />);
+      }
+    }
+    deco.push(<text key="t" x={cx} y={wy + R * 0.2} fontFamily={disp} fontWeight={f.weight} fontSize={R * 0.6} fill={p.faceInk}>{brandInitial(data.brand)}</text>);
+  } else if (style === 'stripe') {
+    // sọc dọc 2 mép như mái hiên
+    const n = 3, sw = Math.min(w * 0.022, 12);
+    for (let i = 0; i < n; i++) for (const side of [0, 1]) {
+      const sx = side ? x + w - (i + 1) * sw * 1.4 : x + i * sw * 1.4;
+      deco.push(<rect key={`s${side}${i}`} x={sx} y={y} width={sw} height={h} fill={i % 2 ? p.faceInk : p.accent} opacity={i % 2 ? 0.25 : 0.9} />);
+    }
+    deco.push(<rect key="b" x={cx - w * 0.22} y={y + h * 0.3} width={w * 0.44} height={h * 0.012 + 2} fill={p.accent} />);
+  } else if (style === 'seal') {
+    // tem tròn đặc màu nhấn, viền răng cưa, chữ cái giữa màu nền
+    const R = m * 0.19, sy = y + h * 0.31, n = 28;
+    let d = '';
+    for (let i = 0; i <= n * 2; i++) { const a = (Math.PI * i) / n, r = i % 2 ? R : R * 0.9; d += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * r).toFixed(1)} ${(sy + Math.sin(a) * r).toFixed(1)}`; }
+    deco.push(<path key="z" d={d + 'Z'} fill={p.accent} />, <circle key="r" cx={cx} cy={sy} r={R * 0.72} fill="none" stroke={p.face} strokeWidth={R * 0.035} strokeDasharray={`${R * 0.08} ${R * 0.06}`} />);
+    deco.push(<text key="t" x={cx} y={sy + R * 0.2} fontFamily={disp} fontWeight={f.weight} fontSize={R * 0.6} fill={p.face}>{brandInitial(data.brand)}</text>);
+  } else if (style === 'wave') {
+    // 3 lớp sóng ở đáy + 1 đường sóng mảnh trên
+    const wl = w / 4;
+    const wave = (yy: number) => { let d = `M${x} ${yy}`; for (let i = 0; i < 4; i++) d += `q${wl / 4} ${-h * 0.025} ${wl / 2} 0t${wl / 2} 0`; return d; };
+    [[0.86, p.accent, 1], [0.9, p.faceInk, 0.35], [0.94, p.accent, 0.6]].forEach(([k2, c, o], i) => deco.push(<path key={`w${i}`} d={`${wave(y + h * (k2 as number))}V${y + h}H${x}Z`} fill={c as string} opacity={o as number} />));
+    deco.push(<path key="t" d={wave(y + h * 0.12)} fill="none" stroke={p.accent} strokeWidth={Math.max(2, m * 0.012)} />);
+    deco.push(<circle key="c" cx={cx} cy={y + h * 0.36} r={m * 0.1} fill={p.accent} />, <text key="i" x={cx} y={y + h * 0.36 + m * 0.04} fontFamily={disp} fontWeight={f.weight} fontSize={m * 0.1} fill={p.face}>{brandInitial(data.brand)}</text>);
+  } else if (style === 'gingham') {
+    // dải caro picnic trên + dưới (2 lớp sọc chồng mờ)
+    const t = Math.max(2.5, Math.min(w, h) * 0.028), bh = t * 3;
+    for (const yy of [y, y + h - bh]) {
+      for (let i = 0; i * t < w; i += 2) deco.push(<rect key={`v${yy}-${i}`} x={x + i * t} y={yy} width={Math.min(t, x + w - (x + i * t))} height={bh} fill={p.accent} opacity={0.45} />);
+      for (let j = 0; j < 3; j += 2) deco.push(<rect key={`h${yy}-${j}`} x={x} y={yy + j * t} width={w} height={t} fill={p.accent} opacity={0.45} />);
+    }
+    deco.push(<rect key="lbl" x={cx - m * 0.13} y={y + h * 0.24} width={m * 0.26} height={m * 0.18} rx={m * 0.03} fill="none" stroke={p.faceInk} strokeWidth={2} />, <text key="i" x={cx} y={y + h * 0.24 + m * 0.13} fontFamily={disp} fontWeight={f.weight} fontSize={m * 0.1} fill={p.faceInk}>{brandInitial(data.brand)}</text>);
+  } else if (style === 'confetti') {
+    // chấm, gạch, tam giác rải đều phía trên + dưới (cố định theo lưới, không ngẫu nhiên)
+    const cols = [p.accent, p.faceInk, '#F2B33D'], sz = m * 0.03;
+    for (let i = 0; i < 26; i++) {
+      const fx = ((i * 37) % 100) / 100, fy = i < 16 ? ((i * 53) % 40) / 100 + 0.04 : 0.84 + ((i * 29) % 12) / 100;
+      const px = x + w * (0.06 + fx * 0.88), py = y + h * fy, c = cols[i % 3];
+      if (Math.abs(px - cx) < m * 0.16 && fy > 0.2 && fy < 0.45) continue; // chừa chỗ chữ cái giữa
+      deco.push(i % 3 === 0 ? <circle key={`c${i}`} cx={px} cy={py} r={sz * 0.6} fill={c} />
+        : i % 3 === 1 ? <rect key={`c${i}`} x={px - sz} y={py - sz * 0.3} width={sz * 2} height={sz * 0.6} rx={sz * 0.3} fill={c} transform={`rotate(${(i * 47) % 180} ${px} ${py})`} />
+          : <path key={`c${i}`} d={`M${px} ${py - sz}L${px + sz} ${py + sz * 0.7}L${px - sz} ${py + sz * 0.7}Z`} fill={c} transform={`rotate(${(i * 31) % 120} ${px} ${py})`} />);
+    }
+    deco.push(<text key="i" x={cx} y={y + h * 0.38} fontFamily={disp} fontWeight={f.weight} fontSize={m * 0.16} fill={p.accent}>{brandInitial(data.brand)}</text>);
+  } else if (style === 'diagonal') {
+    // 2 tam giác góc màu nhấn + vạch chéo mảnh
+    const t = Math.min(w, h) * 0.34;
+    deco.push(<path key="a" d={`M${x} ${y}h${t}L${x} ${y + t}Z`} fill={p.accent} />, <path key="b" d={`M${x + w} ${y + h}h${-t}L${x + w} ${y + h - t}Z`} fill={p.accent} />);
+    deco.push(<line key="l" x1={x + t * 1.15} y1={y} x2={x} y2={y + t * 1.15} stroke={p.accent} strokeWidth={2} opacity={0.6} />, <line key="l2" x1={x + w - t * 1.15} y1={y + h} x2={x + w} y2={y + h - t * 1.15} stroke={p.accent} strokeWidth={2} opacity={0.6} />);
+    deco.push(<rect key="r" x={cx - w * 0.08} y={y + h * 0.4} width={w * 0.16} height={3} fill={p.faceInk} />);
+  } else if (style === 'arch') {
+    // khung cổng vòm mảnh + mặt trời nhỏ trong vòm
+    const ax = x + w * 0.17, aw = w * 0.66, ay = y + h * 0.1, ab = y + h * 0.9, r = aw / 2;
+    deco.push(<path key="a" d={`M${ax} ${ab}V${ay + r}A${r} ${r} 0 0 1 ${ax + aw} ${ay + r}V${ab}Z`} fill="none" stroke={p.faceInk} strokeWidth={1.6} />);
+    deco.push(<path key="a2" d={`M${ax + 7} ${ab - 7}V${ay + r}A${r - 7} ${r - 7} 0 0 1 ${ax + aw - 7} ${ay + r}V${ab - 7}Z`} fill="none" stroke={p.accent} strokeWidth={1} opacity={0.7} />);
+    deco.push(<circle key="s" cx={cx} cy={y + h * 0.34} r={Math.min(m * 0.07, r * 0.35)} fill={p.accent} />);
+  } else if (style === 'line') {
+    // tối giản: khung mảnh trong + 2 vạch ngắn
+    const ins = Math.min(w, h) * 0.07;
+    deco.push(<rect key="f" x={x + ins} y={y + ins} width={w - ins * 2} height={h - ins * 2} fill="none" stroke={p.faceInk} strokeWidth={1.2} opacity={0.7} />);
+    deco.push(<line key="a" x1={cx - w * 0.06} y1={y + h * 0.37} x2={cx + w * 0.06} y2={y + h * 0.37} stroke={p.accent} strokeWidth={2.5} />);
+    deco.push(<text key="i" x={cx} y={y + h * 0.27} fontFamily={`"${BODY}"`} fontWeight={600} fontSize={Math.min(w * 0.04, 14)} fill={p.faceInk} letterSpacing={4} opacity={0.75}>EST. 2026</text>);
+  } else {
+    const rr = m * 0.035, n = Math.floor((w * 0.9) / (rr * 2)), x0 = cx - n * rr;
+    let d1 = `M${x0} ${y + h * 0.07}`, d2 = `M${x0} ${y + h * 0.95}`;
+    for (let i = 0; i < n; i++) { d1 += `a${rr} ${rr} 0 0 0 ${rr * 2} 0`; d2 += `a${rr} ${rr} 0 0 1 ${rr * 2} 0`; }
+    deco.push(<path key="s1" d={d1} fill="none" stroke={p.accent} strokeWidth={rr * 0.5} strokeLinecap="round" />, <path key="s2" d={d2} fill="none" stroke={p.accent} strokeWidth={rr * 0.5} strokeLinecap="round" />);
+    const heart = (hx: number, hy: number, s2: number) => `M${hx} ${hy + s2 * 0.35}C${hx - s2 * 0.9} ${hy - s2 * 0.2} ${hx - s2 * 0.45} ${hy - s2 * 0.85} ${hx} ${hy - s2 * 0.35}C${hx + s2 * 0.45} ${hy - s2 * 0.85} ${hx + s2 * 0.9} ${hy - s2 * 0.2} ${hx} ${hy + s2 * 0.35}Z`;
+    deco.push(<path key="h1" d={heart(cx, y + h * 0.33, m * 0.2)} fill={p.accent} />, <path key="h2" d={heart(cx + m * 0.17, y + h * 0.24, m * 0.08)} fill="#F29E1F" />);
+  }
+  return { deco, yb: y + h * (style === 'tile' ? 0.6 : style === 'line' ? 0.57 : style === 'stamp' || style === 'botanic' ? 0.64 : 0.62) };
+}
+
+function StyleFace({ x, y, w, h, p, f, data, small, style }: { x: number; y: number; w: number; h: number; p: PkgPalette; f: PkgFont; data: PkgData; small?: boolean; style: PkgStyle }) {
+  const cx = x + w / 2, m = Math.min(w, h), disp = `"${f.family}"`, k = f.family === 'Bungee' ? 0.74 : 0.6;
+  const brandSize = fit(data.brand, w * (style === 'line' || style === 'stripe' ? 0.66 : style === 'arch' ? 0.6 : 0.8), Math.min(w * 0.15, 42), k);
+  // website: dưới dòng mô tả; mặt thấp không đủ chỗ (đụng hoạ tiết đáy) thì bỏ, giữ tên + mô tả
+  const webY = (yb: number) => Math.max(y + h * (style === 'tile' || style === 'cute' ? 0.8 : 0.9), yb + h * 0.1 + (data.tagline ? fit(data.tagline, w * 0.78, 19) * 1.5 : 0));
+  const webMax = style === 'wave' || style === 'gingham' ? y + h * 0.8 : style === 'arch' ? y + h * 0.84 : style === 'tile' ? y + h * 0.95 - Math.min(h * 0.1, w / 7) - 10 : style === 'cute' ? y + h * 0.91 : y + h * 0.96;
+  const texts = (yb: number) => (<>
+    <text x={cx} y={yb} fontFamily={disp} fontWeight={f.weight} fontSize={brandSize} fill={p.faceInk}>{data.brand}</text>
+    {!small && data.tagline && <text x={cx} y={yb + h * 0.1} fontFamily={`"${BODY}"`} fontWeight={600} fontSize={fit(data.tagline, w * 0.78, 19)} fill={p.faceInk} opacity={0.85}>{data.tagline}</text>}
+    {!small && data.website && webY(yb) <= webMax && <text x={cx} y={webY(yb)} fontFamily={`"${BODY}"`} fontWeight={600} fontSize={fit(data.website, w * 0.7, 16)} fill={p.accent} letterSpacing={1}>{data.website}</text>}
+  </>);
+  const { deco, yb } = styleDeco({ x, y, w, h, p, f, data, style });
+  return <g textAnchor="middle">{deco}{texts(yb)}</g>;
+}
+
+function BrandFace({ x, y, w, h, p, f, data, small, style }: { x: number; y: number; w: number; h: number; p: PkgPalette; f: PkgFont; data: PkgData; small?: boolean; style?: PkgStyle }) {
+  if (style) return <StyleFace x={x} y={y} w={w} h={h} p={p} f={f} data={data} small={small} style={style} />;
   const cx = x + w / 2;
   const disp = `"${f.family}"`;
   return (
@@ -215,7 +437,7 @@ export function PackagingSvg({ spec, data, style }: { spec: PkgSpec; data: PkgDa
     body = (
       <>
         {panelFills}{flaps}
-        <BrandFace x={x0} y={yT} w={w} h={h} p={p} f={f} data={data} />
+        <BrandFace x={x0} y={yT} w={w} h={h} p={p} f={f} data={data} style={spec.style} />
         <g transform={`translate(${x2 + w / 2} ${yT + h / 2}) rotate(180)`}>
           <text textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={600} fontSize={fit(data.note || '', w * 0.8, 20)} fill={p.faceInk} opacity={0.85}>{data.note}</text>
         </g>
@@ -280,7 +502,7 @@ export function PackagingSvg({ spec, data, style }: { spec: PkgSpec; data: PkgDa
     body = (
       <>
         {panelFills}
-        <BrandFace x={x0} y={yBodyTop + h * 0.08} w={w} h={h * 0.8} p={p} f={f} data={data} />
+        <BrandFace x={x0} y={yBodyTop + h * 0.08} w={w} h={h * 0.8} p={p} f={f} data={data} style={spec.style} />
         <g transform={`translate(${x2 + w / 2} ${yBodyTop + h / 2})`}>
           <text textAnchor="middle" fontFamily={`"${BODY}"`} fontWeight={600} fontSize={fit(data.website || '', w * 0.8, 22)} fill={p.faceInk} opacity={0.85}>{data.website}</text>
         </g>
@@ -320,6 +542,27 @@ const CARRY_TEMPLATES: PkgTemplate[] = [
   { id: 'carry-fruit', name: 'Trái cây tươi', spec: { kind: 'carry', palette: 'cream', font: 'montserrat', look: 'fruit' } },
   { id: 'carry-beauty', name: 'Mỹ phẩm tối giản', spec: { kind: 'carry', palette: 'white', font: 'cormorant', look: 'beauty' } },
   { id: 'carry-navy', name: 'Cổ điển · Navy', spec: { kind: 'carry', palette: 'navy', font: 'bvp', look: 'classic' } },
+  { id: 'm172-carry-banh-choco', name: 'Tiệm bánh · Socola', spec: { kind: 'carry', palette: 'choco', font: 'playfair', look: 'banh' } },
+  { id: 'm172-carry-banh-cream', name: 'Tiệm bánh · Kem cam', spec: { kind: 'carry', palette: 'cream', font: 'cormorant', look: 'banh' } },
+  { id: 'm172-carry-banh-lavender', name: 'Tiệm bánh · Tím oải hương', spec: { kind: 'carry', palette: 'lavender', font: 'playfair', look: 'banh' } },
+  { id: 'm172-carry-banh-coral', name: 'Tiệm bánh · San hô', spec: { kind: 'carry', palette: 'coral', font: 'cormorant', look: 'banh' } },
+  { id: 'm172-carry-banh-sky', name: 'Tiệm bánh · Xanh trời nhạt', spec: { kind: 'carry', palette: 'sky', font: 'playfair', look: 'banh' } },
+  { id: 'm172-carry-tet-clay', name: 'Quà Tết · Đất nung', spec: { kind: 'carry', palette: 'clay', font: 'playfair', look: 'tet' } },
+  { id: 'm172-carry-tet-inkpaper', name: 'Quà Tết · Giấy dó mực', spec: { kind: 'carry', palette: 'inkpaper', font: 'cormorant', look: 'tet' } },
+  { id: 'm172-carry-tet-navy', name: 'Quà Tết · Navy', spec: { kind: 'carry', palette: 'navy', font: 'playfair', look: 'tet' } },
+  { id: 'm172-carry-tet-mustard', name: 'Quà Tết · Vàng mù tạt', spec: { kind: 'carry', palette: 'mustard', font: 'cormorant', look: 'tet' } },
+  { id: 'm172-carry-fruit-forest', name: 'Trái cây tươi · Rừng', spec: { kind: 'carry', palette: 'forest', font: 'montserrat', look: 'fruit' } },
+  { id: 'm172-carry-fruit-mustard', name: 'Trái cây tươi · Vàng mù tạt', spec: { kind: 'carry', palette: 'mustard', font: 'bvp', look: 'fruit' } },
+  { id: 'm172-carry-fruit-coral', name: 'Trái cây tươi · San hô', spec: { kind: 'carry', palette: 'coral', font: 'montserrat', look: 'fruit' } },
+  { id: 'm172-carry-fruit-kraft', name: 'Trái cây tươi · Kraft mộc', spec: { kind: 'carry', palette: 'kraft', font: 'bvp', look: 'fruit' } },
+  { id: 'm172-carry-beauty-blush', name: 'Mỹ phẩm · Hồng nude', spec: { kind: 'carry', palette: 'blush', font: 'cormorant', look: 'beauty' } },
+  { id: 'm172-carry-beauty-lavender', name: 'Mỹ phẩm · Tím oải hương', spec: { kind: 'carry', palette: 'lavender', font: 'playfair', look: 'beauty' } },
+  { id: 'm172-carry-beauty-black', name: 'Mỹ phẩm · Đen sang', spec: { kind: 'carry', palette: 'black', font: 'cormorant', look: 'beauty' } },
+  { id: 'm172-carry-beauty-sky', name: 'Mỹ phẩm · Xanh trời nhạt', spec: { kind: 'carry', palette: 'sky', font: 'playfair', look: 'beauty' } },
+  { id: 'm172-carry-classic-forest', name: 'Cổ điển · Rừng', spec: { kind: 'carry', palette: 'forest', font: 'bvp', look: 'classic' } },
+  { id: 'm172-carry-classic-teal', name: 'Cổ điển · Xanh ngọc', spec: { kind: 'carry', palette: 'teal', font: 'montserrat', look: 'classic' } },
+  { id: 'm172-carry-classic-clay', name: 'Cổ điển · Đất nung', spec: { kind: 'carry', palette: 'clay', font: 'bvp', look: 'classic' } },
+  { id: 'm172-carry-classic-black', name: 'Cổ điển · Đen sang', spec: { kind: 'carry', palette: 'black', font: 'montserrat', look: 'classic' } },
 ];
 // nội dung mẫu theo kiểu hộp (chỉ dùng khi khách chưa sửa chữ)
 export const carryLookData = (look: CarryLook | undefined): PkgData => ({

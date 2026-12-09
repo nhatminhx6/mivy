@@ -94,7 +94,15 @@ export const MG_PALETTES: MgPalette[] = [
   { id: 'pink', name: 'Hồng spa', bg: '#FFF3F5', ink: '#4A1F2B', sub: '#8A5562', accent: '#C2185B', onAccent: '#FFFFFF', deco: '#F8BBD0', soft: '#FADCE5' },
   { id: 'purple', name: 'Tím lavender', bg: '#F7F2FF', ink: '#2A1846', sub: '#6A5684', accent: '#7E57C2', onAccent: '#FFFFFF', deco: '#F5C26B', soft: '#E4DAF6' },
   { id: 'sky', name: 'Trời xanh – cam', bg: '#EAF7FF', ink: '#0D3355', sub: '#3D6A8F', accent: '#FF7A00', onAccent: '#FFFFFF', deco: '#FFD23F', soft: '#CFEAFB' },
+  { id: 'inkpaper', name: 'Mực tàu ấn son', bg: '#F3EBDA', ink: '#1E1A17', sub: '#5E544A', accent: '#1E1A17', onAccent: '#F3EBDA', deco: '#B22D2D', soft: '#E4D8C0' },
+  { id: 'tileblue', name: 'Gạch bông lam', bg: '#F4EEE0', ink: '#1F3550', sub: '#4A6E8F', accent: '#1F5FA8', onAccent: '#FFFFFF', deco: '#E9B44C', soft: '#D9E4F2' },
+  { id: 'retro70', name: 'Retro 70s', bg: '#F3E6CF', ink: '#3A2418', sub: '#7A5238', accent: '#D9642B', onAccent: '#FFFFFF', deco: '#2E6F68', soft: '#EBCB8B' },
+  { id: 'candy', name: 'Kẹo hồng', bg: '#FDE7EE', ink: '#5B2340', sub: '#9A5677', accent: '#E2557A', onAccent: '#FFFFFF', deco: '#FFFFFF', soft: '#F9C6D6' },
   { id: 'navy', name: 'Navy ánh vàng', bg: '#0F2A4A', ink: '#FFFFFF', sub: '#C9D6E8', accent: '#C9A24A', onAccent: '#0F2A4A', deco: '#C9A24A', soft: '#1E3D63' },
+  { id: 'coral', name: 'San hô', bg: '#FFF4EF', ink: '#3A120A', sub: '#8A5A4C', accent: '#E8553A', onAccent: '#FFFFFF', deco: '#F2B544', soft: '#FFD9CC' },
+  { id: 'mustard', name: 'Mù tạt', bg: '#FFF6DE', ink: '#2B1B05', sub: '#6E5A30', accent: '#D99A1C', onAccent: '#2B1B05', deco: '#7A2E16', soft: '#F6E2A0' },
+  { id: 'lavender', name: 'Oải hương', bg: '#F5F1FB', ink: '#2E2147', sub: '#6B5C8A', accent: '#7D5BB8', onAccent: '#FFFFFF', deco: '#F2B8CD', soft: '#E0D5F2' },
+  { id: 'ocean', name: 'Biển sâu', bg: '#EEF4F9', ink: '#0B2A42', sub: '#46627A', accent: '#0E4C75', onAccent: '#FFFFFF', deco: '#F2B544', soft: '#CFE0EE' },
 ];
 export const mgPalette = (id: string) => MG_PALETTES.find((p) => p.id === id) || MG_PALETTES[0];
 
@@ -105,12 +113,14 @@ export const MG_FONTS: MgFont[] = [
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
   { id: 'baloo', name: 'Baloo (tròn)', family: 'Baloo 2', weight: 800 },
   { id: 'oswald', name: 'Oswald (cao)', family: 'Oswald', weight: 700 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Bungee (retro)', family: 'Bungee', weight: 400 },
 ];
 export const mgFont = (id: string) => MG_FONTS.find((f) => f.id === id) || MG_FONTS[0];
 const BODY = 'Be Vietnam Pro';
 const NUM = 'Oswald';
 const SCRIPT = 'Lobster';
-export const MG_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Lobster&display=swap');`;
+export const MG_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Lobster&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useMgFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -126,7 +136,7 @@ export function useMgFonts(): boolean {
       link.addEventListener('load', () => res(), { once: true });
       link.addEventListener('error', () => res(), { once: true });
     });
-    const probe = ['800 40px "Montserrat"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '700 40px "Oswald"', '800 40px "Baloo 2"', '400 40px "Lobster"'];
+    const probe = ['800 40px "Montserrat"', '800 40px "Be Vietnam Pro"', '600 40px "Be Vietnam Pro"', '700 40px "Oswald"', '800 40px "Baloo 2"', '400 40px "Lobster"', '400 40px "Mansalva"', '400 40px "Bungee"'];
     sheet.then(() => Promise.all(probe.map((p) => document.fonts.load(p, 'ẮÂÊÔƠƯĐ ăâêôơưđ Aa 0123')))).catch(() => null).then(() => { if (on) setReady(true); });
     return () => { on = false; };
   }, []);
@@ -140,12 +150,14 @@ export const MG_MATERIALS: { id: MgMaterial; name: string; note: string }[] = [
   { id: 'acrylic', name: 'Mica dày + nam châm', note: 'Mica 3mm in UV, dán nam châm sau — sang, bền' },
 ];
 export type MgFridge = 'steel' | 'white';
-export interface MgSpec { purpose: MgPurpose; shape: MgShapeId; palette: string; font: string; material: MgMaterial; qr: boolean; fridge: MgFridge }
+export type MgGu = 'enso' | 'tile' | 'retro' | 'cute';
+export const MG_GU: { id: MgGu; name: string }[] = [{ id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro' }, { id: 'cute', name: 'Dễ thương' }];
+export interface MgSpec { purpose: MgPurpose; shape: MgShapeId; palette: string; font: string; material: MgMaterial; qr: boolean; fridge: MgFridge; gu?: MgGu }
 export interface MgTemplate { id: string; name: string; spec: Omit<MgSpec, 'material' | 'fridge'> }
-const T = (purpose: MgPurpose, shape: MgShapeId, palette: string, font: string, qr = false): MgTemplate => ({
+const T = (purpose: MgPurpose, shape: MgShapeId, palette: string, font: string, qr = false, gu?: MgGu): MgTemplate => ({
   id: `${purpose}-${shape}-${palette}`,
-  name: `${MG_PURPOSES.find((p) => p.id === purpose)!.name} · ${mgShape(shape).name}`,
-  spec: { purpose, shape, palette, font, qr },
+  name: `${MG_PURPOSES.find((p) => p.id === purpose)!.name} · ${mgShape(shape).name}${gu ? ` · ${MG_GU.find((g) => g.id === gu)!.name}` : ''}`,
+  spec: gu ? { purpose, shape, palette, font, qr, gu } : { purpose, shape, palette, font, qr },
 });
 export const MG_TEMPLATES: MgTemplate[] = [
   T('food', 'card', 'red', 'montserrat', true),
@@ -173,7 +185,199 @@ export const MG_TEMPLATES: MgTemplate[] = [
   T('kinder', 'r80', 'green', 'baloo'),
   T('realty', 'house', 'navy', 'montserrat'),
   T('realty', 'card', 'teal', 'bvp', true),
+  T('food', 'bubble', 'red', 'baloo', true),
+  T('food', 'tall', 'green', 'montserrat', true),
+  T('repair', 'house', 'blue', 'montserrat'),
+  T('repair', 'bubble', 'teal', 'bvp'),
+  T('taxi', 'r60', 'taxi', 'oswald'),
+  T('taxi', 'bubble', 'taxi', 'oswald'),
+  T('spa', 'r80', 'purple', 'bvp'),
+  T('spa', 'bubble', 'pink', 'baloo'),
+  T('kinder', 'bubble', 'sky', 'baloo'),
+  T('kinder', 'house', 'green', 'baloo', true),
+  T('realty', 'r80', 'navy', 'montserrat', true),
+  T('food', 'card', 'inkpaper', 'brush', true, 'enso'),
+  T('spa', 'r80', 'inkpaper', 'brush', false, 'enso'),
+  T('food', 'cup', 'tileblue', 'montserrat', false, 'tile'),
+  T('repair', 'card', 'tileblue', 'bvp', true, 'tile'),
+  T('taxi', 'card', 'retro70', 'bungee', false, 'retro'),
+  T('food', 'pizza', 'retro70', 'bungee', false, 'retro'),
+  T('kinder', 'house', 'candy', 'baloo', false, 'cute'),
+  T('spa', 'bubble', 'candy', 'baloo', false, 'cute'),
+  T('food', 'card', 'coral', 'montserrat', true),
+  T('food', 'cup', 'lavender', 'baloo', false),
+  T('food', 'pizza', 'mustard', 'baloo', false),
+  T('food', 'bubble', 'ocean', 'montserrat', true),
+  T('repair', 'card', 'ocean', 'bvp', true),
+  T('repair', 'drop', 'coral', 'oswald', false),
+  T('taxi', 'card', 'mustard', 'oswald', true),
+  T('taxi', 'tall', 'ocean', 'montserrat', false),
+  T('spa', 'r80', 'lavender', 'baloo', false),
+  T('spa', 'drop', 'coral', 'montserrat', true),
+  T('kinder', 'house', 'mustard', 'baloo', false),
+  T('kinder', 'bubble', 'lavender', 'baloo', false),
+  T('realty', 'house', 'ocean', 'bvp', true),
+  T('food', 'r60', 'mustard', 'brush', false, 'enso'),
+  T('food', 'card', 'ocean', 'bungee', true, 'retro'),
+  T('spa', 'bubble', 'coral', 'baloo', false, 'cute'),
+  T('food', 'bubble', 'teal', 'brush', false, 'enso'),
+  T('repair', 'r80', 'retro70', 'brush', true, 'enso'),
+  T('taxi', 'r60', 'tileblue', 'playfair', true, 'tile'),
+  T('spa', 'drop', 'lavender', 'playfair', false, 'tile'),
+  T('kinder', 'r80', 'sky', 'bungee', false, 'retro'),
+  T('realty', 'tall', 'lavender', 'bungee', true, 'retro'),
+  T('food', 'card', 'retro70', 'baloo', false, 'cute'),
+  T('repair', 'tall', 'inkpaper', 'baloo', true, 'cute'),
+  T('taxi', 'card', 'teal', 'bvp', true),
+  T('realty', 'tall', 'blue', 'bvp', true),
+  T('food', 'card', 'candy', 'brush', false, 'enso'),
+  T('repair', 'card', 'milktea', 'brush', true, 'enso'),
+  T('taxi', 'card', 'blue', 'playfair', true, 'tile'),
+  T('kinder', 'bubble', 'tileblue', 'bungee', false, 'retro'),
+  T('realty', 'house', 'teal', 'bungee', true, 'retro'),
+  T('food', 'cup', 'ocean', 'baloo', false, 'cute'),
+  // m92
+  T('realty', 'tall', 'inkpaper', 'playfair', false, 'tile'),
+  T('food', 'bubble', 'purple', 'baloo', true, 'cute'),
+  T('repair', 'house', 'ocean', 'brush', false, 'enso'),
+  T('food', 'tall', 'tileblue', 'bungee', true, 'retro'),
+  T('spa', 'r60', 'inkpaper', 'bungee', false, 'retro'),
+  T('repair', 'r80', 'pink', 'baloo', false, 'cute'),
+  T('food', 'r60', 'coral', 'baloo', true, 'cute'),
+  T('taxi', 'tall', 'sky', 'baloo', false),
+  T('spa', 'drop', 'mustard', 'bungee', false, 'retro'),
+  T('taxi', 'tall', 'milktea', 'baloo', false),
+  T('food', 'bubble', 'candy', 'bvp', true),
+  T('spa', 'card', 'sky', 'baloo', false, 'cute'),
+  T('food', 'tall', 'coral', 'playfair', true),
+  T('spa', 'bubble', 'teal', 'montserrat', false),
+  T('food', 'tall', 'red', 'playfair', true, 'tile'),
+  T('realty', 'house', 'mustard', 'brush', false, 'enso'),
+  // m140
+  T('spa', 'r60', 'pizza', 'bungee', false, 'retro'), T('kinder', 'house', 'red', 'baloo', true), T('food', 'bubble', 'navy', 'baloo', true),
+  T('food', 'cup', 'retro70', 'baloo', false, 'cute'), T('food', 'bubble', 'lavender', 'montserrat', true), T('food', 'card', 'lavender', 'brush', false, 'enso'),
+  T('taxi', 'card', 'green', 'oswald', true), T('taxi', 'card', 'inkpaper', 'bungee', false, 'retro'), T('repair', 'r80', 'coral', 'brush', true, 'enso'),
+  T('taxi', 'card', 'ocean', 'montserrat'), T('spa', 'card', 'milktea', 'bvp', true), T('repair', 'card', 'navy', 'brush', true, 'enso'),
+  T('spa', 'drop', 'navy', 'bungee', false, 'retro'), T('food', 'r80', 'blue', 'baloo'), T('repair', 'drop', 'mustard', 'oswald', false),
+  T('repair', 'house', 'pizza', 'montserrat'),
+  // m156
+  T('spa', 'r60', 'candy', 'bungee', false, 'retro'), T('kinder', 'card', 'green', 'baloo', true), T('taxi', 'card', 'lavender', 'playfair', true, 'tile'),
+  T('food', 'tall', 'pizza', 'montserrat', true), T('spa', 'r80', 'candy', 'brush', false, 'enso'), T('food', 'bubble', 'pink', 'baloo', true, 'cute'),
+  T('kinder', 'bubble', 'navy', 'baloo', false), T('food', 'tall', 'ocean', 'playfair', true), T('taxi', 'tall', 'blue', 'oswald', true),
+  T('food', 'tall', 'blue', 'playfair', true, 'tile'), T('taxi', 'card', 'milktea', 'bungee', false, 'retro'), T('spa', 'card', 'coral', 'baloo', false, 'cute'),
+  T('food', 'cup', 'purple', 'baloo', false, 'cute'), T('food', 'card', 'sky', 'brush', false, 'enso'), T('spa', 'bubble', 'navy', 'baloo', false, 'cute'),
+  T('repair', 'r80', 'sky', 'brush', true, 'enso'), T('kinder', 'r80', 'lavender', 'baloo'), T('repair', 'r80', 'taxi', 'brush', true, 'enso'),
+  T('food', 'card', 'teal', 'brush', true, 'enso'), T('realty', 'tall', 'pink', 'montserrat'), T('repair', 'tall', 'retro70', 'baloo', true, 'cute'),
+  T('food', 'cup', 'pink', 'baloo', false, 'cute'), T('repair', 'card', 'red', 'bvp', true, 'tile'), T('spa', 'r60', 'taxi', 'bungee', false, 'retro'),
+  T('food', 'card', 'tileblue', 'baloo', false, 'cute'), T('food', 'card', 'blue', 'brush', false, 'enso'), T('realty', 'tall', 'mustard', 'bungee', true, 'retro'),
+  T('repair', 'r80', 'red', 'baloo', false, 'cute'), T('repair', 'bubble', 'mustard', 'bvp'), T('food', 'pizza', 'pink', 'baloo'),
+  T('repair', 'r80', 'pizza', 'montserrat', true), T('spa', 'bubble', 'ocean', 'montserrat', false),
+  // m190: đổi bảng màu trên mẫu có sẵn
+  T('spa', 'r80', 'tileblue', 'bvp', false),
+  T('spa', 'r60', 'ocean', 'bungee', false, 'retro'),
+  T('spa', 'tall', 'tileblue', 'bvp', true),
+  T('repair', 'r80', 'inkpaper', 'brush', true, 'enso'),
+  T('kinder', 'r80', 'retro70', 'baloo', false),
+  T('taxi', 'card', 'purple', 'playfair', true, 'tile'),
+  T('taxi', 'card', 'candy', 'bungee', false, 'retro'),
+  T('food', 'cup', 'sky', 'baloo', false),
+  T('food', 'card', 'navy', 'brush', true, 'enso'),
+  T('realty', 'tall', 'coral', 'bungee', true, 'retro'),
+  T('spa', 'card', 'teal', 'baloo', false, 'cute'),
+  T('repair', 'bubble', 'candy', 'bvp', false),
+  T('kinder', 'house', 'pizza', 'baloo', false, 'cute'),
+  T('taxi', 'card', 'coral', 'playfair', true, 'tile'),
+  T('food', 'tall', 'navy', 'playfair', true),
+  T('realty', 'card', 'blue', 'bvp', true),
+  T('spa', 'drop', 'sky', 'bungee', false, 'retro'),
+  T('repair', 'r80', 'mustard', 'brush', true, 'enso'),
+  T('kinder', 'r80', 'mustard', 'bungee', false, 'retro'),
+  T('realty', 'house', 'blue', 'brush', false, 'enso'),
+  T('taxi', 'card', 'sky', 'playfair', true, 'tile'),
+  T('repair', 'card', 'coral', 'bvp', true, 'tile'),
+  T('food', 'pizza', 'coral', 'baloo', false),
+  T('repair', 'r80', 'tileblue', 'baloo', false, 'cute'),
+  T('repair', 'tall', 'milktea', 'baloo', true, 'cute'),
+  T('taxi', 'r60', 'teal', 'playfair', true, 'tile'),
+  T('repair', 'card', 'taxi', 'montserrat', false),
+  T('food', 'pizza', 'taxi', 'bungee', false, 'retro'),
+  T('realty', 'r80', 'blue', 'montserrat', true),
+  T('food', 'bubble', 'blue', 'baloo', true, 'cute'),
+  T('taxi', 'r60', 'candy', 'oswald', false),
+  T('repair', 'drop', 'sky', 'oswald', false),
+  T('taxi', 'r60', 'ocean', 'playfair', true, 'tile'),
+  T('kinder', 'bubble', 'purple', 'baloo', false),
+  T('repair', 'r80', 'green', 'brush', true, 'enso'),
+  T('spa', 'card', 'pink', 'baloo', false, 'cute'),
+  T('spa', 'drop', 'green', 'bungee', false, 'retro'),
+  T('realty', 'card', 'candy', 'bvp', true),
+  T('food', 'pizza', 'teal', 'baloo', false),
+  T('repair', 'r80', 'blue', 'brush', true, 'enso'),
+  T('food', 'r60', 'blue', 'baloo', true, 'cute'),
+  T('kinder', 'r80', 'tileblue', 'bungee', false, 'retro'),
+  T('spa', 'r80', 'sky', 'bvp', false),
+  T('taxi', 'tall', 'coral', 'oswald', true),
+  T('food', 'bubble', 'pizza', 'bvp', true),
+  T('spa', 'r80', 'green', 'baloo', false),
+  T('kinder', 'bubble', 'coral', 'bungee', false, 'retro'),
+  T('repair', 'r80', 'milktea', 'brush', true, 'enso'),
+  T('spa', 'drop', 'purple', 'playfair', false, 'tile'),
+  T('food', 'cup', 'green', 'baloo', false, 'cute'),
+  T('food', 'card', 'green', 'baloo', false, 'cute'),
+  T('food', 'tall', 'pink', 'bungee', true, 'retro'),
+  T('repair', 'card', 'pink', 'bvp', true),
+  T('taxi', 'tall', 'green', 'baloo', false),
+  T('spa', 'r60', 'mustard', 'bungee', false, 'retro'),
+  T('food', 'cup', 'coral', 'baloo', false, 'cute'),
+  T('food', 'bubble', 'milktea', 'bvp', true),
+  T('food', 'pizza', 'purple', 'baloo', false),
+  T('food', 'r60', 'navy', 'oswald', false),
+  T('spa', 'r80', 'coral', 'baloo', false),
+  T('kinder', 'bubble', 'taxi', 'baloo', false),
+  T('kinder', 'r80', 'taxi', 'baloo', false),
+  T('taxi', 'tall', 'retro70', 'baloo', false),
+  T('food', 'tall', 'retro70', 'bungee', true, 'retro'),
+  T('realty', 'r80', 'pink', 'montserrat', true),
+  T('food', 'r60', 'purple', 'oswald', false),
+  T('food', 'card', 'pink', 'brush', false, 'enso'),
+  T('realty', 'tall', 'teal', 'montserrat', false),
+  T('spa', 'drop', 'teal', 'bungee', false, 'retro'),
+  T('spa', 'card', 'green', 'baloo', false, 'cute'),
+  T('kinder', 'house', 'retro70', 'baloo', false),
+  T('spa', 'r80', 'red', 'bvp', false),
 ];
+
+// hoạ tiết gu: nằm giữa nền và nội dung, mờ, phủ cả hình (mask cắt theo đường cắt)
+function guDeco(gu: MgGu | undefined, W: number, H: number, p: MgPalette): ReactNode {
+  if (!gu) return null;
+  const m = Math.min(W, H);
+  if (gu === 'enso') {
+    const R = m * 0.42, th = m * 0.05, cx = W * 0.78, cy = H * 0.42;
+    const a0 = -1.2, a1 = a0 + 1.74 * Math.PI, ic = cx + th * 0.45, r2 = R - th;
+    const d = `M${cx + R * Math.cos(a0)} ${cy + R * Math.sin(a0)}A${R} ${R} 0 1 1 ${cx + R * Math.cos(a1)} ${cy + R * Math.sin(a1)}L${ic + r2 * Math.cos(a1)} ${cy + r2 * Math.sin(a1)}A${r2} ${r2} 0 1 0 ${ic + r2 * Math.cos(a0)} ${cy + r2 * Math.sin(a0)}Z`;
+    return <g id="Gu"><path d={d} fill={p.ink} opacity={0.1} /><circle cx={W * 0.08} cy={H * 0.9} r={m * 0.16} fill={p.deco} opacity={0.12} /></g>;
+  }
+  if (gu === 'tile') {
+    const t = 60, out: ReactNode[] = [];
+    for (let y = -t; y < H + t; y += t) for (let x = -t; x < W + t; x += t) {
+      out.push(<path key={`${x}-${y}`} fillRule="evenodd" d={`M${x + 3} ${y + 3}h${t - 6}v${t - 6}h${-(t - 6)}Z M${x + t / 2} ${y + 12}L${x + t - 12} ${y + t / 2}L${x + t / 2} ${y + t - 12}L${x + 12} ${y + t / 2}Z`} fill={p.accent} />);
+    }
+    return <g id="Gu" opacity={0.1}>{out}</g>;
+  }
+  if (gu === 'retro') {
+    const cols = [p.accent, p.soft, p.deco];
+    return <g id="Gu" opacity={0.28}>{[0.62, 0.48, 0.34].map((r, i) => <circle key={i} cx={W} cy={0} r={m * r} fill={cols[i]} />)}{[0, 1, 2].map((i) => <rect key={`s${i}`} x={-300} y={H - 30 - i * 26} width={W + 600} height={14} fill={cols[i]} opacity={0.8} />)}</g>;
+  }
+  const out: ReactNode[] = [];
+  const g = 70;
+  for (let y = 20, r = 0; y < H + g; y += g, r++) for (let x = (r % 2) * (g / 2); x < W + g; x += g) {
+    const s = 12;
+    out.push((r + Math.round(x / g)) % 3 === 0
+      ? <path key={`${x}-${y}`} d={`M${x} ${y + s * 0.35}C${x - s} ${y - s * 0.3} ${x - s * 0.45} ${y - s * 0.95} ${x} ${y - s * 0.4}C${x + s * 0.45} ${y - s * 0.95} ${x + s} ${y - s * 0.3} ${x} ${y + s * 0.35}Z`} fill={p.accent} />
+      : <circle key={`${x}-${y}`} cx={x} cy={y} r={5} fill={p.soft} />);
+  }
+  return <g id="Gu" opacity={0.35}>{out}</g>;
+}
 export const defaultMgSpec = (): MgSpec => ({ ...MG_TEMPLATES[0].spec, material: 'flex', fridge: 'steel' });
 
 // ---------- đo chữ thật (canvas, font đã nạp) ----------
@@ -595,6 +799,7 @@ export function MagnetSvg({ spec, data, logo, bleed = false, cut = false, style,
       </defs>
       <g mask={`url(#${uid}-m)`}>
         {art.zones}
+        {guDeco(spec.gu, W, H, mgPalette(spec.palette))}
         <g id="Content">{art.content}</g>
       </g>
       {cut && <path id="CutPreview" d={sh.d} transform={`scale(${U})`} fill="none" stroke={CUTCONTOUR} strokeWidth={0.25} strokeDasharray="1.2 0.8" />}

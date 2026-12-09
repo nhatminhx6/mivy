@@ -8,6 +8,7 @@ export interface SeasonPreset {
   c1: string; // màu chính
   c2: string; // màu phụ
   suggest: string; // gợi ý chữ sticker/ưu đãi cho dịp
+  motif?: string; // dùng hoạ tiết của dịp khác (mặc định = id)
 }
 
 export const SEASON_PRESETS: SeasonPreset[] = [
@@ -36,6 +37,26 @@ export const SEASON_PRESETS: SeasonPreset[] = [
   { id: 'sinhnhat', label: '🎂 Sinh nhật shop', c1: '#ec4899', c2: '#fbbf24', suggest: 'SINH NHẬT SHOP' },
   { id: 'backtoschool', label: '🎒 Mùa tựu trường', c1: '#0d9488', c2: '#fcd34d', suggest: 'BACK TO SCHOOL' },
   { id: 'khaitruong', label: '🎉 Khai trương', c1: '#dc2626', c2: '#f59e0b', suggest: 'KHAI TRƯƠNG' },
+  { id: 'tetdoanngo', label: '🍙 Tết Đoan Ngọ', c1: '#b45309', c2: '#84cc16', suggest: 'ĐOAN NGỌ', motif: 'tet' },
+  { id: 'ramram', label: '🏮 Rằm tháng Giêng', c1: '#9f1239', c2: '#f59e0b', suggest: 'RẰM THÁNG GIÊNG', motif: 'trungthu' },
+  { id: 'giotto', label: '🐉 Giỗ Tổ Hùng Vương', c1: '#991b1b', c2: '#eab308', suggest: 'GIỖ TỔ 10/3', motif: '29' },
+  { id: 'thaygiao', label: '📚 Tri ân thầy cô', c1: '#0f766e', c2: '#fcd34d', suggest: 'TRI ÂN THẦY CÔ', motif: '2011' },
+  { id: 'ngaycuame', label: '💐 Ngày của Mẹ', c1: '#be185d', c2: '#fbcfe8', suggest: 'NGÀY CỦA MẸ', motif: '8thang3' },
+  { id: 'ngaycuacha', label: '👔 Ngày của Cha', c1: '#1e3a8a', c2: '#93c5fd', suggest: 'NGÀY CỦA CHA', motif: '2011' },
+  { id: 'giadinh', label: '🏡 Ngày Gia đình 28/6', c1: '#c2410c', c2: '#fde68a', suggest: 'GIA ĐÌNH 28/6', motif: '8thang3' },
+  { id: 'phunu', label: '👩 Phụ nữ VN 20/10', c1: '#a21caf', c2: '#fde047', suggest: 'TÔN VINH PHÁI ĐẸP', motif: '2010' },
+  { id: 'whiteday', label: '🤍 White Day 14/3', c1: '#64748b', c2: '#f9a8d4', suggest: 'WHITE DAY', motif: 'valentine' },
+  { id: 'thatich', label: '🌌 Thất Tịch 7/7', c1: '#4338ca', c2: '#f0abfc', suggest: 'THẤT TỊCH', motif: 'valentine' },
+  { id: 'hevui', label: '☀️ Hè rực rỡ', c1: '#ea580c', c2: '#facc15', suggest: 'SUMMER SALE', motif: '16' },
+  { id: 'muamua', label: '☔ Mùa mưa', c1: '#0369a1', c2: '#7dd3fc', suggest: 'SALE MÙA MƯA', motif: 'default' },
+  { id: 'thu', label: '🍂 Sale mùa thu', c1: '#9a3412', c2: '#fbbf24', suggest: 'AUTUMN SALE', motif: 'default' },
+  { id: 'dong', label: '❄️ Sale mùa đông', c1: '#1e40af', c2: '#e0f2fe', suggest: 'WINTER SALE', motif: 'noel' },
+  { id: '66', label: '🛒 6.6', c1: '#ea580c', c2: '#fde047', suggest: '6.6', motif: 'flashsale' },
+  { id: '77', label: '🛒 7.7', c1: '#0891b2', c2: '#fde047', suggest: '7.7', motif: 'flashsale' },
+  { id: '88', label: '🛒 8.8', c1: '#b91c1c', c2: '#fbbf24', suggest: '8.8', motif: 'flashsale' },
+  { id: 'cybermonday', label: '💻 Cyber Monday', c1: '#0f172a', c2: '#22d3ee', suggest: 'CYBER MONDAY', motif: 'blackfriday' },
+  { id: 'singleday', label: '💘 Lễ độc thân', c1: '#db2777', c2: '#c4b5fd', suggest: 'LỄ ĐỘC THÂN', motif: 'valentine' },
+  { id: 'tannien', label: '🥂 Tất niên', c1: '#7f1d1d', c2: '#d4af37', suggest: 'TIỆC TẤT NIÊN', motif: 'newyear' },
 ];
 
 export function getSeason(id?: string): SeasonPreset | undefined {
@@ -201,7 +222,7 @@ export function drawSeasonDecor(canvas: HTMLCanvasElement, marketing: MarketingS
   const base = getSeason(marketing.season);
   if (!base || base.id === 'none') return;
   // màu + hình user tự chọn đè lên mặc định của dịp
-  const s = { ...base, c1: marketing.seasonC1 || base.c1, c2: marketing.seasonC2 || base.c2, id: marketing.seasonMotif || base.id };
+  const s = { ...base, c1: marketing.seasonC1 || base.c1, c2: marketing.seasonC2 || base.c2, id: marketing.seasonMotif || base.motif || base.id };
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const S = canvas.width / 1080;

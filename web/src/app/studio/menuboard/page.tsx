@@ -9,7 +9,9 @@ import {
   BoardSvg, MBD_BLEED_MM, MBD_FIELDS, MBD_FIRST, MBD_FONTS, MBD_FONT_CSS, MBD_GAP_MM, MBD_INDUSTRIES, MBD_MATERIALS, MBD_PALETTES,
   MBD_SIZES, MBD_TEMPLATES, PanelSvg, buildBoard, defaultMBDData, heroItems, mbdMaterial, mbdPalette, mbdSize, useMBDFonts,
   type MBDData, type MBDIndustry, type MBDSpec, type MBDTemplate,
+  MBD_EDITOR,
 } from '@/lib/menuboard-engine';
+import { MenuEditor } from '@/components/MenuEditor';
 import { MB_PRICES } from '@/lib/menubook-engine';
 import { svgFileBlob, svgToPng, svgsToPrintPdf } from '@/lib/svg-export';
 import { downloadBlob } from '@/lib/html-export';
@@ -43,7 +45,7 @@ export default function MenuboardPage() {
   const [photos, setPhotos] = useState<Record<string, string>>({});
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const boardRef = useRef<HTMLDivElement | null>(null);
   const printRefs = useRef<(HTMLDivElement | null)[]>([]);
   const texRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -142,7 +144,7 @@ export default function MenuboardPage() {
                   const td = dirty ? data : defaultMBDData(t.spec.industry);
                   const tm = buildBoard(ts, td);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="mbd-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="mbd-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#E9E3DA] flex items-center justify-center p-2" style={{ aspectRatio: '4 / 3' }}>
                         <BoardSvg model={tm} spec={ts} data={td} photos={photos} logo={logo} idp={`t${t.id}`} style={{ width: '100%', maxHeight: '100%', display: 'block', filter: 'drop-shadow(0 4px 8px rgba(0,0,0,0.25))' }} />
@@ -162,7 +164,12 @@ export default function MenuboardPage() {
                     {MBD_INDUSTRIES.map((i) => <button key={i.id} type="button" onClick={() => setIndustry(i.id)} className={chip(spec.industry === i.id)}>{i.name}</button>)}
                   </div>
                 </div>
-                {MBD_FIELDS.map((f) => (
+                {MBD_FIELDS.map((f) => f.key === 'menu' ? (
+                  <div key={f.key} className="col-span-2">
+                    <span className="mv-label block mb-1.5">Thực đơn</span>
+                    <MenuEditor value={data.menu || ''} onChange={(v) => setField('menu', v)} config={MBD_EDITOR} testId="mbd-menu" />
+                  </div>
+                ) : (
                   <label key={f.key} className={`block ${f.half ? 'col-span-2 sm:col-span-1' : 'col-span-2'}`}>
                     <span className="mv-label block mb-1.5">{f.label}</span>
                     {f.multiline
@@ -267,9 +274,7 @@ export default function MenuboardPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, Object.entries(photos).map(([k, v]) => k + v.length)])} refitKey={`${spec.size}|${spec.panels}|${spec.material}`} debounce={500} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length, Object.entries(photos).map(([k, v]) => k + v.length)])} refitKey={`${spec.size}|${spec.panels}|${spec.material}`} debounce={500} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'rounded-lg bg-[#E4DED4] p-3 flex items-center justify-center'} style={{ aspectRatio: '4 / 3' }}>
               <div ref={boardRef} style={{ width: '100%', aspectRatio: boardAspect, maxHeight: '100%', filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.3))' }} data-testid="mbd-board" data-ready={model ? '1' : '0'}>
                 <BoardSvg {...props} idp="pv" style={{ width: '100%', height: '100%', display: 'block' }} />

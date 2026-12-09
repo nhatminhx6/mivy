@@ -7,7 +7,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  TB_FIELDS, TB_FINISHES, TB_FONTS, TB_FONT_CSS, TB_INDUSTRIES, TB_LAYOUTS, TB_PALETTES, TB_SIZES, TB_STYLES, TB_TEMPLATES,
+  TB_FIELDS, TB_FINISHES, TB_FONTS, TB_FONT_CSS, TB_GU, TB_INDUSTRIES, TB_LAYOUTS, TB_PALETTES, TB_SIZES, TB_STYLES, TB_TEMPLATES,
   TubeMockSvg, TubePartSvg, TubeSheetSvg, defaultTBData, sheetLayout, templateData, tbPalette, tbSize, tubeGeom, useTBFonts,
   type TBData, type TBImage, type TBIndustry, type TBSpec,
 } from '@/lib/tube-engine';
@@ -57,7 +57,8 @@ export default function TubePage() {
   const [dirty, setDirty] = useState(false);
   const [logo, setLogo] = useState<TBImage | null>(null);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [gu, setGu] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const texBody = useRef<HTMLDivElement | null>(null);
   const texLid = useRef<HTMLDivElement | null>(null);
   const texTop = useRef<HTMLDivElement | null>(null);
@@ -154,11 +155,17 @@ export default function TubePage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,460px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${TB_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="tb-gu">
+                {[{ id: 'all', name: 'Tất cả' }, ...TB_GU].map((g) => (
+                  <button key={g.id} type="button" onClick={() => setGu(g.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${gu === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-3 sm:grid-cols-4 xl:grid-cols-6 gap-2.5">
-                {TB_TEMPLATES.map((t) => {
+                {TB_TEMPLATES.filter((t) => gu === 'all' || TB_GU.find((g) => g.id === gu)?.layouts.includes(t.spec.layout)).map((t) => {
                   const on = JSON.stringify(t.spec) === JSON.stringify(spec);
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="tb-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="tb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg overflow-hidden aspect-[3/4] grid place-items-center" style={{ background: 'linear-gradient(180deg,#F5F2EC,#E7E1D6)' }}>
                         <TubeMockSvg spec={t.spec} data={dirty ? data : templateData(t)} logo={logo} style={{ width: '88%', height: '92%', display: 'block' }} />
@@ -284,9 +291,7 @@ export default function TubePage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length || 0])} refitKey={`${spec.size}|${spec.style}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo?.href.length || 0])} refitKey={`${spec.size}|${spec.style}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={`space-y-3 ${tab === '3d' ? 'hidden' : ''}`} data-testid="tb-flat">
               <div className="grid grid-cols-2 gap-2 rounded-lg p-2" style={{ background: 'linear-gradient(180deg,#F5F2EC,#E7E1D6)' }}>
                 <div><div className="text-[10px] text-slate-500 text-center mb-1">Mặt trước</div><TubeMockSvg {...opts} side="front" style={{ width: '100%', height: 260, display: 'block' }} /></div>

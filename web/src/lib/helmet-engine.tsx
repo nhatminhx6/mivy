@@ -47,6 +47,10 @@ export const HM_INKS: HmInk[] = [
   { id: 'blueorange', name: 'Xanh · cam', c: ['#1F5DB5', '#EC7A24'], n: ['Xanh dương', 'Cam'] },
   { id: 'redgold', name: 'Đỏ · vàng đồng', c: ['#B8262B', '#C9962F'], n: ['Đỏ', 'Vàng đồng'] },
   { id: 'black', name: 'Đen · xám', c: ['#17181B', '#62666D'], n: ['Đen', 'Xám'] },
+  { id: 'inkred', name: 'Mực tàu · son', c: ['#1E1A17', '#A8262B'], n: ['Đen mực', 'Đỏ son'] },
+  { id: 'tile', name: 'Xanh gạch · vàng', c: ['#1F4E79', '#D9A441'], n: ['Xanh gạch', 'Vàng'] },
+  { id: 'retro', name: 'Cam đất · vàng', c: ['#E8603C', '#F2B33D'], n: ['Cam đất', 'Vàng'] },
+  { id: 'candy', name: 'Hồng · cam', c: ['#E2557A', '#F29E1F'], n: ['Hồng', 'Cam'] },
 ];
 export const hmInk = (id: string) => HM_INKS.find((t) => t.id === id) || HM_INKS[0];
 
@@ -58,10 +62,11 @@ export const HM_FONTS: HmFont[] = [
   { id: 'bvp', name: 'Be Vietnam', family: 'Be Vietnam Pro', weight: 800 },
   { id: 'baloo', name: 'Baloo', family: 'Baloo 2', weight: 800 },
   { id: 'bungee', name: 'Bungee', family: 'Bungee', weight: 400 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
 ];
 export const hmFont = (id: string) => HM_FONTS.find((f) => f.id === id) || HM_FONTS[0];
 const BODY = 'Be Vietnam Pro';
-export const HM_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Bungee&display=swap');`;
+export const HM_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Montserrat:wght@800&family=Oswald:wght@700&family=Baloo+2:wght@800&family=Bungee&family=Mansalva&display=swap');`;
 
 export function useHmFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -100,7 +105,7 @@ export const HM_FIELDS: HmField[] = [
 ];
 
 interface LayoutDef { id: string; name: string; icon: IconKind; sample: HmData }
-type IconKind = 'swoosh' | 'shield' | 'wheel' | 'drop' | 'star' | 'helmet' | 'none';
+type IconKind = 'swoosh' | 'shield' | 'wheel' | 'drop' | 'star' | 'helmet' | 'none' | 'enso' | 'tile' | 'sun' | 'heart';
 export const HM_LAYOUTS: LayoutDef[] = [
   { id: 'bank', name: 'Ngân hàng', icon: 'swoosh', sample: { brand: 'AN KHANG BANK', slogan: 'Đồng hành an toàn mọi nẻo đường', hotline: '1900 6868', web: 'ankhangbank.vn' } },
   { id: 'insurance', name: 'Bảo hiểm', icon: 'shield', sample: { brand: 'BẢO HIỂM THU HÀ', slogan: 'Đội mũ bảo hiểm – Bảo vệ chính mình', hotline: '1800 1234', web: 'baohiemthuha.vn' } },
@@ -108,7 +113,15 @@ export const HM_LAYOUTS: LayoutDef[] = [
   { id: 'paint', name: 'Hãng sơn', icon: 'drop', sample: { brand: 'SƠN GIA KHÁNH', slogan: 'Sắc màu bền đẹp cho mọi nhà', hotline: '1900 9090', web: 'songiakhanh.vn' } },
   { id: 'school', name: 'Mũ học sinh', icon: 'star', sample: { brand: 'TRƯỜNG TH AN KHANG', slogan: 'An toàn đến trường', hotline: '028 3812 3456', web: 'thankhang.edu.vn' } },
   { id: 'safety', name: 'An toàn giao thông', icon: 'helmet', sample: { brand: 'AN KHANG GROUP', slogan: 'Đội mũ bảo hiểm – Bảo vệ chính mình', hotline: '1900 6868', web: 'ankhang.vn' } },
+  { id: 'enso', name: 'Thư pháp', icon: 'enso', sample: { brand: 'Trà Quán Gia Khánh', slogan: 'Chậm lại một nhịp — an toàn mỗi chuyến đi', hotline: '0909 123 456', web: 'traquangiakhanh.vn' } },
+  { id: 'tile', name: 'Gạch bông', icon: 'tile', sample: { brand: 'Sài Gòn Xưa', slogan: 'Đi chậm — nhìn rõ — về nhà an toàn', hotline: '028 3812 3456', web: 'saigonxua.vn' } },
+  { id: 'retro', name: 'Retro 70s', icon: 'sun', sample: { brand: 'QUỐC BẢO MOTOR', slogan: 'Since 1985 · chạy êm mọi nẻo đường', hotline: '0909 123 456', web: 'quocbaomotor.vn' } },
+  { id: 'cute', name: 'Dễ thương', icon: 'heart', sample: { brand: 'Bé Bảo Ngọc', slogan: 'Bé đội mũ — ba mẹ yên tâm', hotline: '0909 123 456', web: 'mamnonbaongoc.vn' } },
   { id: 'minimal', name: 'Tối giản', icon: 'none', sample: { brand: 'AN KHANG', slogan: 'Quà tặng khách hàng thân thiết', hotline: '0909 123 456', web: 'ankhang.vn' } },
+];
+/** phong cách = bố cục riêng (biểu tượng + dải trang trí + font + mực) */
+export const HM_STYLES: { id: string; name: string }[] = [
+  { id: 'enso', name: 'Thư pháp' }, { id: 'tile', name: 'Gạch bông' }, { id: 'retro', name: 'Retro 70s' }, { id: 'cute', name: 'Dễ thương' },
 ];
 export const hmLayout = (id: string) => HM_LAYOUTS.find((l) => l.id === id) || HM_LAYOUTS[0];
 export const defaultHmData = (layout = 'bank'): HmData => ({ ...hmLayout(layout).sample });
@@ -142,7 +155,73 @@ export const HM_TEMPLATES: HmTemplate[] = [
   T('safety-white', 'ATGT trắng', { layout: 'safety', shell: 'white', ink: 'blueorange', font: 'bvp' }),
   T('safety-orange', 'ATGT cam', { layout: 'safety', shell: 'orange', ink: 'black', font: 'montserrat', visor: true }),
   T('minimal-white', 'Tối giản trắng', { layout: 'minimal', shell: 'white', ink: 'black', font: 'montserrat', inks: 1, back: false }),
+  T('st-enso-white', 'Thư pháp · trắng', { layout: 'enso', shell: 'white', ink: 'inkred', font: 'brush' }),
+  T('st-enso-silver', 'Thư pháp · bạc', { layout: 'enso', shell: 'silver', ink: 'inkred', font: 'brush', kind: 'three4', finish: 'matte' }),
+  T('st-tile-white', 'Gạch bông · trắng', { layout: 'tile', shell: 'white', ink: 'tile', font: 'montserrat' }),
+  T('st-tile-yellow', 'Gạch bông · vàng', { layout: 'tile', shell: 'yellow', ink: 'navyred', font: 'montserrat', visor: true }),
+  T('st-retro-white', 'Retro · trắng', { layout: 'retro', shell: 'white', ink: 'retro', font: 'bungee', kind: 'three4' }),
+  T('st-retro-navy', 'Retro · navy', { layout: 'retro', shell: 'navy', ink: 'retro', font: 'bungee', finish: 'matte' }),
+  T('st-cute-pink', 'Dễ thương · hồng', { layout: 'cute', shell: 'pink', ink: 'navyred', font: 'baloo', visor: true }),
+  T('st-cute-white', 'Dễ thương · trắng', { layout: 'cute', shell: 'white', ink: 'candy', font: 'baloo' }),
+  T('st-tile-silver', 'Gạch bông · bạc', { layout: 'tile', shell: 'silver', ink: 'tile', font: 'playfair', kind: 'three4' }),
+  T('st-retro-yellow', 'Retro · vàng', { layout: 'retro', shell: 'yellow', ink: 'navyred', font: 'bungee' }),
   T('minimal-navy', 'Tối giản navy nhám', { layout: 'minimal', shell: 'navy', ink: 'white', font: 'oswald', inks: 1, finish: 'matte', back: false }),
+  T('st-enso-yellow', 'Thư pháp · vàng', { layout: 'enso', shell: 'yellow', ink: 'inkred', font: 'brush' }),
+  T('st-tile-navy', 'Gạch bông · navy', { layout: 'tile', shell: 'navy', ink: 'white', font: 'montserrat', finish: 'matte' }),
+  T('st-retro-silver', 'Retro · bạc', { layout: 'retro', shell: 'silver', ink: 'retro', font: 'bungee', kind: 'three4' }),
+  T('st-cute-yellow', 'Dễ thương · vàng', { layout: 'cute', shell: 'yellow', ink: 'navyred', font: 'baloo', visor: true }),
+  T('st-enso-black', 'Thư pháp · đen', { layout: 'enso', shell: 'black', ink: 'white', font: 'brush' }),
+  T('st-tile-blue', 'Gạch bông · xanh', { layout: 'tile', shell: 'blue', ink: 'white', font: 'montserrat' }),
+  T('st-retro-orange', 'Retro · cam', { layout: 'retro', shell: 'orange', ink: 'black', font: 'bungee' }),
+  T('st-cute-green', 'Dễ thương · xanh lá', { layout: 'cute', shell: 'green', ink: 'white', font: 'baloo', visor: true }),
+  T('st-enso-red', 'Thư pháp · đỏ', { layout: 'enso', shell: 'red', ink: 'white', font: 'brush' }),
+  T('st-tile-green', 'Gạch bông · xanh lá', { layout: 'tile', shell: 'green', ink: 'white', font: 'montserrat' }),
+  T('st-retro-pink', 'Retro · hồng', { layout: 'retro', shell: 'pink', ink: 'navyred', font: 'bungee' }),
+  T('st-cute-blue', 'Dễ thương · xanh dương', { layout: 'cute', shell: 'blue', ink: 'white', font: 'baloo', visor: true }),
+  T('m76-minimal-red', 'Tối giản nón đỏ', { layout: 'minimal', shell: 'red', ink: 'whiteblue', font: 'montserrat' }),
+  T('m76-safety-yellow', 'An toàn giao thông nón vàng', { layout: 'safety', shell: 'yellow', ink: 'blackred', font: 'bvp' }),
+  T('m76-tile-pink', 'Gạch bông nón hồng', { layout: 'tile', shell: 'pink', ink: 'tile', font: 'montserrat', kind: 'three4' }),
+  T('m76-enso-pink', 'Thư pháp nón hồng', { layout: 'enso', shell: 'pink', ink: 'inkred', font: 'brush' }),
+  T('m76-minimal-green', 'Tối giản nón xanh lá', { layout: 'minimal', shell: 'green', ink: 'white', font: 'bvp', visor: true }),
+  T('m76-dealer-green', 'Đại lý xe nón xanh lá', { layout: 'dealer', shell: 'green', ink: 'whiteblue', font: 'montserrat', visor: true }),
+  T('m76-retro-green', 'Retro nón xanh lá', { layout: 'retro', shell: 'green', ink: 'white', font: 'bungee' }),
+  T('m76-paint-pink', 'Hãng sơn nón hồng', { layout: 'paint', shell: 'pink', ink: 'navyred', font: 'montserrat' }),
+  T('m76-dealer-yellow', 'Đại lý xe nón vàng', { layout: 'dealer', shell: 'yellow', ink: 'navyred', font: 'montserrat' }),
+  T('m76-safety-black', 'An toàn giao thông nón đen', { layout: 'safety', shell: 'black', ink: 'whiteblue', font: 'oswald' }),
+  T('m76-retro-blue', 'Retro nón xanh dương', { layout: 'retro', shell: 'blue', ink: 'white', font: 'bungee', visor: true }),
+  T('m76-enso-green', 'Thư pháp nón xanh lá', { layout: 'enso', shell: 'green', ink: 'white', font: 'brush' }),
+  T('m76-cute-silver', 'Dễ thương nón bạc', { layout: 'cute', shell: 'silver', ink: 'candy', font: 'baloo', kind: 'three4' }),
+  T('m76-paint-silver', 'Hãng sơn nón bạc', { layout: 'paint', shell: 'silver', ink: 'navyred', font: 'bvp', kind: 'three4' }),
+  T('m76-cute-black', 'Dễ thương nón đen', { layout: 'cute', shell: 'black', ink: 'white', font: 'baloo' }),
+  T('m76-tile-orange', 'Gạch bông nón cam', { layout: 'tile', shell: 'orange', ink: 'black', font: 'montserrat', kind: 'three4' }),
+  T('m92-safety-navy', 'An toàn giao thông nón navy', { layout: 'safety', shell: 'navy', ink: 'whiteblue', font: 'oswald', finish: 'matte' }),
+  T('m92-safety-red', 'An toàn giao thông nón đỏ', { layout: 'safety', shell: 'red', ink: 'white', font: 'bvp', finish: 'matte' }),
+  T('m92-dealer-navy', 'Đại lý xe nón navy', { layout: 'dealer', shell: 'navy', ink: 'whiteblue', font: 'montserrat', visor: true }),
+  T('m92-retro-black', 'Retro nón đen', { layout: 'retro', shell: 'black', ink: 'white', font: 'bungee', kind: 'three4' }),
+  T('m92-cute-navy', 'Dễ thương nón navy', { layout: 'cute', shell: 'navy', ink: 'whiteblue', font: 'baloo' }),
+  T('m92-dealer-silver', 'Đại lý xe nón bạc', { layout: 'dealer', shell: 'silver', ink: 'blackred', font: 'oswald', visor: true }),
+  T('m92-tile-black', 'Gạch bông nón đen', { layout: 'tile', shell: 'black', ink: 'whiteblue', font: 'montserrat', visor: true }),
+  T('m92-cute-orange', 'Dễ thương nón cam', { layout: 'cute', shell: 'orange', ink: 'black', font: 'baloo' }),
+  T('m92-school-red', 'Mũ học sinh nón đỏ', { layout: 'school', shell: 'red', ink: 'white', font: 'bvp', kind: 'three4' }),
+  T('m92-enso-blue', 'Thư pháp nón xanh dương', { layout: 'enso', shell: 'blue', ink: 'white', font: 'brush', kind: 'three4' }),
+  T('m92-school-black', 'Mũ học sinh nón đen', { layout: 'school', shell: 'black', ink: 'white', font: 'baloo', finish: 'matte' }),
+  T('m92-minimal-yellow', 'Tối giản nón vàng', { layout: 'minimal', shell: 'yellow', ink: 'black', font: 'montserrat', finish: 'matte' }),
+  T('m108-bank-black', 'Ngân hàng nón đen', { layout: 'bank', shell: 'black', ink: 'white', font: 'oswald', visor: true }),
+  T('m108-insurance-silver', 'Bảo hiểm nón bạc', { layout: 'insurance', shell: 'silver', ink: 'navyred', font: 'montserrat', finish: 'matte' }),
+  T('m108-dealer-pink', 'Đại lý xe nón hồng', { layout: 'dealer', shell: 'pink', ink: 'navyred', font: 'bungee', kind: 'three4' }),
+  T('m108-paint-orange', 'Hãng sơn nón cam', { layout: 'paint', shell: 'orange', ink: 'white', font: 'baloo', method: 'uv' }),
+  T('m108-school-silver', 'Mũ học sinh màu bạc', { layout: 'school', shell: 'silver', ink: 'navyred', font: 'bvp', kind: 'three4' }),
+  T('m108-safety-blue', 'An toàn giao thông nón xanh dương', { layout: 'safety', shell: 'blue', ink: 'white', font: 'oswald' }),
+  T('m108-enso-orange', 'Thư pháp nón cam', { layout: 'enso', shell: 'orange', ink: 'white', font: 'brush' }),
+  T('m108-tile-red', 'Gạch bông nón đỏ', { layout: 'tile', shell: 'red', ink: 'whiteblue', font: 'montserrat', kind: 'three4' }),
+  T('m108-retro-red', 'Retro 70s nón đỏ', { layout: 'retro', shell: 'red', ink: 'white', font: 'bungee' }),
+  T('m108-cute-red', 'Dễ thương nón đỏ', { layout: 'cute', shell: 'red', ink: 'white', font: 'baloo' }),
+  T('m108-minimal-pink', 'Tối giản nón hồng', { layout: 'minimal', shell: 'pink', ink: 'navyred', font: 'oswald', inks: 1, finish: 'matte', back: false }),
+  T('m108-bank-green', 'Ngân hàng nón xanh lá', { layout: 'bank', shell: 'green', ink: 'white', font: 'montserrat' }),
+  T('m108-insurance-red', 'Bảo hiểm nón đỏ', { layout: 'insurance', shell: 'red', ink: 'whiteblue', font: 'bvp', visor: true }),
+  T('m108-dealer-orange', 'Đại lý xe nón cam', { layout: 'dealer', shell: 'orange', ink: 'white', font: 'oswald', finish: 'matte', method: 'uv' }),
+  T('m108-paint-blue', 'Hãng sơn nón xanh dương', { layout: 'paint', shell: 'blue', ink: 'white', font: 'montserrat' }),
+  T('m108-school-navy', 'Mũ học sinh màu navy', { layout: 'school', shell: 'navy', ink: 'white', font: 'baloo' }),
 ];
 
 export const hmPositions = (spec: HmSpec): HmPos[] => ['front' as HmPos, ...(spec.left ? ['left' as HmPos] : []), ...(spec.right ? ['right' as HmPos] : []), ...(spec.back ? ['back' as HmPos] : [])];
@@ -271,6 +350,22 @@ function icon(ctx: Ctx, kind: IconKind, cx: number, cy: number, d: number) {
     for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, rr = i % 2 ? r * 0.42 : r; pts.push(`${(cx + Math.cos(a) * rr).toFixed(2)},${(cy + Math.sin(a) * rr).toFixed(2)}`); }
     shape(ctx, 1, <polygon points={pts.join(' ')} fill={c1} />);
     shape(ctx, k2, <circle cx={cx} cy={cy + r * 0.05} r={r * 0.18} fill={c2} />);
+  } else if (kind === 'enso') {
+    const a0 = -1.2, a1 = a0 + Math.PI * 1.74, R = r * 0.86, P = (a: number) => `${(cx + R * Math.cos(a)).toFixed(2)} ${(cy + R * Math.sin(a)).toFixed(2)}`, q = r * 0.42;
+    shape(ctx, 1, <path d={`M${P(a0)}A${R} ${R} 0 1 1 ${P(a1)}`} fill="none" stroke={c1} strokeWidth={d * 0.1} strokeLinecap="round" />);
+    shape(ctx, k2, <rect x={cx + r * 0.42} y={cy + r * 0.42} width={q} height={q} fill={c2} />);
+  } else if (kind === 'tile') {
+    const t = r * 1.8, x = cx - t / 2, y = cy - t / 2, m = t / 2;
+    shape(ctx, 1, <path fillRule="evenodd" d={`M${x} ${y}h${t}v${t}h${-t}Z M${x + m} ${y + t * 0.12}L${x + t * 0.88} ${y + m}L${x + m} ${y + t * 0.88}L${x + t * 0.12} ${y + m}Z`} fill={c1} />);
+    shape(ctx, k2, <circle cx={cx} cy={cy} r={t * 0.14} fill={c2} />);
+  } else if (kind === 'sun') {
+    const by = cy + r * 0.55;
+    [0, 1, 2].forEach((i) => { const rr = r * (0.95 - i * 0.28); shape(ctx, i % 2 ? k2 : 1, <path d={`M${cx - rr} ${by}A${rr} ${rr} 0 0 1 ${cx + rr} ${by}`} fill="none" stroke={i % 2 ? c2 : c1} strokeWidth={d * 0.09} />); });
+    shape(ctx, 1, <rect x={cx - r} y={by + d * 0.06} width={r * 2} height={d * 0.07} fill={c1} />);
+  } else if (kind === 'heart') {
+    const hp = (x: number, y: number, s2: number) => `M${x} ${y + s2 * 0.35}C${x - s2 * 0.9} ${y - s2 * 0.2} ${x - s2 * 0.45} ${y - s2 * 0.85} ${x} ${y - s2 * 0.35}C${x + s2 * 0.45} ${y - s2 * 0.85} ${x + s2 * 0.9} ${y - s2 * 0.2} ${x} ${y + s2 * 0.35}Z`;
+    shape(ctx, 1, <path d={hp(cx - r * 0.12, cy + r * 0.1, r * 1.35)} fill={c1} />);
+    shape(ctx, k2, <path d={hp(cx + r * 0.62, cy - r * 0.55, r * 0.6)} fill={c2} />);
   } else if (kind === 'helmet') {
     shape(ctx, 1, <path d={`M${cx - r} ${cy + r * 0.38} A${r} ${r * 0.95} 0 0 1 ${cx + r} ${cy + r * 0.38} L${cx + r * 1.0} ${cy + r * 0.52} L${cx - r * 1.0} ${cy + r * 0.52}Z`} fill={c1} />);
     shape(ctx, k2, <path d={`M${cx - r * 0.5} ${cy - r * 0.4} Q${cx - r * 0.1} ${cy - r * 0.72} ${cx + r * 0.42} ${cy - r * 0.46}`} fill="none" stroke={c2} strokeWidth={d * 0.08} strokeLinecap="round" />);
@@ -334,6 +429,17 @@ export function hmArtItems({ spec, data, pos, logo, logoMask, uid = 'hm' }: HmAr
       [[0.12, 0.86, 0.06], [0.2, 0.9, 0.035], [0.86, 0.84, 0.05], [0.93, 0.9, 0.03]].forEach(([x, y, r], i) => shape(ctx, i % 2 ? 1 : k2, <circle cx={W * x} cy={H * y} r={H * r} fill={i % 2 ? ctx.c1 : (ctx.mono ? ctx.c1 : ctx.c2)} />));
     } else if (L.id === 'school') {
       for (let i = 0; i < 5; i++) { const cx = W * (0.3 + i * 0.1); shape(ctx, k2, <circle cx={cx} cy={H - pad - bandH * 0.3} r={bandH * 0.22} fill={ctx.mono ? ctx.c1 : ctx.c2} />); }
+    } else if (L.id === 'enso') {
+      shape(ctx, k2, <path d={`M${pad} ${H - pad - bandH * 0.3} Q${W * 0.3} ${H - pad - bandH * 0.75} ${W * 0.62} ${H - pad - bandH * 0.45} T${W - pad} ${H - pad - bandH * 0.5}`} fill="none" stroke={ctx.mono ? ctx.c1 : ctx.c2} strokeWidth={bandH * 0.2} strokeLinecap="round" />);
+    } else if (L.id === 'tile') {
+      const t = bandH * 0.62, n = Math.floor((W - pad * 2) / (t * 1.15)), x0 = (W - n * t * 1.15 + t * 0.15) / 2, y = H - pad - t;
+      for (let i = 0; i < n; i++) { const x = x0 + i * t * 1.15, m = t / 2; shape(ctx, i % 2 ? k2 : 1, <path fillRule="evenodd" d={`M${x} ${y}h${t}v${t}h${-t}Z M${x + m} ${y + t * 0.14}L${x + t * 0.86} ${y + m}L${x + m} ${y + t * 0.86}L${x + t * 0.14} ${y + m}Z`} fill={i % 2 ? (ctx.mono ? ctx.c1 : ctx.c2) : ctx.c1} />); }
+    } else if (L.id === 'retro') {
+      for (let i = 0; i < 3; i++) shape(ctx, i % 2 ? k2 : 1, <rect x={pad} y={H - pad - bandH * (0.95 - i * 0.33)} width={W - pad * 2} height={bandH * 0.2} fill={i % 2 ? (ctx.mono ? ctx.c1 : ctx.c2) : ctx.c1} />);
+    } else if (L.id === 'cute') {
+      const rr = bandH * 0.22, n = Math.floor((W - pad * 2) / (rr * 2)), x0 = (W - n * rr * 2) / 2; let d = `M${x0} ${H - pad - bandH * 0.25}`;
+      for (let i = 0; i < n; i++) d += `a${rr} ${rr} 0 0 1 ${rr * 2} 0`;
+      shape(ctx, k2, <path d={d} fill="none" stroke={ctx.mono ? ctx.c1 : ctx.c2} strokeWidth={bandH * 0.12} strokeLinecap="round" />);
     } else if (L.id === 'insurance') {
       shape(ctx, k2, <rect x={pad} y={H - pad - bandH * 0.55} width={W - pad * 2} height={bandH * 0.22} rx={bandH * 0.11} fill={ctx.mono ? ctx.c1 : ctx.c2} />);
     }

@@ -5,7 +5,7 @@
 import { useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Box, Download, FileDown, ImagePlus, Loader2, TriangleAlert, X } from 'lucide-react';
 import {
-  DS_FABRICS, DS_FONTS, DS_FONT_CSS, DS_INKS, DS_LAYOUTS, DS_MATERIALS, DS_SAMPLES, DS_SIZES, DS_TEMPLATES,
+  DS_FABRICS, DS_FONTS, DS_FONT_CSS, DS_INKS, DS_LAYOUTS, DS_MATERIALS, DS_SAMPLES, DS_SIZES, DS_STYLES, DS_TEMPLATES,
   DrawstringSvg, defaultDSData, dsFabric, dsFields, dsLayout, dsLowContrast, dsMapInk, dsSize, dsUsedInks, useDSFonts,
   type DSData, type DSMaterial, type DSSpec,
 } from '@/lib/drawstring-engine';
@@ -71,7 +71,8 @@ export default function DrawstringPage() {
   const [dirty, setDirty] = useState(false);
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const view3d = useRef<Mockup3DHandle | null>(null);
   const frontRef = useRef<HTMLDivElement | null>(null);
   const backRef = useRef<HTMLDivElement | null>(null);
@@ -184,13 +185,19 @@ export default function DrawstringPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn mẫu (${DS_TEMPLATES.length})`}>
+              <div className="mb-2.5 flex flex-wrap gap-1.5" data-testid="ds-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...DS_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-xs font-medium ${styleFilter === st.id ? 'border-indigo-400 bg-indigo-500/15 text-mv-fg' : 'border-mv-hair text-slate-300'}`}>{st.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {DS_TEMPLATES.map((t) => {
+                {DS_TEMPLATES.filter((t) => styleFilter === 'all' || DS_STYLES.find((st) => st.id === styleFilter)?.layout === t.spec.layout).map((t) => {
                   const on = spec.layout === t.spec.layout && spec.fabric === t.spec.fabric && spec.inks === t.spec.inks && spec.font === t.spec.font;
                   const tspec = { ...spec, ...t.spec };
                   const tdata = dirty ? switchLayoutData(data, spec.layout, t.spec.layout) : DS_SAMPLES[t.spec.layout];
                   return (
-                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="ds-tpl"
+                    <button key={t.id} type="button" onClick={() => pickTemplate(t)} data-testid="ds-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg p-[9%]" style={{ background: dsFabric(t.spec.fabric).color }}>
                         <div style={{ aspectRatio: ratio }}>
@@ -319,9 +326,7 @@ export default function DrawstringPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={spec.size} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={spec.size} debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             {tab === 'flat' && (
               <div className="space-y-2" data-testid="ds-flat">
                 <div><div className="text-[11px] text-slate-400 mb-1">Mặt trước · vùng in {sz.pw / 10}×{sz.ph / 10}cm</div>{designBox('front')}</div>

@@ -26,9 +26,11 @@ export const AF_FONTS: AFFont[] = [
   { id: 'oswald', name: 'Đứng gọn', family: 'Oswald', weight: 700 },
   { id: 'montserrat', name: 'Đậm hiện đại', family: 'Montserrat', weight: 800 },
   { id: 'playfair', name: 'Sang trọng', family: 'Playfair Display', weight: 800 },
+  { id: 'brush', name: 'Bút lông', family: 'Mansalva', weight: 400 },
+  { id: 'bungee', name: 'Retro khối', family: 'Bungee', weight: 400 },
 ];
 export const afFont = (id: string) => AF_FONTS.find((f) => f.id === id) || AF_FONTS[0];
-export const AF_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Baloo+2:wght@600;800&family=Dancing+Script:wght@700&family=Oswald:wght@700&family=Montserrat:wght@800&family=Playfair+Display:wght@800&display=swap');`;
+export const AF_FONT_CSS = `@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;800&family=Baloo+2:wght@600;800&family=Dancing+Script:wght@700&family=Oswald:wght@700&family=Montserrat:wght@800&family=Playfair+Display:wght@800&family=Mansalva&family=Bungee&display=swap');`;
 
 export function useAFFonts(): boolean {
   const [ready, setReady] = useState(false);
@@ -58,7 +60,7 @@ export function useAFFonts(): boolean {
 }
 
 // ---------- bảng màu (mỗi bảng thuộc 1 phong cách) ----------
-export type AFStyle = 'chalk' | 'modern' | 'wood';
+export type AFStyle = 'chalk' | 'modern' | 'wood' | 'ink' | 'tile' | 'retro' | 'cute';
 export interface AFPalette {
   id: string; name: string; style: AFStyle; dark: boolean;
   bg: string; bg2: string; ink: string; sub: string; accent: string; accent2: string; accent3: string; onAccent: string;
@@ -73,9 +75,21 @@ export const AF_PALETTES: AFPalette[] = [
   { id: 'modern-navy', name: 'Navy vàng', style: 'modern', dark: true, bg: '#13233F', bg2: '#1C3157', ink: '#F4F1EA', sub: '#B9C2D3', accent: '#E7B34A', accent2: '#5FA8D3', accent3: '#F28482', onAccent: '#13233F' },
   { id: 'wood-walnut', name: 'Gỗ óc chó', style: 'wood', dark: true, bg: '#5B3A22', bg2: '#6E4729', ink: '#FFF3DE', sub: '#EBD5B5', accent: '#FFB55C', accent2: '#F3D27A', accent3: '#B7E4C7', onAccent: '#3A2414' },
   { id: 'wood-oak', name: 'Gỗ sồi', style: 'wood', dark: true, bg: '#93643A', bg2: '#A47244', ink: '#FFF8EC', sub: '#FBE8CC', accent: '#FFE08A', accent2: '#FFFFFF', accent3: '#CDEAC0', onAccent: '#4A2F17' },
+  { id: 'chalk-brown', name: 'Bảng nâu phấn', style: 'chalk', dark: true, bg: '#3A2A22', bg2: '#4A372D', ink: '#F6EEDF', sub: '#D8CBB8', accent: '#F2C46D', accent2: '#F4A39A', accent3: '#A8D8C8', onAccent: '#3A2A22' },
+  { id: 'modern-mint', name: 'Bạc hà tươi', style: 'modern', dark: false, bg: '#F0FAF6', bg2: '#D9F2E8', ink: '#123A30', sub: '#4F7368', accent: '#0F8A6C', accent2: '#F4A261', accent3: '#E05780', onAccent: '#FFFFFF' },
+  { id: 'ink-paper', name: 'Giấy dó mực tàu', style: 'ink', dark: false, bg: '#F3EBDA', bg2: '#E6D9BE', ink: '#1E1A17', sub: '#5E544A', accent: '#A8262B', accent2: '#1E1A17', accent3: '#8A7F70', onAccent: '#F3EBDA' },
+  { id: 'tile-blue', name: 'Gạch bông lam', style: 'tile', dark: false, bg: '#F4EEE0', bg2: '#E4D8BE', ink: '#1F4E79', sub: '#4A6E8F', accent: '#1F4E79', accent2: '#D9A441', accent3: '#9FB8CC', onAccent: '#FFFFFF' },
+  { id: 'retro-70s', name: 'Retro 70s', style: 'retro', dark: false, bg: '#F3E6CF', bg2: '#EBD5B0', ink: '#3A2418', sub: '#7A5238', accent: '#E8603C', accent2: '#F2B33D', accent3: '#2E8C83', onAccent: '#FFFFFF' },
+  { id: 'cute-candy', name: 'Kẹo hồng', style: 'cute', dark: false, bg: '#FDE7EE', bg2: '#FBD0DD', ink: '#5B2340', sub: '#9A5677', accent: '#E2557A', accent2: '#FFB84C', accent3: '#8FD3E8', onAccent: '#FFFFFF' },
+  { id: 'wood-ash', name: 'Gỗ tần bì', style: 'wood', dark: false, bg: '#E7D3B3', bg2: '#DCC39C', ink: '#3A2614', sub: '#5A4026', accent: '#8A3218', accent2: '#2F6B4F', accent3: '#C98A2E', onAccent: '#FFF8EC' },
+  { id: 'modern-coral', name: 'San hô', style: 'modern', dark: false, bg: '#FFF4EF', bg2: '#FFE2D6', ink: '#3A160D', sub: '#7A5144', accent: '#E8553A', accent2: '#2E6F8E', accent3: '#F2B544', onAccent: '#FFFFFF' },
+  { id: 'modern-ocean', name: 'Biển sâu', style: 'modern', dark: true, bg: '#0E2F4A', bg2: '#163F60', ink: '#F4F1EA', sub: '#BFD3E3', accent: '#F2B544', accent2: '#7CC6E8', accent3: '#F28482', onAccent: '#0E2F4A' },
+  { id: 'modern-lavender', name: 'Oải hương', style: 'modern', dark: false, bg: '#F5F1FB', bg2: '#E6DDF5', ink: '#2E2147', sub: '#6B5C8A', accent: '#7D5BB8', accent2: '#E7A33E', accent3: '#4FA88A', onAccent: '#FFFFFF' },
+  { id: 'chalk-navy', name: 'Bảng đen navy', style: 'chalk', dark: true, bg: '#1C2538', bg2: '#26324A', ink: '#EEF1F6', sub: '#C2C9D6', accent: '#F7D06B', accent2: '#F4A3B5', accent3: '#9AD8C6', onAccent: '#1C2538' },
 ];
 export const afPalette = (id: string) => AF_PALETTES.find((p) => p.id === id) || AF_PALETTES[0];
-export const AF_STYLE_NAME: Record<AFStyle, string> = { chalk: 'Bảng đen phấn', modern: 'Hiện đại sáng', wood: 'Gỗ mộc' };
+export const AF_STYLE_NAME: Record<AFStyle, string> = { chalk: 'Bảng đen phấn', modern: 'Hiện đại sáng', wood: 'Gỗ mộc', ink: 'Thư pháp', tile: 'Gạch bông', retro: 'Retro 70s', cute: 'Dễ thương' };
+export const AF_STYLE_IDS: AFStyle[] = ['chalk', 'modern', 'wood', 'ink', 'tile', 'retro', 'cute'];
 
 // ---------- bố cục ----------
 export type AFLayoutId = 'menu' | 'promo' | 'hours' | 'food' | 'service' | 'welcome';
@@ -122,6 +136,152 @@ export const AF_TEMPLATES: AFTemplate[] = [
   { id: 'spa-pink', name: 'Nail · hồng', shop: 'spa', spec: { front: 'service', back: 'promo', palette: 'modern-pink', font: 'dancing', art: 'spa' } },
   { id: 'spa-welcome-cream', name: 'Khai trương spa · kem', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'modern-cream', font: 'playfair', art: 'party' } },
   { id: 'spa-promo-navy', name: 'Ưu đãi spa · navy', shop: 'spa', spec: { front: 'promo', back: 'service', palette: 'modern-navy', font: 'montserrat', art: 'spa' } },
+  { id: 'cafe-chalk-brown', name: 'Menu cà phê · bảng nâu', shop: 'cafe', spec: { front: 'menu', back: 'hours', palette: 'chalk-brown', font: 'dancing', art: 'coffee' } },
+  { id: 'cafe-ash', name: 'Menu cà phê · gỗ tần bì', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'wood-ash', font: 'oswald', art: 'coffee' } },
+  { id: 'cafe-welcome-mint', name: 'Khai trương cà phê · bạc hà', shop: 'cafe', spec: { front: 'welcome', back: 'menu', palette: 'modern-mint', font: 'baloo', art: 'party' } },
+  { id: 'tea-mint', name: 'Menu trà trái cây · bạc hà', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'modern-mint', font: 'baloo', art: 'boba' } },
+  { id: 'tea-hours-brown', name: 'Giờ mở cửa trà sữa · bảng nâu', shop: 'tea', spec: { front: 'hours', back: 'menu', palette: 'chalk-brown', font: 'baloo', art: 'boba' } },
+  { id: 'tea-promo-ash', name: 'Combo trà sữa · gỗ', shop: 'tea', spec: { front: 'promo', back: 'menu', palette: 'wood-ash', font: 'montserrat', art: 'boba' } },
+  { id: 'food-ash', name: 'Quán ăn · gỗ tần bì', shop: 'food', spec: { front: 'food', back: 'hours', palette: 'wood-ash', font: 'playfair', art: 'bowl' } },
+  { id: 'food-chalk-brown', name: 'Món ngon · bảng nâu', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'chalk-brown', font: 'dancing', art: 'bowl' } },
+  { id: 'food-hours-mint', name: 'Giờ mở cửa quán ăn · bạc hà', shop: 'food', spec: { front: 'hours', back: 'food', palette: 'modern-mint', font: 'montserrat', art: 'bowl' } },
+  { id: 'st-ink-tea', name: 'Trà quán · thư pháp', shop: 'tea', spec: { front: 'menu', back: 'hours', palette: 'ink-paper', font: 'brush', art: 'boba' } },
+  { id: 'st-ink-food', name: 'Quán ăn · thư pháp', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'ink-paper', font: 'brush', art: 'bowl' } },
+  { id: 'st-tile-cafe', name: 'Cà phê xưa · gạch bông', shop: 'cafe', spec: { front: 'menu', back: 'hours', palette: 'tile-blue', font: 'playfair', art: 'coffee' } },
+  { id: 'st-tile-welcome', name: 'Khai trương · gạch bông', shop: 'food', spec: { front: 'welcome', back: 'food', palette: 'tile-blue', font: 'playfair', art: 'party' } },
+  { id: 'st-retro-cafe', name: 'Cà phê · retro 70s', shop: 'cafe', spec: { front: 'promo', back: 'menu', palette: 'retro-70s', font: 'bungee', art: 'coffee' } },
+  { id: 'st-retro-hours', name: 'Giờ mở cửa · retro', shop: 'food', spec: { front: 'hours', back: 'food', palette: 'retro-70s', font: 'bungee', art: 'bowl' } },
+  { id: 'st-cute-tea', name: 'Trà sữa · kẹo hồng', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'cute-candy', font: 'baloo', art: 'boba' } },
+  { id: 'st-cute-spa', name: 'Nail · kẹo hồng', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'cute-candy', font: 'baloo', art: 'spa' } },
+  { id: 'spa-mint', name: 'Spa · bạc hà', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'modern-mint', font: 'playfair', art: 'spa' } },
+  { id: 'm60-cafe-menu-modern-coral-0', name: 'Menu cà phê · san hô', shop: 'cafe', spec: { front: 'menu', back: 'hours', palette: 'modern-coral', font: 'baloo', art: 'coffee' } },
+  { id: 'm60-tea-menu-modern-lavender-1', name: 'Trà sữa · oải hương', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'modern-lavender', font: 'baloo', art: 'boba' } },
+  { id: 'm60-food-food-modern-ocean-2', name: 'Quán ăn · biển sâu', shop: 'food', spec: { front: 'food', back: 'hours', palette: 'modern-ocean', font: 'montserrat', art: 'bowl' } },
+  { id: 'm60-spa-service-modern-lavender-3', name: 'Spa · oải hương', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'modern-lavender', font: 'playfair', art: 'spa' } },
+  { id: 'm60-cafe-promo-chalk-navy-4', name: 'Combo · bảng navy', shop: 'cafe', spec: { front: 'promo', back: 'menu', palette: 'chalk-navy', font: 'dancing', art: 'coffee' } },
+  { id: 'm60-food-welcome-modern-coral-5', name: 'Khai trương · san hô', shop: 'food', spec: { front: 'welcome', back: 'food', palette: 'modern-coral', font: 'montserrat', art: 'party' } },
+  { id: 'm60-tea-promo-modern-coral-6', name: 'Khuyến mãi trà sữa · san hô', shop: 'tea', spec: { front: 'promo', back: 'menu', palette: 'modern-coral', font: 'baloo', art: 'boba' } },
+  { id: 'm60-cafe-hours-modern-ocean-7', name: 'Giờ mở cửa · biển sâu', shop: 'cafe', spec: { front: 'hours', back: 'menu', palette: 'modern-ocean', font: 'playfair', art: 'coffee' } },
+  { id: 'm60-spa-welcome-modern-ocean-8', name: 'Khai trương spa · biển sâu', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'modern-ocean', font: 'playfair', art: 'spa' } },
+  { id: 'm60-food-food-chalk-navy-9', name: 'Món chính · bảng navy', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'chalk-navy', font: 'baloo', art: 'bowl' } },
+  { id: 'm60-tea-menu-chalk-navy-10', name: 'Trà sữa · bảng navy', shop: 'tea', spec: { front: 'menu', back: 'hours', palette: 'chalk-navy', font: 'dancing', art: 'boba' } },
+  { id: 'm60-cafe-menu-modern-lavender-11', name: 'Cà phê · oải hương', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'modern-lavender', font: 'montserrat', art: 'coffee' } },
+  { id: 'm60-spa-service-modern-coral-12', name: 'Nail · san hô', shop: 'spa', spec: { front: 'service', back: 'promo', palette: 'modern-coral', font: 'dancing', art: 'spa' } },
+  { id: 'm60-food-promo-modern-ocean-13', name: 'Combo quán ăn · biển', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'modern-ocean', font: 'oswald', art: 'bowl' } },
+  { id: 'm60-cafe-welcome-chalk-navy-14', name: 'Khai trương · bảng navy', shop: 'cafe', spec: { front: 'welcome', back: 'menu', palette: 'chalk-navy', font: 'bungee', art: 'party' } },
+  { id: 'm60-tea-hours-modern-lavender-15', name: 'Giờ mở · oải hương', shop: 'tea', spec: { front: 'hours', back: 'menu', palette: 'modern-lavender', font: 'baloo', art: 'boba' } },
+  { id: 'm76-cafe-menu-wood-oak-0', name: 'Menu cà phê · gỗ sồi', shop: 'cafe', spec: { front: 'menu', back: 'service', palette: 'wood-oak', font: 'playfair', art: 'coffee' } },
+  { id: 'm76-tea-promo-cute-candy-1', name: 'Khuyến mãi trà sữa · kẹo ngọt', shop: 'tea', spec: { front: 'promo', back: 'menu', palette: 'cute-candy', font: 'baloo', art: 'boba' } },
+  { id: 'm76-food-food-chalk-green-2', name: 'Món ngon · bảng xanh', shop: 'food', spec: { front: 'food', back: 'hours', palette: 'chalk-green', font: 'dancing', art: 'bowl' } },
+  { id: 'm76-food-menu-modern-red-3', name: 'Menu quán bún · đỏ', shop: 'food', spec: { front: 'menu', back: 'promo', palette: 'modern-red', font: 'oswald', art: 'bowl' } },
+  { id: 'm76-spa-service-modern-cream-4', name: 'Bảng giá nail · kem', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'modern-cream', font: 'playfair', art: 'spa' } },
+  { id: 'm76-spa-welcome-modern-mint-5', name: 'Chào khách spa · bạc hà', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'modern-mint', font: 'dancing', art: 'spa' } },
+  { id: 'm76-cafe-hours-ink-paper-6', name: 'Giờ mở · thư pháp', shop: 'cafe', spec: { front: 'hours', back: 'menu', palette: 'ink-paper', font: 'brush', art: 'coffee' } },
+  { id: 'm76-tea-menu-tile-blue-7', name: 'Menu trà · gạch bông', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'tile-blue', font: 'playfair', art: 'boba' } },
+  { id: 'm76-food-promo-chalk-brown-8', name: 'Combo cơm tấm · bảng nâu', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'chalk-brown', font: 'bungee', art: 'bowl' } },
+  { id: 'm76-cafe-welcome-modern-coral-9', name: 'Khai trương · san hô', shop: 'cafe', spec: { front: 'welcome', back: 'promo', palette: 'modern-coral', font: 'bungee', art: 'party' } },
+  { id: 'm76-tea-food-modern-mint-10', name: 'Món mới trà trái cây · bạc hà', shop: 'tea', spec: { front: 'food', back: 'promo', palette: 'modern-mint', font: 'baloo', art: 'boba' } },
+  { id: 'm76-food-service-wood-walnut-11', name: 'Giao tận nơi · gỗ óc chó', shop: 'food', spec: { front: 'service', back: 'menu', palette: 'wood-walnut', font: 'oswald', art: 'bowl' } },
+  { id: 'm76-spa-promo-modern-pink-12', name: 'Ưu đãi gội đầu · hồng', shop: 'spa', spec: { front: 'promo', back: 'service', palette: 'modern-pink', font: 'montserrat', art: 'spa' } },
+  { id: 'm76-cafe-food-chalk-black-13', name: 'Bánh ngọt · bảng đen', shop: 'cafe', spec: { front: 'food', back: 'menu', palette: 'chalk-black', font: 'dancing', art: 'coffee' } },
+  { id: 'm76-tea-welcome-wood-ash-14', name: 'Chào khách · gỗ tần bì', shop: 'tea', spec: { front: 'welcome', back: 'menu', palette: 'wood-ash', font: 'baloo', art: 'party' } },
+  { id: 'm76-food-hours-modern-navy-15', name: 'Giờ mở quán ăn · navy', shop: 'food', spec: { front: 'hours', back: 'service', palette: 'modern-navy', font: 'montserrat', art: 'bowl' } },
+  { id: 'm92-cafe-ash-modern-lavender-1', name: 'Menu cà phê · oải hương', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'modern-lavender', font: 'oswald', art: 'coffee' } },
+  { id: 'm92-spa-welcome-modern-ocean-8-wood-oak-2', name: 'Khai trương spa · gỗ sồi', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'wood-oak', font: 'playfair', art: 'spa' } },
+  { id: 'm92-st-cute-tea-modern-red-3', name: 'Trà sữa · đỏ tươi', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'modern-red', font: 'baloo', art: 'boba' } },
+  { id: 'm92-st-retro-cafe-modern-pink-4', name: 'Cà phê · hồng trà sữa', shop: 'cafe', spec: { front: 'promo', back: 'menu', palette: 'modern-pink', font: 'bungee', art: 'coffee' } },
+  { id: 'm92-food-food-modern-ocean-2-chalk-navy-5', name: 'Quán ăn · bảng đen navy', shop: 'food', spec: { front: 'food', back: 'hours', palette: 'chalk-navy', font: 'montserrat', art: 'bowl' } },
+  { id: 'm92-food-food-modern-ocean-2-chalk-brown-6', name: 'Quán ăn · bảng nâu phấn', shop: 'food', spec: { front: 'food', back: 'hours', palette: 'chalk-brown', font: 'montserrat', art: 'bowl' } },
+  { id: 'm92-cafe-oak-chalk-black-7', name: 'Menu cà phê · bảng đen tuyền', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'chalk-black', font: 'playfair', art: 'coffee' } },
+  { id: 'm92-food-chalk-wood-oak-8', name: 'Quán ăn · gỗ sồi', shop: 'food', spec: { front: 'food', back: 'hours', palette: 'wood-oak', font: 'baloo', art: 'bowl' } },
+  { id: 'm92-cafe-oak-modern-ocean-9', name: 'Menu cà phê · biển sâu', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'modern-ocean', font: 'playfair', art: 'coffee' } },
+  { id: 'm92-st-retro-cafe-ink-paper-10', name: 'Cà phê · giấy dó mực tàu', shop: 'cafe', spec: { front: 'promo', back: 'menu', palette: 'ink-paper', font: 'bungee', art: 'coffee' } },
+  { id: 'm92-spa-service-modern-coral-12-modern-red-11', name: 'Nail · đỏ tươi', shop: 'spa', spec: { front: 'service', back: 'promo', palette: 'modern-red', font: 'dancing', art: 'spa' } },
+  { id: 'm92-tea-welcome-wood-ash-14-modern-mint-12', name: 'Chào khách · bạc hà tươi', shop: 'tea', spec: { front: 'welcome', back: 'menu', palette: 'modern-mint', font: 'baloo', art: 'party' } },
+  { id: 'm92-food-oak-modern-ocean-13', name: 'Món chính · biển sâu', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'modern-ocean', font: 'oswald', art: 'bowl' } },
+  { id: 'm92-cafe-menu-modern-coral-0-modern-cream-14', name: 'Menu cà phê · kem sang', shop: 'cafe', spec: { front: 'menu', back: 'hours', palette: 'modern-cream', font: 'baloo', art: 'coffee' } },
+  { id: 'm92-spa-welcome-modern-ocean-8-chalk-brown-15', name: 'Khai trương spa · bảng nâu phấn', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'chalk-brown', font: 'playfair', art: 'spa' } },
+  { id: 'm92-tea-welcome-wood-ash-14-ink-paper-16', name: 'Chào khách · giấy dó mực tàu', shop: 'tea', spec: { front: 'welcome', back: 'menu', palette: 'ink-paper', font: 'baloo', art: 'party' } },
+  { id: 'm108-tea-welcome-wood-ash-14-modern-mint-12-retro-70s-1', name: 'Chào khách · retro 70s', shop: 'tea', spec: { front: 'welcome', back: 'menu', palette: 'retro-70s', font: 'baloo', art: 'party' } },
+  { id: 'm108-hours-walnut-chalk-black-2', name: 'Giờ mở cửa · bảng đen tuyền', shop: 'cafe', spec: { front: 'hours', back: 'menu', palette: 'chalk-black', font: 'playfair', art: 'coffee' } },
+  { id: 'm108-promo-red-retro-70s-3', name: 'Khuyến mãi · retro 70s', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'retro-70s', font: 'montserrat', art: 'bowl' } },
+  { id: 'm108-cafe-menu-modern-coral-0-modern-cream-14-cute-candy-4', name: 'Menu cà phê · kẹo hồng', shop: 'cafe', spec: { front: 'menu', back: 'hours', palette: 'cute-candy', font: 'baloo', art: 'coffee' } },
+  { id: 'm108-spa-welcome-modern-ocean-8-wood-oak-2-modern-navy-5', name: 'Khai trương spa · navy vàng', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'modern-navy', font: 'playfair', art: 'spa' } },
+  { id: 'm108-food-oak-chalk-slate-6', name: 'Món chính · bảng đen xám', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'chalk-slate', font: 'oswald', art: 'bowl' } },
+  { id: 'm108-spa-service-modern-lavender-3-wood-ash-7', name: 'Spa · gỗ tần bì', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'wood-ash', font: 'playfair', art: 'spa' } },
+  { id: 'm108-promo-red-modern-lavender-8', name: 'Khuyến mãi · oải hương', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'modern-lavender', font: 'montserrat', art: 'bowl' } },
+  { id: 'm108-spa-welcome-modern-ocean-8-chalk-slate-9', name: 'Khai trương spa · bảng đen xám', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'chalk-slate', font: 'playfair', art: 'spa' } },
+  { id: 'm108-cafe-oak-modern-ocean-9-modern-navy-10', name: 'Menu cà phê · navy vàng', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'modern-navy', font: 'playfair', art: 'coffee' } },
+  { id: 'm108-st-cute-tea-modern-coral-11', name: 'Trà sữa · san hô', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'modern-coral', font: 'baloo', art: 'boba' } },
+  { id: 'm108-promo-red-modern-cream-12', name: 'Khuyến mãi · kem sang', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'modern-cream', font: 'montserrat', art: 'bowl' } },
+  { id: 'm108-spa-welcome-modern-ocean-8-wood-oak-2-wood-walnut-13', name: 'Khai trương spa · gỗ óc chó', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'wood-walnut', font: 'playfair', art: 'spa' } },
+  { id: 'm108-welcome-red-cute-candy-14', name: 'Khai trương · kẹo hồng', shop: 'cafe', spec: { front: 'welcome', back: 'menu', palette: 'cute-candy', font: 'montserrat', art: 'party' } },
+  { id: 'm108-tea-welcome-wood-ash-14-modern-coral-15', name: 'Chào khách · san hô', shop: 'tea', spec: { front: 'welcome', back: 'menu', palette: 'modern-coral', font: 'baloo', art: 'party' } },
+  { id: 'm108-st-cute-spa-tile-blue-16', name: 'Nail · gạch bông lam', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'tile-blue', font: 'baloo', art: 'spa' } },
+  { id: 'm124-promo-red-modern-lavender-8-modern-mint-1', name: 'Khuyến mãi · bạc hà tươi', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'modern-mint', font: 'montserrat', art: 'bowl' } },
+  { id: 'm124-promo-red-modern-lavender-8-modern-coral-2', name: 'Khuyến mãi · san hô', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'modern-coral', font: 'montserrat', art: 'bowl' } },
+  { id: 'm124-cafe-menu-modern-coral-0-modern-pink-3', name: 'Menu cà phê · hồng trà sữa', shop: 'cafe', spec: { front: 'menu', back: 'hours', palette: 'modern-pink', font: 'baloo', art: 'coffee' } },
+  { id: 'm124-spa-service-modern-lavender-3-wood-ash-7-tile-blue-4', name: 'Spa · gạch bông lam', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'tile-blue', font: 'playfair', art: 'spa' } },
+  { id: 'm124-spa-welcome-modern-ocean-8-wood-oak-2-wood-walnut-13-chalk-green-5', name: 'Khai trương spa · bảng đen xanh', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'chalk-green', font: 'playfair', art: 'spa' } },
+  { id: 'm124-st-cute-tea-modern-coral-11-ink-paper-6', name: 'Trà sữa · giấy dó mực tàu', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'ink-paper', font: 'baloo', art: 'boba' } },
+  { id: 'm124-hours-walnut-chalk-black-2-chalk-green-7', name: 'Giờ mở cửa · bảng đen xanh', shop: 'cafe', spec: { front: 'hours', back: 'menu', palette: 'chalk-green', font: 'playfair', art: 'coffee' } },
+  { id: 'm124-welcome-red-cute-candy-14-ink-paper-8', name: 'Khai trương · giấy dó mực tàu', shop: 'cafe', spec: { front: 'welcome', back: 'menu', palette: 'ink-paper', font: 'montserrat', art: 'party' } },
+  { id: 'm124-hours-walnut-chalk-black-2-modern-navy-9', name: 'Giờ mở cửa · navy vàng', shop: 'cafe', spec: { front: 'hours', back: 'menu', palette: 'modern-navy', font: 'playfair', art: 'coffee' } },
+  { id: 'm124-spa-welcome-modern-ocean-8-chalk-slate-9-chalk-navy-10', name: 'Khai trương spa · bảng đen navy', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'chalk-navy', font: 'playfair', art: 'spa' } },
+  { id: 'm124-food-oak-chalk-slate-6-wood-walnut-11', name: 'Món chính · gỗ óc chó', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'wood-walnut', font: 'oswald', art: 'bowl' } },
+  { id: 'm124-cafe-ash-modern-lavender-1-tile-blue-12', name: 'Menu cà phê · gạch bông lam', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'tile-blue', font: 'oswald', art: 'coffee' } },
+  { id: 'm124-st-retro-cafe-ink-paper-10-modern-red-13', name: 'Cà phê · đỏ tươi', shop: 'cafe', spec: { front: 'promo', back: 'menu', palette: 'modern-red', font: 'bungee', art: 'coffee' } },
+  { id: 'm124-st-cute-tea-modern-red-3-wood-ash-14', name: 'Trà sữa · gỗ tần bì', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'wood-ash', font: 'baloo', art: 'boba' } },
+  { id: 'm124-food-food-modern-ocean-2-chalk-green-15', name: 'Quán ăn · bảng đen xanh', shop: 'food', spec: { front: 'food', back: 'hours', palette: 'chalk-green', font: 'montserrat', art: 'bowl' } },
+  { id: 'm124-welcome-red-cute-candy-14-modern-mint-16', name: 'Khai trương · bạc hà tươi', shop: 'cafe', spec: { front: 'welcome', back: 'menu', palette: 'modern-mint', font: 'montserrat', art: 'party' } },
+  { id: 'm140-st-cute-tea-modern-red-3-wood-ash-14-retro-70s-1', name: 'Trà sữa · retro 70s', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'retro-70s', font: 'baloo', art: 'boba' } },
+  { id: 'm140-welcome-red-cute-candy-14-retro-70s-2', name: 'Khai trương · retro 70s', shop: 'cafe', spec: { front: 'welcome', back: 'menu', palette: 'retro-70s', font: 'montserrat', art: 'party' } },
+  { id: 'm140-st-cute-tea-modern-coral-11-ink-paper-6-tile-blue-3', name: 'Trà sữa · gạch bông lam', shop: 'tea', spec: { front: 'menu', back: 'promo', palette: 'tile-blue', font: 'baloo', art: 'boba' } },
+  { id: 'm140-food-oak-modern-navy-4', name: 'Món chính · navy vàng', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'modern-navy', font: 'oswald', art: 'bowl' } },
+  { id: 'm140-welcome-red-cute-candy-14-modern-mint-16-wood-ash-5', name: 'Khai trương · gỗ tần bì', shop: 'cafe', spec: { front: 'welcome', back: 'menu', palette: 'wood-ash', font: 'montserrat', art: 'party' } },
+  { id: 'm140-spa-welcome-modern-ocean-8-wood-oak-2-wood-walnut-13-chalk-green-5-chalk-black-6', name: 'Khai trương spa · bảng đen tuyền', shop: 'spa', spec: { front: 'welcome', back: 'service', palette: 'chalk-black', font: 'playfair', art: 'spa' } },
+  { id: 'm140-cafe-ash-modern-lavender-1-tile-blue-12-ink-paper-7', name: 'Menu cà phê · giấy dó mực tàu', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'ink-paper', font: 'oswald', art: 'coffee' } },
+  { id: 'm140-hours-walnut-chalk-black-2-chalk-navy-8', name: 'Giờ mở cửa · bảng đen navy', shop: 'cafe', spec: { front: 'hours', back: 'menu', palette: 'chalk-navy', font: 'playfair', art: 'coffee' } },
+  { id: 'm140-st-cute-spa-modern-lavender-9', name: 'Nail · oải hương', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'modern-lavender', font: 'baloo', art: 'spa' } },
+  { id: 'm140-spa-cream-wood-ash-10', name: 'Bảng giá spa · gỗ tần bì', shop: 'spa', spec: { front: 'service', back: 'promo', palette: 'wood-ash', font: 'playfair', art: 'spa' } },
+  { id: 'm140-cafe-oak-chalk-black-7-chalk-brown-11', name: 'Menu cà phê · bảng nâu phấn', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'chalk-brown', font: 'playfair', art: 'coffee' } },
+  { id: 'm140-promo-red-modern-lavender-8-modern-coral-2-tile-blue-12', name: 'Khuyến mãi · gạch bông lam', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'tile-blue', font: 'montserrat', art: 'bowl' } },
+  { id: 'm140-food-chalk-wood-oak-8-chalk-slate-13', name: 'Quán ăn · bảng đen xám', shop: 'food', spec: { front: 'food', back: 'hours', palette: 'chalk-slate', font: 'baloo', art: 'bowl' } },
+  { id: 'm140-cafe-menu-modern-coral-0-modern-cream-14-modern-red-14', name: 'Menu cà phê · đỏ tươi', shop: 'cafe', spec: { front: 'menu', back: 'hours', palette: 'modern-red', font: 'baloo', art: 'coffee' } },
+  { id: 'm140-food-welcome-modern-coral-5-tile-blue-15', name: 'Khai trương · gạch bông lam', shop: 'food', spec: { front: 'welcome', back: 'food', palette: 'tile-blue', font: 'montserrat', art: 'party' } },
+  { id: 'm140-tea-welcome-wood-ash-14-tile-blue-16', name: 'Chào khách · gạch bông lam', shop: 'tea', spec: { front: 'welcome', back: 'menu', palette: 'tile-blue', font: 'baloo', art: 'party' } },
+  { id: 'm156-st-cute-spa-ink-paper-1', name: 'Nail · giấy dó mực tàu', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'ink-paper', font: 'baloo', art: 'spa' } },
+  { id: 'm156-hours-walnut-chalk-black-2-modern-navy-9-chalk-slate-2', name: 'Giờ mở cửa · bảng đen xám', shop: 'cafe', spec: { front: 'hours', back: 'menu', palette: 'chalk-slate', font: 'playfair', art: 'coffee' } },
+  { id: 'm156-promo-red-modern-lavender-8-modern-mint-1-modern-pink-3', name: 'Khuyến mãi · hồng trà sữa', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'modern-pink', font: 'montserrat', art: 'bowl' } },
+  { id: 'm156-food-service-wood-walnut-11-chalk-brown-4', name: 'Giao tận nơi · bảng nâu phấn', shop: 'food', spec: { front: 'service', back: 'menu', palette: 'chalk-brown', font: 'oswald', art: 'bowl' } },
+  { id: 'm156-tea-welcome-wood-ash-14-modern-pink-5', name: 'Chào khách · hồng trà sữa', shop: 'tea', spec: { front: 'welcome', back: 'menu', palette: 'modern-pink', font: 'baloo', art: 'party' } },
+  { id: 'm156-promo-red-modern-lavender-8-modern-mint-1-ink-paper-6', name: 'Khuyến mãi · giấy dó mực tàu', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'ink-paper', font: 'montserrat', art: 'bowl' } },
+  { id: 'm156-spa-service-modern-coral-12-wood-ash-7', name: 'Nail · gỗ tần bì', shop: 'spa', spec: { front: 'service', back: 'promo', palette: 'wood-ash', font: 'dancing', art: 'spa' } },
+  { id: 'm156-tea-hours-modern-lavender-15-cute-candy-8', name: 'Giờ mở · kẹo hồng', shop: 'tea', spec: { front: 'hours', back: 'menu', palette: 'cute-candy', font: 'baloo', art: 'boba' } },
+  { id: 'm156-spa-cream-wood-ash-10-retro-70s-9', name: 'Bảng giá spa · retro 70s', shop: 'spa', spec: { front: 'service', back: 'promo', palette: 'retro-70s', font: 'playfair', art: 'spa' } },
+  { id: 'm156-cafe-oak-chalk-black-7-chalk-brown-11-chalk-slate-10', name: 'Menu cà phê · bảng đen xám', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'chalk-slate', font: 'playfair', art: 'coffee' } },
+  { id: 'm156-tea-promo-modern-coral-6-modern-cream-11', name: 'Khuyến mãi trà sữa · kem sang', shop: 'tea', spec: { front: 'promo', back: 'menu', palette: 'modern-cream', font: 'baloo', art: 'boba' } },
+  { id: 'm156-food-red-modern-lavender-12', name: 'Quán ăn · oải hương', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'modern-lavender', font: 'oswald', art: 'bowl' } },
+  { id: 'm156-tea-promo-modern-coral-6-ink-paper-13', name: 'Khuyến mãi trà sữa · giấy dó mực tàu', shop: 'tea', spec: { front: 'promo', back: 'menu', palette: 'ink-paper', font: 'baloo', art: 'boba' } },
+  { id: 'm156-st-retro-cafe-tile-blue-14', name: 'Cà phê · gạch bông lam', shop: 'cafe', spec: { front: 'promo', back: 'menu', palette: 'tile-blue', font: 'bungee', art: 'coffee' } },
+  { id: 'm156-welcome-red-cute-candy-14-modern-mint-16-modern-cream-15', name: 'Khai trương · kem sang', shop: 'cafe', spec: { front: 'welcome', back: 'menu', palette: 'modern-cream', font: 'montserrat', art: 'party' } },
+  { id: 'm156-cafe-menu-modern-lavender-11-wood-ash-16', name: 'Cà phê · gỗ tần bì', shop: 'cafe', spec: { front: 'menu', back: 'promo', palette: 'wood-ash', font: 'montserrat', art: 'coffee' } },
+  { id: 'm172-spa-walnut-chalk-green-1', name: 'Spa · bảng đen xanh', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'chalk-green', font: 'playfair', art: 'spa' } },
+  { id: 'm172-food-red-modern-lavender-12-modern-pink-2', name: 'Quán ăn · hồng trà sữa', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'modern-pink', font: 'oswald', art: 'bowl' } },
+  { id: 'm172-spa-cream-wood-ash-10-modern-red-3', name: 'Bảng giá spa · đỏ tươi', shop: 'spa', spec: { front: 'service', back: 'promo', palette: 'modern-red', font: 'playfair', art: 'spa' } },
+  { id: 'm172-st-cute-spa-modern-mint-4', name: 'Nail · bạc hà tươi', shop: 'spa', spec: { front: 'service', back: 'hours', palette: 'modern-mint', font: 'baloo', art: 'spa' } },
+  { id: 'm172-food-ash-cute-candy-5', name: 'Quán ăn · kẹo hồng', shop: 'food', spec: { front: 'food', back: 'hours', palette: 'cute-candy', font: 'playfair', art: 'bowl' } },
+  { id: 'm172-hours-walnut-chalk-black-2-modern-navy-9-chalk-slate-2-wood-oak-6', name: 'Giờ mở cửa · gỗ sồi', shop: 'cafe', spec: { front: 'hours', back: 'menu', palette: 'wood-oak', font: 'playfair', art: 'coffee' } },
+  { id: 'm172-promo-red-retro-70s-3-wood-ash-7', name: 'Khuyến mãi · gỗ tần bì', shop: 'food', spec: { front: 'promo', back: 'food', palette: 'wood-ash', font: 'montserrat', art: 'bowl' } },
+  { id: 'm172-tea-welcome-wood-ash-14-modern-coral-15-modern-lavender-8', name: 'Chào khách · oải hương', shop: 'tea', spec: { front: 'welcome', back: 'menu', palette: 'modern-lavender', font: 'baloo', art: 'party' } },
+  { id: 'm172-tea-welcome-wood-ash-14-modern-coral-15-cute-candy-9', name: 'Chào khách · kẹo hồng', shop: 'tea', spec: { front: 'welcome', back: 'menu', palette: 'cute-candy', font: 'baloo', art: 'party' } },
+  { id: 'm172-tea-promo-modern-coral-6-modern-cream-11-wood-ash-10', name: 'Khuyến mãi trà sữa · gỗ tần bì', shop: 'tea', spec: { front: 'promo', back: 'menu', palette: 'wood-ash', font: 'baloo', art: 'boba' } },
+  { id: 'm172-spa-service-modern-coral-12-wood-ash-7-modern-cream-11', name: 'Nail · kem sang', shop: 'spa', spec: { front: 'service', back: 'promo', palette: 'modern-cream', font: 'dancing', art: 'spa' } },
+  { id: 'm172-welcome-red-cute-candy-14-modern-mint-16-wood-ash-5-modern-lavender-12', name: 'Khai trương · oải hương', shop: 'cafe', spec: { front: 'welcome', back: 'menu', palette: 'modern-lavender', font: 'montserrat', art: 'party' } },
+  { id: 'm172-tea-promo-modern-coral-6-ink-paper-13-retro-70s-13', name: 'Khuyến mãi trà sữa · retro 70s', shop: 'tea', spec: { front: 'promo', back: 'menu', palette: 'retro-70s', font: 'baloo', art: 'boba' } },
+  { id: 'm172-hours-walnut-chalk-black-2-modern-navy-9-chalk-brown-14', name: 'Giờ mở cửa · bảng nâu phấn', shop: 'cafe', spec: { front: 'hours', back: 'menu', palette: 'chalk-brown', font: 'playfair', art: 'coffee' } },
+  { id: 'm172-food-oak-modern-ocean-13-chalk-navy-15', name: 'Món chính · bảng đen navy', shop: 'food', spec: { front: 'food', back: 'promo', palette: 'chalk-navy', font: 'oswald', art: 'bowl' } },
+  { id: 'm172-tea-hours-modern-lavender-15-cute-candy-8-modern-mint-16', name: 'Giờ mở · bạc hà tươi', shop: 'tea', spec: { front: 'hours', back: 'menu', palette: 'modern-mint', font: 'baloo', art: 'boba' } },
 ];
 
 // ---------- nội dung ----------
@@ -809,6 +969,75 @@ function Background({ c, B }: { c: Ctx; B: number }) {
           );
         })}
         <rect {...full} fill={`url(#${uid}-wv)`} />
+      </g>
+    );
+  }
+  if (p.style === 'ink') {
+    const R = W * 0.3, C = 2 * Math.PI * R;
+    return (
+      <g>
+        <rect {...full} fill={p.bg} />
+        <circle cx={f1(W * 0.9)} cy={f1(H * 0.12)} r={f1(R)} fill="none" stroke={p.ink} strokeOpacity={0.1} strokeWidth={f1(R * 0.22)} strokeLinecap="round" strokeDasharray={`${f1(C * 0.84)} ${f1(C)}`} strokeDashoffset={f1(C * 0.16)} />
+        <path d={`M${f1(2.5 * u)} ${f1(H - 2.6 * u)}Q${f1(W * 0.4)} ${f1(H - 1.4 * u)} ${f1(W * 0.72)} ${f1(H - 2.8 * u)}`} stroke={p.ink} strokeOpacity={0.75} strokeWidth={f1(u * 0.9)} strokeLinecap="round" fill="none" />
+        <rect x={f1(W - 6.2 * u)} y={f1(H - 6.4 * u)} width={f1(4 * u)} height={f1(4 * u)} rx={f1(u * 0.4)} fill={p.accent} />
+        <path d={`M${f1(W - 5.4 * u)} ${f1(H - 5.2 * u)}h${f1(2.4 * u)}M${f1(W - 4.2 * u)} ${f1(H - 5.9 * u)}v${f1(3 * u)}M${f1(W - 5.4 * u)} ${f1(H - 3.7 * u)}h${f1(2.4 * u)}`} stroke={p.bg} strokeWidth={f1(u * 0.35)} strokeLinecap="round" />
+        <rect x={f1(1.6 * u)} y={f1(1.6 * u)} width={f1(W - 3.2 * u)} height={f1(H - 3.2 * u)} fill="none" stroke={p.ink} strokeOpacity={0.3} strokeWidth={f1(u * 0.15)} />
+      </g>
+    );
+  }
+  if (p.style === 'tile') {
+    const t = 4.2 * u, nx = Math.round(W / t), ny = Math.round(H / t), tw = W / nx, th = H / ny;
+    const tile = (x: number, y: number, k: string) => {
+      const cx = x + tw / 2, cy = y + th / 2, hx = tw / 2, hy = th / 2;
+      return (
+        <g key={k}>
+          <rect x={f1(x)} y={f1(y)} width={f1(tw + 0.05)} height={f1(th + 0.05)} fill={p.accent} />
+          <path d={`M${f1(cx)} ${f1(cy - hy * 0.88)}L${f1(cx + hx * 0.88)} ${f1(cy)}L${f1(cx)} ${f1(cy + hy * 0.88)}L${f1(cx - hx * 0.88)} ${f1(cy)}Z`} fill={p.bg} />
+          <path d={`M${f1(cx)} ${f1(cy - hy * 0.5)}L${f1(cx + hx * 0.5)} ${f1(cy)}L${f1(cx)} ${f1(cy + hy * 0.5)}L${f1(cx - hx * 0.5)} ${f1(cy)}Z`} fill={p.accent2} />
+          <circle cx={f1(cx)} cy={f1(cy)} r={f1(hx * 0.15)} fill={p.accent} />
+        </g>
+      );
+    };
+    const out: ReactNode[] = [];
+    for (let i = 0; i < nx; i++) { out.push(tile(i * tw, 0, `t${i}`)); out.push(tile(i * tw, H - th, `b${i}`)); }
+    for (let j = 1; j < ny - 1; j++) { out.push(tile(0, j * th, `l${j}`)); out.push(tile(W - tw, j * th, `r${j}`)); }
+    return (
+      <g>
+        <rect {...full} fill={p.accent} />
+        <rect x={0} y={0} width={W} height={H} fill={p.bg} />
+        {out}
+        <rect x={f1(tw + u * 0.5)} y={f1(th + u * 0.5)} width={f1(W - 2 * tw - u)} height={f1(H - 2 * th - u)} fill="none" stroke={p.accent2} strokeWidth={f1(u * 0.3)} />
+      </g>
+    );
+  }
+  if (p.style === 'retro') {
+    const cols = [p.accent, p.accent2, p.accent3], sw = 1.5 * u;
+    return (
+      <g>
+        <rect {...full} fill={p.bg} />
+        {cols.map((cl, i) => <circle key={`a${i}`} cx={0} cy={0} r={f1(7 * u - i * sw)} fill="none" stroke={cl} strokeWidth={f1(sw)} />)}
+        {cols.map((cl, i) => <circle key={`b${i}`} cx={W} cy={H} r={f1(7 * u - i * sw)} fill="none" stroke={cl} strokeWidth={f1(sw)} />)}
+        {cols.map((cl, i) => <rect key={`s${i}`} x={-B} y={f1(H - 4.6 * u + i * 1.2 * u)} width={f1(W * 0.62 + B)} height={f1(u * 0.8)} fill={cl} />)}
+        {cols.map((cl, i) => <rect key={`t${i}`} x={f1(W * 0.38)} y={f1(1.2 * u + i * 1.2 * u)} width={f1(W * 0.62 + B)} height={f1(u * 0.8)} fill={cl} />)}
+      </g>
+    );
+  }
+  if (p.style === 'cute') {
+    const dots: ReactNode[] = [];
+    const gx = 5 * u;
+    for (let y = gx / 2, j = 0; y < H; y += gx, j++) for (let x = (j % 2 ? gx : gx / 2); x < W; x += gx) dots.push(<circle key={`${f1(x)}-${f1(y)}`} cx={f1(x)} cy={f1(y)} r={f1(u * 0.55)} fill={p.bg2} />);
+    const n = Math.ceil(W / (3 * u));
+    let sc = `M${-B} ${f1(H - 2 * u)}`;
+    for (let i = 0; i < n; i++) sc += `A${f1(1.5 * u)} ${f1(1.5 * u)} 0 0 1 ${f1((i + 1) * W / n)} ${f1(H - 2 * u)}`;
+    sc += `L${W + B} ${H + B}L${-B} ${H + B}Z`;
+    const heart = (x: number, y: number, s: number, col: string, k: string) => <path key={k} d={`M${f1(x)} ${f1(y + s * 0.9)}C${f1(x - s * 1.1)} ${f1(y + s * 0.2)} ${f1(x - s * 0.6)} ${f1(y - s * 0.6)} ${f1(x)} ${f1(y - s * 0.1)}C${f1(x + s * 0.6)} ${f1(y - s * 0.6)} ${f1(x + s * 1.1)} ${f1(y + s * 0.2)} ${f1(x)} ${f1(y + s * 0.9)}Z`} fill={col} />;
+    return (
+      <g>
+        <rect {...full} fill={p.bg} />
+        {dots}
+        <path d={sc} fill={p.accent} />
+        {heart(3.4 * u, 3.2 * u, 1.4 * u, p.accent, 'h1')}{heart(W - 3.4 * u, 3.2 * u, 1.4 * u, p.accent2, 'h2')}
+        <path d={starPath(5.6 * u, 5.4 * u, u * 0.8)} fill={p.accent2} /><path d={starPath(W - 5.6 * u, 5.4 * u, u * 0.8)} fill={p.accent3} />
       </g>
     );
   }

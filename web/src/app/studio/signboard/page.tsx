@@ -29,7 +29,7 @@ export default function SignboardPage() {
   const [spec, setSpec] = useState<SBSpec>(defaultSBSpec());
   const [data, setData] = useState<SBData>({});
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const previewRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const pdfRef = useRef<HTMLDivElement | null>(null);
@@ -159,7 +159,7 @@ export default function SignboardPage() {
                   const on = spec.style === t.spec.style && spec.sign === t.spec.sign && spec.size === t.spec.size && spec.material === t.spec.material;
                   const ts = sbSize(t.spec.size);
                   return (
-                    <button key={t.id} type="button" onClick={() => setSpec((s) => ({ ...s, ...t.spec, set: s.set.includes(t.spec.sign) ? s.set : [...s.set, t.spec.sign] }))} data-testid="sb-tpl"
+                    <button key={t.id} type="button" onClick={() => setSpec((s) => ({ ...s, ...t.spec, set: s.set.includes(t.spec.sign) ? s.set : [...s.set, t.spec.sign] }))} data-testid="sb-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#E6E2DA] flex items-center justify-center p-2" style={{ aspectRatio: '4 / 3' }}>
                         <div style={{ height: ts.wMm / ts.hMm > 1.4 ? undefined : '100%', width: ts.wMm / ts.hMm > 1.4 ? '100%' : undefined, aspectRatio: `${ts.wMm} / ${ts.hMm}`, maxHeight: '100%', filter: 'drop-shadow(0 4px 6px rgba(40,30,20,0.25))' }}>
@@ -274,9 +274,7 @@ export default function SignboardPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.size}|${spec.material}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data])} refitKey={`${spec.size}|${spec.material}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'rounded-lg bg-[#E6E2DA] p-4 flex items-center justify-center'} style={{ aspectRatio: '4 / 3' }}>
               <div ref={previewRef} style={{ height: sz.wMm / sz.hMm > 1.4 ? undefined : '100%', width: sz.wMm / sz.hMm > 1.4 ? '100%' : undefined, aspectRatio: `${sz.wMm} / ${sz.hMm}`, maxHeight: '100%', filter: 'drop-shadow(0 8px 14px rgba(40,30,20,0.28))' }} data-testid="sb-preview">
                 <SignboardSvg spec={spec} data={data} style={{ width: '100%', height: '100%', display: 'block' }} />

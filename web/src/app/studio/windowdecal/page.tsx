@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, Trash2 } from 'lucide-react';
 import {
-  WD_BLOCKS, WD_FIELDS, WD_FIRST, WD_FONTS, WD_FONT_CSS, WD_GLASS, WD_PALETTES, WD_TEMPLATES, WD_TYPES, WD_VINYLS,
+  WD_BLOCKS, WD_FIELDS, WD_FIRST, WD_FONTS, WD_FONT_CSS, WD_GLASS, WD_PALETTES, WD_STYLES, WD_TEMPLATES, WD_TYPES, WD_VINYLS,
   WindowDecalSvg, defaultWDData, wdGeom, wdHiddenNote, wdVinyl, useWDFonts, type WDBlock, type WDData, type WDSpec, type WDTemplate, type WDType,
 } from '@/lib/windowdecal-engine';
 import { selfContainedSvg, svgToCanvas, svgToPng } from '@/lib/svg-export';
@@ -40,7 +40,8 @@ export default function WindowDecalPage() {
   const [data, setData] = useState<WDData>(defaultWDData());
   const [logo, setLogo] = useState('');
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const previewRef = useRef<HTMLDivElement | null>(null);
   const printRef = useRef<HTMLDivElement | null>(null);
   const texRef = useRef<HTMLDivElement | null>(null);
@@ -147,12 +148,18 @@ export default function WindowDecalPage() {
           <div className="space-y-4 min-w-0">
             <p className="text-xs text-slate-400 -mt-1">{WD_TYPES.find((t) => t.id === spec.type)!.note}</p>
             <CollapsibleSection title={`1 · Chọn mẫu (${tpls.length})`}>
+              {spec.type !== 'oneway' && <div className="flex flex-wrap gap-1.5 mb-3" data-testid="wd-styles">
+                {[{ id: 'all', name: 'Tất cả' }, ...WD_STYLES].map((st) => (
+                  <button key={st.id} type="button" onClick={() => setStyleFilter(st.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === st.id ? 'bg-indigo-500 text-white border-indigo-500' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{st.name}</button>
+                ))}
+              </div>}
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {tpls.map((t) => {
+                {tpls.filter((t) => spec.type === 'oneway' || styleFilter === 'all' || t.spec.style === styleFilter).map((t) => {
                   const ts: WDSpec = { ...spec, ...t.spec };
-                  const on = spec.vinyl === t.spec.vinyl && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.arch === t.spec.arch && spec.oneStyle === t.spec.oneStyle && spec.blocks.join() === t.spec.blocks.join();
+                  const on = spec.vinyl === t.spec.vinyl && spec.palette === t.spec.palette && spec.font === t.spec.font && spec.arch === t.spec.arch && spec.oneStyle === t.spec.oneStyle && spec.blocks.join() === t.spec.blocks.join() && (spec.style || '') === (t.spec.style || '');
                   return (
-                    <button key={t.id} type="button" onClick={() => applyTpl(t)} data-testid="wd-tpl"
+                    <button key={t.id} type="button" onClick={() => applyTpl(t)} data-testid="wd-tpl" data-mau={t.id}
                       className={`rounded-xl border p-1.5 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg bg-[#E9E4DB] flex items-center justify-center p-1.5" style={{ aspectRatio: '3 / 4' }}>
                         <div style={{ height: '100%', aspectRatio: ratio(ts), maxWidth: '100%' }}>
@@ -285,9 +292,7 @@ export default function WindowDecalPage() {
               <span className="text-sm font-bold text-mv-fg">Xem trước</span>
               <PreviewTabs value={tab} onChange={setTab} />
             </div>
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${W}|${H}|${geom.door}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, data, logo.length])} refitKey={`${W}|${H}|${geom.door}`} debounce={450} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : 'rounded-lg bg-[#E9E4DB] p-3 flex items-center justify-center'} style={{ aspectRatio: '4 / 3' }}>
               <div ref={previewRef} style={{ height: '100%', aspectRatio: `${W + 2 * Math.max(30, W * 0.035)} / ${H + 2 * Math.max(30, W * 0.035)}`, maxWidth: '100%' }} data-testid="wd-preview">
                 <WindowDecalSvg spec={spec} data={data} logo={logo} marks style={{ width: '100%', height: '100%', display: 'block' }} />

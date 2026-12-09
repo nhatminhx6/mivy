@@ -2,7 +2,7 @@
 // Render 100% bằng code (HTML/CSS + SVG vẽ tay) + hình 3D tĩnh trong kho /illustrations. Không gọi AI realtime.
 // Khối chữ chính gắn data-b → QC Playwright kiểm không đè nhau / không tràn.
 
-import { InfographicData, POSTER_THEMES, PosterColors, PosterThemeId, PosterVariant } from './infographic-engine';
+import { InfographicData, POSTER_THEMES, PosterColors, PosterThemeId, PosterVariant, PosterCard } from './infographic-engine';
 import type { BrandKit } from '@/types';
 
 // Ảnh user (dataURL/blob/url) dùng thẳng; còn lại là id trong kho minh hoạ.
@@ -295,6 +295,53 @@ export function renderPosterInfographic(data: InfographicData, theme: PosterThem
     </div>
     <div style="position:relative;flex:1 1 auto;min-height:${px(330)}px;margin-top:${px(26)}px;display:flex;align-items:center;justify-content:center;">${polas}</div>
     ${chipsRow}`;
+  }
+
+
+  // ---------- 8. SO SÁNH: 2 cột đối đầu (trắng vs màu) + huy hiệu VS giữa ----------
+  if (v === 'compare') {
+    const c0 = cards[0];
+    const col = (c: PosterCard | undefined, items: typeof items0, on: boolean) => c ? `<div data-b style="position:relative;border-radius:${px(32)}px;padding:${px(30)}px ${px(28)}px ${px(22)}px;background:${on ? T.main : '#ffffff'};border:2px solid ${on ? T.main : T.soft};box-shadow:0 ${px(22)}px ${px(44)}px ${T.main}${on ? '40' : '1a'};">
+      <div style="display:inline-block;font-weight:700;font-size:${px(20)}px;color:${on ? '#ffffff' : T.main};background:${on ? '#ffffff26' : T.tint};border:1.5px solid ${on ? '#ffffff55' : T.soft};border-radius:999px;padding:${px(6)}px ${px(16)}px;">${esc(c.tag)}</div>
+      <div style="font-weight:900;font-size:${px(42)}px;line-height:1.05;letter-spacing:-0.02em;color:${on ? '#ffffff' : T.deep};margin:${px(14)}px 0 ${px(8)}px;">${esc(c.title)}</div>
+      ${items.slice(0, maxItems).map((it, i) => `<div style="display:flex;align-items:flex-start;gap:${px(12)}px;padding:${px(11)}px 0;${i ? `border-top:1.5px dashed ${on ? '#ffffff40' : T.soft};` : ''}">
+        <div style="width:${px(34)}px;height:${px(34)}px;flex:none;border-radius:50%;background:${on ? '#ffffff' : T.tint2};color:${T.main};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:${px(20)}px;margin-top:${px(2)}px;">${on ? '✓' : esc(it.icon || '•')}</div>
+        <div style="min-width:0;"><div style="font-weight:800;font-size:${px(24)}px;color:${on ? '#ffffff' : T.deep};line-height:1.2;">${esc(it.text)}</div>${sub(it.sub, on ? '#ffffffcc' : T.deep + '99', 18)}</div>
+      </div>`).join('')}
+    </div>` : '';
+    const vs = c0 && c1 ? at(`left:50%;top:-${px(36)}px;transform:translateX(-50%);z-index:5;`, `<div style="width:${px(72)}px;height:${px(72)}px;border-radius:50%;background:${T.deep};color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:${px(27)}px;letter-spacing:-0.02em;box-shadow:0 0 0 ${px(7)}px ${T.tint},0 ${px(12)}px ${px(26)}px #00000033;">VS</div>`) : '';
+    body = `<div style="position:relative;margin-top:${px(8)}px;">
+      ${hero[0] ? at(`right:0;top:0;transform:rotate(10deg);`, img(hero[0], 170)) : ''}
+      ${hero[1] ? at(`left:0;top:${px(10)}px;transform:rotate(-10deg);`, img(hero[1], 130)) : ''}
+      <div data-b style="position:relative;z-index:2;margin:0 auto;max-width:${px(640)}px;text-align:center;">${pill()}${title(86, T.deep, T.main, 'center')}${tagline(48, T.main, true)}</div>
+    </div>
+    ${spacer(24)}
+    <div style="position:relative;display:grid;grid-template-columns:${c0 && c1 ? '1fr 1fr' : '1fr'};gap:${px(64)}px;align-items:start;margin-top:${px(30)}px;">${vs}${col(c0, items0, false)}${col(c1, items1, true)}</div>`;
+  }
+
+  // ---------- 9. CHECKLIST: tờ giấy kẻ dòng + ô tích lớn + hình 3D ló góc ----------
+  if (v === 'checklist') {
+    bg = `radial-gradient(circle at 100% 0%, ${T.soft} 0%, transparent 40%), linear-gradient(160deg, ${T.tint} 0%, ${T.tint2} 100%)`;
+    const list = allItems.slice(0, aspect === '1:1' ? 4 : 6);
+    const rowH = px(aspect === '1:1' ? 78 : 92);
+    const rows = list.map((it) => `<div style="display:flex;align-items:center;gap:${px(18)}px;height:${rowH}px;border-bottom:2px solid ${T.soft}88;">
+      <div style="width:${px(46)}px;height:${px(46)}px;flex:none;border-radius:${px(12)}px;border:3px solid ${T.main};display:flex;align-items:center;justify-content:center;">
+        <svg width="${px(30)}" height="${px(30)}" viewBox="0 0 30 30"><path d="M5 16 L12 23 L26 7" stroke="${T.main}" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div style="flex:1 1 auto;min-width:0;"><div style="font-weight:800;font-size:${px(27)}px;color:${T.deep};line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.text)}</div>${it.sub ? `<div style="font-weight:500;font-size:${px(18)}px;color:${T.deep}99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.sub)}</div>` : ''}</div>
+      <span style="font-size:${px(30)}px;flex:none;">${esc(it.icon || '')}</span>
+    </div>`).join('');
+    const holes = [0.18, 0.5, 0.82].map((y) => at(`left:${px(22)}px;top:${y * 100}%;width:${px(22)}px;height:${px(22)}px;border-radius:50%;background:${T.tint2};box-shadow:inset 0 2px 3px #0000002a;`, '')).join('');
+    body = `<div style="position:relative;margin-top:${px(8)}px;">
+      ${hero[0] ? at(`right:${px(4)}px;top:0;transform:rotate(8deg);`, img(hero[0], 200)) : ''}
+      <div data-b style="position:relative;z-index:2;max-width:68%;">${pill()}${title(90, T.deep, T.main)}${tagline(52, T.main)}</div>
+    </div>
+    ${spacer(22)}
+    <div data-b style="position:relative;background:#ffffff;border-radius:${px(28)}px;padding:${px(26)}px ${px(36)}px ${px(20)}px ${px(70)}px;box-shadow:0 ${px(24)}px ${px(48)}px ${T.main}24;border:2px solid ${T.soft};">
+      ${holes}${at(`left:${px(56)}px;top:0;bottom:0;border-left:2px solid ${T.main}55;`, '')}
+      ${hero[1] ? at(`right:-${px(18)}px;bottom:-${px(26)}px;transform:rotate(-10deg);z-index:3;`, img(hero[1], 120)) : ''}
+      ${cards[0]?.title ? `<div style="font-family:${SCRIPT};font-weight:700;font-size:${px(40)}px;color:${T.main};line-height:1;margin-bottom:${px(6)}px;">${esc(cards[0].title)}</div>` : ''}
+      ${rows}
+    </div>`;
   }
 
   const html = `<div style="width:${W}px;height:${H}px;box-sizing:border-box;position:relative;overflow:hidden;background:${bg};font-family:${FONT};color:${ink};padding:${px(54)}px ${px(60)}px;display:flex;flex-direction:column;">${header}${body}${footer}</div>`;

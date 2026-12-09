@@ -58,7 +58,7 @@ const pngBuffer = async (page: Page, w: number, h: number, color: string) => {
 };
 
 test('Đồng hồ in logo: mẫu × khổ, chữ dài, logo/ảnh, file in, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1_900_000);
   fs.mkdirSync(OUT, { recursive: true });
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));

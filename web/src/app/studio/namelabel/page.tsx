@@ -6,7 +6,7 @@
 import { useMemo, useRef, useState, type ChangeEvent, type RefObject } from 'react';
 import { Download, FileDown, ImagePlus, Loader2, X } from 'lucide-react';
 import {
-  NL_COUNT, NL_FONTS, NL_FONT_CSS, NL_SHEET, NL_TEMPLATES, NL_THEMES, NL_TYPE_NAME,
+  NL_COUNT, NL_FONTS, NL_FONT_CSS, NL_SHEET, NL_STYLES, NL_STYLE_NAME, NL_TEMPLATES, NL_THEMES, NL_TYPE_NAME,
   NlLabelSvg, NlSheetSvg, defaultNlKid, defaultNlSpec, nlTheme, parseKids, useNlFonts,
   type NlKid, type NlSpec,
 } from '@/lib/namelabel-engine';
@@ -41,7 +41,8 @@ export default function NameLabelPage() {
   const [photos, setPhotos] = useState<Record<number, string>>({});
   const [view, setView] = useState(0);
   const [busy, setBusy] = useState('');
-  const [tab, setTab] = useState<'3d' | 'flat'>('3d');
+  const [styleFilter, setStyleFilter] = useState('all');
+  const [tab, setTab] = useState<'3d' | 'flat'>('flat');
   const bigRef = useRef<HTMLDivElement | null>(null);
   const medRef = useRef<HTMLDivElement | null>(null);
   const miniRef = useRef<HTMLDivElement | null>(null);
@@ -151,12 +152,18 @@ export default function NameLabelPage() {
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] gap-6 items-start">
           <div className="space-y-4 min-w-0">
             <CollapsibleSection title={`1 · Chọn chủ đề (${NL_TEMPLATES.length})`}>
+              <div className="flex flex-wrap gap-1.5 mb-3" data-testid="nl-gu">
+                {[{ id: 'all', name: 'Tất cả' }, ...NL_STYLES].map((g) => (
+                  <button key={g.id} type="button" onClick={() => setStyleFilter(g.id)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${styleFilter === g.id ? 'bg-indigo-500 border-indigo-500 text-white' : 'border-mv-hair text-slate-300 hover:border-mv-hair-strong'}`}>{g.name}</button>
+                ))}
+              </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-2.5">
-                {NL_TEMPLATES.map((t) => {
+                {NL_TEMPLATES.filter((t) => styleFilter === 'all' || NL_STYLES.find((g) => g.id === styleFilter)?.styles.includes(t.spec.style)).map((t) => {
                   const on = spec.theme === t.spec.theme && spec.style === t.spec.style && spec.font === t.spec.font;
                   const tt = nlTheme(t.spec.theme);
                   return (
-                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="nl-tpl"
+                    <button key={t.id} type="button" onClick={() => set(t.spec)} data-testid="nl-tpl" data-mau={t.id}
                       className={`rounded-xl border p-2 text-left transition-all ${on ? 'border-indigo-400 ring-2 ring-indigo-400/40' : 'border-mv-hair hover:border-mv-hair-strong'}`}>
                       <div className="rounded-lg grid place-items-center px-2 py-4" style={{ background: tt.soft }}>
                         <NlLabelSvg type="big" spec={{ ...spec, ...t.spec }} kid={cur} photo={photo} style={{ width: '100%', height: 'auto', display: 'block', filter: 'drop-shadow(0 2px 4px rgba(15,23,42,0.22))' }} />
@@ -214,8 +221,7 @@ export default function NameLabelPage() {
                 <div>
                   <div className="mv-label mb-1.5">Nền nhãn</div>
                   <div className="flex flex-wrap gap-1.5" data-testid="nl-styles">
-                    <button type="button" onClick={() => set({ style: 'solid' })} className={chip(spec.style === 'solid')}>Nền màu đậm · chữ trắng</button>
-                    <button type="button" onClick={() => set({ style: 'light' })} className={chip(spec.style === 'light')}>Nền nhạt · chữ màu</button>
+                    {(Object.keys(NL_STYLE_NAME) as (keyof typeof NL_STYLE_NAME)[]).map((k) => <button key={k} type="button" onClick={() => set({ style: k })} className={chip(spec.style === k)}>{NL_STYLE_NAME[k]}</button>)}
                   </div>
                 </div>
                 <div>
@@ -239,9 +245,7 @@ export default function NameLabelPage() {
                 {kids.map((k, i) => <option key={i} value={i}>{`Tờ ${i + 1}: ${k.name}`}</option>)}
               </select>
             )}
-            {tab === '3d' && (
-              <Mockup3DView ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, cur, (photo || '').length])} refitKey="nl" debounce={400} className="rounded-lg aspect-[4/3] w-full" />
-            )}
+            <Mockup3DView hidden={tab !== '3d'} ref={view3d} build={build3d} rebuildKey={JSON.stringify([spec, cur, (photo || '').length])} refitKey="nl" debounce={400} className="rounded-lg aspect-[4/3] w-full" />
             <div className={tab === '3d' ? 'hidden' : ''}>
               <div className="rounded-lg overflow-hidden border border-mv-hair bg-white mx-auto max-w-[360px]" data-testid="nl-preview" ref={prevRef}>
                 <NlSheetSvg spec={spec} kid={cur} photo={photo} mode="preview" kidIndex={vi} style={{ width: '100%', height: 'auto', display: 'block' }} />

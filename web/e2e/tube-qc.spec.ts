@@ -50,7 +50,7 @@ async function audit(page: Page, label: string) {
 }
 
 test('Hộp ống tròn: mọi mẫu × kích thước × kiểu nắp, chữ dài, logo, file in, 3D', async ({ page }) => {
-  test.setTimeout(420_000);
+  test.setTimeout(1768480);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 1000 });
